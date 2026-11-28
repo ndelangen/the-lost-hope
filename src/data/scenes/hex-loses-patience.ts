@@ -127,9 +127,7 @@ export default createScene({
             [
               'From this guildhall the way to ask is the booth, and it opens only when ',
               refs.npcs.light_13th_marshal,
-              ' establishes the portal. He is done with ',
-              refs.pcs.auren,
-              ', and does so now: run ',
+              ' establishes the portal. All the party had to do was be determined to go and see him: the moment they are, the booth opens, just for them. Run ',
               refs.scenes.questions_for_light,
               '.',
             ],
