@@ -41,9 +41,13 @@ export default createScene({
         {
           note: [
             [
-              'How his brother died is not in the log: see the background of ',
+              'How his brother died is not in the log, and ',
               refs.npcs.jake_kinner,
-              '.',
+              ' once heard a false promise about him from ',
+              refs.pcs.cassian_veyl,
+              ': see the background of ',
+              refs.npcs.jake_kinner,
+              '. He half-recognises Cassian and keeps squinting at him. He cannot place him, and does not say so.',
             ],
           ],
         },
