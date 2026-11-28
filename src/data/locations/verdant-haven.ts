@@ -17,4 +17,13 @@ export default createLocation({
     ],
     ['Hidden from maps by a magical protective ward.'],
   ],
+  background: [
+    [
+      'Part of the old land of ',
+      refs.npcs.light_13th_marshal,
+      ' that the twelve marshals left as a buffer (see ',
+      refs.locations.fairhaven,
+      ').',
+    ],
+  ],
 })
