@@ -37,6 +37,13 @@ export default createScene({
       ', so this is a scene for one player while the others watch.',
     ],
     [
+      'Give the other players something to do at the table meanwhile: hand them the lyrics of “Still Alive” from ',
+      refs.scenes.the_bard_s_new_song,
+      ' and let them work on decrypting the message ',
+      refs.pcs.jim,
+      ' hid in it.',
+    ],
+    [
       'What ',
       refs.npcs.light_13th_marshal,
       ' is really doing: he suspects ',
