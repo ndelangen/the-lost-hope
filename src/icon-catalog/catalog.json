@@ -128560,6 +128560,7 @@
       "usedIn": [
         "src/data/npcs/silas-wren.ts",
         "src/data/pcs/jim.ts",
+        "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/lib/ability-icons.tsx",
