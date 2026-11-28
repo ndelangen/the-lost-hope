@@ -83,7 +83,7 @@ export default createBeast({
           onFail: {
             conditions: [refs.rules.paralyzed],
             also: [
-              'Only a creature hit by the claws that is not undead. It lasts 1 minute; the target repeats the save at the end of each of its turns.',
+              'Only a creature hit by the claws that is not undead. It lasts until the end of the target’s next turn, as in the 2024 rules.',
             ],
           },
           onSuccess: 'none',
@@ -92,7 +92,8 @@ export default createBeast({
     ],
     source: {
       adaptedFrom: ['srd-2024_ghast'],
-      changes: 'Numbers as in the 2014 SRD. Also immune to exhaustion.',
+      changes:
+        'Numbers as in the 2014 SRD, but claw paralysis lasts one turn as in the 2024 rules. Also immune to exhaustion.',
     },
   },
 })
