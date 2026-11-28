@@ -52,6 +52,9 @@ export default createArc({
       'The dwarves and the elves fought the Second Great War, machine against magic, and it ended within living memory. The elves lost. It is the same war as the war of the marshals against the elves: the marshals ordered it, and the dwarves built the machines and marched. Nothing records a first great war yet.',
     ],
     [
+      'The dwarven war machines ran on Arcane Dust, and the Dust they carried disappeared long ago. A war machine left on a battlefield does nothing unless someone fits it with a crystal or feeds it fresh Dust, and even then it is unlikely to work to any degree: like a car abandoned outside for twenty years, it may not start, may run badly, or may have lost some functions completely, and these machines were also damaged in a warzone.',
+    ],
+    [
       'Working ideas, not settled: the fuel is part of why the machines won that war. Still open: what ',
       refs.npcs.the_12th_marshal,
       ' does with the fuel, and how the war of dwarves and elves relates to the fighting between the marshals.',
