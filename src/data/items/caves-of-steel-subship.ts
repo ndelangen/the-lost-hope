@@ -27,6 +27,9 @@ export default createItem({
       'The machine turns a person’s consciousness into a projectile. A skipper puts his head into it and projects his pain and suffering at the enemy, and then he dies. A hatch underneath drops the body into the hold, which can be emptied into the sea.',
     ],
     [
+      'When it fires: a line 120 feet long and 5 feet wide. Each creature in the line makes a DC 16 Intelligence saving throw, taking 55 (10d10) psychic damage on a failed save, or half as much on a successful one.',
+    ],
+    [
       'Each needs a crew of about 30, but carries about 230 people: the rest are ammunition. The cargo hold takes fish, or bodies.',
     ],
     [
