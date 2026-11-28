@@ -244,7 +244,8 @@ export function FightSimReplay({ replay }: { replay: SimReplay }) {
   const taken = damageTaken(frame.acts)
   const saves = deathSaves(actsUntil(room, frameIndex))
   const turns = turnsOf(frame.acts)
-  const before = room.frames[Math.max(0, frameIndex - 1)]
+  // A new replay renders once with the old indices before the reset effect runs.
+  const before = room.frames[Math.max(0, frameIndex - 1)] ?? room.frames[0]
 
   const sides = (['pc', 'ally', 'foe'] as const)
     .map((side) => ({

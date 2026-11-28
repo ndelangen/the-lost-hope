@@ -282,15 +282,55 @@ export function advanceTurn(
 ): { encounter: Encounter; notes: TurnNote[] } {
   const moved = stepTurn(encounter, 1, isOut)
   if (moved === encounter || !moved.active) return { encounter: moved, notes: [] }
-  const { values, notes } = applyTurnBoundary(encounter.values, {
-    ending: encounter.active,
-    starting: moved.active,
-    endingRound: encounter.round,
-    startingRound: moved.round,
-    legendaryUses: legendaryUses(moved.active),
-    legendaryPool: LEGENDARY_POOL,
-  })
+  // A skipped combatant's turn still passes: what lasts until its turn starts or ends expires.
+  const turns = [...skippedTurns(encounter, moved), { id: moved.active, round: moved.round }]
+  let previous = { id: encounter.active, round: encounter.round }
+  let values = encounter.values
+  const notes: TurnNote[] = []
+  for (const turn of turns) {
+    const final = turn.id === moved.active && turn.round === moved.round
+    const boundary = applyTurnBoundary(values, {
+      ending: previous.id,
+      starting: turn.id,
+      endingRound: previous.round,
+      startingRound: turn.round,
+      legendaryUses: final ? legendaryUses(turn.id) : undefined,
+      legendaryPool: LEGENDARY_POOL,
+    })
+    values = boundary.values
+    const skipped = previous.id !== encounter.active
+    // A combatant that is out of the fight makes no repeat saves.
+    notes.push(
+      ...boundary.notes.filter(
+        (note) =>
+          !skipped ||
+          !(note.kind === 'effect-save' || note.kind === 'save-to-end') ||
+          note.combatant !== previous.id,
+      ),
+    )
+    previous = turn
+  }
   return { encounter: { ...moved, values }, notes }
+}
+
+/** The turns `stepTurn` passed over between two positions in the order. */
+function skippedTurns(from: Encounter, to: Encounter) {
+  const { roster } = from
+  let index = roster.findIndex((entry) => entry.id === from.active)
+  if (index < 0) return []
+  let round = from.round
+  const skipped: { id: string; round: number }[] = []
+  for (let step = 0; step < roster.length; step += 1) {
+    index += 1
+    if (index >= roster.length) {
+      index = 0
+      round += 1
+    }
+    const { id } = roster[index]!
+    if (id === to.active && round === to.round) break
+    skipped.push({ id, round })
+  }
+  return skipped
 }
 
 export function canStepBack(encounter: Encounter) {
@@ -572,7 +612,8 @@ export function recordLairAction(encounter: Encounter, id: string, key: string):
 
 /** Restore a combatant's starting values from the campaign record. */
 export function resetCombatant(encounter: Encounter, id: string): Encounter {
-  const { [id]: _reset, ...values } = encounter.values
+  // Resetting a caster ends its concentration, and with it what it was holding on others.
+  const { [id]: _reset, ...values } = setConcentration(encounter, id, undefined).values
   return { ...encounter, values }
 }
 

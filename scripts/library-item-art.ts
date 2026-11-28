@@ -64,6 +64,13 @@ export type MadeItem = {
   group: string
 }
 
+/** Whether the library catalog already lists an item under this key, from any book. */
+export async function catalogHasItem(key: string) {
+  const catalog = JSON.parse(await readFile(CATALOG, 'utf8')) as CatalogEntry[]
+  const slug = slugOf(key)
+  return catalog.some((record) => record.type === 'items' && record.slug === slug)
+}
+
 /** Adds the item to the library catalog, typed to its entry in the campaign's own book. */
 export async function addCatalogEntry({ kind, key, entry, group }: MadeItem) {
   const catalog = JSON.parse(await readFile(CATALOG, 'utf8')) as CatalogEntry[]

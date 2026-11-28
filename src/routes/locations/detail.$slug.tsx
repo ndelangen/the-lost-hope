@@ -252,5 +252,11 @@ function SectionLabel({ children }: { children: string }) {
 function LocationShop({ slug }: { slug: string }) {
   const source = sourceRecordBySlug('location', slug)
   if (!source) return null
-  return <ShopPanel locationKey={source.key} shop={(source.record as { shop?: Shop }).shop} />
+  return (
+    <ShopPanel
+      key={source.key}
+      locationKey={source.key}
+      shop={(source.record as { shop?: Shop }).shop}
+    />
+  )
 }
