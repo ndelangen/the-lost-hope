@@ -21,6 +21,7 @@ export default createScene({
     refs.npcs.auntie_sloo,
     refs.npcs.dobb,
     refs.npcs.nessa,
+    refs.npcs.old_brack,
   ],
   setup: [
     [
@@ -281,6 +282,22 @@ export default createScene({
       ],
       onlyIf: [['The party goes down with the fleet.']],
       lines: [
+        {
+          speaker: refs.npcs.old_brack,
+          say: [
+            [
+              'Welcome, welcome! Mind the edge now. This is where the master comes in! Lovely, isn’t it? Don’t lean over, there’s a dear.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              refs.npcs.old_brack,
+              ' keeps the pool where the subships surface. He waves them in, keeps the rim spotless, and says this with real pride and no fear at all: to him it is just the front door.',
+            ],
+          ],
+        },
         {
           do: [
             [

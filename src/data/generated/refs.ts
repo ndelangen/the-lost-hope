@@ -355,6 +355,7 @@ export const refs = {
     auntie_sloo: ref('npc', 'auntie_sloo'),
     dobb: ref('npc', 'dobb'),
     nessa: ref('npc', 'nessa'),
+    old_brack: ref('npc', 'old_brack'),
     scrap_thief: ref('npc', 'scrap_thief'),
   },
   pcs: {
