@@ -70,6 +70,9 @@ export default createNPC({
       ' in their most destructive sense.',
     ],
     [
+      'He grows with the campaign. His stat block is tuned for a level 5 party; raise his numbers as the party levels, so he stays a threat whenever they meet him again.',
+    ],
+    [
       'He knows the beam is the fallback plan. When it strikes, he glances up at the flying fortress, says nothing, and melts into the crowd.',
     ],
   ],
@@ -132,6 +135,15 @@ export default createNPC({
           '.',
         ],
         effects: [],
+      },
+      {
+        key: 'call-the-abominations',
+        name: 'Call the Abominations',
+        timing: 'trait',
+        icon: 'gi/GiPortal',
+        text: [
+          'His real power, and how Fairhaven fell. A ritual: with time to prepare and a summoning circle drawn on solid ground, he opens the way for giant abominations and they answer to him. It cannot be done in the middle of a fight, nor aboard a ship. When the party faces him somewhere he chose, he has already called them.',
+        ],
       },
       {
         key: 'hooked-blade',
@@ -430,7 +442,7 @@ export default createNPC({
     source: {
       adaptedFrom: ['srd-2024_priest'],
       changes:
-        'A 6th-level Trickery cleric who leads a Hand snatch squad: priest numbers raised to cleric 6, with spells chosen to take a target alive (Command, Hold Person), keep his squad standing (Healing Word, Mass Healing Word), an illusory double to cast from, blindsight behind his blindfold, and his hooked blade that can knock out. His spells for outside a fight are written out as abilities too.',
+        'A 6th-level Trickery cleric who leads a Hand snatch squad: priest numbers raised to cleric 6, with spells chosen to take a target alive (Command, Hold Person), keep his squad standing (Healing Word, Mass Healing Word), an illusory double to cast from, blindsight behind his blindfold, his hooked blade that can knock out, and the ritual that called the abominations on Fairhaven, which he cannot use in a fight. His spells for outside a fight are written out as abilities too.',
     },
   },
 })
