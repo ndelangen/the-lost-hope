@@ -182,6 +182,9 @@ export default createScene({
             [
               'Keep to the rhythm: a serious question, then a casual one, then a serious one, then a casual one. The casual ones keep him friendly and hard to read.',
             ],
+            [
+              'Short on time: ask only the questions marked keep. Leave at least one casual question between the serious ones, so he stays friendly and hard to read.',
+            ],
           ],
         },
         {
@@ -189,8 +192,18 @@ export default createScene({
           say: [['You have a body made of metal and magic. How do you like it?']],
         },
         {
+          note: [['Keep, even when short on time.']],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Do you not miss having a human body?']],
+        },
+        {
+          note: [
+            [
+              'Keep, even when short on time. It sets up his offer at sunset to reclaim his humanity.',
+            ],
+          ],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
@@ -201,8 +214,14 @@ export default createScene({
           ],
         },
         {
+          note: [['Skip if short on time.']],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Do you sleep? I never got the hang of it myself.']],
+        },
+        {
+          note: [['Skip if short on time.']],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
@@ -221,8 +240,14 @@ export default createScene({
           say: [['Will it?']],
         },
         {
+          note: [['Skip if short on time, together with the two freedom questions before it.']],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Can you feel fear?'], ['Do you fear death?']],
+        },
+        {
+          note: [['Keep, even when short on time. Night tests his answer.']],
         },
         {
           note: [
@@ -241,6 +266,13 @@ export default createScene({
         {
           speaker: refs.npcs.light_13th_marshal,
           say: [['So who will you choose to be?']],
+        },
+        {
+          note: [
+            [
+              'Keep, even when short on time. To shorten it, ask only this line and drop the three examples that follow.',
+            ],
+          ],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
@@ -282,6 +314,9 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [['Skip if short on time.']],
+        },
       ],
     },
     {
@@ -300,6 +335,13 @@ export default createScene({
         {
           note: [
             [
+              'Keep, even when short on time. To shorten it, ask only last year and last century. It must come before the perfect-memory question, or the “no” tell does not work.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
               'Casual and indirect. Ask them one at a time and let each answer land: they lead up to the next question.',
             ],
           ],
@@ -307,6 +349,9 @@ export default createScene({
         {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Do you have a perfect memory?']],
+        },
+        {
+          note: [['Keep, even when short on time. His demand at sunset hangs on this.']],
         },
         {
           note: [
