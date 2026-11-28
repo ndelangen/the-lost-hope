@@ -54,7 +54,9 @@ export default createScene({
             ],
             [
               refs.pcs.auren,
-              '’s body counts as iron: each antennae touch lowers his AC by 1. ',
+              '’s body counts as iron: each antennae touch lowers his AC by 1, down to as low as 10. The party can take them; the danger is how low he ends up. He mends himself overnight with Mending, which takes hours (like ',
+              refs.pcs.jim,
+              ' mending a whole bridge), so his AC is back by morning, but any other job that day is real risk for him. ',
               refs.pcs.devan,
               '’s plate +1 is magical and safe, but a nonmagical metal shield rusts the same way, and any nonmagical metal weapon that hits a rust monster corrodes.',
             ],
