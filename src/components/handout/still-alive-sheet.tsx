@@ -6,9 +6,6 @@ import { cn } from '#/lib/utils'
 
 const VERSES = songSheetVerses(bardsNewSong, 'Still Alive', 'tobin_reedwhistle')
 
-/** How he wrote each odd word in plain hand, so nothing on the sheet singles it out. */
-const AS_WRITTEN: Readonly<Record<string, string>> = { STEVE: 'Steve' }
-
 /** Tobin's own copy of “Still Alive”, in his hand, with nothing marking the four words he could not fix. */
 export function StillAliveSheet({ className }: { className?: string }) {
   return (
@@ -37,7 +34,7 @@ export function StillAliveSheet({ className }: { className?: string }) {
               ))}
               <span>
                 {verse.lastLine}
-                {AS_WRITTEN[verse.oddWord] ?? verse.oddWord.toLowerCase()}
+                {verse.oddWord.toLowerCase()}
                 {verse.after}
               </span>
             </li>
