@@ -580,6 +580,10 @@ export default createScene({
           say: [['Have a nice night-time walk in the park, Auren.']],
         },
         {
+          speaker: refs.npcs.light_13th_marshal,
+          say: [['Enjoy your walk in the park. Let me know when you’d like to come inside?']],
+        },
+        {
           do: [
             [
               'All around, people board up their homes and close their shutters, staring at ',
