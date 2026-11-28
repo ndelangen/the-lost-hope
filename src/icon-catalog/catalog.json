@@ -117312,8 +117312,10 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
+        "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/hex-loses-patience.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
@@ -121532,11 +121534,13 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/crystal-ball.html",
       "usedIn": [
+        "src/data/arcs/cassian-s-past.ts",
         "src/data/npcs/madame-esmeralda.ts",
         "src/data/npcs/onana-tempest.ts",
         "src/data/npcs/throne-figure-in-jim-s-vision.ts",
         "src/data/pcs/cassian-veyl.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/arc-icons.tsx"
       ]
     },
     {
@@ -171539,6 +171543,7 @@
         "src/data/events/n2-e166.ts",
         "src/data/events/n2-e215.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/event-icons.tsx",
@@ -181339,7 +181344,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/faithtoken/minerals.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-old-crystal-mine.ts"
+      ]
     },
     {
       "id": "gi/GiMineTruck",
@@ -199347,7 +199354,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/portal.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/npcs/silas-wren.ts",
+        "src/lib/ability-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiPortculis",
@@ -216179,6 +216189,7 @@
       "usedIn": [
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
+        "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/hex-loses-patience.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/lib/outcome-icons.tsx"

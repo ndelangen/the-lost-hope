@@ -2,6 +2,7 @@ import a_fleet_on_an_empty_sea from './a-fleet-on-an-empty-sea.ts'
 import boarded_by_the_battle_cruiser from './boarded-by-the-battle-cruiser.ts'
 import boarding_ride_the_lightning from './boarding-ride-the-lightning.ts'
 import bob_returns_cassian_s_ring from './bob-returns-cassian-s-ring.ts'
+import boozy_asks_cassian_about_the_dead from './boozy-asks-cassian-about-the-dead.ts'
 import borris_shutters_the_casino from './borris-shutters-the-casino.ts'
 import chaos_on_the_sky_islands from './chaos-on-the-sky-islands.ts'
 import fix_s_last_delivery from './fix-s-last-delivery.ts'
@@ -55,6 +56,7 @@ export default {
   questions_for_light,
   a_fleet_on_an_empty_sea,
   bob_returns_cassian_s_ring,
+  boozy_asks_cassian_about_the_dead,
   the_rustmoor_job_board,
   salvage_escort,
   the_clogged_mill,

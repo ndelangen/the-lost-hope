@@ -19,7 +19,7 @@ export default createNPC({
       refs.npcs.hagel_boos,
       ' and ',
       refs.npcs.flyn_etchersen,
-      '. He reads his log aloud to remember his brother’s face. Sharp-tongued, and suspicious of the party at first.',
+      '. He reads his log aloud to remember his brother’s face. His brother died at sea, and he was never told how. Sharp-tongued, and suspicious of the party at first.',
     ],
   ],
   stats: refs.creatures.commoner,
