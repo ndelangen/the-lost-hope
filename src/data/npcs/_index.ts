@@ -56,6 +56,7 @@ import misha from './misha.ts'
 import mortimer_mafioso from './mortimer-mafioso.ts'
 import mr_bumblefoot from './mr-bumblefoot.ts'
 import nessa from './nessa.ts'
+import old_brack from './old-brack.ts'
 import old_murl from './old-murl.ts'
 import old_pell from './old-pell.ts'
 import onana_tempest from './onana-tempest.ts'
@@ -194,5 +195,6 @@ export default {
   auntie_sloo,
   dobb,
   nessa,
+  old_brack,
   scrap_thief,
 }
