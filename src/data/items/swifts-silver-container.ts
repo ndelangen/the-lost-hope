@@ -43,7 +43,7 @@ export default createItem({
       refs.pcs.swift_starblade,
       ' locks in to take the ',
       refs.items.demon_possessed_flying_broom,
-      '’s place has to be innocent, or the swap fails.',
+      '’s place has to be innocent, or the swap fails. It has to be a real, thinking human being whose soul is still their own: not an animal, a familiar, or someone whose soul is already bound or taken.',
     ],
     [
       'Not worked out yet: its limits, such as how many people fit in the closet, which locks count, and what happens to things left inside.',

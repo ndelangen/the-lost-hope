@@ -21,7 +21,7 @@ export default createItem({
       refs.items.swifts_silver_container,
       ' opens. To get it back, ',
       refs.pcs.swift_starblade,
-      ' has to lock someone into the closet in its place, and that person has to be innocent or the swap fails.',
+      ' has to lock someone into the closet in its place, and that person has to be innocent or the swap fails: a real, thinking human being whose soul is still their own. An animal, a familiar or someone whose soul is already bound or taken does not count.',
     ],
     [
       'The closet and the crossroads ritual from ',
