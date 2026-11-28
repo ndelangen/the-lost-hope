@@ -29,7 +29,6 @@ import {
   validatePublicPageDescriptors,
   type PublicPageDescriptor,
 } from '../src/lib/public-page-descriptors'
-import { SITE_ORIGIN } from '../src/lib/site-origin'
 import { PUBLIC_PAGE_PATHS_FILE } from './public-page-paths'
 import { localSocialImagePath } from './social-image-assets'
 
@@ -517,7 +516,7 @@ async function generate(): Promise<void> {
   } else {
     await writeFile(
       join(ROOT, 'public/robots.txt'),
-      `User-agent: *\nAllow: /\nDisallow: /_icons\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
+      'User-agent: *\nDisallow: /\n',
     )
     await writeFile(
       join(ROOT, 'public/_redirects'),

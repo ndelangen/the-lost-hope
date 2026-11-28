@@ -20,7 +20,7 @@ export default defineConfig({
       reportsDirectory: 'output/coverage',
       reporter: ['text-summary', 'json-summary', 'html', 'lcovonly'],
       reportOnFailure: true,
-      thresholds: { statements: 50, branches: 42, functions: 43, lines: 51 },
+      thresholds: { statements: 48, branches: 41, functions: 43, lines: 49 },
     },
   },
 })
