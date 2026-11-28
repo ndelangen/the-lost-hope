@@ -34,6 +34,11 @@ export default createArc({
       'As a drug, Arcane Dust is as strong and as addictive as the worst there are. It makes its users lost: they lose memories, then their sense of self, then control.',
     ],
     [
+      'People get lost from taking too much Arcane Dust. Every dose disconnects the user a little more from their emotional network field, and every dose makes them forget more of their past life. It starts as relief from social tension, from the stress of keeping up social pretences. Like many drugs it loosens social connections, but this one goes on until they break completely. ',
+      refs.npcs.light_13th_marshal,
+      ' writes those connections back by writing about the users’ lives, thoughts and emotions.',
+    ],
+    [
       'Arcane Dust spoils fast. As a drug it is good for a day or two, and as fuel for a week or two. Everyone who runs on it needs a steady supply.',
     ],
     [
