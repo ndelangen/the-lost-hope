@@ -152,9 +152,28 @@ export default createScene({
           ],
         },
         {
+          do: [
+            [
+              refs.npcs.tobin_reedwhistle,
+              ' does not wait for an answer. He presses the page he wrote the song on into their hands.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.tobin_reedwhistle,
+          say: [
+            ['No, no, don’t tell me now. Sleep on it.'],
+            ['Find me at breakfast and tell me what you’d change.'],
+          ],
+        },
+        {
           note: [
             [
-              'Give the players time to talk it over among themselves. The best moment is when they supply the rhymes themselves.',
+              'Hand the players the “Still Alive” sheet now. Do not let them solve it here: if someone calls out a rhyme, he grins and says to tell him in the morning. They work on it at the table during ',
+              refs.scenes.light_walks_auren_through_fajanet,
+              ', and the best moment, when they supply the rhymes themselves, comes at breakfast on their second day in ',
+              refs.locations.rustmoor,
+              '.',
             ],
           ],
         },
@@ -162,7 +181,7 @@ export default createScene({
       outcomes: [
         {
           icon: 'gi/GiPuzzle',
-          when: [['The party offers the rhymes that fit.']],
+          when: [['At breakfast, the party offers the rhymes that fit.']],
           response: [
             [
               refs.npcs.tobin_reedwhistle,
