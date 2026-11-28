@@ -33,6 +33,7 @@ export default createLocation({
   ],
   background: [
     ['About 500,000 people live here.'],
+    ['New ideas for stories are what this civilization craves most.'],
     [
       'Play them upbeat but oppressed. They have very, very little, and they genuinely live their lives as happily as they can. They are welcoming, and should come across as innocent bystanders.',
     ],
