@@ -16,7 +16,7 @@ import type { Plugin, ViteDevServer } from 'vite'
 
 import { generateRefs } from './generate-refs.ts'
 import { draftLibraryItem, type ItemDraft, type LibraryItemKind } from './library-item-agent.ts'
-import { addCatalogEntry, itemArtJobs, paintItem } from './library-item-art.ts'
+import { addCatalogEntry, itemArtJobs, paintItem, catalogHasItem } from './library-item-art.ts'
 import {
   addLibraryEntry,
   addToIndex,
@@ -367,6 +367,11 @@ async function checkLibraryEntry(
   const sameName = Object.values(existing).find((other) => other.toLowerCase() === name)
   if (Object.hasOwn(existing, key) || sameName)
     return { problem: `The library already has ${sameName ?? key}; give it another name` }
+  // Checked before anything is written: the catalog refuses a second item under one key.
+  if (await catalogHasItem(key))
+    return {
+      problem: `The library already lists ${String(entry.name)}; add that one, or give this another name`,
+    }
   return { key, entry }
 }
 

@@ -25,7 +25,7 @@ type Layout = keyof typeof LAYOUTS
 
 export const Route = createFileRoute('/dm/scenes/')({
   head: () => ({
-    meta: [{ title: 'Scenes | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Scenes | DM' }],
   }),
   validateSearch: z.object({ layout: z.enum(['order', 'arc', 'place']).optional() }),
   component: ScenesIndex,

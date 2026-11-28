@@ -22,7 +22,7 @@ import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/dm/tools/deck-of-many-things')({
   head: () => ({
-    meta: [{ title: 'Deck of Many Things | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Deck of Many Things | DM' }],
   }),
   component: DeckPage,
 })

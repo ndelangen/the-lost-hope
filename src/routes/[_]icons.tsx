@@ -24,10 +24,7 @@ import { iconCatalogUrlSearchSchema, type IconCatalogUrlSearch } from '#/icon-ca
 export const Route = createFileRoute('/_icons')({
   ssr: false,
   head: () => ({
-    meta: [
-      { title: 'Icon catalogue | The Lost Hope' },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: 'Icon catalogue | The Lost Hope' }],
   }),
   validateSearch: iconCatalogUrlSearchSchema,
   component: IconsPage,

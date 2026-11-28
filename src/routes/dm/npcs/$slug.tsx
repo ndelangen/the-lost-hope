@@ -38,10 +38,7 @@ export const Route = createFileRoute('/dm/npcs/$slug')({
     return { key }
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData ? npcs[loaderData.key]?.name : 'NPC'} | DM` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${loaderData ? npcs[loaderData.key]?.name : 'NPC'} | DM` }],
   }),
   component: DmNpcRoute,
 })

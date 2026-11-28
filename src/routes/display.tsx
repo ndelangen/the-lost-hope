@@ -52,7 +52,7 @@ const displaySearchSchema = z.object({
 export const Route = createFileRoute('/display')({
   validateSearch: displaySearchSchema,
   head: () => ({
-    meta: [{ title: 'Player screen' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Player screen' }],
   }),
   component: PlayerScreenPage,
 })

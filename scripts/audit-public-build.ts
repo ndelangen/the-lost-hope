@@ -172,7 +172,7 @@ async function audit(): Promise<void> {
   )
   assert(
     (await readFile(join(OUTPUT_DIRECTORY, 'robots.txt'), 'utf8')) ===
-      `User-agent: *\nAllow: /\nDisallow: /_icons\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
+      'User-agent: *\nDisallow: /\n',
     'robots.txt does not match the crawl contract',
   )
   const notFound = await readFile(join(OUTPUT_DIRECTORY, '404.html'), 'utf8')
