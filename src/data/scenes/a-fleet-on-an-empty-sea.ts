@@ -283,6 +283,13 @@ export default createScene({
       onlyIf: [['The party goes down with the fleet.']],
       lines: [
         {
+          say: [
+            [
+              'The subship sinks into darkness, then a ring of light opens beneath you and you rise into a vast shaft of riveted steel. Dock after dock slides past, lamps glinting off wet iron ships. You break the surface in a pool at the bottom of an enormous cylinder of balconies, ring above ring, too high to count, every rail lined with pale faces and large dark eyes. The air is warm and wet and smells of fish. Somewhere below, a machine hums steadily. There is no sky here, only lamps.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.old_brack,
           say: [
             [
