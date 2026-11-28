@@ -52,7 +52,11 @@ export default createItem({
       'The person locked in is lost for good: the demon takes them, and no later swap brings them back. Using the closet is an act of real evil.',
     ],
     [
-      'Not worked out yet: its other limits, such as how many people fit in the closet, which locks count, and what happens to things left inside.',
+      'The closet is the size of a broom closet: the whole party fits, but it is a squeeze. ',
+      refs.pcs.swift_starblade,
+      ' can store items in it, and they stay safely where he left them. The only swap that ever happens is a person for the ',
+      refs.items.demon_possessed_flying_broom,
+      '.',
     ],
   ],
   foretold: [
