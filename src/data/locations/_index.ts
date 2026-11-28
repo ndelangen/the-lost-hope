@@ -127,6 +127,7 @@ import the_marshal_s_deep from './the-marshal-s-deep.ts'
 import the_marshal_s_waters from './the-marshal-s-waters.ts'
 import the_nest from './the-nest.ts'
 import the_old_battlefield from './the-old-battlefield.ts'
+import the_old_crystal_mine from './the-old-crystal-mine.ts'
 import the_patient_heron from './the-patient-heron.ts'
 import the_sullen_monk from './the-sullen-monk.ts'
 import thornwall_gap from './thornwall-gap.ts'
@@ -186,6 +187,7 @@ export default {
   rustmoor,
   rustmoor_guildhall,
   the_old_battlefield,
+  the_old_crystal_mine,
   thornwall_maze,
   elven_standard,
   gate_tree_passage,

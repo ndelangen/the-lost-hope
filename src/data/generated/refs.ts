@@ -417,6 +417,7 @@ export const refs = {
     rustmoor: ref('location', 'rustmoor'),
     rustmoor_guildhall: ref('location', 'rustmoor_guildhall'),
     the_old_battlefield: ref('location', 'the_old_battlefield'),
+    the_old_crystal_mine: ref('location', 'the_old_crystal_mine'),
     thornwall_maze: ref('location', 'thornwall_maze'),
     elven_standard: ref('location', 'elven_standard'),
     gate_tree_passage: ref('location', 'gate_tree_passage'),
