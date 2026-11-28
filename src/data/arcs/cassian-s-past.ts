@@ -34,5 +34,16 @@ export default createArc({
       ],
       npcs: [refs.npcs.jake_kinner],
     },
+    {
+      name: 'The stone map',
+      hook: [
+        [
+          'The pale lines on the stone ',
+          refs.pcs.cassian_veyl,
+          ' got from his old mentor are a real coastline. Someone who has sailed it can say where.',
+        ],
+      ],
+      npcs: [refs.npcs.hagel_boos],
+    },
   ],
 })
