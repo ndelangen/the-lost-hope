@@ -43,6 +43,7 @@ export default createArc({
     },
     {
       name: 'South beyond Nimbus',
+      status: 'parked',
       hook: [['', refs.pcs.devan, ' senses a direction south of Nimbus. What lies there?']],
       npcs: [refs.npcs.grimgor_the_bloody],
       events: [refs.events.n2_e199],

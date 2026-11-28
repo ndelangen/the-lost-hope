@@ -8,7 +8,12 @@ import { deriveSlug } from './slug'
 export const Plot = deriveSlug(
   z.strictObject({
     name: z.string().trim().min(1),
-    status: z.enum(['open', 'closed']).default('open'),
+    status: z
+      .enum(['open', 'parked', 'closed'])
+      .default('open')
+      .describe(
+        'parked: still unresolved but set aside on purpose, and the players are told it is on hold. Not offered as a next step.',
+      ),
     hook: Content.optional(),
     notes: Content.optional(),
     npcs: z.array(entityRefOf('npc')).default([]),

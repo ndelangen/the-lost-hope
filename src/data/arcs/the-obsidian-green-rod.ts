@@ -27,7 +27,7 @@ export default createArc({
     },
     {
       name: 'What the rod can do',
-      status: 'open',
+      status: 'parked',
       hook: [
         [
           'The ',

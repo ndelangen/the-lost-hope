@@ -50,6 +50,7 @@ export default createArc({
     },
     {
       name: 'Another game in the Nimbus casino',
+      status: 'parked',
       hook: [
         [
           '',
@@ -63,6 +64,7 @@ export default createArc({
     },
     {
       name: 'What Devan lost',
+      status: 'parked',
       hook: [
         [
           '',

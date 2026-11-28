@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 
+import type { Arc } from '#/definitions/arc'
 import type { Event } from '#/definitions/event'
 import {
   DM_ENTITY_KINDS,
@@ -708,6 +709,11 @@ export function met(query: string): string {
   ].join('\n')
 }
 
+function parkedNote(arc: Arc): string {
+  const parked = arc.plots.filter((plot) => plot.status === 'parked').length
+  return parked > 0 ? `, ${parked} parked` : ''
+}
+
 export function arc(query?: string): string {
   const storylines = buildStorylines(arcs)
   if (!query) {
@@ -715,7 +721,7 @@ export function arc(query?: string): string {
       '# Arcs',
       ...storylines.map(
         (line) =>
-          `- ${name({ ref: 'arc', key: line.key })}: ${line.next.length} open / ${line.arc.plots.length} plots, played ${line.first ? `S${line.first}–S${line.last}` : 'never'}`,
+          `- ${name({ ref: 'arc', key: line.key })}: ${line.next.length} open${parkedNote(line.arc)} / ${line.arc.plots.length} plots, played ${line.first ? `S${line.first}–S${line.last}` : 'never'}`,
       ),
     ].join('\n')
   }
