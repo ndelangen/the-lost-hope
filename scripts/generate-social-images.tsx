@@ -514,10 +514,7 @@ async function generate(): Promise<void> {
       ),
     )
   } else {
-    await writeFile(
-      join(ROOT, 'public/robots.txt'),
-      'User-agent: *\nDisallow: /\n',
-    )
+    await writeFile(join(ROOT, 'public/robots.txt'), 'User-agent: *\nDisallow: /\n')
     await writeFile(
       join(ROOT, 'public/_redirects'),
       [
