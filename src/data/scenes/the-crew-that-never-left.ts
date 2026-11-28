@@ -59,7 +59,12 @@ export default createScene({
         {
           note: [
             [
-              'The captain can speak, barely: he orders the party off his ship. In his cabin lies the “first pick”: one item of your choice from the ship’s strongbox.',
+              'The captain can speak, barely: he orders the party off his ship. In his cabin is the ship’s strongbox, the “first pick”.',
+            ],
+            [
+              'In the strongbox: a small, smooth stone with pale lines like a tiny map, the same kind as the one ',
+              refs.pcs.cassian_veyl,
+              ' carries. It is the second of six (the stone map plot in Cassian’s past). Nobody is left to explain it.',
             ],
           ],
         },
