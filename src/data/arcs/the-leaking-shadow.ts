@@ -62,6 +62,22 @@ export default createArc({
   ],
   plots: [
     {
+      name: 'An old crystal mine',
+      hook: [
+        [
+          'The crystal of ',
+          refs.items.little_purple,
+          ' was never fully charged. That gives the party a reason to visit ',
+          refs.locations.the_old_crystal_mine,
+          ' when they reach ',
+          refs.locations.rustmoor,
+          '. ',
+          refs.pcs.auren,
+          ' can read the dwarven markings inside.',
+        ],
+      ],
+    },
+    {
       name: 'The war of machine and magic',
       hook: [
         [
