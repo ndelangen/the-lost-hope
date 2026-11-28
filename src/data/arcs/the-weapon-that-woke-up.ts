@@ -86,6 +86,13 @@ export default createArc({
           ' is where the trail starts.',
         ],
       ],
+      notes: [
+        [
+          'Working idea, not settled: the mark or signature of ',
+          refs.npcs.magister_orrin_valdrek,
+          ' keeps turning up on things the party finds. The arc behind it is not decided yet.',
+        ],
+      ],
       npcs: [refs.npcs.magister_orrin_valdrek],
     },
     {
