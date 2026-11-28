@@ -28,7 +28,11 @@ export default createArc({
       '.',
     ],
     [
-      'As night falls, minds get lost unless someone writes. Thoughts and dreams that are not recorded are taken. At the leak itself the shadow can come in the night and take a mind, and even a body.',
+      'The night at ',
+      refs.locations.fajanet,
+      ' is dangerous because the shadow literally comes out and kills people, taking them into the ',
+      refs.locations.shadow_realm,
+      '. Being lost is something else: it comes from taking Arcane Dust.',
     ],
     [
       'As a drug, Arcane Dust is as strong and as addictive as the worst there are. It makes its users lost: they lose memories, then their sense of self, then control.',
