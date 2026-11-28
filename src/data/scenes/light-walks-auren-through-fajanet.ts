@@ -584,6 +584,17 @@ export default createScene({
           say: [['Enjoy your walk in the park. Let me know when you’d like to come inside?']],
         },
         {
+          note: [
+            [
+              'A trap. Asking to come inside before the danger is real counts as fear shown too early: a tell that ',
+              refs.pcs.auren,
+              ' knew what night brings. ',
+              refs.npcs.light_13th_marshal,
+              ' lets him in, but notes it.',
+            ],
+          ],
+        },
+        {
           do: [
             [
               'All around, people board up their homes and close their shutters, staring at ',
