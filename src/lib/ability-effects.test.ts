@@ -50,6 +50,23 @@ describe('ability effects', () => {
     })
   })
 
+  it('keeps a timed effect’s limit alongside its repeat save', () => {
+    const sting: AbilityEffect = {
+      key: 'stung',
+      name: 'Stung',
+      lands: { on: 'save', save: 'con', dc: 'con' },
+      conditions: [refs.rules.poisoned],
+      lasts: { kind: 'time', amount: '1', unit: 'minute' },
+      ends: { repeatSave: ['end-of-turn'] },
+    }
+    expect(suggestFromAbilityEffect(sting, {}, block, 'wasp').duration).toEqual({
+      kind: 'save-ends',
+      dc: 12,
+      ability: 'con',
+      limit: { rounds: 10, of: EACH_TARGET },
+    })
+  })
+
   it('keeps what the turn order can’t track in the rider', () => {
     expect(suggestFromAbilityEffect(dominated, {}, block, 'aboleth')).toMatchObject({
       duration: { kind: 'until-removed' },

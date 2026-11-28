@@ -89,6 +89,19 @@ describe('condition durations', () => {
     expect(after.values[w1]?.conditions).toHaveLength(1)
   })
 
+  it('ends a save-ends condition at its time limit even when the saves keep failing', () => {
+    let encounter = addCondition(
+      fight(),
+      m,
+      'poisoned',
+      { kind: 'save-ends', dc: 12, ability: 'con', limit: { rounds: 1, of: w1 } },
+      'c1',
+    )
+    for (let step = 0; step < 2; step += 1) encounter = next(encounter).encounter
+    expect(encounter.values[m]?.conditions).toHaveLength(1)
+    expect(next(encounter).encounter.values[m]?.conditions).toEqual([]) // round 2, wolf 1
+  })
+
   it('keeps conditions until removed, and replaces a repeated condition', () => {
     let encounter = addCondition(fight(), w1, 'grappled', { kind: 'until-removed' }, 'a')
     encounter = addCondition(encounter, w1, 'grappled', { kind: 'end-of-turn', of: w2 }, 'b')

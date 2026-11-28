@@ -47,7 +47,13 @@ export function useDurationDraft({
   const choice = (): DurationChoice => {
     if (kind === 'end-of-turn' || kind === 'start-of-turn') return { kind, of }
     if (kind === 'rounds') return { kind, rounds, of }
-    if (kind === 'save-ends') return { kind, dc, ability }
+    if (kind === 'save-ends')
+      return {
+        kind,
+        dc,
+        ability,
+        ...(initial?.kind === 'save-ends' && initial.limit ? { limit: initial.limit } : {}),
+      }
     return { kind }
   }
   const control = cn(
