@@ -8,6 +8,7 @@ export default createScene({
     '/assets/scenes/light-walks-auren-through-fajanet.png',
     '/assets/scenes/light-walks-auren-through-fajanet-night.png',
   ],
+  handouts: ['still_alive'],
   alternateLocations: [
     refs.locations.rare_animal_dealer_s_premises,
     refs.locations.fajanet_guildhall,

@@ -25,6 +25,7 @@ import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as ItemsIndexRouteImport } from './routes/items/index'
 import { Route as LettersBookOfGruumshRouteImport } from './routes/letters/book-of-gruumsh'
 import { Route as LettersJimRouteImport } from './routes/letters/jim'
+import { Route as LettersStillAliveRouteImport } from './routes/letters/still-alive'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibraryLicensesRouteImport } from './routes/library/licenses'
 import { Route as LocationsIndexRouteImport } from './routes/locations/index'
@@ -143,6 +144,11 @@ const LettersBookOfGruumshRoute = LettersBookOfGruumshRouteImport.update({
 const LettersJimRoute = LettersJimRouteImport.update({
   id: '/letters/jim',
   path: '/letters/jim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LettersStillAliveRoute = LettersStillAliveRouteImport.update({
+  id: '/letters/still-alive',
+  path: '/letters/still-alive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryIndexRoute = LibraryIndexRouteImport.update({
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
+  '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
@@ -408,6 +415,7 @@ export interface FileRoutesByTo {
   '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
+  '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
@@ -466,6 +474,7 @@ export interface FileRoutesById {
   '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
+  '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
@@ -525,6 +534,7 @@ export interface FileRouteTypes {
     | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
+    | '/letters/still-alive'
     | '/library/licenses'
     | '/locations/list'
     | '/locations/map'
@@ -581,6 +591,7 @@ export interface FileRouteTypes {
     | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
+    | '/letters/still-alive'
     | '/library/licenses'
     | '/locations/list'
     | '/locations/map'
@@ -638,6 +649,7 @@ export interface FileRouteTypes {
     | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
+    | '/letters/still-alive'
     | '/library/licenses'
     | '/locations/list'
     | '/locations/map'
@@ -695,6 +707,7 @@ export interface RootRouteChildren {
   QuestionsRoute: typeof QuestionsRoute
   LettersBookOfGruumshRoute: typeof LettersBookOfGruumshRoute
   LettersJimRoute: typeof LettersJimRoute
+  LettersStillAliveRoute: typeof LettersStillAliveRoute
   LibraryLicensesRoute: typeof LibraryLicensesRoute
   LocationsListRoute: typeof LocationsListRoute
   LocationsMapRoute: typeof LocationsMapRoute
@@ -842,6 +855,13 @@ declare module '@tanstack/react-router' {
       path: '/letters/jim'
       fullPath: '/letters/jim'
       preLoaderRoute: typeof LettersJimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letters/still-alive': {
+      id: '/letters/still-alive'
+      path: '/letters/still-alive'
+      fullPath: '/letters/still-alive'
+      preLoaderRoute: typeof LettersStillAliveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library/': {
@@ -1165,6 +1185,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuestionsRoute: QuestionsRoute,
   LettersBookOfGruumshRoute: LettersBookOfGruumshRoute,
   LettersJimRoute: LettersJimRoute,
+  LettersStillAliveRoute: LettersStillAliveRoute,
   LibraryLicensesRoute: LibraryLicensesRoute,
   LocationsListRoute: LocationsListRoute,
   LocationsMapRoute: LocationsMapRoute,
