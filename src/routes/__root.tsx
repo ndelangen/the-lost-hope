@@ -31,6 +31,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      // The campaign archive is private: keep every page out of search engines.
+      { name: 'robots', content: 'noindex, nofollow' },
     ],
     links: [{ rel: 'icon', href: '/favicon.ico' }],
   }),

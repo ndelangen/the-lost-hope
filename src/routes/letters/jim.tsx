@@ -6,10 +6,7 @@ import { useJimsLetterWords, useUnsealedLetter } from '#/components/handout/use-
 
 export const Route = createFileRoute('/letters/jim')({
   head: () => ({
-    meta: [
-      { title: 'A letter from Jim | The Lost Hope' },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: 'A letter from Jim | The Lost Hope' }],
   }),
   component: JimsLetterPage,
 })
