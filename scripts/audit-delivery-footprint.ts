@@ -11,6 +11,7 @@ import { GENERATED_RESPONSIVE_IMAGES } from '../src/generated/responsive-images'
 import { PRERENDERED_PUBLIC_PAGE_DESCRIPTORS } from '../src/lib/public-page-descriptors'
 import { RESPONSIVE_IMAGE_SOURCES } from './image-sources'
 import { jpegFrame } from './jpeg'
+import { MEDIA_ORIGIN } from './media/originals.ts'
 /* oxlint-disable no-await-in-loop -- the audit reports the precise route or asset that fails */
 
 const NETLIFY_FILES_PER_DIRECTORY = 54_000
@@ -111,8 +112,18 @@ async function auditGeneratedImages(): Promise<void> {
     assert(image.candidates[0]?.width === 32, `${logicalSource} does not start with a 32 px source`)
 
     for (const candidate of image.candidates) {
+      // Synced images are served from R2: media:sync encoded them and media:gate checks each file.
+      if (!candidate.src.startsWith('/')) {
+        assert(
+          candidate.src.startsWith(`${MEDIA_ORIGIN}/derived/`),
+          `${candidate.src} is not served from the media origin`,
+        )
+        continue
+      }
       const path = join(OUTPUT_DIRECTORY, candidate.src)
       expectedFiles.add(basename(path))
+      // An unsynced image keeps its size list beside its files.
+      expectedFiles.add(`${basename(path).split('.')[0]}.json`)
       const bytes = await readFile(path)
       const frame = jpegFrame(bytes)
       assert(frame.progressive, `${candidate.src} is baseline JPEG`)
@@ -124,15 +135,16 @@ async function auditGeneratedImages(): Promise<void> {
     }
   }
 
-  const outputFiles = new Set(await readdir(join(ASSET_DIRECTORY, 'generated-images')))
+  const localDirectory = join(ASSET_DIRECTORY, 'generated-images')
+  const outputFiles = new Set(existsSync(localDirectory) ? await readdir(localDirectory) : [])
   // Netlify refuses a deploy with more than 54,000 files in one directory; fail here first.
   assert(
     outputFiles.size < NETLIFY_FILES_PER_DIRECTORY,
     `generated-images holds ${outputFiles.size} files; Netlify allows at most ${NETLIFY_FILES_PER_DIRECTORY} per directory`,
   )
   assert(
-    outputFiles.size === expectedFiles.size &&
-      [...outputFiles].every((file) => expectedFiles.has(file)),
+    [...outputFiles].every((file) => expectedFiles.has(file)) &&
+      [...expectedFiles].every((file) => file.endsWith('.json') || outputFiles.has(file)),
     'Published responsive image candidates do not match the generated manifest',
   )
   for (const source of RESPONSIVE_IMAGE_SOURCES) {
@@ -183,7 +195,11 @@ async function auditHtmlAndReport(): Promise<void> {
     )
     for (const image of document.querySelectorAll<HTMLImageElement>('img')) {
       const source = image.getAttribute('src') ?? ''
-      if (!source.includes('/assets/generated-images/')) continue
+      if (
+        !source.includes('/assets/generated-images/') &&
+        !source.startsWith(`${MEDIA_ORIGIN}/derived/`)
+      )
+        continue
       const sourceSet = image.getAttribute('srcset')
       const sizes = image.getAttribute('sizes')
       assert(sourceSet, `${route} responsive image lacks srcset`)

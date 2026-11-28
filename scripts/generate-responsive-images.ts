@@ -1,33 +1,39 @@
-import { createHash } from 'node:crypto'
-import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
-import { availableParallelism } from 'node:os'
+/**
+ * Writes the responsive-image manifests pages read. A registered image whose resized JPEGs are
+ * listed in `assets/images.derived.json` points at R2 and needs no local work at all. One that is
+ * not synced yet (new art from a cloud session, or an edit not run through `media:sync`) is encoded
+ * here into `public/assets/generated-images` so dev still shows it; `media:gate` fails until the
+ * Mac syncs it. Also renders the opaque app icons, which stay in git.
+ */
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
 import pngToIco from 'png-to-ico'
-import sharp, { type Metadata } from 'sharp'
-/* oxlint-disable no-await-in-loop -- one worker per core keeps peak memory bounded */
+import sharp from 'sharp'
 
 import {
   APP_ICON_BACKGROUND,
   RESPONSIVE_IMAGE_ENCODING,
   RESPONSIVE_IMAGE_SOURCES,
-  RESPONSIVE_IMAGE_WIDTHS,
 } from './image-sources'
-import { requireOriginals } from './media/originals.ts'
+import {
+  type DerivedEntry,
+  derivedDigest,
+  derivedUrl,
+  encodeDerivatives,
+  entryFor,
+  readDerived,
+} from './media/derived.ts'
+import { LOCK_PATH, pullOriginals, readLock, sha256 } from './media/originals.ts'
 
 const ROOT = process.cwd()
-const OUTPUT_DIRECTORY = join(ROOT, 'public/assets/generated-images')
-const CACHE_FILE = join(ROOT, 'node_modules/.cache/responsive-images.json')
+const LOCAL_DIRECTORY = join(ROOT, 'public/assets/generated-images')
+const LOCAL_PREFIX = '/assets/generated-images'
 const GENERATED_MODULE = join(ROOT, 'src/generated/responsive-images.ts')
 const LIBRARY_MODULE = join(ROOT, 'src/generated/library-responsive-images.ts')
-const PIPELINE_VERSION = 'responsive-jpeg-v2|sharp@0.35.3|accurate-shrink'
 
-type Candidate = {
-  src: string
-  width: number
-  height: number
-  bytes: number
-}
+type ImageSource = (typeof RESPONSIVE_IMAGE_SOURCES)[number]
 
 type GeneratedImage = {
   width: number
@@ -35,160 +41,93 @@ type GeneratedImage = {
   quality: number
   progressive: true
   chromaSubsampling: '4:2:0'
-  candidates: Candidate[]
+  candidates: { src: string; width: number; height: number; bytes: number }[]
 }
 
-function orientedDimensions(metadata: Metadata): { width: number; height: number } {
-  if (!metadata.width || !metadata.height) throw new Error('Responsive image has no dimensions')
-  return metadata.orientation && metadata.orientation >= 5
-    ? { width: metadata.height, height: metadata.width }
-    : { width: metadata.width, height: metadata.height }
-}
+const manifestEntry = (entry: DerivedEntry, src: (width: number) => string): GeneratedImage => ({
+  width: entry.width,
+  height: entry.height,
+  ...RESPONSIVE_IMAGE_ENCODING,
+  candidates: entry.candidates.map((candidate) => ({ src: src(candidate.width), ...candidate })),
+})
 
-function candidateWidths(
-  sourceWidth: number,
-  requested: readonly number[],
-  maxWidth?: number,
-): number[] {
-  const maximumWidth = maxWidth ?? requested.at(-1) ?? sourceWidth
-  const cappedWidth = Math.min(sourceWidth, maximumWidth)
-  return [...requested.filter((width) => width < cappedWidth), cappedWidth]
-}
+const localFile = (digest: string, width: number) => `${digest}.w${width}.jpg`
 
-/** Candidates from the previous run, keyed by source digest, so unchanged sources are reused. */
-async function readCache(): Promise<Record<string, Candidate[]>> {
-  try {
-    return JSON.parse(await readFile(CACHE_FILE, 'utf8')) as Record<string, Candidate[]>
-  } catch {
-    return {}
-  }
-}
-
-async function allExist(candidates: readonly Candidate[]): Promise<boolean> {
-  const present = await Promise.all(
-    candidates.map((candidate) =>
-      stat(join(ROOT, 'public', candidate.src)).then(
-        (file) => file.size === candidate.bytes,
-        () => false,
+/** Encodes an image R2 does not have yet, reusing the files of an earlier run for the same bytes. */
+async function encodeLocally(source: ImageSource, kept: Set<string>): Promise<GeneratedImage> {
+  const bytes = await readFile(join(ROOT, source.repositoryPath))
+  const digest = derivedDigest(source, sha256(bytes))
+  const index = join(LOCAL_DIRECTORY, `${digest}.json`)
+  let entry: DerivedEntry
+  if (existsSync(index)) {
+    entry = JSON.parse(await readFile(index, 'utf8')) as DerivedEntry
+  } else {
+    const set = await encodeDerivatives(source, bytes)
+    await Promise.all(
+      set.files.map((file) =>
+        writeFile(join(LOCAL_DIRECTORY, localFile(digest, file.width)), file.data),
       ),
-    ),
-  )
-  return candidates.length > 0 && present.every(Boolean)
-}
-
-type ImageSource = (typeof RESPONSIVE_IMAGE_SOURCES)[number]
-
-type EncodedSource = { cacheKey: string; image: GeneratedImage }
-
-/** Encodes one source's candidates, reusing the previous run's files when the source is unchanged. */
-async function encodeSource(
-  source: ImageSource,
-  previous: Record<string, Candidate[]>,
-): Promise<EncodedSource> {
-  const sourceBytes = await readFile(join(ROOT, source.repositoryPath))
-  const dimensions = orientedDimensions(await sharp(sourceBytes).metadata())
-  if (source.role === 'avatar' && dimensions.width !== dimensions.height) {
-    throw new Error(
-      `Avatar source must be square: ${source.repositoryPath} (${dimensions.width}x${dimensions.height})`,
     )
+    entry = entryFor(digest, set)
+    await writeFile(index, JSON.stringify(entry))
   }
-  const digest = createHash('sha256')
-    .update(sourceBytes)
-    .update(PIPELINE_VERSION)
-    .update(JSON.stringify(RESPONSIVE_IMAGE_ENCODING))
-    .digest('hex')
-    .slice(0, 16)
-  const requested = source.widths ?? RESPONSIVE_IMAGE_WIDTHS
-  const widths = candidateWidths(dimensions.width, requested, source.maxWidth)
-  const baseCacheKey = `${source.id}.${digest}.${requested.join(',')}`
-  const cacheKey = source.maxWidth ? `${baseCacheKey}.${source.maxWidth}` : baseCacheKey
-  const previousCandidates = previous[cacheKey] ?? previous[baseCacheKey]
-  const cached = previousCandidates?.filter(({ width }) => widths.includes(width))
-  if (cached?.length === widths.length && (await allExist(cached))) {
-    return { cacheKey, image: { ...dimensions, ...RESPONSIVE_IMAGE_ENCODING, candidates: cached } }
-  }
-
-  const candidates: Candidate[] = []
-  for (const width of widths) {
-    const output = await sharp(sourceBytes)
-      .rotate()
-      // JPEG shrink-on-load can round a dimension before the final resize.
-      .resize({ width, withoutEnlargement: true, fastShrinkOnLoad: false })
-      .flatten({ background: APP_ICON_BACKGROUND })
-      .jpeg({
-        quality: RESPONSIVE_IMAGE_ENCODING.quality,
-        progressive: RESPONSIVE_IMAGE_ENCODING.progressive,
-        chromaSubsampling: RESPONSIVE_IMAGE_ENCODING.chromaSubsampling,
-      })
-      .toBuffer({ resolveWithObject: true })
-    const fileName = `${source.id}.${digest}.w${output.info.width}.jpg`
-    await writeFile(join(OUTPUT_DIRECTORY, fileName), output.data)
-    candidates.push({
-      src: `/assets/generated-images/${fileName}`,
-      width: output.info.width,
-      height: output.info.height,
-      bytes: output.data.byteLength,
-    })
-  }
-  return { cacheKey, image: { ...dimensions, ...RESPONSIVE_IMAGE_ENCODING, candidates } }
-}
-
-/** Encodes sources on one worker per CPU core; results keep the source order. */
-async function encodeSources(previous: Record<string, Candidate[]>): Promise<EncodedSource[]> {
-  const results: EncodedSource[] = Array.from({ length: RESPONSIVE_IMAGE_SOURCES.length })
-  let next = 0
-  const worker = async (): Promise<void> => {
-    while (next < RESPONSIVE_IMAGE_SOURCES.length) {
-      const index = next++
-      results[index] = await encodeSource(RESPONSIVE_IMAGE_SOURCES[index], previous)
-    }
-  }
-  await Promise.all(Array.from({ length: availableParallelism() }, worker))
-  return results
+  kept.add(`${digest}.json`)
+  for (const candidate of entry.candidates) kept.add(localFile(digest, candidate.width))
+  return manifestEntry(entry, (width) => `${LOCAL_PREFIX}/${localFile(digest, width)}`)
 }
 
 async function generateContentImages(): Promise<Record<string, GeneratedImage>> {
-  await mkdir(OUTPUT_DIRECTORY, { recursive: true })
-  const encoded = await encodeSources(await readCache())
-  const cache: Record<string, Candidate[]> = {}
+  const [lock, derived] = await Promise.all([readLock(), readDerived()])
   const generated: Record<string, GeneratedImage> = {}
-  for (const [index, { cacheKey, image }] of encoded.entries()) {
-    cache[cacheKey] = image.candidates
-    generated[RESPONSIVE_IMAGE_SOURCES[index].logicalSource] = image
+  const unsynced: ImageSource[] = []
+  for (const source of RESPONSIVE_IMAGE_SOURCES) {
+    const original = lock[source.repositoryPath]
+    const entry = derived[source.logicalSource]
+    if (original && entry?.digest === derivedDigest(source, original.sha256)) {
+      generated[source.logicalSource] = manifestEntry(entry, (width) =>
+        derivedUrl(entry.digest, width),
+      )
+    } else unsynced.push(source)
   }
 
-  // Remove derivatives of sources that changed or were removed.
-  const current = new Set(
-    Object.values(cache).flatMap((candidates) =>
-      candidates.map((candidate) => candidate.src.split('/').at(-1)),
-    ),
-  )
-  for (const file of await readdir(OUTPUT_DIRECTORY)) {
-    if (!current.has(file)) await rm(join(OUTPUT_DIRECTORY, file), { force: true })
+  // Only unsynced art needs its original on disk; a locked one is fetched from R2 if missing.
+  const kept = new Set<string>()
+  if (unsynced.length > 0) {
+    await mkdir(LOCAL_DIRECTORY, { recursive: true })
+    const locked = unsynced.map((source) => source.repositoryPath).filter((path) => lock[path])
+    if (locked.length > 0) await pullOriginals(locked)
+    const missing = unsynced.filter((source) => !existsSync(join(ROOT, source.repositoryPath)))
+    if (missing.length > 0) {
+      throw new Error(
+        `These registered images have no resized copies in R2 and no original on disk:\n${missing.map((source) => `  ${source.repositoryPath}`).join('\n')}`,
+      )
+    }
+    for (const source of unsynced) {
+      // oxlint-disable-next-line no-await-in-loop -- a handful of unsynced images at a time
+      generated[source.logicalSource] = await encodeLocally(source, kept)
+    }
+    console.warn(
+      `${unsynced.length} images are not synced to R2 and were resized locally; run \`bun run media:sync\` on the Mac:\n${unsynced.map((source) => `  ${source.repositoryPath}`).join('\n')}`,
+    )
   }
-  await mkdir(dirname(CACHE_FILE), { recursive: true })
-  await writeFile(CACHE_FILE, JSON.stringify(cache))
+  if (existsSync(LOCAL_DIRECTORY)) {
+    for (const file of await readdir(LOCAL_DIRECTORY)) {
+      // oxlint-disable-next-line no-await-in-loop -- removing leftovers, usually none
+      if (!kept.has(file)) await rm(join(LOCAL_DIRECTORY, file), { force: true })
+    }
+  }
   return generated
 }
 
 async function generateOpaqueAppIcons(): Promise<void> {
   const source = await readFile(join(ROOT, 'assets/images/app/logo512.png'))
-  const logo192 = await sharp(source)
-    .resize(192, 192)
-    .flatten({ background: APP_ICON_BACKGROUND })
-    .png({ compressionLevel: 9 })
-    .toBuffer()
-  const logo512 = await sharp(source)
-    .resize(512, 512)
-    .flatten({ background: APP_ICON_BACKGROUND })
-    .png({ compressionLevel: 9 })
-    .toBuffer()
-  const faviconPng = await sharp(source)
-    .resize(256, 256)
-    .flatten({ background: APP_ICON_BACKGROUND })
-    .png({ compressionLevel: 9 })
-    .toBuffer()
-
+  const icon = (size: number) =>
+    sharp(source)
+      .resize(size, size)
+      .flatten({ background: APP_ICON_BACKGROUND })
+      .png({ compressionLevel: 9 })
+      .toBuffer()
+  const [logo192, logo512, faviconPng] = await Promise.all([icon(192), icon(512), icon(256)])
   await Promise.all([
     writeFile(join(ROOT, 'public/logo192.png'), logo192),
     writeFile(join(ROOT, 'public/logo512.png'), logo512),
@@ -198,7 +137,6 @@ async function generateOpaqueAppIcons(): Promise<void> {
 
 async function generate(): Promise<void> {
   const startedAt = performance.now()
-  await requireOriginals()
   const generated = await generateContentImages()
   await generateOpaqueAppIcons()
   await mkdir(dirname(GENERATED_MODULE), { recursive: true })
@@ -221,21 +159,8 @@ async function generate(): Promise<void> {
         `export const GENERATED_LIBRARY_RESPONSIVE_IMAGES = ${JSON.stringify(library, null, 2)} as const\n`,
     ),
   ])
-
-  const outputFiles = await readdir(OUTPUT_DIRECTORY)
-  const sourceBytes = (
-    await Promise.all(
-      RESPONSIVE_IMAGE_SOURCES.map(
-        async ({ repositoryPath }) => (await stat(join(ROOT, repositoryPath))).size,
-      ),
-    )
-  ).reduce((sum, bytes) => sum + bytes, 0)
-  const smallestCandidateBytes = Object.values(generated).reduce(
-    (sum, image) => sum + (image.candidates[0]?.bytes ?? 0),
-    0,
-  )
   console.log(
-    `Generated ${outputFiles.length} progressive JPEGs for ${RESPONSIVE_IMAGE_SOURCES.length} sources in ${Math.round(performance.now() - startedAt)} ms (${sourceBytes} source bytes; ${smallestCandidateBytes} bytes across smallest candidates)`,
+    `Responsive images for ${Object.keys(generated).length} sources (from ${LOCK_PATH} and the resized list) in ${Math.round(performance.now() - startedAt)} ms`,
   )
 }
 
