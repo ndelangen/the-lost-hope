@@ -24,7 +24,9 @@ export default createNPC({
     [
       'A free agent: neutral chaos embodied. He turns up at random in time and space, and is not always sure himself where or when he is. He belongs to no side.',
     ],
-    ['Whether he has an agenda of his own is not decided yet.'],
+    [
+      'He has no plan for the world. He likes people who play with him, and he helps them along with warnings and hints. That is why he warned the party off the third dungeon on their second day, and why he keeps hinting at Jim’s future.',
+    ],
   ],
   background: [
     ['How to play him (DM steering):'],
@@ -40,7 +42,7 @@ export default createNPC({
       'He never says how he knows things. Answer a question about it with a question of his own, or with a slip into the wrong tense.',
     ],
     [
-      'At most one hint per meeting, and keep it ambiguous. What he says may come from a timeline that never happens here, so nothing he says is a promise. Until his agenda is decided, play his hints as a fan calling out to the stage, not as a plan.',
+      'At most one hint per meeting, and keep it ambiguous. What he says may come from a timeline that never happens here, so nothing he says is a promise. His hints are meant to help the people who play with him, not to steer the world.',
     ],
     [
       'Use him sparingly, and never in the same place twice in a row. Chance brings him, not the plot. ',
