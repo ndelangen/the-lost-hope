@@ -74,6 +74,17 @@ export default createArc({
           ' there? Do not answer it. Let the two players find out together.',
         ],
       ],
+      notes: [
+        [
+          'Open, to circle back to: was ',
+          refs.pcs.auren,
+          ', when he was still only a war machine, responsible for destroying ',
+          refs.locations.greenhollow,
+          '? And does ',
+          refs.pcs.swift_starblade,
+          ' even care at this point?',
+        ],
+      ],
     },
     {
       name: 'The master’s remnants',
@@ -104,6 +115,7 @@ export default createArc({
           ', an elf, free a dwarven war machine, and where is she now?',
         ],
       ],
+      notes: [['The DM would like the party to meet her during this campaign.']],
       npcs: [refs.npcs.aeliana],
     },
     {
@@ -146,6 +158,11 @@ export default createArc({
           'Becoming more human again is an arc to offer the player, who may refuse it. Refusing brings conflict with ',
           refs.npcs.light_13th_marshal,
           '. The first thing that has to go is the perfect memory.',
+        ],
+      ],
+      notes: [
+        [
+          'Not worked out yet: if the player takes up the arc of becoming more human, the DM wants pointers on how to make that happen.',
         ],
       ],
       npcs: [refs.npcs.magister_orrin_valdrek],
