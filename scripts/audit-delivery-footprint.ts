@@ -13,6 +13,8 @@ import { RESPONSIVE_IMAGE_SOURCES } from './image-sources'
 import { jpegFrame } from './jpeg'
 /* oxlint-disable no-await-in-loop -- the audit reports the precise route or asset that fails */
 
+const NETLIFY_FILES_PER_DIRECTORY = 54_000
+
 const ROOT = process.cwd()
 const OUTPUT_DIRECTORY = join(ROOT, 'dist/client')
 const ASSET_DIRECTORY = join(OUTPUT_DIRECTORY, 'assets')
@@ -123,6 +125,11 @@ async function auditGeneratedImages(): Promise<void> {
   }
 
   const outputFiles = new Set(await readdir(join(ASSET_DIRECTORY, 'generated-images')))
+  // Netlify refuses a deploy with more than 54,000 files in one directory; fail here first.
+  assert(
+    outputFiles.size < NETLIFY_FILES_PER_DIRECTORY,
+    `generated-images holds ${outputFiles.size} files; Netlify allows at most ${NETLIFY_FILES_PER_DIRECTORY} per directory`,
+  )
   assert(
     outputFiles.size === expectedFiles.size &&
       [...outputFiles].every((file) => expectedFiles.has(file)),

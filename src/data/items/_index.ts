@@ -5,6 +5,7 @@ import bulls_on_parade from './bulls-on-parade.ts'
 import butterflies_and_hurricanes from './butterflies-and-hurricanes.ts'
 import cassian_s_replacement_bag_of_holding from './cassian-s-replacement-bag-of-holding.ts'
 import cassian_s_treasure_chest from './cassian-s-treasure-chest.ts'
+import caves_of_steel_subship from './caves-of-steel-subship.ts'
 import cloak_of_protection from './cloak-of-protection.ts'
 import creeping_death from './creeping-death.ts'
 import cursed_shadow_sword from './cursed-shadow-sword.ts'
@@ -25,6 +26,7 @@ import heaven_and_hell from './heaven-and-hell.ts'
 import jaded_amulet from './jaded-amulet.ts'
 import jim_s_kenku_suit from './jim-s-kenku-suit.ts'
 import kill_em_all from './kill-em-all.ts'
+import letter_from_the_father from './letter-from-the-father.ts'
 import lights_unidentified_drops from './lights-unidentified-drops.ts'
 import little_purple from './little-purple.ts'
 import long_rest_in_a_bottle from './long-rest-in-a-bottle.ts'
@@ -42,6 +44,7 @@ import rainbow_in_the_dark from './rainbow-in-the-dark.ts'
 import raining_blood from './raining-blood.ts'
 import rare_dragon_scales from './rare-dragon-scales.ts'
 import ride_the_lightning from './ride-the-lightning.ts'
+import ring_of_hunger from './ring-of-hunger.ts'
 import ring_of_spell_storing from './ring-of-spell-storing.ts'
 import robertos_map_pages from './robertos-map-pages.ts'
 import screaming_for_vengeance from './screaming-for-vengeance.ts'
@@ -55,10 +58,10 @@ import steve_mace_of_returning from './steve-mace-of-returning.ts'
 import steve_the_interrogation_rock from './steve-the-interrogation-rock.ts'
 import swifts_silver_container from './swifts-silver-container.ts'
 import symphony_of_destruction from './symphony-of-destruction.ts'
+import the_hand_s_directive_on_jim from './the-hand-s-directive-on-jim.ts'
 import uprising from './uprising.ts'
 import wild_eyes from './wild-eyes.ts'
 import will_of_the_people from './will-of-the-people.ts'
-import wolfie_tracking_ring from './wolfie-tracking-ring.ts'
 
 export default {
   nimbus_casino_vip_card,
@@ -116,11 +119,14 @@ export default {
   purple_dragon_horn,
   rare_dragon_scales,
   robertos_map_pages,
+  letter_from_the_father,
+  the_hand_s_directive_on_jim,
   serpent_eclipse_trial_disk,
   shadow_sword,
   shadow_sword_sheath,
   steve_mace_of_returning,
   steve_the_interrogation_rock,
   swifts_silver_container,
-  wolfie_tracking_ring,
+  ring_of_hunger,
+  caves_of_steel_subship,
 }

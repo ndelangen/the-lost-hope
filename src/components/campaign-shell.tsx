@@ -19,6 +19,15 @@ import { useUiPreferences } from './campaign-shell/ui-preferences'
 const headerButtonClass =
   'border-border text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 size-9 shrink-0 items-center justify-center rounded-md border transition-colors focus-visible:ring-2 focus-visible:outline-none'
 
+/** Local dev only: the notice for a reload held back while the DM has unsaved work. */
+const DevReloadNotice = import.meta.env.DEV
+  ? lazy(() =>
+      import('#/components/dev-reload-notice').then((module) => ({
+        default: module.DevReloadNotice,
+      })),
+    )
+  : undefined
+
 /** The DM's player-screen picker is a table tool for local dev; the public site never ships it. */
 const PlayerScreenDock = import.meta.env.DEV
   ? lazy(() =>
@@ -31,8 +40,8 @@ const PlayerScreenDock = import.meta.env.DEV
 export function CampaignShell({ initialPreferences }: { initialPreferences: UiPreferences }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const hasNavigation = pathname !== '/_icons'
-  // The encounter takes the whole screen.
-  const focused = pathname.startsWith('/dm/encounter')
+  // The fight screen takes the whole screen.
+  const focused = pathname === '/dm/now'
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [{ dmMode, navigationCollapsed }, setPreference] = useUiPreferences(initialPreferences)
@@ -118,8 +127,13 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
   )
 
   // The player screen is a bare picture on the players' monitor.
-  // Full-window screens: the player screen, event replays and the novel reader.
-  if (pathname === '/display' || pathname === '/novel' || pathname.startsWith('/events/replay/'))
+  // Full-window screens: the player screen, event replays, the novel reader, and a player's play sheet.
+  if (
+    pathname === '/display' ||
+    pathname === '/novel' ||
+    pathname.startsWith('/events/replay/') ||
+    /^\/pcs\/detail\/[^/]+\/play$/.test(pathname)
+  )
     return <Outlet />
 
   return (
@@ -135,7 +149,15 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
         onDismissNavigation={closeDrawer}
       >
         <DmModeContext value={dmMode}>
-          <Outlet />
+          {/* Room below the page so its last lines can scroll clear of the player-screen dock. */}
+          <div className={PlayerScreenDock ? 'pb-24' : undefined}>
+            {DevReloadNotice ? (
+              <Suspense fallback={null}>
+                <DevReloadNotice />
+              </Suspense>
+            ) : null}
+            <Outlet />
+          </div>
         </DmModeContext>
         {PlayerScreenDock ? (
           <Suspense fallback={null}>

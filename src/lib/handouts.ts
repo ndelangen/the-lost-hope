@@ -10,6 +10,11 @@ export const HANDOUTS = {
     path: '/letters/book-of-gruumsh',
     image: '/assets/handouts/book-of-gruumsh-page-4.jpg',
   },
+  still_alive: {
+    name: '“Still Alive”, the bard’s song sheet',
+    kind: 'sheet',
+    path: '/letters/still-alive',
+  },
 } as const
 
 export type HandoutKey = keyof typeof HANDOUTS

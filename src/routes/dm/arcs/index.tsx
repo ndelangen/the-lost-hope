@@ -63,7 +63,7 @@ type Search = z.infer<typeof Search>
 export const Route = createFileRoute('/dm/arcs/')({
   validateSearch: Search,
   head: () => ({
-    meta: [{ title: 'Arcs | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Arcs | DM' }],
   }),
   component: ArcsIndex,
 })

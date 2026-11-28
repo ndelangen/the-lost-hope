@@ -4,6 +4,7 @@ import { create as createItem } from '#/definitions/item.ts'
 export default createItem({
   name: 'Demon-Possessed Flying Broom',
   icon: 'gi/GiMagicBroom',
+  category: 'Wondrous Item',
   currentOwner: refs.pcs.swift_starblade,
   carriedBy: null,
   craftedBy: null,
@@ -12,6 +13,20 @@ export default createItem({
       'A flying broom possessed by a demon. It survived the destruction of ',
       refs.pcs.swift_starblade,
       '’s carried magical items because it is an artifact, but it disappeared to an unknown location and may be recoverable.',
+    ],
+  ],
+  background: [
+    [
+      'It stands in the broom closet that the key inside ',
+      refs.items.swifts_silver_container,
+      ' opens. To get it back, ',
+      refs.pcs.swift_starblade,
+      ' has to lock someone into the closet in its place, and that person has to be innocent or the swap fails.',
+    ],
+    [
+      'The closet and the crossroads ritual from ',
+      refs.events.n2_e167,
+      ' are the same bargain with the demon, offered through two doors: it wants an innocent. The ritual takes the heart of one, the closet takes the whole person.',
     ],
   ],
 })

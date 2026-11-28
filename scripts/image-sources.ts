@@ -1212,6 +1212,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/locations/fajanet-guildhall-illustration.png',
   },
   {
+    id: 'location-illustration-fajanet',
+    role: 'illustration',
+    logicalSource: '/assets/locations/fajanet-illustration.png',
+    repositoryPath: 'assets/images/content/locations/fajanet-illustration.png',
+  },
+  {
     id: 'location-illustration-giggles-and-gadgets',
     role: 'illustration',
     logicalSource: '/assets/locations/giggles-and-gadgets-illustration.png',
@@ -1259,6 +1265,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     role: 'map',
     logicalSource: '/assets/maps/serpent-eclipse-maze.jpg',
     repositoryPath: 'assets/images/maps/serpent-eclipse-maze.png',
+  },
+  {
+    id: 'thornwall-maze',
+    role: 'map',
+    logicalSource: '/assets/maps/thornwall-maze.jpg',
+    repositoryPath: 'assets/images/maps/thornwall-maze.png',
   },
   {
     id: 'serpent-eclipse-three-door-chamber',
@@ -2914,6 +2926,132 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     logicalSource: '/assets/scenes/the-party-clears-ride-the-lightning-s-boarding-rooms.png',
     repositoryPath:
       'assets/images/content/scenes/the-party-clears-ride-the-lightning-s-boarding-rooms.png',
+  },
+  {
+    id: 'location-illustration-the-caves-of-steel',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-caves-of-steel-illustration.png',
+    repositoryPath: 'assets/images/content/locations/the-caves-of-steel-illustration.png',
+  },
+  {
+    id: 'location-illustration-the-grand-hall',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-grand-hall-illustration.png',
+    repositoryPath: 'assets/images/content/locations/the-grand-hall-illustration.png',
+  },
+  {
+    id: 'location-illustration-the-abyss',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-abyss-illustration.png',
+    repositoryPath: 'assets/images/content/locations/the-abyss-illustration.png',
+  },
+  {
+    id: 'location-illustration-the-marshal-s-waters',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-marshal-s-waters-illustration.png',
+    repositoryPath: 'assets/images/content/locations/the-marshal-s-waters-illustration.png',
+  },
+  {
+    id: 'scenes-a-fleet-on-an-empty-sea',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/a-fleet-on-an-empty-sea.png',
+    repositoryPath: 'assets/images/content/scenes/a-fleet-on-an-empty-sea.png',
+  },
+  {
+    id: 'scenes-a-fleet-on-an-empty-sea-subship',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/a-fleet-on-an-empty-sea-subship.png',
+    repositoryPath: 'assets/images/content/scenes/a-fleet-on-an-empty-sea-subship.png',
+  },
+  {
+    id: 'scenes-a-fleet-on-an-empty-sea-devan-on-stage',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/a-fleet-on-an-empty-sea-devan-on-stage.png',
+    repositoryPath: 'assets/images/content/scenes/a-fleet-on-an-empty-sea-devan-on-stage.png',
+  },
+  {
+    id: 'scenes-a-fleet-on-an-empty-sea-pearls',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/a-fleet-on-an-empty-sea-pearls.png',
+    repositoryPath: 'assets/images/content/scenes/a-fleet-on-an-empty-sea-pearls.png',
+  },
+  {
+    id: 'location-illustration-rustmoor',
+    role: 'illustration',
+    logicalSource: '/assets/locations/rustmoor-illustration.png',
+    repositoryPath: 'assets/images/content/locations/rustmoor-illustration.png',
+  },
+  {
+    id: 'location-illustration-rustmoor-guildhall',
+    role: 'illustration',
+    logicalSource: '/assets/locations/rustmoor-guildhall-illustration.png',
+    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-illustration.png',
+  },
+  {
+    id: 'location-illustration-the-old-battlefield',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-old-battlefield-illustration.png',
+    repositoryPath: 'assets/images/content/locations/the-old-battlefield-illustration.png',
+  },
+  {
+    id: 'scenes-hex-loses-patience',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/hex-loses-patience.png',
+    repositoryPath: 'assets/images/content/scenes/hex-loses-patience.png',
+  },
+  {
+    id: 'scenes-light-walks-auren-through-fajanet',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/light-walks-auren-through-fajanet.png',
+    repositoryPath: 'assets/images/content/scenes/light-walks-auren-through-fajanet.png',
+  },
+  {
+    id: 'scenes-light-walks-auren-through-fajanet-night',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/light-walks-auren-through-fajanet-night.png',
+    repositoryPath: 'assets/images/content/scenes/light-walks-auren-through-fajanet-night.png',
+  },
+  {
+    id: 'scenes-questions-for-light',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/questions-for-light.png',
+    repositoryPath: 'assets/images/content/scenes/questions-for-light.png',
+  },
+  {
+    id: 'scenes-onana-sends-the-party-on',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/onana-sends-the-party-on.png',
+    repositoryPath: 'assets/images/content/scenes/onana-sends-the-party-on.png',
+  },
+  {
+    id: 'scenes-crowy-brings-up-onana-s-letter',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/crowy-brings-up-onana-s-letter.png',
+    repositoryPath: 'assets/images/content/scenes/crowy-brings-up-onana-s-letter.png',
+  },
+  {
+    id: 'scenes-bob-returns-cassian-s-ring',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/bob-returns-cassian-s-ring.png',
+    repositoryPath: 'assets/images/content/scenes/bob-returns-cassian-s-ring.png',
+  },
+  {
+    id: 'scenes-swift-s-silver-container-opens',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/swift-s-silver-container-opens.png',
+    repositoryPath: 'assets/images/content/scenes/swift-s-silver-container-opens.png',
+  },
+  {
+    id: 'scenes-fix-s-last-delivery',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/fix-s-last-delivery.png',
+    repositoryPath: 'assets/images/content/scenes/fix-s-last-delivery.png',
+  },
+  {
+    id: 'scenes-the-bard-s-new-song',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/the-bard-s-new-song.png',
+    repositoryPath: 'assets/images/content/scenes/the-bard-s-new-song.png',
   },
 ]
 

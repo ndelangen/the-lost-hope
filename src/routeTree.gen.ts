@@ -17,13 +17,17 @@ import { Route as IntroRouteImport } from './routes/intro'
 import { Route as NovelRouteImport } from './routes/novel'
 import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as BeastsIndexRouteImport } from './routes/beasts/index'
+import { Route as CardsIndexRouteImport } from './routes/cards/index'
 import { Route as DmIndexRouteImport } from './routes/dm/index'
+import { Route as DmNowRouteImport } from './routes/dm/now'
 import { Route as EffectsIndexRouteImport } from './routes/effects/index'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as ItemsIndexRouteImport } from './routes/items/index'
 import { Route as LettersBookOfGruumshRouteImport } from './routes/letters/book-of-gruumsh'
 import { Route as LettersJimRouteImport } from './routes/letters/jim'
+import { Route as LettersStillAliveRouteImport } from './routes/letters/still-alive'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
+import { Route as LibraryLicensesRouteImport } from './routes/library/licenses'
 import { Route as LocationsIndexRouteImport } from './routes/locations/index'
 import { Route as LocationsListRouteImport } from './routes/locations/list'
 import { Route as LocationsMapRouteImport } from './routes/locations/map'
@@ -33,25 +37,33 @@ import { Route as PcsIndexRouteImport } from './routes/pcs/index'
 import { Route as QuestsIndexRouteImport } from './routes/quests/index'
 import { Route as SessionsIndexRouteImport } from './routes/sessions/index'
 import { Route as BeastsDetailSlugRouteImport } from './routes/beasts/detail.$slug'
+import { Route as CardsDetailSlugRouteImport } from './routes/cards/detail.$slug'
 import { Route as DmArcsIndexRouteImport } from './routes/dm/arcs/index'
 import { Route as DmArcsSlugRouteImport } from './routes/dm/arcs/$slug'
-import { Route as DmEncounterIndexRouteImport } from './routes/dm/encounter/index'
+import { Route as DmItemsSlugRouteImport } from './routes/dm/items/$slug'
+import { Route as DmLocationsSlugRouteImport } from './routes/dm/locations/$slug'
 import { Route as DmNpcsSlugRouteImport } from './routes/dm/npcs/$slug'
 import { Route as DmNpcsNewRouteImport } from './routes/dm/npcs/new'
 import { Route as DmScenesIndexRouteImport } from './routes/dm/scenes/index'
 import { Route as DmScenesSlugRouteImport } from './routes/dm/scenes/$slug'
+import { Route as DmToolsArtStylesRouteImport } from './routes/dm/tools/art-styles'
+import { Route as DmToolsDeckOfManyThingsRouteImport } from './routes/dm/tools/deck-of-many-things'
+import { Route as DmToolsFightSimsRouteImport } from './routes/dm/tools/fight-sims'
 import { Route as EffectsDetailSlugRouteImport } from './routes/effects/detail.$slug'
 import { Route as EventsDetailSlugRouteImport } from './routes/events/detail.$slug'
 import { Route as EventsReplaySlugRouteImport } from './routes/events/replay.$slug'
 import { Route as ItemsDetailSlugRouteImport } from './routes/items/detail.$slug'
 import { Route as LibraryTypeIndexRouteImport } from './routes/library/$type.index'
 import { Route as LibraryTypeSlugRouteImport } from './routes/library/$type.$slug'
+import { Route as LibrarySpellsIndexRouteImport } from './routes/library/spells.index'
+import { Route as LibrarySpellsKeyRouteImport } from './routes/library/spells.$key'
 import { Route as LocationsDetailSlugRouteImport } from './routes/locations/detail.$slug'
 import { Route as NpcsDetailSlugRouteImport } from './routes/npcs/detail.$slug'
 import { Route as OrganizationsDetailSlugRouteImport } from './routes/organizations/detail.$slug'
 import { Route as PcsDetailSlugRouteImport } from './routes/pcs/detail.$slug'
 import { Route as QuestsDetailSlugRouteImport } from './routes/quests/detail.$slug'
 import { Route as SessionsDetailSlugRouteImport } from './routes/sessions/detail.$slug'
+import { Route as PcsDetailSlugPlayRouteImport } from './routes/pcs/detail.$slug_.play'
 import { Route as PcsDetailJimConnectionsRouteImport } from './routes/pcs/detail.jim.connections'
 
 const IndexRoute = IndexRouteImport.update({
@@ -94,9 +106,19 @@ const BeastsIndexRoute = BeastsIndexRouteImport.update({
   path: '/beasts/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardsIndexRoute = CardsIndexRouteImport.update({
+  id: '/cards/',
+  path: '/cards/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DmIndexRoute = DmIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmNowRoute = DmNowRouteImport.update({
+  id: '/now',
+  path: '/now',
   getParentRoute: () => DmRouteRoute,
 } as any)
 const EffectsIndexRoute = EffectsIndexRouteImport.update({
@@ -124,9 +146,19 @@ const LettersJimRoute = LettersJimRouteImport.update({
   path: '/letters/jim',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LettersStillAliveRoute = LettersStillAliveRouteImport.update({
+  id: '/letters/still-alive',
+  path: '/letters/still-alive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryIndexRoute = LibraryIndexRouteImport.update({
   id: '/library/',
   path: '/library/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryLicensesRoute = LibraryLicensesRouteImport.update({
+  id: '/library/licenses',
+  path: '/library/licenses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
@@ -174,6 +206,11 @@ const BeastsDetailSlugRoute = BeastsDetailSlugRouteImport.update({
   path: '/beasts/detail/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardsDetailSlugRoute = CardsDetailSlugRouteImport.update({
+  id: '/cards/detail/$slug',
+  path: '/cards/detail/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DmArcsIndexRoute = DmArcsIndexRouteImport.update({
   id: '/arcs/',
   path: '/arcs/',
@@ -184,9 +221,14 @@ const DmArcsSlugRoute = DmArcsSlugRouteImport.update({
   path: '/arcs/$slug',
   getParentRoute: () => DmRouteRoute,
 } as any)
-const DmEncounterIndexRoute = DmEncounterIndexRouteImport.update({
-  id: '/encounter/',
-  path: '/encounter/',
+const DmItemsSlugRoute = DmItemsSlugRouteImport.update({
+  id: '/items/$slug',
+  path: '/items/$slug',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmLocationsSlugRoute = DmLocationsSlugRouteImport.update({
+  id: '/locations/$slug',
+  path: '/locations/$slug',
   getParentRoute: () => DmRouteRoute,
 } as any)
 const DmNpcsSlugRoute = DmNpcsSlugRouteImport.update({
@@ -207,6 +249,21 @@ const DmScenesIndexRoute = DmScenesIndexRouteImport.update({
 const DmScenesSlugRoute = DmScenesSlugRouteImport.update({
   id: '/scenes/$slug',
   path: '/scenes/$slug',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmToolsArtStylesRoute = DmToolsArtStylesRouteImport.update({
+  id: '/tools/art-styles',
+  path: '/tools/art-styles',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmToolsDeckOfManyThingsRoute = DmToolsDeckOfManyThingsRouteImport.update({
+  id: '/tools/deck-of-many-things',
+  path: '/tools/deck-of-many-things',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmToolsFightSimsRoute = DmToolsFightSimsRouteImport.update({
+  id: '/tools/fight-sims',
+  path: '/tools/fight-sims',
   getParentRoute: () => DmRouteRoute,
 } as any)
 const EffectsDetailSlugRoute = EffectsDetailSlugRouteImport.update({
@@ -239,6 +296,16 @@ const LibraryTypeSlugRoute = LibraryTypeSlugRouteImport.update({
   path: '/library/$type/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibrarySpellsIndexRoute = LibrarySpellsIndexRouteImport.update({
+  id: '/library/spells/',
+  path: '/library/spells/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibrarySpellsKeyRoute = LibrarySpellsKeyRouteImport.update({
+  id: '/library/spells/$key',
+  path: '/library/spells/$key',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationsDetailSlugRoute = LocationsDetailSlugRouteImport.update({
   id: '/locations/detail/$slug',
   path: '/locations/detail/$slug',
@@ -269,6 +336,11 @@ const SessionsDetailSlugRoute = SessionsDetailSlugRouteImport.update({
   path: '/sessions/detail/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PcsDetailSlugPlayRoute = PcsDetailSlugPlayRouteImport.update({
+  id: '/pcs/detail/$slug_/play',
+  path: '/pcs/detail/$slug/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PcsDetailJimConnectionsRoute = PcsDetailJimConnectionsRouteImport.update({
   id: '/pcs/detail/jim/connections',
   path: '/pcs/detail/jim/connections',
@@ -283,11 +355,15 @@ export interface FileRoutesByFullPath {
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
   '/questions': typeof QuestionsRoute
+  '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
+  '/letters/still-alive': typeof LettersStillAliveRoute
+  '/library/licenses': typeof LibraryLicensesRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
+  '/cards/': typeof CardsIndexRoute
   '/dm/': typeof DmIndexRoute
   '/effects/': typeof EffectsIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -300,15 +376,22 @@ export interface FileRoutesByFullPath {
   '/quests/': typeof QuestsIndexRoute
   '/sessions/': typeof SessionsIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
+  '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
+  '/dm/items/$slug': typeof DmItemsSlugRoute
+  '/dm/locations/$slug': typeof DmLocationsSlugRoute
   '/dm/npcs/$slug': typeof DmNpcsSlugRoute
   '/dm/npcs/new': typeof DmNpcsNewRoute
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
+  '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
+  '/dm/tools/deck-of-many-things': typeof DmToolsDeckOfManyThingsRoute
+  '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
   '/items/detail/$slug': typeof ItemsDetailSlugRoute
   '/library/$type/$slug': typeof LibraryTypeSlugRoute
+  '/library/spells/$key': typeof LibrarySpellsKeyRoute
   '/locations/detail/$slug': typeof LocationsDetailSlugRoute
   '/npcs/detail/$slug': typeof NpcsDetailSlugRoute
   '/organizations/detail/$slug': typeof OrganizationsDetailSlugRoute
@@ -316,9 +399,10 @@ export interface FileRoutesByFullPath {
   '/quests/detail/$slug': typeof QuestsDetailSlugRoute
   '/sessions/detail/$slug': typeof SessionsDetailSlugRoute
   '/dm/arcs/': typeof DmArcsIndexRoute
-  '/dm/encounter/': typeof DmEncounterIndexRoute
   '/dm/scenes/': typeof DmScenesIndexRoute
   '/library/$type/': typeof LibraryTypeIndexRoute
+  '/library/spells/': typeof LibrarySpellsIndexRoute
+  '/pcs/detail/$slug/play': typeof PcsDetailSlugPlayRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRoutesByTo {
@@ -328,11 +412,15 @@ export interface FileRoutesByTo {
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
   '/questions': typeof QuestionsRoute
+  '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
+  '/letters/still-alive': typeof LettersStillAliveRoute
+  '/library/licenses': typeof LibraryLicensesRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts': typeof BeastsIndexRoute
+  '/cards': typeof CardsIndexRoute
   '/dm': typeof DmIndexRoute
   '/effects': typeof EffectsIndexRoute
   '/events': typeof EventsIndexRoute
@@ -345,15 +433,22 @@ export interface FileRoutesByTo {
   '/quests': typeof QuestsIndexRoute
   '/sessions': typeof SessionsIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
+  '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
+  '/dm/items/$slug': typeof DmItemsSlugRoute
+  '/dm/locations/$slug': typeof DmLocationsSlugRoute
   '/dm/npcs/$slug': typeof DmNpcsSlugRoute
   '/dm/npcs/new': typeof DmNpcsNewRoute
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
+  '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
+  '/dm/tools/deck-of-many-things': typeof DmToolsDeckOfManyThingsRoute
+  '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
   '/items/detail/$slug': typeof ItemsDetailSlugRoute
   '/library/$type/$slug': typeof LibraryTypeSlugRoute
+  '/library/spells/$key': typeof LibrarySpellsKeyRoute
   '/locations/detail/$slug': typeof LocationsDetailSlugRoute
   '/npcs/detail/$slug': typeof NpcsDetailSlugRoute
   '/organizations/detail/$slug': typeof OrganizationsDetailSlugRoute
@@ -361,9 +456,10 @@ export interface FileRoutesByTo {
   '/quests/detail/$slug': typeof QuestsDetailSlugRoute
   '/sessions/detail/$slug': typeof SessionsDetailSlugRoute
   '/dm/arcs': typeof DmArcsIndexRoute
-  '/dm/encounter': typeof DmEncounterIndexRoute
   '/dm/scenes': typeof DmScenesIndexRoute
   '/library/$type': typeof LibraryTypeIndexRoute
+  '/library/spells': typeof LibrarySpellsIndexRoute
+  '/pcs/detail/$slug/play': typeof PcsDetailSlugPlayRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRoutesById {
@@ -375,11 +471,15 @@ export interface FileRoutesById {
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
   '/questions': typeof QuestionsRoute
+  '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
+  '/letters/still-alive': typeof LettersStillAliveRoute
+  '/library/licenses': typeof LibraryLicensesRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
+  '/cards/': typeof CardsIndexRoute
   '/dm/': typeof DmIndexRoute
   '/effects/': typeof EffectsIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -392,15 +492,22 @@ export interface FileRoutesById {
   '/quests/': typeof QuestsIndexRoute
   '/sessions/': typeof SessionsIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
+  '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
+  '/dm/items/$slug': typeof DmItemsSlugRoute
+  '/dm/locations/$slug': typeof DmLocationsSlugRoute
   '/dm/npcs/$slug': typeof DmNpcsSlugRoute
   '/dm/npcs/new': typeof DmNpcsNewRoute
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
+  '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
+  '/dm/tools/deck-of-many-things': typeof DmToolsDeckOfManyThingsRoute
+  '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
   '/items/detail/$slug': typeof ItemsDetailSlugRoute
   '/library/$type/$slug': typeof LibraryTypeSlugRoute
+  '/library/spells/$key': typeof LibrarySpellsKeyRoute
   '/locations/detail/$slug': typeof LocationsDetailSlugRoute
   '/npcs/detail/$slug': typeof NpcsDetailSlugRoute
   '/organizations/detail/$slug': typeof OrganizationsDetailSlugRoute
@@ -408,9 +515,10 @@ export interface FileRoutesById {
   '/quests/detail/$slug': typeof QuestsDetailSlugRoute
   '/sessions/detail/$slug': typeof SessionsDetailSlugRoute
   '/dm/arcs/': typeof DmArcsIndexRoute
-  '/dm/encounter/': typeof DmEncounterIndexRoute
   '/dm/scenes/': typeof DmScenesIndexRoute
   '/library/$type/': typeof LibraryTypeIndexRoute
+  '/library/spells/': typeof LibrarySpellsIndexRoute
+  '/pcs/detail/$slug_/play': typeof PcsDetailSlugPlayRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRouteTypes {
@@ -423,11 +531,15 @@ export interface FileRouteTypes {
     | '/intro'
     | '/novel'
     | '/questions'
+    | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
+    | '/letters/still-alive'
+    | '/library/licenses'
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
+    | '/cards/'
     | '/dm/'
     | '/effects/'
     | '/events/'
@@ -440,15 +552,22 @@ export interface FileRouteTypes {
     | '/quests/'
     | '/sessions/'
     | '/beasts/detail/$slug'
+    | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
+    | '/dm/items/$slug'
+    | '/dm/locations/$slug'
     | '/dm/npcs/$slug'
     | '/dm/npcs/new'
     | '/dm/scenes/$slug'
+    | '/dm/tools/art-styles'
+    | '/dm/tools/deck-of-many-things'
+    | '/dm/tools/fight-sims'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
     | '/items/detail/$slug'
     | '/library/$type/$slug'
+    | '/library/spells/$key'
     | '/locations/detail/$slug'
     | '/npcs/detail/$slug'
     | '/organizations/detail/$slug'
@@ -456,9 +575,10 @@ export interface FileRouteTypes {
     | '/quests/detail/$slug'
     | '/sessions/detail/$slug'
     | '/dm/arcs/'
-    | '/dm/encounter/'
     | '/dm/scenes/'
     | '/library/$type/'
+    | '/library/spells/'
+    | '/pcs/detail/$slug/play'
     | '/pcs/detail/jim/connections'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -468,11 +588,15 @@ export interface FileRouteTypes {
     | '/intro'
     | '/novel'
     | '/questions'
+    | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
+    | '/letters/still-alive'
+    | '/library/licenses'
     | '/locations/list'
     | '/locations/map'
     | '/beasts'
+    | '/cards'
     | '/dm'
     | '/effects'
     | '/events'
@@ -485,15 +609,22 @@ export interface FileRouteTypes {
     | '/quests'
     | '/sessions'
     | '/beasts/detail/$slug'
+    | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
+    | '/dm/items/$slug'
+    | '/dm/locations/$slug'
     | '/dm/npcs/$slug'
     | '/dm/npcs/new'
     | '/dm/scenes/$slug'
+    | '/dm/tools/art-styles'
+    | '/dm/tools/deck-of-many-things'
+    | '/dm/tools/fight-sims'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
     | '/items/detail/$slug'
     | '/library/$type/$slug'
+    | '/library/spells/$key'
     | '/locations/detail/$slug'
     | '/npcs/detail/$slug'
     | '/organizations/detail/$slug'
@@ -501,9 +632,10 @@ export interface FileRouteTypes {
     | '/quests/detail/$slug'
     | '/sessions/detail/$slug'
     | '/dm/arcs'
-    | '/dm/encounter'
     | '/dm/scenes'
     | '/library/$type'
+    | '/library/spells'
+    | '/pcs/detail/$slug/play'
     | '/pcs/detail/jim/connections'
   id:
     | '__root__'
@@ -514,11 +646,15 @@ export interface FileRouteTypes {
     | '/intro'
     | '/novel'
     | '/questions'
+    | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
+    | '/letters/still-alive'
+    | '/library/licenses'
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
+    | '/cards/'
     | '/dm/'
     | '/effects/'
     | '/events/'
@@ -531,15 +667,22 @@ export interface FileRouteTypes {
     | '/quests/'
     | '/sessions/'
     | '/beasts/detail/$slug'
+    | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
+    | '/dm/items/$slug'
+    | '/dm/locations/$slug'
     | '/dm/npcs/$slug'
     | '/dm/npcs/new'
     | '/dm/scenes/$slug'
+    | '/dm/tools/art-styles'
+    | '/dm/tools/deck-of-many-things'
+    | '/dm/tools/fight-sims'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
     | '/items/detail/$slug'
     | '/library/$type/$slug'
+    | '/library/spells/$key'
     | '/locations/detail/$slug'
     | '/npcs/detail/$slug'
     | '/organizations/detail/$slug'
@@ -547,9 +690,10 @@ export interface FileRouteTypes {
     | '/quests/detail/$slug'
     | '/sessions/detail/$slug'
     | '/dm/arcs/'
-    | '/dm/encounter/'
     | '/dm/scenes/'
     | '/library/$type/'
+    | '/library/spells/'
+    | '/pcs/detail/$slug_/play'
     | '/pcs/detail/jim/connections'
   fileRoutesById: FileRoutesById
 }
@@ -563,9 +707,12 @@ export interface RootRouteChildren {
   QuestionsRoute: typeof QuestionsRoute
   LettersBookOfGruumshRoute: typeof LettersBookOfGruumshRoute
   LettersJimRoute: typeof LettersJimRoute
+  LettersStillAliveRoute: typeof LettersStillAliveRoute
+  LibraryLicensesRoute: typeof LibraryLicensesRoute
   LocationsListRoute: typeof LocationsListRoute
   LocationsMapRoute: typeof LocationsMapRoute
   BeastsIndexRoute: typeof BeastsIndexRoute
+  CardsIndexRoute: typeof CardsIndexRoute
   EffectsIndexRoute: typeof EffectsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   ItemsIndexRoute: typeof ItemsIndexRoute
@@ -577,11 +724,13 @@ export interface RootRouteChildren {
   QuestsIndexRoute: typeof QuestsIndexRoute
   SessionsIndexRoute: typeof SessionsIndexRoute
   BeastsDetailSlugRoute: typeof BeastsDetailSlugRoute
+  CardsDetailSlugRoute: typeof CardsDetailSlugRoute
   EffectsDetailSlugRoute: typeof EffectsDetailSlugRoute
   EventsDetailSlugRoute: typeof EventsDetailSlugRoute
   EventsReplaySlugRoute: typeof EventsReplaySlugRoute
   ItemsDetailSlugRoute: typeof ItemsDetailSlugRoute
   LibraryTypeSlugRoute: typeof LibraryTypeSlugRoute
+  LibrarySpellsKeyRoute: typeof LibrarySpellsKeyRoute
   LocationsDetailSlugRoute: typeof LocationsDetailSlugRoute
   NpcsDetailSlugRoute: typeof NpcsDetailSlugRoute
   OrganizationsDetailSlugRoute: typeof OrganizationsDetailSlugRoute
@@ -589,6 +738,8 @@ export interface RootRouteChildren {
   QuestsDetailSlugRoute: typeof QuestsDetailSlugRoute
   SessionsDetailSlugRoute: typeof SessionsDetailSlugRoute
   LibraryTypeIndexRoute: typeof LibraryTypeIndexRoute
+  LibrarySpellsIndexRoute: typeof LibrarySpellsIndexRoute
+  PcsDetailSlugPlayRoute: typeof PcsDetailSlugPlayRoute
   PcsDetailJimConnectionsRoute: typeof PcsDetailJimConnectionsRoute
 }
 
@@ -650,11 +801,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeastsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cards/': {
+      id: '/cards/'
+      path: '/cards'
+      fullPath: '/cards/'
+      preLoaderRoute: typeof CardsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dm/': {
       id: '/dm/'
       path: '/'
       fullPath: '/dm/'
       preLoaderRoute: typeof DmIndexRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/now': {
+      id: '/dm/now'
+      path: '/now'
+      fullPath: '/dm/now'
+      preLoaderRoute: typeof DmNowRouteImport
       parentRoute: typeof DmRouteRoute
     }
     '/effects/': {
@@ -692,11 +857,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LettersJimRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/letters/still-alive': {
+      id: '/letters/still-alive'
+      path: '/letters/still-alive'
+      fullPath: '/letters/still-alive'
+      preLoaderRoute: typeof LettersStillAliveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library/': {
       id: '/library/'
       path: '/library'
       fullPath: '/library/'
       preLoaderRoute: typeof LibraryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/licenses': {
+      id: '/library/licenses'
+      path: '/library/licenses'
+      fullPath: '/library/licenses'
+      preLoaderRoute: typeof LibraryLicensesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -762,6 +941,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeastsDetailSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cards/detail/$slug': {
+      id: '/cards/detail/$slug'
+      path: '/cards/detail/$slug'
+      fullPath: '/cards/detail/$slug'
+      preLoaderRoute: typeof CardsDetailSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dm/arcs/': {
       id: '/dm/arcs/'
       path: '/arcs'
@@ -776,11 +962,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DmArcsSlugRouteImport
       parentRoute: typeof DmRouteRoute
     }
-    '/dm/encounter/': {
-      id: '/dm/encounter/'
-      path: '/encounter'
-      fullPath: '/dm/encounter/'
-      preLoaderRoute: typeof DmEncounterIndexRouteImport
+    '/dm/items/$slug': {
+      id: '/dm/items/$slug'
+      path: '/items/$slug'
+      fullPath: '/dm/items/$slug'
+      preLoaderRoute: typeof DmItemsSlugRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/locations/$slug': {
+      id: '/dm/locations/$slug'
+      path: '/locations/$slug'
+      fullPath: '/dm/locations/$slug'
+      preLoaderRoute: typeof DmLocationsSlugRouteImport
       parentRoute: typeof DmRouteRoute
     }
     '/dm/npcs/$slug': {
@@ -809,6 +1002,27 @@ declare module '@tanstack/react-router' {
       path: '/scenes/$slug'
       fullPath: '/dm/scenes/$slug'
       preLoaderRoute: typeof DmScenesSlugRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/tools/art-styles': {
+      id: '/dm/tools/art-styles'
+      path: '/tools/art-styles'
+      fullPath: '/dm/tools/art-styles'
+      preLoaderRoute: typeof DmToolsArtStylesRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/tools/deck-of-many-things': {
+      id: '/dm/tools/deck-of-many-things'
+      path: '/tools/deck-of-many-things'
+      fullPath: '/dm/tools/deck-of-many-things'
+      preLoaderRoute: typeof DmToolsDeckOfManyThingsRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/tools/fight-sims': {
+      id: '/dm/tools/fight-sims'
+      path: '/tools/fight-sims'
+      fullPath: '/dm/tools/fight-sims'
+      preLoaderRoute: typeof DmToolsFightSimsRouteImport
       parentRoute: typeof DmRouteRoute
     }
     '/effects/detail/$slug': {
@@ -853,6 +1067,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryTypeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library/spells/': {
+      id: '/library/spells/'
+      path: '/library/spells'
+      fullPath: '/library/spells/'
+      preLoaderRoute: typeof LibrarySpellsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/spells/$key': {
+      id: '/library/spells/$key'
+      path: '/library/spells/$key'
+      fullPath: '/library/spells/$key'
+      preLoaderRoute: typeof LibrarySpellsKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/locations/detail/$slug': {
       id: '/locations/detail/$slug'
       path: '/locations/detail/$slug'
@@ -895,6 +1123,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SessionsDetailSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pcs/detail/$slug_/play': {
+      id: '/pcs/detail/$slug_/play'
+      path: '/pcs/detail/$slug/play'
+      fullPath: '/pcs/detail/$slug/play'
+      preLoaderRoute: typeof PcsDetailSlugPlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pcs/detail/jim/connections': {
       id: '/pcs/detail/jim/connections'
       path: '/pcs/detail/jim/connections'
@@ -906,24 +1141,34 @@ declare module '@tanstack/react-router' {
 }
 
 interface DmRouteRouteChildren {
+  DmNowRoute: typeof DmNowRoute
   DmIndexRoute: typeof DmIndexRoute
   DmArcsSlugRoute: typeof DmArcsSlugRoute
+  DmItemsSlugRoute: typeof DmItemsSlugRoute
+  DmLocationsSlugRoute: typeof DmLocationsSlugRoute
   DmNpcsSlugRoute: typeof DmNpcsSlugRoute
   DmNpcsNewRoute: typeof DmNpcsNewRoute
   DmScenesSlugRoute: typeof DmScenesSlugRoute
+  DmToolsArtStylesRoute: typeof DmToolsArtStylesRoute
+  DmToolsDeckOfManyThingsRoute: typeof DmToolsDeckOfManyThingsRoute
+  DmToolsFightSimsRoute: typeof DmToolsFightSimsRoute
   DmArcsIndexRoute: typeof DmArcsIndexRoute
-  DmEncounterIndexRoute: typeof DmEncounterIndexRoute
   DmScenesIndexRoute: typeof DmScenesIndexRoute
 }
 
 const DmRouteRouteChildren: DmRouteRouteChildren = {
+  DmNowRoute: DmNowRoute,
   DmIndexRoute: DmIndexRoute,
   DmArcsSlugRoute: DmArcsSlugRoute,
+  DmItemsSlugRoute: DmItemsSlugRoute,
+  DmLocationsSlugRoute: DmLocationsSlugRoute,
   DmNpcsSlugRoute: DmNpcsSlugRoute,
   DmNpcsNewRoute: DmNpcsNewRoute,
   DmScenesSlugRoute: DmScenesSlugRoute,
+  DmToolsArtStylesRoute: DmToolsArtStylesRoute,
+  DmToolsDeckOfManyThingsRoute: DmToolsDeckOfManyThingsRoute,
+  DmToolsFightSimsRoute: DmToolsFightSimsRoute,
   DmArcsIndexRoute: DmArcsIndexRoute,
-  DmEncounterIndexRoute: DmEncounterIndexRoute,
   DmScenesIndexRoute: DmScenesIndexRoute,
 }
 
@@ -940,9 +1185,12 @@ const rootRouteChildren: RootRouteChildren = {
   QuestionsRoute: QuestionsRoute,
   LettersBookOfGruumshRoute: LettersBookOfGruumshRoute,
   LettersJimRoute: LettersJimRoute,
+  LettersStillAliveRoute: LettersStillAliveRoute,
+  LibraryLicensesRoute: LibraryLicensesRoute,
   LocationsListRoute: LocationsListRoute,
   LocationsMapRoute: LocationsMapRoute,
   BeastsIndexRoute: BeastsIndexRoute,
+  CardsIndexRoute: CardsIndexRoute,
   EffectsIndexRoute: EffectsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   ItemsIndexRoute: ItemsIndexRoute,
@@ -954,11 +1202,13 @@ const rootRouteChildren: RootRouteChildren = {
   QuestsIndexRoute: QuestsIndexRoute,
   SessionsIndexRoute: SessionsIndexRoute,
   BeastsDetailSlugRoute: BeastsDetailSlugRoute,
+  CardsDetailSlugRoute: CardsDetailSlugRoute,
   EffectsDetailSlugRoute: EffectsDetailSlugRoute,
   EventsDetailSlugRoute: EventsDetailSlugRoute,
   EventsReplaySlugRoute: EventsReplaySlugRoute,
   ItemsDetailSlugRoute: ItemsDetailSlugRoute,
   LibraryTypeSlugRoute: LibraryTypeSlugRoute,
+  LibrarySpellsKeyRoute: LibrarySpellsKeyRoute,
   LocationsDetailSlugRoute: LocationsDetailSlugRoute,
   NpcsDetailSlugRoute: NpcsDetailSlugRoute,
   OrganizationsDetailSlugRoute: OrganizationsDetailSlugRoute,
@@ -966,6 +1216,8 @@ const rootRouteChildren: RootRouteChildren = {
   QuestsDetailSlugRoute: QuestsDetailSlugRoute,
   SessionsDetailSlugRoute: SessionsDetailSlugRoute,
   LibraryTypeIndexRoute: LibraryTypeIndexRoute,
+  LibrarySpellsIndexRoute: LibrarySpellsIndexRoute,
+  PcsDetailSlugPlayRoute: PcsDetailSlugPlayRoute,
   PcsDetailJimConnectionsRoute: PcsDetailJimConnectionsRoute,
 }
 export const routeTree = rootRouteImport

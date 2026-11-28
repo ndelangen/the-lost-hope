@@ -20,7 +20,18 @@ export default createNPC({
     [
       'He fires the green beam from the flying fortress to capture ',
       refs.pcs.jim,
-      ' and holds him there. The damage it does is an accident of the power needed to take a ghost who carries a guild tattoo.',
+      ' and holds him there. The first beam failed because a ghost cannot be caught that way; the second, at far greater power, took him. The damage it does is an accident of the power needed to take a ghost who carries a guild tattoo. On the fortress he had ',
+      refs.pcs.jim,
+      ' turned back into physical form, and then cut out his tongue to rid him of the mark of ',
+      refs.npcs.light_13th_marshal,
+      '.',
+    ],
+    [
+      'He cares little about the world. What he cannot afford is for ',
+      refs.organizations.the_eyeless_hand,
+      ' to be seen as too great a threat to the world order. Enough witnesses clearly saw its symbol at ',
+      refs.events.n2_e066,
+      ', so that attack is trouble for him, and quite undesirable.',
     ],
   ],
   background: [
@@ -39,6 +50,13 @@ export default createNPC({
       '',
       refs.pcs.jim,
       ' was his ghostwriter: the storyteller who knew how to wrap a change in a dream or memory that a mind accepts as its own. That is why the order was to bring him back alive. Being raised from the dead is traumatic and might have altered Jim, and with him the gift.',
+    ],
+    [
+      'He keeps ',
+      refs.pcs.jim,
+      ' alive only for that unique skill. The moment ',
+      refs.pcs.jim,
+      ' can be replaced, he has him killed.',
     ],
     ['Everything below is working ideas from brainstorming. Not settled.'],
     [
@@ -120,6 +138,7 @@ export default createNPC({
           },
           '.',
         ],
+        effects: [],
       },
       {
         key: 'multiattack',
@@ -194,6 +213,7 @@ export default createNPC({
           refs.rules.invisible,
           ' until he attacks.',
         ],
+        effects: [],
       },
     ],
     source: {

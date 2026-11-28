@@ -96,6 +96,11 @@ Every question must include **what we already know** — many sit unanswered acr
   - _Context:_ Each PC was questioned individually. Jim truthfully identified himself, and Devan noticed that Jim was his real name, but Devan's and Swift's own answers remain unrecorded. William and Revin were also present; William later left, and Revin's player left the group.
   - _Session:_ 4 ([n2-e034](/events/zone-of-truth-each-pc-questioned))
 
+- **Who are the "other powers" trying to reach Jim?**
+  - _Context:_ [Letter from the Father](/items/detail/letter-from-the-father), the order that appeared on Roberto's map pages in Session 9 and that only Jim read, says "other powers, both mortal and otherwise" were attempting to reach Jim. Nothing recorded says who they are.
+  - _Why asking:_ It names rivals for Jim that the Father took seriously enough to escalate the hunt.
+  - _Session:_ 9
+
 - **Why did the angel burn Jim's letter of passage?**
   - _Context:_ Jim presented the letter from Light during his zone-of-truth questioning; the angel burned it without explaining why. The party suspects Light’s favor or feud with the dragons made it worthless or insulting. Another theory is that the letter belonged at the cliff and the party failed to use it correctly.
   - _Session:_ 4 ([n2-e034](/events/zone-of-truth-each-pc-questioned))
@@ -234,9 +239,20 @@ Every question must include **what we already know** — many sit unanswered acr
   - _Why asking:_ The inn’s response, any repair costs or other consequences, and the exact extent of the room damage may become relevant later.
   - _Session:_ 12 ([n2-e106](/events/detail/jim-s-lightning-curse-reveals-his-human-identity))
 
+- **Does the Fiddler have an agenda?**
+  - _Context:_ The DM settled on 2026-11-28 that [The Fiddler](/npcs/detail/the-fiddler) is a free agent, neutral chaos embodied, who turns up at random in time and space without always knowing where or when he is. His hints to Jim (calling him Jimmy boy, looking forward to his new suit, saying becoming the Father would suit him) are on record, but whether they serve a purpose of his own is not decided.
+  - _Why asking:_ Decides whether his next game in the Nimbus casino pushes the party anywhere, or is pure chance.
+  - _Session:_ 17 ([n2-e198](/events/detail/the-fiddler-leaves-more-hints-about-jim-s-future))
+
 - **What part of Devan went missing or fell asleep during the Fiddler’s game?**
   - _Context:_ [Devan](/pcs/detail/devan) felt that a part of himself was absent and dormant, but the card’s exact target and consequences were not revealed.
-  - _Why asking:_ This is tracked as the open mystery [What Did Devan Lose to the Fiddler?](/quests/detail/what-did-devan-lose-to-the-fiddler); the affected part, cause, consequences, and recovery conditions remain unknown.
+  - _DM answer (not yet known to the party):_ he lost his bond with his best mate [Durgan Ashfang](/npcs/detail/durgan-ashfang), who is lost forever. Recorded on Durgan.
+  - _Why asking:_ This is tracked as the open mystery [What Did Devan Lose to the Fiddler?](/quests/detail/what-did-devan-lose-to-the-fiddler). Still open: when and how the party finds out, and whether anything else of Devan's went with it.
+  - _Session:_ 12 ([n2-e105](/events/detail/the-party-plays-three-rounds-with-the-fiddler))
+
+- **Which card gave Cassian his unidentified curse?**
+  - _Context:_ In the Fiddler's first game, [Cassian](/pcs/detail/cassian-veyl) left with [Cassian's Unidentified Curse](/effects/detail/cassian-s-unidentified-curse): +1 to spell attack rolls, but every opponent had advantage on attack rolls against him. The [Gruumsh high priest](/npcs/detail/gruumsh-high-priest) lifted it on day 21. His other day 20 draws are recorded (Fool, Bargain, Library, Donjon). No card in the 55-card deck matches the curse exactly; The Champion (+1 to attacks and damage, enemies spot you more easily) is the closest. It is not The Hunger, which he drew on day 24 and which gave him a life drain.
+  - _Why asking:_ The effect still names only the deck as its cause. Ask the players which card it was.
   - _Session:_ 12 ([n2-e105](/events/detail/the-party-plays-three-rounds-with-the-fiddler))
 
 - **Which NPC became permanently hostile to Swift?**
@@ -439,6 +455,11 @@ Every question must include **what we already know** — many sit unanswered acr
   - _Why asking:_ The `species` field owns this fact and one of the two sources is out of date.
 
 ## Session 18, The Pulse and the Boarding
+
+- **Who rewrote Korrag's memory of Devan?**
+  - _Context:_ [Korrag Stonevow](/npcs/detail/korrag-stonevow) remembers Devan fleeing Fairhaven on a ship while the squad died: a near-truth edit made after The Father revived him. Jim was The Father's ghostwriter, but he only reached the flying fortress on day 24, too late to have written it.
+  - _Why asking:_ The DM is leaving it open on purpose. Do not name an author in the data until it is settled.
+  - _Session:_ 18 (prep for Ride the Lightning)
 
 - Where did Jim go, and why did the fortress fire twice?
   - The pulse severed emotional bonds without erasing memories. The first beam was aimed at Jim but scattered over Nimbus for a reason explicitly unknown to the witnesses. The second made him disappear and left his belongings behind. Neither death nor a destination was established. His interrupted instruction to Swift only clearly includes taking the ship.

@@ -76,7 +76,7 @@ export default createScene({
         {
           do: [
             [
-              'The beam cuts him off. His body just disappears, and all his gear drops to the ground, along with his tongue, still bearing his guild tattoo.',
+              'The beam cuts him off. His body just disappears, and all his gear drops to the ground.',
             ],
             [
               'The beam also hits ',
@@ -103,14 +103,16 @@ export default createScene({
             [
               'Hidden truth: ',
               refs.npcs.the_father,
-              ' fires the beam from the flying fortress. It captures ',
+              ' fires both beams from the flying fortress. The first was meant to take ',
               refs.pcs.jim,
-              ' and teleports him aboard, without his tongue. The players only see him vanish and his gear fall.',
+              ', but it cannot catch a ghost, so it scatters across the harbour instead. The second captures him and teleports him aboard, still a ghost. On the fortress they turn him back into physical form, which ends his ',
+              refs.effects.voidwalker,
+              '. The players only see him vanish and his gear fall.',
             ],
             [
               'The destruction is not deliberate. Because ',
               refs.pcs.jim,
-              ' is ethereal and carries the guild tattoo, the weapon needed far more power to take him, and the overflow bounced into the docks.',
+              ' is ethereal and carries the guild tattoo, the second beam needed far more power to take him, and the overflow bounced into the docks.',
             ],
             [
               'Casualties (rolled in prep): the memory pulse kills no one. The bounce kills 27 civilians and injures 76 more. It strikes the ferry mid-crossing, the same ferry whose ferryman refused to take ',
@@ -161,21 +163,6 @@ export default createScene({
             ],
           ],
         },
-        {
-          icon: 'gi/GiChainedHeart',
-          when: [
-            [
-              '',
-              refs.pcs.swift_starblade,
-              ' made the saving throw in ',
-              refs.scenes.the_green_pulse_over_the_sky_islands,
-              ' and still cares about ',
-              refs.pcs.jim,
-              '.',
-            ],
-          ],
-          response: [['He takes the tongue, and with it a clue to what the guild mark really is.']],
-        },
       ],
     },
     {
@@ -215,7 +202,6 @@ export default createScene({
               refs.pcs.jim,
               ', and page 4 of the book, which the one plain line of the letter points at.',
             ],
-            ['Have him find the tongue as well, still bearing the guild tattoo.'],
             [
               'Tell his player that ',
               refs.pcs.swift_starblade,
@@ -298,7 +284,7 @@ export default createScene({
               refs.locations.skynet,
               '. If you do it, give his other moments on the docks more room: what he does about ',
               refs.npcs.crowy,
-              ', the tongue, and what he does with the gear.',
+              ' and what he does with the gear.',
             ],
           ],
         },

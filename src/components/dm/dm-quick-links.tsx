@@ -1,8 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import {
   BookOpen,
+  ChartBar,
+  Layers,
   LayoutDashboard,
   Library,
+  Palette,
   ScrollText,
   Swords,
   Sword,
@@ -40,8 +43,17 @@ export function DmQuickLinks({ stackAt = 'lg' }: { stackAt?: 'lg' | 'xl' | 'neve
       <Link to="/dm/arcs" className={linkClass}>
         <BookOpen className="size-4" /> Arcs
       </Link>
-      <Link to="/dm/encounter" className={linkClass}>
-        <Sword className="size-4" /> Encounters
+      <Link to="/dm/now" className={linkClass}>
+        <Sword className="size-4" /> Now
+      </Link>
+      <Link to="/dm/tools/deck-of-many-things" className={linkClass}>
+        <Layers className="size-4" /> Deck
+      </Link>
+      <Link to="/dm/tools/fight-sims" className={linkClass}>
+        <ChartBar className="size-4" /> Fight sims
+      </Link>
+      <Link to="/dm/tools/art-styles" className={linkClass}>
+        <Palette className="size-4" /> Art styles
       </Link>
       <Link to="/library" search={{ dm: true }} className={linkClass}>
         <Library className="size-4" /> Library

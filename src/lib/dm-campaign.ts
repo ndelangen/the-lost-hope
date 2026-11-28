@@ -14,8 +14,7 @@ import type { Tokens } from '#/definitions/tokens'
 import { campaignSessions, resolveRef, sessionSlugForEvent } from '#/lib/campaign'
 import { collectReferences } from '#/lib/campaign-read-model'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
-import { vesselHull } from '#/lib/ship-decks'
-import type { ShipAboard } from '#/lib/ship-rooms'
+import { buildDeckCards } from '#/lib/deck'
 
 export const arcs: Readonly<Record<string, Arc>> = arcRecords
 export const scenes: Readonly<Record<string, Scene>> = sceneRecords
@@ -99,12 +98,6 @@ export function plotCast(plot: Plot): EntityRef<'npc'>[] {
   const scene = plot.scene ? resolveScene(plot.scene) : undefined
   const keys = new Set(plot.npcs.map((npc) => npc.key))
   return [...plot.npcs, ...(scene?.npcs ?? []).filter((npc) => !keys.has(npc.key))]
-}
-
-/** The vessel a scene is fought aboard, with its layout, when the vessel has one. */
-export function sceneShipAboard(scene: Scene): ShipAboard | undefined {
-  const vessel = scene.aboard ? vesselHull(scene.aboard.key) : undefined
-  return scene.aboard && vessel ? { vessel: scene.aboard, ...vessel } : undefined
 }
 
 export function npcMotivations(ref: EntityRef<'npc'>) {
@@ -240,3 +233,10 @@ function collectSceneReferences(value: unknown, out: EntityRef<'scene'>[] = []) 
   for (const item of Object.values(value)) collectSceneReferences(item, out)
   return out
 }
+
+/** Every card of the Deck of Many Things, with its campaign draws, for the DM's draw tool. */
+export const deckCards = buildDeckCards(
+  SOURCE_REGISTRIES.card,
+  SOURCE_REGISTRIES.event,
+  SOURCE_REGISTRIES.effect,
+)

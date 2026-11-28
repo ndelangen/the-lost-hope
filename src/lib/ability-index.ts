@@ -1,11 +1,6 @@
-import {
-  ABILITY_TIMINGS,
-  type Ability,
-  type AbilityTiming,
-  type StatBlock,
-} from '#/definitions/stat-block'
+import { ABILITY_TIMINGS, type Ability, type AbilityTiming } from '#/definitions/stat-block'
 
-import { abilityKind, type AbilityKind } from './stat-block'
+import { abilityKind, type AbilityKind, type AnyStatBlock } from './stat-block'
 
 /** Where an ability sits in a stat block: its timing, or the legendary or lair pool. */
 export type AbilityGroupKey = AbilityTiming | 'legendary' | 'lair'
@@ -31,7 +26,7 @@ export type AbilityGroup = {
 const ORDER = ['trait', ...ABILITY_TIMINGS.filter((timing) => timing !== 'trait')] as const
 
 /** A stat block's abilities in reading order, without the empty groups. */
-export function abilityGroups(stats: StatBlock): AbilityGroup[] {
+export function abilityGroups(stats: AnyStatBlock): AbilityGroup[] {
   const groups: AbilityGroup[] = ORDER.map((timing) => ({
     key: timing,
     label: ABILITY_GROUP_LABEL[timing],
@@ -41,7 +36,7 @@ export function abilityGroups(stats: StatBlock): AbilityGroup[] {
     groups.push({
       key: 'legendary',
       label: ABILITY_GROUP_LABEL.legendary,
-      note: `${stats.legendary.uses} per round, at the end of another creature's turn; spent uses come back at the start of its turn.`,
+      note: `${stats.legendary.uses} per round${stats.legendary.lairUses ? ` (${stats.legendary.lairUses} in its lair)` : ''}, at the end of another creature's turn; spent uses come back at the start of its turn.`,
       abilities: stats.legendary.actions,
     })
   if (stats.lairActions)
@@ -66,6 +61,22 @@ export type AbilityIndexEntry = {
   uses?: number
   /** The id of the ability's card on a page that writes every ability out. */
   anchor: string
+  /** For an attack: melee or ranged, and how far it reaches. */
+  reach?: AttackReach
+}
+
+/** "Melee · 5 ft.", "Ranged · 80/320 ft.", "Melee · 5 ft. or thrown 20/60 ft." */
+export type AttackReach = { kind: 'melee' | 'ranged'; text: string }
+
+export function attackReach(ability: Pick<Ability, 'attack'>): AttackReach | undefined {
+  const { attack } = ability
+  if (!attack) return undefined
+  if (attack.kind === 'ranged')
+    return { kind: 'ranged', text: `Ranged · ${attack.range[0]}/${attack.range[1]} ft.` }
+  return {
+    kind: 'melee',
+    text: `Melee · ${attack.reach} ft.${attack.thrown ? ` or thrown ${attack.thrown[0]}/${attack.thrown[1]} ft.` : ''}`,
+  }
 }
 
 export type AbilityIndexGroup = {
@@ -80,7 +91,7 @@ export function abilityAnchor(key: string) {
 }
 
 /** Every ability and spell of a stat block as a short list to find one in, in reading order. */
-export function abilityIndex(stats: StatBlock): AbilityIndexGroup[] {
+export function abilityIndex(stats: AnyStatBlock): AbilityIndexGroup[] {
   return abilityGroups(stats).map(({ key, label, abilities }) => ({
     key,
     label,
@@ -91,6 +102,7 @@ export function abilityIndex(stats: StatBlock): AbilityIndexGroup[] {
       kind: abilityKind(ability),
       ...(ability.uses ? { uses: ability.uses } : {}),
       anchor: abilityAnchor(ability.key),
+      ...(ability.attack ? { reach: attackReach(ability) } : {}),
     })),
   }))
 }

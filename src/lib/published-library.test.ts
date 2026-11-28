@@ -1,29 +1,45 @@
 import { expect, test } from 'vitest'
 
 import imageSources from '../../scripts/library-image-sources.json'
-import { browseLibrary, getLibraryEntry, librarySearch } from './published-library'
-import { publishedLibrary } from './published-library-data'
+import {
+  browseLibrary,
+  getLibraryEntry,
+  isLibraryType,
+  librarySearch,
+  loadLibrarySearch,
+} from './published-library'
+import { libraryRecords, loadAllLibraryDetails } from './published-library-data'
+
+// These tests read printed text across the whole catalog.
+await loadAllLibraryDetails()
+await loadLibrarySearch(true)
 
 test('player browse, search, and direct entry share the same visibility rules', () => {
   expect(browseLibrary(false).map(({ type }) => type)).not.toContain('ideas')
   expect(browseLibrary(false, 'wax on the bell', 'ideas')).toEqual([])
   expect(getLibraryEntry('ideas', 'the-bell-was-muffled-between-strikes', false)).toBeUndefined()
-  expect(getLibraryEntry('beasts', 'wolf', false)?.sections).toEqual([])
+  expect(getLibraryEntry('monsters', 'wolf', false)?.sections).toEqual([])
 })
 
 test('DM search finds hidden text and the selected printing controls the mechanics', () => {
-  expect(browseLibrary(true, 'Pack Tactics', 'beasts').map(({ slug }) => slug)).toContain('wolf')
+  expect(browseLibrary(true, 'Pack Tactics', 'monsters').map(({ slug }) => slug)).toContain('wolf')
+  // A converted printing is found by its typed abilities.
+  expect(browseLibrary(true, 'Web Walker', 'monsters').map(({ slug }) => slug)).toContain(
+    'giant-wolf-spider',
+  )
   expect(
     getLibraryEntry('ideas', 'the-bell-was-muffled-between-strikes', true)?.sections,
   ).toHaveLength(1)
-  expect(getLibraryEntry('beasts', 'wolf', true, 'srd-5-2-1')?.sections[0]?.lines).toContain(
-    'Armor class · 12',
-  )
-  expect(getLibraryEntry('beasts', 'wolf', true, 'srd-5-1')?.sections[0]?.lines).toContain(
-    'Armor class · 13',
-  )
-  expect(getLibraryEntry('monsters', 'wolf', true)).toBeUndefined()
-  expect(getLibraryEntry('beasts', 'wolf', true, 'unknown')).toBeUndefined()
+  expect(
+    getLibraryEntry('monsters', 'wolf', true, 'srd-5-2-1')?.selected.typed?.publication.key,
+  ).toBe('srd_5_2_1')
+  expect(
+    getLibraryEntry('monsters', 'wolf', true, 'srd-5-1')?.selected.typed?.publication.key,
+  ).toBe('srd_5_1')
+  // Beasts are creatures now: one entry, grouped as a beast.
+  expect(isLibraryType('beasts')).toBe(false)
+  expect(getLibraryEntry('monsters', 'wolf', true)?.groups).toEqual(['Beast'])
+  expect(getLibraryEntry('monsters', 'wolf', true, 'unknown')).toBeUndefined()
 })
 
 test('name search favors exact matches and stock can be filtered by shop', () => {
@@ -37,12 +53,12 @@ test('name search favors exact matches and stock can be filtered by shop', () =>
 
 test('every published image has a registered original and each entry has a unique printing path', () => {
   const sources = new Set(imageSources.map(({ logicalSource }) => logicalSource))
-  const missingImages = publishedLibrary.flatMap((entry) =>
+  const missingImages = libraryRecords().flatMap((entry) =>
     [...(entry.art ?? []), ...entry.printings.flatMap(({ art }) => art ?? [])].flatMap(({ file }) =>
       sources.has(file) ? [] : [file],
     ),
   )
-  const invalidPrintings = publishedLibrary.filter(
+  const invalidPrintings = libraryRecords().filter(
     ({ printings }) =>
       printings.length === 0 || printings.length !== new Set(printings.map(({ id }) => id)).size,
   )
@@ -72,46 +88,49 @@ test('playable species expose traits while NPC hooks stay in the DM view', () =>
   ).toContain('Hook')
 })
 
-test('staged printings retain exact editions and their own portraits', () => {
-  const index = getLibraryEntry('beasts', 'giant-insect-centipede', true)!
-  const srd = getLibraryEntry('beasts', 'giant-insect-centipede', true, 'srd-5-2-1')!
-  const otherId = index.printings.find(({ id }) => id !== 'srd-5-2-1')?.id
-  expect(otherId).toBeDefined()
-  const other = getLibraryEntry('beasts', 'giant-insect-centipede', true, otherId)!
-  expect(srd.selected.label).toBe('SRD 5.2.1')
-  expect(other.selected.label).toBe('Player’s Handbook')
-  expect(srd.art[0]?.file).not.toBe(other.art[0]?.file)
-  expect(getLibraryEntry('beasts', 'giant-insect-centipede', false, otherId)?.sections).toEqual([])
+test('a summon keeps its printings and its forms’ portraits on one card', () => {
+  const insect = getLibraryEntry('monsters', 'giant-insect', true)!
+  expect(insect.printings.map(({ label }) => label)).toEqual(['SRD 5.2.1', 'Player’s Handbook'])
+  // Its forms are options on the stat block now; their art stays with the creature.
+  expect(insect.art.map(({ file }) => file)).toEqual(
+    expect.arrayContaining([expect.stringContaining('giant-insect-centipede')]),
+  )
+  expect(getLibraryEntry('monsters', 'giant-insect-centipede', true)).toBeUndefined()
 })
 
 test('preserves older beast mechanics as DM content under their own publication', () => {
-  const bison = getLibraryEntry('beasts', 'bison', true)!
+  const bison = getLibraryEntry('monsters', 'bison', true)!
   expect(bison.selected.edition).toBe('3.5 edition')
   expect(bison.selected.label).toBe('Revised v3.5 SRD (Monsters)')
   expect(bison.sections.map(({ title }) => title)).toContain('Full attack')
-  expect(getLibraryEntry('beasts', 'bison', false)?.sections).toEqual([])
+  expect(getLibraryEntry('monsters', 'bison', false)?.sections).toEqual([])
 })
 
 test('keeps an existing default portrait ahead of its staged alternates', () => {
-  const wolf = getLibraryEntry('beasts', 'wolf', true, 'srd-5-1')!
-  const result = browseLibrary(false, 'wolf', 'beasts').find(({ slug }) => slug === 'wolf')
+  const wolf = getLibraryEntry('monsters', 'wolf', true, 'srd-5-1')!
+  const result = browseLibrary(false, 'wolf', 'monsters').find(({ slug }) => slug === 'wolf')
   expect(wolf.art[0]?.file).toBe('/assets/library/beasts/wolf.png')
   expect(result?.art?.file).toBe(wolf.art[0]?.file)
   expect(new Set(wolf.art.map(({ file }) => file)).size).toBe(wolf.art.length)
 })
 
 test('uses the existing fifth-edition glossary for compatible staged printings', () => {
-  const bear = getLibraryEntry('beasts', 'bear-mcdm', true)!
-  expect(bear.selected.edition).toBe('2014 fifth edition compatible')
-  expect(bear.selected.glossary).toBe('srd-5-1')
+  const hyena = getLibraryEntry(
+    'monsters',
+    'abyssal-hyena',
+    true,
+    'printing-719d1bf287a5f509a6fb3ea4',
+  )!
+  expect(hyena.selected.edition).toBe('2014 fifth edition compatible')
+  expect(hyena.selected.glossary).toBe('srd-5-1')
 })
 
 test('retains incomplete printings with their status, hold notes, and existing art', () => {
-  const dm = getLibraryEntry('beasts', 'ghamoo-ra', true)!
+  const dm = getLibraryEntry('monsters', 'ghamoo-ra', true)!
   expect(dm.selected.status).toBe('Incomplete')
   expect(dm.sections.map(({ title }) => title)).toContain('Source hold')
   expect(dm.art.length).toBeGreaterThan(0)
-  const player = getLibraryEntry('beasts', 'ghamoo-ra', false)!
+  const player = getLibraryEntry('monsters', 'ghamoo-ra', false)!
   expect(player.selected.status).toBeUndefined()
   expect(player.sections).toEqual([])
 })
