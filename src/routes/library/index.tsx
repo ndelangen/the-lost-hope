@@ -16,11 +16,8 @@ export const Route = createFileRoute('/library/')({
     const printedText = typeof window !== 'undefined' && library.libraryTextSearchLoaded(query.dm)
     return { view: library.libraryBrowseView(query, printedText) }
   },
-  head: ({ match }) => ({
-    meta: [
-      { title: 'Library | The Lost Hope' },
-      ...(match.search.dm ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
-    ],
+  head: () => ({
+    meta: [{ title: 'Library | The Lost Hope' }],
   }),
   component: LibraryPage,
 })

@@ -49,7 +49,6 @@ import {
   addPc,
   deathSave,
   liveStats,
-  markDead,
   remainingUses,
   removeCondition,
   resetCombatant,
@@ -72,6 +71,7 @@ import {
   spendTrack,
   takeDamage,
   trackCount,
+  undoDeath,
   type Track,
 } from '#/lib/play-sheet'
 import { ABILITY_KEYS, ruleOf, ruleRef, rules, SKILL_KEYS, skillAbility } from '#/lib/rules'
@@ -93,10 +93,7 @@ export const Route = createFileRoute('/pcs/detail/$slug_/play')({
     return { key: found.key, name: pc.name }
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.name ?? 'Character'} · play sheet | The Lost Hope` },
-      { name: 'robots', content: 'noindex' },
-    ],
+    meta: [{ title: `${loaderData?.name ?? 'Character'} · play sheet | The Lost Hope` }],
   }),
   component: PlayPage,
 })
@@ -259,7 +256,7 @@ function PlayPage() {
               stable={values?.stable}
               dead={values?.dead}
               onRoll={rollDeathSave}
-              onUndoDeath={() => update((current) => markDead(current, id, false))}
+              onUndoDeath={() => update((current) => undoDeath(current, id))}
             />
             {down ? <WouldDie effects={view.effects} /> : null}
 
@@ -693,6 +690,8 @@ function PlayPage() {
             onClose={() => setPadOpen(false)}
             onDamage={damage}
             onHeal={(amount) =>
+              // Healing cannot bring the dead back, so there is nothing to say or undo.
+              !values?.dead &&
               act(
                 `Healed ${amount} · ${hp} → ${Math.min(live.maxHp ?? hp + amount, hp + amount)} HP`,
                 (current) => heal(current, id, start, amount),

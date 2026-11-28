@@ -18,10 +18,7 @@ export const Route = createFileRoute('/dm/arcs/$slug')({
     return { key: entry[0], name: entry[1].name }
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.name ?? 'Arc'} | DM` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${loaderData?.name ?? 'Arc'} | DM` }],
   }),
   component: ArcRoute,
 })

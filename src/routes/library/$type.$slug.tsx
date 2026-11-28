@@ -26,7 +26,10 @@ export const Route = createFileRoute('/library/$type/$slug')({
   search: { middlewares: [stripSearchParams(librarySearch({}))] },
   beforeLoad: async ({ params, search }) => {
     const { type, slug } = params
-    const merged = MERGED_LIBRARY_TYPES[type]
+    // Own keys only: a URL segment such as `constructor` is not a merged type.
+    const merged = Object.hasOwn(MERGED_LIBRARY_TYPES, type)
+      ? MERGED_LIBRARY_TYPES[type]
+      : undefined
     if (merged) {
       // A merged entry may not keep the old printing; open its first one instead of a 404.
       const library = await import('#/lib/published-library')
@@ -75,7 +78,6 @@ export const Route = createFileRoute('/library/$type/$slug')({
           ? match.context.entry.name + ' | The Lost Hope Library'
           : 'Library | The Lost Hope',
       },
-      ...(match.search.dm ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
     ],
   }),
   component: LibraryEntryPage,

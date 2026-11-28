@@ -16,7 +16,7 @@ const NpcDraftEditor = import.meta.env.DEV
 
 export const Route = createFileRoute('/dm/npcs/new')({
   head: () => ({
-    meta: [{ title: 'New NPC | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'New NPC | DM' }],
   }),
   component: NewNpcRoute,
 })

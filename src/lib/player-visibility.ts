@@ -8,7 +8,7 @@ import { collectReferences } from './campaign-read-model'
  */
 export const DM_FIELDS = {
   beast: ['stats', 'background'],
-  pc: ['secretMemberships', 'stats', 'background'],
+  pc: ['secretMemberships', 'companions', 'stats', 'background'],
   npc: ['motivations', 'secretMemberships', 'stats', 'background'],
   location: ['shop', 'background'],
   event: ['background'],

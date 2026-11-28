@@ -12,7 +12,10 @@ export const Route = createFileRoute('/library/$type/')({
   validateSearch: librarySearch,
   search: { middlewares: [stripSearchParams(librarySearch({}))] },
   beforeLoad: async ({ params: { type }, search }) => {
-    const merged = MERGED_LIBRARY_TYPES[type]
+    // Own keys only: a URL segment such as `constructor` is not a merged type.
+    const merged = Object.hasOwn(MERGED_LIBRARY_TYPES, type)
+      ? MERGED_LIBRARY_TYPES[type]
+      : undefined
     if (merged) throw redirect({ to: '/library/$type', params: { type: merged }, search })
     const { libraryBrowseTypes } = await import('#/lib/published-library')
     if (!isLibraryType(type) || !libraryBrowseTypes(Boolean(search.dm)).has(type)) throw notFound()
@@ -34,7 +37,6 @@ export const Route = createFileRoute('/library/$type/')({
           ? libraryTypes[match.context.libraryType] + ' | The Lost Hope Library'
           : 'Library | The Lost Hope',
       },
-      ...(match.search.dm ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
     ],
   }),
   component: LibraryTypePage,

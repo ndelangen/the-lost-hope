@@ -4,6 +4,7 @@ import pcs from '#/data/pcs/_index'
 
 import {
   addPc,
+  deathSave,
   emptyEncounter,
   liveStats,
   setConcentration,
@@ -20,6 +21,7 @@ import {
   spendTrack,
   takeDamage,
   trackCount,
+  undoDeath,
 } from './play-sheet'
 import type { PlayablePcStats } from './stat-block'
 
@@ -85,9 +87,41 @@ describe('play sheet hit points', () => {
     expect(up.values[id]?.dying).toBeUndefined()
   })
 
+  it('restarts death saves with one failure when a stable character is hit', () => {
+    const stable = deathSave(takeDamage(fresh(), id, start, 99), id, 'success', 3)
+    expect(stable.values[id]?.stable).toBe(true)
+    const hit = takeDamage(stable, id, start, 2).values[id]
+    expect(hit?.stable).toBeUndefined()
+    expect(hit?.dying).toEqual({ successes: 0, failures: 1 })
+  })
+
+  it('does not heal or hurt a dead character', () => {
+    const dead = deathSave(takeDamage(fresh(), id, start, 99), id, 'failure', 3)
+    expect(dead.values[id]?.dead).toBe(true)
+    expect(heal(dead, id, start, 10)).toBe(dead)
+    expect(takeDamage(dead, id, start, 10)).toBe(dead)
+  })
+
+  it('lets Temporary Hit Points absorb a hit while dying', () => {
+    const down = setTemp(takeDamage(fresh(), id, start, 99), id, 10)
+    const absorbed = takeDamage(down, id, start, 3).values[id]
+    expect(absorbed).toMatchObject({ temp: 7, dying: { successes: 0, failures: 0 } })
+    const through = takeDamage(down, id, start, 12).values[id]
+    expect(through?.temp).toBeUndefined()
+    expect(through?.dying).toEqual({ successes: 0, failures: 1 })
+  })
+
+  it('takes a mistaken death back to two failures', () => {
+    const dead = deathSave(takeDamage(fresh(), id, start, 99), id, 'failure', 3)
+    const back = undoDeath(dead, id).values[id]
+    expect(back?.dead).toBeUndefined()
+    expect(back?.dying).toEqual({ successes: 0, failures: 2 })
+  })
+
   it('follows a hand-corrected HP into and out of dying', () => {
-    const down = setPlayStat(fresh(), id, 'hp', 0)
+    const down = setPlayStat(setConcentration(fresh(), id, 'Bless'), id, 'hp', 0)
     expect(down.values[id]?.dying).toBeDefined()
+    expect(down.values[id]?.concentration).toBeUndefined()
     expect(setPlayStat(down, id, 'hp', 12).values[id]?.dying).toBeUndefined()
   })
 })

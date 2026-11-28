@@ -122,7 +122,7 @@ const chip = (focus: boolean, pressed: boolean) =>
  * and how long it lasts. Everything starts from what the rules text says and stays editable.
  */
 /** "1 minute (10 rounds)", "until the end of each target’s next turn", "save ends: DC 13 Wisdom". */
-function describeChoice(choice: DurationChoice, nameOf: (id: string) => string) {
+function describeChoice(choice: DurationChoice, nameOf: (id: string) => string): string {
   switch (choice.kind) {
     case 'until-removed':
       return 'until removed'
@@ -135,7 +135,7 @@ function describeChoice(choice: DurationChoice, nameOf: (id: string) => string) 
         ? `${choice.rounds / 10} minute${choice.rounds === 10 ? '' : 's'}`
         : `${choice.rounds} round${choice.rounds === 1 ? '' : 's'}`
     case 'save-ends':
-      return `save ends: DC ${choice.dc} ${rules[choice.ability].name}`
+      return `save ends: DC ${choice.dc} ${rules[choice.ability].name}${choice.limit ? `, at most ${describeChoice({ kind: 'rounds', ...choice.limit }, nameOf)}` : ''}`
   }
 }
 
@@ -606,7 +606,8 @@ export function SpellEffect({
                         suggestion: suggestFromSpell(loaded, { caster: caster || undefined, dc }),
                       },
                     ],
-                ...(loaded.effects && loaded.effects.length > 1
+                // A staged effect offers its later stage too, so the DM picks one.
+                ...(loaded.effects && withStages(loaded.effects).length > 1
                   ? {}
                   : { chosen: loaded.effects?.[0]?.key ?? '' }),
               }
@@ -859,7 +860,9 @@ export function ItemEffectPicker({
                     label: effect.name,
                     suggestion: suggestFromItemEffect(effect, { user: user || undefined }),
                   })),
-                  ...(loaded.effects.length === 1 ? { chosen: loaded.effects[0]!.key } : {}),
+                  ...(withStages(loaded.effects).length === 1
+                    ? { chosen: loaded.effects[0]!.key }
+                    : {}),
                 },
       ),
     )

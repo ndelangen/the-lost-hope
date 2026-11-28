@@ -24,7 +24,7 @@ import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/dm/tools/fight-sims')({
   head: () => ({
-    meta: [{ title: 'Fight sims | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Fight sims | DM' }],
   }),
   component: FightSimsPage,
 })

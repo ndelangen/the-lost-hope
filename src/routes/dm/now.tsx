@@ -30,7 +30,7 @@ const Search = z.strictObject({
 export const Route = createFileRoute('/dm/now')({
   validateSearch: Search,
   head: () => ({
-    meta: [{ title: 'Now | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Now | DM' }],
   }),
   component: NowRoute,
 })

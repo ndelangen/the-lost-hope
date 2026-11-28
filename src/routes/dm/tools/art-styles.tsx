@@ -31,7 +31,7 @@ export const Route = createFileRoute('/dm/tools/art-styles')({
     }
   },
   head: () => ({
-    meta: [{ title: 'Art styles | DM' }, { name: 'robots', content: 'noindex, nofollow' }],
+    meta: [{ title: 'Art styles | DM' }],
   }),
   component: ArtStylesPage,
 })
