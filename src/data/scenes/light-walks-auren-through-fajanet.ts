@@ -168,6 +168,19 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [
+            [
+              'This is a walk, not an interrogation. Between the questions, let them simply walk for a while and enjoy the city. The moments marked “On the walk” carry no test: use as many as the time allows, in any order, and let ',
+              refs.pcs.auren,
+              '’s player describe what he notices.',
+            ],
+            [
+              refs.npcs.light_13th_marshal,
+              ' is enjoying himself, and it should show. He wants the world rid of its troubles so he can rest and enjoy it again, and this afternoon is a taste of that. He seldom gets out of his office.',
+            ],
+          ],
+        },
       ],
     },
     {
@@ -202,6 +215,17 @@ export default createScene({
           note: [
             [
               'Keep, even when short on time. It sets up his offer at sunset to reclaim his humanity.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'On the walk: goblin grass-keepers are trimming the lawn by hand, blade by blade. One looks up, and ',
+              refs.npcs.light_13th_marshal,
+              ' greets her by name and asks after her knees. They do not ask who ',
+              refs.pcs.auren,
+              ' is.',
             ],
           ],
         },
@@ -243,6 +267,15 @@ export default createScene({
           note: [['Skip if short on time, together with the two freedom questions before it.']],
         },
         {
+          do: [
+            [
+              'On the walk: one of the city’s rare animals ambles across the path and stops to look at them. ',
+              refs.npcs.light_13th_marshal,
+              ' steps aside to let it pass and waits, in no hurry at all, until it has made up its mind.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Can you feel fear?'], ['Do you fear death?']],
         },
@@ -263,6 +296,15 @@ export default createScene({
     {
       title: 'So who will you choose to be?',
       lines: [
+        {
+          do: [
+            [
+              'On the walk: they reach the fountain. ',
+              refs.npcs.light_13th_marshal,
+              ' sits on its edge and watches the water for a long moment without saying anything. “I do not get out often,” he says, and leaves it there.',
+            ],
+          ],
+        },
         {
           speaker: refs.npcs.light_13th_marshal,
           say: [['So who will you choose to be?']],
@@ -322,6 +364,17 @@ export default createScene({
     {
       title: 'How much do you remember?',
       lines: [
+        {
+          do: [
+            [
+              'On the walk: the afternoon turns golden over the mountains. If they have not been yet, this is where ',
+              refs.npcs.light_13th_marshal,
+              ' brings ',
+              refs.pcs.auren,
+              ' to his favourite spot, and they take in the view before he speaks again.',
+            ],
+          ],
+        },
         {
           speaker: refs.npcs.light_13th_marshal,
           say: [
