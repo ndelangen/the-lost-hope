@@ -19,8 +19,5 @@ export default createLocation({
     [
       'The elves grew it in the Second Great War as a living barricade against the dwarven war machines. The machines that charged it are still inside, swallowed by the thorns.',
     ],
-    [
-      'Old Arcane Dust from their burst engines settled on everything that grows here. The fungus thrives on it and glitters silver.',
-    ],
   ],
 })

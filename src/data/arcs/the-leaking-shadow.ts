@@ -43,7 +43,7 @@ export default createArc({
       ' writes those connections back by writing about the users’ lives, thoughts and emotions.',
     ],
     [
-      'Arcane Dust spoils fast. As a drug it is good for a day or two, and as fuel for a week or two. Everyone who runs on it needs a steady supply.',
+      'Arcane Dust spoils fast. As a drug it is good for a day or two, and as fuel for a week or two. Everyone who runs on it needs a steady supply. Spoiled Dust stops glittering after a while, and later it disappears completely, so no old Dust lies around anywhere.',
     ],
     [
       'The dwarves and the elves fought the Second Great War, machine against magic, and it ended within living memory. The elves lost. It is the same war as the war of the marshals against the elves: the marshals ordered it, and the dwarves built the machines and marched. Nothing records a first great war yet.',

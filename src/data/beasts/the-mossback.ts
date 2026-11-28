@@ -10,7 +10,7 @@ export default createBeast({
     [
       'It sleeps under the clearing at the heart of the ',
       refs.locations.thornwall_maze,
-      ', so long that the garden on its back has become the ground. The Dust in its moss catches the moonlight: that is where the moon shines brightest.',
+      ', so long that the garden on its back has become the ground.',
     ],
     [
       'It hunts by feeling the ground shake. Four stomps on its back are the call that wakes it, and it comes up hungry.',
