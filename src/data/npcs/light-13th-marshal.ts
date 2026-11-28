@@ -90,6 +90,13 @@ export default createNPC({
       refs.npcs.the_father,
       '. One of his earlier attempts taught a recruit his secret, and the recruit turned it into a weapon.',
     ],
+    [
+      'When the party asked him about the tentacles and the compelling voices of their first night in ',
+      refs.locations.fajanet,
+      ' (',
+      refs.events.n2_e025,
+      '), he said he had no idea what they meant. That was a lie.',
+    ],
     ['Still open: why the twelve cannot simply kill him.'],
   ],
   memberships: [
