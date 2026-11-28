@@ -27,6 +27,9 @@ export default createItem({
       'The key works on some doors with the right type of lock. It opens the locked door, but not onto the room behind it: it opens onto a broom closet. Whoever steps into the closet and uses the key from the inside can open it onto any door they have previously opened.',
     ],
     [
+      'It is an old-style closet key, so it only fits stationary doors with that kind of old keyhole, not just any door. The DM decides door by door whether it works (“this door you can do it at”, or “this room has no closets”). The player can try it anywhere, and NPCs who watch will ask what on earth he is trying to do.',
+    ],
+    [
       'The hint comes on its own. Sooner or later ',
       refs.pcs.swift_starblade,
       ' steps into the closet and closes the door behind him. The door is then locked and he has to use the key. At that point the demon voice he knows well from ',
