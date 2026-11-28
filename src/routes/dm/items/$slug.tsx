@@ -30,10 +30,7 @@ export const Route = createFileRoute('/dm/items/$slug')({
     return { key, facts: await loadItemFacts(items[key]!) }
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData ? items[loaderData.key]?.name : 'Item'} | DM` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${loaderData ? items[loaderData.key]?.name : 'Item'} | DM` }],
   }),
   component: DmItemRoute,
 })

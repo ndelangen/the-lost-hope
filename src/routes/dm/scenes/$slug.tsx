@@ -34,10 +34,7 @@ export const Route = createFileRoute('/dm/scenes/$slug')({
     return { key: entry[0], name: entry[1].name }
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.name ?? 'Scene'} | DM` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${loaderData?.name ?? 'Scene'} | DM` }],
   }),
   component: SceneRoute,
 })

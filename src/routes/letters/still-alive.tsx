@@ -7,10 +7,7 @@ const SHEET = HANDOUTS.still_alive
 
 export const Route = createFileRoute('/letters/still-alive')({
   head: () => ({
-    meta: [
-      { title: `${SHEET.name} | The Lost Hope` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${SHEET.name} | The Lost Hope` }],
   }),
   component: StillAlivePage,
 })
