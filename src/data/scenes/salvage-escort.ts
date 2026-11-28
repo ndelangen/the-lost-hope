@@ -47,9 +47,8 @@ export default createScene({
               'They go for the most metal first: the barrel, armour, then weapons. Their touch rusts metal for good, so let the players feel it.',
             ],
             [
-              'Whether ',
               refs.pcs.auren,
-              '’s body counts as ferrous metal is his player’s call, asked before the fight.',
+              '’s body counts as iron: they can smell him, they want him as much as the barrel, and their touch corrodes him like worn armour.',
             ],
           ],
         },
