@@ -1,14 +1,20 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, BookOpen, ImageOff } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 import { LibraryImage } from '#/components/library/library-image'
 import { SearchInput } from '#/components/ui/search-input'
-import { browseLibrary, libraryBrowseTypes, libraryGroups } from '#/lib/published-library'
+import {
+  libraryBrowseTypes,
+  libraryBrowseView,
+  loadLibraryIndex,
+  loadLibrarySearch,
+  type LibraryBrowseView,
+} from '#/lib/published-library'
 import { isLibraryType, libraryTypes, type LibraryType } from '#/lib/published-library-routing'
 
 import { LibraryAttribution } from './library-attribution'
 
-const resultsPerPage = 36
 const control =
   'border-border bg-background hover:bg-muted inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm'
 const selected = 'border-primary bg-primary/10 text-foreground'
@@ -19,6 +25,7 @@ export function LibraryBrowse({
   type,
   group,
   page,
+  view: loadedView,
   onSearch,
   onPage,
 }: {
@@ -27,22 +34,31 @@ export function LibraryBrowse({
   type?: LibraryType
   group?: string
   page?: number
+  /** The page of results the route's loader built, without printed-text matches. */
+  view: LibraryBrowseView
   onSearch: (query: string | undefined, group: string | undefined) => void
   onPage: (page: number) => void
 }) {
-  const entries = browseLibrary(Boolean(dm), q, type, group)
+  // The page hydrates from the results its loader built, so it needs no library index first. A
+  // search then widens to matches inside printed text once the index and search words load.
+  const [widened, setWidened] = useState<{ for: LibraryBrowseView; view: LibraryBrowseView }>()
+  useEffect(() => {
+    if (!q) return
+    let current = true
+    const query = { dm: Boolean(dm), q, type, group, page }
+    void Promise.all([
+      loadLibraryIndex(type ? [type] : undefined),
+      loadLibrarySearch(Boolean(dm)),
+    ]).then(() => {
+      if (current) setWidened({ for: loadedView, view: libraryBrowseView(query, true) })
+    })
+    return () => {
+      current = false
+    }
+  }, [loadedView, dm, q, type, group, page])
+  const view = q && widened?.for === loadedView ? widened.view : loadedView
+  const { sections, total, pageCount, currentPage, pending, groups } = view
   const availableTypes = libraryBrowseTypes(Boolean(dm))
-  const groups = libraryGroups(Boolean(dm), type)
-  const pageCount = Math.max(1, Math.ceil(entries.length / resultsPerPage))
-  const currentPage = Math.min(page ?? 1, pageCount)
-  const start = (currentPage - 1) * resultsPerPage
-  const results = new Map<string, typeof entries>()
-  for (const entry of entries.slice(start, start + resultsPerPage)) {
-    const label = type ? (group ?? entry.group) : libraryTypes[entry.type]
-    const cards = results.get(label) ?? []
-    cards.push(entry)
-    results.set(label, cards)
-  }
 
   return (
     <div className="grid min-w-0 gap-5">
@@ -93,6 +109,9 @@ export function LibraryBrowse({
             </Link>
           )
         })}
+        <Link to="/library/spells" search={{ dm }} className={control}>
+          Spells
+        </Link>
       </nav>
       <search>
         <form
@@ -161,11 +180,17 @@ export function LibraryBrowse({
         </form>
       </search>
       <output className="text-muted-foreground text-sm">
-        {entries.length.toLocaleString()} {entries.length === 1 ? 'entry' : 'entries'}
-        {pageCount > 1 && ` · Page ${currentPage} of ${pageCount}`}
+        {pending ? (
+          'Searching…'
+        ) : (
+          <>
+            {total.toLocaleString()} {total === 1 ? 'entry' : 'entries'}
+            {pageCount > 1 && ` · Page ${currentPage} of ${pageCount}`}
+          </>
+        )}
       </output>
-      {!entries.length && <p>Try another search or group.</p>}
-      {[...results].map(([label, cards]) => (
+      {!total && !pending && <p>Try another search or group.</p>}
+      {sections.map(({ label, entries: cards }) => (
         <section key={label} className="grid gap-3">
           <h2 className="text-xl font-semibold">{label}</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">

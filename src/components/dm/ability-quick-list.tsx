@@ -1,20 +1,28 @@
-import { Sparkles } from 'lucide-react'
+import { Crosshair, Sparkles, Sword } from 'lucide-react'
+import { Fragment, type ReactNode } from 'react'
 
 import { ABILITY_ICONS } from '#/lib/ability-icons'
-import type { AbilityIndexEntry, AbilityIndexGroup } from '#/lib/ability-index'
+import type { AbilityIndexEntry, AbilityIndexGroup, AttackReach } from '#/lib/ability-index'
 import { ABILITY_KIND } from '#/lib/ability-kind-presentation'
+import type { StatPart } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
+
+import { StatParts } from './encounter/stat-parts'
 
 /**
  * Every ability and spell of one creature as named buttons, grouped by when it can use them, to
  * find one at a glance. Without `onSelect` each button is a link that jumps to the ability's card
- * on the same page; with it, the caller decides what choosing one does.
+ * on the same page; with it, the caller decides what choosing one does. `detail` is what the open
+ * ability shows: it unfolds directly under that ability's button, so its rules stay beside it.
  */
 export function AbilityQuickList({
   groups,
   current,
   usesLeft,
   onSelect,
+  detail,
+  numbers,
+  stacked = false,
   className,
 }: {
   groups: readonly AbilityIndexGroup[]
@@ -23,6 +31,12 @@ export function AbilityQuickList({
   /** Uses left in a running fight, by ability key, in place of the most it can be used. */
   usesLeft?: Readonly<Record<string, number | undefined>>
   onSelect?: (entry: AbilityIndexEntry) => void
+  /** The open ability's rules and controls, placed right under its button. */
+  detail?: ReactNode
+  /** The number to roll with, by ability key, shown on the button so it needs no tap. */
+  numbers?: Readonly<Record<string, readonly StatPart[] | undefined>>
+  /** Group names above their buttons at every width, for a narrow column. */
+  stacked?: boolean
   className?: string
 }) {
   if (groups.length === 0) return null
@@ -31,21 +45,33 @@ export function AbilityQuickList({
       {groups.map((group) => (
         <div
           key={group.key}
-          className="grid gap-1 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-start sm:gap-3"
+          className={cn(
+            'grid gap-1',
+            !stacked && 'sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-start sm:gap-3',
+          )}
         >
-          <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase sm:pt-4">
+          <p
+            className={cn(
+              'text-muted-foreground text-xs font-semibold tracking-wide uppercase',
+              !stacked && 'sm:pt-4',
+            )}
+          >
             {group.label}
           </p>
           <ul className="flex flex-wrap gap-2">
             {group.entries.map((entry) => (
-              <li key={entry.key}>
-                <QuickEntry
-                  entry={entry}
-                  current={entry.key === current}
-                  left={usesLeft?.[entry.key]}
-                  onSelect={onSelect}
-                />
-              </li>
+              <Fragment key={entry.key}>
+                <li>
+                  <QuickEntry
+                    entry={entry}
+                    current={entry.key === current}
+                    left={usesLeft?.[entry.key]}
+                    number={numbers?.[entry.key]}
+                    onSelect={onSelect}
+                  />
+                </li>
+                {detail && entry.key === current ? <li className="basis-full">{detail}</li> : null}
+              </Fragment>
             ))}
           </ul>
         </div>
@@ -58,11 +84,13 @@ function QuickEntry({
   entry,
   current,
   left,
+  number,
   onSelect,
 }: {
   entry: AbilityIndexEntry
   current: boolean
   left?: number
+  number?: readonly StatPart[]
   onSelect?: (entry: AbilityIndexEntry) => void
 }) {
   const Icon = ABILITY_ICONS[entry.icon] ?? Sparkles
@@ -82,7 +110,19 @@ function QuickEntry({
       >
         <Icon />
       </span>
-      {entry.name}
+      {number || entry.reach ? (
+        <span className="grid">
+          {entry.name}
+          {entry.reach ? <ReachLabel reach={entry.reach} /> : null}
+          {number ? (
+            <span className="text-muted-foreground text-xs font-normal tabular-nums no-underline">
+              <StatParts parts={number} interactive={false} />
+            </span>
+          ) : null}
+        </span>
+      ) : (
+        entry.name
+      )}
       {left !== undefined || entry.uses ? (
         <span className="text-muted-foreground text-xs font-normal tabular-nums no-underline">
           {left ?? entry.uses} left
@@ -103,5 +143,24 @@ function QuickEntry({
     <a href={`#${entry.anchor}`} className={className}>
       {content}
     </a>
+  )
+}
+
+/** Melee or ranged, said in words and colour so it reads at a glance. */
+export function ReachLabel({ reach, className }: { reach: AttackReach; className?: string }) {
+  const Icon = reach.kind === 'melee' ? Sword : Crosshair
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 text-xs font-semibold no-underline',
+        reach.kind === 'melee'
+          ? 'text-orange-700 dark:text-orange-300'
+          : 'text-sky-700 dark:text-sky-300',
+        className,
+      )}
+    >
+      <Icon aria-hidden className="size-3.5" />
+      {reach.text}
+    </span>
   )
 }

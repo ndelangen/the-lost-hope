@@ -12,6 +12,11 @@ because it follows `refs.*` links and backlinks, derives what the party has met,
 data changes.
 
 - Start with `overview`. Read records with `get`, `links`, `timeline`, `motives`, `met` and `arc`.
+- For the published library (creatures, spells, magic items, equipment, species, NPCs, rules,
+  encounter ideas), use `library_search` and `library_get`. `get` and `check_idea` also show the
+  library entries their records point at, and `check_idea` the ones an idea names in capitals.
+  Library entries are rules reference, not canon: the party has met none of them unless campaign
+  data says so.
 - Run `check_idea` on every suggestion before proposing it, and resolve each warning: a
   contradicted event or motivation, a retired PC, a dead NPC, or a reveal of a record the party has
   not met.
@@ -73,6 +78,9 @@ data changes.
   image generation rejects non-square sources. Keep uncropped backups locally under `output/`.
 
 - To add, revise, remove or use artwork, use the `campaign-images` skill.
+- Generate new art in the house style: `bun run art:style <style>` prints the guide and the
+  reference pictures for each kind of art (portraits, maps, illustrations, items, library
+  creatures). The styles and their references live in `src/data/dm/art-styles.ts`.
 - Original artwork lives in Cloudflare R2 (bucket `thelosthope-media-src`), not git. Place
   approved art under `assets/images/` and register it in `scripts/image-sources.ts` as before; git
   ignores those rasters (only the small `assets/images/app/` icons stay committed).

@@ -4,6 +4,7 @@ import { create as createItem } from '#/definitions/item.ts'
 export default createItem({
   name: 'Swift’s Silver Container',
   icon: 'gi/GiLockedChest',
+  category: 'Wondrous Item',
   currentOwner: refs.pcs.swift_starblade,
   carriedBy: refs.pcs.swift_starblade,
   craftedBy: null,
@@ -14,6 +15,38 @@ export default createItem({
       ' during ',
       refs.events.n2_e105,
       '. It holds an unrevealed valuable item.',
+    ],
+  ],
+  background: [
+    [
+      'It contains a key. Nothing about it is explained: to ',
+      refs.pcs.swift_starblade,
+      ' it is just a key.',
+    ],
+    [
+      'The key works on some doors with the right type of lock. It opens the locked door, but not onto the room behind it: it opens onto a broom closet. Whoever steps into the closet and uses the key from the inside can open it onto any door they have previously opened.',
+    ],
+    [
+      'The hint comes on its own. Sooner or later ',
+      refs.pcs.swift_starblade,
+      ' steps into the closet and closes the door behind him. The door is then locked and he has to use the key. At that point the demon voice he knows well from ',
+      refs.items.demon_possessed_flying_broom,
+      ' asks: “WHERE TO, MASTER?”',
+    ],
+    [
+      'The inspiration is the television series The Lost Room, and the broom closet is a nod to The Stanley Parable.',
+    ],
+    [
+      'The closet is the same bargain with the demon as the crossroads ritual from ',
+      refs.events.n2_e167,
+      ': it wants an innocent. Whoever ',
+      refs.pcs.swift_starblade,
+      ' locks in to take the ',
+      refs.items.demon_possessed_flying_broom,
+      '’s place has to be innocent, or the swap fails.',
+    ],
+    [
+      'Not worked out yet: its limits, such as how many people fit in the closet, which locks count, and what happens to things left inside.',
     ],
   ],
   foretold: [

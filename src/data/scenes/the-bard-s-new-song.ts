@@ -3,13 +3,22 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The bard’s new song',
-  location: refs.locations.skynet_s_second_best_inn,
-  npcs: [refs.npcs.tobin_reedwhistle],
+  location: refs.locations.rustmoor,
+  illustrations: ['/assets/scenes/the-bard-s-new-song.png'],
+  handouts: ['still_alive'],
+  npcs: [
+    refs.npcs.tobin_reedwhistle,
+    refs.npcs.hagel_boos,
+    refs.npcs.flyn_etchersen,
+    refs.npcs.jake_kinner,
+  ],
   setup: [
     [
-      'An evening in a tavern, any time after ',
-      refs.events.n2_e217,
-      '. The inn is a stand-in: play it wherever the party sits down for a drink. ',
+      'The full-moon evening the party arrives in ',
+      refs.locations.rustmoor,
+      ', after ',
+      refs.scenes.bob_returns_cassian_s_ring,
+      ', while they kill time before the maze at midnight. They end up in a tavern. ',
       refs.npcs.tobin_reedwhistle,
       ' is by the hearth with a new song called “Still Alive”, written last night.',
     ],
@@ -38,8 +47,24 @@ export default createScene({
         {
           do: [
             [
+              'Around the tavern sit several people with the same look as the Dust-lost sailors on ',
+              refs.items.ride_the_lightning,
+              ': silver glitter in glassy eyes that never really look at anyone, absent, almost like zombies, but alive.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
               refs.npcs.tobin_reedwhistle,
-              ' unfolds a small pipe, lights it, and smiles at the party over the bowl.',
+              ' unfolds a small pipe, lights it, and smiles at the party over the bowl. Something in the bowl glitters silver, and the smoke smells sweet and faintly of metal.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'He is smoking Arcane Dust. Do not name it or point it out: it is up to the players to pay attention.',
             ],
           ],
         },
@@ -75,17 +100,17 @@ export default createScene({
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['A songbird grew old as it aged,'],
-            ['while wintery tempests all raged.'],
+            ['A songbird grew grey as it aged,'],
+            ['while winter’s wild tempests all raged.'],
             ['They took the arcane,'],
             ['and did not stay sane:'],
-            ['but yes, it still sings whilst it’s STEVE.'],
+            ['but yes, it still sings, though it’s STEVE.'],
           ],
         },
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['It sees the grey dust drifting by,'],
+            ['It watches the silver dust fly,'],
             ['its poison now darkens the sky.'],
             ['It spreads, town by town,'],
             ['the bird can’t come down:'],
@@ -109,7 +134,7 @@ export default createScene({
             ['they buried its burnt-up disguise.'],
             ['It’s not in the ground,'],
             ['it’s still to be found,'],
-            ['for now it’s back forced to write SLEEP.'],
+            ['and once again forced to spell SLEEP.'],
           ],
         },
       ],
@@ -128,9 +153,28 @@ export default createScene({
           ],
         },
         {
+          do: [
+            [
+              refs.npcs.tobin_reedwhistle,
+              ' does not wait for an answer. He presses the page he wrote the song on into their hands.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.tobin_reedwhistle,
+          say: [
+            ['No, no, don’t tell me now. Sleep on it.'],
+            ['Find me at breakfast and tell me what you’d change.'],
+          ],
+        },
+        {
           note: [
             [
-              'Give the players time to talk it over among themselves. The best moment is when they supply the rhymes themselves.',
+              'Hand the players the “Still Alive” sheet now. Do not let them solve it here: if someone calls out a rhyme, he grins and says to tell him in the morning. They work on it at the table during ',
+              refs.scenes.light_walks_auren_through_fajanet,
+              ', and the best moment, when they supply the rhymes themselves, comes at breakfast on their second day in ',
+              refs.locations.rustmoor,
+              '.',
             ],
           ],
         },
@@ -138,7 +182,7 @@ export default createScene({
       outcomes: [
         {
           icon: 'gi/GiPuzzle',
-          when: [['The party offers the rhymes that fit.']],
+          when: [['At breakfast, the party offers the rhymes that fit.']],
           response: [
             [
               refs.npcs.tobin_reedwhistle,
@@ -175,6 +219,104 @@ export default createScene({
             ],
           ],
         },
+      ],
+    },
+    {
+      title: 'The navy men',
+      lines: [
+        {
+          do: [
+            [
+              'Three old sailors at a corner table have been watching the party: ',
+              refs.npcs.hagel_boos,
+              ', ',
+              refs.npcs.flyn_etchersen,
+              ' and ',
+              refs.npcs.jake_kinner,
+              '. They are ex-navy, and they come over: they want to talk, and they want out of ',
+              refs.locations.rustmoor,
+              '. They call each other by their last names, except Kinner, who is Boozy.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Who they are is in the background of ',
+              refs.locations.rustmoor,
+              ': they have always kept logbooks, they do not know why it helps, and they take Arcane Dust to dim the pain of the mates they lost. Let them tell how those mates lost interest in shipping and drifted here.',
+            ],
+          ],
+        },
+        {
+          do: [['Before the talk ends, they ask to come with the party when it leaves.']],
+        },
+        {
+          note: [
+            [
+              'They have been trying to leave for a month or so. No merchant will take them: the holds are kept for salvage, and nobody wants Dust users aboard.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiShakingHands',
+          when: [['The party says yes.']],
+          response: [
+            [
+              'They join the party until the next place the ship docks, and will likely leave there. See how it goes.',
+            ],
+          ],
+          followUps: [
+            {
+              icon: 'gi/GiShipWheel',
+              when: [[refs.pcs.swift_starblade, ' wants them to stay on as his crew.']],
+              response: [
+                [
+                  'They could become his crew, which is what he wants. ',
+                  refs.npcs.flyn_etchersen,
+                  ' has to be convinced to stay and work for a pirate. He might accept it, since the party has only one pirate, and a paladin, ',
+                  refs.pcs.devan,
+                  ', to balance it out.',
+                ],
+              ],
+            },
+          ],
+        },
+        {
+          icon: 'gi/GiCancel',
+          when: [['The party says no.']],
+          response: [
+            [
+              refs.npcs.hagel_boos,
+              ': “Yeah, we figured. It’s been the standard answer for about a month. Y’all have a good one.”',
+            ],
+            [
+              'They go back to their own table. Then ',
+              refs.npcs.jake_kinner,
+              ' comes back for one more try:',
+            ],
+            [
+              '“Look, we’re navy men, we’re good men. We can man cannons, we’re experienced. Please, man, we just want to get out of here. We’re getting desperate.”',
+            ],
+          ],
+        },
+      ],
+    },
+  ],
+  outcomes: [
+    {
+      icon: 'gi/GiPathDistance',
+      when: [['They have wasted enough time here.']],
+      response: [
+        [
+          'It is nearly midnight. They head out for the quest of ',
+          refs.npcs.bob_the_merchant,
+          ': run ',
+          refs.scenes.four_stomps_under_the_moon,
+          '.',
+        ],
       ],
     },
   ],

@@ -9,3 +9,10 @@ BUN_VERSION = "1.4.4"
 
 [build.processing.html]
 pretty_urls = false
+
+# The campaign archive is private: keep every page out of search engines.
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"

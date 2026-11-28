@@ -1,22 +1,75 @@
-import { createFileRoute, Link, notFound, stripSearchParams } from '@tanstack/react-router'
+import {
+  createFileRoute,
+  Link,
+  notFound,
+  redirect,
+  stripSearchParams,
+} from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 
+import { EquipmentRules } from '#/components/library/equipment-rules'
 import { LibraryAttribution } from '#/components/library/library-attribution'
 import { LibraryCreatureSheet } from '#/components/library/library-creature-sheet'
 import { LibraryGallery } from '#/components/library/library-gallery'
 import { LibraryRuleText } from '#/components/library/library-rule-text'
-import { isLibraryType, librarySearch, libraryTypes } from '#/lib/published-library-routing'
+import { LibraryTypedCreature } from '#/components/library/library-typed-creature'
+import { MagicItemRules } from '#/components/library/magic-item-rules'
+import {
+  isLibraryType,
+  librarySearch,
+  libraryTypes,
+  MERGED_LIBRARY_TYPES,
+} from '#/lib/published-library-routing'
 
 export const Route = createFileRoute('/library/$type/$slug')({
   validateSearch: librarySearch,
   search: { middlewares: [stripSearchParams(librarySearch({}))] },
   beforeLoad: async ({ params, search }) => {
     const { type, slug } = params
+    // Own keys only: a URL segment such as `constructor` is not a merged type.
+    const merged = Object.hasOwn(MERGED_LIBRARY_TYPES, type)
+      ? MERGED_LIBRARY_TYPES[type]
+      : undefined
+    if (merged) {
+      // A merged entry may not keep the old printing; open its first one instead of a 404.
+      const library = await import('#/lib/published-library')
+      await library.loadLibraryDetail(merged, slug)
+      const kept = library.getLibraryEntry(merged, slug, Boolean(search.dm), search.version)
+      throw redirect({
+        to: '/library/$type/$slug',
+        params: { type: merged, slug },
+        search: kept ? search : { ...search, version: undefined },
+      })
+    }
     if (!isLibraryType(type)) throw notFound()
-    const { getLibraryEntry } = await import('#/lib/published-library')
+    const { getLibraryEntry, loadLibraryDetail } = await import('#/lib/published-library')
+    await loadLibraryDetail(type, slug)
     const entry = getLibraryEntry(type, slug, Boolean(search.dm), search.version)
     if (!entry) throw notFound()
-    return { entry, type }
+    const { typed: ref, publication } = entry.selected
+    // Text used under an open license shows the notice that license asks for.
+    const notice = publication
+      ? (await import('#/data/library/publications')).default[publication.key]?.notice
+      : undefined
+    const typed =
+      ref && 'monster' in ref
+        ? await (
+            await import('#/lib/load-monster')
+          ).loadMonsterPrinting(ref.monster, ref.publication)
+        : undefined
+    const magicItem =
+      ref && 'magicItem' in ref
+        ? await (
+            await import('#/lib/library-magic-items')
+          ).loadMagicItem(ref.magicItem, ref.publication)
+        : undefined
+    const equipment =
+      ref && 'equipment' in ref
+        ? await (
+            await import('#/lib/library-equipment')
+          ).loadEquipment(ref.equipment, ref.publication)
+        : undefined
+    return { entry, type, typed, magicItem, equipment, notice }
   },
   head: ({ match }) => ({
     meta: [
@@ -25,14 +78,13 @@ export const Route = createFileRoute('/library/$type/$slug')({
           ? match.context.entry.name + ' | The Lost Hope Library'
           : 'Library | The Lost Hope',
       },
-      ...(match.search.dm ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
     ],
   }),
   component: LibraryEntryPage,
 })
 
 function LibraryEntryPage() {
-  const { entry, type } = Route.useRouteContext()
+  const { entry, type, typed, magicItem, equipment, notice } = Route.useRouteContext()
   const search = Route.useSearch()
   const params = Route.useParams()
 
@@ -70,17 +122,14 @@ function LibraryEntryPage() {
           Publisher artwork reference
         </a>
       )}
-      {entry.relatedType && (
-        <Link
-          to="/library/$type/$slug"
-          params={{ type: entry.relatedType, slug: params.slug }}
-          search={{ dm: search.dm, q: search.q }}
-          className="text-primary w-fit text-sm underline"
-        >
-          See the {entry.relatedType === 'beasts' ? 'beast' : 'monster'} entry
-        </Link>
-      )}
-      {entry.selected.id === 'srd-5-1' || entry.selected.id === 'srd-5-2-1' ? (
+      {notice ? (
+        <p className="text-muted-foreground text-xs">
+          {notice}{' '}
+          <Link to="/library/licenses" className="underline">
+            Licenses
+          </Link>
+        </p>
+      ) : entry.selected.id === 'srd-5-1' || entry.selected.id === 'srd-5-2-1' ? (
         <LibraryAttribution versions={[entry.selected.id]} />
       ) : (
         !entry.selected.source && (
@@ -129,7 +178,17 @@ function LibraryEntryPage() {
             </Link>
           ))}
       </div>
-      {type === 'beasts' || type === 'monsters' ? (
+      {typed ? (
+        <LibraryTypedCreature
+          // A new creature or printing starts with nothing picked and its lowest level.
+          key={`${entry.name}:${entry.selected.id}`}
+          entry={entry}
+          typed={typed}
+          category={libraryTypes[type]}
+          dm={Boolean(search.dm)}
+          printings={printings}
+        />
+      ) : type === 'monsters' ? (
         <LibraryCreatureSheet
           entry={entry}
           category={libraryTypes[type]}
@@ -172,6 +231,8 @@ function LibraryEntryPage() {
                 </p>
               )}
               {printings}
+              {magicItem ? <MagicItemRules item={magicItem} /> : null}
+              {equipment ? <EquipmentRules item={equipment} /> : null}
               {entry.sections.map((section) => (
                 <section key={section.title + ':' + section.lines[0]} className="grid gap-2">
                   <h2 className="text-lg font-semibold">{section.title}</h2>

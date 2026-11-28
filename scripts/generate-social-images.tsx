@@ -29,7 +29,6 @@ import {
   validatePublicPageDescriptors,
   type PublicPageDescriptor,
 } from '../src/lib/public-page-descriptors'
-import { SITE_ORIGIN } from '../src/lib/site-origin'
 import { PUBLIC_PAGE_PATHS_FILE } from './public-page-paths'
 import { localSocialImagePath } from './social-image-assets'
 
@@ -72,6 +71,11 @@ async function loadFonts(): Promise<Font[]> {
   )
 }
 
+/**
+ * Every file under public/assets that a page may name as an image source. The responsive JPEGs
+ * under generated-images are left out: pages reach them through the responsive-image manifest,
+ * and listing all of them would make every page download about 200 KB of paths.
+ */
 async function listPublicAssets(
   directory = join(ROOT, 'public/assets'),
   publicPrefix = '/assets',
@@ -80,6 +84,7 @@ async function listPublicAssets(
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const filePath = join(directory, entry.name)
     const publicPath = `${publicPrefix}/${entry.name}`
+    if (publicPath === '/assets/generated-images') continue
     if (entry.isDirectory()) {
       assets.push(...(await listPublicAssets(filePath, publicPath)))
     } else if (entry.isFile()) {
@@ -509,10 +514,7 @@ async function generate(): Promise<void> {
       ),
     )
   } else {
-    await writeFile(
-      join(ROOT, 'public/robots.txt'),
-      `User-agent: *\nAllow: /\nDisallow: /_icons\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
-    )
+    await writeFile(join(ROOT, 'public/robots.txt'), 'User-agent: *\nDisallow: /\n')
     await writeFile(
       join(ROOT, 'public/_redirects'),
       [

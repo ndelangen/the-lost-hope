@@ -16,7 +16,7 @@ export default createEvent({
     ],
     [
       'The ',
-      refs.items.wolfie_tracking_ring,
+      refs.items.ring_of_hunger,
       ' vanished too. The DM later confirmed it still existed somewhere in the world and remained bound to ',
       refs.pcs.cassian_veyl,
       '. Its disappearance did not establish a cure for his transformation or hunger.',
@@ -32,5 +32,9 @@ export default createEvent({
   day: 24,
   location: refs.locations.borris_s_gambling_den,
   mark: { type: 'avatar', of: refs.pcs.cassian_veyl },
+  draws: [
+    { by: refs.pcs.cassian_veyl, card: refs.cards.the_talons },
+    { by: refs.pcs.cassian_veyl, card: refs.cards.the_treasure },
+  ],
   illustrations: ['/assets/scenes/cassian-loses-his-magic-items-and-wins-a-treasure-chest.png'],
 })

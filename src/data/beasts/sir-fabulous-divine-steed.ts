@@ -7,7 +7,6 @@ export default createBeast({
   previousPortraits: [
     { url: '/assets/npcs/sir-fabulous-divine-steed.png', description: 'Previous beast portrait' },
   ],
-  location: refs.locations.the_blackstone,
   species: 'Dire wolf',
   notes: [
     [
@@ -16,6 +15,11 @@ export default createBeast({
       ', now an enlarged and divinely altered dire wolf bonded to ',
       refs.pcs.devan,
       ' as his magical steed.',
+    ],
+    [
+      'He has no home of his own: wherever ',
+      refs.pcs.devan,
+      ' is, Sir Fabulous tends to be with him, unless he is stationed somewhere for a while.',
     ],
     ['His additional abilities and trained skill remain undecided.'],
   ],
@@ -68,6 +72,7 @@ export default createBeast({
           refs.rules.incapacitated,
           '.',
         ],
+        effects: [],
       },
       {
         key: 'bite',
@@ -90,7 +95,16 @@ export default createBeast({
             },
           ],
         },
-        text: ['If the target is Large or smaller, it has the ', refs.rules.prone, ' condition.'],
+        text: ['If the target is Large or smaller, it has ', { effect: 'prone' }, '.'],
+        effects: [
+          {
+            key: 'prone',
+            name: 'Prone',
+            lands: { on: 'hit' },
+            conditions: [refs.rules.prone],
+            lasts: { kind: 'until-removed' },
+          },
+        ],
       },
       {
         key: 'fell-glare',
@@ -98,13 +112,21 @@ export default createBeast({
         timing: 'reaction',
         icon: 'gi/GiSunbeams',
         text: ['When a creature within 60 ft. hits Devan:'],
+        effects: [
+          {
+            key: 'frightened',
+            name: 'Frightened',
+            lands: { on: 'failed-save' },
+            conditions: [refs.rules.frightened],
+            lasts: { kind: 'turn', boundary: 'end', whose: 'target' },
+          },
+        ],
         save: {
           ability: 'wis',
           dc: 'cha',
           target: { creatures: 1, range: 60, which: 'that hit Devan' },
           onFail: {
-            conditions: [refs.rules.frightened],
-            also: ['It lasts until the end of its next turn.'],
+            also: [{ effect: 'frightened' }],
           },
         },
       },

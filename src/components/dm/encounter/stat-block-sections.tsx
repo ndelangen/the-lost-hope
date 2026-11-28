@@ -3,11 +3,21 @@ import { Fragment, type ReactNode } from 'react'
 
 import { RuleTerm } from '#/components/rule-term'
 import { refs } from '#/data/generated/refs'
-import type { AbilityTiming, StatBlock } from '#/definitions/stat-block'
+import type { AbilityTiming } from '#/definitions/stat-block'
 import { ABILITY_GROUP_LABEL } from '#/lib/ability-index'
 import { ABILITY_KEYS, ruleOf, ruleRef, type RuleRef } from '#/lib/rules'
-import { formatSpeed, signed, sourceName, sourceUrl, type DerivedStats } from '#/lib/stat-block'
+import { isCreature } from '#/lib/stat-block'
+import {
+  formatSpeed,
+  signed,
+  sourceName,
+  sourceUrl,
+  type AnyStatBlock,
+  type DerivedStats,
+} from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
+
+import { useDensity } from './density'
 
 /** How each ability timing is labelled and drawn. */
 export const TIMING = {
@@ -17,43 +27,64 @@ export const TIMING = {
   trait: { label: ABILITY_GROUP_LABEL.trait, Icon: PawPrint },
 } satisfies Record<AbilityTiming, unknown>
 
-/** Size, creature type, challenge with its experience, and proficiency bonus on one line. */
-export function StatBlockHeadline({ stats, block }: { stats: StatBlock; block: DerivedStats }) {
+/** "beasts", "monstrosities": a creature type as a swarm names its members. */
+function plural(type: string) {
+  return type.endsWith('y') ? type.slice(0, -1) + 'ies' : type + 's'
+}
+
+/** Size, creature type, challenge with its experience (a PC's level), and proficiency bonus. */
+export function StatBlockHeadline({ stats, block }: { stats: AnyStatBlock; block: DerivedStats }) {
   return (
     <p className="text-muted-foreground text-sm">
       <RuleTerm rule={ruleRef(stats.size)} />{' '}
-      <RuleTerm rule={ruleRef(stats.type)}>
-        {ruleOf(ruleRef(stats.type)).name.toLowerCase()}
-      </RuleTerm>{' '}
-      · <RuleTerm rule={refs.rules.challenge_rating} /> {stats.cr} ({block.experience} XP) ·{' '}
+      {stats.swarmOf ? (
+        <>
+          swarm of <RuleTerm rule={ruleRef(stats.swarmOf)} />{' '}
+          <RuleTerm rule={ruleRef(stats.type)}>
+            {plural(ruleOf(ruleRef(stats.type)).name.toLowerCase())}
+          </RuleTerm>
+        </>
+      ) : (
+        <RuleTerm rule={ruleRef(stats.type)}>
+          {ruleOf(ruleRef(stats.type)).name.toLowerCase()}
+        </RuleTerm>
+      )}{' '}
+      ·{' '}
+      {!isCreature(stats) ? (
+        <>level {stats.level} · </>
+      ) : stats.cr ? (
+        <>
+          <RuleTerm rule={refs.rules.challenge_rating} /> {stats.cr} ({block.experience} XP) ·{' '}
+        </>
+      ) : // A summoned creature or companion has no challenge rating: it follows its owner.
+      null}
       <RuleTerm rule={refs.rules.proficiency_bonus} /> {signed(block.proficiencyBonus)}
     </p>
   )
 }
 
-/** Every saving throw with its ability score, proficient saves outlined. */
-export function SavingThrows({ stats, block }: { stats: StatBlock; block: DerivedStats }) {
+/** Every saving throw as a chip with its bonus, which already includes proficiency. */
+export function SavingThrows({ block }: { block: DerivedStats }) {
+  const focus = useDensity() === 'focus'
   return (
     <section aria-labelledby="saves-heading" className="grid gap-1">
       <h3 id="saves-heading" className="text-muted-foreground text-xs font-semibold uppercase">
         <RuleTerm rule={refs.rules.saving_throw}>Saving throws</RuleTerm>
       </h3>
-      <dl className="grid grid-cols-3 gap-2">
+      <dl className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {ABILITY_KEYS.map((ability) => (
           <div
             key={ability}
             className={cn(
-              'bg-muted/50 rounded-md px-2 py-1',
-              stats.saves?.[ability] && 'ring-foreground/30 ring-1',
+              'bg-muted/50 flex items-center justify-between rounded-md px-2.5',
+              focus ? 'h-11' : 'h-8',
             )}
           >
-            <dt className="text-muted-foreground text-xs">
-              <RuleTerm rule={ruleRef(ability)}>{ruleOf(ruleRef(ability)).name}</RuleTerm>
-              {stats.saves?.[ability] ? ' · proficient' : ''}
+            <dt className="text-muted-foreground text-xs font-semibold">
+              <RuleTerm rule={ruleRef(ability)} />
             </dt>
-            <dd className="font-semibold tabular-nums">d20 {signed(block.saves[ability])}</dd>
-            <dd className="text-muted-foreground text-xs tabular-nums">
-              {stats.scores[ability]} ({signed(block.modifier[ability])})
+            <dd className={cn('font-bold tabular-nums', focus ? 'text-xl' : 'text-base')}>
+              {signed(block.saves[ability])}
             </dd>
           </div>
         ))}
@@ -65,7 +96,7 @@ export function SavingThrows({ stats, block }: { stats: StatBlock; block: Derive
 type Fact = { key: string; label: ReactNode; value: ReactNode }
 
 /** Hit points, armor, initiative, speed, skills, senses, and damage defences as a short list. */
-export function StatFacts({ stats, block }: { stats: StatBlock; block: DerivedStats }) {
+export function StatFacts({ stats, block }: { stats: AnyStatBlock; block: DerivedStats }) {
   const immune = [...(stats.damageImmunities ?? []), ...(stats.conditionImmunities ?? [])]
   const facts: readonly Fact[] = [
     {
@@ -121,12 +152,12 @@ export function StatFacts({ stats, block }: { stats: StatBlock; block: DerivedSt
     {
       key: 'resistant',
       label: <RuleTerm rule={refs.rules.resistance}>Resistant</RuleTerm>,
-      value: termList(stats.damageResistances),
+      value: joinedTerms(termList(stats.damageResistances), nonmagical(stats, 'resistances')),
     },
     {
       key: 'immune',
       label: <RuleTerm rule={refs.rules.immunity}>Immune</RuleTerm>,
-      value: termList(immune),
+      value: joinedTerms(termList(immune), nonmagical(stats, 'immunities')),
     },
   ]
 
@@ -145,7 +176,15 @@ export function StatFacts({ stats, block }: { stats: StatBlock; block: DerivedSt
 }
 
 /** Which SRD creatures the block adapts, and what changed, or that it is homebrew. */
-export function StatSource({ stats }: { stats: StatBlock }) {
+export function StatSource({ stats }: { stats: AnyStatBlock }) {
+  if (!isCreature(stats))
+    return (
+      <p className="text-muted-foreground border-border border-t pt-2 text-xs">
+        From the player’s character sheet.
+      </p>
+    )
+  // A library printing names its publication itself.
+  if (!('source' in stats)) return null
   return (
     <p className="text-muted-foreground border-border border-t pt-2 text-xs">
       {stats.source.adaptedFrom.length > 0 ? (
@@ -171,6 +210,31 @@ export function StatSource({ stats }: { stats: StatBlock }) {
       )}
       {stats.source.changes}
     </p>
+  )
+}
+
+/** Damage a 2014 creature shrugs off only from nonmagical attacks, read as the book prints it. */
+function nonmagical(stats: AnyStatBlock, which: 'resistances' | 'immunities') {
+  if (!isCreature(stats)) return undefined
+  const types = which === 'resistances' ? stats.nonmagicalResistances : stats.nonmagicalImmunities
+  const list = termList(types)
+  if (!list) return undefined
+  const except = stats.nonmagicalExcept ? ` that aren’t ${stats.nonmagicalExcept}` : ''
+  return (
+    <>
+      {list} from nonmagical attacks{except}
+    </>
+  )
+}
+
+/** Two term lists as one, separated by a semicolon. */
+function joinedTerms(first: ReactNode, second: ReactNode) {
+  if (!first) return second
+  if (!second) return first
+  return (
+    <>
+      {first}; {second}
+    </>
   )
 }
 

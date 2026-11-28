@@ -2,8 +2,8 @@ import { Play } from 'lucide-react'
 import { useId, useRef, useState, type ReactNode } from 'react'
 
 import { RuleTerm } from '#/components/rule-term'
+import { SpellTerm } from '#/components/spell-term'
 import { HoverPreview } from '#/components/ui/hover-preview'
-import type { StatBlock } from '#/definitions/stat-block'
 import {
   abilityTextSegments,
   plainAbilityText,
@@ -12,6 +12,7 @@ import {
   type DerivedStatBlock,
 } from '#/lib/dm-ability-text'
 import { abilityKey, type UseCount } from '#/lib/encounter'
+import type { AnyStatBlock } from '#/lib/stat-block'
 import { allAbilities } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
@@ -84,8 +85,32 @@ function Segment({
       )
     case 'rule':
       return <RuleTerm rule={segment.rule}>{segment.label}</RuleTerm>
+    case 'spell':
+      return <SpellTerm spell={segment.spell} />
     case 'ability':
       return <AbilityChip segment={segment} chip={chip} referenced={describe?.(segment.key)} />
+    case 'effect':
+      return (
+        <HoverPreview
+          interactive
+          content={
+            <>
+              <strong>{segment.summary}</strong>
+              {segment.details ? <span>{segment.details}</span> : null}
+            </>
+          }
+        >
+          <button
+            type="button"
+            className={cn(
+              chip,
+              'cursor-help bg-amber-500/15 font-medium text-amber-900 dark:text-amber-200',
+            )}
+          >
+            {segment.summary}
+          </button>
+        </HoverPreview>
+      )
   }
 }
 
@@ -163,7 +188,7 @@ function AbilityChip({
  * here, their remaining uses and a Use action.
  */
 export function describeReferences(
-  stats: StatBlock,
+  stats: AnyStatBlock,
   block: DerivedStatBlock,
   counts: Readonly<Record<string, UseCount | undefined>>,
   use: (key: string, count: UseCount) => void,
