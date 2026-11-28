@@ -174,7 +174,7 @@ export default createScene({
             [
               'He answers only what is asked. On ',
               refs.npcs.onana_tempest,
-              ': “He is a friend. I have few.” On what they should do about the ship: “He wrote that to you, not to me.”',
+              ': “He is a friend. I have few.” On what they should do about the ship: “He wrote to you, not to me.”',
             ],
           ],
         },
