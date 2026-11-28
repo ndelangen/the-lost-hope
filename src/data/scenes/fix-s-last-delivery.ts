@@ -133,7 +133,7 @@ export default createScene({
       outcomes: [
         {
           icon: 'gi/GiCancel',
-          when: [['The party says no.']],
+          when: [['The party says no and lets her go.']],
           response: [
             [refs.pcs.fix, ' walks into the bar alone and drinks herself to death there.'],
           ],
@@ -142,6 +142,80 @@ export default createScene({
           icon: 'gi/GiBeerStein',
           when: [['The party joins ', refs.pcs.fix, '.']],
           response: [['Play the drinking game below.']],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['Someone tries to talk ', refs.pcs.fix, ' out of it.']],
+          response: [['Play What is there to live for? below.']],
+        },
+      ],
+    },
+    {
+      title: 'What is there to live for?',
+      onlyIf: [
+        [
+          'Someone tries to talk ',
+          refs.pcs.fix,
+          ' out of dying: now, or after any round of the drinking game.',
+        ],
+      ],
+      lines: [
+        { speaker: refs.pcs.fix, say: [['What is there to live for?']] },
+        {
+          note: [
+            [
+              'Let the player answer in their own words. Only a convincing reason counts, one that speaks to what ',
+              refs.pcs.fix,
+              ' has lost. Then whoever answered makes a ',
+              refs.rules.persuasion,
+              ' check, DC 20. A strong answer gives advantage, and others can Help.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Their bonuses make this very reachable: ',
+              refs.pcs.cassian_veyl,
+              ' +7, ',
+              refs.pcs.swift_starblade,
+              ' +6, ',
+              refs.pcs.devan,
+              ' +5. ',
+              refs.pcs.auren,
+              ' has no Persuasion.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              refs.pcs.cassian_veyl,
+              ' will likely cast Suggestion (Wisdom save DC 15). On a failed save she stops drinking for as long as it lasts, which keeps her alive tonight. It does not give her a reason to live: when it ends she asks again, and someone still has to answer her.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiLifeBuoy',
+          when: [['The check succeeds.']],
+          response: [
+            [
+              refs.pcs.fix,
+              ' puts the glass down and lives. The drinking game ends here, and what she does next is up to the table.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiBeerStein',
+          when: [['The check fails.']],
+          response: [
+            [
+              refs.pcs.fix,
+              ' shakes her head and drinks on. Someone can try a new reason after the next round.',
+            ],
+          ],
         },
       ],
     },
@@ -285,7 +359,7 @@ export default createScene({
     },
     {
       title: 'Fix’s head hits the table',
-      onlyIf: [['They drank with ', refs.pcs.fix, '.']],
+      onlyIf: [['They drank with ', refs.pcs.fix, ' and nobody talked her down.']],
       lines: [
         {
           do: [
