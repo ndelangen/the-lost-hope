@@ -59,10 +59,6 @@ export default createArc({
   ],
   plots: [
     {
-      name: 'An old crystal mine',
-      hook: [['Crystals are mined. Bring the party to an old crystal mine at some point.']],
-    },
-    {
       name: 'The war of machine and magic',
       hook: [
         [
