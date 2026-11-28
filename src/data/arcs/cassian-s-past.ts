@@ -43,6 +43,15 @@ export default createArc({
           ' got from his old mentor are a real coastline. Someone who has sailed it can say where.',
         ],
       ],
+      notes: [
+        [
+          'There are six of these stones, all from Gamora Quill. Laid out in two rows of three, their lines join into one coastline. Four of them carry a small diamond mark: two red (top left and bottom right) and two blue (top right and bottom left). A line from red to red and a line from blue to blue cross at a place on the world map. Only with all six does it point anywhere.',
+        ],
+        [
+          refs.pcs.cassian_veyl,
+          ' has the first. The second is in the strongbox of the ghast captain on the crashed battleship (the ghoul hold job off the Rustmoor job board).',
+        ],
+      ],
       npcs: [refs.npcs.hagel_boos],
     },
   ],
