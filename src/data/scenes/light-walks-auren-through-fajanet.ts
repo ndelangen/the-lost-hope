@@ -248,6 +248,15 @@ export default createScene({
           note: [['Skip if short on time.']],
         },
         {
+          do: [
+            [
+              'On the walk: an avenue of flowering trees, the blossom drifting down onto the path. ',
+              refs.npcs.light_13th_marshal,
+              ' catches a petal, turns it over in his fingers, and lets it go.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [
             [
@@ -341,6 +350,15 @@ export default createScene({
               ' the party has just seen in ',
               refs.locations.the_caves_of_steel,
               '.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'On the walk: a little stone bridge over a stream so clear that every pebble shows. They stop halfway across, and ',
+              refs.npcs.light_13th_marshal,
+              ' leans on the rail before he goes on.',
             ],
           ],
         },
