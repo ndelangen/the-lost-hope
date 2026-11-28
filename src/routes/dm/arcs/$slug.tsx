@@ -62,7 +62,15 @@ function ArcRoute() {
                     <h3 className="font-semibold">{plot.name}</h3>
                     <div className="flex items-center gap-3">
                       <DmFaces people={plotCast(plot)} max={5} />
-                      <Pill variant={plot.status === 'open' ? 'warning' : 'secondary'}>
+                      <Pill
+                        variant={
+                          plot.status === 'open'
+                            ? 'warning'
+                            : plot.status === 'parked'
+                              ? 'outline'
+                              : 'secondary'
+                        }
+                      >
                         {plot.status}
                       </Pill>
                     </div>

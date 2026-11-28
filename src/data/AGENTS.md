@@ -72,7 +72,8 @@ canon.
   three lists at most. Ready scenes show under "Ready for session"; past scenes leave the dashboard
   and stay reachable under "Past scenes".
 - Scenes own the location, setup, and possible outcomes. Events own what happened in play. Linking
-  an event leaves the plot open until the DM closes it.
+  an event leaves the plot open until the DM closes it. A plot set aside on purpose, with the
+  players told it is on hold, is `parked`: still unresolved, but not offered as a next step.
 - A scene has no list of related records: what it mentions is derived from its fields and the refs
   in its text, so link a record by writing it into the text where it matters.
 - A scene's `npcs` is its cast. A scene that can turn into a fight lists who fights and how many in

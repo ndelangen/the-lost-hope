@@ -21,6 +21,7 @@ export default createArc({
     },
     {
       name: 'Bring Swift’s sister to Sylvia',
+      status: 'parked',
       hook: [
         [
           '',
@@ -34,6 +35,7 @@ export default createArc({
     },
     {
       name: 'What the silver container holds',
+      status: 'parked',
       hook: [
         [
           'Under the full moon in ',
