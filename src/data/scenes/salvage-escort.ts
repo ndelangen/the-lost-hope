@@ -74,7 +74,7 @@ export default createScene({
       },
       outcomes: [
         {
-          icon: 'gi/GiCoinsPile',
+          icon: 'gi/GiHand',
           when: [['They throw coins, jewellery or other precious metal to distract them.']],
           response: [
             [
