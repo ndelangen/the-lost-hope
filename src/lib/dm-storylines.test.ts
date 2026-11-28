@@ -103,8 +103,11 @@ describe('storyline map', () => {
     const lines = buildStorylines(campaignArcs)
     const columns = assignColumns(lines)
     const open = lines.filter((line) => line.next.length > 0)
-    const quietest = open.toSorted((a, b) => (a.last ?? 0) - (b.last ?? 0))[0]!
-    expect(columns.get(quietest.key)).toBe(Math.max(...open.map((l) => columns.get(l.key)!)))
+    const edge = Math.max(...open.map((l) => columns.get(l.key)!))
+    const atEdge = open.find((line) => columns.get(line.key) === edge)!
+    // Several open arcs can be equally quiet (unplayed ones all are), so check the arc at the
+    // edge is one of the quietest rather than a particular one.
+    expect(atEdge.last ?? 0).toBe(Math.min(...open.map((l) => l.last ?? 0)))
   })
 
   it('splits an arc off the older arc whose event it began at', () => {
