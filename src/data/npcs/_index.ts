@@ -24,6 +24,7 @@ import cloaked_snatcher from './cloaked-snatcher.ts'
 import corwin_hale from './corwin-hale.ts'
 import crowy from './crowy.ts'
 import dax from './dax.ts'
+import dobb from './dobb.ts'
 import dragon_of_the_mountain from './dragon-of-the-mountain.ts'
 import durgan_ashfang from './durgan-ashfang.ts'
 import dust_lost_sailor from './dust-lost-sailor.ts'
@@ -54,6 +55,7 @@ import mayor_of_fairhaven from './mayor-of-fairhaven.ts'
 import misha from './misha.ts'
 import mortimer_mafioso from './mortimer-mafioso.ts'
 import mr_bumblefoot from './mr-bumblefoot.ts'
+import nessa from './nessa.ts'
 import old_murl from './old-murl.ts'
 import old_pell from './old-pell.ts'
 import onana_tempest from './onana-tempest.ts'
@@ -190,5 +192,7 @@ export default {
   skipper_gubb,
   old_murl,
   auntie_sloo,
+  dobb,
+  nessa,
   scrap_thief,
 }
