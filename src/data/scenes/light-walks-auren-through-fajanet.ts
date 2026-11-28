@@ -37,11 +37,15 @@ export default createScene({
       ', so this is a scene for one player while the others watch.',
     ],
     [
-      'Give the other players something to do at the table meanwhile: hand them the lyrics of “Still Alive” from ',
+      'Give the other players something to do at the table meanwhile: the “Still Alive” sheet that ',
+      refs.npcs.tobin_reedwhistle,
+      ' gave them in ',
       refs.scenes.the_bard_s_new_song,
-      ' and let them work on decrypting the message ',
+      ', with his request to sleep on it. Let them work on decrypting the message ',
       refs.pcs.jim,
-      ' hid in it.',
+      ' hid in it. Their characters are asleep, so this is them turning it over in the night: whatever the players work out, the characters bring to breakfast with ',
+      refs.npcs.tobin_reedwhistle,
+      ' the next morning.',
     ],
     [
       'What ',
