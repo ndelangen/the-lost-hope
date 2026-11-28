@@ -23,5 +23,16 @@ export default createArc({
       ],
       scene: refs.scenes.boozy_asks_cassian_about_the_dead,
     },
+    {
+      name: 'An old client',
+      hook: [
+        [
+          'One of the people ',
+          refs.pcs.cassian_veyl,
+          ' lied to as a medium is travelling with the party, and half-recognises him.',
+        ],
+      ],
+      npcs: [refs.npcs.jake_kinner],
+    },
   ],
 })
