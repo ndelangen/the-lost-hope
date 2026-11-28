@@ -49,8 +49,9 @@ describe('player screen', () => {
 
   it('offers only real artwork, never placeholders or missing files', () => {
     const pictures = options.flatMap((option) => (option.src ? [option.src] : []))
-    // Jim's letter and the Tempest fleet roster and battle are drawn, not pictures.
-    expect(pictures.length).toBe(options.length - 3)
+    // Jim's letter, the Still Alive song sheet, and the Tempest fleet roster and battle are drawn,
+    // not pictures.
+    expect(pictures.length).toBe(options.length - 4)
     for (const src of pictures) {
       expect(src).not.toContain('placeholder')
       expect(src).not.toContain('placehold.co')
@@ -314,6 +315,7 @@ describe('player screen handouts', () => {
     expect(handouts.map((option) => option.selection.ref.key).toSorted()).toEqual([
       'book_of_gruumsh_page_4',
       'jims_letter',
+      'still_alive',
     ])
     expect(options[0]?.group).toBe('Handouts')
     for (const handout of handouts) expect(handout.playerCaption).toBeUndefined()

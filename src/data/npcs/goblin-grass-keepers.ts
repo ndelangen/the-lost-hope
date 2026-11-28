@@ -19,6 +19,11 @@ export default createNPC({
       refs.locations.fajanet,
       '. In the morning the shadow condenses on their grass, and they gather the Dust it leaves.',
     ],
+    [
+      'They go inside at night. In the early morning, while the shadow is still settling, they come out and do their routine of cleaning and upkeeping the grass. The shadow does not take them, because ',
+      refs.npcs.light_13th_marshal,
+      ' writes them first. Every night their names, thoughts and dreams are the first lines in his books. That is the deal: they harvest the Dust, and he remembers them. Because what he remembers he holds, they partly belong to him, and that is part of why they guard their turf so fiercely.',
+    ],
   ],
   stats: {
     size: 'small',

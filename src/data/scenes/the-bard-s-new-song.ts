@@ -5,6 +5,7 @@ export default createScene({
   name: 'The bard’s new song',
   location: refs.locations.rustmoor,
   illustrations: ['/assets/scenes/the-bard-s-new-song.png'],
+  handouts: ['still_alive'],
   npcs: [
     refs.npcs.tobin_reedwhistle,
     refs.npcs.hagel_boos,
@@ -99,17 +100,17 @@ export default createScene({
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['A songbird grew old as it aged,'],
-            ['while wintery tempests all raged.'],
+            ['A songbird grew grey as it aged,'],
+            ['while winter’s wild tempests all raged.'],
             ['They took the arcane,'],
             ['and did not stay sane:'],
-            ['but yes, it still sings whilst it’s STEVE.'],
+            ['but yes, it still sings, though it’s STEVE.'],
           ],
         },
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['It sees the silver dust drift by,'],
+            ['It watches the silver dust fly,'],
             ['its poison now darkens the sky.'],
             ['It spreads, town by town,'],
             ['the bird can’t come down:'],
@@ -133,7 +134,7 @@ export default createScene({
             ['they buried its burnt-up disguise.'],
             ['It’s not in the ground,'],
             ['it’s still to be found,'],
-            ['for now it’s back forced to write SLEEP.'],
+            ['and once again forced to spell SLEEP.'],
           ],
         },
       ],
@@ -152,9 +153,28 @@ export default createScene({
           ],
         },
         {
+          do: [
+            [
+              refs.npcs.tobin_reedwhistle,
+              ' does not wait for an answer. He presses the page he wrote the song on into their hands.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.tobin_reedwhistle,
+          say: [
+            ['No, no, don’t tell me now. Sleep on it.'],
+            ['Find me at breakfast and tell me what you’d change.'],
+          ],
+        },
+        {
           note: [
             [
-              'Give the players time to talk it over among themselves. The best moment is when they supply the rhymes themselves.',
+              'Hand the players the “Still Alive” sheet now. Do not let them solve it here: if someone calls out a rhyme, he grins and says to tell him in the morning. They work on it at the table during ',
+              refs.scenes.light_walks_auren_through_fajanet,
+              ', and the best moment, when they supply the rhymes themselves, comes at breakfast on their second day in ',
+              refs.locations.rustmoor,
+              '.',
             ],
           ],
         },
@@ -162,7 +182,7 @@ export default createScene({
       outcomes: [
         {
           icon: 'gi/GiPuzzle',
-          when: [['The party offers the rhymes that fit.']],
+          when: [['At breakfast, the party offers the rhymes that fit.']],
           response: [
             [
               refs.npcs.tobin_reedwhistle,

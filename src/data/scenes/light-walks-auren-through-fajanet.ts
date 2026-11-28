@@ -8,6 +8,7 @@ export default createScene({
     '/assets/scenes/light-walks-auren-through-fajanet.png',
     '/assets/scenes/light-walks-auren-through-fajanet-night.png',
   ],
+  handouts: ['still_alive'],
   alternateLocations: [
     refs.locations.rare_animal_dealer_s_premises,
     refs.locations.fajanet_guildhall,
@@ -35,6 +36,17 @@ export default createScene({
       'The rest of the party is asleep in ',
       refs.locations.rustmoor,
       ', so this is a scene for one player while the others watch.',
+    ],
+    [
+      'Give the other players something to do at the table meanwhile: the “Still Alive” sheet that ',
+      refs.npcs.tobin_reedwhistle,
+      ' gave them in ',
+      refs.scenes.the_bard_s_new_song,
+      ', with his request to sleep on it. Let them work on decrypting the message ',
+      refs.pcs.jim,
+      ' hid in it. Their characters are asleep, so this is them turning it over in the night: whatever the players work out, the characters bring to breakfast with ',
+      refs.npcs.tobin_reedwhistle,
+      ' the next morning.',
     ],
     [
       'What ',
@@ -156,6 +168,19 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [
+            [
+              'This is a walk, not an interrogation. Between the questions, let them simply walk for a while and enjoy the city. The moments marked “On the walk” carry no test: use as many as the time allows, in any order, and let ',
+              refs.pcs.auren,
+              '’s player describe what he notices.',
+            ],
+            [
+              refs.npcs.light_13th_marshal,
+              ' is enjoying himself, and it should show. He wants the world rid of its troubles so he can rest and enjoy it again, and this afternoon is a taste of that. He seldom gets out of his office.',
+            ],
+          ],
+        },
       ],
     },
     {
@@ -170,6 +195,9 @@ export default createScene({
             [
               'Keep to the rhythm: a serious question, then a casual one, then a serious one, then a casual one. The casual ones keep him friendly and hard to read.',
             ],
+            [
+              'Short on time: ask only the questions marked keep. Leave at least one casual question between the serious ones, so he stays friendly and hard to read.',
+            ],
           ],
         },
         {
@@ -177,8 +205,29 @@ export default createScene({
           say: [['You have a body made of metal and magic. How do you like it?']],
         },
         {
+          note: [['Keep, even when short on time.']],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Do you not miss having a human body?']],
+        },
+        {
+          note: [
+            [
+              'Keep, even when short on time. It sets up his offer at sunset to reclaim his humanity.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'On the walk: goblin grass-keepers are trimming the lawn by hand, blade by blade. One looks up, and ',
+              refs.npcs.light_13th_marshal,
+              ' greets her by name and asks after her knees. They do not ask who ',
+              refs.pcs.auren,
+              ' is.',
+            ],
+          ],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
@@ -189,8 +238,23 @@ export default createScene({
           ],
         },
         {
+          note: [['Skip if short on time.']],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Do you sleep? I never got the hang of it myself.']],
+        },
+        {
+          note: [['Skip if short on time.']],
+        },
+        {
+          do: [
+            [
+              'On the walk: an avenue of flowering trees, the blossom drifting down onto the path. ',
+              refs.npcs.light_13th_marshal,
+              ' catches a petal, turns it over in his fingers, and lets it go.',
+            ],
+          ],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
@@ -209,8 +273,23 @@ export default createScene({
           say: [['Will it?']],
         },
         {
+          note: [['Skip if short on time, together with the two freedom questions before it.']],
+        },
+        {
+          do: [
+            [
+              'On the walk: one of the city’s rare animals ambles across the path and stops to look at them. ',
+              refs.npcs.light_13th_marshal,
+              ' steps aside to let it pass and waits, in no hurry at all, until it has made up its mind.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Can you feel fear?'], ['Do you fear death?']],
+        },
+        {
+          note: [['Keep, even when short on time. Night tests his answer.']],
         },
         {
           note: [
@@ -227,8 +306,24 @@ export default createScene({
       title: 'So who will you choose to be?',
       lines: [
         {
+          do: [
+            [
+              'On the walk: they reach the fountain. ',
+              refs.npcs.light_13th_marshal,
+              ' sits on its edge and watches the water for a long moment without saying anything. “I do not get out often,” he says, and leaves it there.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['So who will you choose to be?']],
+        },
+        {
+          note: [
+            [
+              'Keep, even when short on time. To shorten it, ask only this line and drop the three examples that follow.',
+            ],
+          ],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
@@ -259,6 +354,15 @@ export default createScene({
           ],
         },
         {
+          do: [
+            [
+              'On the walk: a little stone bridge over a stream so clear that every pebble shows. They stop halfway across, and ',
+              refs.npcs.light_13th_marshal,
+              ' leans on the rail before he goes on.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['An adventurer? A free agent, fighting for whatever cause the day brings?']],
         },
@@ -270,11 +374,25 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [['Skip if short on time.']],
+        },
       ],
     },
     {
       title: 'How much do you remember?',
       lines: [
+        {
+          do: [
+            [
+              'On the walk: the afternoon turns golden over the mountains. If they have not been yet, this is where ',
+              refs.npcs.light_13th_marshal,
+              ' brings ',
+              refs.pcs.auren,
+              ' to his favourite spot, and they take in the view before he speaks again.',
+            ],
+          ],
+        },
         {
           speaker: refs.npcs.light_13th_marshal,
           say: [
@@ -288,6 +406,13 @@ export default createScene({
         {
           note: [
             [
+              'Keep, even when short on time. To shorten it, ask only last year and last century. It must come before the perfect-memory question, or the “no” tell does not work.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
               'Casual and indirect. Ask them one at a time and let each answer land: they lead up to the next question.',
             ],
           ],
@@ -295,6 +420,9 @@ export default createScene({
         {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Do you have a perfect memory?']],
+        },
+        {
+          note: [['Keep, even when short on time. His demand at sunset hangs on this.']],
         },
         {
           note: [
