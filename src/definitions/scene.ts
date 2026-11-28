@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { HANDOUTS, type HandoutKey } from '#/lib/handouts'
 import { ABILITY_KEYS } from '#/lib/rules'
 
 import { Content, DmContent } from './content'
@@ -171,6 +172,10 @@ export const Scene = deriveSlug(
       alternateLocations: z.array(entityRefOf('location')).default([]),
       battleMaps: z.array(entityRefOf('location')).default([]),
       illustrations: z.array(MediaUrl).default([]),
+      handouts: z
+        .array(z.enum(Object.keys(HANDOUTS) as [HandoutKey, ...HandoutKey[]]))
+        .default([])
+        .describe('Handouts the players are given or shown in this scene'),
       setup: DmContent.describe('The situation the scene opens on, in a paragraph or two'),
       beats: z
         .array(SceneBeat)

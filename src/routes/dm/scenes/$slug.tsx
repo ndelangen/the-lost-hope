@@ -14,6 +14,7 @@ import type { Location } from '#/definitions/location'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { arcs, sceneBriefs, scenes, table } from '#/lib/dm-campaign'
 import { plotsByScene } from '#/lib/dm-dashboard'
+import { HANDOUTS } from '#/lib/handouts'
 import { resolvePlayerScreenImage } from '#/lib/player-screen'
 import type { PlayerScreenImage } from '#/lib/player-screen-state'
 import { buildSceneBranches } from '#/lib/scene-branches'
@@ -206,6 +207,23 @@ function SceneRoute() {
 
         {illustrations}
         {battleMapList ? <Titled title="Battlemaps">{battleMapList}</Titled> : null}
+        {scene.handouts.length > 0 ? (
+          <Titled title="Handouts">
+            <ul className="flex flex-wrap gap-2">
+              {scene.handouts.map((key) => (
+                <li key={key}>
+                  <Link
+                    to={HANDOUTS[key].path}
+                    className="border-border hover:bg-muted inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium"
+                  >
+                    {HANDOUTS[key].name}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Titled>
+        ) : null}
         {/* From lg up, the people stay in reach in a column that follows the script down. */}
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
           {briefsPanel ? (

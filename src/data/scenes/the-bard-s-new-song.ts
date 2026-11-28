@@ -5,6 +5,7 @@ export default createScene({
   name: 'The bard’s new song',
   location: refs.locations.rustmoor,
   illustrations: ['/assets/scenes/the-bard-s-new-song.png'],
+  handouts: ['still_alive'],
   npcs: [
     refs.npcs.tobin_reedwhistle,
     refs.npcs.hagel_boos,
@@ -99,17 +100,17 @@ export default createScene({
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['A songbird grew old as it aged,'],
-            ['while wintery tempests all raged.'],
+            ['A songbird grew grey as it aged,'],
+            ['while winter’s wild tempests all raged.'],
             ['They took the arcane,'],
             ['and did not stay sane:'],
-            ['but yes, it still sings whilst it’s STEVE.'],
+            ['but yes, it still sings, though it’s STEVE.'],
           ],
         },
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['It sees the silver dust drift by,'],
+            ['It watches the silver dust fly,'],
             ['its poison now darkens the sky.'],
             ['It spreads, town by town,'],
             ['the bird can’t come down:'],
@@ -133,7 +134,7 @@ export default createScene({
             ['they buried its burnt-up disguise.'],
             ['It’s not in the ground,'],
             ['it’s still to be found,'],
-            ['for now it’s back forced to write SLEEP.'],
+            ['but now it is forced to write SLEEP.'],
           ],
         },
       ],
