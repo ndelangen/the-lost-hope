@@ -134872,7 +134872,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/eternal-love.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
+        "src/lib/outcome-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiEuropeanFlag",
