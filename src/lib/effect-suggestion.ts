@@ -76,6 +76,16 @@ function counted(
   }
 }
 
+/**
+ * The time limit a save-ends effect keeps, in rounds, when it lasts a counted number of rounds or
+ * minutes: failing every save never makes it last longer than that.
+ */
+function limitOf(lasts: { kind: string; amount?: string; unit?: string }) {
+  if (lasts.kind !== 'time' || !lasts.amount || !/^\d+$/.test(lasts.amount)) return {}
+  const perUnit = lasts.unit === 'round' ? 1 : lasts.unit === 'minute' ? 10 : undefined
+  return perUnit ? { limit: { rounds: Number(lasts.amount) * perUnit, of: EACH_TARGET } } : {}
+}
+
 const TAKES_DAMAGE = /\b(takes?|taking|deals?) (any )?damage\b/i
 
 /**
@@ -375,7 +385,7 @@ export function suggestFromAbilityEffect(
   const { lasts } = effect
   const turnly: DurationChoice | undefined =
     effect.ends?.repeatSave?.includes('end-of-turn') && save?.dc !== undefined
-      ? { kind: 'save-ends', dc: save.dc, ability: save.ability }
+      ? { kind: 'save-ends', dc: save.dc, ability: save.ability, ...limitOf(lasts) }
       : lasts.kind === 'turn'
         ? {
             kind: lasts.boundary === 'end' ? 'end-of-turn' : 'start-of-turn',
@@ -435,7 +445,7 @@ export function suggestFromSpellEffect(
   const save = effect.lands.on === 'failed-save' ? { dc, ability: effect.lands.save } : undefined
   const duration: DurationChoice | undefined =
     effect.ends?.repeatSave?.includes('end-of-turn') && save
-      ? { kind: 'save-ends', ...save }
+      ? { kind: 'save-ends', ...save, ...limitOf(lasts) }
       : lasts.kind === 'turn' && (lasts.whose === 'target' || caster)
         ? {
             kind: lasts.boundary === 'end' ? 'end-of-turn' : 'start-of-turn',

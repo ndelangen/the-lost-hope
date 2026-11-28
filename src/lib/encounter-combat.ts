@@ -32,6 +32,14 @@ const ConditionDuration = z.discriminatedUnion('kind', [
     kind: z.literal('save-ends'),
     dc: z.number().int().positive(),
     ability: AbilityId,
+    /** The longest it lasts when the saves keep failing: it expires like a `rounds` duration. */
+    limit: z
+      .strictObject({
+        rounds: z.number().int().positive(),
+        of: z.string(),
+        untilRound: z.number().int().positive(),
+      })
+      .optional(),
   }),
 ])
 
@@ -112,6 +120,8 @@ const DurationChoiceSchema = z.discriminatedUnion('kind', [
     kind: z.literal('save-ends'),
     dc: z.number().int().positive(),
     ability: AbilityId,
+    /** The longest it lasts when the saves keep failing, such as a spell's one minute. */
+    limit: z.strictObject({ rounds: z.number().int().positive(), of: z.string() }).optional(),
   }),
 ])
 
@@ -223,12 +233,25 @@ export type EffectStage = z.infer<typeof EffectStage>
 export const EACH_TARGET = '@target'
 
 function forTarget(choice: DurationChoice, target: string): DurationChoice {
+  if (choice.kind === 'save-ends')
+    return choice.limit?.of === EACH_TARGET
+      ? { ...choice, limit: { ...choice.limit, of: target } }
+      : choice
   return 'of' in choice && choice.of === EACH_TARGET ? { ...choice, of: target } : choice
 }
 
 function durationOf(choice: DurationChoice, round: number): ConditionDuration {
-  return choice.kind === 'rounds'
-    ? { kind: 'rounds', rounds: choice.rounds, of: choice.of, untilRound: round + choice.rounds }
+  if (choice.kind === 'rounds')
+    return {
+      kind: 'rounds',
+      rounds: choice.rounds,
+      of: choice.of,
+      untilRound: round + choice.rounds,
+    }
+  if (choice.kind === 'save-ends' && choice.limit)
+    return { ...choice, limit: { ...choice.limit, untilRound: round + choice.limit.rounds } }
+  return choice.kind === 'save-ends'
+    ? { kind: choice.kind, dc: choice.dc, ability: choice.ability }
     : choice
 }
 
@@ -523,7 +546,7 @@ export function describeDuration(duration: ConditionDuration, nameOf: (id: strin
     case 'rounds':
       return `${duration.rounds} ${duration.rounds === 1 ? 'round' : 'rounds'} (ends round ${duration.untilRound})`
     case 'save-ends':
-      return `save ends: DC ${duration.dc} ${rules[duration.ability].name}`
+      return `save ends: DC ${duration.dc} ${rules[duration.ability].name}${duration.limit ? `, at most ${duration.limit.rounds} ${duration.limit.rounds === 1 ? 'round' : 'rounds'} (ends round ${duration.limit.untilRound})` : ''}`
   }
 }
 
@@ -540,6 +563,8 @@ function expiresAt(
     return duration.of === boundary.of
   if (duration.kind === 'rounds' && boundary.kind === 'start')
     return duration.of === boundary.of && boundary.round >= duration.untilRound
+  if (duration.kind === 'save-ends' && duration.limit && boundary.kind === 'start')
+    return duration.limit.of === boundary.of && boundary.round >= duration.limit.untilRound
   return false
 }
 
