@@ -134,7 +134,7 @@ export default createScene({
             ['they buried its burnt-up disguise.'],
             ['It’s not in the ground,'],
             ['it’s still to be found,'],
-            ['but now it is forced to write SLEEP.'],
+            ['and once again forced to write SLEEP.'],
           ],
         },
       ],
