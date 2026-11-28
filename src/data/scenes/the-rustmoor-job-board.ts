@@ -16,7 +16,7 @@ export default createScene({
     [
       'Every job is short and shallow on purpose: these are filler quests. The real goal of the day is that the party leaves determined to go and see ',
       refs.npcs.light_13th_marshal,
-      ', not distracted by the board. The rewards are proposals.',
+      ', not distracted by the board.',
     ],
   ],
   beats: [
