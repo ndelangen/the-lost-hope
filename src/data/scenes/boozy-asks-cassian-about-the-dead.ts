@@ -24,7 +24,7 @@ export default createScene({
       ' works.',
     ],
   ],
-  npcs: [refs.npcs.jake_kinner],
+  npcs: [refs.npcs.jake_kinner, refs.npcs.hagel_boos],
   beats: [
     {
       title: 'Night watch',
@@ -99,6 +99,45 @@ export default createScene({
             [
               refs.npcs.jake_kinner,
               ' grunts and goes back to his log. The gift does not show tonight. Hold the next beat for another time he is comforted.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Boos knows that coast',
+      lines: [
+        {
+          note: [
+            [
+              'Play this any time on the voyage when ',
+              refs.npcs.hagel_boos,
+              ' sees the stone ',
+              refs.pcs.cassian_veyl,
+              ' carries. It does not need the rest of the scene.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              refs.npcs.hagel_boos,
+              ' turns the stone over in his fingers, frowns, and traces the pale lines with a thumbnail.',
+            ],
+          ],
+        },
+        {
+          say: [['That’s no scratch. That’s a coastline. I’ve sailed it.']],
+          speaker: refs.npcs.hagel_boos,
+        },
+        {
+          note: [
+            [
+              'The truth about the stone is in the background of ',
+              refs.pcs.cassian_veyl,
+              '. Which coast it is has not been decided: let ',
+              refs.npcs.hagel_boos,
+              ' name it once it is, or have him check his logbook and promise to find the name.',
             ],
           ],
         },

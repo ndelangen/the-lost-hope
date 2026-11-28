@@ -450,6 +450,11 @@ export default createPC({
       ' may have noticed.',
     ],
     [
+      'Not from the player: the lines on his stone are a real stretch of coastline, a lead to where Gamora Quill can be found. ',
+      refs.npcs.hagel_boos,
+      ' knows that coast from his navy years. Which coast it is, and what waits there, is not decided.',
+    ],
+    [
       'Asked privately what he wants for his character, his player named connectedness. What Cassian cares about in the story is ',
       refs.pcs.jim,
       ' and the unity of the party. He held on to his bond with ',
