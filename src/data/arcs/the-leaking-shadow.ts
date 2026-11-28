@@ -43,6 +43,9 @@ export default createArc({
       ' writes those connections back by writing about the users’ lives, thoughts and emotions.',
     ],
     [
+      'Crystals do not come from the leak. They are mined, then charged and recharged with magical devices. They cost nobody their memories.',
+    ],
+    [
       'Arcane Dust spoils fast. As a drug it is good for a day or two, and as fuel for a week or two. Everyone who runs on it needs a steady supply. Spoiled Dust stops glittering after a while, and later it disappears completely, so no old Dust lies around anywhere.',
     ],
     [
@@ -55,6 +58,10 @@ export default createArc({
     ],
   ],
   plots: [
+    {
+      name: 'An old crystal mine',
+      hook: [['Crystals are mined. Bring the party to an old crystal mine at some point.']],
+    },
     {
       name: 'The war of machine and magic',
       hook: [
