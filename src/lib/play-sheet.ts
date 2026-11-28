@@ -117,7 +117,8 @@ export function spendTrack(encounter: Encounter, id: string, track: Track, amoun
 
 /**
  * The player takes damage. Dropping to 0 HP starts death saves and ends concentration; damage while
- * already dying is a failed death save.
+ * already dying is a failed death save, and damage while stable restarts death saves with one
+ * failure. A dead character takes no more damage.
  */
 export function takeDamage(
   encounter: Encounter,
@@ -126,7 +127,10 @@ export function takeDamage(
   amount: number,
 ): Encounter {
   if (amount <= 0) return encounter
-  if (encounter.values[id]?.dying) return deathSave(encounter, id, 'failure')
+  const { dying, stable, dead } = encounter.values[id] ?? {}
+  if (dead) return encounter
+  if (dying) return deathSave(encounter, id, 'failure')
+  if (stable) return deathSave(startDying(encounter, id), id, 'failure')
   const hurt = adjustHp(encounter, id, start, -amount)
   const wasUp = liveStats(start, encounter.values[id]).hp !== 0
   if (!wasUp || liveStats(start, hurt.values[id]).hp !== 0) return hurt
@@ -148,17 +152,21 @@ export function setPlayStat(
   if (field !== 'hp' || set === encounter) return set
   if (value > 0) return backUp(set, id)
   const { dying, stable, dead } = set.values[id] ?? {}
-  return dying || stable || dead ? set : startDying(set, id)
+  // At 0 HP the character is Unconscious, which ends concentration.
+  return dying || stable || dead ? set : startDying(setConcentration(set, id, undefined), id)
 }
 
-/** Any healing brings a character at 0 HP back up and ends the death saves. */
+/**
+ * Any healing brings a character at 0 HP back up and ends the death saves. Healing cannot bring a
+ * dead character back; that takes a revival.
+ */
 export function heal(
   encounter: Encounter,
   id: string,
   start: StartingStats,
   amount: number,
 ): Encounter {
-  if (amount <= 0) return encounter
+  if (amount <= 0 || encounter.values[id]?.dead) return encounter
   return adjustHp(backUp(encounter, id), id, start, amount)
 }
 
