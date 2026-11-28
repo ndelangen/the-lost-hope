@@ -28,5 +28,8 @@ export default createItem({
       refs.events.n2_e167,
       ' are the same bargain with the demon, offered through two doors: it wants an innocent. The ritual takes the heart of one, the closet takes the whole person.',
     ],
+    [
+      'Whoever is locked in is lost for good: the demon takes them and there is no way back, not even by a later swap. Getting the broom back is an act of real evil, because it is a demon broom.',
+    ],
   ],
 })

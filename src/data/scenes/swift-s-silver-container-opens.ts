@@ -55,7 +55,7 @@ export default createScene({
         {
           note: [
             [
-              'He cannot simply take it: to get it back he has to lock someone into the closet in its place. That person has to be innocent, as with the crossroads ritual: it is the same bargain.',
+              'He cannot simply take it: to get it back he has to lock someone into the closet in its place. That person has to be innocent, as with the crossroads ritual: it is the same bargain. That person is lost for good, so taking the broom back is an act of real evil.',
             ],
           ],
         },
