@@ -26,7 +26,7 @@ export default createNPC({
       refs.pcs.cassian_veyl,
       ', under an old alias. ',
       refs.npcs.jake_kinner,
-      ' half-recognises him and cannot place him. When or whether it clicks is not decided.',
+      ' half-recognises him and cannot place him. It was long ago, Cassian is not the man he was, and Arcane Dust has taken some of what Boozy remembers. When or whether it clicks for him is not decided.',
     ],
   ],
   stats: refs.creatures.commoner,

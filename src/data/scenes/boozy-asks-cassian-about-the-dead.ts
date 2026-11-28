@@ -51,6 +51,37 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [
+            [
+              'When ',
+              refs.npcs.jake_kinner,
+              ' is squinting at him, have ',
+              refs.pcs.cassian_veyl,
+              ' roll a DC 15 Intelligence (History) check.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiDoubleFaceMask',
+          when: [['The check succeeds.']],
+          response: [
+            [
+              'Tell ',
+              refs.pcs.cassian_veyl,
+              '’s player privately: years ago he told this man’s family that a brother would come home safe from sea.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShrug',
+          when: [['The check fails.']],
+          response: [
+            ['Just a face he feels he should know, like a hundred others from those years.'],
+          ],
+        },
       ],
     },
     {
