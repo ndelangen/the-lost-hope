@@ -103,7 +103,7 @@ export default createArc({
       name: 'The name he was given to serve',
       hook: [
         [
-          'His enemies call him the Iron Warden, and somewhere a dwarven officer still knows the designation KHAZ-THUR. Let someone say it to his face as an order, and let his player decide what it does to him.',
+          'His enemies call him the Iron Warden. His old designation, KHAZ-THUR, is written in Dwarvish on his own back. An innocent bystander dwarf happens to read it aloud. Then see how his player reacts.',
         ],
       ],
     },
