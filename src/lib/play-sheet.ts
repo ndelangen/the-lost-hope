@@ -6,6 +6,7 @@ import {
   backUp,
   deathSave,
   liveStats,
+  markDead,
   remainingUses,
   setConcentration,
   setExhaustion,
@@ -118,7 +119,7 @@ export function spendTrack(encounter: Encounter, id: string, track: Track, amoun
 /**
  * The player takes damage. Dropping to 0 HP starts death saves and ends concentration; damage while
  * already dying is a failed death save, and damage while stable restarts death saves with one
- * failure. A dead character takes no more damage.
+ * failure, unless Temporary Hit Points absorb all of it. A dead character takes no more damage.
  */
 export function takeDamage(
   encounter: Encounter,
@@ -129,8 +130,13 @@ export function takeDamage(
   if (amount <= 0) return encounter
   const { dying, stable, dead } = encounter.values[id] ?? {}
   if (dead) return encounter
-  if (dying) return deathSave(encounter, id, 'failure')
-  if (stable) return deathSave(startDying(encounter, id), id, 'failure')
+  if (dying || stable) {
+    // Temporary Hit Points still take the hit first; only damage past them is a failed save.
+    const { temp = 0 } = liveStats(start, encounter.values[id])
+    const shielded = adjustHp(encounter, id, start, -amount)
+    if (amount <= temp) return shielded
+    return deathSave(dying ? shielded : startDying(shielded, id), id, 'failure')
+  }
   const hurt = adjustHp(encounter, id, start, -amount)
   const wasUp = liveStats(start, encounter.values[id]).hp !== 0
   if (!wasUp || liveStats(start, hurt.values[id]).hp !== 0) return hurt
@@ -170,6 +176,25 @@ export function heal(
   return adjustHp(backUp(encounter, id), id, start, amount)
 }
 
+/**
+ * The player marked a death by mistake, such as a mis-tapped death save: they are dying again with
+ * two failures, or with fresh death saves when they were marked dead some other way.
+ */
+export function undoDeath(encounter: Encounter, id: string): Encounter {
+  const { dying, dead } = encounter.values[id] ?? {}
+  if (!dead) return encounter
+  const revived = markDead(encounter, id, false)
+  if (!dying) return startDying(revived, id)
+  const resumed = startDying(revived, id)
+  return {
+    ...resumed,
+    values: {
+      ...resumed.values,
+      [id]: { ...resumed.values[id], dying: { ...dying, failures: Math.min(2, dying.failures) } },
+    },
+  }
+}
+
 /** Spend one Hit Point Die on a short rest: the player rolls it and enters the total healed. */
 export function spendHitDie(
   encounter: Encounter,
@@ -178,7 +203,8 @@ export function spendHitDie(
   track: Track,
   healed: number,
 ): Encounter {
-  if (trackCount(track, encounter.values[id]).uses === 0) return encounter
+  if (encounter.values[id]?.dead || trackCount(track, encounter.values[id]).uses === 0)
+    return encounter
   return heal(spendTrack(encounter, id, track), id, start, healed)
 }
 

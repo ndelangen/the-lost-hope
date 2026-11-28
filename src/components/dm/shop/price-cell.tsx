@@ -100,7 +100,8 @@ function PriceForm({
 }) {
   const [amount, setAmount] = useState(String(view.price?.amount ?? ''))
   const [coin, setCoin] = useState<Coin>(view.price?.coin ?? 'gp')
-  const value = Number.parseFloat(amount)
+  // Prices display with thousands separators ("2,000 gp"), so accept them back.
+  const value = Number.parseFloat(amount.replaceAll(',', ''))
   const field = useRef<HTMLInputElement>(null)
 
   useEffect(() => {

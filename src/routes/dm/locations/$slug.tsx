@@ -33,10 +33,7 @@ export const Route = createFileRoute('/dm/locations/$slug')({
     return { key }
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData ? locations[loaderData.key]?.name : 'Location'} | DM` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${loaderData ? locations[loaderData.key]?.name : 'Location'} | DM` }],
   }),
   component: DmLocationRoute,
 })
@@ -86,7 +83,7 @@ function DmLocationRoute() {
           </div>
         </header>
         {location.notes ? <ContentRenderer content={location.notes} /> : null}
-        <ShopPanel locationKey={key} shop={location.shop} />
+        <ShopPanel key={key} locationKey={key} shop={location.shop} />
         <section className="grid gap-4">
           <h2 className="text-xl font-semibold tracking-tight">Places in {location.name}</h2>
           {places.length > 0 || mapOpened ? (

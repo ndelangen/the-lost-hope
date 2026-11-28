@@ -21,6 +21,7 @@ import {
   spendTrack,
   takeDamage,
   trackCount,
+  undoDeath,
 } from './play-sheet'
 import type { PlayablePcStats } from './stat-block'
 
@@ -99,6 +100,22 @@ describe('play sheet hit points', () => {
     expect(dead.values[id]?.dead).toBe(true)
     expect(heal(dead, id, start, 10)).toBe(dead)
     expect(takeDamage(dead, id, start, 10)).toBe(dead)
+  })
+
+  it('lets Temporary Hit Points absorb a hit while dying', () => {
+    const down = setTemp(takeDamage(fresh(), id, start, 99), id, 10)
+    const absorbed = takeDamage(down, id, start, 3).values[id]
+    expect(absorbed).toMatchObject({ temp: 7, dying: { successes: 0, failures: 0 } })
+    const through = takeDamage(down, id, start, 12).values[id]
+    expect(through?.temp).toBeUndefined()
+    expect(through?.dying).toEqual({ successes: 0, failures: 1 })
+  })
+
+  it('takes a mistaken death back to two failures', () => {
+    const dead = deathSave(takeDamage(fresh(), id, start, 99), id, 'failure', 3)
+    const back = undoDeath(dead, id).values[id]
+    expect(back?.dead).toBeUndefined()
+    expect(back?.dying).toEqual({ successes: 0, failures: 2 })
   })
 
   it('follows a hand-corrected HP into and out of dying', () => {
