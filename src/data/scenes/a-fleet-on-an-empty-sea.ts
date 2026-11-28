@@ -244,7 +244,7 @@ export default createScene({
         },
         {
           note: [
-            ['Each player who wants to takes a turn, in three checks. The DCs are proposals.'],
+            ['Each player who wants to takes a turn, in three checks.'],
             [
               'First a Wisdom (',
               refs.rules.perception,
