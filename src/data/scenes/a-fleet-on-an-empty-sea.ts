@@ -15,7 +15,13 @@ export default createScene({
     '/assets/scenes/a-fleet-on-an-empty-sea-devan-on-stage.png',
     '/assets/scenes/a-fleet-on-an-empty-sea-pearls.png',
   ],
-  npcs: [refs.npcs.caves_of_steel_fisher, refs.npcs.skipper_gubb, refs.npcs.auntie_sloo],
+  npcs: [
+    refs.npcs.caves_of_steel_fisher,
+    refs.npcs.skipper_gubb,
+    refs.npcs.auntie_sloo,
+    refs.npcs.dobb,
+    refs.npcs.nessa,
+  ],
   setup: [
     [
       'The party is in their airship over a giant ocean with no land in sight. This is their first contact with ',
@@ -373,6 +379,22 @@ export default createScene({
           response: [
             [
               'The third law stops anyone who knowingly tries to leave. A clever plan may get around it: judge by what the person does and what they know.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiEternalLove',
+          when: [['They notice, or ask about, ', refs.npcs.dobb, ' and ', refs.npcs.nessa, '.']],
+          response: [
+            [
+              'An optional extra: do not bring it up, but let the party take it on if they want. ',
+              refs.npcs.dobb,
+              ' has asked ',
+              refs.npcs.nessa,
+              ' to marry him a hundred times, and she always says no: “You don’t have the imagination I want.” New ideas for stories are what the Caves crave.',
+            ],
+            [
+              'If the party tells him a few small stories and tells him to mix things up a bit, he tries again with something new, and she says yes. The hall cheers.',
             ],
           ],
         },

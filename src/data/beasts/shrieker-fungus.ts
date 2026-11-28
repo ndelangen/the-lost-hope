@@ -10,7 +10,7 @@ export default createBeast({
     [
       'In the ',
       refs.locations.thornwall_maze,
-      ' they grow on the wrecks, their caps glittering with old Arcane Dust. Their screams carry over the walls and call the ',
+      ' they grow on the wrecks. Their screams carry over the walls and call the ',
       refs.beasts.shambling_mound,
       '.',
     ],

@@ -21,7 +21,12 @@ export default createItem({
       refs.items.swifts_silver_container,
       ' opens. To get it back, ',
       refs.pcs.swift_starblade,
-      ' has to lock someone into the closet in its place.',
+      ' has to lock someone into the closet in its place, and that person has to be innocent or the swap fails.',
+    ],
+    [
+      'The closet and the crossroads ritual from ',
+      refs.events.n2_e167,
+      ' are the same bargain with the demon, offered through two doors: it wants an innocent. The ritual takes the heart of one, the closet takes the whole person.',
     ],
   ],
 })

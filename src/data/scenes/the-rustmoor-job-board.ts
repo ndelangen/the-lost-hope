@@ -13,7 +13,11 @@ export default createScene({
       refs.npcs.hex,
       ': taking a job is exactly the kind of simple adventure that makes him lose his patience.',
     ],
-    ['Every job is short and shallow on purpose. The rewards are proposals.'],
+    [
+      'Every job is short and shallow on purpose: these are filler quests. The real goal of the day is that the party leaves determined to go and see ',
+      refs.npcs.light_13th_marshal,
+      ', not distracted by the board. The rewards are proposals.',
+    ],
   ],
   beats: [
     {

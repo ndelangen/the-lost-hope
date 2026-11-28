@@ -37,6 +37,15 @@ export default createItem({
       'The inspiration is the television series The Lost Room, and the broom closet is a nod to The Stanley Parable.',
     ],
     [
+      'The closet is the same bargain with the demon as the crossroads ritual from ',
+      refs.events.n2_e167,
+      ': it wants an innocent. Whoever ',
+      refs.pcs.swift_starblade,
+      ' locks in to take the ',
+      refs.items.demon_possessed_flying_broom,
+      '’s place has to be innocent, or the swap fails.',
+    ],
+    [
       'Not worked out yet: its limits, such as how many people fit in the closet, which locks count, and what happens to things left inside.',
     ],
   ],

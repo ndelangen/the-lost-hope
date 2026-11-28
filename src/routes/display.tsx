@@ -33,6 +33,12 @@ const JimsLetterOnScreen = lazy(() =>
   })),
 )
 
+const StillAliveOnScreen = lazy(() =>
+  import('#/components/player-screen/still-alive-on-screen').then((module) => ({
+    default: module.StillAliveOnScreen,
+  })),
+)
+
 /** The player-facing screen: a bare, full-window picture the DM picks from another window. */
 /**
  * A link can open the player screen on a fleet: `/display?fleet=tempest_family&screen=battle`. The
@@ -145,7 +151,7 @@ function PlayerScreenPage() {
             <FleetBattleOnScreen owner={showing.ref.key} />
           ) : (
             <Suspense fallback={null}>
-              <JimsLetterOnScreen />
+              {showing.ref.key === 'still_alive' ? <StillAliveOnScreen /> : <JimsLetterOnScreen />}
             </Suspense>
           )}
           {caption ? (
