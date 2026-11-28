@@ -17,7 +17,10 @@ const TRIES: Readonly<Record<string, readonly string[]>> = {
   SLEEP: ['sighs', 'skies'],
 }
 
-/** Tobin's own copy of “Still Alive”, in his hand, with the four words he could not fix. */
+/** How he wrote each odd word in plain hand, so nothing on the sheet singles it out. */
+const AS_WRITTEN: Readonly<Record<string, string>> = { STEVE: 'Steve' }
+
+/** Tobin's own copy of “Still Alive”, in his hand, with nothing marking the four words he could not fix. */
 export function StillAliveSheet({ className }: { className?: string }) {
   return (
     <OldPaper className={cn('px-8 py-12 sm:px-14 sm:py-14', className)}>
@@ -26,7 +29,7 @@ export function StillAliveSheet({ className }: { className?: string }) {
         <header className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-5xl font-bold sm:text-6xl">Still Alive</h1>
           <p className="text-xl opacity-70 sm:text-2xl">
-            came to me in the night ~ the ends don’t sit right yet!
+            came to me in the night ~ the ends don’t feel quite right!
           </p>
         </header>
         <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -45,9 +48,7 @@ export function StillAliveSheet({ className }: { className?: string }) {
               ))}
               <span>
                 {verse.lastLine}
-                <span className="underline [text-decoration-style:double] decoration-2 underline-offset-4">
-                  {verse.oddWord}
-                </span>
+                {AS_WRITTEN[verse.oddWord] ?? verse.oddWord.toLowerCase()}
                 {verse.after}
               </span>
               <span className="mt-1 -rotate-2 self-end text-xl opacity-60">
