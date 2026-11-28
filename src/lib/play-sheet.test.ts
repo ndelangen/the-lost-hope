@@ -4,6 +4,7 @@ import pcs from '#/data/pcs/_index'
 
 import {
   addPc,
+  deathSave,
   emptyEncounter,
   liveStats,
   setConcentration,
@@ -85,9 +86,25 @@ describe('play sheet hit points', () => {
     expect(up.values[id]?.dying).toBeUndefined()
   })
 
+  it('restarts death saves with one failure when a stable character is hit', () => {
+    const stable = deathSave(takeDamage(fresh(), id, start, 99), id, 'success', 3)
+    expect(stable.values[id]?.stable).toBe(true)
+    const hit = takeDamage(stable, id, start, 2).values[id]
+    expect(hit?.stable).toBeUndefined()
+    expect(hit?.dying).toEqual({ successes: 0, failures: 1 })
+  })
+
+  it('does not heal or hurt a dead character', () => {
+    const dead = deathSave(takeDamage(fresh(), id, start, 99), id, 'failure', 3)
+    expect(dead.values[id]?.dead).toBe(true)
+    expect(heal(dead, id, start, 10)).toBe(dead)
+    expect(takeDamage(dead, id, start, 10)).toBe(dead)
+  })
+
   it('follows a hand-corrected HP into and out of dying', () => {
-    const down = setPlayStat(fresh(), id, 'hp', 0)
+    const down = setPlayStat(setConcentration(fresh(), id, 'Bless'), id, 'hp', 0)
     expect(down.values[id]?.dying).toBeDefined()
+    expect(down.values[id]?.concentration).toBeUndefined()
     expect(setPlayStat(down, id, 'hp', 12).values[id]?.dying).toBeUndefined()
   })
 })
