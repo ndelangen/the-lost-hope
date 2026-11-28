@@ -12,9 +12,9 @@ export default createBeast({
   ],
   background: [
     [
-      'Its spores are laced with the old Arcane Dust of the ',
+      'Whoever breathes its spores in the ',
       refs.locations.thornwall_maze,
-      '. Whoever breathes them loses their bearings for a while.',
+      ' loses their bearings for a while.',
     ],
   ],
   stats: {

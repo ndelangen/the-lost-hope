@@ -32,7 +32,7 @@ export default createScene({
     [
       'The walls are 15 ft. of thorn grown through old wrecks. Climbing up for a look is a DC 13 Strength (',
       refs.rules.athletics,
-      ') check and costs 1d6 piercing damage. From the top they see the glow and the next turning or two, nothing more: the tops are a tangle. Cutting through a wall takes 10 minutes per square and is loud. The thorns are damp with Dust and only smoulder when burned, which is also loud.',
+      ') check and costs 1d6 piercing damage. From the top they see the glow and the next turning or two, nothing more: the tops are a tangle. Cutting through a wall takes 10 minutes per square and is loud. The thorns are damp and only smoulder when burned, which is also loud.',
     ],
     [
       'Noise brings the ',
@@ -307,7 +307,7 @@ export default createScene({
         {
           do: [
             [
-              'The path opens onto a round clearing under the open sky. In the middle rises a low mound of moss and mushrooms, thirty feet across, glittering silver. The moonlight on it is brighter than anywhere on the field.',
+              'The path opens onto a round clearing under the open sky. In the middle rises a low mound of moss and mushrooms, thirty feet across. The moonlight on it is brighter than anywhere on the field.',
             ],
           ],
         },
