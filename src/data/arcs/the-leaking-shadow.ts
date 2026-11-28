@@ -49,7 +49,9 @@ export default createArc({
       'Arcane Dust spoils fast. As a drug it is good for a day or two, and as fuel for a week or two. Everyone who runs on it needs a steady supply. Spoiled Dust stops glittering after a while, and later it disappears completely, so no old Dust lies around anywhere.',
     ],
     [
-      'The dwarves and the elves fought the Second Great War, machine against magic, and it ended within living memory. The elves lost. It is the same war as the war of the marshals against the elves: the marshals ordered it, and the dwarves built the machines and marched. Nothing records a first great war yet.',
+      'The dwarves and the elves fought the Second Great War, machine against magic, and it ended within living memory. The elves lost. Their nations were destroyed and no elven realm is left; the survivors live on scattered, in small enclaves such as ',
+      refs.locations.verdant_haven,
+      ', as refugees, in mixed villages, and as people sold into slavery. It is the same war as the war of the marshals against the elves: the marshals ordered it, and the dwarves built the machines and marched. Nothing records a first great war yet.',
     ],
     [
       'The dwarven war machines ran on Arcane Dust, and the Dust they carried disappeared long ago. A war machine left on a battlefield does nothing unless someone fits it with a crystal or feeds it fresh Dust, and even then it is unlikely to work to any degree: like a car abandoned outside for twenty years, it may not start, may run badly, or may have lost some functions completely, and these machines were also damaged in a warzone.',
