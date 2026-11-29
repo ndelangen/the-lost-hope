@@ -3090,6 +3090,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/salvage-escort.png',
   },
   {
+    id: 'scenes-the-clogged-mill',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/the-clogged-mill.png',
+    repositoryPath: 'assets/images/content/scenes/the-clogged-mill.png',
+  },
+  {
     id: 'scenes-light-walks-auren-through-fajanet',
     role: 'illustration',
     logicalSource: '/assets/scenes/light-walks-auren-through-fajanet.png',
