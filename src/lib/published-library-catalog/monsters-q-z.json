@@ -9599,61 +9599,18 @@
       {
         "id": "printing-ce4aaab0074b2254293a041c",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 8",
-              "Hit points · 6",
-              "Challenge · 1/4",
-              "Type · Undead",
-              "Speed · 20 ft.",
-              "XP · 10",
-              "Str · 13",
-              "Dex · 6",
-              "Con · 12",
-              "Int · 3",
-              "Wis · 6",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Immune to poison damage, Exhaustion, and Poisoned. Darkvision 60 ft., passive Perception 8. Understands the languages it knew in life and cannot speak."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Overwhelm. An enemy that starts its turn within 5 ft. of at least three Rotting Zombies that can see it loses 5 ft. of speed for each Rotting Zombie within 5 ft. until the start of its next turn. If that brings the enemy’s walking speed to 0, it is Restrained for the same duration.\nRise Again. The first time nonradiant damage reduces the zombie to 0 HP, it returns to full HP if its body survives. It falls Prone and is Incapacitated until the start of its next turn."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Slam (group attack). Melee weapon attack, +3 to hit, 5-ft. reach, one target. Hit 1 bludgeoning damage."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485986-rotting-zombie",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/589/1000/1000/638512254200345290.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/589/1000/1000/638512254200345290.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rotting_zombie"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-ba75d3b497b8c0bc519cd4df",
@@ -16770,15 +16727,18 @@
       {
         "id": "printing-9533107876c2381f56b1e259",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 17", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525108-sentient-planetoid",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/711/1000/1000/638844714232182075.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/711/1000/1000/638844714232182075.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sentient_planetoid"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -33526,72 +33486,17 @@
       {
         "id": "printing-3c1fac4a26c5d731aede3120",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Monstrosity",
-              "Speed · 30 ft., fly 30 ft.",
-              "XP · 40",
-              "Str · 14",
-              "Dex · 13",
-              "Con · 12",
-              "Int · 7",
-              "Wis · 10",
-              "Cha · 14"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486006-starving-harpy",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "starving_harpy"
           },
-          {
-            "title": "Description",
-            "lines": ["This minion harmonizes with a harpy's song and pushes prey into bad ground."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Natural armor. Blindsight 30 ft., passive Perception 10. Common, Giant."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Stat block, p. 143."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Chorus of Death. A starving harpy that hears a harpy's Alluring Song can harmonize without an action. It stops when the song ends, when it chooses, or if it becomes Deafened or Incapacitated. Each harmonizing starving harpy adds 50 ft. to the song's range and +1 to both the singer's Alluring Song and Beckon save DCs. The DC increase caps at +5.\nEcholocation. The starving harpy loses its blindsight while Deafened."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Grasping Talons (group attack). Melee weapon attack +4, reach 5 ft., one target. Hit 1 piercing damage per participant. The attackers can move a creature hit 5 ft. in any direction, or 10 ft. if at least three starving harpies joined the attack."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Harpy (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485875-harpy-mcdm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486006-starving-harpy"
+        }
       }
     ],
     "groups": ["Monstrosity"],
@@ -34508,70 +34413,17 @@
       {
         "id": "printing-120e59e6880947f02b41081e",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 2",
-              "Challenge · 1/8",
-              "Type · Monstrosity",
-              "Speed · 10 ft., fly 30 ft.",
-              "XP · 5",
-              "Str · 2",
-              "Dex · 13",
-              "Con · 8",
-              "Int · 1",
-              "Wis · 9",
-              "Cha · 2"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486007-stirge-broodling",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stirge_broodling"
           },
-          {
-            "title": "Classification",
-            "lines": ["Tiny Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Darkvision 60 ft., passive Perception 9. No languages."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or a failed save drops this minion to 0 HP. Damage from another source kills it only if that instance meets or exceeds its maximum HP. Otherwise it takes no damage.\nTiny Target. If nonpsychic damage drops an attached broodling to 0 HP, its host takes 1 damage of the same type."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Proboscis (group attack). Melee or ranged weapon attack, +3 to hit, reach 5 ft., one creature. Hit 1 piercing damage per participant. Each participating broodling may attach to the target and enter its space. An attached broodling moves with the target and cannot use Proboscis. The target or a creature that can reach it may spend an action or bonus action to detach every broodling on it. Each detached broodling chooses a nearest unoccupied space. Becoming Grappled, Incapacitated, Prone, or Restrained also detaches it.\nDrain Essence. A host that is neither a Construct nor an Undead loses 1 HP."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The printed Proboscis lists a 5-ft. reach and gives no separate ranged distance. Use the listed 5 ft. at the table."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Stirge (MCDM) (monster) · https://www.dndbeyond.com/monsters/4486008-stirge-mcdm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486007-stirge-broodling"
+        }
       }
     ],
     "groups": ["Monstrosity"],
@@ -45042,74 +44894,17 @@
       {
         "id": "printing-92c195259ddec5be2d868e5c",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 14",
-              "Challenge · 3",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 140",
-              "Str · 15",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 14",
-              "Wis · 12",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486019-time-raider-archon",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "time_raider_archon"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Time Raider), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Resists psychic damage. Immune to Blinded and Charmed. Darkvision 120 ft. Passive Perception 11. Common and Kuran'zoi."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or a failed save drops this minion to 0 HP. Damage from another source kills it only if that instance meets or exceeds its maximum HP. Otherwise it takes no damage.\nPsychic Scar. Immune to effects that detect emotions, read thoughts, tell whether the raider is lying, or reveal its alignment or location."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Brutal Flail (group attack). Melee weapon attack, +4 to hit, reach 5 ft., one target. Hit 4 bludgeoning damage per participant. If at least two archons joined, the target makes a Constitution save with a DC of 10 plus the number of participants. Failure leaves it Dazed until the end of its next turn.\nBlaster (group attack). Ranged weapon attack, +4 to hit, range 30/90 ft., one target. Hit 3 radiant damage per participant."
-            ]
-          },
-          {
-            "title": "Dazed (MCDM)",
-            "lines": [
-              "On its turn, a Dazed creature chooses only one: move, take an action, or take a bonus action. Becoming Dazed during its turn ends that turn. Extra actions from effects such as Haste or Action Surge remain available. Cure Ailment, Lesser Restoration, and Greater Restoration can end Dazed. The GM can allow other remedies."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Time Raider Armiger (monster) · https://www.dndbeyond.com/monsters/4486020-time-raider-armiger",
-              "Time Raider Nemesis (monster) · https://www.dndbeyond.com/monsters/4486021-time-raider-nemesis",
-              "Time Raider Vertex (monster) · https://www.dndbeyond.com/monsters/4486022-time-raider-vertex"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486019-time-raider-archon"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -49539,73 +49334,17 @@
       {
         "id": "printing-97031c60cea68ff63bb2aecc",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 9",
-              "Challenge · 2",
-              "Type · Giant",
-              "Speed · 25 ft.",
-              "XP · 90",
-              "Str · 15",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 3",
-              "Wis · 5",
-              "Cha · 5"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486027-troll-limbjumble",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "troll_limbjumble"
           },
-          {
-            "title": "Classification",
-            "lines": ["Small Giant, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Blindsight 30 ft. and blind beyond that range, passive Perception 7. Understands Giant and cannot speak."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or a failed save drops this minion to 0 HP. Damage from another source kills it only if that instance meets or exceeds its maximum HP. Otherwise it takes no damage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Arm and a Leg (group attack). Melee weapon attack, +4 to hit, reach 5 ft., one target. Hit 2 bludgeoning damage per participant. A Medium or smaller target falls Prone if at least three limbjumbles joined the attack."
-            ]
-          },
-          {
-            "title": "Encounter Options",
-            "lines": [
-              "To add limbjumbles to a troll encounter, have one form whenever a troll takes at least 10 slashing damage from a single attack or effect."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Troll (MCDM) (monster) · https://www.dndbeyond.com/monsters/4486028-troll-mcdm",
-              "Troll Whelp (monster) · https://www.dndbeyond.com/monsters/4486029-troll-whelp"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486027-troll-limbjumble"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -49704,143 +49443,32 @@
       {
         "id": "printing-5f9c78d46b24a58b12403a50",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Giant",
-              "Speed · 40 ft.",
-              "XP · 225",
-              "Str · 18",
-              "Dex · 13",
-              "Con · 20",
-              "Int · 7",
-              "Wis · 9",
-              "Cha · 7"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486029-troll-whelp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "troll_whelp"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Giant, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Save Con +8. Athletics +7, Perception +2. Darkvision 60 ft., passive Perception 12. Giant."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or a failed save drops this minion to 0 HP. Damage from another source kills it only if that instance meets or exceeds its maximum HP. Otherwise it takes no damage.\nRelentless Hunger. The whelp stays conscious and can act normally when damage other than acid or fire brings it to 0 HP. It dies if it ends its turn at 0 HP, if acid or fire drops it to 0 HP, or if acid or fire damages it while at 0 HP.\nRipping Claws. Medium or smaller enemies treat spaces within reach of one or more whelps as difficult terrain. An enemy takes 2 slashing damage when it leaves the reach of one or more whelps that can see it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite (group attack). Melee weapon attack, +7 to hit, reach 5 ft., one target. Hit 4 piercing damage per participant. Every participating whelp heals to full HP if the target is neither a Construct, an Elemental, nor a Plant."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Troll (MCDM) (monster) · https://www.dndbeyond.com/monsters/4486028-troll-mcdm",
-              "Troll Limbjumble (monster) · https://www.dndbeyond.com/monsters/4486027-troll-limbjumble"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486029-troll-whelp"
+        }
       },
       {
         "id": "printing-dfd35c659c8dbf7f2c901ee3",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Giant",
-              "Speed · 40 ft.",
-              "XP · 225",
-              "Str · 18",
-              "Dex · 13",
-              "Con · 20",
-              "Int · 7",
-              "Wis · 9",
-              "Cha · 7"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486029-troll-whelp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "troll_whelp"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Giant, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Save Con +8. Athletics +7, Perception +2. Darkvision 60 ft., passive Perception 12. Giant."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or a failed save drops this minion to 0 HP. Damage from another source kills it only if that instance meets or exceeds its maximum HP. Otherwise it takes no damage.\nRelentless Hunger. The whelp stays conscious and can act normally when damage other than acid or fire brings it to 0 HP. It dies if it ends its turn at 0 HP, if acid or fire drops it to 0 HP, or if acid or fire damages it while at 0 HP.\nRipping Claws. Medium or smaller enemies treat spaces within reach of one or more whelps as difficult terrain. An enemy takes 2 slashing damage when it leaves the reach of one or more whelps that can see it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite (group attack). Melee weapon attack, +7 to hit, reach 5 ft., one target. Hit 4 piercing damage per participant. Every participating whelp heals to full HP if the target is neither a Construct, an Elemental, nor a Plant."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Shtriga Nonna’s Hut, p. 54"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Shtriga Nonna’s Hut, p. 48. Four whelps sleep with Gorfus. Crossing or searching the room takes a DC 13 group Dexterity (Stealth) check. Opening the tent calls for an individual DC 17 Dexterity (Stealth) check."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Troll (MCDM) (monster) · https://www.dndbeyond.com/monsters/4486028-troll-mcdm",
-              "Troll Limbjumble (monster) · https://www.dndbeyond.com/monsters/4486027-troll-limbjumble"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486029-troll-whelp"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -60624,15 +60252,18 @@
       {
         "id": "printing-87f83ce2376d8910d70ce472",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 3", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525146-void-pirate-squib",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/783/1000/1000/638844714324379922.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/783/1000/1000/638844714324379922.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "void_pirate_squib"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -63321,15 +62952,18 @@
       {
         "id": "printing-666b093347a8d65ed4a95aa6",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 5", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525150-warp-marauder",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/791/1000/1000/638844714335612107.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/791/1000/1000/638844714335612107.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "warp_marauder"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -64454,128 +64088,32 @@
       {
         "id": "printing-2504d43a002867f651e39d18",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 27",
-              "Challenge · 20",
-              "Type · Elemental",
-              "Speed · 30 ft., swim 50 ft., fly 30 ft.",
-              "XP · 2500",
-              "Str · 20",
-              "Dex · 18",
-              "Con · 16",
-              "Int · 9",
-              "Wis · 16",
-              "Cha · 11"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486042-water-spark",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "water_spark"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Elemental (Water), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Darkvision 60 ft., passive Perception 13. Speaks Aquan and Common."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Whirlpool Suction. An enemy that starts its turn within 5 ft. of at least three water sparks makes a Strength save (DC 14 plus the number of water sparks within 5 ft. of the enemy). Its speed drops to 0 on a failure. The printed trait gives no duration. Table ruling for this profile: the speed reduction ends at the end of that enemy’s turn."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Whelming Wave (group attack). Melee or ranged spell attack, +11 to hit, 5-ft. reach or 30-ft. range, one target. Hit 10 bludgeoning per attacker. If at least two sparks participated, the target makes a Dexterity save (DC 14 plus the number of sparks in the attack). On a failure, it falls Prone and cannot stand until the end of the sparks’ next turn."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486042-water-spark"
+        }
       },
       {
         "id": "printing-549b668dcd187facad2841b4",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 27",
-              "Challenge · 20",
-              "Type · Elemental",
-              "Speed · 30 ft., swim 50 ft., fly 30 ft.",
-              "XP · 2500",
-              "Str · 20",
-              "Dex · 18",
-              "Con · 16",
-              "Int · 9",
-              "Wis · 16",
-              "Cha · 11"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486042-water-spark",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "water_spark"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Elemental (Water), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Darkvision 60 ft., passive Perception 13. Speaks Aquan and Common."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Whirlpool Suction. An enemy that starts its turn within 5 ft. of at least three water sparks makes a Strength save (DC 14 plus the number of water sparks within 5 ft. of the enemy). Its speed drops to 0 on a failure. The printed trait gives no duration. Table ruling for this profile: the speed reduction ends at the end of that enemy’s turn."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Whelming Wave (group attack). Melee or ranged spell attack, +11 to hit, 5-ft. reach or 30-ft. range, one target. Hit 10 bludgeoning per attacker. If at least two sparks participated, the target makes a Dexterity save (DC 14 plus the number of sparks in the attack). On a failure, it falls Prone and cannot stand until the end of the sparks’ next turn."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["p. 301"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486042-water-spark"
+        }
       }
     ],
     "groups": ["Elemental"],
@@ -67515,54 +67053,17 @@
       {
         "id": "printing-2b38608ac7861e9c683c3603",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 10",
-              "Challenge · 3",
-              "Type · Undead",
-              "Speed · 30 ft.",
-              "XP · 140",
-              "Str · 14",
-              "Dex · 13",
-              "Con · 14",
-              "Int · 12",
-              "Wis · 12",
-              "Cha · 15"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486045-wight-siphoner",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "wight_siphoner"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Immune to poison damage and Poisoned. Darkvision 60 ft., passive Perception 11. Speaks the languages it knew in life."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Grasping Resurrection (group attack). Melee spell attack, +4 to hit, 5-ft. reach, one target. Hit 3 necrotic damage. With three or more siphoners participating, they can return one destroyed Undead minion to full HP if its remains are within 15 ft. of the target. With five participating, choose either a 30-ft. range for restoring one minion or restore two minions within 15 ft."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486045-wight-siphoner"
+        }
       }
     ],
     "groups": ["Undead"],

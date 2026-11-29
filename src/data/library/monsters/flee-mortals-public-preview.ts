@@ -401,6 +401,97 @@ export default createPublicationMonsters({
         ],
       },
     },
+    swarm_of_skitterlings: {
+      name: 'Swarm of Skitterlings',
+      tags: ['Soldier'],
+      alignment: 'unaligned',
+      languages: [],
+      habitats: ['Desert', 'Forest', 'Underground'],
+      appearance: [
+        [
+          'A whirling flock of housecat-sized flying rodents, each with six clawed legs and a pair of leathery wings.',
+        ],
+      ],
+      tableNotes: [
+        [
+          'MCDM, Flee, Mortals! public preview, pp. 5 and 9. Unaligned. Proficiency bonus +2. No languages.',
+        ],
+        [
+          'The Goblins chapter places outlaw goblin encounters in deserts, forests, and underground. The preview gives no separate natural habitat for this beast.',
+        ],
+        [
+          'Goblins train skitterlings to attack faces. Put the swarm in an enemy’s space to pressure that enemy into attacking it, then use Claws to hinder the target’s next attacks.',
+        ],
+      ],
+      stats: {
+        swarmOf: 'tiny',
+        size: 'medium',
+        type: 'beast',
+        cr: '2',
+        ac: 13,
+        hitDice: '8d8',
+        speed: { walk: 30, fly: 60 },
+        scores: { str: 10, dex: 16, con: 10, int: 3, wis: 12, cha: 5 },
+        senses: { darkvision: 60 },
+        damageResistances: [rules.bludgeoning, rules.piercing, rules.slashing],
+        conditionImmunities: [
+          rules.charmed,
+          rules.frightened,
+          rules.grappled,
+          rules.paralyzed,
+          rules.petrified,
+          rules.prone,
+          rules.restrained,
+          rules.stunned,
+        ],
+        abilities: [
+          {
+            key: 'in-your-face',
+            name: 'In Your Face',
+            timing: 'trait',
+            icon: 'gi/GiPaw',
+            text: [
+              "While the swarm occupies an enemy's space, that creature has disadvantage on attack rolls made against any target other than the swarm and takes ",
+              { roll: '1d6' },
+              ' slashing damage if they attack a creature other than the swarm.',
+            ],
+          },
+          {
+            key: 'swarm',
+            name: 'Swarm',
+            timing: 'trait',
+            icon: 'lucide/UsersRound',
+            text: [
+              "The swarm can occupy another creature's space and vice versa, and the swarm can move through any opening large enough for a Tiny skitterling. The swarm can't regain hit points or gain temporary hit points.",
+            ],
+          },
+          {
+            key: 'claws',
+            name: 'Claws',
+            timing: 'action',
+            icon: 'gi/GiClaws',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'dex',
+              reach: 0,
+              damage: [{ dice: '4d6', type: rules.slashing }],
+            },
+            text: [
+              'Or ',
+              { roll: '2d6' },
+              ' slashing damage if the swarm has half of their hit points or fewer. The target must succeed on a ',
+              { dc: 'con' },
+              ' Constitution saving throw or become ',
+              rules.blinded,
+              ' until the start of their next turn. Creatures that are immune to poison damage or the ',
+              rules.poisoned,
+              ' condition automatically succeed on this saving throw.',
+            ],
+          },
+        ],
+      },
+    },
     xorannox: {
       name: 'Xorannox',
       alignment: 'lawful evil',

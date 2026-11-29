@@ -115,14 +115,9 @@ test('keeps an existing default portrait ahead of its staged alternates', () => 
 })
 
 test('uses the existing fifth-edition glossary for compatible staged printings', () => {
-  const hyena = getLibraryEntry(
-    'monsters',
-    'abyssal-hyena',
-    true,
-    'printing-719d1bf287a5f509a6fb3ea4',
-  )!
-  expect(hyena.selected.edition).toBe('2014 fifth edition compatible')
-  expect(hyena.selected.glossary).toBe('srd-5-1')
+  const kappu = getLibraryEntry('monsters', 'kappu', true, 'printing-a5d8a5c4bfbf54098523398e')!
+  expect(kappu.selected.edition).toBe('2014 fifth edition compatible')
+  expect(kappu.selected.glossary).toBe('srd-5-1')
 })
 
 test('retains incomplete printings with their status, hold notes, and existing art', () => {

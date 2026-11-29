@@ -6447,25 +6447,17 @@
       {
         "id": "printing-82bf1cbe70e50e6958b60a0b",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/8", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174347-caterpede",
-        "status": "Incomplete"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "caterpede"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"],
@@ -7622,32 +7614,24 @@
       {
         "id": "printing-257c4e2939138eabbb142c32",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 2", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174353-cosmoth",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/250/1000/1000/638735984427660803.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/cosmoth-97f939787c5ef500.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "cosmoth"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -12754,32 +12738,24 @@
       {
         "id": "printing-400aeec0fefe7c60c717e09e",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 0", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174356-dusktail",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/256/1000/1000/638735984435484114.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/dusktail-296644d6d334b91a.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dusktail"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -14575,32 +14551,24 @@
       {
         "id": "printing-5d54e6f9052341f98bece08f",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 0", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174358-everbug",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/260/1000/1000/638735984440181620.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/everbug-07d339f120c7c7b7.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "everbug"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -15130,32 +15098,24 @@
       {
         "id": "printing-23f3a4fad062b6fc6db5f363",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174359-firelance",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/262/1000/1000/638735984442856419.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/firelance-1421999eb4fdbdc7.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "firelance"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -15992,32 +15952,24 @@
       {
         "id": "printing-530ede547b761a805a8a9c89",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 4", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174362-gargath",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/268/1000/1000/638735984450539605.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/gargath-0fbc30014fec7bbf.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "gargath"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -24499,25 +24451,17 @@
       {
         "id": "printing-1312759214f9bfce39ed8f2c",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/8", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174365-glassbeetle",
-        "status": "Incomplete"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "glassbeetle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"],
@@ -29591,25 +29535,17 @@
       {
         "id": "printing-f842c8c6a07c2a9cb6b5e769",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 3", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174375-juvenile-forest-prowler",
-        "status": "Incomplete"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "juvenile_forest_prowler"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"],
@@ -44926,32 +44862,24 @@
       {
         "id": "printing-509b359c9bb24f0b6dab67c6",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/2", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174398-slicar",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/314/1000/1000/638735984508421445.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/slicar-bb12c5915875d226.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "slicar"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -47401,24 +47329,17 @@
       {
         "id": "printing-4d286d230f55e203747d5613",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Monsters of Drakkenheim, Chapter 1, Bloated Hive, final indexed p. 33",
-              "",
-              "https://marketplace.roll20.net/browse/bundle/38615/monsters-of-drakkenheim/"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525128-swarm-of-contaminated-insects",
-        "status": "Incomplete"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "swarm_of_contaminated_insects"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Beast"],
@@ -47439,32 +47360,24 @@
       {
         "id": "printing-0abf1a7d26818d7def7056f7",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/2", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174408-swarm-of-dusktails",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/328/1000/1000/638735984525934723.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/dusktail-296644d6d334b91a.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "swarm_of_dusktails"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -47555,32 +47468,24 @@
       {
         "id": "printing-83f708d5a1d4e6d922732e01",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/2", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174410-swarm-of-gimlets",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/330/1000/1000/638735984528741373.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/swarm-of-gimlets-ab2637d6a500a4d3.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "swarm_of_gimlets"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -48097,87 +48002,16 @@
       {
         "id": "printing-0250c8f4d6420756fe09c3bb",
         "label": "Flee, Mortals! public preview",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 36",
-              "Hit dice · 8d8",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Swarm of Tiny Beasts",
-              "Speed · walk 30 ft., fly 60 ft.",
-              "Passive Perception · 11",
-              "Role · Soldier",
-              "XP · 450",
-              "Str · 10",
-              "Dex · 16",
-              "Con · 10",
-              "Int · 3",
-              "Wis · 12",
-              "Cha · 5"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "swarm_of_skitterlings"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Desert", "Forest", "Underground"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A whirling flock of housecat-sized flying rodents, each with six clawed legs and a pair of leathery wings."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["bludgeoning", "piercing", "slashing"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "charmed",
-              "frightened",
-              "grappled",
-              "paralyzed",
-              "petrified",
-              "prone",
-              "restrained",
-              "stunned"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claws · melee · +5 to hit · 4d6 slashing"]
-          },
-          {
-            "title": "Trait mechanics",
-            "lines": [
-              "In Your Face · An enemy sharing the swarm’s space makes attacks against other targets with disadvantage. It takes 3 (1d6) slashing damage if it attacks a creature besides the swarm.",
-              "Swarm · The swarm and other creatures can share spaces. It fits through any opening that admits one Tiny skitterling. It cannot heal or gain temporary hit points."
-            ]
-          },
-          {
-            "title": "Action mechanics",
-            "lines": [
-              "Claws · Reach 0 ft., one target. At 18 HP or fewer, the hit deals 7 (2d6) slashing damage. Any hit requires a DC 10 Constitution save. Failure blinds the target until the start of its next turn. Immunity to poison damage or the poisoned condition makes that save an automatic success."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "MCDM, Flee, Mortals! public preview, pp. 5 and 9. Unaligned. Proficiency bonus +2. No languages.",
-              "The Goblins chapter places outlaw goblin encounters in deserts, forests, and underground. The preview gives no separate natural habitat for this beast.",
-              "Goblins train skitterlings to attack faces. Put the swarm in an enemy’s space to pressure that enemy into attacking it, then use Claws to hinder the target’s next attacks."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals_public_preview"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-5b163f791ae6a5a1d1399189",
@@ -53641,32 +53475,24 @@
       {
         "id": "printing-468123675a1c8aacbdd966a0",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 2", "Type · Beast"]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Collected Appendix A, v.18 or matching licensed edition",
-              "https://www.dndbeyond.com/sources/dnd/hwt/bestiary",
-              "https://help.backerkit.com/article/662-where-can-i-find-my-digital-downloads",
-              "https://hitpointpress.itch.io/humblewood-tales"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174420-young-wakewyrm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/340/1000/1000/638735984541103657.png",
-        "status": "Incomplete",
         "art": [
           {
             "file": "/assets/library/worker-art/young-wakewyrm-3757dcde638316bd.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "young_wakewyrm"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       },
       {
         "id": "printing-6c90be6dbb7e7ad9e9b9ca78",
@@ -53780,75 +53606,24 @@
       {
         "id": "printing-781f87f10d955ceba1ab0a42",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 9",
-              "Hit points · 2",
-              "Challenge · 0",
-              "Type · Beast",
-              "Speed · 10 ft., climb 10 ft.",
-              "XP · 2",
-              "Str · 6",
-              "Dex · 9",
-              "Con · 5",
-              "Int · 4",
-              "Wis · 7",
-              "Cha · 1"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "Cave traders prize these sweet tunnel moth larvae for the burst of strength they give anyone who eats one alive."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny Beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Darkvision 30 ft., passive Perception 8. No languages."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Death Wail. When the yumgrub dies, creatures within 15 ft. that hear it take 1 psychic damage. Other yumgrubs and anyone who ate one within the past minute are immune.\nSpider Climb. Climb difficult surfaces, including ceilings, without an ability check.\nYum. A Small or larger creature can spend an action to eat a living yumgrub within 5 ft. The yumgrub dies. For 1 minute the eater doubles its speed and gains +4 to Strength and +2 to AC. When the minute ends, the eater gains two levels of Exhaustion."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite (group attack). Melee weapon attack, −1 to hit, reach 5 ft., one target. Hit 1 piercing damage per participant."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["p. 297"]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/4486055-yumgrub",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/688/1000/1000/638512254372567626.png",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/yumgrub-dc3914ba595b.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "yumgrub"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
