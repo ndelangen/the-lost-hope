@@ -180,16 +180,73 @@ jobs:
           disable_search: true
           fail_ci_if_error: true
 
-  deploy:
-    name: Deploy to Netlify
-    needs: [verify, workflow-lint, codecov, dependency-audit]
+  # Builds the release while the checks run; the deploy job publishes it once they pass.
+  build-release:
+    name: Build release
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    # The correction-access digest is a production environment secret. It ships in the public
+    # browser bundle anyway, so the uploaded build reveals nothing the live site does not.
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Cards are named by everything that decides their pixels, so the build reuses the ones
+      # an earlier deploy drew and draws only new or changed ones.
+      - name: Restore social preview cards
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: public/social-previews
+          key: social-previews-${{ github.sha }}
+          restore-keys: social-previews-
+
+      - name: Build and audit production files
+        env:
+          CORRECTIONS_ACCESS_CODE_SHA256: ${{ secrets.CORRECTIONS_ACCESS_CODE_SHA256 }}
+          NETLIFY: 'true'
+          DEPLOY_ID: github-production-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          if ! [[ "$CORRECTIONS_ACCESS_CODE_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            echo 'A production correction-access digest is required.' >&2
+            exit 1
+          fi
+          bun run build:deploy
+
+      # The site's files, the server bundle, and the SSR handler that imports it.
+      - name: Upload the release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            dist/client/
+            dist/server/
+            .netlify/v1/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy to Netlify
+    needs: [build-release, verify, workflow-lint, codecov, dependency-audit]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: production
       url: https://the-lost-hope.netlify.app
     steps:
+      # Netlify bundles netlify/functions at publish time, so it needs the source and dependencies.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -217,26 +274,10 @@ jobs:
         if: steps.netlify-cli-cache.outputs.cache-hit != 'true'
         run: npm install --prefix "$RUNNER_TEMP/netlify-cli" --no-audit --no-fund netlify-cli@27.20.1
 
-      # Cards are named by everything that decides their pixels, so the build reuses the ones
-      # an earlier deploy drew and draws only new or changed ones.
-      - name: Restore social preview cards
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Download the release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: public/social-previews
-          key: social-previews-${{ github.sha }}
-          restore-keys: social-previews-
-
-      - name: Build and audit production files
-        env:
-          CORRECTIONS_ACCESS_CODE_SHA256: ${{ secrets.CORRECTIONS_ACCESS_CODE_SHA256 }}
-          NETLIFY: 'true'
-          DEPLOY_ID: github-production-${{ github.run_id }}-${{ github.run_attempt }}
-        run: |
-          if ! [[ "$CORRECTIONS_ACCESS_CODE_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
-            echo 'A production correction-access digest is required.' >&2
-            exit 1
-          fi
-          bun run build:deploy
+          name: release
 
       - name: Check that this commit is still on top of main
         id: current
