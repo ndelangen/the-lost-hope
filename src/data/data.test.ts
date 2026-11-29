@@ -68,7 +68,7 @@ describe('location import order', () => {
   it('loads badesh-forest directly', async () => {
     const forest = await import('#/data/locations/badesh-forest.ts')
     const parent = locationParent(forest.default)
-    expect(parent?.slug).toBe('world')
+    expect(parent?.slug).toBe('reve')
   })
 
   it('loads locations index', async () => {

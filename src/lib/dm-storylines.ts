@@ -76,7 +76,10 @@ export function campaignSessionsInOrder(): StorylineSession[] {
     .toSorted((a, b) => a.number - b.number)
 }
 
-/** The settlement a location sits in, or the top-level place when it is not in a settlement. */
+/**
+ * The settlement a location sits in, or, outside a settlement, the first place below the world
+ * that is not a whole realm or region (a forest, not the continent it lies on).
+ */
 export function placeOf(locationKey: string): string {
   const locations = SOURCE_REGISTRIES.location as Record<string, SourceLocation>
   const chain: string[] = []
@@ -84,9 +87,11 @@ export function placeOf(locationKey: string): string {
     chain.unshift(key)
   }
   const belowRoot = chain.slice(1)
+  const isArea = (key: string) => ['realm', 'region'].includes(locations[key]?.type ?? '')
   return (
     belowRoot.findLast((key) => locations[key]?.type === 'settlement') ??
-    belowRoot[0] ??
+    belowRoot.find((key) => !isArea(key)) ??
+    belowRoot.at(-1) ??
     locationKey
   )
 }
