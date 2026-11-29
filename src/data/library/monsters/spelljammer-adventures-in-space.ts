@@ -2045,6 +2045,17 @@ export default createPublicationMonsters({
       page: 14,
       alignment: 'any alignment',
       languages: ['Common', 'Gnomish'],
+      appearance: [
+        [
+          'It is a mechanical gnome with a metal casing painted with gnomish features, though no one would mistake it for a real gnome. It walks stiffly, clanking, wheezing, whirring and buzzing.',
+        ],
+      ],
+      lore: [
+        [
+          'A rock gnome builds each autognome, and magic gives it its intelligence. It obeys its creator, but a design flaw can make one go rogue and wander Wildspace ignoring its purpose. Most follow three directives, to defend gnomes attacked by others, to defend themselves, and to protect children.',
+        ],
+        ['Sources: ', 'Spelljammer: Adventures in Space'],
+      ],
       stats: {
         size: 'small',
         type: 'construct',
@@ -5609,6 +5620,17 @@ export default createPublicationMonsters({
       page: 41,
       alignment: 'lawful evil',
       languages: ['Common', 'Deep Speech', 'Undercommon'],
+      appearance: [
+        [
+          'Neogi pirates mark themselves and their captives with dyes, transformational magic and other signs of rank, achievements and leader.',
+        ],
+      ],
+      lore: [
+        [
+          'Neogi pirates are adult neogi who crew nightspiders and other neogi-controlled ships. Neogi society sees no difference between individuals except how well each can control others, and they do not grasp love or hatred. Markings show every neogi its place in the hierarchy, and those of lower rank must defer or face harsh punishment.',
+        ],
+        ['Sources: ', 'Spelljammer: Adventures in Space'],
+      ],
       stats: {
         size: 'small',
         type: 'aberration',

@@ -12,6 +12,17 @@ export default createPublicationMonsters({
       alignment: 'lawful evil',
       languages: ["understands Common and Infernal but can't speak"],
       habitats: ['urban'],
+      appearance: [
+        [
+          'A grotesque statue of a fearsome fiend, such as a horned figure with a candelabra, a fanged cherub, an imp with a knife or a stack of crows.',
+        ],
+      ],
+      lore: [
+        [
+          'Fiendish icons are thinking statues brought to life by dark rituals. They pose as ordinary statues until intruders come close, then leap up to ambush them and can burst in hellfire.',
+        ],
+        ['Sources: ', "Astarion's Book of Hungers"],
+      ],
       stats: {
         size: 'small',
         type: 'construct',
@@ -92,6 +103,17 @@ export default createPublicationMonsters({
       alignment: 'lawful evil',
       languages: ['Common', 'Infernal', 'telepathy 120 ft.'],
       habitats: ['planar', 'nine hells'],
+      appearance: [
+        [
+          'A smooth, tiefling-like devil with short horns, an expressive tail and fine, flattering clothes.',
+        ],
+      ],
+      lore: [
+        [
+          "Harvester devils, called falxugons in the Nine Hells, collect souls by promising wealth or power to greedy mortals. They conjure a contract in a puff of brimstone that binds the signer's soul to the Hells. The contracts run long and tangled, and the devils sign quickly, which can leave loopholes that save a clever reader.",
+        ],
+        ['Sources: ', "Astarion's Book of Hungers"],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -214,6 +236,15 @@ export default createPublicationMonsters({
       alignment: 'lawful evil',
       languages: ['Infernal', 'telepathy 120 ft.'],
       habitats: ['planar', 'nine hells'],
+      appearance: [
+        ['A hulking devil with four arms and a large tongue, yet a clear and pleasant voice.'],
+      ],
+      lore: [
+        [
+          "Speaker devils, known as logokrons in the Hells, learn the secrets of other creatures and then force them to do wicked deeds. Many serve Mephistopheles and file what they learn in his great library Mephistar in Cania. They hunger for others' secrets but carefully erase any record of their own.",
+        ],
+        ['Sources: ', "Astarion's Book of Hungers"],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -347,6 +378,12 @@ export default createPublicationMonsters({
         'urban',
       ],
       tableNotes: [['Gear: orb']],
+      lore: [
+        [
+          'Vampire wizards often think undeath will protect them from infernal claims, so they trade their souls to devils for power. Mephistopheles happily exploits that pride. These masters of hellfire hunt mages, sleep through the day in hidden places, and come out at night. They are too proud to cooperate, so even a big city holds one at most, usually lurking in a gloomy library or ritual chamber.',
+        ],
+        ['Sources: ', "Astarion's Book of Hungers"],
+      ],
       stats: {
         size: 'small',
         type: 'undead',
@@ -603,6 +640,13 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ['Common'],
       habitats: ['underdark', 'urban', 'underdark', 'urban'],
+      appearance: [['It has the same pale flesh as most vampires.']],
+      lore: [
+        [
+          'Vampires make wardens from their spawn to guard lairs, servants and treasure more steadily than familiars or unreliable monsters. By sheer will a warden shrugs off blows, and when another vampire would be destroyed it turns to stone, heals and returns to its post.',
+        ],
+        ['Sources: ', "Astarion's Book of Hungers"],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

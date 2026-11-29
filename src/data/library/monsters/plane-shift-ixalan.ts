@@ -4002,6 +4002,15 @@ export default createPublicationMonsters({
       alignment: 'unaligned',
       languages: ["understands commands given in any language but can't speak"],
       habitats: ['urban'],
+      appearance: [
+        ['They are huge figures of carved stone that can move their bodies despite their weight.'],
+      ],
+      lore: [
+        [
+          "The priests of the Sun Empire made these guardians to protect its cities and temples, and the Immortal Sun's magic gave them a limited ability to think. They stood watch without sleep and never wavered from their orders. Most are inactive now, since the magic faded in far ruins and even inside Orazca, so explorers must stay alert.",
+        ],
+        ['Sources: ', 'Plane Shift: Ixalan'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',

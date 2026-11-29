@@ -339,6 +339,12 @@ export default createPublicationMonsters({
       alignment: 'unaligned',
       languages: ["understands commands given in any language but can't speak"],
       habitats: ['urban'],
+      lore: [
+        [
+          "Kaladesh's artificers crown their craft by building artificial creatures that move, act and decide for themselves from a detailed set of instructions. Ghirapur is full of them, from courier devices in the streets of Bomat to thopters and foundry workers. They vary widely in form and purpose and fall into four groups: constructs, servos, thopters and lifecraft creatures.",
+        ],
+        ['Sources: ', 'Plane Shift: Kaladesh'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',

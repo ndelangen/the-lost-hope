@@ -12,6 +12,17 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
       habitats: ['any'],
+      appearance: [
+        [
+          'A flesh construct stitched together from mutilated corpses, held by loose stitches and scraps of metal and bone. It drips fluids and entrails, carries cleavers, and has a lolling head and a gaping, almost joyful mouth.',
+        ],
+      ],
+      lore: [
+        [
+          'Abominations reek of death and disease and lurch forward without pause. They want little more than to carve up and eat flesh, living or dead.',
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'huge',
         type: 'construct',
@@ -341,6 +352,15 @@ export default createPublicationMonsters({
       tags: ['satyr'],
       alignment: 'chaotic evil',
       languages: ['Common (WoW)', 'Darnassian', 'Druidic (WoW)', 'Orcish'],
+      appearance: [
+        ["He is a satyr, with horns like a goat's, hooves, rough fur and savage claws."],
+      ],
+      lore: [
+        [
+          "Alzzin was a night elf druid who obsessed over Millicent Serene's Fruit of Fertility, the link to the Emerald Dream that made Feralas a jungle. Corrupted into a satyr long ago, he now leads the Wildspawn cult and has twisted the fruit into the Felvine, which drains Feralas to feed his power. Satyrs began with Xavius, whom Sargeras remade as punishment.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -594,6 +614,12 @@ export default createPublicationMonsters({
       name: "Anub'arak",
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Nerubian', 'Orcish'],
+      lore: [
+        [
+          "Anub'arak was the Traitor King of the nerubians and fought the Scourge until he died. Now he serves the Lich King as a bound guard of Azjol-Nerub, keeping Alliance and Horde forces from using it as a road into Icecrown. He charges into every fight, perhaps hoping to be killed and finally freed.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'huge',
         type: 'undead',
@@ -885,6 +911,12 @@ export default createPublicationMonsters({
       name: 'Baron Ashbury',
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          "Baron Ashbury was a Gilnean noble who betrayed his king. He was raised as a Forsaken when Sylvanas Windrunner's army struck Gilneas. He is now an enemy of both worgen and Forsaken and serves only Lord Godfrey.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -971,6 +1003,12 @@ export default createPublicationMonsters({
       name: 'Baron Silverlaine',
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          "Baron Silverlaine ruled Shadowfang Keep before Arugal's worgen overran it. His cursed spirit calls the beasts that killed him to punish trespassers. He is tied to the keep's stones and owes no loyalty to Godfrey or the other masters there.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -1463,6 +1501,12 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: ['Common (WoW)', 'Orcish'],
       tableNotes: [['Gear: staff']],
+      lore: [
+        [
+          'Thalnos earned a name in the Scarlet Crusade for cruel purifying tortures of new recruits. He caught the plague of undeath yet kept his mind, and he craves the blessings of his old comrades. Those comrades torment him and want him destroyed.',
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -2475,6 +2519,12 @@ export default createPublicationMonsters({
       name: 'Commander Springvale',
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          'Springvale served Baron Silverlaine without question and died defending the keep walls. He still patrols them, unaware that the castle has fallen and his old allies are rotting, shambling corpses.',
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -2807,6 +2857,12 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: ['Common (WoW)', 'Eredun', 'Orcish'],
       habitats: ['planar', 'twisting nether'],
+      lore: [
+        [
+          'Fel imps are small demons that cackle as they burn foes with fel fire. They are the weakest of the Burning Legion, so enemies underestimate their firebolts. Warlocks find them the easiest demons to bind, so they often serve as familiars to those who pledge to the Legion.',
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'tiny',
         type: 'fiend',
@@ -2970,6 +3026,13 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ["understands Eredun but can't speak"],
       habitats: ['planar', 'twisting nether'],
+      appearance: [['A demonic dog with grasping tentacles on its back.']],
+      lore: [
+        [
+          'Pit lords send felhounds to track down magic. Unlike most demons, which come from corrupted mortals, these are shaped from raw fel energy. They feed on magic, draining wizards with their tentacles and then tearing the bodies apart.',
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -4611,6 +4674,12 @@ export default createPublicationMonsters({
       alignment: 'chaotic neutral',
       languages: ['Common (WoW)', 'Darnassian', 'Orcish'],
       tableNotes: [['Gear: longbow, scimitar, studded leather armor']],
+      lore: [
+        [
+          "Illyanna and her bear Ferra were Prince Tortheldrin's best hunters until she refused to slaughter her own kin. The prince executed her and bound her spirit to her corpse with fel magic, so she walks his realm as an undead sentry. She begs visitors to flee, since her will is no longer her own.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -4735,6 +4804,12 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'chaotic evil',
       languages: [],
+      lore: [
+        [
+          "Immol'thar is a void terror summoned from the Twisting Nether. Its fel blood makes huge amounts of magic, which the Shen'dralar draw off hour after hour.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'fiend',
@@ -4893,6 +4968,15 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: ["understands Eredun and Kalimag but can't speak"],
       habitats: ['planar', 'twisting nether'],
+      appearance: [
+        ['A mindless mass of flame and fury that arrives as a molten, yellow-green meteor.'],
+      ],
+      lore: [
+        [
+          "Mighty demons craft infernals and warlocks summon them. They fall to the ground as burning rocks and exist only to destroy living things in their path. Whole cities have fallen before an infernal's energy faded back into the Twisting Nether.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'huge',
         type: 'construct',
@@ -5167,6 +5251,12 @@ export default createPublicationMonsters({
       name: "Krik'thir the Gatewatcher",
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Nerubian', 'Orcish'],
+      lore: [
+        [
+          "Krik'thir commanded the defense of the gates of Azjol-Nerub when the Scourge came to Northrend. He fell in battle and rose as undead. He still holds the key to the lower city, though he now keeps it for the Scourge.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'huge',
         type: 'undead',
@@ -5379,6 +5469,12 @@ export default createPublicationMonsters({
       tags: ['naga'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Nazja', 'Orcish'],
+      lore: [
+        [
+          "Lady Sarevess calls herself a student of Queen Azshara, who made the naga through a pact with the Old God N'Zoth. She longs to repeat Azshara's communion with the Old Gods. She looks down on the Twilight's Hammer but lends them naga warriors in return for access to their arcane lore.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -5505,6 +5601,12 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ['all', 'telepathy 100 miles'],
       tableNotes: [['Gear: frostmourne, helm of domination']],
+      lore: [
+        [
+          "Arthas was a proud prince of Lordaeron who became a mighty paladin and then cast aside his allies for power. He took up Frostmourne to end the Cult of the Damned and instead became the Lich King's pawn, ruining his homeland with the same plague. He later wore the Helm of Domination, merging with the Lich King's will, though a trace of mercy might survive.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',
@@ -5752,6 +5854,12 @@ export default createPublicationMonsters({
       name: 'Lord Godfrey',
       alignment: 'neutral evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          "Lord Vincent Godfrey of Gilneas schemed for years to rule behind the throne, then broke when King Genn Greymane became a worgen. He tried to trade Greymane to the Forsaken, failed, and killed himself on the coast. The Val'kyr raised him, but he swore no loyalty to Sylvanas. He now lurks in Shadowfang Keep plotting to win the war for Gilneas.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -8688,6 +8796,13 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: ['Eredun', 'telepathy 120 ft'],
       habitats: ['planar', 'twisting nether'],
+      appearance: [['A towering demon with six arms.']],
+      lore: [
+        [
+          "Shivarra are devout, charismatic demonic priests who spread news of Sargeras's terrible vision. They form the driving core of the Burning Legion.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -8794,6 +8909,13 @@ export default createPublicationMonsters({
       name: "Sneed's Shredder",
       alignment: 'unaligned',
       languages: [],
+      appearance: [['A bipedal, tree-felling machine that its goblin boss rides.']],
+      lore: [
+        [
+          'Sneed, once a logging engineer with the Venture Co. in Stranglethorn, built it for felling the old trees of Ashenvale. Edwin VanCleef later hired him to build a Juggernaut. Sneed runs the Mast Room from inside the shredder, and it can cut down people as easily as trees.',
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -8893,6 +9015,12 @@ export default createPublicationMonsters({
       name: "Springvale's Specter",
       alignment: 'chaotic evil',
       languages: ['understands Common (WoW)', 'Forsaken', "and Orcish but can't speak"],
+      lore: [
+        [
+          "Springvale's specter is the restless spirit of a loyal commander who died on the keep walls guarding Baron Silverlaine. It walks the ramparts still, unaware that the castle is overrun and its allies have become shambling corpses.",
+        ],
+        ['Sources: ', 'D&D World of Warcraft'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

@@ -405,6 +405,17 @@ export default createPublicationMonsters({
       name: 'Skeletal Horror',
       alignment: 'neutral evil',
       languages: [],
+      appearance: [
+        [
+          'A mass of bones that scrambles on a dozen hands and feet with no fixed shape, now like a centipede and now like a rearing bear. It has many skulls, yet it always seems headless.',
+        ],
+      ],
+      lore: [
+        [
+          "Kyrilla's lair holds skeletal horrors built from the remains of yuan-ti. Some were followers seeking her teachings, and others were thieves after her power. She spared none of them, and their bones now serve her.",
+        ],
+        ['Sources: ', 'Adventures in the Forgotten Realms: Deepest Night'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',

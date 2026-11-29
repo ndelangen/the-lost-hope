@@ -134,6 +134,17 @@ export default createPublicationMonsters({
       languages: ['Common', 'Draconic', 'telepathy 120 ft'],
       habitats: ['underdark'],
       tableNotes: [['Gear: trident']],
+      appearance: [
+        [
+          'A serpent from the waist down, with a humanoid torso and eyes that glow with inner fire. Its flesh is dead and unnaturally tough.',
+        ],
+      ],
+      lore: [
+        [
+          'Sarrukhs once ruled a wicked empire across Faerun that fell tens of thousands of years ago, after the species they made turned on them. Only a few survive in hidden enclaves, one of them under the Citadel in Thaymount. The arisen are the strongest of them, having cheated death, and they have lost the ability to cast spells.',
+        ],
+        ['Sources: ', 'Arcana Unleashed: Deadfall'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -244,6 +255,17 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: ['Abyssal', 'telepathy 120 ft'],
       habitats: ['planar', 'abyss'],
+      appearance: [
+        [
+          'A hulking demon with a humanoid upper body, the lower body of an ox, and stony spikes along its back.',
+        ],
+      ],
+      lore: [
+        [
+          'Rendeliths lead demon armies against castles and strongholds, and they love bringing defenses down so the horde can pour in. They are cunning strategists who conjure walls and ditches to herd enemies into ambushes, often set with armanites. After long service in the Blood War, most think only of battle and always crave the next one.',
+        ],
+        ['Sources: ', 'Arcana Unleashed: Deadfall'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',

@@ -4529,6 +4529,13 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common'],
+      appearance: [['A plague-stricken owl that walks on two legs.']],
+      lore: [
+        [
+          'Tlacatecolo are fiends that sow disease and live off mortal suffering. Their disease drains warmth and life from the living and travels on winds that rattle like the last breath of a frozen body. Sunlight keeps it at bay, but those who catch it seldom survive the night.',
+        ],
+        ['Sources: ', 'Journeys Through the Radiant Citadel'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',

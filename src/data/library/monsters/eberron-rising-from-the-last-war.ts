@@ -11,6 +11,12 @@ export default createPublicationMonsters({
       name: 'Belashyrra',
       alignment: 'chaotic evil',
       languages: ['Deep Speech', 'telepathy 120 ft'],
+      lore: [
+        [
+          'Belashyrra is a daelkyr known as the Lord of Eyes, whose madness is bound to sight, with hallucinations that drive victims to violence, death or self-blinding. Its warlocks act as its envoys, and its cults across Khorvaire follow mad visions, often led by beholderkin. Its lair is the Citadel of Lidless Eyes, far down in Khyber, a hall of stone, chitin and flesh where thousands of eyes stare into the dark.',
+        ],
+        ['Sources: ', 'Eberron: Rising from the Last War'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -1042,6 +1048,17 @@ export default createPublicationMonsters({
       name: 'Dyrrn',
       alignment: 'chaotic evil',
       languages: ['Deep Speech', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'Dyrrn usually looks like a tall, pale humanoid man in a heavy black leather cassock that slithers around him. Tentacles can extend from his body to pull out the brains of others.',
+        ],
+      ],
+      lore: [
+        [
+          'Dyrrn is the daelkyr called the Corruptor, who plants terrible ideas in weak minds and hungers for brilliant ones. It is the finest of its kind at twisting flesh and thought into monsters, and it made the first dolgaunts and dolgrims from goblinoid prisoners. Its cults, often allied with mind flayers, spread from passages below the Mror Holds, and its lair is the Palace of Sinew, shaped from leftover flesh and bone.',
+        ],
+        ['Sources: ', 'Eberron: Rising from the Last War'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -2069,6 +2086,12 @@ export default createPublicationMonsters({
       name: 'Iron Defender',
       alignment: 'neutral',
       languages: ["understands the languages of its creator but can't speak"],
+      lore: [
+        [
+          "The iron defender is a kind of homunculus, a small construct servant built by artificers and wizards for set tasks. It needs no air, food, drink or sleep. Its body is made of materials such as iron, mixed with its maker's blood and brought to life in a long magical ritual.",
+        ],
+        ['Sources: ', 'Eberron: Rising from the Last War'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -2827,6 +2850,17 @@ export default createPublicationMonsters({
       name: 'Living Burning Hands',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'A living spell looks just like an ordinary casting of its spell, except that its magical energy never fades.',
+        ],
+      ],
+      lore: [
+        [
+          'Living spells are one of the stranger oddities left by the magical cataclysm that made the Mournland, when war magic gained a will of its own. They drift across the Mournland and other blasted lands, feeding on ambient magic and needing no air, food or rest. They lash out at every creature they meet, and most come from evocation or conjuration spells.',
+        ],
+        ['Sources: ', 'Eberron: Rising from the Last War'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -2909,6 +2943,17 @@ export default createPublicationMonsters({
       name: 'Living Cloudkill',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'A living spell looks just like an ordinary casting of its spell, except that its magical energy never fades.',
+        ],
+      ],
+      lore: [
+        [
+          'Living spells are one of the stranger oddities left by the magical cataclysm that made the Mournland, when war magic gained a will of its own. They drift across the Mournland and other blasted lands, feeding on ambient magic and needing no air, food or rest. They lash out at every creature they meet, and most come from evocation or conjuration spells.',
+        ],
+        ['Sources: ', 'Eberron: Rising from the Last War'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -2994,6 +3039,17 @@ export default createPublicationMonsters({
       name: 'Living Lightning Bolt',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'A living spell looks just like an ordinary casting of its spell, except that its magical energy never fades.',
+        ],
+      ],
+      lore: [
+        [
+          'Living spells are one of the stranger oddities left by the magical cataclysm that made the Mournland, when war magic gained a will of its own. They drift across the Mournland and other blasted lands, feeding on ambient magic and needing no air, food or rest. They lash out at every creature they meet, and most come from evocation or conjuration spells.',
+        ],
+        ['Sources: ', 'Eberron: Rising from the Last War'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',

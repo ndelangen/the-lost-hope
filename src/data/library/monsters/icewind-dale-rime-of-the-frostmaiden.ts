@@ -1920,6 +1920,17 @@ export default createPublicationMonsters({
       name: 'Coldlight Walker',
       alignment: 'chaotic evil',
       languages: [],
+      appearance: [
+        [
+          'A frostbitten corpse in the clothes it died in, giving off a spectral light so fierce that mortal eyes can hardly bear it.',
+        ],
+      ],
+      lore: [
+        [
+          "A coldlight walker is a person who froze to death and whose spirit lingers in anger at life's pointlessness. Winter gods make them as embodiments of winter's wrath, holding the spirits back from the afterlife as a warning of how fragile life is. When one is destroyed its light dies, leaving a frozen corpse that can never be raised.",
+        ],
+        ['Sources: ', 'Icewind Dale: Rime of the Frostmaiden'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -2861,6 +2872,15 @@ export default createPublicationMonsters({
       name: 'Galvan Magen',
       alignment: 'unaligned',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        ['A humanlike being with green skin. Its blood looks like quicksilver when it is wounded.'],
+      ],
+      lore: [
+        [
+          "Galvan magen are magical constructs made by a wizard spell or other arcane methods. They fly and store static electricity that they release as lightning. A slain magen's body disappears with a flash of harmless flame and a quickly fading cloud of smoke.",
+        ],
+        ['Sources: ', 'Icewind Dale: Rime of the Frostmaiden'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -4039,6 +4059,17 @@ export default createPublicationMonsters({
       name: 'Headless Iron Golem',
       alignment: 'unaligned',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        [
+          'A towering giant of heavy metal, often shaped like a huge suit of armor, with a fist that can crush with one blow and steps that shake the ground.',
+        ],
+      ],
+      lore: [
+        [
+          'Iron golems are the mightiest golems, smelted with rare tinctures to be nearly invulnerable, and the spirits that drive them are trapped inside their iron bodies. Their reach comes from enormous blades, and they can breathe out clouds of poison. Only magical weapons or adamantine can hurt them.',
+        ],
+        ['Sources: ', 'Icewind Dale: Rime of the Frostmaiden'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -5472,6 +5503,15 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: ['Common', 'Elvish'],
       habitats: ['forest', 'coastal'],
+      appearance: [
+        ['A ghostly elf woman who carries a spectral longbow that shoots phantom arrows.'],
+      ],
+      lore: [
+        [
+          'This banshee is the remnant of an elf warrior exiled for a selfish, evil deed. She is the only banshee haunting the Lonelywood, and if she is destroyed she re-forms a day later in some random spot in the forest, doomed to her endless exile.',
+        ],
+        ['Sources: ', 'Icewind Dale: Rime of the Frostmaiden'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -6634,6 +6674,13 @@ export default createPublicationMonsters({
       name: 'Snow Golem',
       alignment: 'unaligned',
       languages: [],
+      appearance: [['A heap of snow shaped and animated by magic.']],
+      lore: [
+        [
+          'Magic animates a heap of snow into a snow golem. Ordinary weapons pass through its body, and heat is what destroys it.',
+        ],
+        ['Sources: ', 'Icewind Dale: Rime of the Frostmaiden'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',

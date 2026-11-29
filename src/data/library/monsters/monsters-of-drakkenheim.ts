@@ -1470,6 +1470,12 @@ export default createPublicationMonsters({
       name: 'Ascendant Vladimir von Drakken',
       tags: ['Epic Boss'],
       languages: ['Common', 'Draconic'],
+      lore: [
+        [
+          'Vladimir von Drakken lies dead in crypts beneath a grove in the Brachenwald, where he was hidden after his daughter Carmen beat him. The Sanguine Rite made him an Ascendant Vampire who regenerates from any wound, though a blood relative or descendant can strike him down. He could be raised again by repeating the rite, which needs a powerful sorcerer, a true dragon and one of his own descendants, and he wants to conquer the continent and retake his throne in Drakkenheim.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',
@@ -2093,6 +2099,17 @@ export default createPublicationMonsters({
       name: 'Bigger Linda',
       tags: ['Epic Boss'],
       languages: [],
+      appearance: [
+        [
+          'The Haze swirls around this vast beast, with octarine energy pulsing in its sunken eye sockets and old weapons stuck in its scales. Its back glows with veins of octarine, and its wide snout holds jagged teeth and a building glow of contaminated energy.',
+        ],
+      ],
+      lore: [
+        [
+          "Big Linda is the pet of the Queen of Thieves, and being kept in confinement has held back her growth. If she escapes to Drakkenheim, the Haze makes her larger, with new mutations that sharpen her ferocity, senses and toughness. Left unchecked, she could become the city's top predator, Bigger Linda.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'aberration',
@@ -2347,6 +2364,17 @@ export default createPublicationMonsters({
     bloated_dreg: {
       name: 'Bloated Dreg',
       languages: ['Common'],
+      appearance: [
+        [
+          'A rotund, sagging figure with wet, boil-covered skin and acidic saliva that burns its chin. One arm is a mass of slick tentacles.',
+        ],
+      ],
+      lore: [
+        [
+          "Bloated Dregs are people who were submerged in contaminated water until it festered inside them. They shuffle around Drakkenheim's sewers and the Drann River, hurling corrosive bile at foes. They stay out of the water only a few hours before settling into another pool of sludge.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -4236,6 +4264,17 @@ export default createPublicationMonsters({
       name: 'Crimson Knight',
       languages: ['Common'],
       tableNotes: [['Gear: battleaxe, half plate armor, shield']],
+      appearance: [
+        [
+          "A knight in blackened steel armor trimmed in red, with its master's mark on a tower shield, an axe that crackles with red energy, and blood red eyes behind the helmet.",
+        ],
+      ],
+      lore: [
+        [
+          'Crimson Knights are vampire spawn trained as elite house soldiers and bodyguards for their vampiric masters. They are bound to serve loyally and have little ambition beyond their role, spending eternity sharpening their combat skills. They crave battle and feed on the blood of those they defeat.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -4453,6 +4492,12 @@ export default createPublicationMonsters({
       name: 'Crypt-Starved Vladimir von Drakken',
       tags: ['Epic Boss'],
       languages: ['Common', 'Draconic'],
+      lore: [
+        [
+          'Vladimir von Drakken lies dead in crypts beneath a grove in the Brachenwald, where he was hidden after his daughter Carmen beat him. The Sanguine Rite made him an Ascendant Vampire, and he waits there for the dark magic that can restore him. He believes himself a god among kings, and he is set on conquering the continent and retaking his throne in Drakkenheim.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -4746,6 +4791,17 @@ export default createPublicationMonsters({
     cyclopean_hulk: {
       name: 'Cyclopean Hulk',
       languages: [],
+      appearance: [
+        [
+          'A tall, lithe Haze Hulk with taut muscles and visible blood vessels under semi-translucent skin that shows cracks. Its long face has one glowing eye like a lantern.',
+        ],
+      ],
+      lore: [
+        [
+          "The Cyclopean Hulk's single eye focuses the contaminated energy in its body into a destructive beam that turns enemies to delerium dust. It can close that eye and slip out of existence for a moment, using a temporal rift to vanish and reappear. It usually fights to the end and rarely flees.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -5280,6 +5336,17 @@ export default createPublicationMonsters({
       name: 'Deep Dreg Warrior',
       languages: ['Common'],
       tableNotes: [['Gear: net, spear']],
+      appearance: [
+        [
+          'A humanoid covered in sea green, purple and blue scales, with bulging eyes, a gaping fishlike mouth full of mixed teeth and fleshy whiskers around the lips. It has webbed hands and feet and thin fins on its limbs and face.',
+        ],
+      ],
+      lore: [
+        [
+          'Deep Dreg Warriors lurk in the tainted sewers and waters of Drakkenheim, their former lives faint memories under eldritch contamination and servitude to the Duchess. Many consider their state better than before and call humans cursed landwalkers to be freed. They fight from the water with spears and nets, and flee when outnumbered.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -6090,6 +6157,17 @@ export default createPublicationMonsters({
     displacer_dreg: {
       name: 'Displacer Dreg',
       languages: [],
+      appearance: [
+        [
+          'A mutated Dreg wrapped in a blur, it jerks along in a broken rhythm as if slices of time are cut out of its movement.',
+        ],
+      ],
+      lore: [
+        [
+          'Displacer Dregs are made by contamination that seeps out of Thin Places, the shifting gateways between realms. The taint splits the victim so it is only partly here and partly somewhere far away. When threatened, it uses that fractured state to slip out of danger or to reach a better spot.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -6303,6 +6381,17 @@ export default createPublicationMonsters({
       name: 'Druid of the Sanguine Rite',
       languages: ['Druidic plus any three languages'],
       tableNotes: [['Gear: hide armor, shield']],
+      appearance: [
+        [
+          'An ancient, skeletal figure in a heavy gray cloak hung with skulls and bones, with sunken black eyes and yellowed teeth. It carries a bone staff soaked in animal blood, and dried blood is smeared over its face and clothes.',
+        ],
+      ],
+      lore: [
+        [
+          'These druids are older than the vampire families and performed the rites that made Vladimir von Drakken. The rituals gave them a cursed, endless life that leaves them half alive and not bound by vampire weaknesses. The few survivors keep hidden, whispering in lost tongues and fueling their magic with blood sacrifice.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -7417,6 +7506,17 @@ export default createPublicationMonsters({
       name: 'Entropic Watcher',
       tags: ['Epic Boss'],
       languages: ['telepathy 120 ft'],
+      appearance: [
+        [
+          'A floating mass of wet, flabby flesh in pale pinks, purples and whites, with long thin tendrils trailing beneath it like a jellyfish. A single large eye glows octarine in its middle, and a soft thrumming and suckling sound follows it.',
+        ],
+      ],
+      lore: [
+        [
+          'It drifts through the Space Between Worlds and gathers around Thin Places, staring through them like a cat at a window. That habit makes it one of the more common intruders in the mortal world. It babbles in unknown languages, and its shape is painful for a mortal mind to take in.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -8089,6 +8189,17 @@ export default createPublicationMonsters({
     far_dweller_abductor: {
       name: 'Far Dweller Abductor',
       languages: ['telepathy 120 ft'],
+      appearance: [
+        [
+          'A humanoid far taller and thinner than natural, with long spindly arms and stretched fingers. Its large head tapers to a point at the chin and bulges at the top, has no features, and the whole creature glows with a blinding light as it moves silently.',
+        ],
+      ],
+      lore: [
+        [
+          'Far Dweller Abductors come from the Space Between Worlds to watch and experiment on mortals, for reasons nobody knows. Travelers tell of strange lights at night, and of figures walking through rifts into camps and homes. Victims are taken away and wake with only a hazy memory, if any.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -8283,6 +8394,17 @@ export default createPublicationMonsters({
       name: 'Far Dweller Mastermind',
       tags: ['Epic Boss'],
       languages: ['telepathy 120 ft'],
+      appearance: [
+        [
+          'A tall, gangly figure with tight purple-gray skin that hovers just above the ground, with motes of strange energy dancing between its gnarled fingers. A thick mass of writhing tentacles grows where its head should be, and whispers and slurping noises fill the air around it.',
+        ],
+      ],
+      lore: [
+        [
+          "Far Dwellers cross dimensions and Thin Places to kidnap victims for alien experiments, and their goals stay beyond human understanding. They show a sharp grasp of the mental power and chaotic magic found in the Space Between Worlds. They may want to spread that realm's influence and contamination.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -9717,6 +9839,17 @@ export default createPublicationMonsters({
       name: 'Ghoul Priest',
       languages: ['Common'],
       tableNotes: [['Gear: chain shirt']],
+      appearance: [
+        [
+          'A hairless, emaciated creature with ash-white skin, pointed fingers, jagged teeth and eyes like pools of black. It often lurches up from a fresh corpse with gore dripping from its mouth.',
+        ],
+      ],
+      lore: [
+        [
+          "Ghouls are what become of vampiric thralls who fail, disobey or outlive their use. Dark magic and blood rituals strip away their humanity and bind them to a vampire's will. They are ravenous and more mindless than thralls, and vampires use them as foot soldiers in undead armies.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -9876,6 +10009,17 @@ export default createPublicationMonsters({
     graffiti: {
       name: 'Graffiti',
       languages: ['all', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'A creature built from drifting debris and faded street art, forming crowds of figures that press close to read changing headlines on scraps of parchment.',
+        ],
+      ],
+      lore: [
+        [
+          "When the meteor struck Drakkenheim, a wave of arcane energy fused heraldic graffiti from the Drakkenheim Gazette door with the spirits of the paper's couriers. The result is a strange creature that loves to use illusions. It changes road signs and disguises landmarks to confuse travelers.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'tiny',
         type: 'construct',
@@ -10663,6 +10807,17 @@ export default createPublicationMonsters({
     gutwretch_dreg: {
       name: 'Gutwretch Dreg',
       languages: [],
+      appearance: [
+        [
+          'A Dreg with its belly split wide open and its guts hanging out. A bulbous growth in the intestines is shaped like a distorted face, and the Dreg swings its entrails in one hand like a flail.',
+        ],
+      ],
+      lore: [
+        [
+          'The Gutwretch Dreg is a violent Delerium Dreg that turns its own mutated organs into a weapon. It hurls its gut flail at anyone who tries to come close.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -10857,6 +11012,17 @@ export default createPublicationMonsters({
       name: 'Haze Regent Lenore von Kessel',
       tags: ['Epic Boss'],
       languages: ['Common'],
+      appearance: [
+        [
+          'A six-foot figure in a muddied, tattered green gown with gold filigree and a tarnished gold necklace holding eleven emeralds. Her limbs are thin and cracked like stone, her hair is a mass of wet tendrils ending in toothed mouths, and a blank porcelain mask hides a face with swirling, empty eyes.',
+        ],
+      ],
+      lore: [
+        [
+          'The Haze transformed Queen Lenore into this monster. When the meteor fell she was told to leave Castle Drakken and at first refused, believing the castle was safest. Her handmaidens finally led her through a secret passage to the sewers and a royal boat.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -11071,6 +11237,17 @@ export default createPublicationMonsters({
     hazeblood_vampire: {
       name: 'Hazeblood Vampire',
       languages: [],
+      appearance: [
+        [
+          'A pale, fanged undead creature with glowing delerium eyes, oversized clawed hands and feet, and purple veins glowing through its skin. Tentacles, extra eyes and mouths push out of its flesh.',
+        ],
+      ],
+      lore: [
+        [
+          'A vampire can take in and purge delerium contamination by drinking blood. When it gathers enough taint it suffers a Monstrous Transformation and becomes a disheveled vampiric Delerium Dreg. Some vampires experiment with contaminated magic as a shortcut to greater power, and Countess Constance Kleinkessel backs the research of her apothecary Deidrick Mors.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -11675,6 +11852,17 @@ export default createPublicationMonsters({
     hazewing_moth_chrysalis: {
       name: 'Hazewing Moth Chrysalis',
       languages: [],
+      appearance: [
+        [
+          'A bulbous, glowing cocoon fastened to a wall with thick silvery strands. Face-like patterns pulse inside its crystal shell, silently gasping and moaning, while a thin mist rises from its surface.',
+        ],
+      ],
+      lore: [
+        [
+          'A Hazewing Moth Caterpillar spins this cocoon once it has eaten enough delerium, and then it changes into an adult inside. The shell is full of digested crystals that strengthen the Haze nearby. That gives the helpless, immobile pupa a strong natural defense.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -11752,6 +11940,17 @@ export default createPublicationMonsters({
       name: 'He Who Laughs Last',
       tags: ['Demon', 'Epic Boss'],
       languages: ['all', 'telepathy 1 mile'],
+      appearance: [
+        [
+          'A bloated demon lord with unfurling wings, dressed in black and white checks with a belt of skulls and a frilled doublet of finger bones. His face skin has peeled away to a goat skull, scowling on one half and smiling on the other, so he looks like a macabre clown.',
+        ],
+      ],
+      lore: [
+        [
+          'An ancient demon of death and decay, he is nihilistic yet strangely cheerful. He treats mortal life as a cosmic joke and a meaningless scene in a grand tragicomedy. Legend says his laugh will be the last sound when existence ends.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'fiend',
@@ -11918,6 +12117,17 @@ export default createPublicationMonsters({
     helpful_hand: {
       name: 'Helpful Hand',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        [
+          'A desiccated, skeletal hand that skitters on its bony fingers and crawls over walls and ceilings. Its sharp, talon-like digits twitch, ready to jab or grab.',
+        ],
+      ],
+      lore: [
+        [
+          'Overstretched apothecaries keep Helpful Hands as extra help. The hands fetch tools and ingredients, take notes, carry messages, hold open ribcages, and help with stitching or giving medicines to patients. An apothecary with the right esoteric theory can even bind one as a familiar.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'tiny',
         type: 'undead',
@@ -13604,6 +13814,17 @@ export default createPublicationMonsters({
     lambent_dreg: {
       name: 'Lambent Dreg',
       languages: [],
+      appearance: [
+        [
+          'A creature that glows with a pale, soft light that sometimes turns purple, orange or green, or a color that cannot be described. Its mouth hangs open with the glow shining from its throat, and its eyes burn like lanterns.',
+        ],
+      ],
+      lore: [
+        [
+          'Lambent Dregs are so contaminated that they shine like delerium itself. They gather in groups around contaminated crystals. They turn especially hostile toward anyone already marked by mutation or sickness from the ruins, and chase them down.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -16881,6 +17102,17 @@ export default createPublicationMonsters({
     phage: {
       name: 'Phage',
       languages: [],
+      appearance: [
+        [
+          'A warped patch of space opens on a wilted sack of flesh that walks on four leg-like limbs. A large baleen mouth gapes in its center and gurgles gleefully as it shuffles forward.',
+        ],
+      ],
+      lore: [
+        [
+          "Phages are alien bottomfeeders of the Space Between Worlds that feed on magical energy. They leak through near the Haze-filled parts of Drakkenheim, hungry for mortal magic, and eat spells while storing some of the power. Intelligent creatures sometimes tame them as guards against spellcasters, but they are never fully controlled and may eat their master's spells too.",
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -17263,6 +17495,17 @@ export default createPublicationMonsters({
     psychophant: {
       name: 'Psychophant',
       languages: ['Common (only repeats phrases it has heard)'],
+      appearance: [
+        [
+          'Tears gather and ooze over its eyes, and its pale eye whites run down sagging cheeks in gelatinous streaks. Its mottled flesh is brown, tan, green and purple, with one side of the face sneering and the other blank, and its slack jaw opens into a huge gape.',
+        ],
+      ],
+      lore: [
+        [
+          'Psychophants are scavengers that feed on misery, fear and despair. Old stories say they were drawn through Thin Places by the cries of the desperate in a great winter. They learned to mimic their prey and hide among the vulnerable, weeping, then pleading in many voices, then screaming.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -17666,6 +17909,17 @@ export default createPublicationMonsters({
       name: 'Rat God',
       tags: ['Epic Boss'],
       languages: ['all', 'telepathy 1 mile'],
+      appearance: [
+        [
+          'A massive floating figure like a huge vermin, with a thousand tails shaped into six great wings and a belly full of chattering rat faces. It has four long arms, a head of three rat faces with a large central eye, a halo of bloody blades, and rusted chains carrying a censer of purple flame and a flail of rat skulls.',
+        ],
+      ],
+      lore: [
+        [
+          'It speaks in a chorus of countless rasping voices, built from the sound of scurrying rat swarms and gnawing teeth. Adventurers and scholars often dismiss it as a fantasy.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'huge',
         type: 'fiend',
@@ -18906,6 +19160,17 @@ export default createPublicationMonsters({
     reautomata: {
       name: 'Reautomata',
       languages: ["understands the languages it knew in life but can't speak"],
+      appearance: [
+        [
+          'A lean, emaciated human fused to full plate armor, with the plates riveted and bolted into its bones and weeping scar tissue around the metal. Its forelimbs are replaced by scything blades, and its smooth helmet has a single delerium lens and exposes a sickly, sharp-toothed mouth.',
+        ],
+      ],
+      lore: [
+        [
+          'Dr. Everett Freed of Altbruke University first made Reautomata as the ultimate shock trooper, feeling no pain, fear or remorse. Despite looking undead, they are constructs, and their organic parts work more like machinery.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -19022,6 +19287,17 @@ export default createPublicationMonsters({
     reautomata_wrecker: {
       name: 'Reautomata Wrecker',
       languages: ["understands the languages it knew in life but can't speak"],
+      appearance: [
+        [
+          'An ogre-sized construct covered in armored tanks, with hoses running into its head through the ears, nose, mouth and neck to pump chemicals into its body. It bellows like a whale and charges like a rhinoceros.',
+        ],
+      ],
+      lore: [
+        [
+          'After Dr. Freed died, his work spread, including unfinished plans for this prototype. It is meant as a living siege engine instead of a shock trooper, assembled from troll, ogre and human parts under armor plating. Its drive engine can be overclocked into wild fury, ending in an alchemical explosion.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -19811,6 +20087,17 @@ export default createPublicationMonsters({
     sanguine_witch: {
       name: 'Sanguine Witch',
       languages: ['Common plus one other language'],
+      appearance: [
+        [
+          'A figure in a bloodstained, tear-streaked funeral dress with a veil over its face, glowing red eyes and glistening fangs. Its thin, bony fingers twitch while unholy energy sparks around them.',
+        ],
+      ],
+      lore: [
+        [
+          'A mageborn bitten by a vampire becomes a Sanguine Witch, mixing vampiric bloodlust with arcane power. They serve vampire nobles as right hands, generals and lieutenants, luring victims with deception and wit. Their warped magic drains life from victims, and the more they feed the more grotesque their mutations grow.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -19972,6 +20259,17 @@ export default createPublicationMonsters({
     scrap_reautomata: {
       name: 'Scrap Reautomata',
       languages: ["understands the languages it knew in life but can't speak"],
+      appearance: [
+        [
+          'A hastily enhanced zombie with scrap plating and arcane instruments, with rusted weapons and rough metal grafted into its body.',
+        ],
+      ],
+      lore: [
+        [
+          'Making a true Reautomata takes time and fine materials, so settling for less gives these cruder versions. They are still tougher and more obedient than ordinary troops, and make ideal cannon fodder. Everett Freed first made them out of the soldiers and servants of House von Fritz before the Siege of Sodden Castle, driven by crude combustion engines that overheat and fail.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -20027,6 +20325,17 @@ export default createPublicationMonsters({
     sentient_planetoid: {
       name: 'Sentient Planetoid',
       languages: ['all', 'telepathy 1 mile'],
+      appearance: [
+        [
+          'A drifting planet whose surface swirls and shifts into a human face in its canyons and ridges. It stares with a cold, curious and slightly disdainful gaze.',
+        ],
+      ],
+      lore: [
+        [
+          'Planetoids like this float through the Space Between Worlds holding great knowledge of the cosmos. They endlessly pursue an understanding of the meaning of all things, which is an impossible goal, yet they carry on observing and learning. It speaks into minds with a booming telepathic voice.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'aberration',
@@ -21424,6 +21733,17 @@ export default createPublicationMonsters({
     speaking_skull: {
       name: 'Speaking Skull',
       languages: ['Any two languages'],
+      appearance: [
+        [
+          'An ordinary-looking skull that rises an inch above a desk, with hollow eye sockets that fix on you and a frozen, sinister grin. It speaks in a chilling murmur.',
+        ],
+      ],
+      lore: [
+        [
+          'Apothecaries work alone and make Speaking Skulls as company. The skull chats with its creator, reads aloud from manuals and tomes, and offers advice and observations. It also serves as a discreet sentinel, set to guard private notes, treasures or experiments.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'tiny',
         type: 'undead',
@@ -21659,6 +21979,17 @@ export default createPublicationMonsters({
     star_warden: {
       name: 'Star Warden',
       languages: ['all', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'A twelve-foot figure draped in ragged cloth, with four gnarled gray arms, spindly legs and three-toed feet, leaning on a wooden staff that sparkles with cosmic energy. A mass of writhing tentacles pokes and prods from under the cloth.',
+        ],
+      ],
+      lore: [
+        [
+          'Star Wardens are ancient beings that have crossed the cosmos for centuries. They do not care about the squabbles of realities or the worth of a mortal life. They exist outside space and time in many dimensions at once, and age and move in ways no mortal can fully grasp.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'huge',
         type: 'aberration',
@@ -22088,6 +22419,17 @@ export default createPublicationMonsters({
       name: 'Striga',
       tags: ['Epic Boss'],
       languages: [],
+      appearance: [
+        [
+          'A vampire in a monstrous form, with tattered clothes on a bulky frame, bulging muscles, a snarling animal snout, hooked bony talons, bloody fangs and an octarine glow in its eyes.',
+        ],
+      ],
+      lore: [
+        [
+          'A Striga is born when a true vampire or a vampire spawn gives in to eldritch contamination, usually after a backlash of Arcane Anomaly, exposure to delerium during the change, or drinking the blood of a powerful contaminated creature. It is far stronger than a Hazeblood Vampire and utterly mad. It can undo its mutation by drinking the blood of a humanoid recently targeted by a purge contamination spell.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',
@@ -22675,6 +23017,17 @@ export default createPublicationMonsters({
       name: 'The Algorithm',
       tags: ['Epic Boss'],
       languages: ['all'],
+      appearance: [
+        [
+          'A huge web of cables, pipes and metal plates that never holds one shape, often like a giant robotic face with a tail of mechanical tendrils like an inorganic squid. Orbiting plates and liquid metal attach and detach to form limbs, and its voices boom in an auto-tuned chorus.',
+        ],
+      ],
+      lore: [
+        [
+          'The Algorithm is a calculating entity of constantly reforming, phasing technology. It surveys its surroundings coldly, weighs the information, and works out how best to reshape itself. It grows tendrils and limbs as needed to handle things around it and hums with electronic melodies.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'construct',
@@ -22872,6 +23225,17 @@ export default createPublicationMonsters({
       name: 'The Duchess',
       tags: ['Epic Boss'],
       languages: ['telepathy 120 ft'],
+      appearance: [
+        [
+          'A sea monster larger than a whale, with a long serpentine body of rubbery purple-black flesh, sleek fins and barbed tentacles. It oozes shimmering oil, wears fishing nets, coral, debris and delerium crystals like a coronet, and has a huge fanged maw and glowing octarine eyes.',
+        ],
+      ],
+      lore: [
+        [
+          'The Duchess is a contaminated monster that haunts the shores off Ash Bay. It first lived in the sewer cisterns of Drakkenheim and left the city as it grew larger. Its psychic presence brings a headache, buzzing and crushing pressure like the abyssal depths.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'aberration',
@@ -23091,6 +23455,17 @@ export default createPublicationMonsters({
       name: 'The Whispered Promise',
       tags: ['Demon', 'Epic Boss'],
       languages: ['all', 'telepathy 1 mile'],
+      appearance: [
+        [
+          "Tendrils of chaotic shadow and a chorus of sweet whispers that form into your heart's desire, a perfected image of yourself, the person you long to be. To those without ambition or self-doubt it looks like a writhing bundle of hairs.",
+        ],
+      ],
+      lore: [
+        [
+          'The Whispered Promise is a demonic mind-reader and shapeshifter that appears to mortals of great potential and offers to fulfill their ambitions. It shows them their own reflection in a grand form, preying on both their dreams and their insecurities by contrast.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -23308,6 +23683,17 @@ export default createPublicationMonsters({
       name: 'The World Ender',
       tags: ['Epic Boss'],
       languages: [],
+      appearance: [
+        [
+          'A tower-tall creature that climbs out of the broken delerium heart in a plume of Haze, its head crowned with crackling octarine crystals that run down its neck, shoulders and spine. It has seven yellow eyes, a reptilian snout full of teeth, a hundred translucent tentacles in its maw, four arms with eight-fingered hands, and mottled gray-purple skin.',
+        ],
+      ],
+      lore: [
+        [
+          'It comes with a storm of black clouds, octarine lightning, strange thunder and contaminated rain. It rises from the Crater as the Haze disperses in an instant.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'aberration',
@@ -24856,6 +25242,17 @@ export default createPublicationMonsters({
     warp_marauder: {
       name: 'Warp Marauder',
       languages: [],
+      appearance: [
+        [
+          'A wolf-shaped body of swirling, shifting energy in clashing colors with sharp fine fur, eight legs but no eyes or mouth that can be seen. Tentacles grow from where a head and tail should be, and its spine splits open into a jagged-toothed maw leading to a rift in time.',
+        ],
+      ],
+      lore: [
+        [
+          'The Warp Marauder is a fearsome predator of the Space Between Worlds that hunts travelers who wander in. It moves freely between dimensions, planes and realities, and stalks prey before a surprise attack. It is driven by pure instinct to hunt and feed.',
+        ],
+        ['Sources: ', 'Monsters of Drakkenheim'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',

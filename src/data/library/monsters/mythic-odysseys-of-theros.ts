@@ -2348,6 +2348,12 @@ export default createPublicationMonsters({
       page: 222,
       alignment: 'any alignment',
       languages: ['The languages the eidolon knew in life'],
+      lore: [
+        [
+          "An eidolon is the spirit-like form of an identity a Returned gave up to escape the Underworld. It keeps the skills of its past life but feels cut off from that life's memories. Ghostblade eidolons usually come from fallen warriors and believe they are still fighting in endless great battles.",
+        ],
+        ['Sources: ', 'Mythic Odysseys of Theros'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -4564,6 +4570,17 @@ export default createPublicationMonsters({
       page: 240,
       alignment: 'chaotic evil',
       languages: ['the languages it knew in life'],
+      appearance: [
+        [
+          'A Returned has a blank, expressionless surface where a face should be, with empty eye sockets and a gaping mouth. Most hide it behind a distinctive golden mask.',
+        ],
+      ],
+      lore: [
+        [
+          'The Returned are undead who escaped the Underworld by following the Path of Phenax, and lost their identities in the process. They can no longer form lasting memories, so they cannot build real relationships or new lives. They drift through fleeting emotions and hollow routines among the living.',
+        ],
+        ['Sources: ', 'Mythic Odysseys of Theros'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

@@ -2758,6 +2758,12 @@ export default createPublicationMonsters({
       name: 'King Jhaeros',
       alignment: 'unaligned',
       languages: ['understands Common', 'Draconic', 'Elvish', "and Ignan but can't speak"],
+      lore: [
+        [
+          'King Jhaeros Astolko ruled the glassmaking city of Ghalasine from Castle Cinis with compassion and justice. Over the last year he withdrew into secrecy, closed the city to trade and broke his alliances. He is now a heartless puppet under the command of his councilor Charmayne Daymore, as the guard captain Naevys Tharesso has long feared.',
+        ],
+        ['Sources: ', 'Keys from the Golden Vault'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',

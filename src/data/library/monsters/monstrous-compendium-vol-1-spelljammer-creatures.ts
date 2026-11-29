@@ -266,6 +266,17 @@ export default createPublicationMonsters({
       name: 'Eldritch Lich',
       alignment: 'neutral evil',
       languages: ['Common', 'Deep Speech', 'telepathy 120 ft.'],
+      appearance: [
+        [
+          'A lich with strange tentacles sprouting from its body and the mouth of a parasite showing on its torso. It constantly nods and mutters at whispers from beyond.',
+        ],
+      ],
+      lore: [
+        [
+          'A wizard or warlock who listens too closely to a Great Old One may take the path to becoming an eldritch lich. The Great Old One plants a Far Realm parasite that grants undeath and revives the lich a few days after it dies. Foes can sabotage the revival by killing the lich inside a magic circle, which brings it back distorted and much weaker.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 1: Spelljammer Creatures'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -442,6 +453,17 @@ export default createPublicationMonsters({
       name: 'Fractine',
       alignment: 'neutral',
       languages: [],
+      appearance: [
+        [
+          'A flat, two-dimensional creature that folds and refolds like origami. When it meets another creature it flattens into a flickering trapezoidal mirror.',
+        ],
+      ],
+      lore: [
+        [
+          'It flies through Wildspace and the Astral Sea. A witness in the text notes that it seems to feed on magical energy, and that it drew back when touched, as if wary of harm.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 1: Spelljammer Creatures'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -659,6 +681,17 @@ export default createPublicationMonsters({
       name: 'Goon Balloon',
       alignment: 'chaotic evil',
       languages: ['Deep Speech'],
+      appearance: [
+        [
+          'A beach-ball-sized balloon with clawed feet, and unblinking eyes all over its air sac that let it see in every direction. Those eyes can flash kaleidoscopic light that tears at minds.',
+        ],
+      ],
+      lore: [
+        [
+          'Goon balloons look playful and harmless but are mean-spirited, and like to watch and arrange the suffering of others. They speak by pumping air through a hidden hole underneath. When one dies, the air in its sac becomes a noxious gas that bursts out.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 1: Spelljammer Creatures'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',

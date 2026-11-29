@@ -819,6 +819,17 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'chaotic evil',
       languages: ['Abyssal', 'telepathy 120 ft'],
+      appearance: [
+        [
+          "Ifnir's demons are gaunt, long-limbed and tailed, with huge wings and bodies hung with horns and blades. Others are more bestial, like crocodile-headed ammits or scorpion-like soulstingers.",
+        ],
+      ],
+      lore: [
+        [
+          "Ifnir, the Demons' Nest, lies deep in the desert of Amonkhet, far from Naktamun. Its people believe the God-Pharaoh banished every demon there after they rebelled against him. Some say angels carry the worst dissenters into its heart, a fate far worse than being lost in the scouring sands.",
+        ],
+        ['Sources: ', 'Plane Shift: Amonkhet'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -1904,6 +1915,15 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'lawful evil',
       languages: ['Infernal', 'telepathy 120 ft'],
+      appearance: [
+        ['A soulstinger is a scorpion-like demon, one of the more bestial kinds in Ifnir.'],
+      ],
+      lore: [
+        [
+          "Soulstingers live in Ifnir, the Demons' Nest in the desert of Amonkhet, where the God-Pharaoh is said to have banished all demons after their rebellion. Their venom causes excruciating pain. Ammits, crocodilian demons from the same place, are sometimes used as challenges in the trials of the five gods.",
+        ],
+        ['Sources: ', 'Plane Shift: Amonkhet'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',

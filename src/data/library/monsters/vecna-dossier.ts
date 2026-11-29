@@ -12,6 +12,12 @@ export default createPublicationMonsters({
       tags: ['wizard'],
       alignment: 'lawful evil',
       languages: ['Common', 'Draconic', 'Elvish', 'Infernal'],
+      lore: [
+        [
+          'Vecna began as a lowly servant of wizards on Oerth, who taught himself their arts in secret and then killed them. He wrote his Book of Vile Darkness and built a kingdom, and later spread suffering to other worlds. He has since risen to godhood on Oerth and wants to be the most powerful god ever and bend the multiverse to his will. Here he faces the heroes as an archlich, with his great ritual almost done.',
+        ],
+        ['Sources: ', 'Vecna Dossier (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

@@ -1860,6 +1860,17 @@ export default createPublicationMonsters({
       name: 'Apaxrusl',
       alignment: 'neutral',
       languages: ['Abyssal and one language of its creator'],
+      appearance: [
+        [
+          'It is a decayed corpse encrusted with thick desert grit, with clouds of biting sand swirling around it.',
+        ],
+      ],
+      lore: [
+        [
+          'Apaxrusl, or sand drudges, come from dark rituals that fuse a corpse with desert sand infused with damned souls. Creators often bargain with demons for the souls and sometimes lose the deal, leaving the drudge masterless in the desert. The souls give it intelligence while its constructed nature keeps it loyal, so necromancers use it to lead small groups of undead.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -3184,6 +3195,17 @@ export default createPublicationMonsters({
       name: 'Bloodsapper',
       alignment: 'chaotic evil',
       languages: ["understands Common but can't speak"],
+      appearance: [
+        [
+          'It is a hairless, dog-like creature with pale skin, a huge bladder beneath its throat and a cone-shaped head with two small black eyes. Its long red tongue ends in a hollow spike.',
+        ],
+      ],
+      lore: [
+        [
+          'This vampiric creature has a constant thirst for blood. It will drink from animals but strongly prefers sapient bipeds such as giants and humanoids, impaling prey with its tongue and draining them to husks. It often clashes with other blood drinkers like stirges and vampires, and it usually retreats from stronger or more numerous foes.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -4015,6 +4037,17 @@ export default createPublicationMonsters({
       name: 'Cackling Skeleton',
       alignment: 'neutral evil',
       languages: ['the languages it knew in life'],
+      appearance: [
+        [
+          'It is a humanoid skeleton bent over with one arm held against the empty space of its stomach and its jaw hanging open in laughter. It often wears garish items that mock what it loved in life.',
+        ],
+      ],
+      lore: [
+        [
+          'A cackling skeleton arises when someone who deeply feared death dies in an area full of necrotic energy. Its bones animate to mock the pointlessness of that fear. It can speak, and it finds living things funny, jeering at healing, armour and other attempts to survive.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -5829,6 +5862,13 @@ export default createPublicationMonsters({
       name: 'Crystalline Monolith',
       alignment: 'lawful neutral',
       languages: ['Deep Speech', 'Undercommon', 'telepathy 120 ft'],
+      appearance: [['It is a towering menhir of shimmering crystal.']],
+      lore: [
+        [
+          'These enigmatic beings live deep underground, in caverns where giant crystals grow. They dwell in gardens of living crystal, which they guard fiercely. Sages guess they may grow crystals to a design and then give them sentience, as a way of reproducing, though their true purpose is unknown.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'huge',
         type: 'aberration',
@@ -7594,6 +7634,17 @@ export default createPublicationMonsters({
       name: 'Dimensional Shambler',
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Infernal', 'Void Speech'],
+      appearance: [
+        [
+          'It is a large, lumbering creature whose ape-like and insectoid features blend together oddly. It has a rudimentary face, dead eyes, thick hide and claw-tipped fingers that bend either way, and it moves as if it had no ordinary skeleton.',
+        ],
+      ],
+      lore: [
+        [
+          'Dimensional shamblers are solitary, efficient hunters that blink in and out of existence and often appear inside closed buildings to surprise prey that thinks it is hidden. They can see into and enter the Lower Planes, and hop between planes to stay undetected while stalking targets. Their numbers and life cycle are unknown.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -8109,6 +8160,17 @@ export default createPublicationMonsters({
       name: "Emperor's Hyena",
       alignment: 'neutral evil',
       languages: ["understands Common and Darakhul but can't speak"],
+      appearance: [
+        [
+          'It is an undead hyena with matted, rotting fur, gaps in its teeth and baleful yellow eyes, and bone and muscle show where patches of fur have fallen away. A choking cackle comes from its throat.',
+        ],
+      ],
+      lore: [
+        [
+          "Emperor's hyenas are undead hyenas tied to the ghoul emperor and made by a method the god of death gave him. Only hyenas that once guarded that god's holy places can be turned. They are rare and mostly serve as messengers and guardians, and they look like simple undead beasts but are relentlessly cunning.",
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -9147,6 +9209,17 @@ export default createPublicationMonsters({
       name: 'Forest Emperor',
       alignment: 'neutral evil',
       languages: ['Common', 'Giant'],
+      appearance: [
+        [
+          'It is a mass of wood and flesh shaped like a huge centaur, with bony limbs of timber, vast draconic wings and a snake-like tail tipped with a conical rattle. It smells of turned soil and boiling sulfur.',
+        ],
+      ],
+      lore: [
+        [
+          'When a hardy child of Yggdrasil finds a freshly dead adult or older dragon, it devours the heart and changes into a forest emperor over one week, inside a cocoon of acidic vines. It emerges close to starving and devours anything within reach of its gnarled limbs.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'huge',
         type: 'aberration',
@@ -10380,6 +10453,15 @@ export default createPublicationMonsters({
       name: 'Giant Husk',
       alignment: 'chaotic evil',
       languages: ["understands all languages it knew in life but can't speak"],
+      appearance: [
+        ['It is a grotesque human body with no bones that moves like jelly, its front split open.'],
+      ],
+      lore: [
+        [
+          'Skeletons are all bone, and husks are the reverse, undead made wholly of tissue. Powerful necromancers make them from the leftovers of corpses used to raise skeletons, so one corpse yields two undead. A husk needs no air, food, drink or sleep.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'huge',
         type: 'undead',
@@ -10777,6 +10859,17 @@ export default createPublicationMonsters({
       name: 'Glacial Corrupter',
       alignment: 'lawful evil',
       languages: ["understands all languages it knew in life but can't speak"],
+      appearance: [
+        [
+          'Its skeleton has crystal bones caked in layers of frost and ice, and it gives off a cold that nothing can warm.',
+        ],
+      ],
+      lore: [
+        [
+          'A glacial corrupter is like a basic skeleton, but dark magic has turned its bones to crystal. One rises when a creature is killed by another glacial corrupter or by a sapphire jelly. It is not self-aware, so it follows the orders of a necromancer or other controller, or simply destroys any living thing it meets. It often serves as a tireless guardian or part of an attacking force.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -12400,6 +12493,17 @@ export default createPublicationMonsters({
       name: 'Helashruu',
       alignment: 'chaotic evil',
       languages: ['Void Speech', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'A helashruu looks like an enormous floating mirror with a warped frame of writhing purple tendrils, a surface covered in dozens of swirling eyes, and razor-sharp whips whirling around it.',
+        ],
+      ],
+      lore: [
+        [
+          'Helashruu travel the planes spreading chaos and destruction. They speak by telepathy in a jumbled mishmash of thoughts that is nearly impossible to understand. Planar sages think they came from a mirror of life trapping that swallowed a powerful chaos deity and shattered under the strain.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'huge',
         type: 'aberration',
@@ -17480,6 +17584,17 @@ export default createPublicationMonsters({
       name: 'Major Malleable',
       alignment: 'chaotic evil',
       languages: ['all', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'A malleable is a pile of red, gooey flesh that slurps along the ground and climbs over itself to form a hungry wall.',
+        ],
+      ],
+      lore: [
+        [
+          'Malleables are malevolent, formless heaps of flesh. They soak up psychic energy, and merging makes them smarter and stronger. One forms when a creature consumes so much psychic energy that its body implodes, leaving a mind warped worse than the body. They forget their past lives but keep facts and lore, think themselves superior to all prey, and aim to drain everything of psychic energy.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'huge',
         type: 'aberration',
@@ -17974,6 +18089,17 @@ export default createPublicationMonsters({
       name: 'Massive Malleable',
       alignment: 'chaotic evil',
       languages: ['all', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'A malleable is a pile of red, gooey flesh that slurps along the ground and climbs over itself to form a hungry wall.',
+        ],
+      ],
+      lore: [
+        [
+          'Malleables are malevolent, formless heaps of flesh. They soak up psychic energy, and merging makes them smarter and stronger. One forms when a creature consumes so much psychic energy that its body implodes, leaving a mind warped worse than the body. They forget their past lives but keep facts and lore, think themselves superior to all prey, and aim to drain everything of psychic energy.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'aberration',
@@ -18510,6 +18636,17 @@ export default createPublicationMonsters({
       name: 'Minor Malleable',
       alignment: 'chaotic evil',
       languages: ['all', 'telepathy 60 ft'],
+      appearance: [
+        [
+          'A malleable is a pile of red, gooey flesh that slurps along the ground and climbs over itself to form a hungry wall.',
+        ],
+      ],
+      lore: [
+        [
+          'Malleables are malevolent, formless heaps of flesh. They soak up psychic energy, and merging makes them smarter and stronger. One forms when a creature consumes so much psychic energy that its body implodes, leaving a mind warped worse than the body. They forget their past lives but keep facts and lore, think themselves superior to all prey, and aim to drain everything of psychic energy.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -18632,6 +18769,17 @@ export default createPublicationMonsters({
       name: 'Moderate Malleable',
       alignment: 'chaotic evil',
       languages: ['all', 'telepathy 60 ft'],
+      appearance: [
+        [
+          'A malleable is a pile of red, gooey flesh that slurps along the ground and climbs over itself to form a hungry wall.',
+        ],
+      ],
+      lore: [
+        [
+          'Malleables are malevolent, formless heaps of flesh. They soak up psychic energy, and merging makes them smarter and stronger. One forms when a creature consumes so much psychic energy that its body implodes, leaving a mind warped worse than the body. They forget their past lives but keep facts and lore, think themselves superior to all prey, and aim to drain everything of psychic energy.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -21833,6 +21981,17 @@ export default createPublicationMonsters({
       name: 'Primal Oozer',
       alignment: 'neutral evil',
       languages: ["understands Common but can't speak"],
+      appearance: [
+        [
+          'A wolf-bodied beast with no hair, its hide coated in thick bluish-white slime. Four barbed tentacles hang from its jaw and its eyes glow red.',
+        ],
+      ],
+      lore: [
+        [
+          'Primal oozers are savage swamp dwellers that love to kill. They den under the roots of great trees, in flooded ruins and along wet riverbanks. They share a bond with mydnari, who admire their slime, and a pack may guard a mydnari that feeds and flatters them. Their tentacles carry a disease that melts a victim into an ochre jelly.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -21952,6 +22111,17 @@ export default createPublicationMonsters({
       name: 'Psychic Vampire',
       alignment: 'lawful evil',
       languages: ['the languages it knew in life'],
+      appearance: [
+        [
+          'A polished, well-groomed humanoid in noble clothes, with neat hair and manicured hands. Red eyes and pointed ears give away what it is.',
+        ],
+      ],
+      lore: [
+        [
+          'A psychic vampire begins as the victim of an ordinary vampire, but it feeds on memories instead of blood. Scholars, wizards and artists are the ones most likely to turn this way. It cannot change shape or become mist, so it builds lairs with easy escape routes and plans its schemes with care. Its home often holds a grand library or ballroom, and it likes to keep repositories to guard its knowledge.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -25528,6 +25698,12 @@ export default createPublicationMonsters({
       name: 'Silver Dragon Wyrmling Skeleton',
       alignment: 'lawful evil',
       languages: ["understands all languages it knew in life but can't speak"],
+      lore: [
+        [
+          'Any true dragon corpse can be raised as a dragon skeleton, and this one is a silver wyrmling. It becomes lawful evil undead, loses its living skills and spellcasting, and understands its old languages without being able to speak. Its breath turns into either a spray of bone shards or a cloud of poisonous gas.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -25822,6 +25998,17 @@ export default createPublicationMonsters({
       name: 'Snow Terror',
       alignment: 'chaotic evil',
       languages: ['Abyssal', 'Common'],
+      appearance: [
+        [
+          'At first it looks like an ordinary snowperson with stick arms and a carrot nose. When it strikes, its smile shows jagged shark teeth and unholy light burns in its eye sockets.',
+        ],
+      ],
+      lore: [
+        [
+          "Snow terrors are demons from a frozen layer of the Abyss who come to the Material Plane in search of entertainment. They are patient and wait motionless near busy places, even letting children take their carrot and sticks. They pick off lone victims first, enjoy the panic that follows, and can copy a victim's face to lure in worried relatives.",
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -26228,6 +26415,17 @@ export default createPublicationMonsters({
       name: 'Spawn of Rhopalocerex',
       alignment: 'chaotic evil',
       languages: ['Infernal', 'telepathy 60 ft'],
+      appearance: [
+        [
+          'A large demon in bright orange and yellow with black facial markings and a wiry body. It has a rounded-wing, insect face with glowing red eyes, dripping black mandibles and long clawed arms.',
+        ],
+      ],
+      lore: [
+        [
+          "The spawn of Rhopalocerex are the demon lord's direct agents, found near him or wherever he has an interest. Moths and butterflies follow them around and help them. They serve as wardens of the wild parts of the Abyss under his rule, flying beneath the boughs of his great tree and waiting for missions to other planes.",
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -28071,6 +28269,17 @@ export default createPublicationMonsters({
       name: 'Thornheart Guardian',
       alignment: 'lawful evil',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        [
+          'A hulking figure in black armor decorated with thorns, which walks through thick woods without being slowed.',
+        ],
+      ],
+      lore: [
+        [
+          'Hags and other cruel fey make thornheart guardians from knights who swore themselves to their service. The hag fuses the knight to armor from the Shadow Realm and turns the heart into a cluster of enchanted thorns. The guardian never gives up once it has found its mark, and it commands the surrounding plants to trap and kill enemies. Good fey send green knights to hunt them.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -30715,6 +30924,17 @@ export default createPublicationMonsters({
       name: 'Willowhaunt',
       alignment: 'neutral evil',
       languages: ["understands Common but can't speak", 'telepathy 60 ft'],
+      appearance: [
+        [
+          'The ghostly picture of a healthy willow hangs over a smaller tree made of bones, with more bones heaped around its base.',
+        ],
+      ],
+      lore: [
+        [
+          "When people are murdered in sight of a healthy willow, their spirits crowd into it and destroy it, and it returns as a willowhaunt. It shows the lovely tree it used to be to draw people close, then whispers to them about their friends' betrayals to push them toward violence. It feeds on bloody ground, and swamp death cults treasure it and give it victims.",
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'huge',
         type: 'undead',
@@ -30815,6 +31035,15 @@ export default createPublicationMonsters({
       name: 'Winterghast',
       alignment: 'chaotic evil',
       languages: ['Common'],
+      appearance: [
+        ['A blue-skinned corpse patched with frost and with a ridge of icicles down its back.'],
+      ],
+      lore: [
+        [
+          'Winterghasts prowl the tundra and prefer meat spoiled by frostbite or gangrene. Food is scarce, so they take care not to spread their disease and make more of their kind. They sometimes form clans for protection, but hunger breaks the clans apart. Darakhul know of them and look down on them, and darakhul necromancers have tried to make hybrids without success.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -32018,6 +32247,17 @@ export default createPublicationMonsters({
       name: 'Zalikum',
       alignment: 'neutral evil',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        [
+          'A gigantic vulture made of sand, wrapped in shimmering heat. Dark energy crackles through the sand and its eyes burn with a cruel mind.',
+        ],
+      ],
+      lore: [
+        [
+          'Mages build a zalikum by pouring the souls of the damned into superheated desert sand. The souls come from the Abyss, often bought from a demon, and the demon tends to hand over souls that are hard to control, so creators often die to their own creation. The souls can reform the zalikum after it is destroyed, but each rebirth drains them, so it hunts more souls to keep going.',
+        ],
+        ['Sources: ', 'Tome of Beasts 2 (2020)'],
+      ],
       stats: {
         size: 'huge',
         type: 'construct',

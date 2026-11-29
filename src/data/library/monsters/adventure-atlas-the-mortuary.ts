@@ -11,6 +11,17 @@ export default createPublicationMonsters({
       name: 'Animated Coffin',
       alignment: 'unaligned',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        [
+          'A heavy coffin walking on spidery metal legs, with retractable spikes inside. It can be a plain wooden box, a gilded sarcophagus or a cloth-lined casket.',
+        ],
+      ],
+      lore: [
+        [
+          'In the Mortuary these constructs trundle through the halls and carry corpses along the funeral process. Elsewhere they guard crypts, necropolises and undead lairs, ambushing intruders and never tiring. A vampire may sleep inside one by day, and a necromancer may use them to haul in bodies from far-off towns. They are rarely empty, and might hold bats, skeletons, a mummy or a sleeping vampire spawn.',
+        ],
+        ['Sources: ', 'Adventure Atlas: The Mortuary'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
