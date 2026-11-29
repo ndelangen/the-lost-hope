@@ -59,6 +59,11 @@ class M:
   def group(s,i): return s.g[i]
 def lenient(text):
   text=re.sub(r'^(?:Make an? )?Melee (Weapon|Spell) or Ranged \1 Attack',r'Melee or Ranged \1 Attack',text,flags=re.I)
+  # A label printed twice ("Ranged Spell Attack: Ranged Spell Attack:"), MCDM's psionic "power
+  # attack", and "ranged 150/600 ft." for range read like any other attack.
+  text=re.sub(r'^((?:Melee|Ranged)[\w ]* Attack:) \1',r'\1',text,flags=re.I)
+  text=re.sub(r'^(Melee|Ranged) power attack',r'\1 spell attack',text,flags=re.I)
+  text=re.sub(r'\branged (\d+/\d+ ft)',r'range \1',text)
   h=re.match(r'^(?:Make an? )?(Melee|Ranged|Melee or Ranged) (?:weapon |spell )?attack(?: roll)?[:,]? ?(?:at )?\+?(-?\d+)(?: to hit)?',text,re.I)
   if not h:
     # "+5 to hit with a melee…", or the bonus before the kind: "Make a +7 melee weapon attack".
@@ -75,8 +80,10 @@ def lenient(text):
         def group(s,i): return {1:h2.group(2),2:h2.group(1)}[i]
       h=H()
   head=text[:200]
-  reach=re.search(r'reach (?:of )?(\d+) (?:ft|feet)|(\d+)-ft\.? reach|within (\d+) (?:ft|feet)',head)
-  rng=re.search(r'range (\d+)(?: ft\.)?/(\d+) (?:ft|feet)',head) or re.search(r'range (\d+)() (?:ft|feet)',head)
+  reach=re.search(r'reach (?:of )?(\d+) ?(?:ft|feet)|(\d+)-ft\.? reach|within (\d+) (?:ft|feet)',head,re.I)
+  rng=re.search(r'range (\d+)(?: ft\.)?/(\d+) ?(?:ft|feet)',head,re.I) or re.search(r'range (\d+)() ?(?:ft|feet)',head,re.I) or re.search(r'(\d+)()-ft\.? range',head,re.I)
+  # A melee attack printed without its reach has the usual 5 feet.
+  if not reach and not rng and h.group(1).lower()=='melee' and re.search(r'\bone (?:target|creature)\b',head): reach=re.match(r'(5)','5')
   d=re.search(r'(\d+) \((\d+d\d+)(?: ?([+−–-]) ?(\d+))?\) (\w+)(?: damage)?',text)
   flat=None if d else re.search(r'(?:Hit:?|hit,?|deals?|takes?)[^.]*?\b(\d+) (\w+) damage',text)
   if not d and not flat: return None
@@ -589,81 +596,87 @@ def convert(r,p):
       text=''.join(x+('' if i==len(parts)-1 else (' ' if x.endswith(('.',':')) else '; ')) for i,x in enumerate(parts))
       timing='action' if re.search(r'as (?:an|a Magic) action|Magic action',text,re.I) else 'trait'
       abilities.append({'name':title,'timing':timing,'text':[text]})
+  def typed(name,text,timing):
+    """One trait or action: an attack it reads as typed, else its text."""
+    ab={'timing':timing}
+    ab['name']=usage(name,ab)
+    am=lenient(text)
+    if am:
+      kind='melee' if am.group(3) else 'ranged'
+
+      spell=bool(re.match(r'^(?:Make an? )?(?:Melee|Ranged|Melee or Ranged) spell attack',text,re.I))
+      # 2024 books say "Attack Roll" for spells too: damage with no modifier on a caster is one.
+      if not spell and CTX['caster'] and not am.group(11) and mod(scores[CTX['caster']])+prof==int(am.group(2)) and not any(mod(scores[x])+prof==int(am.group(2)) and mod(scores[x])==0 for x in ('str','dex')):
+        spell=True
+      tohit=int(am.group(2)); cands=ability_for(tohit,scores,prof,(([CTX['caster']] if CTX['caster'] else [])+['int','wis','cha']) if spell else ('str','dex'))
+      dmgb=int(am.group(11) or 0)*(-1 if am.group(10) in ('-','−','–') else 1)
+      cands=[a for a in cands if mod(scores[a])==dmgb] or cands
+      magic=0
+      if not cands and not spell:
+        # A weapon attack can use another ability ("Withering Touch", Charisma) when both its
+        # bonus and its damage say so, or be a +1 to +3 weapon on Strength or Dexterity.
+        alt=[x for x in ('int','wis','cha') if mod(scores[x])+prof==tohit and (mod(scores[x])==dmgb or not am.group(11))]
+        if alt: cands=alt
+        else:
+          for bonus in (1,2,3):
+            hit=[x for x in ('str','dex') if mod(scores[x])+prof+bonus==tohit and mod(scores[x])+bonus==dmgb]
+            if hit and re.search(r'\+'+str(bonus)+r'\b',name+' '+text): cands=hit; magic=bonus; break
+      printed=None
+      if not cands:
+        # The book breaks the formula: keep its bonus, on the ability its damage uses.
+        pool=('int','wis','cha') if spell else ('str','dex')
+        by_damage=[x for x in pool if mod(scores[x])==dmgb]
+        cands=by_damage or [max(pool,key=lambda x:scores[x])]
+        printed=tohit
+      a=cands[0]
+      fixed='d' not in am.group(9)
+      # Damage adds the attack's modifier, or nothing at all (a fixed amount, most spell attacks).
+      plain=fixed or (dmgb==0 and mod(scores[a])!=0)
+      # A bonus or average the formula doesn't give: the book's number stands.
+      dmg_printed={}
+      if not plain and dmgb!=mod(scores[a])+magic: dmg_printed['printedBonus']=dmgb
+      if max(1,avg(am.group(9),0 if plain else dmgb))!=int(am.group(8)): dmg_printed['printedAverage']=int(am.group(8))
+      # "10 (1d10 + 5) damage of a type chosen by the dracohydra": no type; the text says how.
+      chosen=am.group(12).lower()=='damage' and re.match(r'\s*(?:of (?:a|one|the)\b[^.]*\btypes?\b|\. Roll a d\d+ to determine the damage type)',am.group(13),re.I)
+      if am.group(12).lower() not in DAMAGE and not chosen: issues.append(f'{name}: damage type {am.group(12)}')
+      atk={'kind':kind,'ability':a,**({'printedBonus':printed} if printed is not None else {}),**({'magic':magic} if magic else {})}
+      if kind=='melee':
+        atk['reach']=int(am.group(3))
+        if am.group(4): atk['thrown']=[int(am.group(4)),int(am.group(5))]
+      else: atk['range']=[int(am.group(4)),int(am.group(5))]
+      dmg=[{'dice':am.group(9),**({} if chosen else {'type':am.group(12).lower()}),'addModifier':not plain,**dmg_printed}]
+      rest=am.group(13).strip()
+      if chosen: rest=rest.lstrip('. ')
+      em=EXTRA.match(rest)
+      if em:
+        dmg.append({'dice':em.group(2),'type':em.group(3).lower(),**({'printedAverage':int(em.group(1))} if avg(em.group(2))!=int(em.group(1)) else {})}); rest=rest[em.end():].strip()
+      vm=re.match(r'^,?\s*or (\d+) \((\d+d\d+)(?: ?([+−–-]) ?(\d+))?\) (\w+) damage,? (?:if used with two hands|when used with two hands|with a two-handed (?:melee )?attack|if wielded with two hands|when wielded with two hands)(?:(?!,? plus \d)[^.])*\.?',rest,re.I)
+      if vm and kind=='melee':
+        vb=int(vm.group(4) or 0)*(-1 if vm.group(3) in ('-','−','–') else 1)
+        th={'dice':vm.group(2),'type':vm.group(5).lower(),'addModifier':True}
+        if vb!=mod(scores[a])+magic: th['printedBonus']=vb
+        if max(1,avg(vm.group(2),vb))!=int(vm.group(1)): th['printedAverage']=int(vm.group(1))
+        atk['twoHanded']=[th]
+        rest=rest[vm.end():].strip()
+        # "…if used with two hands, plus 6 (1d12) radiant damage": the extra damage goes with either grip.
+        em=EXTRA.match(rest)
+        if em:
+          dmg.append({'dice':em.group(2),'type':em.group(3).lower(),**({'printedAverage':int(em.group(1))} if avg(em.group(2))!=int(em.group(1)) else {})}); rest=rest[em.end():].strip()
+      atk['damage']=dmg; ab['attack']=atk; ab['intent']='damage'
+      rest=re.sub(r'^[.,;]?\s*(?:and\s+)?','',rest,flags=re.I).strip()
+      if rest: rest=rest[0].upper()+rest[1:]
+      if rest: ab['text']=[rest]
+    else:
+      if re.search(r'attack',text,re.I) and re.search(r'\+\d+',text) and not name.startswith('Multiattack') and re.search(r'Hit:?[^.]*?\d+ \(\d+d\d+[^)]*\) \w+ damage',text,re.I): issues.append(f'{name}: unparsed attack')
+      ab['text']=[text]
+    return ab
   for timing,title in [('trait','Traits'),('action','Actions'),('bonus action','Bonus actions'),('reaction','Reactions')]:
     lines=sec(p,title)
     if not lines: continue
     pre,items=split_abilities(lines)
     if pre: issues.append(f'unparsed {title} text: {pre[:60]}')
     for name,text in items:
-      ab={'timing':timing}
-      ab['name']=usage(name,ab)
-      am=lenient(text)
-      if am:
-        kind='melee' if am.group(3) else 'ranged'
-
-        spell=bool(re.match(r'^(?:Make an? )?(?:Melee|Ranged|Melee or Ranged) spell attack',text,re.I))
-        # 2024 books say "Attack Roll" for spells too: damage with no modifier on a caster is one.
-        if not spell and CTX['caster'] and not am.group(11) and mod(scores[CTX['caster']])+prof==int(am.group(2)) and not any(mod(scores[x])+prof==int(am.group(2)) and mod(scores[x])==0 for x in ('str','dex')):
-          spell=True
-        tohit=int(am.group(2)); cands=ability_for(tohit,scores,prof,(([CTX['caster']] if CTX['caster'] else [])+['int','wis','cha']) if spell else ('str','dex'))
-        dmgb=int(am.group(11) or 0)*(-1 if am.group(10) in ('-','−','–') else 1)
-        cands=[a for a in cands if mod(scores[a])==dmgb] or cands
-        magic=0
-        if not cands and not spell:
-          # A weapon attack can use another ability ("Withering Touch", Charisma) when both its
-          # bonus and its damage say so, or be a +1 to +3 weapon on Strength or Dexterity.
-          alt=[x for x in ('int','wis','cha') if mod(scores[x])+prof==tohit and (mod(scores[x])==dmgb or not am.group(11))]
-          if alt: cands=alt
-          else:
-            for bonus in (1,2,3):
-              hit=[x for x in ('str','dex') if mod(scores[x])+prof+bonus==tohit and mod(scores[x])+bonus==dmgb]
-              if hit and re.search(r'\+'+str(bonus)+r'\b',name+' '+text): cands=hit; magic=bonus; break
-        printed=None
-        if not cands:
-          # The book breaks the formula: keep its bonus, on the ability its damage uses.
-          pool=('int','wis','cha') if spell else ('str','dex')
-          by_damage=[x for x in pool if mod(scores[x])==dmgb]
-          cands=by_damage or [max(pool,key=lambda x:scores[x])]
-          printed=tohit
-        a=cands[0]
-        fixed='d' not in am.group(9)
-        # Damage adds the attack's modifier, or nothing at all (a fixed amount, most spell attacks).
-        plain=fixed or (dmgb==0 and mod(scores[a])!=0)
-        # A bonus or average the formula doesn't give: the book's number stands.
-        dmg_printed={}
-        if not plain and dmgb!=mod(scores[a])+magic: dmg_printed['printedBonus']=dmgb
-        if max(1,avg(am.group(9),0 if plain else dmgb))!=int(am.group(8)): dmg_printed['printedAverage']=int(am.group(8))
-        if am.group(12).lower() not in DAMAGE: issues.append(f'{name}: damage type {am.group(12)}')
-        atk={'kind':kind,'ability':a,**({'printedBonus':printed} if printed is not None else {}),**({'magic':magic} if magic else {})}
-        if kind=='melee':
-          atk['reach']=int(am.group(3))
-          if am.group(4): atk['thrown']=[int(am.group(4)),int(am.group(5))]
-        else: atk['range']=[int(am.group(4)),int(am.group(5))]
-        dmg=[{'dice':am.group(9),'type':am.group(12).lower(),'addModifier':not plain,**dmg_printed}]
-        rest=am.group(13).strip()
-        em=EXTRA.match(rest)
-        if em:
-          dmg.append({'dice':em.group(2),'type':em.group(3).lower(),**({'printedAverage':int(em.group(1))} if avg(em.group(2))!=int(em.group(1)) else {})}); rest=rest[em.end():].strip()
-        vm=re.match(r'^,?\s*or (\d+) \((\d+d\d+)(?: ?([+−–-]) ?(\d+))?\) (\w+) damage,? (?:if used with two hands|when used with two hands|with a two-handed (?:melee )?attack|if wielded with two hands|when wielded with two hands)(?:(?!,? plus \d)[^.])*\.?',rest,re.I)
-        if vm and kind=='melee':
-          vb=int(vm.group(4) or 0)*(-1 if vm.group(3) in ('-','−','–') else 1)
-          th={'dice':vm.group(2),'type':vm.group(5).lower(),'addModifier':True}
-          if vb!=mod(scores[a])+magic: th['printedBonus']=vb
-          if max(1,avg(vm.group(2),vb))!=int(vm.group(1)): th['printedAverage']=int(vm.group(1))
-          atk['twoHanded']=[th]
-          rest=rest[vm.end():].strip()
-          # "…if used with two hands, plus 6 (1d12) radiant damage": the extra damage goes with either grip.
-          em=EXTRA.match(rest)
-          if em:
-            dmg.append({'dice':em.group(2),'type':em.group(3).lower(),**({'printedAverage':int(em.group(1))} if avg(em.group(2))!=int(em.group(1)) else {})}); rest=rest[em.end():].strip()
-        atk['damage']=dmg; ab['attack']=atk; ab['intent']='damage'
-        rest=re.sub(r'^[.,;]?\s*(?:and\s+)?','',rest,flags=re.I).strip()
-        if rest: rest=rest[0].upper()+rest[1:]
-        if rest: ab['text']=[rest]
-      else:
-        if re.search(r'attack',text,re.I) and re.search(r'\+\d+',text) and not name.startswith('Multiattack') and re.search(r'Hit:?[^.]*?\d+ \(\d+d\d+[^)]*\) \w+ damage',text,re.I): issues.append(f'{name}: unparsed attack')
-        ab['text']=[text]
-      abilities.append(ab)
+      abilities.append(typed(name,text,timing))
   # A spell list can run straight into the next trait ("…faerie fire Spider Climb. The drider…"):
   # split it back out, and keep each spell tier on its own clause.
   split=[]
@@ -715,11 +728,10 @@ def convert(r,p):
       acts=[]
       for name,text in split_abilities(leg)[1]:
         cm=re.search(r'\((?:Costs )?(\d+) [Aa]ctions?\)',name)
-        ab={'timing':'legendary','text':[text]}
-        ab['name']=usage(name,ab); ab.pop('uses',None); ab.pop('recharge',None)
+        # A legendary action can be an attack: typed like any other.
+        ab=typed(name,text,'legendary')
+        ab.pop('uses',None); ab.pop('recharge',None)
         if cm and int(cm.group(1))>1: ab['cost']=int(cm.group(1))
-        am=lenient(text)
-        if am: issues.append(f"{ab['name']}: legendary attack written out")
         acts.append(ab)
       if not acts: issues.append('legendary actions not understood')
       block['legendary']={'uses':uses,'actions':acts,**({'lairUses':int(lm.group(1))} if lm else {})}
