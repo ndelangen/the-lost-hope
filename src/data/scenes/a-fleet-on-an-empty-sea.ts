@@ -451,6 +451,7 @@ export default createScene({
             [
               'Tell us about you! Where did you grow up? What troubled you? Where are you now in life, and what do you want to do with the rest of it?',
             ],
+            ['And it has to be real, mind! Your true story, nothing made up. We can always tell.'],
           ],
         },
         {
@@ -460,6 +461,9 @@ export default createScene({
             ],
             [
               'Ask for background stories most of all: childhood, troubles, where the character is in life, and what they want from the rest of it. Let each player have the stage to themselves, and give the quiet ones time.',
+            ],
+            [
+              'The people keep pressing for real stories, true ones, not tall tales. That is the hidden aim: the characters tell their true backstories, and the rest of the party hears them too, often for the first time. If a story sounds made up, the crowd calls out for the true one.',
             ],
             [
               'When a player tells a real, character-defining story, that character gains a level. A short anecdote earns pearls, not the level.',
@@ -472,7 +476,7 @@ export default createScene({
           speaker: refs.npcs.auntie_sloo,
           say: [
             [
-              'And remember, dears: the whole cave votes! Whoever tells the story we love best wins the special prize.',
+              'And remember, dears: the whole cave votes! Whoever tells the truest story, the one we love best, wins the special prize.',
             ],
           ],
         },
@@ -482,7 +486,7 @@ export default createScene({
               'Say this before the first story, so the players know it is a popularity contest and play to the crowd.',
             ],
             [
-              'To run the vote, score each story from 1 to 10 as it is told: how much it moved the table, how much it showed the character. When everyone has told theirs, the cave cheers for each storyteller in turn, loudest for the highest score. On a tie, each tied player rolls a d20 and the highest roll gets the loudest cheer.',
+              'To run the vote, score each story from 1 to 10 as it is told: how true and personal it was, how much it moved the table, how much it showed the character. When everyone has told theirs, the cave cheers for each storyteller in turn, loudest for the highest score. On a tie, each tied player rolls a d20 and the highest roll gets the loudest cheer.',
             ],
           ],
         },
