@@ -17,15 +17,21 @@ concurrency:
 
 jobs:
   # A quick, separate check so main can require it: original artwork lives in R2, not git.
+  # Pull requests check only the images changed since their base (the merge commit's first
+  # parent), pushes those changed since the last main commit whose CI passed. The weekly run,
+  # and any run whose base cannot be found, checks everything in R2.
   media-gate:
     name: Original artwork
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -34,7 +40,24 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # A push compares with the last main commit whose CI passed, not the one just before it:
+      # a red or cancelled run must not let its unchecked images through on the next push.
+      - name: Find the last main commit whose checks passed
+        id: base
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main \
+            --event push --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [[ -n "$sha" ]] && git fetch --quiet --depth=1 origin "$sha"; then
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Original artwork is uploaded and out of git
+        env:
+          MEDIA_GATE_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || steps.base.outputs.sha || '' }}
         run: bun run media:gate
 
   verify:
@@ -168,16 +191,73 @@ jobs:
           disable_search: true
           fail_ci_if_error: true
 
-  deploy:
-    name: Deploy to Netlify
-    needs: [verify, workflow-lint, codecov, dependency-audit]
+  # Builds the release while the checks run; the deploy job publishes it once they pass.
+  build-release:
+    name: Build release
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    # The correction-access digest is a production environment secret. It ships in the public
+    # browser bundle anyway, so the uploaded build reveals nothing the live site does not.
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Cards are named by everything that decides their pixels, so the build reuses the ones
+      # an earlier deploy drew and draws only new or changed ones.
+      - name: Restore social preview cards
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: public/social-previews
+          key: social-previews-${{ github.sha }}
+          restore-keys: social-previews-
+
+      - name: Build and audit production files
+        env:
+          CORRECTIONS_ACCESS_CODE_SHA256: ${{ secrets.CORRECTIONS_ACCESS_CODE_SHA256 }}
+          NETLIFY: 'true'
+          DEPLOY_ID: github-production-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          if ! [[ "$CORRECTIONS_ACCESS_CODE_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            echo 'A production correction-access digest is required.' >&2
+            exit 1
+          fi
+          bun run build:deploy
+
+      # The site's files, the server bundle, and the SSR handler that imports it.
+      - name: Upload the release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            dist/client/
+            dist/server/
+            .netlify/v1/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy to Netlify
+    needs: [build-release, verify, workflow-lint, codecov, dependency-audit]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: production
       url: https://the-lost-hope.netlify.app
     steps:
+      # Netlify bundles netlify/functions at publish time, so it needs the source and dependencies.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -194,20 +274,21 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Restore Netlify CLI
+        id: netlify-cli-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/netlify-cli
+          key: netlify-cli-27.20.1-node-26-${{ runner.os }}
+
       - name: Install Netlify CLI
+        if: steps.netlify-cli-cache.outputs.cache-hit != 'true'
         run: npm install --prefix "$RUNNER_TEMP/netlify-cli" --no-audit --no-fund netlify-cli@27.20.1
 
-      - name: Build and audit production files
-        env:
-          CORRECTIONS_ACCESS_CODE_SHA256: ${{ secrets.CORRECTIONS_ACCESS_CODE_SHA256 }}
-          NETLIFY: 'true'
-          DEPLOY_ID: github-production-${{ github.run_id }}-${{ github.run_attempt }}
-        run: |
-          if ! [[ "$CORRECTIONS_ACCESS_CODE_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]; then
-            echo 'A production correction-access digest is required.' >&2
-            exit 1
-          fi
-          bun run build:deploy
+      - name: Download the release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
 
       - name: Check that this commit is still on top of main
         id: current
