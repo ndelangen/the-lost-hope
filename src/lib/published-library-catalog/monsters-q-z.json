@@ -3104,15 +3104,18 @@
       {
         "id": "printing-5add1a967a38ed5a06b8ac83",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 10", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525085-rat-crown-prince",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/665/1000/1000/638844714174149759.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/665/1000/1000/638844714174149759.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rat_crown_prince"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -3127,15 +3130,18 @@
       {
         "id": "printing-e1e21ea012587378c0138497",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 23", "Type · Fiend"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525086-rat-god",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/667/1000/1000/638844714176803459.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/667/1000/1000/638844714176803459.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rat_god"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -3708,15 +3714,18 @@
       {
         "id": "printing-9c0ef45813171376bbcdb14a",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 8", "Type · Plant"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525094-ravenous-flora",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/683/1000/1000/638844714196301341.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/683/1000/1000/638844714196301341.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ravenous_flora"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Plant"],
@@ -35561,15 +35570,18 @@
       {
         "id": "printing-b8da7cd0e21635f7c9aa1f4f",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 11", "Type · Undead"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525127-striga",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/747/1000/1000/638844714276642999.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/747/1000/1000/638844714276642999.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "striga"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Undead"]
@@ -40838,15 +40850,18 @@
       {
         "id": "printing-95a93a44d0ae0fffaeef877c",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 30", "Type · Construct"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525132-the-algorithm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/755/1000/1000/638844714288031120.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/755/1000/1000/638844714288031120.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_algorithm"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Construct"]
@@ -41095,15 +41110,18 @@
       {
         "id": "printing-6b1251c745654542341db286",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 18", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525133-the-duchess",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/757/1000/1000/638844714290527235.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/757/1000/1000/638844714290527235.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_duchess"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -41656,15 +41674,18 @@
       {
         "id": "printing-0d10d6a12caacdfac4c2189b",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 21", "Type · Fiend"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525134-the-whispered-promise",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/759/1000/1000/638844714293023234.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/759/1000/1000/638844714293023234.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_whispered_promise"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -41745,15 +41766,18 @@
       {
         "id": "printing-b0844ef93dd63e1017fcbd50",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 30", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525135-the-world-ender",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/761/1000/1000/638844714295367626.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/761/1000/1000/638844714295367626.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_world_ender"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
