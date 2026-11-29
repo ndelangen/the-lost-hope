@@ -134,7 +134,12 @@ const locationSchema = z.xor([
     ...locationFields,
     type: z.enum(LOCATION_TYPES),
     parent: EntityRefSchema,
-    at: z.tuple([z.number(), z.number()]),
+    at: z
+      .tuple([z.number(), z.number()])
+      .optional()
+      .describe(
+        "Where the place sits on its parent's map. Omit it for a place that is on no map: another plane of existence, or a ship that moves around.",
+      ),
   }),
 ])
 

@@ -6,7 +6,6 @@ export default createLocation({
   icon: 'gi/GiFairyWand',
   type: 'realm',
   parent: refs.locations.world,
-  at: [983, 205],
   notes: [
     [
       'A realm toward which ',
