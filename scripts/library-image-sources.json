@@ -40293,5 +40293,80 @@
     "id": "library-8883a7e5a62d229a8eff",
     "logicalSource": "/assets/library/items/vicious-weapon-crossbow-hand.png",
     "repositoryPath": "assets/images/content/library-release/items/vicious-weapon-crossbow-hand.png"
+  },
+  {
+    "id": "library-8ed453ad069692d9b753",
+    "logicalSource": "/assets/library/creatures/addazahr-backbiter.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/addazahr-backbiter.png"
+  },
+  {
+    "id": "library-feb4f778092280b13c59",
+    "logicalSource": "/assets/library/creatures/huge-centipede.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/huge-centipede.png"
+  },
+  {
+    "id": "library-9bb38e4743eb8837e810",
+    "logicalSource": "/assets/library/creatures/racing-camel.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/racing-camel.png"
+  },
+  {
+    "id": "library-af4019a69da67735ed17",
+    "logicalSource": "/assets/library/ideas/a-net-caught-a-courier.png",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-net-caught-a-courier.png"
+  },
+  {
+    "id": "library-cc9e80900729e5abd726",
+    "logicalSource": "/assets/library/ideas/bodies-downstream-at-intervals.png",
+    "repositoryPath": "assets/images/content/library-release/ideas/bodies-downstream-at-intervals.png"
+  },
+  {
+    "id": "library-3943fad9e30138a16743",
+    "logicalSource": "/assets/library/npcs/anet-copperstep.png",
+    "repositoryPath": "assets/images/content/library-release/npcs/anet-copperstep.png"
+  },
+  {
+    "id": "library-ceefd315c8f5db7085d6",
+    "logicalSource": "/assets/library/species/aarakocra.png",
+    "repositoryPath": "assets/images/content/library-release/species/aarakocra.png"
+  },
+  {
+    "id": "library-82919f18c197a12a77f3",
+    "logicalSource": "/assets/library/species/draenei.png",
+    "repositoryPath": "assets/images/content/library-release/species/draenei.png"
+  },
+  {
+    "id": "library-92bcd113699b2f0ecce2",
+    "logicalSource": "/assets/library/items/vial.png",
+    "repositoryPath": "assets/images/content/library-release/items/vial.png"
+  },
+  {
+    "id": "library-10bda8e70c897af3ab2a",
+    "logicalSource": "/assets/library/creatures/academy-grandmaster.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/academy-grandmaster.png"
+  },
+  {
+    "id": "library-2b59d0abb145a3da71f9",
+    "logicalSource": "/assets/library/creatures/cavalier.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/cavalier.png"
+  },
+  {
+    "id": "library-aa4129c617c848c5279b",
+    "logicalSource": "/assets/library/creatures/hammer-handed-golem.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/hammer-handed-golem.png"
+  },
+  {
+    "id": "library-82c5f5163e75e57f9747",
+    "logicalSource": "/assets/library/creatures/jijibisha-manivarshi.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/jijibisha-manivarshi.png"
+  },
+  {
+    "id": "library-4f51cd93191be13bf619",
+    "logicalSource": "/assets/library/creatures/shade.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/shade.png"
+  },
+  {
+    "id": "library-afbb49b66790bbc5ec58",
+    "logicalSource": "/assets/library/creatures/spined-dreg.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spined-dreg.png"
   }
 ]

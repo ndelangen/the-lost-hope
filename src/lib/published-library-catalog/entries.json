@@ -68,7 +68,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/addazahr-backbiter.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27627,7 +27633,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huge-centipede.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -40431,7 +40443,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/racing-camel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -57547,6 +57565,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-net-caught-a-courier.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -61160,6 +61184,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/bodies-downstream-at-intervals.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -129865,7 +129895,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Half-Giant"]
+    "groups": ["Half-Giant"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/anet-copperstep.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -157672,7 +157708,13 @@
         ]
       }
     ],
-    "groups": ["2014 fifth edition"]
+    "groups": ["2014 fifth edition"],
+    "art": [
+      {
+        "file": "/assets/library/species/aarakocra.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "species",
@@ -161828,7 +161870,13 @@
         ]
       }
     ],
-    "groups": ["2024 fifth edition"]
+    "groups": ["2024 fifth edition"],
+    "art": [
+      {
+        "file": "/assets/library/species/draenei.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "species",
@@ -266425,6 +266473,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/vial.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
