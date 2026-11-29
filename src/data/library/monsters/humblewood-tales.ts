@@ -5854,6 +5854,17 @@ export default createPublicationMonsters({
       name: 'Shadowbeast',
       alignment: 'chaotic evil',
       languages: ["can understand all languages but can't speak"],
+      appearance: [
+        [
+          'A large, shadowy creature with a mapach head, huge forearms and a hide of needle-sharp fur. It walks hunched over on its enormous forearms, its face a mask of rage.',
+        ],
+      ],
+      lore: [
+        [
+          "The shadowbeast is a nightmare conjured from Arrevis' fear that the common folk will take revenge for his misdeeds. It lives in the dreamscape and savagely attacks anything that does not belong there.",
+        ],
+        ['Sources: ', 'Humblewood Tales'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -7847,6 +7858,17 @@ export default createPublicationMonsters({
       name: 'Vulpin Horror',
       alignment: 'neutral evil',
       languages: ['Birdfolk', 'Vulpin', "can understand Auran but can't speak it"],
+      appearance: [
+        [
+          'A devilish, fox-like creature with curved horns on its brow and dark feathered arms ending in raptor talons.',
+        ],
+      ],
+      lore: [
+        [
+          "The vulpin horror is a nightmare built from Arrevis' shame and guilt over his time working for the devotees. If Arrevis fights it, it mocks him at every chance and calls him a fool for hoping to be redeemed.",
+        ],
+        ['Sources: ', 'Humblewood Tales'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',

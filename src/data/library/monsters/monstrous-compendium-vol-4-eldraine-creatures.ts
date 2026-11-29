@@ -270,6 +270,17 @@ export default createPublicationMonsters({
       name: 'Deathless Rider',
       alignment: 'lawful evil',
       languages: ["understands the languages it knew in life but can't speak"],
+      appearance: [
+        [
+          'An undead knight, once human, on an undead steed, usually a skeleton warhorse and sometimes an equine spirit like a nightmare.',
+        ],
+      ],
+      lore: [
+        [
+          'Court legends say they serve a warlock-queen called the Shadow Queen, who rules from Dynnistan, though nobody knows if that is true. Deathless riders roam the remotest wilds with no virtue at all, few in number. They fight with superhuman strength, ignore wounds, and rarely leave mortal knights alive.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 4: Eldraine Creatures'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -772,6 +783,13 @@ export default createPublicationMonsters({
       name: 'Gingerbrute',
       alignment: 'chaotic neutral',
       languages: ['one language of its creator'],
+      appearance: [['A living gingerbread cookie construct that is notoriously hard to pin down.']],
+      lore: [
+        [
+          'Gingerbread baked in the wilds of Eldraine, or from ingredients grown there, tends to come alive. A baker who makes one by accident watches it wreck the kitchen before bolting for the wilds. Witches of Dunbarrow make them on purpose as guards for their cauldrons, and eating one gives a long-lasting sugar rush.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 4: Eldraine Creatures'],
+      ],
       stats: {
         size: 'tiny',
         type: 'construct',
@@ -2004,6 +2022,17 @@ export default createPublicationMonsters({
       name: 'Sewer King',
       alignment: 'lawful evil',
       languages: ['Infernal', 'telepathy 30 ft.'],
+      appearance: [
+        [
+          'A hulking, monstrous rat with rancid saliva dripping from its maw, surrounded by swarms of vermin at its command.',
+        ],
+      ],
+      lore: [
+        [
+          'Fiendish blood gives sewer kings their size, strength, cunning and speech. They rule the vermin deep beneath towns and cities, dreaming of rats overthrowing surface dwellers. Lord Skitter lives in dwarven ruins under Edgewall, where he struck a bargain with the minstrel Totentanz to lure townsfolk down as food.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 4: Eldraine Creatures'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -2342,6 +2371,17 @@ export default createPublicationMonsters({
       name: 'Sweettooth Horror',
       alignment: 'neutral evil',
       languages: [],
+      appearance: [
+        [
+          'A fiendish candy monster that prowls the butterscotch-lined streets of Sweettooth Village, a town built of gingerbread and frosting.',
+        ],
+      ],
+      lore: [
+        [
+          "Nobody knows the village's true origin. Some say these monsters once served a powerful witch who built the town as a trap for hungry travelers, but if so they are now free. Gingerbrutes and sweet-flavored oozes may lurk there as well.",
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 4: Eldraine Creatures'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',

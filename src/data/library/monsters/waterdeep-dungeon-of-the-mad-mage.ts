@@ -1851,6 +1851,12 @@ export default createPublicationMonsters({
       alignment: 'lawful evil',
       languages: ['Deep Speech', 'Undercommon', 'telepathy 120 ft'],
       habitats: ['underdark'],
+      lore: [
+        [
+          "N'ghathrod is a mind flayer who once lived in a colony on Glyth, a ringed planet farther from the sun than Toril. He later gave up that life to become a space pirate.",
+        ],
+        ['Sources: ', 'Waterdeep: Dungeon of the Mad Mage (2018)'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -10857,6 +10863,17 @@ export default createPublicationMonsters({
       alignment: 'unaligned',
       languages: [],
       habitats: ['hill', 'urban', 'desert'],
+      appearance: [
+        [
+          'A crude wooden dummy built from a keg on its side, with a wood and sackcloth head and neck at one end and a straw broom for a tail at the other. It stands on four short peg legs.',
+        ],
+      ],
+      lore: [
+        [
+          'Wooden donkeys are magical dummies shaped like pack animals. They are cheap, rough constructs made from simple barrel and broom parts.',
+        ],
+        ['Sources: ', 'Waterdeep: Dungeon of the Mad Mage (2018)'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',

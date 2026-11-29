@@ -21,6 +21,17 @@ export default createPublicationMonsters({
         ['Encounter context: The Master Adranach has its own combat profile.'],
         ['Resists damage from spells.'],
       ],
+      appearance: [
+        [
+          'An adranach is a winged feline construct of raw arcane energy, fuchsia in colour and flecked with stars. Its claws, face and rune-inscribed braces are mithral.',
+        ],
+      ],
+      lore: [
+        [
+          "Adranachs are the iconic servants of a Tal'Dorei organization and its spellwrights, who keep the method of their creation secret. They obey perfectly, and are known for letting razed cities be rebuilt in weeks rather than years. They also serve as hunters, bodyguards and even assassins. The mithral parts help hold their astral bodies together.",
+        ],
+        ['Sources: ', "Tal'Dorei Campaign Setting Reborn"],
+      ],
       stats: {
         size: 'huge',
         type: 'construct',
@@ -1472,6 +1483,17 @@ export default createPublicationMonsters({
       tableNotes: [
         ['Tal’Dorei Campaign Setting Reborn, p. 237.'],
         ['The printed cocoon rule specifies no separate escape DC or duration.'],
+      ],
+      appearance: [
+        [
+          "They are monstrous spiders with burning blood, descended from the oversized spiders of Tal'Dorei's caves and forests.",
+        ],
+      ],
+      lore: [
+        [
+          "Demonfeed spiders are the spawn of the divine, and they lurk in the world's darkest recesses. They have fed on demon ichor since the earliest days, when so many demons died that the depths ran with their blood. They descend from ordinary oversized spiders and mostly belong to the Material Plane, so a dead one stays dead, unlike ordinary fiends.",
+        ],
+        ['Sources: ', "Tal'Dorei Campaign Setting Reborn"],
       ],
       stats: {
         size: 'large',

@@ -13,6 +13,17 @@ export default createPublicationMonsters({
       alignment: 'neutral good',
       languages: ['all'],
       habitats: ['forest', 'urban', 'forest', 'urban'],
+      appearance: [
+        [
+          'A newly risen baelnorn looks much as it did in life, apart from glowing white eyes. Over the years its hair and flesh fade away, and the oldest look like stately skeletons in thin, flowing robes.',
+        ],
+      ],
+      lore: [
+        [
+          'A baelnorn is a once-living person who chose a non-evil path to endure after death, through divine blessing or an ancient ritual. Elves found the secret first, and some guard the ruins of Myth Drannor. They watch over vaults, castles and ruins, study old lore, and often act as sages or teachers. Unlike liches they rarely keep soul jars.',
+        ],
+        ['Sources: ', 'Arcana Unleashed'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -1402,6 +1413,17 @@ export default createPublicationMonsters({
       alignment: 'unaligned',
       languages: [],
       habitats: ['any'],
+      appearance: [
+        [
+          'This living spell takes the look of the spell it came from, here a freezing cone given a body.',
+        ],
+      ],
+      lore: [
+        [
+          'Living spells form when magic released in great battles or disastrous experiments takes on a life of its own. They drift near where they were born, feed on stray magical energy and strike at anything they meet. A DM can make a new one from a damaging conjuration or evocation spell.',
+        ],
+        ['Sources: ', 'Arcana Unleashed'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -1490,6 +1512,17 @@ export default createPublicationMonsters({
       alignment: 'unaligned',
       languages: [],
       habitats: ['any'],
+      appearance: [
+        [
+          'This living spell takes the look of the spell it came from, here a thunderous wave given a body.',
+        ],
+      ],
+      lore: [
+        [
+          'Living spells form when magic released in great battles or disastrous experiments takes on a life of its own. They drift near where they were born, feed on stray magical energy and strike at anything they meet. A DM can make a new one from a damaging conjuration or evocation spell.',
+        ],
+        ['Sources: ', 'Arcana Unleashed'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -2189,6 +2222,17 @@ export default createPublicationMonsters({
       name: 'Venger',
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common', 'Infernal'],
+      appearance: [
+        [
+          'A fiendish mage with bat-like wings. He rides a Nightmare that waits on the Ethereal Plane until he calls it.',
+        ],
+      ],
+      lore: [
+        [
+          'Venger is an immortal mage who hates the heroes of the story and wants to rule nations through flatterers and lost artifacts. He was once a good human wizard who made small pacts with demons, then looked on the Chained God Tharizdun and was twisted into a cruel fiend. The demons bottled the good that fell from him and hid it far away. His adviser Shadow Demon scouts distant lands, and Venger plots from its reports.',
+        ],
+        ['Sources: ', 'Arcana Unleashed'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',

@@ -2111,6 +2111,12 @@ export default createPublicationMonsters({
       name: "Gremorly's Ghost",
       alignment: 'neutral evil',
       languages: ['Common', 'Draconic', 'Dwarvish', 'Giant'],
+      lore: [
+        [
+          "Gremorly was a misanthropic necromancer who won Sovereign's Keep from the Throne card of a Deck of Many Things. He ritually turned the castle into a ghost trap, so anyone who dies inside rises as a spirit that cannot leave, and he murdered visiting adventurers to build a ghostly army. A behir looking for a nest killed him, and he now haunts the keep with his victims. Locals call it Harrowhall.",
+        ],
+        ['Sources: ', 'The Book of Many Things'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -3925,6 +3931,17 @@ export default createPublicationMonsters({
       tags: ['yugoloth'],
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Infernal', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'It roams the Lower Planes atop its vehicle, the Unborn Palanquin, a shambling mass of thousands of mezzoloths.',
+        ],
+      ],
+      lore: [
+        [
+          'Legend calls Malaxxix the offspring of a night hag who helped create the first yugoloths, and it shares their intellect and selfish scheming. It is infamous for forging cursed arms and armour and scattering them across the multiverse for power-hungry mortals to find. It hunts the Books of Keeping, which hold the true names of all yugoloths.',
+        ],
+        ['Sources: ', 'The Book of Many Things'],
+      ],
       stats: {
         size: 'huge',
         type: 'fiend',

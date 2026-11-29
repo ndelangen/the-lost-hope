@@ -2409,6 +2409,17 @@ export default createPublicationMonsters({
       alignment: 'neutral',
       languages: ["understands Common plus one other language but can't speak"],
       habitats: ['urban'],
+      appearance: [
+        [
+          'Nimblewrights are made of tough wood moved by clockwork, some with metal plates over their gears and others with the workings left bare. They walk with flowing grace and fight with whirling pirouettes.',
+        ],
+      ],
+      lore: [
+        [
+          'Nimblewrights are magical clockwork sentinels that can form simple plans and change their routines when danger appears. They are common in Calimshan, where they work in busy public places as bodyguards, watchers and laborers. Some chase thieves who stole their cogs, and some haul goods while hopelessly lost.',
+        ],
+        ['Sources: ', 'Forgotten Realms: Adventures in Faerûn'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -2595,6 +2606,17 @@ export default createPublicationMonsters({
       alignment: 'neutral',
       languages: ["understands Common plus one other language but can't speak"],
       habitats: ['urban'],
+      appearance: [
+        [
+          'Nimblewrights are made of tough wood moved by clockwork, some with metal plates over their gears and others with the workings left bare. They walk with flowing grace and fight with whirling pirouettes.',
+        ],
+      ],
+      lore: [
+        [
+          'Nimblewrights are magical clockwork sentinels that can form simple plans and change their routines when danger appears. They are common in Calimshan, where they work in busy public places as bodyguards, watchers and laborers. Some chase thieves who stole their cogs, and some haul goods while hopelessly lost.',
+        ],
+        ['Sources: ', 'Forgotten Realms: Adventures in Faerûn'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -4974,6 +4996,17 @@ export default createPublicationMonsters({
       tags: ['wizard'],
       alignment: 'chaotic evil',
       languages: ['all'],
+      appearance: [
+        [
+          'Zlan is a horrid mass of seven liches frozen together with ice and black chardalyn, the crystal left from the shattered Crystal Shard.',
+        ],
+      ],
+      lore: [
+        [
+          'Zlan is the fused remains of the seven liches who made the Crystal Shard, and the will of Zlan Clervish rules the body while the others rage at being subordinate. It uses its link to the shattered Artifact to infest chardalyn with its mind, spying on enemies and warping thoughts. It favors enchantment and quiet schemes, preferring hidden moves to open attacks, and it wants to expose horrors and ruins buried beneath Icewind Dale.',
+        ],
+        ['Sources: ', 'Forgotten Realms: Adventures in Faerûn'],
+      ],
       stats: {
         size: 'huge',
         type: 'undead',

@@ -3673,6 +3673,13 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ['Undercommon'],
       habitats: ['underdark'],
+      appearance: [['It has terrible talons and one great eye.']],
+      lore: [
+        [
+          "A nothic is a monstrous creature that attacks when driven to violence. Its horrific gaze rots the flesh from an enemy's bones. This variant is tied to the mind flayer setting of the Shattered Obelisk.",
+        ],
+        ['Sources: ', 'Phandelver and Below: The Shattered Obelisk'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -4374,6 +4381,13 @@ export default createPublicationMonsters({
       name: 'Oculorb',
       alignment: 'chaotic evil',
       languages: ['Deep Speech', 'telepathy 120 ft'],
+      appearance: [['An oculorb is a slimy mass of eyes in many sizes and shapes.']],
+      lore: [
+        [
+          "Beholders often dream oculorbs into being when the Far Realm's strange power seeps into their sleep. Each one is a knot of its maker's fury, melancholy and obsession in gruesome physical form, and even beholders dread them. It fires energy from its eyes, but those waves carry raw negative emotion rather than refined magic, and they leave foes in despair and anger.",
+        ],
+        ['Sources: ', 'Phandelver and Below: The Shattered Obelisk'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -4624,6 +4638,12 @@ export default createPublicationMonsters({
       tags: ['mind flayer', 'wizard'],
       alignment: 'neutral evil',
       languages: ['Common', 'Deep Speech', 'telepathy 120 ft'],
+      lore: [
+        [
+          "Oshundo dwelt in Illithinoch when the mind flayer empire was at its peak, many centuries ago. Oshundo was exiled for practicing arcane magic, and the rejection still stings. Oshundo scorns the empire's long-dead leaders as ignorant fools, blind to how flexible and powerful arcane magic is.",
+        ],
+        ['Sources: ', 'Phandelver and Below: The Shattered Obelisk'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

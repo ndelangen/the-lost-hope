@@ -1370,6 +1370,12 @@ export default createPublicationMonsters({
       name: 'Core Spawn Seer',
       alignment: 'chaotic evil',
       languages: ['Common', 'Deep Speech', 'telepathy 120 ft'],
+      lore: [
+        [
+          'Core spawn are subterranean aberrations that serve the Elder Evils as heralds, soldiers and lieutenants. They are woken in the depths by the deeds of the Betrayer Gods and often surface after seismic upheavals, and they thrive in the desolate lands of Blightshore. Warlocks and cultists sometimes gather at unstable ground to hasten their arrival, and few researchers return unbroken.',
+        ],
+        ['Sources: ', "Explorer's Guide to Wildemount"],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -4675,6 +4681,17 @@ export default createPublicationMonsters({
       name: 'Shadowghast',
       alignment: 'chaotic evil',
       languages: [],
+      appearance: [
+        [
+          'A shadowghast leaps from the shadows trailing tendrils of darkness, with paralyzing claws and a furious bite.',
+        ],
+      ],
+      lore: [
+        [
+          'A shadowghast is an undead assassin that closes in on its prey without a sound. It strikes from hiding, paralyzes its victim with its claws and then tears into it.',
+        ],
+        ['Sources: ', "Explorer's Guide to Wildemount"],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

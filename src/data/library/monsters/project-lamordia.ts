@@ -391,6 +391,17 @@ export default createPublicationMonsters({
       alignment: 'neutral',
       languages: ['Common'],
       habitats: ['urban'],
+      appearance: [
+        [
+          'They wear whatever scraps of material Hendrik can find, clumsily wrapped around a body that only imitates the human form.',
+        ],
+      ],
+      lore: [
+        [
+          "Chief Engineer Hendrik von Aubrecker builds the created to copy and improve on Dr. Mordenheim's automaton, Adam. Each is given a neuroprint blended from Hendrik and his siblings, so every one has a different mix of their intellects, obsessions and flaws. They all share a violent attitude toward anyone outside the von Aubrecker family and tend to go haywire when damaged.",
+        ],
+        ['Sources: ', 'Project Lamordia'],
+      ],
       stats: {
         size: 'small',
         type: 'construct',
@@ -1056,6 +1067,12 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ['Common plus one other language'],
       habitats: ['urban'],
+      lore: [
+        [
+          "A shattered echo is an echo struck by Spontaneous Echo Malfunction, which has no known cause. It moves unpredictably, has murderous outbursts and suffers violent hallucinations. Nothing can repair its neuroprint. It may repeat fragments of its former agent's memories or overheard speech, but these are only misfiring code.",
+        ],
+        ['Sources: ', 'Project Lamordia'],
+      ],
       stats: {
         size: 'small',
         type: 'construct',

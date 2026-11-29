@@ -990,6 +990,17 @@ export default createPublicationMonsters({
       name: 'Keg Robot',
       alignment: 'unaligned',
       languages: ["understands Common but can't speak"],
+      appearance: [
+        [
+          'A squat figure of wood and metal with a barrel for a torso, vaguely shaped like a dwarf in a horned helm.',
+        ],
+      ],
+      lore: [
+        [
+          "Acquisitions Incorporated's research department builds keg robots to carry liquids for adventuring parties, from ale to lamp oil. Each one stores up to three liquids at once, and leaks can lend drinks an odd but mostly harmless taste. It has just enough mind to act alone and tell allies from enemies, and it tends to joke crudely for reasons nobody has explained.",
+        ],
+        ['Sources: ', 'Acquisitions Incorporated'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',

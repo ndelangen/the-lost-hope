@@ -24878,6 +24878,17 @@ export default createPublicationMonsters({
           'Regional effects: One or both effects can occur in the region around the lair.\nCharnel Realm. The region smells of rotting flesh and fills with swarms of flies.\nUndead Beasts. Some dead Beasts rise as skeletons or zombies. Undead versions of local wildlife are common.\nThese effects fade over 1d10 days after Orcus dies.',
         ],
       ],
+      appearance: [
+        [
+          'A bestial, diseased creature with the lower body of a goat and a human-like upper body with a belly swollen by rot. Great bat wings spring from his shoulders, and his head is a goat skull with nearly rotted flesh. He holds the Wand of Orcus.',
+        ],
+      ],
+      lore: [
+        [
+          'Orcus rules as the Demon Prince of Undeath, also called the Blood Lord. He wants all life ended and the multiverse made into a necropolis of undead under his command. Those who deal death in his service earn his favor, from ghouls and zombies to cultists and necromancers.',
+        ],
+        ['Sources: ', 'Mordenkainen Presents: Monsters of the Multiverse'],
+      ],
       stats: {
         size: 'huge',
         type: 'fiend',
@@ -26321,6 +26332,12 @@ export default createPublicationMonsters({
       page: 114,
       alignment: "as the eidolon's alignment",
       languages: ['the languages the eidolon knew in life'],
+      lore: [
+        [
+          'Gods set eidolons, spirits made from the souls of utterly devout followers, to guard their holy places. When an enemy steps into the warded site, the eidolon pours itself into a statue prepared for it. It animates the effigy and uses it to drive the intruders out.',
+        ],
+        ['Sources: ', 'Mordenkainen Presents: Monsters of the Multiverse'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',

@@ -323,6 +323,15 @@ export default createPublicationMonsters({
       name: 'Black Rose Bearer',
       alignment: 'neutral evil',
       languages: ["understands the languages it knew in life but can't speak"],
+      appearance: [
+        ['A rotting corpse that carries a preserved black rose inside a delicate bell jar.'],
+      ],
+      lore: [
+        [
+          'A black rose bearer is a corpse raised by necromancers on Krynn to stand guard. It is slow and calm and obeys its maker, attacking intruders without much energy. If its rose is disturbed or the jar breaks, it explodes into violence and strikes anyone nearby. The rose is a mocking tribute to Lord Soth, once a Knight of the Rose, and Solamnic knights want these undead destroyed.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -736,6 +745,12 @@ export default createPublicationMonsters({
       name: 'Bone Roc',
       alignment: 'neutral evil',
       languages: [],
+      lore: [
+        [
+          'Bone rocs are undead birds that can be assembled from the bones of several different flyers. It need not be a dead roc, since it can be built from axe beaks, cockatrices, giant owls, perytons or pteranodons. The kind of bones used changes how it moves and fights.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'huge',
         type: 'undead',
@@ -2221,6 +2236,12 @@ export default createPublicationMonsters({
       tags: ['warforged'],
       alignment: 'chaotic evil',
       languages: ['Common'],
+      lore: [
+        [
+          'Glaive serves the Lord of Blades in his bloody conquest of the Mournland and carries the weapon that gave her name. The name is etched on the back of her neck-plate and it is the only one she has known, and fellow blades use no other. She is known for modifying her own body, and adventurers in the Mournland call her Kill Switch.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',
@@ -2336,6 +2357,17 @@ export default createPublicationMonsters({
       name: 'Granite Juggernaut',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'A lumbering, boxy body of dense stone on huge rollers, with a frightening head such as an enraged rhino carved on its front and rollers.',
+        ],
+      ],
+      lore: [
+        [
+          'Granite juggernauts are constructs that trundle across battlefields and down dungeon corridors on many worlds. They are mostly used to protect valuable places. Anyone close enough to read the expression on its carved face is in grave danger.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -2546,6 +2578,17 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'chaotic evil',
       languages: ['Abyssal', 'telepathy 120 ft.'],
+      appearance: [
+        [
+          'An enormous crimson crow with tattered feathers and a dozen legs. Blood constantly drips from its wings.',
+        ],
+      ],
+      lore: [
+        [
+          'Hazvongels are avian demons that originate in the Abyss and haunt the windy skies of Pandemonium, preying on lost and tired travellers. They gather the dripping blood in their many talons and fling it down. They scout well and fight well from the air, but they wander off and lose focus. Powerful demons such as Pazuzu use them anyway.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'huge',
         type: 'fiend',
@@ -3006,6 +3049,12 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'chaotic evil',
       languages: ["understands Abyssal but can't speak"],
+      lore: [
+        [
+          'Kakkuus are the most common and least clever spyder-fiends, serving as foot soldiers in big wars. Left alone they ambush prey and trap it in webs, and they avoid stronger fiends who push them around. Spyder-fiends are demonic mixes of wolf and spider who love brutal killing and serve Miska the Wolf-Spider. They have become more active as Miska fights to escape his prison in Pandesmos.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -3126,6 +3175,17 @@ export default createPublicationMonsters({
       tags: ['vampire'],
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common', 'Draconic', 'Infernal'],
+      appearance: [
+        [
+          'A muscular human man with raven hair who seems about thirty but is much older. His fangs reveal that he is a vampire.',
+        ],
+      ],
+      lore: [
+        [
+          'Kas is a vampire, a legendary swordsman and a ruthless warlord, driven above all by hatred of Vecna. He lies, breaks promises, betrays allies and mocks those who fall for his tricks. He has no use for anyone who cannot praise him or help his aims. In Eve of Ruin he fools the wizards Tasha and Alustriel, wanting them to witness his strength.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -4148,6 +4208,17 @@ export default createPublicationMonsters({
       name: 'Mirror Shade',
       alignment: 'chaotic evil',
       languages: [],
+      appearance: [
+        [
+          'In its true form it is a person-shaped blob of shining light. More often it hides on mirrors or glass, blending into the reflection.',
+        ],
+      ],
+      lore: [
+        [
+          'A mirror shade is the incorporeal spirit of a malicious trickster or callous rogue that refuses to move on to the afterlife. It waits on reflective surfaces until the right moment to strike. Mirror shades turn up across the multiverse and are especially common in the Outer Planes.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -4267,6 +4338,17 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'chaotic evil',
       languages: ['Abyssal', 'Common', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'Below the waist he is a huge armored spider, with four arms and a pair of giant wolf heads dripping venom.',
+        ],
+      ],
+      lore: [
+        [
+          'Miska is a legendary demon lord and a master of battlefield tactics, whose real strength is his cunning. Long ago he led the hordes of Chaos against Law for the Queen of Chaos, until his foes made a rod to imprison him in Pandemonium. The rod shattered into the Rod of Seven Parts, scattered across the planes, and it is the key to freeing him.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'huge',
         type: 'fiend',
@@ -4490,6 +4572,17 @@ export default createPublicationMonsters({
       name: 'Moonlight Guardian',
       alignment: 'unaligned',
       languages: ["understands the languages of its creator but can't speak"],
+      appearance: [
+        [
+          'A gleaming bipedal statue made of silver and mithral, which can pass for a person until its head or arm moves.',
+        ],
+      ],
+      lore: [
+        [
+          'The first moonlight guardian appeared when a desperate Krynn mage pulled the Moon from a Deck of Many Things and wished for bodyguards to fight lycanthropes and other shapeshifters. Its body holds magical moonlight that it channels into its blows. It can also fire blasts of lunar energy that force shapeshifters back into their true forms.',
+        ],
+        ['Sources: ', 'Vecna: Eve of Ruin (2024)'],
+      ],
       stats: {
         size: 'medium',
         type: 'construct',

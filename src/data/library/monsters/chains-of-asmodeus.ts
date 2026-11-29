@@ -712,6 +712,12 @@ export default createPublicationMonsters({
       tags: ['devil'],
       alignment: 'lawful evil',
       languages: ['all', 'telepathy 120 ft'],
+      lore: [
+        [
+          'Myths say Asmodeus has existed since time began. One tale, the Serpent of Law, names him Ahriman and says he made the outer realms with his rival Jazirian. He lost their clash, fell into the Nine Hells, drove out the old residents and became Overlord there. His armies are led by the Dark Eight pit fiends, and he is arrogant, brilliant, strategic and honorable, keeping to laws he wrote himself. Some of his plots have run for thousands of years.',
+        ],
+        ['Sources: ', 'Chains of Asmodeus'],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -1967,6 +1973,13 @@ export default createPublicationMonsters({
       tags: ['devil'],
       alignment: 'lawful evil',
       languages: ['Celestial', 'Common', 'Draconic', 'Infernal', 'telepathy 120 ft'],
+      appearance: [['He has rugged good looks and a masculine build.']],
+      lore: [
+        [
+          "Belial is the most carnal of the archdevils, enjoying both pain and pleasure, and he is charming, passionate and always scheming. He ruled Phlegethos with his daughter Fierna, then gave her the throne after the Reckoning, though he still shares rule. He runs the political side of the realm and the infernal court. He thinks of himself as an old school devil, and he worries that Glasya's rise leaves him less relevant.",
+        ],
+        ['Sources: ', 'Chains of Asmodeus'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -4159,6 +4172,17 @@ export default createPublicationMonsters({
       tags: ['devil'],
       alignment: 'lawful evil',
       languages: ['Celestial', 'Common', 'Draconic', 'Infernal', 'telepathy 120 ft'],
+      appearance: [
+        [
+          'She is strikingly beautiful, with jet-black hair, copper skin, small horns and large leathery wings.',
+        ],
+      ],
+      lore: [
+        [
+          "Glasya, called the Dark Prodigy and Princess of the Nine Hells, rules Malbolge and commands the erinyes. She helped start the Reckoning and gained her layer through it. She is Asmodeus's daughter and shares his cunning, ambition and love of law. She loves beautiful things, punishes the ugly, and is either adored or hated by nearly everyone, often turning rival archdevils' spies to her side.",
+        ],
+        ['Sources: ', 'Chains of Asmodeus'],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -4981,6 +5005,17 @@ export default createPublicationMonsters({
       name: 'Lesser Tyrant Shadow',
       alignment: 'lawful evil',
       languages: ['understands all', 'telepathy 300 ft'],
+      appearance: [
+        [
+          "Most appear as huge-mouthed reptiles that stalk on writhing shadow, though they can take shapes that play on a victim's fears.",
+        ],
+      ],
+      lore: [
+        [
+          'Tyrant shadows are unique to the Nine Hells. They form from the misery that devils must suppress under the harsh infernal hierarchy, which breaks away and lives on its own. They hunt creatures weighed down by fears and doubts they will not admit, and they are drawn from afar to strong mortals who endure the Hells without complaint.',
+        ],
+        ['Sources: ', 'Chains of Asmodeus'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',

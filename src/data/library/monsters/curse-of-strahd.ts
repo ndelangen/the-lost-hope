@@ -6990,6 +6990,12 @@ export default createPublicationMonsters({
       name: 'Vladimir Horngaard',
       alignment: 'lawful evil',
       languages: ['Common', 'Draconic'],
+      lore: [
+        [
+          "Vladimir joined the Order of the Silver Dragon young and befriended its founder, the silver dragon Argynvost. He fought Strahd's armies for years, and when the order fell at Argynvostholt he died after watching Strahd kill his beloved Sir Godfrey Gwilym. He rose again as a revenant, driven by hatred of Strahd, and his fury raised many fellow knights, Godfrey included, as revenants too.",
+        ],
+        ['Sources: ', 'Curse of Strahd'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

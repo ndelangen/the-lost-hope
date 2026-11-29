@@ -10570,6 +10570,13 @@ export default createPublicationMonsters({
       name: 'Tloques-Popolocas',
       alignment: 'neutral evil',
       languages: ['the languages it knew in life'],
+      appearance: [['A vampire casts no shadow and no reflection.']],
+      lore: [
+        [
+          'Vampires are undead who crave the life they lost and feed on the blood of the living. Sunlight burns them, so those who want to move among the living stay in darkness and avoid reflective surfaces. Their old feelings twist, so love becomes hungry obsession and friendship becomes bitter jealousy, and each fixates on a physical symbol of what it craves.',
+        ],
+        ['Sources: ', 'Tales from the Yawning Portal'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

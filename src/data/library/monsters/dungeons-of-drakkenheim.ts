@@ -17,6 +17,17 @@ export default createPublicationMonsters({
           'Delerium contamination: Printed source. Appendix C, pp. 222–223.\nAdd contamination levels from each exposure. A contaminated character rolls 1d20 at the end of each long rest and gains one level on a 1.\nSymptoms are cumulative. Level 1 has no symptom. Level 2 halves healing from Hit Dice. Level 3 prevents HP recovery from a long rest. Level 4 halves damage the creature deals with weapon attacks and spells. Level 5 makes it Incapacitated. Level 6 triggers Monstrous Transformation.\nAfter a character gains a level, roll 1d6. On a result at or below the current level, the GM chooses a new mutation or rolls on the printed mutations table. Replace or reroll duplicate mutations.\nContamination does not wear off. Purge Contamination can remove levels and causes Exhaustion. Heal removes all contamination and mutations. Each level removed also removes one random mutation. At level 0, all symptoms and mutations end.\nA contaminated humanoid rises as a Haze Husk 24 hours after death. It rises as a Haze Wight if it had at least six class levels or Hit Dice. Raising a creature from the dead reduces its contamination by one level.\nMonstrous Transformation. At level 6 or higher, the creature transforms after one round. Replace its statistics, hit points, and Hit Dice with those of a monster the GM chooses. Contamination resets to 0, and the GM controls the transformed creature.\nWish or similar magic can restore one transformed creature, clearing its madness and contamination. Using Wish this way gives the caster a 33 percent chance of losing the ability to cast it again.',
         ],
       ],
+      appearance: [
+        [
+          'A gibbering mass of tumors, rotting bone and bloated fat hangs between floor and ceiling on gnarled stalks. Six mouths mutter, huge eyes drift open and shut across its bulk, and thick tentacles clutch human organs and the jeweled Crown of Westemär.',
+        ],
+      ],
+      lore: [
+        [
+          "The Amalgamation sits in the throne room of Castle Drakken, born when the meteor's blast tore open a rift and fused the king's relics into one flesh. King Ulrich was melted into it, and his face still sits above its great maw. It keeps growing, and anyone who searches for the lost king becomes part of it in turn.",
+        ],
+        ['Sources: ', 'Dungeons of Drakkenheim'],
+      ],
       stats: {
         size: 'gargantuan',
         type: 'aberration',
@@ -2134,6 +2145,17 @@ export default createPublicationMonsters({
         [
           'The successful save instruction follows ray 6 in the printing. This profile applies it to all six rays.',
         ],
+      ],
+      appearance: [
+        [
+          'A hovering knot of writhing limbs carries the twisted faces of the old gravekeepers of Castle Drakken, their eyes hollow and lit by a dim octarine glow. Hundreds of arms hold lanterns that burn with octarine flame.',
+        ],
+      ],
+      lore: [
+        [
+          'The Gravekeeper is what became of the crypt tenders beneath Castle Drakken, merged with some of the dead they guarded when the contamination hit. Its warped mind now rules the crypt dead like a hive, and corpses claw out of their graves at its will. It still keeps to its old duty of tending the royal tombs and driving off any intruder.',
+        ],
+        ['Sources: ', 'Dungeons of Drakkenheim'],
       ],
       stats: {
         size: 'large',
@@ -4837,6 +4859,17 @@ export default createPublicationMonsters({
         [
           'Delerium contamination: Printed source. Appendix C, pp. 222–223.\nAdd contamination levels from each exposure. A contaminated character rolls 1d20 at the end of each long rest and gains one level on a 1.\nSymptoms are cumulative. Level 1 has no symptom. Level 2 halves healing from Hit Dice. Level 3 prevents HP recovery from a long rest. Level 4 halves damage the creature deals with weapon attacks and spells. Level 5 makes it Incapacitated. Level 6 triggers Monstrous Transformation.\nAfter a character gains a level, roll 1d6. On a result at or below the current level, the GM chooses a new mutation or rolls on the printed mutations table. Replace or reroll duplicate mutations.\nContamination does not wear off. Purge Contamination can remove levels and causes Exhaustion. Heal removes all contamination and mutations. Each level removed also removes one random mutation. At level 0, all symptoms and mutations end.\nA contaminated humanoid rises as a Haze Husk 24 hours after death. It rises as a Haze Wight if it had at least six class levels or Hit Dice. Raising a creature from the dead reduces its contamination by one level.\nMonstrous Transformation. At level 6 or higher, the creature transforms after one round. Replace its statistics, hit points, and Hit Dice with those of a monster the GM chooses. Contamination resets to 0, and the GM controls the transformed creature.\nWish or similar magic can restore one transformed creature, clearing its madness and contamination. Using Wish this way gives the caster a 33 percent chance of losing the ability to cast it again.',
         ],
+      ],
+      appearance: [
+        [
+          'A tall, gaunt figure stands unnaturally still in the shadows. Its chalk white skin is drawn tight over a starved frame, its eyes glow like dim lanterns, and its grin stretches far too wide for its face.',
+        ],
+      ],
+      lore: [
+        [
+          'Little is certain about the Pale Man, who stalks the ruins of Drakkenheim and appears at the edge of sight before slipping back into darkness. Rumor calls him an undead mage killed by the meteor, or a living man twisted by the Haze and delerium. He prefers to unnerve his victims first, then kills them in a sudden rush, and nobody knows why.',
+        ],
+        ['Sources: ', 'Dungeons of Drakkenheim'],
       ],
       stats: {
         size: 'medium',

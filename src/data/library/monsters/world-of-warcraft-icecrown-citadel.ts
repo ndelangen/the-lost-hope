@@ -12,6 +12,12 @@ export default createPublicationMonsters({
       tags: ['elf', 'vampire'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish', 'Thalassian'],
+      lore: [
+        [
+          "Lana'thel marched under Kael'thas Sunstrider against the Lich King to avenge her losses in the Third War. Arthas crushed the blood elf army and hunted down the survivors, then personally raised her as undead to be queen of the San'layn.",
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',
@@ -224,6 +230,12 @@ export default createPublicationMonsters({
       tags: ['death knight'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          "Dranosh Saurfang was a young Mag'har orc from Draenor, free of demonic corruption, who held to honor and wisdom. He led the Horde's Warsong Offensive in Northrend and its forces at the Battle of the Wrathgate, where he fell to the Lich King. Arthas raised him as a death knight, and he now serves the Scourge as the Deathbringer.",
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -894,6 +906,12 @@ export default createPublicationMonsters({
       tags: ['lich', 'wizard'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          "Lady Deathwhisper leads the Lich King's death-worshipping Cult of the Damned as its Supreme Overseer. She is a gifted speaker who preaches that undeath is the only road to real power, free of mortal flesh. She teaches that those who serve the Master fully will be raised to great heights.",
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -1321,6 +1339,12 @@ export default createPublicationMonsters({
       name: 'Plague-Dog',
       alignment: 'neutral evil',
       languages: [],
+      lore: [
+        [
+          'Plague-dogs, also called zombie dogs, are Scourge abominations stitched together from animal parts instead of humanoid ones. The first, Gluth, was made to guard the necropolis of Naxxramas. Professor Putricide made two more, Precious and Stinky, apparently as pets for his abomination children Festergut and Rotface.',
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'huge',
         type: 'construct',
@@ -1579,6 +1603,12 @@ export default createPublicationMonsters({
       tags: ['elf', 'vampire'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish', 'Thalassian'],
+      lore: [
+        [
+          "Keleseth is one of three darkfallen princes who are lieutenants of the Lich King, with Taldaram and Valanar. He ruled the southeast of Northrend in Arthas's name as Scourge overlord of the Howling Fjord. He also acted as the liaison to the vrykul in Utgarde Keep.",
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -1749,6 +1779,12 @@ export default createPublicationMonsters({
       tags: ['elf', 'vampire'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish', 'Thalassian'],
+      lore: [
+        [
+          "Taldaram is one of three darkfallen princes who are lieutenants of the Lich King, with Keleseth and Valanar. The Lich King dispatched him to Ahn'kahet, a nerubian city, to gather old relics that could strengthen the Scourge.",
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -2151,6 +2187,12 @@ export default createPublicationMonsters({
       name: 'Professor Putricide, Phase 1',
       alignment: 'chaotic evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          'Professor Putricide is an evil genius who devises new ways to spread the Scourge, kill the living and make undead soldiers for the Lich King. His alchemy centres on toxic gases and mutagenic slimes.',
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',
@@ -2708,6 +2750,12 @@ export default createPublicationMonsters({
       tags: ['lich', 'wizard'],
       alignment: 'lawful evil',
       languages: ['Common (WoW)', 'Forsaken', 'Orcish'],
+      lore: [
+        [
+          'Servants of the Throne are lesser liches, skeletal mages tied to the Frozen Throne and its Lich King. They use frost magic that the throne strengthens.',
+        ],
+        ['Sources: ', 'Icecrown Citadel (World of Warcraft setting)'],
+      ],
       stats: {
         size: 'large',
         type: 'undead',

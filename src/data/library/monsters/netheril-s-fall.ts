@@ -117,6 +117,17 @@ export default createPublicationMonsters({
       alignment: 'chaotic neutral',
       languages: ["understands Common plus one other language but can't speak"],
       habitats: ['urban'],
+      appearance: [
+        [
+          'It is a wild whirlwind of evocation magic, shot through with sparks of fire and lightning.',
+        ],
+      ],
+      lore: [
+        [
+          "An eldritch eddy forms when magical energy becomes dangerously unstable, usually where magic is used heavily and carelessly, such as a mage's sanctum, a magic item workshop or a library full of scrolls. They are common in ancient Netheril near famous mages' homes. An eddy has one aim, which is to wreck everything in its path, and omens like sparks in the air often come first.",
+        ],
+        ['Sources: ', "Netheril's Fall"],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -222,6 +233,12 @@ export default createPublicationMonsters({
       alignment: 'neutral evil',
       languages: ['telepathy 120 ft'],
       habitats: ['underdark', 'urban', 'underdark', 'urban'],
+      lore: [
+        [
+          'Phaerimm elders are the generals of phaerimm forces. They direct both secret and open operations so their kind can subjugate everyone who stands in the way. Their talent for draining magic out of magic items makes them very dangerous.',
+        ],
+        ['Sources: ', "Netheril's Fall"],
+      ],
       stats: {
         size: 'huge',
         type: 'aberration',

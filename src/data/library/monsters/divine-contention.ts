@@ -11,6 +11,12 @@ export default createPublicationMonsters({
       name: 'Ebondeath',
       alignment: 'any alignment',
       languages: ['Any languages it knew in life'],
+      lore: [
+        [
+          "Ebondeath is a black dragon whose true name is Chardansearavitriol. He took the ruined citadel of Uthtower in the Mere of Dead Men as his lair more than a thousand years ago. Undeath turned him into a dracolich, and the Cult of the Dragon revered him until Myrkul's hold on Faerûn faded and the dragon's bones crumbled to dust.",
+        ],
+        ['Sources: ', 'Divine Contention'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

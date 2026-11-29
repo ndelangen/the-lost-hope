@@ -314,6 +314,17 @@ export default createPublicationMonsters({
       name: 'Enderman',
       alignment: 'chaotic neutral',
       languages: ['Endspeech'],
+      appearance: [
+        [
+          'A tall, black biped with long, slender limbs and sharp purple eyes, with violet particles flickering in and out around it. When enraged it opens its mouth horrifyingly wide.',
+        ],
+      ],
+      lore: [
+        [
+          'Endermen are unnerving and hard to read, and gather in large groups in the End. They are rare in other dimensions, avoid sunlight, and are hurt by water. When attacked at range or wounded they teleport nearby, and they rage when a Humanoid looks right at them. A defeated one implodes and may leave an Ender pearl.',
+        ],
+        ['Sources: ', 'Monstrous Compendium Vol. 3: Minecraft Creatures'],
+      ],
       stats: {
         size: 'medium',
         type: 'aberration',

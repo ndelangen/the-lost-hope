@@ -563,6 +563,17 @@ export default createPublicationMonsters({
         'understands Abyssal but only speaks telepathically to its own kind',
         'telepathy 120 ft',
       ],
+      appearance: [
+        [
+          'A massive, hulking spider-like demon whose foreleg claws cut through armor, and which spins webs of searing green fire.',
+        ],
+      ],
+      lore: [
+        [
+          'Bebiliths, the Creepers of the Abyss, hunt other demons, though no one knows if it is from hunger or a strange sense of justice. Other demons leave them alone and killing one is a great taboo. A bebilith marks its prey with pheromones and demonic magic and can track it across any distance. The drow trap bebilith spirits in spider-like metal shells called retrievers to hunt their enemies.',
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'huge',
         type: 'fiend',
@@ -1134,6 +1145,12 @@ export default createPublicationMonsters({
       name: 'Bodhi Irenicus',
       alignment: 'chaotic evil',
       languages: ['Common', 'Elvish', 'Sylvan'],
+      lore: [
+        [
+          "Bodhi was born in Suldanessellar, sister to the great mage Joneleth Icarus, and left in envy of his fame. Pacts with the Dark Powers of the Shadowfell taught her secrets she shared with her brother, and together they tried to drain the city's Tree of Life. Queen Ellesime cursed and exiled them, and after Bodhi was killed attacking the queen, the Dark Powers raised her as a vampire to ruin her brother further.",
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -2846,6 +2863,12 @@ export default createPublicationMonsters({
       name: 'Farastu Stalker',
       alignment: 'neutral evil',
       languages: ['Abyssal'],
+      lore: [
+        [
+          "Farastu are the lowest caste of demodands, the self-appointed wardens of Carceri's Tarterian Depths, and they do the most menial work. They bully weaker creatures and cower before stronger ones. The kelubar above them and the shator above those rule over them, and all three castes try to keep every captive and traveler from escaping.",
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -3453,6 +3476,12 @@ export default createPublicationMonsters({
       name: 'Jon Irenicus',
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Celestial', 'Common', 'Elvish', 'Infernal', 'Sylvan'],
+      lore: [
+        [
+          "Joneleth Icarus was once the most powerful wizard of Suldanessellar, but his sister Bodhi led him to try stealing life from the city's Tree of Life. Queen Ellesime cursed him and exiled him, and he took the name Irenicus, meaning unclean. Obsessed with regaining his lost longevity, he tortured captives in a lair beneath Athkatla, among them the Bhaalspawn Abdel Adrian, whose divine spark he wanted to take.",
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -3799,6 +3828,12 @@ export default createPublicationMonsters({
       name: 'Kelubar Consul',
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common'],
+      lore: [
+        [
+          'The kelubar are the middle caste of demodands, acting as bureaucrats between the lowly farastu and the ruling shator. They decide which prisoners in Carceri are rewarded and which are punished with extra torment. Like all demodands, they see themselves as wardens of the Tarterian Depths and let no captive or visitor escape.',
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'medium',
         type: 'fiend',
@@ -4591,6 +4626,12 @@ export default createPublicationMonsters({
       tags: ['demon'],
       alignment: 'chaotic evil',
       languages: ['all', 'telepathy 120 ft'],
+      lore: [
+        [
+          'Pazuzu is an ancient demon lord, the Dark Angel of the Four Winds, who rules all evil flying creatures from Pazunia, the first layer of the Abyss, a plain of pits that open onto countless worlds. He cares little for conquest and loves corrupting mortals, especially the innocent. He sometimes travels under other names, posing as a kindly protector, and some tales say he was trapped in an iron flask.',
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -5503,6 +5544,12 @@ export default createPublicationMonsters({
       name: 'Shator Warden',
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common'],
+      lore: [
+        [
+          'The shator are the ruling caste of demodands, acting as prison wardens over the lower castes in the Tarterian Depths of Carceri. Each carries an obsidian triangle that links it to the shared memory of its kind. They use the triangles to track every soul that ever escaped Carceri and plan long schemes across generations to recapture them.',
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'large',
         type: 'fiend',
@@ -5803,6 +5850,13 @@ export default createPublicationMonsters({
       name: 'Ssendam, Lord of Madness',
       alignment: 'chaotic evil',
       languages: ['all', 'telepathy 120 ft.'],
+      appearance: [['Ssendam takes two forms, a golden amoeba and a golden slaad.']],
+      lore: [
+        [
+          'Ssendam is the first slaad and the Slaad Lord of Madness, formed from filth Primus purged after a shard of the Spawning Stone sickened him in Limbo. She wants only to spread sickness and madness, carrying the chaos phage to mortal worlds. As an amoeba she waits in water or wine to be swallowed, then pushes her host toward madness and an obsession with bringing slaad into the world.',
+        ],
+        ['Sources: ', "Minsc and Boo's Journal of Villainy"],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',

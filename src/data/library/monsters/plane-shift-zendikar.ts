@@ -2859,6 +2859,12 @@ export default createPublicationMonsters({
       alignment: 'any alignment',
       languages: ['any languages it knew in life'],
       habitats: ['underdark', 'urban'],
+      lore: [
+        [
+          'Black mana can disturb the natural cycle of life and death, trapping spirits between the living world and whatever fate the dead meet. Spirits born this way are hateful and destructive, though not every spirit is made that way. Some linger to guard their kin, communities or sacred sites, and the kor and Mul Daya elves stay in contact with their dead.',
+        ],
+        ['Sources: ', 'Plane Shift: Zendikar'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',

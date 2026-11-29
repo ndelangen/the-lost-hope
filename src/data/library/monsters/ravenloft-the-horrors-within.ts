@@ -5515,6 +5515,13 @@ export default createPublicationMonsters({
       alignment: 'chaotic evil',
       languages: [],
       habitats: ['forest', 'swamp', 'urban', 'forest', 'swamp', 'urban'],
+      appearance: [['It is a disembodied flying head, reanimated and in varying states of decay.']],
+      lore: [
+        [
+          "Death's heads are heads raised by wicked magic. They are hateful, and some keep supernatural powers tied to what they were in life, such as a medusa or a hag. Features like bloodshot eyes, face paint or an iron mask can set one apart.",
+        ],
+        ['Sources: ', 'Ravenloft: The Horrors Within'],
+      ],
       stats: {
         size: 'tiny',
         type: 'undead',

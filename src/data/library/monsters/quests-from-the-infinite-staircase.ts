@@ -1084,6 +1084,13 @@ export default createPublicationMonsters({
       tags: ['vampire'],
       alignment: 'lawful evil',
       languages: ['Abyssal', 'Common', 'Giant'],
+      appearance: [['Drelnza carries her sentient longsword, Heretic.']],
+      lore: [
+        [
+          "Drelnza is the vampire daughter of Iggwilv, the Witch Queen, and nobody knows who her father is. She sleeps deep in the Lost Caverns of Tsojcanth and rises to kill the few who reach her mother's hoard. Her long rest has kept some vampiric powers from returning. Before Iggwilv vanished she led a battalion of bound demons and terrorized Perrenland.",
+        ],
+        ['Sources: ', 'Quests from the Infinite Staircase'],
+      ],
       stats: {
         size: 'medium',
         type: 'undead',
@@ -2347,6 +2354,13 @@ export default createPublicationMonsters({
       name: 'Memory Web',
       alignment: 'neutral evil',
       languages: [],
+      appearance: [['It looks like an ordinary web spun by an ettercap or giant spider.']],
+      lore: [
+        [
+          'This living web hangs over plants, wraps corpses or clings to ossuaries in dark catacombs, waiting for prey. It feeds on memories every day. When a creature draws near it springs, binds the victim in sticky fibres and drains memories and life together. If it dies, the memories it took recently burst out in a telepathic flood, and some lodge in nearby minds as dreamlike recollections.',
+        ],
+        ['Sources: ', 'Quests from the Infinite Staircase'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',

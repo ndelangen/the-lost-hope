@@ -11,6 +11,17 @@ export default createPublicationMonsters({
       name: 'Billy Beaver',
       alignment: 'unaligned',
       languages: ['Common'],
+      appearance: [
+        [
+          'Billy Beaver is a goofy beaver as big as an owlbear, wearing a raccoon-skin cap and playing a washboard and spoons.',
+        ],
+      ],
+      lore: [
+        [
+          "Billy is one of the tavern's automatons, cheerful toward patrons until the Slaughterfest begins. If attacked beforehand, an automaton giggles and spouts folksy sayings until destroyed. It then pops back to life unharmed the next round and asks what it can do for you.",
+        ],
+        ['Sources: ', 'The Lost Dungeon of Rickedness: Big Rick Energy'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',

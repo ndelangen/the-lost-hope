@@ -256,6 +256,17 @@ export default createPublicationMonsters({
       name: 'Animated Instrument',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'A graceful, often beautiful musical instrument that moves and plays by itself, from a small lute to a floating piano.',
+        ],
+      ],
+      lore: [
+        [
+          "Animated instruments are enchanted by musicians, nobles and virtuoso liches to act as bodyguards or backup performers. Small ones suit travelling bards, pianos guard rich homes, and horns and drums march with armies. Each plays magical melodies that enthrall, confuse or frighten, and they sometimes appear in quartets or in whole symphonies with a shared mind that mimics a composer's character.",
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'tiny',
         type: 'construct',
@@ -2147,6 +2158,17 @@ export default createPublicationMonsters({
       name: 'Dubius',
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common', 'Infernal', "telepathy 120'"],
+      appearance: [
+        [
+          'A thin, hunched humanoid with twisted horns at its temples, razor teeth and wide, stricken eyes that dart about.',
+        ],
+      ],
+      lore: [
+        [
+          'Dubius are born from doubt, self-pity, misery and despair, and a person who wallows in those feelings can create them. They fight dirty, trapping one victim and feeding on its raw emotions to turn them into weapons. Whole crowds of them can spawn after a public humiliation, such as a proud city falling or a village being carried off in chains.',
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'small',
         type: 'fiend',
@@ -2223,6 +2245,17 @@ export default createPublicationMonsters({
       name: 'Dust Grazer',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'A huge, shapeless mass of flesh covered in slimy fungus that drifts through the air, trailing writhing, dripping tendrils.',
+        ],
+      ],
+      lore: [
+        [
+          'Dust grazers arise in wastelands left by magical fallout, from a creature that was changed by a blighted fungus. They float over the land eating every living thing, even seeds and buried insects, and they never stop growing. When one dies, it spreads spores that slowly turn living creatures into new grazers. Rival wasteland folk will unite to destroy one.',
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -2893,6 +2926,17 @@ export default createPublicationMonsters({
       name: 'Harvest Horse',
       alignment: 'unaligned',
       languages: [],
+      appearance: [
+        [
+          'The front half of an iron horse welded to a small patchwork plow or wagon, fitted with short blades on each side.',
+        ],
+      ],
+      lore: [
+        [
+          'Harvest horses are cheap farm constructs made from scrap iron and broken tools, built by a village blacksmith and enchanted by local mystics. They work like oxen without needing food or rest. They are simple and prone to faults, and may mistake fences or people for crops. Bandits, necromancers and militias steal them to haul loads or use as clumsy chariots.',
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'large',
         type: 'construct',
@@ -3333,6 +3377,17 @@ export default createPublicationMonsters({
       name: 'Leashed Lesion',
       alignment: 'chaotic evil',
       languages: ["understands Void Speech but can't speak"],
+      appearance: [
+        [
+          'A horse-sized arthropod with a green carapace and gnarled spikes, bright pink flesh at its joints and an eyeless head full of needle teeth. A saddle-like hollow on its back is ringed with inward-facing spikes.',
+        ],
+      ],
+      lore: [
+        [
+          'A leashed lesion lives in symbiosis with another aberration, which rides in the hollow on its back. The rider is protected, and the lesion drains life force from prey that the rider can use. Void cults summon them as mounts and put a spellcaster in the hollow. An unhappy lesion may kill its rider, and wild ones that slip through rifts drain farms and herds to husks.',
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
@@ -3471,6 +3526,17 @@ export default createPublicationMonsters({
       name: 'Mindshard',
       alignment: 'neutral evil',
       languages: ['Deep Speech', "telepathy 60'"],
+      appearance: [
+        [
+          'A translucent, jagged crystal prism about the size of a human torso that floats through the air, with limbs made of bent light.',
+        ],
+      ],
+      lore: [
+        [
+          'Mindshards are parasitic aberrations that haunt remote grasslands and steppes. They bewitch small groups of travellers with illusions until they are helpless, then pull one into the prism and split that person into weaker copies, each fixed on a single trait. The copies drift back to towns, die months later, and each leaves a new mindshard that returns to the plains.',
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'small',
         type: 'aberration',
@@ -3536,6 +3602,17 @@ export default createPublicationMonsters({
       name: 'Moppet',
       alignment: 'unaligned',
       languages: ["understands one language known by its creator but can't speak"],
+      appearance: [
+        [
+          'An intricately carved wooden doll that wobbles on unsteady legs and holds out a hand in welcome.',
+        ],
+      ],
+      lore: [
+        [
+          'A moppet is a toy-like construct built to harvest power from the trauma of thinking creatures. It is not hostile by itself but obeys its owner, and those owners are rarely kind. It pulls victims into a shared waking nightmare where they can be hurt or killed while it stores their psychic energy. Children see only a toy, and cruel casters or hags are said to have made the first ones.',
+        ],
+        ['Sources: ', 'Tome of Beasts 3 (2023)'],
+      ],
       stats: {
         size: 'tiny',
         type: 'construct',

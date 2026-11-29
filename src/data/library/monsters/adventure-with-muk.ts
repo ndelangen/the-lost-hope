@@ -169,6 +169,13 @@ export default createPublicationMonsters({
       alignment: 'neutral',
       languages: [],
       habitats: ['underdark'],
+      appearance: [['A smelly, ugly beast that looks like a heap of foul scraps.']],
+      lore: [
+        [
+          'Otyughs eat offal, garbage and dung, and most are grumpy and aggressive. This one can be won over in odd ways: it dances if you play music and dance too, and a magical pie made from fairy fob lily nectar makes it a loyal friend. It fears vampires, so a convincing costume can drive it off.',
+        ],
+        ['Sources: ', 'Adventure with Muk'],
+      ],
       stats: {
         size: 'large',
         type: 'aberration',
