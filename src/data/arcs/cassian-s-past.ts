@@ -81,5 +81,18 @@ export default createArc({
       ],
       npcs: [refs.npcs.hagel_boos],
     },
+    {
+      name: 'The stones’ payoff',
+      hook: [
+        [
+          'What is the payoff of the map stones mystery? What waits behind Gamora Quill’s hidden door in ',
+          refs.locations.verdant_haven,
+          ' once ',
+          refs.pcs.cassian_veyl,
+          ' has all five stones and speaks QUIET without a sound?',
+        ],
+      ],
+      notes: [['Not decided yet.']],
+    },
   ],
 })
