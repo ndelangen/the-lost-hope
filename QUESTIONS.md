@@ -23,6 +23,25 @@ Every question must include **what we already know** — many sit unanswered acr
 
 ---
 
+## Left open on purpose
+
+These stay unanswered by design. Do not invent answers for them, and do not treat them as debts.
+Build one only when the party pushes on it.
+
+- **The lost details of sessions 1 to 8:** the cliff sign, the five-element puzzle, the third
+  animal, the invitation packages, the dinosaur riders, the cage-fight payouts, and the favours of
+  Revin and Victor. Those characters are retired and nobody is waiting on them.
+- **The First Great War, and every continent the party has not reached.** The Continent of the
+  Dead stays a name until Swift's player pulls on it.
+- **Nine of the twelve marshals stay titles.** Build one only when the party can reach it.
+- **What Bob is.** His rule of balance is known, and the fiction already punishes asking.
+- **How the Fiddler knows the party.** What he wants is a separate, real question.
+- **Who Giggles was.**
+- **Who rewrote Korrag's memory of Devan** (see Session 18 below).
+- **Why the twelve cannot kill Light.**
+
+---
+
 ## Naming and entities
 
 - **Mr. Peace — real name, exact celestial species, class, player?**
