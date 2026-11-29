@@ -185,6 +185,7 @@ def monster_lines(key,r,src,rp,unrecorded):
     if k in b: L.append(f'        {k}: {js(b[k])},')
   if 'armor' in b: L.append(f'        armor: {js(b["armor"])},')
   if b.get('hitDice'): L.append(f'        hitDice: {js(b["hitDice"])},')
+  if b.get('hitPointsPerPlayer'): L.append(f'        hitPointsPerPlayer: {b["hitPointsPerPlayer"]},')
   if b.get('printed'):
     pr=b['printed']; parts=[]
     for k in ['proficiencyBonus','hitPoints','initiative','passivePerception']:

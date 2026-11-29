@@ -646,6 +646,14 @@ const creatureShape = {
     .regex(/^\d+d(4|6|8|10|12|20)$/, 'Use hit dice like `3d10`')
     .optional()
     .describe('Left out when the book gives hit points alone, as for a summoned spirit'),
+  hitPointsPerPlayer: z
+    .number()
+    .int()
+    .positive()
+    .optional()
+    .describe(
+      'Hit points the book adds for each player character, as Drakkenheim bosses print "175 (10d20 + 70) plus 175 per player character"',
+    ),
   printed: PrintedNumbers.optional().describe(
     'Numbers the book prints that its own statistics do not produce: the book wins',
   ),

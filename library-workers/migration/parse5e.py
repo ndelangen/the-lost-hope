@@ -483,7 +483,8 @@ def convert(r,p):
     prof=pb(cr)
   else:
     prof=int(given_pb.replace('+','')); book['proficiencyBonus']=prof
-  block={**({'swarmOf':swarm.group(2).lower()} if swarm else {}),'size':size,'type':ctype,**({'cr':cr} if cr else {}),'ac':int(re.match(r'\d+',ac).group()),**({'hitDice':dice} if dice else {}),
+  per_player=g('Hit points per player')
+  block={**({'swarmOf':swarm.group(2).lower()} if swarm else {}),'size':size,'type':ctype,**({'cr':cr} if cr else {}),'ac':int(re.match(r'\d+',ac).group()),**({'hitDice':dice} if dice else {}),**({'hitPointsPerPlayer':int(per_player)} if per_player else {}),
          'speed':parse_speed(g('Speed') or '0'),'scores':scores}
   other=' '.join((sec(p,'Other statistics') or [])+(sec(p,'Skills') or [])+(sec(p,'Senses') or []))
   skills={}

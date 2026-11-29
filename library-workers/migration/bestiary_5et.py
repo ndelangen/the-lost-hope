@@ -306,9 +306,27 @@ def entries_block(xs, v2024):
   out = []
   for x in xs or []:
     if isinstance(x, dict) and 'name' in x and not NOT_RULES.match(text(x['name'], v2024).strip()):
+      name = text(x['name'], v2024).rstrip('.')
+      # Named entries nested inside this one (a boss's list of Epic Actions) are abilities of
+      # their own, after it.
+      own, nested = [], []
+      for e in x.get('entries', []):
+        items = e.get('items', []) if isinstance(e, dict) and e.get('type') == 'list' else [e]
+        for i in items:
+          (nested if isinstance(i, dict) and i.get('name') and i.get('type') in ('entries', 'item', 'itemSub', None) else own).append(i)
+      if nested and len(name.split()) > 5:
+        x = {**x, 'entries': own}
+      else:
+        nested = []
       body = text(x.get('entries', []), v2024).strip()
       if body and body[-1] not in '.!?:)"”': body += '.'
-      out.append(f"{text(x['name'], v2024).rstrip('.')}. {body}")
+      # Drakkenheim's bosses open their actions with a run-in sentence ("The Amalgamation always
+      # takes its turn on Initiative count 20.") explaining their Epic Actions: it reads as a
+      # trait under that name, which the sentence itself uses.
+      if len(name.split()) > 5 and 'Epic Action' in body:
+        body, name = f'{name}. {body}'.rstrip(':') + ('' if body.endswith('.') else '.'), 'Epic Actions'
+      out.append(f"{name}. {body}")
+      out += entries_block([{**n, 'entries': n.get('entries') or [n.get('entry', '')]} for n in nested], v2024)
   return out
 
 
@@ -319,8 +337,11 @@ def render(m, held, legendary_groups):
   ac = ac0 if isinstance(ac0, int) else ac0.get('ac')
   ac_from = '' if isinstance(ac0, int) else ', '.join(text(f, v2024) for f in ac0.get('from', []))
   hp = m['hp']
+  per_player = None
   if 'average' not in hp:
-    if re.fullmatch(r'\d+', str(hp.get('special', ''))): hp = {'average': int(hp['special']), 'formula': 'none'}
+    pp = re.fullmatch(r'(\d+) \(([^)]+)\) plus (\d+)(?: \([^)]+\))? per player character(?: \([^)]+\))?', str(hp.get('special', '')))
+    if pp: hp, per_player = {'average': int(pp.group(1)), 'formula': pp.group(2)}, int(pp.group(3))
+    elif re.fullmatch(r'\d+', str(hp.get('special', ''))): hp = {'average': int(hp['special']), 'formula': 'none'}
     else: return None, ['hit points have no dice: ' + str(hp)]
   if re.fullmatch(r'\d+d1', hp.get('formula', '')): hp = {'average': hp['average'], 'formula': 'none'}
   if 'cr' in m:
@@ -344,6 +365,7 @@ def render(m, held, legendary_groups):
            f'Challenge · {cr}', f"Speed · {', '.join(speed) or '0 ft.'}"]
   stats += [f'{k.capitalize()} · {m[k]}' for k in ABN]
   if cr == 'none': stats.append(f'Proficiency bonus · +{pb}')
+  if per_player: stats.append(f'Hit points per player · {per_player}')
   if v2024 and 'initiative' in m:
     ini = m['initiative']
     if isinstance(ini, dict):
@@ -393,6 +415,9 @@ def render(m, held, legendary_groups):
   acts = entries_block(m.get('action'), v2024)
   bonus = entries_block(m.get('bonus'), v2024)
   reacts = entries_block(m.get('reaction'), v2024)
+  # The Epic Actions rule is how the creature takes its turn: a trait, not one of its actions.
+  traits += [a for a in acts if a.startswith('Epic Actions. ')]
+  acts = [a for a in acts if not a.startswith('Epic Actions. ')]
   for sc in m.get('spellcasting') or []:
     line = spellcasting(sc, v2024)
     where = sc.get('displayAs', 'action' if v2024 else 'trait')
