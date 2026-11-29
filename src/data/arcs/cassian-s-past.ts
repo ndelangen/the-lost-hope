@@ -50,7 +50,7 @@ export default createArc({
       ],
       notes: [
         [
-          'There are six of these stones, all from Gamora Quill. Laid out in two rows of three, their lines join into one coastline. Four of them carry a small diamond mark: two red (top left and bottom right) and two blue (top right and bottom left). A line from red to red and a line from blue to blue cross at a place on the world map. Only with all six does it point anywhere.',
+          'There are five of these stones, all from Gamora Quill. Together they are the whole world map: laid out like the five on a die, the four corner stones are the north-west, north-east, south-west and south-east of the world, and the centre stone is the middle, around the Continent of the Dead. Each corner stone carries a small diamond mark: red on the top left and bottom right, blue on the top right and bottom left. The centre stone has no mark. A line from red to red and a line from blue to blue cross at a place on the world map. Only with all five does it point anywhere.',
         ],
         [
           refs.pcs.cassian_veyl,
