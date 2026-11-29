@@ -26,12 +26,14 @@ export default createOrganization({
       'The first part of the test is whether a recruited party starts asking questions. Light explains nothing on his own. He waits for each party to find enough clues to doubt the front and to come to him, and what he tells them depends on what they ask.',
     ],
     [
-      'The guild tattoo is how Light makes sure that only he writes a member’s thoughts and dreams. It is a record of the member written on the body, so it resists getting lost, and ',
+      'The guild tattoo helps ',
+      refs.npcs.light_13th_marshal,
+      ' record every guild member very carefully. It is a record of the member written on the body, so it resists getting lost. Because he keeps members so well, the influence ',
       refs.npcs.the_father,
-      ' cannot write in a tattooed member or bring one under his control.',
+      ' can have on a tattooed member who uses Arcane Dust is minimal, though not impossible.',
     ],
     [
-      'The protection lasts only as long as the tattoo does. Once the tattooed flesh is cut away, the member can be written in like anyone else. That is the one way past it, and it gives ',
+      'The protection lasts only as long as the tattoo does. Once the tattooed flesh is cut away, a member who uses Dust can be written in like anyone else. That is the one way past it, and it gives ',
       refs.organizations.the_eyeless_hand,
       ' a reason to take members alive.',
     ],

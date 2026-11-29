@@ -55,6 +55,9 @@ export default createNPC({
       'He worked out how to take advantage of the way people are kept by being written down. By writing conflicting or subverted thoughts and dreams for a person he can alter their behaviour. If what he writes is too different from who they are, their mind is lost.',
     ],
     [
+      'He can only write in people who use Arcane Dust. Someone who has never used it cannot be manipulated this way.',
+    ],
+    [
       'This is extremely difficult. Knowing how to make which change to a memory, dream or thought so that it causes exactly the intended behaviour, and is accepted by the mind, takes great skill. He has that skill and is actively perfecting it.',
     ],
     [
