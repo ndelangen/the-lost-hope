@@ -639,7 +639,7 @@ const creatureShape = {
     .enum(CHALLENGE_RATINGS)
     .optional()
     .describe(
-      'Left out only for a creature that follows its owner (src/data/library/owned/): the book gives it none',
+      'Left out when the book gives none: a creature that follows its owner (src/data/library/owned/), or an NPC printed without one, which gives `printed.proficiencyBonus` instead',
     ),
   hitDice: z
     .string()

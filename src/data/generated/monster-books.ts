@@ -86,6 +86,7 @@ export const monsterBooks: Readonly<Record<string, string>> = {
   dungeons_of_drakkenheim: 'dungeons-of-drakkenheim',
   eberron_forge_of_the_artificer: 'eberron-forge-of-the-artificer',
   eberron_rising_from_the_last_war: 'eberron-rising-from-the-last-war',
+  essentials_kit: 'essentials-kit',
   explorer_s_guide_to_wildemount: 'explorer-s-guide-to-wildemount',
   fizban_s_treasury_of_dragons: 'fizban-s-treasury-of-dragons',
   flee_mortals_public_preview: 'flee-mortals-public-preview',
@@ -176,6 +177,7 @@ export const monsterBooks: Readonly<Record<string, string>> = {
   tales_from_the_yawning_portal: 'tales-from-the-yawning-portal',
   tasha_s_cauldron_of_everything: 'tasha-s-cauldron-of-everything',
   the_book_of_many_things: 'the-book-of-many-things',
+  the_house_of_lament: 'the-house-of-lament',
   the_lost_dungeon_of_rickedness_big_rick_energy: 'the-lost-dungeon-of-rickedness-big-rick-energy',
   the_lost_hope_dm_library: 'the-lost-hope-dm-library',
   the_orrery_of_the_wanderer: 'the-orrery-of-the-wanderer',
@@ -1490,6 +1492,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   attercroppe: {
     tome_of_beasts_2: [],
   },
+  augrek_brighthelm: {
+    storm_king_s_thunder: [],
+  },
   august_rooster: {
     tome_of_beasts_2: [],
   },
@@ -1989,6 +1994,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   belashyrra: {
     eberron_rising_from_the_last_war: [],
+  },
+  beldora: {
+    storm_king_s_thunder: [],
   },
   beledros_witherbloom: {
     strixhaven_a_curriculum_of_chaos: [],
@@ -3923,6 +3931,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   darakhul_spy: {
     tome_of_beasts_2: [],
   },
+  darathra_shendrel: {
+    storm_king_s_thunder: [],
+  },
   dardew: {
     stranger_things_welcome_to_the_hellfire_club: [],
   },
@@ -3975,6 +3986,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   darribeth_meltimer: {
     waterdeep_dungeon_of_the_mad_mage: [],
+  },
+  darz_helgar: {
+    storm_king_s_thunder: [],
   },
   dau: {
     tome_of_beasts: [],
@@ -4434,6 +4448,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   dirt_under_nails: {
     return_to_glory: [],
+  },
+  disciple: {
+    the_house_of_lament: [],
   },
   diseased_giant_rat: {
     monster_manual_2014: [],
@@ -5089,6 +5106,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   dust_mephit_summoner: {
     monster_manual_2014: [],
   },
+  duvessa_shane: {
+    storm_king_s_thunder: [],
+  },
   dvarapala: {
     creature_codex: [],
   },
@@ -5607,6 +5627,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   expeditious_messenger: {
     eberron_rising_from_the_last_war: [],
+  },
+  expert: {
+    divine_contention: [],
+    essentials_kit: [],
+    sleeping_dragon_s_wake: [],
+    storm_lord_s_wrath: [],
   },
   exploding_toad: {
     creature_codex: [],
@@ -6626,6 +6652,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   ghast_of_leng: {
     creature_codex: [],
+  },
+  ghelryn_foehammer: {
+    storm_king_s_thunder: [],
   },
   ghillie_dubh: {
     tome_of_beasts_2: [],
@@ -10717,6 +10746,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   marisa: {
     critical_role_call_of_the_netherdeep: [],
   },
+  markham_southwell: {
+    storm_king_s_thunder: [],
+  },
   markos_delphi: {
     keys_from_the_golden_vault: [],
   },
@@ -10979,6 +11011,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   miasmorne: {
     chains_of_asmodeus: [],
   },
+  mighty_servant_of_leuk_o: {
+    tasha_s_cauldron_of_everything: [],
+  },
   miirym: {
     candlekeep_mysteries: [],
   },
@@ -11115,6 +11150,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   miremal: {
     tome_of_beasts: [],
+  },
+  miros_xelbrin: {
+    storm_king_s_thunder: [],
   },
   mirran: {
     storm_king_s_thunder: [],
@@ -11532,6 +11570,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   narrak: {
     out_of_the_abyss: [],
   },
+  narth_tezrin: {
+    storm_king_s_thunder: [],
+  },
   narthus: {
     heroes_of_the_borderlands: [],
   },
@@ -11550,6 +11591,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   naxa: {
     vecna_eve_of_ruin: [],
+  },
+  naxene_drathkala: {
+    storm_king_s_thunder: [],
   },
   necrichor: {
     ravenloft_the_horrors_within: [],
@@ -12223,6 +12267,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   oreioth: {
     princes_of_the_apocalypse: ['princes_of_the_apocalypse_d_d_encounters'],
   },
+  oren_yogilvy: {
+    storm_king_s_thunder: [],
+  },
   orien_enforcer: {
     eberron_forge_of_the_artificer: [],
   },
@@ -12305,6 +12352,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   othokent: {
     ghosts_of_saltmarsh: [],
+  },
+  othovir: {
+    storm_king_s_thunder: [],
   },
   ott_steeltoes: {
     waterdeep_dragon_heist: [],
@@ -13801,6 +13851,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   sabrina_kilgore_levels_9_11: {
     keys_from_the_golden_vault: [],
   },
+  sacred_statue: {
+    mordenkainen_presents_monsters_of_the_multiverse: [],
+    mordenkainen_s_tome_of_foes: [],
+  },
   sacred_stone_monk: {
     ddep2_mulmaster_undone_v2: ['ddex2_07_bounty_in_the_bog', 'princes_of_the_apocalypse'],
   },
@@ -14414,6 +14468,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   shalfi_lewin: {
     phandelver_and_below_the_shattered_obelisk: [],
   },
+  shalvus_martholio: {
+    storm_king_s_thunder: [],
+  },
   shambling_mound: {
     monster_manual_2014: [
       'ddal04_11_the_donjon',
@@ -14665,6 +14722,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   sion: {
     quests_from_the_infinite_staircase: [],
   },
+  sir_baric_nylef: {
+    storm_king_s_thunder: [],
+  },
   sir_braford: {
     tales_from_the_yawning_portal: [],
   },
@@ -14679,6 +14739,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   sir_ursas: {
     infernal_machine_rebuild: [],
+  },
+  sirac_of_suzail: {
+    storm_king_s_thunder: [],
   },
   sire_of_insanity: {
     guildmasters_guide_to_ravnica: [],
@@ -14954,6 +15017,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   snarla: {
     tales_from_the_yawning_portal: [],
   },
+  sneak: {
+    the_house_of_lament: [],
+  },
   sneeds_shredder: {
     d_d_world_of_warcraft: [],
   },
@@ -15107,6 +15173,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   spell_leech: {
     monsters_of_drakkenheim: [],
+  },
+  spellcaster: {
+    divine_contention: [],
+    essentials_kit: [],
+    sleeping_dragon_s_wake: [],
+    storm_lord_s_wrath: [],
   },
   spellguard: {
     arcana_unleashed: [],
@@ -15269,6 +15341,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   squiddly: {
     waterdeep_dragon_heist: [],
+  },
+  squire: {
+    the_house_of_lament: [],
   },
   squirt_the_oilcan: {
     the_wild_beyond_the_witchlight: [],
@@ -16773,6 +16848,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   urban_ranger: {
     dungeons_of_drakkenheim: [],
   },
+  urgala_meltimer: {
+    storm_king_s_thunder: [],
+  },
   uridimmu: {
     tome_of_beasts_2: [],
   },
@@ -17469,6 +17547,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   warp_witch: {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: ['dungeons_of_drakkenheim'],
+  },
+  warrior: {
+    divine_contention: [],
+    essentials_kit: [],
+    sleeping_dragon_s_wake: [],
+    storm_lord_s_wrath: [],
   },
   warrior_commander: {
     monster_manual_2024: [],
@@ -18526,6 +18610,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   zhentilar_soldier: {
     forgotten_realms_adventures_in_faer_n: [],
+  },
+  zi_liang: {
+    storm_king_s_thunder: [],
   },
   zifa_freewind: {
     humblewood_tales: [],

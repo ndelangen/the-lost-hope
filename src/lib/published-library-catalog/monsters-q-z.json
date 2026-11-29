@@ -2180,70 +2180,6 @@
     "group": "Humanoid",
     "printings": [
       {
-        "id": "printing-7867da81a3775dbfb953",
-        "label": "Guildmasters' Guide to Ravnica",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · humanoid",
-              "Creature tags · any race",
-              "Size · Medium",
-              "Alignment · chaotic evil",
-              "Armor class · 13",
-              "Hit points · 22",
-              "Hit dice · 4d8 + 4",
-              "Speed · walk 40 ft., climb 30 ft.",
-              "Challenge · 1",
-              "Strength · 13",
-              "Dexterity · 17",
-              "Constitution · 12",
-              "Intelligence · 10",
-              "Wisdom · 8",
-              "Charisma · 15",
-              "Passive Perception · 9"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1. Named abilities include Nimble, Bladed Chain, Spew Flame (Recharge 4–6)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dexterity +5, Charisma +4"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Acrobatics +7, Performance +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Nimble · Disengage"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bladed Chain · Melee attack · +5 to hit · 1d6 + 3 slashing damage · reach 10 ft.",
-              "Spew Flame (Recharge 4–6) · DC 13 Dexterity save · 2d8 fire damage · 15-foot cone · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Disengage (action) · https://5e.tools/actions.html#disengage_phb"]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#rakdos%20performer%2C%20fire%20eater_ggr"
-      },
-      {
         "id": "printing-563a0d97ac679f37e408951f",
         "label": "Guildmasters’ Guide to Ravnica",
         "source": "https://5e.tools/bestiary.html#rakdos%20performer%2c%20fire%20eater_ggr",
@@ -10799,100 +10735,6 @@
       {
         "id": "printing-273564e8d644720a837ef408",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 95",
-              "Hit dice · 10d10 + 40",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · 25 ft.",
-              "Passive Perception · 14",
-              "Str · 19",
-              "Dex · 8",
-              "Con · 19",
-              "Int · 14",
-              "Wis · 19",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "This effigy houses the spirit of an eidolon that guards a sacred site. The effigy becomes a construct while the eidolon animates it."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +8"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large construct, shares the eidolon's alignment"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["The languages the Eidolon knew in life."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "Acid, fire, lightning. Bludgeoning, piercing, slashing from nonmagical attacks."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Cold, necrotic, poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Charmed, exhaustion, frightened, paralyzed, petrified, poisoned."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. The statue has advantage on its initiative roll if it is motionless when combat starts. A creature that has never seen the statue move or act needs a successful DC 18 Intelligence (Investigation) check to recognize it as a creature.\nGhostly Inhabitant. The eidolon leaves if the statue drops to 0 HP, if the eidolon spends a bonus action to move out, or if an effect turns or forces it out, such as Dispel Evil and Good. It appears in an unoccupied space within 5 ft. of the statue.\nInert. The statue is an object while empty.\nUnusual Nature. The statue needs no air, food, drink, or sleep."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Slam or Rock attacks in any combination.\nSlam. Melee weapon attack, +8 to hit, reach 10 ft., one target. A hit deals 43 (6d12 + 4) bludgeoning damage.\nRock. Ranged weapon attack, +8 to hit, range 60/240 ft., one target. A hit deals 37 (6d10 + 4) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Sacred animation mechanics",
-            "lines": [
-              "When an Eidolon enters the statue's space, it can animate the statue with Sacred Animation (Recharge 5–6). The eidolon uses this stat block instead of its own until it leaves. Page 114 lists CR and XP only for the Eidolon."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 114."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 114 · https://5e.tools/bestiary.html#sacred%20statue_mpmm",
-              "Eidolon (creature) · https://5e.tools/bestiary.html#eidolon_mpmm",
-              "Investigation (skill) · https://5e.tools/skills.html#investigation_phb",
-              "Dispel evil and good (spell) · https://5e.tools/spells.html#dispel%20evil%20and%20good_phb",
-              "Sacred statue (creature) · https://5e.tools/bestiary.html#sacred%20statue_mpmm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#sacred%20statue_mpmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/618/1000/1000/637880557953369876.jpeg",
         "art": [
@@ -10900,101 +10742,21 @@
             "file": "/assets/library/worker-art/eidolon-2ba2a333d449778b.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sacred_statue"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-89c1a0acdb97c2ea8a88f3ce",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 95",
-              "Hit dice · 10d10 + 40",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · 25 ft.",
-              "Passive Perception · 14",
-              "Str · 19",
-              "Dex · 8",
-              "Con · 19",
-              "Int · 14",
-              "Wis · 19",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["An eidolon animates this statue to defend a sacred site."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +8"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large construct, shares the eidolon’s alignment"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["The languages the eidolon knew in life."]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "Acid, fire, lightning. Bludgeoning, piercing, and slashing from nonmagical attacks."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Cold, necrotic, poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Charmed, exhaustion, frightened, paralyzed, petrified, poisoned."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. A motionless sacred statue is indistinguishable from an ordinary statue.\nGhostly Inhabitant. The Eidolon leaves if the statue drops to 0 HP, if it uses a bonus action to exit, or if it is turned or forced out by an effect such as Dispel Evil and Good. It appears in an unoccupied space within 5 ft. of the statue.\nInert. An empty statue is an object."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Slam attacks.\nSlam. Melee weapon attack, +8 to hit, reach 10 ft., one target. A hit deals 43 (6d12 + 4) bludgeoning damage.\nRock. Ranged weapon attack, +8 to hit, range 60/240 ft., one target. A hit deals 37 (6d10 + 4) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Sacred animation mechanics",
-            "lines": [
-              "When an Eidolon enters the statue’s space, it can animate the statue with Sacred Animation (Recharge 5–6) and use this block instead of its own. Page 194 lists CR 12 and 8,400 XP for the Eidolon. The statue has no separate CR or XP."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, p. 194."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 194 · https://5e.tools/bestiary.html#sacred%20statue_mtf",
-              "Eidolon (creature) · https://5e.tools/bestiary.html#eidolon_mtf",
-              "Dispel evil and good (spell) · https://5e.tools/spells.html#dispel%20evil%20and%20good_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#sacred%20statue_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/278/25/1000/1000/636601983101609925.png",
         "art": [
@@ -11002,7 +10764,17 @@
             "file": "/assets/library/worker-art/eidolon-2ba2a333d449778b.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sacred_statue"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Construct"]
@@ -19751,77 +19523,17 @@
       {
         "id": "printing-95b1e525d1b0b8b9c4358ff5",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 27",
-              "Hit dice · 6d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 15",
-              "Constitution · 10",
-              "Intelligence · 12",
-              "Wisdom · 14",
-              "Charisma · 14",
-              "Creature tags · tag human, prefix Turami",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#shalvus%20martholio_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shalvus_martholio"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Sneak Attack (1/Turn), Roleplaying Information, Quarterstaff."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Hand Crossbow · ranged · +2 to hit · range 30/120 ft. · 1d6 + 2 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Deception +4, Insight +4, Investigation +3, Perception +4, Sleight Of Hand +4, Stealth +4"
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Sneak Attack (1/Turn) · 2d6 · within 5 feet · Incapacitated",
-              "Roleplaying Information"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +2 to hit · 1d6 bludgeoning damage · 1d8 bludgeoning damage · reach 5 ft.",
-              "Hand Crossbow · Ranged attack · +2 to hit · 1d6 + 2 piercing damage · range 30/120 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 250 · https://5e.tools/bestiary.html#shalvus%20martholio_skt",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#shalvus%20martholio_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -23040,75 +22752,17 @@
       {
         "id": "printing-1485c3f2e2a81776dd320616",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 52",
-              "Hit dice · 8d8 + 16",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 18",
-              "Dexterity · 11",
-              "Constitution · 14",
-              "Intelligence · 11",
-              "Wisdom · 15",
-              "Charisma · 15",
-              "Creature tags · tag human, prefix Illuskan",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#sir%20baric%20nylef_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sir_baric_nylef"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Brave, Roleplaying Information, Maul."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Maul · melee · +6 to hit · reach 5 ft. · 2d6 + 4 bludgeoning",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +4, Investigation +2, Medicine +4, Survival +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Brave · Frightened", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Maul · Melee attack · +6 to hit · 2d6 + 4 bludgeoning damage · reach 5 ft.",
-              "Heavy Crossbow · Ranged attack · +2 to hit · 1d10 piercing damage · range 100/400 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 249 · https://5e.tools/bestiary.html#sir%20baric%20nylef_skt",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#sir%20baric%20nylef_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -23256,78 +22910,17 @@
       {
         "id": "printing-8ab9cf389da2e7c9dac77a4b",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 14",
-              "Dexterity · 17",
-              "Constitution · 11",
-              "Intelligence · 12",
-              "Wisdom · 13",
-              "Charisma · 16",
-              "Creature tags · tag human, prefix Chondathan",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#sirac%20of%20suzail_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sirac_of_suzail"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Roleplaying Information, Shortsword, Dart."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +5 to hit · reach 5 ft. · 1d6 + 3 piercing",
-              "Dart · ranged · +5 to hit · range 20/60 ft. · 1d4 + 3 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +4, Insight +3, Survival +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Orc"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Shortsword · Melee attack · +5 to hit · 1d6 + 3 piercing damage · reach 5 ft.",
-              "Dart · Ranged attack · +5 to hit · 1d4 + 3 piercing damage · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Parry"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 247 · https://5e.tools/bestiary.html#sirac%20of%20suzail_skt",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#sirac%20of%20suzail_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -27795,70 +27388,17 @@
       {
         "id": "printing-122378ac2e78f276a8b0ea9b",
         "label": "The House of Lament",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 9",
-              "Hit dice · 2d6 + 2",
-              "Size · Small",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 8",
-              "Dexterity · 13",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 12",
-              "Charisma · 9",
-              "Proficiency bonus · +2"
-            ]
+        "source": "https://5e.tools/bestiary.html#sneak_hol",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sneak"
           },
-          {
-            "title": "Description",
-            "lines": ["A Small humanoid. Named abilities include Dagger, Disengage."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +3", "Dexterity +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +3 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 1 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Sleight Of Hand +3, Stealth +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +3 to hit · 1d4 + 1 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Disengage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The House of Lament, p. 201 · https://5e.tools/bestiary.html#sneak_hol",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Disengage (action) · https://5e.tools/actions.html#disengage_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_house_of_lament"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#sneak_hol"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -29743,352 +29283,62 @@
       {
         "id": "printing-a47d0da7ba7677511d4baddd",
         "label": "Essentials Kit",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 12",
-              "Constitution · 10",
-              "Intelligence · 15",
-              "Wisdom · 14",
-              "Charisma · 13"
-            ]
+        "source": "https://5e.tools/bestiary.html#spellcaster_esk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "spellcaster"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Magical Role, Quarterstaff, Spellcasting (Healer)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +4", "Wisdom +4"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4, Investigation +4, Religion +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magical Role"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +2 to hit · 1d6 bludgeoning damage · 1d8 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting (Healer) · Wisdom · DC 12 · +4 to hit · Guidance · Sacred flame · Cure wounds",
-              "Cantrips · guidance, sacred flame",
-              "Level 1 (2 slots) · cure wounds",
-              "Spellcasting (Mage) · Intelligence · DC 12 · +4 to hit · Fire bolt · Light · Sleep",
-              "Cantrips · fire bolt, light",
-              "Level 1 (2 slots) · sleep"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Essentials Kit, p. 63 · https://5e.tools/bestiary.html#spellcaster_esk",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Sleep (spell) · https://5e.tools/spells.html#sleep_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "essentials_kit"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#spellcaster_esk"
+        }
       },
       {
         "id": "printing-4c984175c130e8269ddb7f1b",
         "label": "Divine Contention",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 54",
-              "Hit dice · 12d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 14",
-              "Strength · 10",
-              "Dexterity · 12",
-              "Constitution · 10",
-              "Intelligence · 15",
-              "Wisdom · 18",
-              "Charisma · 13",
-              "Creature tags · healer"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Empowered Spells, Potent Cantrip, Quarterstaff."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +8", "Wisdom +8"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +6, Investigation +6, Religion +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Empowered Spells", "Potent Cantrip"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +4 to hit · 1d6 bludgeoning damage · 1d8 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting (Healer) · Wisdom · DC 16 · +8 to hit · Guidance · Light · Resistance · Sacred flame · Spare the dying · Bless · Cure wounds · Shield of faith · Aid · Lesser restoration · Protection from energy · Revivify · Banishment · Death ward · Greater restoration · Mass cure wounds · Heal",
-              "Cantrips · guidance, light, resistance, sacred flame, spare the dying",
-              "Level 1 (4 slots) · bless, cure wounds, shield of faith",
-              "Level 2 (3 slots) · aid, lesser restoration",
-              "Level 3 (3 slots) · protection from energy, revivify",
-              "Level 4 (3 slots) · banishment, death ward",
-              "Level 5 (2 slots) · greater restoration, mass cure wounds",
-              "Level 6 (1 slots) · heal"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Divine Contention · https://5e.tools/bestiary.html#spellcaster%20(healer)_dc",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Resistance (spell) · https://5e.tools/spells.html#resistance_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Spare the dying (spell) · https://5e.tools/spells.html#spare%20the%20dying_phb",
-              "Bless (spell) · https://5e.tools/spells.html#bless_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Shield of faith (spell) · https://5e.tools/spells.html#shield%20of%20faith_phb",
-              "Aid (spell) · https://5e.tools/spells.html#aid_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Protection from energy (spell) · https://5e.tools/spells.html#protection%20from%20energy_phb",
-              "Revivify (spell) · https://5e.tools/spells.html#revivify_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Death ward (spell) · https://5e.tools/spells.html#death%20ward_phb",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Mass cure wounds (spell) · https://5e.tools/spells.html#mass%20cure%20wounds_phb",
-              "Heal (spell) · https://5e.tools/spells.html#heal_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#spellcaster%20(healer)_dc",
-        "variantName": "Healer"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "spellcaster"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "divine_contention"
+          }
+        }
       },
       {
         "id": "printing-67c0a3828cdefc1ebf8de97b",
         "label": "Sleeping Dragon's Wake",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 45",
-              "Hit dice · 10d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 14",
-              "Strength · 10",
-              "Dexterity · 12",
-              "Constitution · 10",
-              "Intelligence · 15",
-              "Wisdom · 18",
-              "Charisma · 13",
-              "Creature tags · healer"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Potent Cantrip, Quarterstaff, Spellcasting (Healer)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +8", "Wisdom +8"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +6, Investigation +6, Religion +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Potent Cantrip"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +4 to hit · 1d6 bludgeoning damage · 1d8 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting (Healer) · Wisdom · DC 16 · +8 to hit · Guidance · Light · Resistance · Sacred flame · Bless · Cure wounds · Shield of faith · Aid · Lesser restoration · Protection from energy · Revivify · Banishment · Death ward · Greater restoration",
-              "Cantrips · guidance, light, resistance, sacred flame",
-              "Level 1 (4 slots) · bless, cure wounds, shield of faith",
-              "Level 2 (3 slots) · aid, lesser restoration",
-              "Level 3 (3 slots) · protection from energy, revivify",
-              "Level 4 (3 slots) · banishment, death ward",
-              "Level 5 (1 slots) · greater restoration"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Sleeping Dragon's Wake · https://5e.tools/bestiary.html#spellcaster%20(healer)_sdw",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Resistance (spell) · https://5e.tools/spells.html#resistance_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Bless (spell) · https://5e.tools/spells.html#bless_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Shield of faith (spell) · https://5e.tools/spells.html#shield%20of%20faith_phb",
-              "Aid (spell) · https://5e.tools/spells.html#aid_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Protection from energy (spell) · https://5e.tools/spells.html#protection%20from%20energy_phb",
-              "Revivify (spell) · https://5e.tools/spells.html#revivify_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Death ward (spell) · https://5e.tools/spells.html#death%20ward_phb",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#spellcaster%20(healer)_sdw",
-        "variantName": "Healer"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "spellcaster"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "sleeping_dragon_s_wake"
+          }
+        }
       },
       {
         "id": "printing-4319339397f96b2465b83c7e",
         "label": "Storm Lord's Wrath",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 36",
-              "Hit dice · 8d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 10",
-              "Dexterity · 12",
-              "Constitution · 10",
-              "Intelligence · 15",
-              "Wisdom · 16",
-              "Charisma · 13",
-              "Creature tags · healer"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Potent Cantrip, Quarterstaff, Spellcasting (Healer)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +6", "Wisdom +6"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +5, Investigation +5, Religion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Potent Cantrip"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +3 to hit · 1d6 bludgeoning damage · 1d8 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting (Healer) · Wisdom · DC 14 · +6 to hit · Guidance · Light · Resistance · Sacred flame · Bless · Cure wounds · Shield of faith · Aid · Lesser restoration · Protection from energy · Revivify · Death ward",
-              "Cantrips · guidance, light, resistance, sacred flame",
-              "Level 1 (4 slots) · bless, cure wounds, shield of faith",
-              "Level 2 (3 slots) · aid, lesser restoration",
-              "Level 3 (3 slots) · protection from energy, revivify",
-              "Level 4 (1 slots) · death ward"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm Lord's Wrath · https://5e.tools/bestiary.html#spellcaster%20(healer)_slw",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Resistance (spell) · https://5e.tools/spells.html#resistance_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Bless (spell) · https://5e.tools/spells.html#bless_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Shield of faith (spell) · https://5e.tools/spells.html#shield%20of%20faith_phb",
-              "Aid (spell) · https://5e.tools/spells.html#aid_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Protection from energy (spell) · https://5e.tools/spells.html#protection%20from%20energy_phb",
-              "Revivify (spell) · https://5e.tools/spells.html#revivify_phb",
-              "Death ward (spell) · https://5e.tools/spells.html#death%20ward_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#spellcaster%20(healer)_slw",
-        "variantName": "Healer"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "spellcaster"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "storm_lord_s_wrath"
+          }
+        }
       },
       {
         "id": "printing-52431c9c891181243dc9ac7a",
@@ -32392,63 +31642,17 @@
       {
         "id": "printing-c6683a98194864a565fb6d47",
         "label": "The House of Lament",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 11",
-              "Hit dice · 2d8 + 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 13",
-              "Dexterity · 10",
-              "Constitution · 12",
-              "Intelligence · 8",
-              "Wisdom · 11",
-              "Charisma · 9",
-              "Proficiency bonus · +2"
-            ]
+        "source": "https://5e.tools/bestiary.html#squire_hol",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "squire"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Longsword, Shove."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +3", "Strength +3"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Longsword · Melee attack · +3 to hit · 1d8 + 1 slashing damage · 1d10 + 1 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Shove · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The House of Lament, p. 201 · https://5e.tools/bestiary.html#squire_hol",
-              "Shield (item) · https://5e.tools/items.html#shield_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_house_of_lament"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#squire_hol"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -52920,75 +52124,17 @@
       {
         "id": "printing-100caf624fe74e1c33d38874",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 58",
-              "Hit dice · 9d8 + 18",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 16",
-              "Dexterity · 13",
-              "Constitution · 14",
-              "Intelligence · 12",
-              "Wisdom · 14",
-              "Charisma · 13",
-              "Creature tags · tag human, prefix Turami",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#urgala%20meltimer_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "urgala_meltimer"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Giant Slayer, Roleplaying Information, Morningstar."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Morningstar · melee · +5 to hit · reach 5 ft. · 1d8 + 3 piercing",
-              "Shortbow · ranged · +3 to hit · range 80/320 ft. · 1d6 + 1 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5, Intimidation +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Giant"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Giant Slayer · 2d6", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Morningstar · Melee attack · +5 to hit · 1d8 + 3 piercing damage · reach 5 ft.",
-              "Shortbow · Ranged attack · +3 to hit · 1d6 + 1 piercing damage · range 80/320 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 254 · https://5e.tools/bestiary.html#urgala%20meltimer_skt",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#urgala%20meltimer_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -63273,317 +62419,62 @@
       {
         "id": "printing-0fd2bd09f3bfc3dbc89ec5a2",
         "label": "Divine Contention",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 78",
-              "Hit dice · 12d8 + 24",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 15",
-              "Strength · 18",
-              "Dexterity · 14",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 10"
-            ]
+        "source": "https://5e.tools/bestiary.html#warrior_dc",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "warrior"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Battle Readiness, Improved Critical, Improved Defense."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +6", "Constitution +6"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Longbow · ranged · +6 to hit · range 150/600 ft. · 1d8 + 2 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +8, Perception +5, Survival +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Battle Readiness",
-              "Improved Critical · d20",
-              "Improved Defense",
-              "Indomitable (1/Day)",
-              "Martial Role",
-              "Attacker",
-              "Defender",
-              "Second Wind (Recharges after a Short or Long Rest) · 1d10"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Extra Attack",
-              "Longsword · Melee attack · +8 to hit · 1d8 + 4 slashing damage · 1d10 + 4 slashing damage · reach 5 ft.",
-              "Longbow · Ranged attack · +6 to hit · 1d8 + 2 piercing damage · range 150/600 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Protection (Defender Only) · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Divine Contention · https://5e.tools/bestiary.html#warrior_dc",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "divine_contention"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#warrior_dc"
+        }
       },
       {
         "id": "printing-77c5a8e4237c2ef1ae87844c",
         "label": "Essentials Kit",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 13",
-              "Hit dice · 2d8 + 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 15",
-              "Dexterity · 13",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 10"
-            ]
+        "source": "https://5e.tools/bestiary.html#warrior_esk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "warrior"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Martial Role, Attacker, Defender."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +4", "Constitution +4"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Longbow · ranged · +3 to hit · range 150/600 ft. · 1d8 + 1 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +4, Perception +3, Survival +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Martial Role", "Attacker", "Defender"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Longsword · Melee attack · +4 to hit · 1d8 + 2 slashing damage · 1d10 + 2 slashing damage · reach 5 ft.",
-              "Longbow · Ranged attack · +3 to hit · 1d8 + 1 piercing damage · range 150/600 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Protection (Defender Only) · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Essentials Kit, p. 63 · https://5e.tools/bestiary.html#warrior_esk",
-              "Chain shirt (item) · https://5e.tools/items.html#chain%20shirt_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "essentials_kit"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#warrior_esk"
+        }
       },
       {
         "id": "printing-98e0ee5ef7ed04d259f20225",
         "label": "Sleeping Dragon's Wake",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 65",
-              "Hit dice · 10d8 + 20",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 15",
-              "Strength · 18",
-              "Dexterity · 14",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 10"
-            ]
+        "source": "https://5e.tools/bestiary.html#warrior_sdw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "warrior"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Battle Readiness, Improved Critical, Indomitable (1/Day)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +6", "Constitution +6"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Longbow · ranged · +6 to hit · range 150/600 ft. · 1d8 + 2 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +8, Perception +5, Survival +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Battle Readiness",
-              "Improved Critical · d20",
-              "Indomitable (1/Day)",
-              "Martial Role",
-              "Attacker",
-              "Defender",
-              "Second Wind (Recharges after a Short or Long Rest) · 1d10"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Extra Attack",
-              "Longsword · Melee attack · +8 to hit · 1d8 + 4 slashing damage · 1d10 + 4 slashing damage · reach 5 ft.",
-              "Longbow · Ranged attack · +6 to hit · 1d8 + 2 piercing damage · range 150/600 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Protection (Defender Only) · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Sleeping Dragon's Wake · https://5e.tools/bestiary.html#warrior_sdw",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "sleeping_dragon_s_wake"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#warrior_sdw"
+        }
       },
       {
         "id": "printing-17e6473cbd7bdb9f672db6c0",
         "label": "Storm Lord's Wrath",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 52",
-              "Hit dice · 8d8 + 16",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 14",
-              "Strength · 16",
-              "Dexterity · 14",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 10"
-            ]
+        "source": "https://5e.tools/bestiary.html#warrior_slw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "warrior"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Battle Readiness, Improved Critical, Martial Role."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +5", "Constitution +5"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Longbow · ranged · +5 to hit · range 150/600 ft. · 1d8 + 2 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +6, Perception +4, Survival +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Battle Readiness",
-              "Improved Critical",
-              "Martial Role",
-              "Attacker",
-              "Defender"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Extra Attack · Attack",
-              "Longsword · Melee attack · +6 to hit · 1d8 + 3 slashing damage · 1d10 + 3 slashing damage · reach 5 ft.",
-              "Longbow · Ranged attack · +5 to hit · 1d8 + 2 piercing damage · range 150/600 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Protection (Defender Only) · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm Lord's Wrath · https://5e.tools/bestiary.html#warrior_slw",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Attack (action) · https://5e.tools/actions.html#attack_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_lord_s_wrath"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#warrior_slw"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -78548,71 +77439,17 @@
       {
         "id": "printing-d754de1d881ae1835b5f6dd9",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 15",
-              "Strength · 12",
-              "Dexterity · 15",
-              "Constitution · 11",
-              "Intelligence · 14",
-              "Wisdom · 16",
-              "Charisma · 11",
-              "Creature tags · tag human, prefix Shou",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#zi%20liang_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "zi_liang"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Unarmored Defense, Roleplaying Information, Quarterstaff."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Sling · ranged · +4 to hit · range 30/120 ft. · 1d4 + 2 bludgeoning"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Acrobatics +4, Athletics +3, Perception +5, Stealth +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish, Goblin"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Unarmored Defense", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Quarterstaff · Melee attack · +3 to hit · 1d6 + 1 bludgeoning damage · 1d8 + 1 bludgeoning damage · reach 5 ft.",
-              "Sling · Ranged attack · +4 to hit · 1d4 + 2 bludgeoning damage · range 30/120 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 251 · https://5e.tools/bestiary.html#zi%20liang_skt"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#zi%20liang_skt"
+        }
       }
     ],
     "groups": ["Humanoid"],

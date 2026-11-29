@@ -82,7 +82,7 @@ def add_reprint(text, key, pk):
 def main():
   want = {a.lower() for a in sys.argv[1:]}
   rows = json.load(open(os.path.join(os.environ['MIGRATION_OUT'], 'out-beasts-monsters-npcs.json')))
-  rows = [r for r in rows if not r['issues'] and r['type'] in ('beasts', 'monsters')]
+  rows = [r for r in rows if not r['issues'] and r['type'] in ('beasts', 'monsters', 'npcs')]
   if want:
     rows = [r for r in rows if r['name'].lower() in want or r['slug'] in want]
   recs = {}
@@ -131,7 +131,14 @@ def main():
       if os.path.exists(path):
         text = open(path).read()
         if key in module_keys(text):
-          report.append(f'skip {pk}/{key}: module already has it')
+          # The book's creature is typed already: this printing is another catalog copy of it
+          # (a duplicate entry, or the same creature listed as an NPC), and now points at it.
+          variant = (recs.get((r['type'], r['slug'], r['printing'])) or {}).get('variantName')
+          if not variant and (f"    {key}: {{\n      name: {emit.js(r['name'])}," in text or f"    {key}: {{\n      name: '{r['name']}'," in text):
+            typed[(r['type'], r['slug'], r['printing'])] = (key, pk)
+            report.append(f'link {pk}/{key}: the module already has it')
+          else:
+            report.append(f'skip {pk}/{key}: module already has it')
           continue
         text = insert_entry(text, key, lines)
       else:
@@ -180,14 +187,22 @@ def main():
     data = json.loads(raw)
     changed = 0
     for rec in data:
+      # Typed creatures this record already shows, from printings typed before this run.
+      before = {(p['typed']['monster']['key'], p['typed']['publication']['key']) for p in rec['printings'] if p.get('typed', {}).get('monster')}
+      kept = []
       for p in rec['printings']:
-        hit = next((typed[k] for k in [(t, rec['slug'], p['id']) for t in ('beasts', 'monsters')] if k in typed), None)
+        types = ('beasts', 'monsters') if rec['type'] in ('beasts', 'monsters') else (rec['type'],)
+        hit = None if p.get('typed') else next((typed[k] for k in [(t, rec['slug'], p['id']) for t in types] if k in typed), None)
         if hit:
+          changed += 1
+          # A second copy of a printing this record already shows typed is dropped.
+          if hit in before: continue
           key, pk = hit
           for k in ['gm', 'player', 'status', 'edition', 'abilityDisplay', 'variantName']:
             p.pop(k, None)
           p['typed'] = {'monster': {'ref': 'monster', 'key': key}, 'publication': {'ref': 'publication', 'key': pk}}
-          changed += 1
+        kept.append(p)
+      rec['printings'] = kept
     if changed:
       open(path, 'w').write(json.dumps(data, indent=2, ensure_ascii=False) + ('\n' if raw.endswith('\n') else ''))
   for line in report:

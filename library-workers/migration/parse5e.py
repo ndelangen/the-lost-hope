@@ -443,7 +443,10 @@ def convert(r,p):
       issues.append(f'section not converted: {s_["title"]}')
   g=lambda k: stat(p,k)
   ac=g('Armor class'); hp=g('Hit points'); hd=g('Hit dice'); cr=g('Challenge')
-  if not (ac and hp and hd and cr): raise Fail('missing core')
+  # An NPC the book gives no challenge rating carries its proficiency bonus instead.
+  given_pb=g('Proficiency bonus') if cr in (None,'none','—') else None
+  if given_pb: cr=None
+  if not (ac and hp and hd and (cr or given_pb)): raise Fail('missing core')
   scores={}
   for a in ABIL:
     v=g(a.capitalize()) or g({'str':'Strength','dex':'Dexterity','con':'Constitution','int':'Intelligence','wis':'Wisdom','cha':'Charisma'}[a])
@@ -474,10 +477,13 @@ def convert(r,p):
   cm=re.match(r'(Tiny|Small|Medium|Large|Huge|Gargantuan)(?: or \w+)? ([A-Za-z]+)(?: \(([^)]*)\))?,? ?(.*)$',cls,re.I)
   if not cm: raise Fail('classification '+cls)
   size=cm.group(1).lower(); ctype=cm.group(2).lower(); tags=cm.group(3); align=cm.group(4).strip().lower() or None
-  cr=cr.split(' ')[0]
-  if not re.match(r'^\d+(/\d+)?$',cr): raise Fail('cr '+cr)
-  prof=pb(cr)
-  block={**({'swarmOf':swarm.group(2).lower()} if swarm else {}),'size':size,'type':ctype,'cr':cr,'ac':int(re.match(r'\d+',ac).group()),**({'hitDice':dice} if dice else {}),
+  if cr:
+    cr=cr.split(' ')[0]
+    if not re.match(r'^\d+(/\d+)?$',cr): raise Fail('cr '+cr)
+    prof=pb(cr)
+  else:
+    prof=int(given_pb.replace('+','')); book['proficiencyBonus']=prof
+  block={**({'swarmOf':swarm.group(2).lower()} if swarm else {}),'size':size,'type':ctype,**({'cr':cr} if cr else {}),'ac':int(re.match(r'\d+',ac).group()),**({'hitDice':dice} if dice else {}),
          'speed':parse_speed(g('Speed') or '0'),'scores':scores}
   other=' '.join((sec(p,'Other statistics') or [])+(sec(p,'Skills') or [])+(sec(p,'Senses') or []))
   skills={}

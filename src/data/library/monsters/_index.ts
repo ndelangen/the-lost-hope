@@ -77,6 +77,7 @@ import dungeon_master_s_guide_2014 from './dungeon-master-s-guide-2014.ts'
 import dungeons_of_drakkenheim from './dungeons-of-drakkenheim.ts'
 import eberron_forge_of_the_artificer from './eberron-forge-of-the-artificer.ts'
 import eberron_rising_from_the_last_war from './eberron-rising-from-the-last-war.ts'
+import essentials_kit from './essentials-kit.ts'
 import explorer_s_guide_to_wildemount from './explorer-s-guide-to-wildemount.ts'
 import fizban_s_treasury_of_dragons from './fizban-s-treasury-of-dragons.ts'
 import flee_mortals_public_preview from './flee-mortals-public-preview.ts'
@@ -161,6 +162,7 @@ import tal_dorei_campaign_setting_reborn from './tal-dorei-campaign-setting-rebo
 import tales_from_the_yawning_portal from './tales-from-the-yawning-portal.ts'
 import tasha_s_cauldron_of_everything from './tasha-s-cauldron-of-everything.ts'
 import the_book_of_many_things from './the-book-of-many-things.ts'
+import the_house_of_lament from './the-house-of-lament.ts'
 import the_lost_dungeon_of_rickedness_big_rick_energy from './the-lost-dungeon-of-rickedness-big-rick-energy.ts'
 import the_lost_hope_dm_library from './the-lost-hope-dm-library.ts'
 import the_orrery_of_the_wanderer from './the-orrery-of-the-wanderer.ts'
@@ -263,6 +265,7 @@ export default [
   dungeons_of_drakkenheim,
   eberron_forge_of_the_artificer,
   eberron_rising_from_the_last_war,
+  essentials_kit,
   explorer_s_guide_to_wildemount,
   fizban_s_treasury_of_dragons,
   flee_mortals_public_preview,
@@ -347,6 +350,7 @@ export default [
   tales_from_the_yawning_portal,
   tasha_s_cauldron_of_everything,
   the_book_of_many_things,
+  the_house_of_lament,
   the_lost_dungeon_of_rickedness_big_rick_energy,
   the_lost_hope_dm_library,
   the_orrery_of_the_wanderer,

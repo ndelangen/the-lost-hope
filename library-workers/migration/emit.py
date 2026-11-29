@@ -181,12 +181,13 @@ def monster_lines(key,r,src,rp,unrecorded):
   if notes: L.append(f'      tableNotes: [{", ".join("["+js(n)+"]" for n in notes)}],')
   L.append('      stats: {')
   if 'swarmOf' in b: L.append(f'        swarmOf: {js(b["swarmOf"])},')
-  for k in ['size','type','cr','ac']: L.append(f'        {k}: {js(b[k])},')
+  for k in ['size','type','cr','ac']:
+    if k in b: L.append(f'        {k}: {js(b[k])},')
   if 'armor' in b: L.append(f'        armor: {js(b["armor"])},')
   if b.get('hitDice'): L.append(f'        hitDice: {js(b["hitDice"])},')
   if b.get('printed'):
     pr=b['printed']; parts=[]
-    for k in ['hitPoints','initiative','passivePerception']:
+    for k in ['proficiencyBonus','hitPoints','initiative','passivePerception']:
       if k in pr: parts.append(f'{k}: {pr[k]}')
     for k in ['saves','skills']:
       if pr.get(k): parts.append(f'{k}: {{'+', '.join(f'{kk.replace("-","_")}: {v}' for kk,v in pr[k].items())+'}')
