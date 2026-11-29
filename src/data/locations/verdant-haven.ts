@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiHidden',
   type: 'settlement',
   parent: refs.locations.drakemoor,
-  at: [1986, 230],
+  at: [1970, 262],
   notes: [
     [
       'A settlement reached from ',
