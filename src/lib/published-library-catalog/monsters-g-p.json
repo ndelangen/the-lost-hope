@@ -23246,165 +23246,18 @@
       {
         "id": "printing-aafbb88f7df553420492fc1c",
         "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 246",
-              "Hit dice · 29d8 + 116",
-              "Challenge · 23",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 21",
-              "Strength · 10",
-              "Dexterity · 18",
-              "Constitution · 18",
-              "Intelligence · 24",
-              "Wisdom · 18",
-              "Charisma · 18",
-              "Creature tags · human",
-              "Alignment · chaotic evil",
-              "Lair profile · Halaster Blackcloak"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 23. Named abilities include Special Equipment, Arcane Recovery (1/Day), Legendary Resistance (3/Day)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +14", "Wis +11", "Intelligence +14, Wisdom +11"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["17 · with mage armor"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +21, History +21, Perception +11"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "Abyssal, Celestial, Common, Draconic, Dwarvish, Elvish, Infernal, Undercommon"
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "fire, lightning (granted by the blast scepter, see \"Special Equipment\" below)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Special Equipment · DC 16 · Robe of eyes · Perception · Invisible · Blast scepter · Thunderwave",
-              "Arcane Recovery (1/Day)",
-              "Legendary Resistance (3/Day)",
-              "Rejuvenation · 1d10"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Blast Scepter · DC 16 Constitution save · 5d8 thunder damage · 15-foot cube · Thunderwave"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": ["Cast Spell", "Spell Ward (Costs 2 Actions) · 5 temporary hit points"]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 22 · +14 to hit · Disguise self · Invisibility · Fly · Lightning bolt · Dancing lights · Fire bolt · Light · Mage hand · Prestidigitation · Mage armor · Magic missile · Shield · Silent image · Arcane lock · Cloud of daggers · Darkvision · Knock · Counterspell · Dispel magic · Fireball · Confusion · Hallucinatory terrain · Polymorph · Bigby's hand · Geas · Wall of force · Chain lightning · Globe of invulnerability · Programmed illusion · Finger of death · Symbol · Teleport · Maze · Mind blank · Meteor swarm · Wish",
-              "At will · disguise self, invisibility",
-              "1/day · fly, lightning bolt",
-              "Cantrips · dancing lights, fire bolt, light, mage hand, prestidigitation",
-              "Level 1 (4 slots) · mage armor, magic missile, shield, silent image",
-              "Level 2 (3 slots) · arcane lock, cloud of daggers, darkvision, knock",
-              "Level 3 (3 slots) · counterspell, dispel magic, fireball",
-              "Level 4 (3 slots) · confusion, hallucinatory terrain, polymorph",
-              "Level 5 (3 slots) · Bigby's hand, geas, wall of force",
-              "Level 6 (2 slots) · chain lightning, globe of invulnerability, programmed illusion",
-              "Level 7 (2 slots) · finger of death, symbol, teleport",
-              "Level 8 (1 slots) · maze, mind blank",
-              "Level 9 (1 slots) · meteor swarm, wish"
-            ]
-          },
-          {
-            "title": "Lair actions reference",
-            "lines": ["Lair actions · within 30 feet", "Lair actions · within 120 feet"]
-          },
-          {
-            "title": "Regional effects reference",
-            "lines": [
-              "Regional effects · Antimagic field",
-              "Regional effects · Minor illusion · Invisible"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 310 · https://5e.tools/bestiary.html#halaster%20blackcloak_wdmm",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Dancing lights (spell) · https://5e.tools/spells.html#dancing%20lights_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Silent image (spell) · https://5e.tools/spells.html#silent%20image_phb",
-              "Arcane lock (spell) · https://5e.tools/spells.html#arcane%20lock_phb",
-              "Cloud of daggers (spell) · https://5e.tools/spells.html#cloud%20of%20daggers_phb",
-              "Darkvision (spell) · https://5e.tools/spells.html#darkvision_phb",
-              "Knock (spell) · https://5e.tools/spells.html#knock_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Confusion (spell) · https://5e.tools/spells.html#confusion_phb",
-              "Hallucinatory terrain (spell) · https://5e.tools/spells.html#hallucinatory%20terrain_phb",
-              "Polymorph (spell) · https://5e.tools/spells.html#polymorph_phb",
-              "Bigby's hand (spell) · https://5e.tools/spells.html#bigby's%20hand_phb",
-              "Geas (spell) · https://5e.tools/spells.html#geas_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Chain lightning (spell) · https://5e.tools/spells.html#chain%20lightning_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Programmed illusion (spell) · https://5e.tools/spells.html#programmed%20illusion_phb",
-              "Finger of death (spell) · https://5e.tools/spells.html#finger%20of%20death_phb",
-              "Symbol (spell) · https://5e.tools/spells.html#symbol_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Maze (spell) · https://5e.tools/spells.html#maze_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Meteor swarm (spell) · https://5e.tools/spells.html#meteor%20swarm_phb",
-              "Wish (spell) · https://5e.tools/spells.html#wish_phb",
-              "Robe of eyes (item) · https://5e.tools/items.html#robe%20of%20eyes_dmg",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Blast scepter (item) · https://5e.tools/items.html#blast%20scepter_wdmm",
-              "Thunderwave (spell) · https://5e.tools/spells.html#thunderwave_phb",
-              "Antimagic field (spell) · https://5e.tools/spells.html#antimagic%20field_phb",
-              "Minor illusion (spell) · https://5e.tools/spells.html#minor%20illusion_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#halaster%20blackcloak_wdmm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/4772/1/1000/1000/636764575275750736.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/4772/1/1000/1000/636764575275750736.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "halaster_blackcloak"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dungeon_of_the_mad_mage"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -25954,147 +25807,17 @@
       {
         "id": "printing-4fb19a344894392aafc11075",
         "label": "Ravenloft: The Horrors Within",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 154",
-              "Hit dice · 28d8 + 28",
-              "Challenge · 14",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 17",
-              "XP in lair · 13000",
-              "Strength · 10",
-              "Dexterity · 16",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · human, wizard",
-              "Alignment · chaotic evil",
-              "Initiative · +13",
-              "Lair profile · Hazlik"
-            ]
+        "source": "https://5e.tools/bestiary.html#hazlik_rhw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hazlik"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 14. Named abilities include Darklord Restoration, Legendary Resistance (3/Day, or 4/Day in Domain), Magic Resistance."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +10", "Wis +7", "Intelligence +10, Wisdom +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Arcane Burst · melee or ranged · +10 to hit · reach 5 ft. · range 150 ft. · 3d10 + 5 force"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +10, History +10, Perception +7"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal, Common, Draconic, Giant, Infernal, Undercommon"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Darklord Restoration · 1d10 · Hit Points",
-              "Legendary Resistance (3/Day, or 4/Day in Domain)",
-              "Magic Resistance · Advantage"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Arcane Burst · Melee or ranged attack · +10 to hit · 3d10 + 5 force damage · reach 5 ft. · range 150 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": [
-              "Wild Magic Surge · 1d4 · within 120 feet · Bloodied",
-              "1: Misty Movement · up to 30 feet",
-              "2: Eye Blight · Constitution save · DC 18 · end of its next turn · Blinded",
-              "3: Mind Flare · Intelligence save · DC 18 · 2d12 psychic damage · end of its next turn · Magic",
-              "4: Implode · Dexterity save · DC 18 · 3d6 force damage · within 5 feet"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Arcane Strike",
-              "Arcane Teleport · 2d10 force damage · up to 60 feet · within 10 feet"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 18 · Detect Magic · Detect Thoughts · Disguise Self · Invisibility · Light · Mage Armor · Mage Hand · Prestidigitation · Fly · Lightning Bolt · Cone of Cold · Mind Blank · Scrying · Teleport",
-              "At will · Detect Magic, Detect Thoughts, Disguise Self, Invisibility, Light, Mage Armor (included in AC), Mage Hand, Prestidigitation",
-              "2/day each · Fly, Lightning Bolt (level 5 version)",
-              "1/day each · Cone of Cold, Mind Blank (cast before combat), Scrying, Teleport",
-              "Protective Magic (3/Day) · Intelligence · Counterspell · Shield",
-              "3/day · Counterspell, Shield"
-            ]
-          },
-          {
-            "title": "Regional effects reference",
-            "lines": [
-              "Closing the Borders · DC 15 Dexterity save · 1d10 force damage · start of its next turn · Restrained",
-              "Frayed Magic",
-              "Magic Nightmares · Clairvoyance"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Ravenloft: The Horrors Within, p. 98 · https://5e.tools/bestiary.html#hazlik_rhw",
-              "Detect Magic (spell) · https://5e.tools/spells.html#detect%20magic_xphb",
-              "Detect Thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_xphb",
-              "Disguise Self (spell) · https://5e.tools/spells.html#disguise%20self_xphb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_xphb",
-              "Light (spell) · https://5e.tools/spells.html#light_xphb",
-              "Mage Armor (spell) · https://5e.tools/spells.html#mage%20armor_xphb",
-              "Mage Hand (spell) · https://5e.tools/spells.html#mage%20hand_xphb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_xphb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_xphb",
-              "Lightning Bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_xphb",
-              "Cone of Cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_xphb",
-              "Mind Blank (spell) · https://5e.tools/spells.html#mind%20blank_xphb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_xphb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_xphb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_xphb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_xphb",
-              "Hit Points (rule) · https://5e.tools/variantrules.html#hit%20points_xphb",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb",
-              "Bloodied (status) · https://5e.tools/conditionsdiseases.html#bloodied_xphb",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_xphb",
-              "Magic (action) · https://5e.tools/actions.html#magic_xphb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_xphb",
-              "Clairvoyance (spell) · https://5e.tools/spells.html#clairvoyance_xphb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ravenloft_the_horrors_within"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#hazlik_rhw"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -26938,93 +26661,17 @@
       {
         "id": "printing-63663b859535783b0b2c3d4a",
         "label": "Chains of Asmodeus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 136",
-              "Hit dice · 16d10 + 48",
-              "Challenge · 10",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 16",
-              "Strength · 21",
-              "Dexterity · 19",
-              "Constitution · 17",
-              "Intelligence · 10",
-              "Wisdom · 14",
-              "Charisma · 10",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#hellcat%20(bezekira)_coa",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hellcat_bezekira"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large fiend with challenge rating 10. Named abilities include Darkness Dweller, Devil's Sight, Claw."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +8", "Con +7", "Dexterity +8, Constitution +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claw · melee · +9 to hit · reach 5 ft. · 3d6 + 5 slashing · 2d6 fire",
-              "Bite · melee · +9 to hit · reach 5 ft. · 2d10 + 5 bludgeoning"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Acrobatics +8, Athletics +9, Perception +6, Stealth +12"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 30 ft., darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands Infernal, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "bludgeoning, piercing, slashing from nonmagical attacks that aren't silvered, damage from spells"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Darkness Dweller", "Devil's Sight"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claw · Melee attack · +9 to hit · 3d6 + 5 slashing damage · 2d6 fire damage · 8d6 fire damage · reach 5 ft.",
-              "Bite · Melee attack · +9 to hit · 2d10 + 5 bludgeoning damage · Escape DC 17 · reach 5 ft. · Grappled"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Hard to See"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Chains of Asmodeus, p. 244 · https://5e.tools/bestiary.html#hellcat%20(bezekira)_coa",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "chains_of_asmodeus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#hellcat%20(bezekira)_coa"
+        }
       },
       {
         "id": "printing-8f826694499b81bc9e43e682",
@@ -29321,123 +28968,18 @@
       {
         "id": "printing-339d126d26a88068a222b83f",
         "label": "Waterdeep: Dragon Heist",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 22",
-              "Hit points · 137",
-              "Hit dice · 25d8 + 25",
-              "Challenge · 16",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 60 ft.",
-              "Passive Perception · 15",
-              "Strength · 11",
-              "Dexterity · 24",
-              "Constitution · 13",
-              "Intelligence · 14",
-              "Wisdom · 21",
-              "Charisma · 14",
-              "Creature tags · human",
-              "Alignment · lawful good"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 16. Named abilities include Evasion, Magic Attacks, Unarmored Defense."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +5", "Dex +12", "Strength +5, Dexterity +12"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Dart · ranged · +12 to hit · range 20/60 ft. · 1d4 + 7 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5, Religion +7"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all spoken languages"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, frightened, poisoned, disease"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Evasion · Incapacitated", "Magic Attacks", "Unarmored Defense"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Unarmed Strike · Melee attack · +12 to hit · 1d10 + 7 · reach 5 ft. · DC 18 Strength save · DC 18 Dexterity save · DC 18 Constitution save · Prone · Stunned",
-              "Dart · Ranged attack · +12 to hit · 1d4 + 7 piercing damage · range 20/60 ft.",
-              "Quivering Palm (Recharge 6) · Melee attack · +12 to hit · DC 18 Constitution save · 10d10 necrotic damage · reach 5 ft. · 0 hit points",
-              "Wholeness of Body (Recharges after a Long Rest) · 60 hit points"
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Deflect Missile · 1d10 + 27", "Slow Fall"]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Quick Step",
-              "Unarmed Strike (Costs 2 Actions)",
-              "Invisibility (Costs 3 Actions) · Invisible"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Wisdom · DC 18 · +10 to hit · Guidance · Light · Sacred flame · Spare the dying · Detect evil and good · Healing word · Sanctuary · Shield of faith · Calm emotions · Prayer of healing · Silence · Protection from energy · Remove curse · Sending",
-              "Cantrips · guidance, light, sacred flame, spare the dying",
-              "Level 1 (4 slots) · detect evil and good, healing word, sanctuary, shield of faith",
-              "Level 2 (3 slots) · calm emotions, prayer of healing, silence",
-              "Level 3 (2 slots) · protection from energy, remove curse, sending"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dragon Heist, p. 204 · https://5e.tools/bestiary.html#hlam_wdh",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Spare the dying (spell) · https://5e.tools/spells.html#spare%20the%20dying_phb",
-              "Detect evil and good (spell) · https://5e.tools/spells.html#detect%20evil%20and%20good_phb",
-              "Healing word (spell) · https://5e.tools/spells.html#healing%20word_phb",
-              "Sanctuary (spell) · https://5e.tools/spells.html#sanctuary_phb",
-              "Shield of faith (spell) · https://5e.tools/spells.html#shield%20of%20faith_phb",
-              "Calm emotions (spell) · https://5e.tools/spells.html#calm%20emotions_phb",
-              "Prayer of healing (spell) · https://5e.tools/spells.html#prayer%20of%20healing_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Protection from energy (spell) · https://5e.tools/spells.html#protection%20from%20energy_phb",
-              "Remove curse (spell) · https://5e.tools/spells.html#remove%20curse_phb",
-              "Sending (spell) · https://5e.tools/spells.html#sending_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Stunned (condition) · https://5e.tools/conditionsdiseases.html#stunned_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#hlam_wdh",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/4461/15/1000/1000/636708517472096315.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/4461/15/1000/1000/636708517472096315.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hlam"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dragon_heist"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -30628,82 +30170,17 @@
       {
         "id": "printing-2379161addacacb201281fc1",
         "label": "Honor Among Thieves: Thieves' Gallery",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 120",
-              "Hit dice · 16d8 + 48",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 13",
-              "Strength · 19",
-              "Dexterity · 14",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 16",
-              "Charisma · 13",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#holga%20kilgore_hat-tg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "holga_kilgore"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 5. Named abilities include Reckless, Special Equipment, Unarmored Defense."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +7", "Con +6", "Strength +7, Constitution +6"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Darksteel Greataxe · melee · +7 to hit · reach 5 ft. · 1d12 + 4 slashing",
-              "Improvised Weapon · melee or ranged · +7 to hit · reach 5 ft. · range 20/60 ft. · 1d6 + 4 bludgeoning"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +7, Intimidation +4, Nature +3, Survival +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Halfling"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["lightning (granted by darksteel greataxe)"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reckless", "Special Equipment", "Unarmored Defense"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Darksteel Greataxe · Melee attack · +7 to hit · 1d12 + 4 slashing damage · reach 5 ft.",
-              "Improvised Weapon · Melee or ranged attack · +7 to hit · 1d6 + 4 bludgeoning damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Wrestle · DC 15 Strength save · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Honor Among Thieves: Thieves' Gallery · https://5e.tools/bestiary.html#holga%20kilgore_hat-tg"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "honor_among_thieves_thieves_gallery"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#holga%20kilgore_hat-tg"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -36935,15 +36412,18 @@
       {
         "id": "printing-68d0d31ca80b809f59e23a5f",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 5", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525044-interloper",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/585/1000/1000/638844714071790745.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/585/1000/1000/638844714071790745.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "interloper"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -40701,137 +40181,6 @@
       {
         "id": "printing-b3dabe70daa01bf7778364a9",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 350",
-              "Hit dice · 28d12 + 168",
-              "Challenge · 23",
-              "Size · Huge",
-              "Type · Fiend",
-              "Speed · 30 ft., climb 30 ft.",
-              "Passive Perception · 22",
-              "XP · 50000",
-              "Str · 24",
-              "Dex · 10",
-              "Con · 23",
-              "Int · 20",
-              "Wis · 20",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "The demon lord of oozes consumes living matter and turns it into more slime. Its many red eyes shift through a roiling body that can rise 20 feet above the ground."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +7", "Con +13", "Wis +12"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +12"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["All, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Cold, fire, lightning."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Acid, poison. Nonmagical bludgeoning, piercing, and slashing damage."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "Blinded, charmed, deafened, exhaustion, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Foul. Any creature other than an Ooze that starts its turn within 10 ft. of Juiblex must pass a DC 21 Constitution save or be poisoned until the start of its next turn.\nLegendary Resistance (3/day). When Juiblex fails a saving throw, it can spend a use to succeed instead.\nMagic Resistance. Juiblex has advantage on saves against spells and other magical effects.\nRegeneration. Juiblex regains 20 hit points at the start of its turn. Fire or radiant damage suppresses that recovery at the start of its next turn. It dies only if it starts a turn at 0 hit points and fails to regenerate.\nSpider Climb. Juiblex climbs difficult surfaces and can move upside down on ceilings without an ability check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three Acid Lash attacks.\nAcid Lash. Melee or ranged weapon attack, +14 to hit, reach 10 ft. or range 60/120 ft., one target. A hit deals 21 (4d6 + 7) acid damage. A creature killed by this attack is pulled inside Juiblex and its corpse dissolves after 1 minute.\nEject Slime (Recharge 5–6). One visible creature within 60 ft. must succeed on a DC 21 Dexterity save or take 55 (10d10) acid damage. If the target takes any of this damage, any metal armor it wears suffers a permanent cumulative −1 penalty to the AC it grants. Any metal weapon the target carries or wears suffers a permanent cumulative −1 penalty to its damage rolls. An item is destroyed when its penalty reaches −5. Mending can remove the penalty on an object."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "As an action, cast one listed spell using Wisdom (spell save DC 20) with no material components.\nAt will. Detect Magic.\n3/day each. Contagion, Gaseous Form."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "Juiblex has 3 legendary actions and regains spent uses when its turn starts. It can use one option immediately after another creature’s turn, paying the listed cost. It must be able to take actions and cannot do so before the end of its own first turn if surprised.\nAttack (1 action). Make one Acid Lash attack.\nCorrupting Touch (2 actions). Melee weapon attack, +14 to hit, reach 10 ft., one creature. A hit deals 21 (4d6 + 7) poison damage and coats the target in slime. The target is poisoned until the slime is removed by spending an action to scrape it off. While the slime remains, any non-Ooze creature within 10 ft. of the target is poisoned."
-            ]
-          },
-          {
-            "title": "Lair",
-            "lines": [
-              "Juiblex shares the Slime Pits of Shedaklah, a layer of the Abyss, with Zuggtmoy. In its lair, Juiblex is CR 24 (62,000 XP)."
-            ]
-          },
-          {
-            "title": "Lair actions",
-            "lines": [
-              "At initiative count 20, losing ties, use one option while in the lair and able to take actions. If surprised, Juiblex must finish its first turn first. It cannot use the same option in consecutive rounds.\nGreen Slime. A patch of the Green Slime hazard appears on a ceiling spot Juiblex chooses in the lair and disintegrates after 1 hour.\nSlippery Slime. Coat a visible square on the lair floor, up to 10 ft. on each side. A creature on the square when the slime appears, entering it for the first time on a turn, or ending its turn there must succeed on a DC 21 Dexterity save or fall prone and slide 10 ft. in a random direction (roll 1d8).\nSticky Slime. Coat a visible square on the lair floor, up to 10 ft. on each side. At the same three triggers, a creature must succeed on a DC 21 Strength save or be restrained while it remains in the area. It or another creature that can reach it can spend an action on a DC 21 Strength check, freeing it on a success.\nSlippery and Sticky Slime last for 1 hour or until burned away. Burning slime disappears after 1 round and deals 22 (4d10) fire damage to creatures starting their turns in it."
-            ]
-          },
-          {
-            "title": "Regional effects",
-            "lines": [
-              "Acidic Water. Small bodies of water within 1 mile turn acidic and corrode objects that touch them.\nCorrupted Nature. Within 6 miles, Wisdom (Medicine) and Wisdom (Survival) checks have disadvantage.\nSlime. Within 6 miles, surfaces are frequently coated with a slick film that sticks to whatever touches it.\nThe region can show one or more effects. They fade over 1d10 days after Juiblex dies."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 160."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 160 · https://5e.tools/bestiary.html#juiblex_mpmm",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Contagion (spell) · https://5e.tools/spells.html#contagion_phb",
-              "Gaseous form (spell) · https://5e.tools/spells.html#gaseous%20form_phb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Mending (spell) · https://5e.tools/spells.html#mending_phb",
-              "Zuggtmoy (creature) · https://5e.tools/bestiary.html#zuggtmoy_mpmm",
-              "Green slime (hazard) · https://5e.tools/trapshazards.html#green%20slime_dmg",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Medicine (skill) · https://5e.tools/skills.html#medicine_phb",
-              "Survival (skill) · https://5e.tools/skills.html#survival_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#juiblex_mpmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/471/1000/1000/637880557729579191.jpeg",
         "art": [
@@ -40839,141 +40188,21 @@
             "file": "/assets/library/worker-art/juiblex-ba3f1a140cc87a9b.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "juiblex"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-ffa97454db224f3bcbe5230f",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 350",
-              "Hit dice · 28d12 + 168",
-              "Challenge · 23",
-              "Size · Huge",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "Passive Perception · 22",
-              "XP · 50000",
-              "Str · 24",
-              "Dex · 10",
-              "Con · 23",
-              "Int · 20",
-              "Wis · 20",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "Eyes flicker in a heap of black and green ooze. Juiblex rules the Slime Pits of Shedaklah, where victims it consumes can become sentient oozes."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +7", "Con +13", "Wis +12"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +12"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Cold, fire, lightning."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison. Bludgeoning, piercing, and slashing from nonmagical sources."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "Blinded, charmed, deafened, exhaustion, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained, stunned, unconscious."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["All, telepathy 120 ft."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Foul. Any creature other than an ooze that starts its turn within 10 ft. of Juiblex must pass a DC 21 Constitution save or be poisoned until the start of that creature's next turn.\nLegendary Resistance (3/day). Juiblex can turn a failed saving throw into a success.\nMagic Resistance. Juiblex has advantage on saves against spells and other magical effects.\nMagic Weapons. Juiblex's weapon attacks are magical.\nRegeneration. Juiblex regains 20 hit points at the start of its turn. If Juiblex takes fire or radiant damage, it does not regenerate at the start of its next turn. It dies only if it starts its turn at 0 hit points and cannot regenerate.\nSpider Climb. Juiblex can climb difficult surfaces and hang from ceilings without an ability check."
-            ]
-          },
-          {
-            "title": "Innate Spellcasting",
-            "lines": [
-              "Juiblex uses Charisma (spell save DC 18, +10 to hit with spell attacks) and needs no material components.\nAt will. Acid Splash (17th level), Detect Magic.\n3/day each. Blight, Contagion, Gaseous Form."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three Acid Lash attacks.\nAcid Lash. Melee weapon attack, +14 to hit, reach 10 ft., one target. A hit deals 21 (4d6 + 7) acid damage. Juiblex draws in a creature this attack kills and destroys the corpse after 1 minute.\nEject Slime (Recharge 5–6). Pick one creature Juiblex can see within 60 ft. A failed DC 21 Dexterity save deals 55 (10d10) acid damage. If the target takes any of this damage, each metal armor piece it wears grants 1 less AC and each metal weapon it wears or carries takes a −1 penalty to damage rolls. These penalties are permanent and cumulative. An item is destroyed once its penalty reaches −5."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "Juiblex has 3 legendary actions and regains them at the start of its turn. Use only one option at a time, at the end of another creature's turn.\nAcid Splash (1 action). Cast Acid Splash.\nAttack (1 action). Make one Acid Lash attack.\nCorrupting Touch (2 actions). Melee weapon attack, +14 to hit, reach 10 ft., one creature. A hit deals 21 (4d6 + 7) poison damage and coats the target in slime. The target is poisoned. Other creatures besides oozes are poisoned while within 10 ft. of the target. Scraping off the slime takes an action and ends both effects."
-            ]
-          },
-          {
-            "title": "Lair actions",
-            "lines": [
-              "On initiative count 20, after creatures tied on that count have acted, Juiblex may choose one option. It cannot use the same option in consecutive rounds.\nRestraining slime. Coat a visible square of ground up to 10 ft. on each side. A creature there when the slime appears, entering it for the first time on a turn, or ending its turn there must pass a DC 21 Strength save or be restrained while in the area. The restrained creature or another creature within reach can spend an action to free it with a DC 21 Strength check.\nSlippery slime. Coat a visible square of ground up to 10 ft. on each side. A creature there when the slime appears, entering it for the first time on a turn, or ending its turn there must pass a DC 21 Dexterity save or fall prone and slide 10 ft. in a random direction determined by a d8.\nEither ground slime lasts 1 hour. Fire burns it away after 1 round. A creature starting its turn in burning slime takes 22 (4d10) fire damage.\nGreen Slime. A patch of Green Slime appears on a spot Juiblex chooses on the lair ceiling. It disintegrates after 1 hour."
-            ]
-          },
-          {
-            "title": "Regional effects",
-            "lines": [
-              "The region around Juiblex’s lair gains one or more of these effects.\nWithin 1 mile, small bodies of water become acidic and corrode objects that touch them. Within 6 miles, slick, sticky slime often coats surfaces.\nA humanoid that spends at least 1 hour within 1 mile makes a DC 18 Wisdom save. On a failure, roll on Madness of Juiblex. A success gives 24 hours of immunity to that regional effect.\nThe regional effects fade over 1d10 days after Juiblex dies."
-            ]
-          },
-          {
-            "title": "Madness of Juiblex",
-            "lines": [
-              "If a creature goes mad in the lair or in Juiblex's line of sight, roll d100. The flaw lasts until cured.\n01–20. The creature compulsively consumes everything it can.\n21–40. It refuses to give up anything it owns.\n41–60. It urges others to eat and drink past their usual limits.\n61–80. It tries to acquire as many possessions as possible.\n81–100. It judges its own worth entirely by what it consumes."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, pp. 150–151."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 151 · https://5e.tools/bestiary.html#juiblex_mtf",
-              "Acid splash (spell) · https://5e.tools/spells.html#acid%20splash_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Blight (spell) · https://5e.tools/spells.html#blight_phb",
-              "Contagion (spell) · https://5e.tools/spells.html#contagion_phb",
-              "Gaseous form (spell) · https://5e.tools/spells.html#gaseous%20form_phb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Zuggtmoy (creature) · https://5e.tools/bestiary.html#zuggtmoy_mtf",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Green slime (hazard) · https://5e.tools/trapshazards.html#green%20slime_dmg"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#juiblex_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/15/15/1000/1000/636369569953128416.png",
         "art": [
@@ -40981,7 +40210,17 @@
             "file": "/assets/library/worker-art/juiblex-ba3f1a140cc87a9b.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "juiblex"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -42613,80 +41852,17 @@
       {
         "id": "printing-678e46c4956606832c5a6327",
         "label": "Vecna: Eve of Ruin",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 112",
-              "Hit dice · 15d8 + 45",
-              "Challenge · 9",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 16",
-              "Dexterity · 12",
-              "Constitution · 17",
-              "Intelligence · 6",
-              "Wisdom · 11",
-              "Charisma · 6",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#kevetta%20dolindar_veor",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kevetta_dolindar"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium monstrosity with challenge rating 9. Named abilities include Psychic Leech, Thrives on Company, Harpoon Arm."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["coastal", "desert", "mountain", "underdark", "urban"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["bludgeoning, piercing, slashing while in dim light or darkness"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Psychic Leech · DC 15 Wisdom save · 3d6 psychic damage · within 5 feet",
-              "Thrives on Company · within 30 feet"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Harpoon Arm · Melee attack · +7 to hit · 4d8 + 3 piercing damage · Escape DC 15 · reach 60 ft. · Grappled",
-              "Sorrowful Embrace · DC 15 Wisdom save · 4d8 psychic damage · up to 30 feet · Half damage on a successful save · Grappled"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Lonely Sorrowsworn"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Vecna: Eve of Ruin, p. 34 · https://5e.tools/bestiary.html#kevetta%20dolindar_veor",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Lonely Sorrowsworn (creature) · https://5e.tools/bestiary.html#lonely%20sorrowsworn_mpmm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "vecna_eve_of_ruin"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#kevetta%20dolindar_veor"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -49780,80 +48956,18 @@
       {
         "id": "printing-de3aa34099901f1bb5021390",
         "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 60",
-              "Hit dice · 8d8 + 24",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft., climb 20 ft.",
-              "Passive Perception · 10",
-              "Strength · 18",
-              "Dexterity · 13",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Creature tags · lava child",
-              "Alignment · neutral"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 3. Named abilities include Metal Immunity, Bite, Claws."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite · melee · +6 to hit · reach 5 ft. · 2d6 + 4 piercing",
-              "Claws · melee · +7 to hit · reach 5 ft. · 1d6 + 4 slashing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +6, Survival +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Ignan"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["fire, bludgeoning, piercing, slashing from metal weapons"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Metal Immunity"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +6 to hit · 2d6 + 4 piercing damage · reach 5 ft.",
-              "Claws · Melee attack · +7 to hit · 1d6 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 313 · https://5e.tools/bestiary.html#lava%20child_wdmm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#lava%20child_wdmm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/4772/11/1000/1000/636764576973103179.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/4772/11/1000/1000/636764576973103179.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lava_child"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dungeon_of_the_mad_mage"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -57844,108 +56958,18 @@
       {
         "id": "printing-5f18bf609615dcbdd23c3eea",
         "label": "Critical Role: Call of the Netherdeep",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 142",
-              "Hit dice · 15d10 + 60",
-              "Challenge · 8",
-              "Size · Large",
-              "Type · Giant",
-              "Speed · walk 30 ft., swim 30 ft.",
-              "Passive Perception · 16",
-              "Strength · 20",
-              "Dexterity · 14",
-              "Constitution · 18",
-              "Intelligence · 14",
-              "Wisdom · 14",
-              "Charisma · 8",
-              "Creature tags · ogre",
-              "Alignment · lawful neutral"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large giant with challenge rating 8. Named abilities include Push, Special Equipment, Tactical Readiness."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +8", "Con +7", "Strength +8, Constitution +7"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["swim · (ruidium armor)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Heavy Greataxe · melee · +8 to hit · reach 10 ft. · 2d12 + 5 slashing",
-              "Hammer Toss · ranged · +8 to hit · range 20/60 ft. · 4d4 + 5 bludgeoning"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +8, Insight +5, Perception +5, Persuasion +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Giant"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["psychic (granted by ruidium armor)"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, frightened"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Push · DC 16 Strength save · up to 15 feet · Prone",
-              "Special Equipment · DC 20 Charisma save · Exhaustion",
-              "Tactical Readiness · within 30 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Heavy Greataxe · Melee attack · +8 to hit · 2d12 + 5 slashing damage · reach 10 ft.",
-              "Hammer Toss · Ranged attack · +8 to hit · 4d4 + 5 bludgeoning damage · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Rally (1/Day) · within 60 feet · 30 temporary hit points"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Battle Chatter Sample Quotes", "Rival Stat Blocks", "Useful Magic"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Critical Role: Call of the Netherdeep, p. 194 · https://5e.tools/bestiary.html#maggie%20keeneyes%20(tier%203)_crcotn",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Exhaustion (condition) · https://5e.tools/conditionsdiseases.html#exhaustion_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#maggie%20keeneyes%20(tier%203)_crcotn",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/24407/129/1000/1000/637828636876591646.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/24407/129/1000/1000/637828636876591646.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "maggie_keeneyes_tier_3"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "critical_role_call_of_the_netherdeep"
+          }
+        }
       }
     ],
     "groups": ["Giant"]
@@ -58479,113 +57503,17 @@
       {
         "id": "printing-d8f09028f172ac4ce7366360",
         "label": "Baldur's Gate: Descent Into Avernus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 195",
-              "Hit dice · 23d8 + 92",
-              "Challenge · 14",
-              "Size · Medium",
-              "Type · Fiend",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 19",
-              "Strength · 14",
-              "Dexterity · 18",
-              "Constitution · 18",
-              "Intelligence · 14",
-              "Wisdom · 18",
-              "Charisma · 20",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#mahadi%20the%20rakshasa_bgdia",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mahadi_the_rakshasa"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium fiend with challenge rating 14. Named abilities include Limited Magic Immunity, Magic Weapons, Claw."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +9", "Cha +10", "Wisdom +9, Charisma +10"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claw · melee · +7 to hit · reach 5 ft. · 2d6 + 2 slashing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +7, Deception +10, Insight +9, Perception +9"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all (can read only), Common, Infernal"]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["piercing from magic weapons wielded by good creatures"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["bludgeoning, piercing, slashing from nonmagical attacks"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Limited Magic Immunity", "Magic Weapons"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claw · Melee attack · +7 to hit · 2d6 + 2 slashing damage · reach 5 ft. · Remove curse",
-              "Summon Erinyes (1/Day) · 10 minutes · within 60 feet"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Charisma · DC 18 · +9 to hit · Detect thoughts · Disguise self · Mage hand · Minor illusion · Charm person · Detect magic · Dispel magic · Hellish rebuke · Invisibility · Major image · Speak with dead · Suggestion · Banishment · Demiplane · Dominate person · Fly · Forcecage · Geas · Plane shift · True seeing",
-              "At will · detect thoughts, disguise self, mage hand, minor illusion",
-              "3/day each · charm person, detect magic, dispel magic, hellish rebuke, invisibility, major image, speak with dead, suggestion",
-              "1/day each · banishment, demiplane, dominate person, fly, forcecage, geas, plane shift, true seeing"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Baldur's Gate: Descent Into Avernus, p. 127 · https://5e.tools/bestiary.html#mahadi%20the%20rakshasa_bgdia",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Minor illusion (spell) · https://5e.tools/spells.html#minor%20illusion_phb",
-              "Charm person (spell) · https://5e.tools/spells.html#charm%20person_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Hellish rebuke (spell) · https://5e.tools/spells.html#hellish%20rebuke_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Major image (spell) · https://5e.tools/spells.html#major%20image_phb",
-              "Speak with dead (spell) · https://5e.tools/spells.html#speak%20with%20dead_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Demiplane (spell) · https://5e.tools/spells.html#demiplane_phb",
-              "Dominate person (spell) · https://5e.tools/spells.html#dominate%20person_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Forcecage (spell) · https://5e.tools/spells.html#forcecage_phb",
-              "Geas (spell) · https://5e.tools/spells.html#geas_phb",
-              "Plane shift (spell) · https://5e.tools/spells.html#plane%20shift_phb",
-              "True seeing (spell) · https://5e.tools/spells.html#true%20seeing_phb",
-              "Remove curse (spell) · https://5e.tools/spells.html#remove%20curse_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "baldur_s_gate_descent_into_avernus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#mahadi%20the%20rakshasa_bgdia"
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -59169,122 +58097,17 @@
       {
         "id": "printing-a65b109959d55b77a08aefd3",
         "label": "Forgotten Realms: Adventures in Faerûn",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 214",
-              "Hit dice · 33d8 + 66",
-              "Challenge · 13",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 14",
-              "Intelligence · 23",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · human, wizard",
-              "Alignment · lawful evil",
-              "Initiative · +7"
-            ]
+        "source": "https://5e.tools/bestiary.html#manshoon_fraif",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "manshoon"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 13. Named abilities include Magic Resistance, Arcane Burst, Misty Step."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +11", "Wis +7", "Intelligence +11, Wisdom +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Arcane Burst · melee or ranged · +11 to hit · reach 5 ft. · range 120 ft. · 4d12 + 6 force"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +11, History +11, Insight +7"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Infernal, Undercommon"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance · Advantage"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Arcane Burst · Melee or ranged attack · +11 to hit · 4d12 + 6 force damage · reach 5 ft. · range 120 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 19 · Detect Magic · Detect Thoughts · Light · Lightning Bolt · Mage Armor · Mage Hand · Prestidigitation · Scrying · Sending · Wall of Force · Befuddlement · Clone · Finger of Death · Mind Blank · Simulacrum",
-              "At will · Detect Magic, Detect Thoughts, Light, Lightning Bolt (level 4 version), Mage Armor (included in AC), Mage Hand, Prestidigitation",
-              "2/day each · Scrying, Sending, Wall of Force",
-              "1/day each · Befuddlement, Clone, Finger of Death, Mind Blank (cast before combat), Simulacrum",
-              "Misty Step · Intelligence",
-              "At will · Misty Step",
-              "Protective Magic · Intelligence · Counterspell · Shield",
-              "At will · Counterspell, Shield"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Manshoon", "History", "Personality"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Forgotten Realms: Adventures in Faerûn, p. 265 · https://5e.tools/bestiary.html#manshoon_fraif",
-              "Detect Magic (spell) · https://5e.tools/spells.html#detect%20magic_xphb",
-              "Detect Thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_xphb",
-              "Light (spell) · https://5e.tools/spells.html#light_xphb",
-              "Lightning Bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_xphb",
-              "Mage Armor (spell) · https://5e.tools/spells.html#mage%20armor_xphb",
-              "Mage Hand (spell) · https://5e.tools/spells.html#mage%20hand_xphb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_xphb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_xphb",
-              "Sending (spell) · https://5e.tools/spells.html#sending_xphb",
-              "Wall of Force (spell) · https://5e.tools/spells.html#wall%20of%20force_xphb",
-              "Befuddlement (spell) · https://5e.tools/spells.html#befuddlement_xphb",
-              "Clone (spell) · https://5e.tools/spells.html#clone_xphb",
-              "Finger of Death (spell) · https://5e.tools/spells.html#finger%20of%20death_xphb",
-              "Mind Blank (spell) · https://5e.tools/spells.html#mind%20blank_xphb",
-              "Simulacrum (spell) · https://5e.tools/spells.html#simulacrum_xphb",
-              "Misty Step (spell) · https://5e.tools/spells.html#misty%20step_xphb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_xphb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_xphb",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "forgotten_realms_adventures_in_faer_n"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#manshoon_fraif"
+        }
       },
       {
         "id": "printing-81e67a9c84b6395374aa009a",
@@ -68666,121 +67489,18 @@
       {
         "id": "printing-9fc01ff3f94c76e9c501c454",
         "label": "Eberron: Rising from the Last War",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 170",
-              "Hit dice · 20d8 + 80",
-              "Challenge · 15",
-              "Size · Medium",
-              "Type · Fiend",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 18",
-              "Strength · 20",
-              "Dexterity · 16",
-              "Constitution · 18",
-              "Intelligence · 15",
-              "Wisdom · 17",
-              "Charisma · 20",
-              "Alignment · lawful evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium fiend with challenge rating 15. Named abilities include Limited Magic Immunity, Greatsword, Chromatic Orb."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +10",
-              "Con +9",
-              "Wis +8",
-              "Cha +10",
-              "Strength +10, Constitution +9, Wisdom +8, Charisma +10"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greatsword · melee · +10 to hit · reach 5 ft. · 2d6 + 5 slashing · 1d10 force"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +10, Insight +8, Perception +8, Persuasion +10"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Infernal"]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["piercing from magic weapons wielded by good creatures"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "bludgeoning, piercing, slashing from nonmagical attacks that aren't silvered"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Limited Magic Immunity"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Greatsword · Melee attack · +10 to hit · 2d6 + 5 slashing damage · 1d10 force damage · reach 5 ft.",
-              "Chromatic Orb · Ranged attack · +10 to hit · 3d8 · range 120 ft."
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Attack · Chromatic orb",
-              "Chromatic Resistance",
-              "Warlord's Command (Costs 2 Actions) · within 30 feet"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Charisma · DC 18 · +10 to hit · Chromatic orb · Detect thoughts · Disguise self · Banishing smite · Destructive wave · Fly · Mass suggestion · Staggering smite · Suggestion · True seeing",
-              "At will · chromatic orb (see \"Actions\" below), detect thoughts, disguise self",
-              "1/day each · banishing smite, destructive wave, fly, mass suggestion, staggering smite, suggestion, true seeing"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Eberron: Rising from the Last War, p. 301 · https://5e.tools/bestiary.html#mordakhesh_erlw",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Chromatic orb (spell) · https://5e.tools/spells.html#chromatic%20orb_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Banishing smite (spell) · https://5e.tools/spells.html#banishing%20smite_phb",
-              "Destructive wave (spell) · https://5e.tools/spells.html#destructive%20wave_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Mass suggestion (spell) · https://5e.tools/spells.html#mass%20suggestion_phb",
-              "Staggering smite (spell) · https://5e.tools/spells.html#staggering%20smite_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "True seeing (spell) · https://5e.tools/spells.html#true%20seeing_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#mordakhesh_erlw",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7725/907/1000/1000/637091658654081487.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7725/907/1000/1000/637091658654081487.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mordakhesh"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "eberron_rising_from_the_last_war"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -74290,48 +73010,16 @@
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 112",
-              "Hit dice · 15d8 + 45",
-              "Challenge · 5",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "XP · 1800",
-              "Str · 18",
-              "Dex · 15",
-              "Con · 16",
-              "Int · 16",
-              "Wis · 14",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "night_hag"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium fiend, neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Deception +7, Insight +6, Perception +6, Stealth +6 Damage Resistances cold, fire; bludgeoning, piercing, and slashing from nonmagical attacks not made with silvered weapons Condition Immunities charmed Senses darkvision 120 ft., passive Perception 16 Languages Abyssal, Common, Infernal, Primordial"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Innate Spellcasting. The hag’s innate spellcasting ability is Charisma (spell save DC 14, +6 to hit with spell attacks). She can innately cast the following spells, requiring no material components: At will: detect magic, magic missile 2/day each: plane shift (self only), ray of enfeeblement, sleep Magic Resistance. The hag has advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Claws (Hag Form Only). Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage. Change Shape. The hag magically polymorphs into a Small or Medium female humanoid, or back into her true form. Her statistics are the same in each form. Any equipment she is wearing or carrying isn’t transformed. She reverts to her true form if she dies. Etherealness. The hag magically enters the Ethereal Plane from the Material Plane, or vice versa. To do so, the hag must have a heartstone in her possession. Nightmare Haunting (1/Day). While on the Ethereal Plane, the hag magically touches a sleeping humanoid on the Material Plane. A protection from evil and good spell cast on the target prevents this contact, as does a magic circle. As long as the contact persists, the target has dreadful visions. If these visions last for at least 1 hour, the target gains no benefit from its rest, and its hit point maximum is reduced by 5 (1d10). If this effect reduces the target’s hit point maximum to 0, the target dies, and if the target was evil, its soul is trapped in the hag’s soul bag. The reduction to the target’s hit point maximum lasts until removed by the greater restoration spell or similar magic."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "srd-5-2-1",
@@ -80824,137 +79512,34 @@
       {
         "id": "printing-43c126165af7acdd6bd4a565",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 30",
-              "Hit dice · 4d8 + 12",
-              "Challenge · 1",
-              "Type · Humanoid",
-              "Speed · 35 ft.",
-              "XP · 200",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 16",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underground", "Psionic lairs", "Terminal Excrescence"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["An orc spellcaster in studded leather who channels magic at range."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Orc), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Perception +3. Darkvision 60 ft., passive Perception 13. Common and Orc."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Affinity. Choose cold, fire or lightning. The orc resists that damage type and uses it for Elemental Discharge and Power Burst.\nRelentless (once per turn). If brought to 0 HP but not killed outright or Incapacitated, the orc can attack an enemy before its HP drops, without an action. If that hit drops the enemy to 0 HP, the orc drops to 1 HP instead."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Elemental Discharge (cantrip). Melee or ranged spell attack +5, reach 5 ft. or range 120 ft. Hit for 9 (1d12 + 3) damage of the affinity type.\nPower Burst (2/day, 1st-level spell). A 15-ft. cone becomes difficult terrain on the ground. Each creature in it makes a DC 13 Dexterity save. Failure deals 10 (3d6) affinity damage and pushes the target 10 ft. away from the orc. Success halves the damage and prevents the push."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": ["Rush. Use Dash."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Where Evil Lives stat block for this creature. Check this publication for encounter-specific changes.",
-              "Artillery. Terminal Excrescence, Where Evil Lives."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485966-orc-conduit",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/555/1000/1000/638512254138725735.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/555/1000/1000/638512254138725735.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_conduit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-1402b6dd4119eaec39bcd97d",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 30",
-              "Hit dice · 4d8 + 12",
-              "Challenge · 1",
-              "Type · Humanoid",
-              "Speed · 35 ft.",
-              "XP · 200",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 16",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underground", "Psionic lairs", "Terminal Excrescence"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["An orc spellcaster in studded leather who channels magic at range."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Orc), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Perception +3. Darkvision 60 ft., passive Perception 13. Common and Orc."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Affinity. Choose cold, fire or lightning. The orc resists that damage type and uses it for Elemental Discharge and Power Burst.\nRelentless (once per turn). If brought to 0 HP but not killed outright or Incapacitated, the orc can attack an enemy before its HP drops, without an action. If that hit drops the enemy to 0 HP, the orc drops to 1 HP instead."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Elemental Discharge (cantrip). Melee or ranged spell attack +5, reach 5 ft. or range 120 ft. Hit for 9 (1d12 + 3) damage of the affinity type.\nPower Burst (2/day, 1st-level spell). A 15-ft. cone becomes difficult terrain on the ground. Each creature in it makes a DC 13 Dexterity save. Failure deals 10 (3d6) affinity damage and pushes the target 10 ft. away from the orc. Success halves the damage and prevents the push."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": ["Rush. Use Dash."]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Artillery. Terminal Excrescence, Where Evil Lives."]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485966-orc-conduit",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/555/1000/1000/638512254138725735.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/555/1000/1000/638512254138725735.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_conduit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],

@@ -33718,6 +33718,7 @@ export default createPublicationMonsters({
     },
     night_hag: {
       name: 'Night Hag',
+      reprintedIn: [refs.publications.srd_5_1],
       page: 178,
       alignment: 'neutral evil',
       languages: ['Abyssal', 'Common', 'Infernal', 'Primordial'],
@@ -37348,6 +37349,7 @@ export default createPublicationMonsters({
     },
     rakshasa: {
       name: 'Rakshasa',
+      reprintedIn: [refs.publications.srd_5_1],
       page: 257,
       alignment: 'lawful evil',
       languages: ['Common', 'Infernal'],
