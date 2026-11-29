@@ -12,6 +12,8 @@ export type LocationHierarchyMapPoint = {
   current: boolean
   /** A place the party has not met, which only the DM's map shows. */
   unmet?: true
+  /** A place the party knows of but has never been to. */
+  unvisited?: true
 }
 
 export type LocationHierarchyMapModel = {
@@ -68,6 +70,21 @@ export function buildLocationExplorationMap(
         current: false,
       })),
     ],
+  }
+}
+
+/** The map with each place the party knows but has never visited marked as such. */
+export function markUnvisitedPlaces(
+  map: LocationHierarchyMapModel,
+  visited: ReadonlySet<string>,
+): LocationHierarchyMapModel {
+  return {
+    ...map,
+    points: map.points.map((point) =>
+      point.connection || point.unmet || visited.has(point.slug)
+        ? point
+        : { ...point, unvisited: true as const },
+    ),
   }
 }
 

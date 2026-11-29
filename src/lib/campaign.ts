@@ -557,6 +557,20 @@ export function campaignEvents(): readonly EntityOf<'event'>[] {
   return campaignModel.chronology.events
 }
 
+/**
+ * The places the party has actually been: where a played event happened, and every place that
+ * contains it. A place they only heard of is known but not visited.
+ */
+export function visitedLocationSlugs(): ReadonlySet<string> {
+  const visited = new Set<string>()
+  for (const { data } of campaignEvents()) {
+    for (let place = eventLocation(data); place; place = locationParent(place)) {
+      visited.add(place.slug)
+    }
+  }
+  return visited
+}
+
 export function sortedEvents(): readonly EntityOf<'event'>[] {
   return campaignModel.chronology.sortedEvents
 }

@@ -7,6 +7,7 @@ import {
   locationConnections,
   locationParent,
   locations,
+  visitedLocationSlugs,
 } from '#/lib/campaign'
 import {
   buildLocationHierarchyMap,
@@ -14,6 +15,7 @@ import {
   coordinatesWithinMapInset,
   LOCATION_MAP_MIN_POINT_SEPARATION_RATIO,
   normalizedMapCoordinateDistance,
+  markUnvisitedPlaces,
   placeDraggedPoint,
 } from '#/lib/location-hierarchy-map'
 
@@ -218,5 +220,23 @@ describe('placeDraggedPoint', () => {
   it('names the place a drop would overlap', () => {
     const result = placeDraggedPoint([0.5, 0.5], map, [{ name: 'Badesh', at: [800, 520] }])
     expect(result.blockedBy).toBe('Badesh')
+  })
+})
+
+describe('visited places', () => {
+  it('counts where the party has been, and the places containing it', () => {
+    const visited = visitedLocationSlugs()
+    expect(visited.has(locations.fajanet.slug)).toBe(true)
+    expect(visited.has(locations.ethium.slug)).toBe(true)
+    expect(visited.has(locations.continent_of_the_dead.slug)).toBe(false)
+  })
+
+  it('marks places the party only knows of as not visited yet', () => {
+    const world = buildLocationHierarchyMap(locations.world, locationChildren(locations.world.slug))
+    const marked = markUnvisitedPlaces(world, visitedLocationSlugs())
+    const dead = marked.points.find((point) => point.slug === locations.continent_of_the_dead.slug)
+    const ethium = marked.points.find((point) => point.slug === locations.ethium.slug)
+    expect(dead?.unvisited).toBe(true)
+    expect(ethium?.unvisited).toBeUndefined()
   })
 })

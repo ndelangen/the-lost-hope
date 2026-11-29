@@ -90,17 +90,23 @@ export function LocationMapPlot({
                   className={cn(
                     'bg-background text-primary flex size-9 items-center justify-center rounded-full border-2 shadow-md transition-transform group-hover:scale-110',
                     point.current ? 'border-sky-500 ring-4 ring-sky-500/30' : 'border-primary/70',
+                    point.unvisited && 'border-dashed opacity-80',
                     point.connection?.type === 'portal' &&
                       'border-violet-500 ring-2 ring-violet-500/30',
                   )}
                   title={
-                    point.current ? `${point.name} — You are here` : locationMapPointLabel(point)
+                    point.current
+                      ? `${point.name} — You are here`
+                      : point.unvisited
+                        ? `${locationMapPointLabel(point)} — not visited yet`
+                        : locationMapPointLabel(point)
                   }
                 >
                   <LocationIcon icon={point.icon} className="size-4" />
                   <span className="sr-only">
                     {locationMapPointLabel(point)}
                     {point.current ? ' — You are here' : ''}
+                    {point.unvisited ? ', not visited yet' : ''}
                   </span>
                 </span>
               )}
