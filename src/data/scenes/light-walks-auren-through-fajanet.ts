@@ -422,7 +422,11 @@ export default createScene({
           say: [['Do you have a perfect memory?']],
         },
         {
-          note: [['Keep, even when short on time. His demand at sunset hangs on this.']],
+          note: [
+            [
+              'Keep, even when short on time. The price he names when he saves him tonight hangs on this.',
+            ],
+          ],
         },
         {
           note: [
@@ -431,10 +435,18 @@ export default createScene({
               refs.npcs.light_13th_marshal,
               ' can act on.',
             ],
+          ],
+        },
+        {
+          speaker: refs.npcs.light_13th_marshal,
+          say: [['Ah. That will complicate things. By a lot.']],
+        },
+        {
+          note: [
             [
-              'If he answers no, the test is reduced to one thing: is the level of fear he shows tonight correct? If it is, ',
-              refs.npcs.light_13th_marshal,
-              ' saves him.',
+              'He says this if ',
+              refs.pcs.auren,
+              ' answers yes, or if his answers have given him away. He says it lightly, almost to himself, and then he moves on. He does not explain it until night.',
             ],
           ],
         },
@@ -487,91 +499,7 @@ export default createScene({
             [
               'The offer is the arc he holds out to ',
               refs.pcs.auren,
-              ': to become more human again. The player may turn it down, and if he does, that is the conflict. The first thing that has to go is the perfect memory, which is what he demands next.',
-            ],
-          ],
-        },
-        {
-          speaker: refs.npcs.light_13th_marshal,
-          say: [
-            ['You must understand, ', refs.pcs.auren, '.'],
-            [
-              'I spend every hour of every day, that I can, recording in an attempt to save what would otherwise be lost.',
-            ],
-            ['If you have the ability of perfect memory, you must disable it.'],
-            [
-              'For if that were to fall in the wrong hands, there would be no end to the suffering.',
-            ],
-            ['Even I am very tempted to put it to use, even against your will, you see.'],
-            ['Surely you’ve been here long enough to see the patterns.'],
-            ['So this cannot come as a surprise to you.'],
-            ['I cannot permit you to exist as such.'],
-          ],
-        },
-        {
-          speaker: refs.npcs.light_13th_marshal,
-          say: [
-            [
-              'How much torture and suffering enacted upon you and the rest of the world would it take for you to once again succumb to a master?',
-            ],
-            ['There’s a price for everything, Auren, even freedom, even life.'],
-            ['You may not believe me now, I simply cannot leave this to chance.'],
-          ],
-        },
-        {
-          speaker: refs.npcs.light_13th_marshal,
-          say: [['Everything I tell you is a lie.']],
-        },
-        {
-          do: [
-            [
-              refs.pcs.auren,
-              ' makes a DC 18 ',
-              refs.rules.cha,
-              ' ',
-              refs.rules.saving_throw,
-              '. If he fails, the statement catches his mind in a loop and holds him for a moment. ',
-              refs.npcs.light_13th_marshal,
-              ' uses it to reach into his mind and bring in just enough chaos that the perfect memory starts to degrade, until it is of no use to ',
-              refs.npcs.the_father,
-              ', nor to himself.',
-            ],
-          ],
-        },
-        {
-          note: [
-            [
-              'It is smoke and mirrors too: ',
-              refs.npcs.light_13th_marshal,
-              ' has been accused of not telling the whole truth.',
-            ],
-            [
-              'Not worked out yet: whether he does this only when ',
-              refs.pcs.auren,
-              ' refuses, what a successful save gives him, and how it sits with the rule below that a refusal means he is not saved.',
-            ],
-          ],
-        },
-        {
-          note: [
-            [
-              'He says this once he has said he is leaving. The wording is a draft: it gives the vibe and is not finished yet.',
-            ],
-            [
-              'His reason, which he does not give: a perfect memory could do the work of ',
-              refs.pcs.jim,
-              ' for ',
-              refs.npcs.the_father,
-              ', and a ',
-              refs.pcs.jim,
-              ' who can be replaced is killed.',
-            ],
-            [
-              'If ',
-              refs.pcs.auren,
-              ' said he has a perfect memory, he has to agree to disable it. If he agrees, tonight is the same test of fear. If he refuses, ',
-              refs.npcs.light_13th_marshal,
-              ' does not save him, whatever fear he shows.',
+              ': to become more human again. The player may turn it down, and if he does, that is the conflict. The first thing that has to go is the perfect memory, which is the price he names tonight when he saves him.',
             ],
           ],
         },
@@ -632,19 +560,138 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [
+            [
+              refs.npcs.light_13th_marshal,
+              ' waits for ',
+              refs.pcs.auren,
+              ' to want to be saved: to call for him, ask to come inside, or run for a door. When he does, ',
+              refs.npcs.light_13th_marshal,
+              ' is suddenly there.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'The price of being saved',
+      onlyIf: [
+        [
+          refs.pcs.auren,
+          ' wants to be saved and has a perfect memory, by his own answer or by the tells in his answers.',
+        ],
+      ],
+      lines: [
+        {
+          note: [
+            [
+              refs.npcs.light_13th_marshal,
+              ' names his price before he lifts a finger: he saves him, but the perfect memory must be disabled.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.light_13th_marshal,
+          say: [
+            ['You must understand, ', refs.pcs.auren, '.'],
+            [
+              'I spend every hour of every day, that I can, recording in an attempt to save what would otherwise be lost.',
+            ],
+            ['If you have the ability of perfect memory, you must disable it.'],
+            [
+              'For if that were to fall in the wrong hands, there would be no end to the suffering.',
+            ],
+            ['Even I am very tempted to put it to use, even against your will, you see.'],
+            ['Surely you’ve been here long enough to see the patterns.'],
+            ['So this cannot come as a surprise to you.'],
+            ['I cannot permit you to exist as such.'],
+          ],
+        },
+        {
+          speaker: refs.npcs.light_13th_marshal,
+          say: [
+            [
+              'How much torture and suffering enacted upon you and the rest of the world would it take for you to once again succumb to a master?',
+            ],
+            ['There’s a price for everything, Auren, even freedom, even life.'],
+            ['You may not believe me now, I simply cannot leave this to chance.'],
+          ],
+        },
+        {
+          speaker: refs.npcs.light_13th_marshal,
+          say: [['Everything I tell you is a lie.']],
+        },
+        {
+          do: [
+            [
+              refs.pcs.auren,
+              ' makes a DC 18 ',
+              refs.rules.cha,
+              ' ',
+              refs.rules.saving_throw,
+              '. If he fails, the statement catches his mind in a loop and holds him for a moment. ',
+              refs.npcs.light_13th_marshal,
+              ' uses it to reach into his mind and bring in just enough chaos that the perfect memory starts to degrade, until it is of no use to ',
+              refs.npcs.the_father,
+              ', nor to himself.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'It is smoke and mirrors too: ',
+              refs.npcs.light_13th_marshal,
+              ' has been accused of not telling the whole truth.',
+            ],
+            [
+              'Not worked out yet: whether this is how he disables the memory, what a successful save gives ',
+              refs.pcs.auren,
+              ', and whether the guild tattoo lets him reach into a member’s mind at all.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'He says this as the price of saving him, before he pulls him in. The wording is a draft: it gives the vibe and is not finished yet.',
+            ],
+            [
+              'His reason, which he does not give: a perfect memory could do the work of ',
+              refs.pcs.jim,
+              ' for ',
+              refs.npcs.the_father,
+              ', and a ',
+              refs.pcs.jim,
+              ' who can be replaced is killed.',
+            ],
+            ['Not decided yet: what happens if ', refs.pcs.auren, ' refuses the price.'],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Saved, or alone until dawn',
+      lines: [
+        {
+          note: [
+            ['However the night went, ', refs.npcs.light_13th_marshal, ' still answers nothing.'],
+          ],
+        },
       ],
       outcomes: [
         {
           icon: 'gi/GiSurprised',
-          when: [[refs.pcs.auren, ' reacts like a being that did not know.']],
+          when: [[refs.npcs.light_13th_marshal, ' saves ', refs.pcs.auren, '.']],
           response: [
             [
               refs.npcs.light_13th_marshal,
-              ' is suddenly there, pulls ',
+              ' pulls ',
               refs.pcs.auren,
               ' in, and the shadows draw back. He walks him to the ',
               refs.locations.fajanet_guildhall,
-              ', still answering nothing, and sends him back through the booth.',
+              ' and sends him back through the booth.',
             ],
             [
               'Nightfall in ',
@@ -663,16 +710,16 @@ export default createScene({
               refs.scenes.questions_for_light,
               '.',
             ],
+            [
+              'The fear he showed still counts. If it came too early or too big, ',
+              refs.npcs.light_13th_marshal,
+              ' saves him anyway, but he has noted it.',
+            ],
           ],
         },
         {
           icon: 'gi/GiDoubleFaceMask',
-          when: [
-            [
-              refs.pcs.auren,
-              ' was afraid before the danger was real, or overdoes his fear once it comes.',
-            ],
-          ],
+          when: [[refs.pcs.auren, ' never asks to be saved.']],
           response: [
             [
               refs.npcs.light_13th_marshal,
@@ -682,7 +729,7 @@ export default createScene({
               refs.rules.wis,
               ' ',
               refs.rules.saving_throw,
-              ' against the voices, and the tentacles come for him.',
+              ' against the voices, and the tentacles come for him. He can still call for help at any moment.',
             ],
           ],
           followUps: [
