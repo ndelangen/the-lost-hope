@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { Resvg } from '@resvg/resvg-js'
 import {
@@ -457,6 +458,14 @@ async function generate(): Promise<void> {
     }),
   )
   const lockedPath = (path: string) => relative(ROOT, path)
+  // Deploys reuse cards from earlier ones, so a change to how cards are drawn must rename them.
+  const rendererSource = Buffer.concat(
+    await Promise.all(
+      [fileURLToPath(import.meta.url), join(ROOT, 'scripts/social-image-assets.ts')].map((file) =>
+        readFile(file),
+      ),
+    ),
+  )
 
   const paths: Record<string, string> = {}
   const fileNames = new Map<string, string>()
@@ -469,6 +478,7 @@ async function generate(): Promise<void> {
       .update(JSON.stringify(page))
       .update(SOCIAL_PREVIEW_VERSION)
       .update(RENDERER_VERSIONS)
+      .update(rendererSource)
       .update(fontBytes[0])
       .update(fontBytes[1])
       .update(fontBytes[2])

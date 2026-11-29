@@ -117,7 +117,7 @@ if (problems.length > 0) {
   process.exit(1)
 }
 const scope =
-  lockAtBase && derivedAtBase
+  lockAtBase || derivedAtBase
     ? `checked ${lockToCheck.length} originals and ${derivedToCheck.length} resized sets changed since ${base}`
     : 'checked all'
 console.log(
