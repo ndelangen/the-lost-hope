@@ -5,8 +5,8 @@ export default createLocation({
   name: 'Holy Site (mountains)',
   icon: 'gi/GiByzantinTemple',
   type: 'landmark',
-  parent: refs.locations.world,
-  at: [445, 410],
+  parent: refs.locations.reve,
+  at: [546, 210],
   notes: [
     [
       'The holy site represents the domain of ',

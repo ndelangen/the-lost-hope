@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'fa/FaMap',
   type: 'realm',
   parent: refs.locations.world,
-  at: [925, 90],
+  at: [1843, 1188],
   notes: [['The continent where the party began its adventures.']],
 })

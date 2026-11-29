@@ -5,7 +5,7 @@ export default createLocation({
   name: 'ShadowPeak',
   icon: 'gi/GiVillage',
   type: 'settlement',
-  parent: refs.locations.world,
-  at: [765, 610],
+  parent: refs.locations.ethium,
+  at: [236, 560],
   notes: [['A town ruled by ', refs.npcs.lord_malachar, '. Its residents fear their lord.']],
 })

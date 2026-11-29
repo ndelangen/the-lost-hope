@@ -5,8 +5,8 @@ export default createLocation({
   name: 'Sea of Unknown',
   icon: 'gi/GiWaves',
   type: 'region',
-  parent: refs.locations.world,
-  at: [925, 250],
+  parent: refs.locations.ethium,
+  at: [420, 245],
   notes: [
     ['A sea separating ', refs.locations.verdant_haven, ' from ', refs.locations.fairhaven, '.'],
   ],

@@ -5,8 +5,8 @@ export default createLocation({
   name: 'Forest Near Badesh',
   icon: 'gi/GiForest',
   type: 'wilderness',
-  parent: refs.locations.world,
-  at: [285, 250],
+  parent: refs.locations.reve,
+  at: [578, 455],
   notes: [
     [
       'A forest between the ',

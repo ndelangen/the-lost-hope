@@ -5,6 +5,6 @@ export default createLocation({
   name: 'The Patient Heron',
   type: 'route',
   parent: refs.locations.world,
-  at: [765, 250],
+  at: [1229, 1761],
   notes: [['A trading ship under ', refs.npcs.the_merchant_skipper, '.']],
 })

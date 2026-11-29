@@ -5,8 +5,8 @@ export default createLocation({
   name: 'Verdant Haven',
   icon: 'gi/GiHidden',
   type: 'settlement',
-  parent: refs.locations.world,
-  at: [445, 610],
+  parent: refs.locations.ethium,
+  at: [315, 438],
   notes: [
     [
       'A settlement reached from ',

@@ -7,7 +7,7 @@ export default createLocation({
   icon: 'gi/GiIsland',
   type: 'region',
   parent: refs.locations.world,
-  at: [765, 90],
+  at: [492, 451],
   map: {
     url: '/assets/maps/three-sky-kingdoms.jpg',
     width: 1536,

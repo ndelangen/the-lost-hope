@@ -720,6 +720,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/nimbus-harbour-ferry-quay.png',
   },
   {
+    id: 'location-map-world',
+    role: 'map',
+    logicalSource: '/assets/maps/world.jpg',
+    repositoryPath: 'assets/images/maps/world.png',
+  },
+  {
     id: 'location-map-three-sky-kingdoms',
     role: 'map',
     logicalSource: '/assets/maps/three-sky-kingdoms.jpg',
