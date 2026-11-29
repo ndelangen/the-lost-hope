@@ -416,6 +416,7 @@ export default createPublicationMonsters({
     bodak: {
       name: 'Bodak',
       alignment: 'chaotic evil',
+      languages: ['Abyssal', 'the languages it knew in life'],
       habitats: ['Underdark', 'swamps and settlements'],
       appearance: [['A gaunt undead humanoid with sunken eyes and a long, hollow mouth.']],
       tableNotes: [["Rules source: Volo's Guide to Monsters, p. 127."]],
@@ -1469,6 +1470,7 @@ export default createPublicationMonsters({
       name: 'Fathomer',
       tags: ['human'],
       alignment: 'neutral evil',
+      languages: ['Aquan', 'Common'],
       habitats: ['Water cult strongholds such as Rivergard Keep'],
       appearance: [
         [
@@ -6255,6 +6257,7 @@ export default createPublicationMonsters({
       name: 'Storm Giant Quintessent',
       tags: ['storm giant'],
       alignment: 'chaotic good',
+      languages: ['Common', 'Giant'],
       habitats: [
         'Mountains',
         'coasts',

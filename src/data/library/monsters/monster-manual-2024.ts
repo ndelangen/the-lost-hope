@@ -2753,6 +2753,7 @@ export default createPublicationMonsters({
       name: 'Animated Broom',
       page: 16,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['urban'],
       tableNotes: [
         ['Movement notes: Can hover'],
@@ -2817,6 +2818,7 @@ export default createPublicationMonsters({
       name: 'Ankheg',
       page: 18,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Forests and grasslands'],
       stats: {
         size: 'large',
@@ -3824,6 +3826,7 @@ export default createPublicationMonsters({
       name: 'Axe Beak',
       page: 24,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Arctic', 'grassland', 'hill'],
       stats: {
         size: 'large',
@@ -4877,6 +4880,7 @@ export default createPublicationMonsters({
       name: 'Basilisk',
       page: 32,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Mountains and the Underdark'],
       appearance: [
         [
@@ -7032,6 +7036,7 @@ export default createPublicationMonsters({
       name: 'Bulette Pup',
       page: 63,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Grassland', 'hill', 'mountain'],
       appearance: [
         ['A young land shark with an armoured back and a wide mouth bursts out of the ground.'],
@@ -7382,6 +7387,7 @@ export default createPublicationMonsters({
       name: 'Carrion Crawler',
       page: 66,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark', 'Urban'],
       stats: {
         size: 'large',
@@ -8446,6 +8452,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 75,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Grasslands'],
       appearance: [['A bird that looks like an irate rooster crossed with a starving reptile.']],
       lore: [
@@ -8514,6 +8521,7 @@ export default createPublicationMonsters({
       name: 'Cockatrice Regent',
       page: 75,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Grassland'],
       appearance: [
         [
@@ -9744,6 +9752,7 @@ export default createPublicationMonsters({
       name: 'Darkmantle',
       page: 90,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark'],
       tableNotes: [
         [
@@ -10810,6 +10819,7 @@ export default createPublicationMonsters({
       name: 'Demilich',
       page: 96,
       alignment: 'neutral evil',
+      languages: [],
       habitats: ['any'],
       tableNotes: [
         ['Movement notes: Can hover'],
@@ -13227,6 +13237,7 @@ export default createPublicationMonsters({
       name: 'Ettercap',
       page: 115,
       alignment: 'neutral evil',
+      languages: [],
       habitats: ['Forest'],
       appearance: [
         [
@@ -14137,6 +14148,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 353,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Desert', 'forest', 'grassland'],
       stats: {
         size: 'tiny',
@@ -14469,6 +14481,7 @@ export default createPublicationMonsters({
       name: 'Gas Spore Fungus',
       page: 125,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark'],
       tableNotes: [['Movement notes: Can hover'], ['fly · (hover)']],
       appearance: [
@@ -16603,6 +16616,7 @@ export default createPublicationMonsters({
       name: 'Gibbering Mouther',
       page: 133,
       alignment: 'chaotic neutral',
+      languages: [],
       habitats: ['Underdark'],
       appearance: [
         [
@@ -18131,6 +18145,7 @@ export default createPublicationMonsters({
       name: 'Gorgon',
       page: 148,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Forests', 'grasslands', 'and hills'],
       stats: {
         size: 'large',
@@ -18470,6 +18485,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 151,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark'],
       appearance: [['A grey slime that blends into stone surfaces.']],
       lore: [
@@ -19091,6 +19107,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 158,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Forest', 'Underdark'],
       appearance: [
         [
@@ -19176,6 +19193,7 @@ export default createPublicationMonsters({
       name: 'Grick Ancient',
       page: 158,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Forest', 'Underdark'],
       appearance: [
         ['A huge worm-like predator with a beak and a mass of tentacles, bursting from cover.'],
@@ -19272,6 +19290,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 159,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Arctic', 'Coastal', 'Grassland', 'Hill', 'Mountain'],
       appearance: [
         [
@@ -19339,6 +19358,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 160,
       alignment: 'neutral evil',
+      languages: [],
       habitats: ['Underdark'],
       appearance: [
         [
@@ -20314,6 +20334,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 169,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Grassland', 'Hill', 'Mountain'],
       appearance: [
         ['A creature that is part hunting bird and part horse, flying overhead and keen to hunt.'],
@@ -20816,6 +20837,7 @@ export default createPublicationMonsters({
       name: 'Hydra',
       page: 175,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Coasts and swamps'],
       appearance: [
         [
@@ -26816,6 +26838,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 230,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark'],
       appearance: [['A yellowish blob that slides under doors and through narrow cracks.']],
       lore: [
@@ -27399,6 +27422,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 234,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['forest'],
       tableNotes: [
         [
@@ -27923,6 +27947,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 239,
       alignment: 'unaligned',
+      languages: [],
       habitats: [
         'Desert',
         'Forest',
@@ -28034,6 +28059,7 @@ export default createPublicationMonsters({
       name: 'Piercer',
       page: 240,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark'],
       stats: {
         size: 'medium',
@@ -29252,6 +29278,7 @@ export default createPublicationMonsters({
       name: 'Psychic Gray Ooze',
       page: 151,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Underdark'],
       stats: {
         size: 'medium',
@@ -30364,6 +30391,7 @@ export default createPublicationMonsters({
       name: 'Roc',
       page: 261,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Arctic', 'Coastal', 'Desert', 'Hill', 'Mountain'],
       appearance: [
         [
@@ -30572,6 +30600,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 263,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['underdark'],
       tableNotes: [
         [
@@ -31810,6 +31839,7 @@ export default createPublicationMonsters({
       ],
       page: 272,
       alignment: 'chaotic evil',
+      languages: [],
       habitats: ['Planar (Shadowfell)', 'Underdark', 'Urban'],
       tableNotes: [['Draining Swipe leaves the duration of the Strength reduction unspecified.']],
       appearance: [
@@ -35205,6 +35235,7 @@ export default createPublicationMonsters({
       tags: ['titan'],
       page: 305,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['urban'],
       appearance: [
         [
@@ -37210,6 +37241,7 @@ export default createPublicationMonsters({
       name: 'Violet Fungus Necrohulk',
       page: 126,
       alignment: 'neutral evil',
+      languages: [],
       habitats: ['Underdark'],
       appearance: [
         [
@@ -37548,6 +37580,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 282,
       alignment: 'lawful evil',
+      languages: [],
       habitats: ['Shadowfell', 'Underdark', 'Urban'],
       appearance: [
         [
@@ -38752,6 +38785,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.srd_5_2_1],
       page: 337,
       alignment: 'unaligned',
+      languages: [],
       habitats: ['Hills and mountains'],
       appearance: [
         [

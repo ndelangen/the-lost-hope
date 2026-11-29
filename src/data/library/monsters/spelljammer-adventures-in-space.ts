@@ -2309,6 +2309,7 @@ export default createPublicationMonsters({
       name: 'B’rohg',
       page: 16,
       alignment: 'any alignment',
+      languages: [],
       stats: {
         size: 'huge',
         type: 'giant',

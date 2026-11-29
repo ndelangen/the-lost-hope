@@ -11,6 +11,7 @@ export default createPublicationMonsters({
       name: 'Amalgamation',
       page: 206,
       alignment: 'chaotic evil',
+      languages: ['all', 'telepathy 1 mile'],
       tableNotes: [
         [
           'Delerium contamination: Printed source. Appendix C, pp. 222–223.\nAdd contamination levels from each exposure. A contaminated character rolls 1d20 at the end of each long rest and gains one level on a 1.\nSymptoms are cumulative. Level 1 has no symptom. Level 2 halves healing from Hit Dice. Level 3 prevents HP recovery from a long rest. Level 4 halves damage the creature deals with weapon attacks and spells. Level 5 makes it Incapacitated. Level 6 triggers Monstrous Transformation.\nAfter a character gains a level, roll 1d6. On a result at or below the current level, the GM chooses a new mutation or rolls on the printed mutations table. Replace or reroll duplicate mutations.\nContamination does not wear off. Purge Contamination can remove levels and causes Exhaustion. Heal removes all contamination and mutations. Each level removed also removes one random mutation. At level 0, all symptoms and mutations end.\nA contaminated humanoid rises as a Haze Husk 24 hours after death. It rises as a Haze Wight if it had at least six class levels or Hit Dice. Raising a creature from the dead reduces its contamination by one level.\nMonstrous Transformation. At level 6 or higher, the creature transforms after one round. Replace its statistics, hit points, and Hit Dice with those of a monster the GM chooses. Contamination resets to 0, and the GM controls the transformed creature.\nWish or similar magic can restore one transformed creature, clearing its madness and contamination. Using Wish this way gives the caster a 33 percent chance of losing the ability to cast it again.',
@@ -1223,6 +1224,7 @@ export default createPublicationMonsters({
       name: 'Crimson Countess',
       page: 208,
       alignment: 'chaotic evil',
+      languages: ['Abyssal'],
       stats: {
         size: 'medium',
         type: 'monstrosity',
@@ -2451,6 +2453,7 @@ export default createPublicationMonsters({
       name: 'Gutbuster Haze Hulk',
       page: 201,
       alignment: 'unaligned',
+      languages: ['Common'],
       tableNotes: [
         [
           'Base stat block: Haze Hulk, Dungeons of Drakkenheim, p. 201. Keep its printed statistics and choose only the named mutation package.',
@@ -2866,6 +2869,7 @@ export default createPublicationMonsters({
       name: 'Hunter Haze Hulk',
       page: 201,
       alignment: 'unaligned',
+      languages: ['Common'],
       tableNotes: [
         [
           'Base stat block: Haze Hulk, Dungeons of Drakkenheim, p. 201. Keep its printed statistics and choose only the named mutation package.',
@@ -3086,6 +3090,7 @@ export default createPublicationMonsters({
       name: 'Juggernaut Haze Hulk',
       page: 201,
       alignment: 'unaligned',
+      languages: ['Common'],
       tableNotes: [
         [
           'Base stat block: Haze Hulk, Dungeons of Drakkenheim, p. 201. Keep its printed statistics and choose only the named mutation package.',
@@ -3185,6 +3190,7 @@ export default createPublicationMonsters({
       tags: ['Human'],
       page: 215,
       alignment: 'lawful good',
+      languages: ['Celestial', 'Common'],
       tableNotes: [
         [
           'The Holy Avenger entry prints bludgeoning damage and an average of 10 for 1d8 + 8. Use the formula when rolling.',
@@ -4817,6 +4823,7 @@ export default createPublicationMonsters({
       name: 'Pale Man',
       page: 212,
       alignment: 'neutral',
+      languages: ['Common and any 5 other languages'],
       tableNotes: [
         [
           'Contaminating Touch and Infest the Flesh use their printed attack bonus and save DC. These differ from the general Spellcasting numbers.',
@@ -5029,6 +5036,7 @@ export default createPublicationMonsters({
       name: 'Queen of Thieves',
       page: 217,
       alignment: 'neutral evil',
+      languages: ['Common', 'Dwarvish', 'Elvish', 'Undercommon'],
       tableNotes: [
         [
           'The printed Dagger lists 7 damage and a roll of 1d4 + 7. The +3 Rapier lists 13 damage and a roll of 1d8 + 8. Use the formulas when rolling.',

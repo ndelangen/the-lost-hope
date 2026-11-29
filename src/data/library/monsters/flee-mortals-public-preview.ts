@@ -145,6 +145,7 @@ export default createPublicationMonsters({
     overmind: {
       name: 'Overmind',
       alignment: 'typically lawful evil',
+      languages: ['Common', 'Deep Speech', 'Undercommon'],
       habitats: ['Underground', 'Overmind lairs'],
       appearance: [
         [
@@ -495,6 +496,7 @@ export default createPublicationMonsters({
     xorannox: {
       name: 'Xorannox',
       alignment: 'lawful evil',
+      languages: ['Common', 'Deep Speech', 'Undercommon'],
       habitats: ['Underground', 'Overmind lairs', 'White Tower'],
       appearance: [
         [

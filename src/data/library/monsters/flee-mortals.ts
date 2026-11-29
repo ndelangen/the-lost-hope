@@ -2261,6 +2261,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.where_evil_lives],
       tags: ['Human'],
       alignment: 'lawful evil',
+      languages: ['Common'],
       habitats: ['Mercenary camps', 'Fortified hideouts'],
       appearance: [
         [
@@ -5083,6 +5084,7 @@ export default createPublicationMonsters({
       name: 'Cloak',
       tags: ['Human'],
       alignment: 'lawful evil',
+      languages: ['Common'],
       tableNotes: [
         [
           'Light Crossbow lists 8 damage and a roll of 1d8 + 5. The listed average and roll disagree.',
@@ -11902,6 +11904,7 @@ export default createPublicationMonsters({
       name: 'Green Hag (MCDM)',
       page: 137,
       alignment: 'typically neutral evil',
+      languages: ['Common', 'Primordial', 'Sylvan'],
       tableNotes: [
         ['Role: Support'],
         [
@@ -12567,6 +12570,7 @@ export default createPublicationMonsters({
       name: 'Harpy (MCDM)',
       page: 142,
       alignment: 'typically chaotic evil',
+      languages: ['Common', 'Giant'],
       tableNotes: [['Role: Controller']],
       stats: {
         size: 'medium',
@@ -20658,6 +20662,7 @@ export default createPublicationMonsters({
       name: 'Medusa (MCDM)',
       page: 189,
       alignment: 'any alignment',
+      languages: ['Common'],
       tableNotes: [
         ['Role: Controller'],
         [
@@ -21197,6 +21202,7 @@ export default createPublicationMonsters({
     minotaur_mcdm: {
       name: 'Minotaur (MCDM)',
       alignment: 'typically chaotic neutral',
+      languages: ['Common'],
       tableNotes: [
         ['Role: Skirmisher'],
         [
@@ -21905,6 +21911,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.where_evil_lives],
       page: 138,
       alignment: 'typically neutral evil',
+      languages: ['Common', 'Infernal', 'Sylvan'],
       tableNotes: [
         ['Role: Controller'],
         [
@@ -23468,6 +23475,7 @@ export default createPublicationMonsters({
     otyugh_mcdm: {
       name: 'Otyugh (MCDM)',
       alignment: 'typically neutral',
+      languages: ['Otyugh'],
       tableNotes: [['Role: Controller']],
       stats: {
         size: 'large',
@@ -25870,6 +25878,7 @@ export default createPublicationMonsters({
       name: 'Sea Hag (MCDM)',
       page: 139,
       alignment: 'typically neutral evil',
+      languages: ['Aquan', 'Common', 'Sylvan'],
       tableNotes: [
         ['Role: Artillery'],
         [
@@ -29797,6 +29806,7 @@ export default createPublicationMonsters({
       name: 'Troll (MCDM)',
       reprintedIn: [refs.publications.where_evil_lives],
       alignment: 'typically chaotic evil',
+      languages: ['Giant'],
       habitats: ['Underground', 'Psionic lairs', 'Terminal Excrescence'],
       appearance: [['A large, long-limbed troll with claws and a hide that knits back together.']],
       tableNotes: [
