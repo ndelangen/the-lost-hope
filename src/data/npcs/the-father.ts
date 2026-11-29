@@ -33,6 +33,13 @@ export default createNPC({
       refs.events.n2_e066,
       ', so that attack is trouble for him, and quite undesirable.',
     ],
+    [
+      'So right after it he put word down the ranks that a rogue splinter cell razed the city without his approval, to make the Hand look as if it disowns the attack rather than as a danger to the world. Minor operatives such as ',
+      refs.npcs.roberto,
+      ' repeat it and believe it. It holds because it is half true: ',
+      refs.npcs.silas_wren,
+      ' did overstep the order he was given.',
+    ],
   ],
   background: [
     [
