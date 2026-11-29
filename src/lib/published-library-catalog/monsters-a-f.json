@@ -23936,94 +23936,18 @@
       {
         "id": "printing-420c889ecbb4e7ce7a6ab768",
         "label": "Monster Manual (2014)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 58",
-              "Hit dice · 13d8",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · 0 ft., fly 40 ft. (hover)",
-              "Passive Perception · 10",
-              "Initiative · 2",
-              "XP · 1100",
-              "Str · 1",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 12",
-              "Wis · 11",
-              "Cha · 17"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "The ghost of an elf haunts the place she died. She covets beautiful objects and flies into a rage at the sight of her reflection."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +2", "Cha +5"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium undead, chaotic evil"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "Acid, fire, lightning, and thunder. Bludgeoning, piercing, and slashing from nonmagical attacks."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Cold, necrotic, poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "Charmed, Exhaustion, Frightened, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 10."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Detect Life. The banshee can magically sense creatures within 5 miles, except constructs and undead. She knows their general direction only.\nIncorporeal Movement. Creatures and objects count as difficult terrain for her movement. She takes 5 (1d10) force damage if she ends her turn inside an object.\nSorrow Bound. She cannot travel more than 5 miles from where she died.\nUndead Nature. She needs no air, food, drink, or sleep."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Corrupting Touch. Melee spell attack, +4 to hit, reach 5 ft., one target. Hit 12 (3d6 + 2) necrotic damage.\nHorrifying Visage. Each non-undead creature within 60 ft. that can see her makes a DC 13 Wisdom save. Failure leaves it Frightened for 1 minute. It repeats the save at the end of each turn, with disadvantage if she is in its line of sight. Success ends the effect. Once the creature saves or the effect ends, it is immune to this banshee's Horrifying Visage for 24 hours.\nWail (1/day). She can wail only outside sunlight. Each creature within 30 ft. that can hear her makes a DC 13 Constitution save. Failure drops it to 0 HP. Success deals 10 (3d6) psychic damage. Constructs and undead are unaffected."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Monster Manual (2014), p. 23."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2014), p. 23 · https://5e.tools/bestiary.html#banshee_mm",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#banshee_mm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30761/972/1000/1000/638061101973584758.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30761/972/1000/1000/638061101973584758.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "banshee"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2014"
+          }
+        }
       },
       {
         "id": "printing-f29bd840581088cd83833bc2",
@@ -26768,48 +26692,16 @@
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 52",
-              "Hit dice · 8d8 + 16",
-              "Challenge · 3",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "XP · 700",
-              "Str · 16",
-              "Dex · 15",
-              "Con · 15",
-              "Int · 9",
-              "Wis · 11",
-              "Cha · 11"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bearded_devil"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium fiend (devil), lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Str +5, Con +4, Wis +2 Damage Resistances cold; bludgeoning, piercing, and slashing from nonmagical attacks that aren’t silvered Damage Immunities fire, poison Condition Immunities poisoned Senses darkvision 120 ft., passive Perception 10 Languages Infernal, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Devil’s Sight. Magical darkness doesn’t impede the devil’s darkvision. Magic Resistance. The devil has advantage on saving throws against spells and other magical effects. Steadfast. The devil can’t be frightened while it can see an allied creature within 30 feet of it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The devil makes two attacks: one with its beard and one with its glaive. Beard. Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage, and the target must succeed on a DC 12 Constitution saving throw or be poisoned for 1 minute. While poisoned in this way, the target can’t regain hit points. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Glaive. Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 8 (1d10 + 3) slashing damage. If the target is a creature other than an undead or a construct, it must succeed on a DC 12 Constitution saving throw or lose 5 (1d10) hit points at the start of each of its turns due to an infernal wound. Each time the devil hits the wounded target with this attack, the damage dealt by the wound increases by 5 (1d10). Any creature can take an action to stanch the wound with a successful DC 12 Wisdom (Medicine) check. The wound also closes if the target receives magical healing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "srd-5-2-1",
@@ -29859,67 +29751,17 @@
       {
         "id": "printing-28fbb5b362e6193d1fcabf90",
         "label": "Humblewood Campaign Setting",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 11",
-              "Hit dice · 2d8 + 2",
-              "Challenge · 1/8",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 25",
-              "Str · 12",
-              "Dex · 13",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4237016-birdfolk-sailor",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "birdfolk_sailor"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A seafarer used to gliding between the deck and lookout posts in the rigging."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (any birdfolk), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Leather armor. Athletics +3. Passive Perception 10. Birdfolk. Understands Auran without speaking it."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Glide. After falling at least 10 ft., use a reaction to fly up to the creature’s speed in one direction while descending. Land in an empty space at the end of the move and take no falling damage. Heavy objects, heavy weapons, and shields prevent gliding, but the creature may drop held items as part of the reaction."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shortsword. Melee weapon attack, +3 to hit, reach 5 ft., one target. Hit 5 (1d6 + 2) piercing damage.\nLight Crossbow. Ranged weapon attack, +3 to hit, range 80/320 ft., one target. Hit 5 (1d8 + 2) piercing damage."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Appendix B, pp. 191–192. Stat block p. 192."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The printed weapon lines use +2 damage despite Dexterity 13 (+1). The crossbow’s printed average is 5 alongside 1d8 + 2. The summary preserves the printed attack lines."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_campaign_setting"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4237016-birdfolk-sailor"
+        }
       },
       {
         "id": "printing-b41ac3704bced79953e00810",
@@ -30900,95 +30742,6 @@
       {
         "id": "printing-aa9636cd7dffb129c6570177",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 119",
-              "Hit dice · 14d8 + 56",
-              "Challenge · 8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 12",
-              "XP · 3900",
-              "Str · 18",
-              "Dex · 11",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 14",
-              "Cha · 15"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A paladin who terrifies nearby enemies and blinds or knocks down foes with a smite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +5", "Cha +5"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "urban"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +7", "Deception +5", "Intimidation +5"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (paladin), typically neutral evil"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Any one language (usually Common)."]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Plate armor."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three attacks in any combination of Glaive and Shortbow.\nGlaive. Melee weapon attack, +7 to hit, reach 10 ft., one target. A hit deals 9 (1d10 + 4) slashing damage plus 9 (2d8) necrotic damage.\nShortbow. Ranged weapon attack, +3 to hit, range 80/320 ft., one target. A hit deals 5 (1d6 + 2) piercing damage.\nDreadful Aspect (Recharges after a Short or Long Rest). Each enemy within 30 ft. makes a DC 13 Wisdom save. On a failure, it is frightened of the blackguard for 1 minute. If it ends its turn more than 30 ft. from the blackguard, it can repeat the save, ending the effect on a success."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "As an action, cast one of the following spells using Charisma (spell save DC 13).\n2/day each. Command, Dispel Magic, Find Steed."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Smite. Immediately after the blackguard hits a target with an attack roll, it can force that target to make a DC 13 Constitution save. On a failed save, choose Blind or Shove.\nBlind. The target is blinded for 1 minute. It can repeat the save at the end of each of its turns, ending the effect on a success.\nShove. Push the target up to 10 ft. away from the blackguard and knock it prone."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 63."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 63 · https://5e.tools/bestiary.html#blackguard_mpmm",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Command (spell) · https://5e.tools/spells.html#command_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Find steed (spell) · https://5e.tools/spells.html#find%20steed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#blackguard_mpmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/183/1000/1000/637880557209561332.jpeg",
         "art": [
@@ -30996,103 +30749,38 @@
             "file": "/assets/library/worker-art/blackguard-04c2b3a213aac916.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "blackguard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-2f61fb92eb643469e18ea477",
         "label": "Volo's Guide to Monsters",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 153",
-              "Hit dice · 18d8 + 72",
-              "Challenge · 8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 12",
-              "XP · 3900",
-              "Str · 18",
-              "Dex · 11",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 14",
-              "Cha · 15"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A fallen paladin who pursues personal ambitions and allies with fiends and undead."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +5", "Cha +5"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "urban"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +7", "Deception +5", "Intimidation +5"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (any race), any evil alignment"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Plate armor."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Any one language, usually Common."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three attacks using Glaive or Shortbow.\nGlaive. Melee weapon attack, +7 to hit, reach 10 ft., one target. A hit deals 9 (1d10 + 4) slashing damage.\nShortbow. Ranged weapon attack, +3 to hit, range 80/320 ft., one target. A hit deals 5 (1d6 + 2) piercing damage.\nDreadful Aspect (Recharges after a Short or Long Rest). Each enemy within 30 ft. must make a DC 13 Wisdom save. On a failure, it is frightened for 1 minute. A frightened target can repeat the save whenever it ends its turn more than 30 ft. from the blackguard. Success ends the effect."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "A 10th-level spellcaster using Charisma (spell save DC 13, +5 to hit with spell attacks). The following paladin spells are prepared.\nLevel 1 (4 slots). Command, Protection from Evil and Good, Thunderous Smite.\nLevel 2 (3 slots). Branding Smite, Find Steed.\nLevel 3 (2 slots). Blinding Smite, Dispel Magic."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Volo's Guide to Monsters, p. 211."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Volo's Guide to Monsters, p. 211 · https://5e.tools/bestiary.html#blackguard_vgm",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Command (spell) · https://5e.tools/spells.html#command_phb",
-              "Protection from evil and good (spell) · https://5e.tools/spells.html#protection%20from%20evil%20and%20good_phb",
-              "Thunderous smite (spell) · https://5e.tools/spells.html#thunderous%20smite_phb",
-              "Branding smite (spell) · https://5e.tools/spells.html#branding%20smite_phb",
-              "Find steed (spell) · https://5e.tools/spells.html#find%20steed_phb",
-              "Blinding smite (spell) · https://5e.tools/spells.html#blinding%20smite_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#blackguard_vgm",
         "art": [
           {
             "file": "/assets/library/worker-art/blackguard-04c2b3a213aac916.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "blackguard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "volo_s_guide_to_monsters"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -31710,73 +31398,18 @@
       {
         "id": "printing-1175ccc194393c55402bee8b",
         "label": "Mordenkainen's Fiendish Folio Volume 1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 26",
-              "Hit dice · 4d8 + 8",
-              "Challenge · 2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 450",
-              "Str · 13",
-              "Dex · 16",
-              "Con · 15",
-              "Int · 8",
-              "Wis · 10",
-              "Cha · 9"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underdark fringes", "Caves"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A squat frog-like humanoid with brightly luminous eyes."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (blindheim), chaotic neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Skills Athletics +3, Perception +2. Languages: Undercommon. Passive Perception 12."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Radiant Eyes. Open eyes cast bright light in a 60-ft. cone and dim light 60 ft. farther. Choose the direction at each of the blindheim's turn ends. Creatures that see it make attacks with Disadvantage in the bright light within 15 ft. of it. Creatures with Sunlight Sensitivity that can see it have this Disadvantage anywhere in the bright light."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack +4, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing.\nRadiant Blast. Creatures in a 15-ft. cone make a DC 12 Constitution save, with Disadvantage if they have Sunlight Sensitivity. On failure the creature takes 7 (2d6) radiant and is Blinded until the end of the blindheim's next turn."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Mordenkainen's Fiendish Folio stat block for this creature. Check this publication for encounter-specific changes.",
-              "Rules source: Mordenkainen's Fiendish Folio, p. 5."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Fiendish Folio index · https://5e.tools/bestiary.html#blindheim_mff"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/588546-blindheim",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/8006/74/1000/1000/637115700250891680.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/8006/74/1000/1000/637115700250891680.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "blindheim"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_fiendish_folio_volume_1"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -39393,65 +39026,6 @@
       {
         "id": "printing-cedbcbbab83ccb9a38abf51b",
         "label": "Spelljammer: Adventures in Space",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 92",
-              "Hit dice · 8d12 + 40",
-              "Challenge · 6",
-              "Size · Huge",
-              "Type · Giant",
-              "Speed · 40 ft.",
-              "Passive Perception · 10",
-              "XP · 2300",
-              "Str · 21",
-              "Dex · 14",
-              "Con · 21",
-              "Int · 5",
-              "Wis · 10",
-              "Cha · 7"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A broad, orange-skinned giant with four arms and a preference for solitude. B’rohgs communicate with grunts and gestures. One that learns to trust a stranger may repay that kindness by carrying gear or guiding them through dangerous terrain."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +8", "Survival +6"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge giant, any alignment"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make four Fist attacks or two Rock attacks.\nFist. Melee weapon attack, +8 to hit, reach 10 ft., one target. A hit deals 12 (2d6 + 5) bludgeoning damage.\nRock. Ranged weapon attack, +5 to hit, range 60/240 ft., one target. A hit deals 23 (4d8 + 5) bludgeoning damage.\nHideous Rend. The giant reaches with all four hands for one visible Large or smaller creature within 10 ft. On a failed DC 16 Dexterity save, the target is grappled (escape DC 16). The giant cannot use Fist or Rock attacks while this grapple holds. The target takes 49 (8d10 + 5) bludgeoning damage at the start of each of its turns. If this damage drops it to 0 HP, the giant tears it into four pieces."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Boo’s Astral Menagerie, p. 16."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Boo's Astral Menagerie, p. 16 · https://5e.tools/bestiary.html#b'rohg_bam",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#b'rohg_bam",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/811/1000/1000/637961800726053616.jpeg",
         "art": [
@@ -39459,7 +39033,17 @@
             "file": "/assets/library/worker-art/brohg-c30e0838f50ac795.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "brohg"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "spelljammer_adventures_in_space"
+          }
+        }
       }
     ],
     "groups": ["Giant"]
@@ -39806,103 +39390,6 @@
       {
         "id": "printing-b9ceeae39ac8217d9eab5bed",
         "label": "Monster Manual (2024)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 105",
-              "Hit dice · 14d8 + 42",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Fiend",
-              "Speed · 30 ft., fly 60 ft.",
-              "Passive Perception · 14",
-              "XP · 1800",
-              "Str · 18",
-              "Dex · 18",
-              "Con · 16",
-              "Int · 14",
-              "Wis · 12",
-              "Cha · 16"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "This winged fiend fights with its claws or hurls fire from a distance. Its spells let it change appearance, issue commands, and dominate a person."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +7", "Con +6", "Int +5", "Cha +6"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +6", "Perception +4", "Stealth +7"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium fiend, neutral evil"]
-          },
-          {
-            "title": "Initiative",
-            "lines": ["+4 (14)."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal; Common; Infernal"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Cold, fire, lightning, poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Poisoned."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two attacks using Claw, Fire Ray, or one of each.\nClaw. Melee attack, +7 to hit, reach 5 ft. A hit deals 8 (1d8 + 4) slashing damage plus 7 (2d6) fire damage.\nFire Ray. Ranged attack, +7 to hit, range 120 ft. A hit deals 13 (3d6 + 3) fire damage."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "Cast one of the following spells as an action. The spells use Charisma, have save DC 14, and require no material components.\n2/day each. Alter Self, Command (level 3), Detect Magic.\n1/day each. Dominate Person (level 8), Plane Shift (self only)."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Any."]
-          },
-          {
-            "title": "Treasure",
-            "lines": ["Relics."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Monster Manual (2024), p. 65."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2025), p. 65 · https://5e.tools/bestiary.html#cambion_xmm",
-              "Alter Self (spell) · https://5e.tools/spells.html#alter%20self_xphb",
-              "Command (spell) · https://5e.tools/spells.html#command_xphb",
-              "Detect Magic (spell) · https://5e.tools/spells.html#detect%20magic_xphb",
-              "Dominate Person (spell) · https://5e.tools/spells.html#dominate%20person_xphb",
-              "Plane Shift (spell) · https://5e.tools/spells.html#plane%20shift_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#cambion_xmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/694/1000/1000/638741963885171334.png",
         "art": [
@@ -39910,7 +39397,17 @@
             "file": "/assets/library/worker-art/cambion-0900be2b9700a5cf.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "cambion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2024"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -51805,62 +51302,18 @@
       {
         "id": "printing-0029adfab6e9def5f6aca38b",
         "label": "Dungeons of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 130",
-              "Hit dice · 20d8 + 40",
-              "Challenge · 8",
-              "Type · Monstrosity",
-              "Speed · 20 ft., fly 60 ft.",
-              "XP · 3900",
-              "Str · 10",
-              "Dex · 21",
-              "Con · 15",
-              "Int · 13",
-              "Wis · 11",
-              "Cha · 19"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A harpy matriarch who fights in flight with an electrified javelin."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity, chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Saves Con +5, Wis +5. Acrobatics +11, Deception +7, Perception +8. Immune to lightning and thunder. Darkvision 120 ft., passive Perception 16. Abyssal."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Keen Sight. Advantage on Wisdom (Perception) checks that use sight."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. She can use Frightful Screech, then make two Talons attacks or one Javelin attack.\nTalons. Melee weapon attack +8, reach 5 ft., one target, 11 (1d10 + 5) slashing.\nJavelin. Melee or ranged weapon attack +8, reach 5 ft. or range 20/60 ft., one target, 9 (1d6 + 5) piercing plus 14 (4d6) lightning.\nFrightful Screech. Chosen creatures within 120 ft. that are not Deafened must pass a DC 15 Wisdom save or become Frightened for 1 minute. While affected, a creature must Dash and flee by the safest route on each turn if possible. It repeats the save whenever it ends a turn out of her line of sight. A successful save or the end of the effect grants immunity to her screech for 24 hours.\nThunder Blast (recharge 5–6). Creatures in a 15-ft. cube make a DC 15 Constitution save, taking 14 (4d6) thunder damage, getting pushed 10 ft., and falling Prone on failure. On success they only take half damage."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": ["Aerial Acrobat. Dash, Disengage, or Dodge."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Appendix A, pp. 208–209"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4086101-crimson-countess",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/38757/296/1000/1000/638386042602217135.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/38757/296/1000/1000/638386042602217135.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "crimson_countess"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "dungeons_of_drakkenheim"
+          }
+        }
       },
       {
         "id": "printing-5a78e3615d83460165977aab",
@@ -60600,48 +60053,16 @@
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 136",
-              "Hit dice · 16d8 + 64",
-              "Challenge · 10",
-              "Type · Celestial",
-              "Speed · 30 ft., fly 90 ft.",
-              "XP · 5900",
-              "Str · 18",
-              "Dex · 18",
-              "Con · 18",
-              "Int · 17",
-              "Wis · 20",
-              "Cha · 20"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "deva"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium celestial, lawful good"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Wis +9, Cha +9 Skills Insight +9, Perception +9 Damage Resistances radiant; bludgeoning, piercing, and slashing from nonmagical attacks Condition Immunities charmed, exhaustion, frightened Senses darkvision 120 ft., passive Perception 19 Languages all, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Angelic Weapons. The deva’s weapon attacks are magical. When the deva hits with any weapon, the weapon deals an extra 4d8 radiant damage (included in the attack). Innate Spellcasting. The deva’s spellcasting ability is Charisma (spell save DC 17). The deva can innately cast the following spells, requiring only verbal components: At will: detect evil and good 1/day each: commune, raise dead Magic Resistance. The deva has advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The deva makes two melee attacks. Mace. Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 7 (1d6 + 4) bludgeoning damage plus 18 (4d8) radiant damage. Healing Touch (3/Day). The deva touches another creature. The target magically regains 20 (4d8 + 2) hit points and is freed from any curse, disease, poison, blindness, or deafness. Change Shape. The deva magically polymorphs into a humanoid or beast that has a challenge rating equal to or less than its own, or back into its true form. It reverts to its true form if it dies. Any equipment it is wearing or carrying is absorbed or borne by the new form (the deva’s choice). In a new form, the deva retains its game statistics and ability to speak, but its AC, movement modes, Strength, Dexterity, and special senses are replaced by those of the new form, and it gains any statistics and capabilities (except class features, legendary actions, and lair actions) that the new form has but that it lacks."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "srd-5-2-1",
@@ -75106,93 +74527,6 @@
       {
         "id": "printing-b98d77364564d8fc166c8288",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 27",
-              "Hit dice · 6d8",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 25 ft.",
-              "Passive Perception · 10",
-              "XP · 200",
-              "Str · 16",
-              "Dex · 16",
-              "Con · 10",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["Duergar soulblades form weapons from psionic energy."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["mountain", "underdark"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (dwarf), any alignment"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Dwarvish, Undercommon."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Poison."]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Leather armor."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Duergar Resilience. The duergar has advantage on saving throws against spells and on saves against the charmed, paralyzed, or poisoned conditions.\nSunlight Sensitivity. While in sunlight, the duergar has disadvantage on attack rolls and on Wisdom (Perception) checks that depend on sight."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Soulblade. Melee spell attack, +5 to hit, reach 5 ft., one target. A hit deals 10 (2d6 + 3) force damage, or 13 (3d6 + 3) force damage while enlarged.\nInvisibility (recharges after a short or long rest). The duergar and its equipment become magically invisible for up to 1 hour. This effect ends early if the duergar attacks, forces a creature to make a saving throw, or loses concentration as if concentrating on a spell."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Enlarge (recharges after a short or long rest). For 1 minute, the duergar and its equipment grow magically. The duergar becomes Large or grows as much as the available space allows. It makes Strength checks and Strength saves with advantage and doubles the damage dice of its Strength-based weapon attacks. The attack descriptions already include the increased damage."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 109."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 109 · https://5e.tools/bestiary.html#duergar%20soulblade_mpmm",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Paralyzed (condition) · https://5e.tools/conditionsdiseases.html#paralyzed_phb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#duergar%20soulblade_mpmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/326/1000/1000/637880557452653775.jpeg",
         "art": [
@@ -75200,117 +74534,38 @@
             "file": "/assets/library/worker-art/duergar-soulblade-0a65b8994144576d.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "duergar_soulblade"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-b4cb56ed117710bde5ab36ca",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 18",
-              "Hit dice · 4d8",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 25 ft.",
-              "Passive Perception · 10",
-              "XP · 200",
-              "Str · 11",
-              "Dex · 16",
-              "Con · 10",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "This warrior forms a blade of psionic energy in its hand and strikes hardest when it has an opening."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["mountain", "underdark"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (dwarf), lawful evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Leather armor."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Poison."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Dwarvish, Undercommon."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Duergar Resilience. The duergar makes saving throws against poison, spells, and illusions with advantage. It also has advantage on saves to resist being charmed or paralyzed.\nSunlight Sensitivity. In sunlight, the duergar has disadvantage on attack rolls and on Wisdom (Perception) checks that use sight."
-            ]
-          },
-          {
-            "title": "Innate Spellcasting",
-            "lines": [
-              "The duergar's psionics use Wisdom (spell save DC 12, +4 to hit with spell attacks) and require no components.\nAt will. Blade Ward, True Strike.\n3/day each. Jump, Hunter's Mark."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Create Soulblade. A visible, shortsword-sized psionic blade forms in the duergar's hand. It vanishes if the duergar releases it, dies, or becomes incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Soulblade. Melee weapon attack, +5 to hit, reach 5 ft., one target. A hit deals 6 (1d6 + 3) force damage, or 10 (2d6 + 3) while enlarged. Add 3 (1d6) force damage on a hit if the duergar had advantage on the attack roll.\nEnlarge (Recharges after a Short or Long Rest). The duergar and its gear grow for 1 minute. It becomes Large, or as large as the available space permits. While enlarged, it has advantage on Strength checks and saves and doubles the damage dice of Strength-based weapon attacks. The enlarged attack formulas already include the extra dice.\nInvisibility (Recharges after a Short or Long Rest). The duergar and its gear become magically invisible for up to 1 hour. The effect ends if the duergar attacks, casts a spell, uses Enlarge, or loses concentration as if concentrating on a spell."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, p. 190."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 190 · https://5e.tools/bestiary.html#duergar%20soulblade_mtf",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Blade ward (spell) · https://5e.tools/spells.html#blade%20ward_phb",
-              "True strike (spell) · https://5e.tools/spells.html#true%20strike_phb",
-              "Jump (spell) · https://5e.tools/spells.html#jump_phb",
-              "Hunter's mark (spell) · https://5e.tools/spells.html#hunter's%20mark_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Paralyzed (condition) · https://5e.tools/conditionsdiseases.html#paralyzed_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#duergar%20soulblade_mtf",
         "art": [
           {
             "file": "/assets/library/worker-art/duergar-soulblade-0a65b8994144576d.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "duergar_soulblade"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]

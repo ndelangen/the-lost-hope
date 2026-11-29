@@ -154,6 +154,68 @@ def ability_ts(ab,keys,ind):
 def same_block(a,b):
   strip=lambda x: json.dumps({k:v for k,v in x.items() if k not in ('abilities','legendary','lairActions')},sort_keys=True)+json.dumps([(y['name'],y.get('attack'),y.get('save'),y.get('uses'),y.get('recharge'),y.get('cost')) for y in x['abilities']+x.get('legendary',{}).get('actions',[])+x.get('lairActions',[])],sort_keys=True)
   return strip(a)==strip(b)
+def monster_lines(key,r,src,rp,unrecorded):
+  '''One typed monster entry of a publication module, as TS lines.'''
+  L=[]; b=r['block']; m=r['meta']
+  L.append(f'    {key}: {{'); L.append(f'      name: {js(r["name"])},')
+  if rp: L.append('      reprintedIn: ['+', '.join(f'refs.publications.{x}' for x in sorted(rp))+'],')
+  if m['tags']: L.append(f'      tags: {js([t.strip() for t in m["tags"].split(",")])},')
+  if m.get('page'): L.append(f'      page: {m["page"]},')
+  if m['alignment']: L.append(f'      alignment: {js(m["alignment"])},')
+  langs=m['languages']
+  if langs is not None: langs=re.sub(r'(?<!\bft)\.$','',langs.strip()).strip()
+  if langs is None: unrecorded.append(f"{r['label']}: {r['name']}")
+  elif langs.strip().lower() in ('none','—','-','—','–',''): L.append('      languages: [],')
+  else:
+    # Split on commas outside parentheses: "Primordial (Ignan, Terran)" is one language.
+    names=[x.strip() for x in re.split(r'[,;](?![^()]*\))',langs)] if not re.search(r'\b(Speaks|Understands)\b',langs) else [x.strip() for x in langs.split(';')]
+    L.append(f'      languages: {js(names)},')
+  hab=next((s['lines'] for s in src['gm'] if s['title']=='Habitats'),None)
+  if hab:
+    hab=[h.strip().rstrip('.') for x in hab for h in x.split(',') if h.strip().rstrip('.')]
+    L.append(f'      habitats: {js(hab)},')
+  app=next((s['lines'] for s in src['gm'] if s['title']=='Appearance'),None)
+  if app: L.append(f'      appearance: [{js(app)}],')
+  if m.get('lore'): L.append(f'      lore: [[{js(m["lore"])}]],')
+  notes=[l for s in src['gm'] if s['title'].lower() in ('at the table','table notes') for l in s['lines']]
+  if notes: L.append(f'      tableNotes: [{", ".join("["+js(n)+"]" for n in notes)}],')
+  L.append('      stats: {')
+  if 'swarmOf' in b: L.append(f'        swarmOf: {js(b["swarmOf"])},')
+  for k in ['size','type','cr','ac']: L.append(f'        {k}: {js(b[k])},')
+  if 'armor' in b: L.append(f'        armor: {js(b["armor"])},')
+  L.append(f'        hitDice: {js(b["hitDice"])},')
+  if b.get('printed'):
+    pr=b['printed']; parts=[]
+    for k in ['hitPoints','initiative','passivePerception']:
+      if k in pr: parts.append(f'{k}: {pr[k]}')
+    for k in ['saves','skills']:
+      if pr.get(k): parts.append(f'{k}: {{'+', '.join(f'{kk.replace("-","_")}: {v}' for kk,v in pr[k].items())+'}')
+    L.append('        printed: { '+', '.join(parts)+' },')
+  L.append('        speed: {'+', '.join(f'{k}: {v}' for k,v in b['speed'].items())+'},')
+  L.append('        scores: {'+', '.join(f'{k}: {v}' for k,v in b['scores'].items())+'},')
+  if 'initiative' in b: L.append(f'        initiative: {js(b["initiative"])},')
+  for k in ['saves','skills','senses']:
+    if k in b: L.append(f'        {k}: {{'+', '.join(f'{kk.replace("-","_")}: {js(v)}' for kk,v in b[k].items())+'},')
+  if b.get('nonmagicalExcept'): L.append(f"        nonmagicalExcept: {js(b['nonmagicalExcept'])},")
+  for k in ['damageResistances','damageImmunities','damageVulnerabilities','conditionImmunities','nonmagicalResistances','nonmagicalImmunities']:
+    if b.get(k): L.append(f'        {k}: ['+', '.join('refs.rules.'+x for x in b[k])+'],')
+  L.append('        abilities: [')
+  keys=set()
+  for ab in b['abilities']: L+=ability_ts(ab,keys,10)
+  L.append('        ],')
+  if 'legendary' in b:
+    lg=b['legendary']
+    L.append('        legendary: {'); L.append(f'          uses: {lg["uses"]},')
+    if 'lairUses' in lg: L.append(f'          lairUses: {lg["lairUses"]},')
+    L.append('          actions: [')
+    for ab in lg['actions']: L+=ability_ts(ab,keys,12)
+    L.append('          ],'); L.append('        },')
+  if b.get('lairActions'):
+    L.append('        lairActions: [')
+    for ab in b['lairActions']: L+=ability_ts(ab,keys,10)
+    L.append('        ],')
+  L.append('      },'); L.append('    },')
+  return L
 def main():
   types=sys.argv[1]
   rows=json.load(open(os.path.join(os.environ.get('MIGRATION_OUT',H),'out-'+types+'.json')))
@@ -205,69 +267,11 @@ def main():
     L=["import { refs } from '#/data/generated/library-refs.ts'","import { refs as rules } from '#/data/generated/refs.ts'","import { createPublicationMonsters } from '#/definitions/library.ts'","","const refsRules = rules.rules","",
        "export default createPublicationMonsters({",f"  publication: refs.publications.{pk},","  monsters: {"]
     for key in sorted(mons):
-      r=mons[key]; b=r['block']; m=r['meta']
+      r=mons[key]
       # Habitats, appearance and notes come from the worker's record of the same printing.
       # A printing rewritten or read from a PDF (EXTRA_PRINTINGS) carries its own notes and lore.
       src=next((d[k] for d in (extras,recs) for k in [(t,r['slug'],r['printing']) for t in ('monsters','beasts','npcs')] if k in d),{'gm':[]})
-      L.append(f'    {key}: {{'); L.append(f'      name: {js(r["name"])},')
-      rp=reprints.get((pk,key))
-      if rp: L.append('      reprintedIn: ['+', '.join(f'refs.publications.{x}' for x in sorted(rp))+'],')
-      if m['tags']: L.append(f'      tags: {js([t.strip() for t in m["tags"].split(",")])},')
-      if m.get('page'): L.append(f'      page: {m["page"]},')
-      if m['alignment']: L.append(f'      alignment: {js(m["alignment"])},')
-      langs=m['languages']
-      if langs is not None: langs=re.sub(r'(?<!\bft)\.$','',langs.strip()).strip()
-      if langs is None: unrecorded.append(f"{r['label']}: {r['name']}")
-      elif langs.strip().lower() in ('none','—','-','—','–',''): L.append('      languages: [],')
-      else:
-        # Split on commas outside parentheses: "Primordial (Ignan, Terran)" is one language.
-        names=[x.strip() for x in re.split(r'[,;](?![^()]*\))',langs)] if not re.search(r'\b(Speaks|Understands)\b',langs) else [x.strip() for x in langs.split(';')]
-        L.append(f'      languages: {js(names)},')
-      hab=next((s['lines'] for s in src['gm'] if s['title']=='Habitats'),None)
-      if hab:
-        hab=[h.strip().rstrip('.') for x in hab for h in x.split(',') if h.strip().rstrip('.')]
-        L.append(f'      habitats: {js(hab)},')
-      app=next((s['lines'] for s in src['gm'] if s['title']=='Appearance'),None)
-      if app: L.append(f'      appearance: [{js(app)}],')
-      if m.get('lore'): L.append(f'      lore: [[{js(m["lore"])}]],')
-      notes=[l for s in src['gm'] if s['title'].lower() in ('at the table','table notes') for l in s['lines']]
-      if notes: L.append(f'      tableNotes: [{", ".join("["+js(n)+"]" for n in notes)}],')
-      L.append('      stats: {')
-      if 'swarmOf' in b: L.append(f'        swarmOf: {js(b["swarmOf"])},')
-      for k in ['size','type','cr','ac']: L.append(f'        {k}: {js(b[k])},')
-      if 'armor' in b: L.append(f'        armor: {js(b["armor"])},')
-      L.append(f'        hitDice: {js(b["hitDice"])},')
-      if b.get('printed'):
-        pr=b['printed']; parts=[]
-        for k in ['hitPoints','initiative','passivePerception']:
-          if k in pr: parts.append(f'{k}: {pr[k]}')
-        for k in ['saves','skills']:
-          if pr.get(k): parts.append(f'{k}: {{'+', '.join(f'{kk.replace("-","_")}: {v}' for kk,v in pr[k].items())+'}')
-        L.append('        printed: { '+', '.join(parts)+' },')
-      L.append('        speed: {'+', '.join(f'{k}: {v}' for k,v in b['speed'].items())+'},')
-      L.append('        scores: {'+', '.join(f'{k}: {v}' for k,v in b['scores'].items())+'},')
-      if 'initiative' in b: L.append(f'        initiative: {js(b["initiative"])},')
-      for k in ['saves','skills','senses']:
-        if k in b: L.append(f'        {k}: {{'+', '.join(f'{kk.replace("-","_")}: {js(v)}' for kk,v in b[k].items())+'},')
-      if b.get('nonmagicalExcept'): L.append(f"        nonmagicalExcept: {js(b['nonmagicalExcept'])},")
-      for k in ['damageResistances','damageImmunities','damageVulnerabilities','conditionImmunities','nonmagicalResistances','nonmagicalImmunities']:
-        if b.get(k): L.append(f'        {k}: ['+', '.join('refs.rules.'+x for x in b[k])+'],')
-      L.append('        abilities: [')
-      keys=set()
-      for ab in b['abilities']: L+=ability_ts(ab,keys,10)
-      L.append('        ],')
-      if 'legendary' in b:
-        lg=b['legendary']
-        L.append('        legendary: {'); L.append(f'          uses: {lg["uses"]},')
-        if 'lairUses' in lg: L.append(f'          lairUses: {lg["lairUses"]},')
-        L.append('          actions: [')
-        for ab in lg['actions']: L+=ability_ts(ab,keys,12)
-        L.append('          ],'); L.append('        },')
-      if b.get('lairActions'):
-        L.append('        lairActions: [')
-        for ab in b['lairActions']: L+=ability_ts(ab,keys,10)
-        L.append('        ],')
-      L.append('      },'); L.append('    },')
+      L+=monster_lines(key,r,src,reprints.get((pk,key)),unrecorded)
     L+=['  },','})','']
     txt='\n'.join(L).replace("refs.rules.","rules.").replace("import { refs as rules } from '#/data/generated/refs.ts'","import { refs as campaignRefs } from '#/data/generated/refs.ts'").replace("const refsRules = rules.rules","const { rules } = campaignRefs")
     if 'rules.' not in txt.split('const { rules } = campaignRefs',1)[1]:

@@ -23063,50 +23063,16 @@
       {
         "id": "srd-5-2-1",
         "label": "SRD 5.2.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 110",
-              "Hit dice · 13d10 + 39",
-              "Challenge · 5",
-              "Type · Plant",
-              "Speed · 30 ft., Swim 20 ft.",
-              "XP · 1800",
-              "Str · 18",
-              "Dex · 8",
-              "Con · 16",
-              "Int · 5",
-              "Wis · 10",
-              "Cha · 5",
-              "Initiative · -1 (9)",
-              "Proficiency bonus · +3"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shambling_mound"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large Plant, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Stealth +3 Resistances Cold, Fire Immunities Lightning; Deafened, Exhaustion Senses Blindsight 60 ft.; Passive Perception 10 Languages None"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Lightning Absorption. Whenever the shambling mound is subjected to Lightning damage, it regains a number of Hit Points equal to the Lightning damage dealt."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The shambling mound makes three Charged Tendril attacks. It can replace one attack with a use of Engulf. Charged Tendril. Melee Attack Roll: +7, reach 10 ft. Hit: 7 (1d6 + 4) Bludgeoning damage plus 5 (2d4) Lightning damage. If the target is a Medium or smaller creature, the shambling mound pulls the target 5 feet straight toward itself. Engulf. Strength Saving Throw: DC 15, one Medium or smaller creature within 5 feet. Failure: The target is pulled into the shambling mound’s space and has the Grappled condition (escape DC 14). Until the grapple ends, the target has the Blinded and Restrained conditions, and it takes 10 (3d6) Lightning damage at the start of each of its turns. When the shambling mound moves, the Grappled target moves with it, costing it no extra movement. The shambling mound can have only one creature Grappled by this action at a time."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ]
+        }
       },
       {
         "id": "printing-ebdd04853e20a617b3535393",
@@ -31801,54 +31767,16 @@
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 243",
-              "Hit dice · 18d10 + 144",
-              "Challenge · 21",
-              "Type · Celestial",
-              "Speed · 50 ft., fly 150 ft.",
-              "XP · 33000",
-              "Str · 26",
-              "Dex · 22",
-              "Con · 26",
-              "Int · 25",
-              "Wis · 25",
-              "Cha · 30"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "solar"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large celestial, lawful good"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Int +14, Wis +14, Cha +17 Skills Perception +14 Damage Resistances radiant; bludgeoning, piercing, and slashing from nonmagical attacks Damage Immunities necrotic, poison Condition Immunities charmed, exhaustion, frightened, poisoned Senses truesight 120 ft., passive Perception 24 Languages all, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Angelic Weapons. The solar’s weapon attacks are magical. When the solar hits with any weapon, the weapon deals an extra 6d8 radiant damage (included in the attack). Divine Awareness. The solar knows if it hears a lie. Innate Spellcasting. The solar’s spellcasting ability is Charisma (spell save DC 25). It can innately cast the following spells, requiring no material components: At will: detect evil and good, invisibility (self only) 3/day each: blade barrier, dispel evil and good, resurrection 1/day each: commune, control weather Magic Resistance. The solar has advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The solar makes two greatsword attacks. Greatsword. Melee Weapon Attack: +15 to hit, reach 5 ft., one target. Hit: 22 (4d6 + 8) slashing damage plus 27 (6d8) radiant damage. Slaying Longbow. Ranged Weapon Attack: +13 to hit, range 150/600 ft., one target. Hit: 15 (2d8 + 6) piercing damage plus 27 (6d8) radiant damage. If the target is a creature that has 100 hit points or fewer, it must succeed on a DC 15 Constitution saving throw or die. Flying Sword. The solar releases its greatsword to hover magically in an unoccupied space within 5 feet of it. If the solar can see the sword, the solar can mentally command it as a bonus action to fly up to 50 feet and either make one attack against a target or return to the solar’s hands. If the hovering sword is targeted by any effect, the solar is considered to be holding it. The hovering sword falls if the solar dies. Healing Touch (4/Day). The solar touches another creature. The target magically regains 40 (8d8 + 4) hit points and is freed from any curse, disease, poison, blindness, or deafness."
-            ]
-          },
-          {
-            "title": "Legendary Actions",
-            "lines": [
-              "The solar can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature’s turn. The solar regains spent legendary actions at the start of its turn. Teleport. The solar magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see. Searing Burst (Costs 2 Actions). The solar emits magical, divine energy. Each creature of its choice in a 10-foot radius must make a DC 23 Dexterity saving throw, taking 14 (4d6) fire damage plus 14 (4d6) radiant damage on a failed save, or half as much damage on a successful one. Blinding Gaze (Costs 3 Actions). The solar targets one creature it can see within 30 feet of it. If the target can see it, the target must succeed on a DC 15 Constitution saving throw or be blinded until magic such as the lesser restoration spell removes the blindness."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "srd-5-2-1",
@@ -31867,126 +31795,6 @@
       {
         "id": "printing-5cd934b497fc148fa40116d3",
         "label": "Monster Manual (2014)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 243",
-              "Hit dice · 18d10 + 144",
-              "Challenge · 21",
-              "Size · Large",
-              "Type · Celestial",
-              "Speed · 50 ft., fly 150 ft.",
-              "Passive Perception · 24",
-              "Initiative · 6",
-              "XP · 33000",
-              "Str · 26",
-              "Dex · 22",
-              "Con · 26",
-              "Int · 25",
-              "Wis · 25",
-              "Cha · 30"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "One of the most powerful angels. Its greatsword can fly and fight on command. A shot from its longbow can kill outright."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +14", "Wis +14", "Cha +17"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +14"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large celestial, lawful good"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "Radiant. Bludgeoning, piercing, and slashing damage from nonmagical attacks."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Necrotic and poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Charmed, Exhaustion, Frightened, Poisoned."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["All, telepathy 120 ft."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Angelic Weapons. Its weapon attacks count as magical and deal an extra 6d8 radiant damage on a hit. The attack entries include that extra damage.\nDivine Awareness. It recognizes a lie when it hears one.\nMagic Resistance. It has advantage on saves against spells and other magical effects.\nImmortal Nature. It needs no food, drink, or sleep."
-            ]
-          },
-          {
-            "title": "Innate spellcasting",
-            "lines": [
-              "Charisma is its spellcasting ability (save DC 25). It casts these spells without material components.\nAt will. Detect Evil and Good, Invisibility (self only).\n3/day each. Blade Barrier, Dispel Evil and Good, Resurrection.\n1/day each. Commune, Control Weather."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Greatsword attacks.\nGreatsword. Melee weapon attack, +15 to hit, reach 5 ft., one target. Hit 22 (4d6 + 8) slashing damage plus 27 (6d8) radiant damage.\nSlaying Longbow. Ranged weapon attack, +13 to hit, range 150/600 ft., one target. Hit 15 (2d8 + 6) piercing damage plus 27 (6d8) radiant damage. A creature hit with 100 HP or fewer makes a DC 15 Constitution save or dies.\nFlying Sword. Release the greatsword into an unoccupied space within 5 ft., where it hovers by magic. The sword falls if the solar dies. Effects that target the hovering sword treat the solar as holding it.\nHealing Touch (4/day). Touch another creature. It magically regains 40 (8d8 + 4) HP and loses any curse, disease, poison, blindness, or deafness."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Command Flying Sword. While the solar sees its hovering sword, it can mentally order it to fly up to 50 ft. and either make one attack or return to the solar's hands."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "The solar has 3 legendary actions. It can take one option at the end of another creature's turn. It regains spent actions at the start of its turn. It cannot use them while Incapacitated or otherwise unable to act. If surprised, it must finish its first turn before using them. Assuming the solar's form does not grant these actions.\nTeleport. Magically teleport up to 120 ft. to a visible unoccupied space, taking worn and carried gear.\nSearing Burst (2 actions). Each creature the solar chooses within 10 ft. makes a DC 23 Dexterity save against its divine magic. On a failure take 14 (4d6) fire damage plus 14 (4d6) radiant damage. On a success take half.\nBlinding Gaze (3 actions). Choose a visible creature within 30 ft. that can see the solar. It makes a DC 15 Constitution save or is Blinded until magic, such as Lesser Restoration, removes the blindness."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Monster Manual (2014), pp. 15 and 18. The official errata corrects the Slaying Longbow range and updates resistance and legendary action timing."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2014), p. 18 · https://5e.tools/bestiary.html#solar_mm",
-              "Detect evil and good (spell) · https://5e.tools/spells.html#detect%20evil%20and%20good_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Blade barrier (spell) · https://5e.tools/spells.html#blade%20barrier_phb",
-              "Dispel evil and good (spell) · https://5e.tools/spells.html#dispel%20evil%20and%20good_phb",
-              "Resurrection (spell) · https://5e.tools/spells.html#resurrection_phb",
-              "Commune (spell) · https://5e.tools/spells.html#commune_phb",
-              "Control weather (spell) · https://5e.tools/spells.html#control%20weather_phb",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#solar_mm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30761/809/1000/1000/638061094428241214.png",
         "art": [
@@ -31994,7 +31802,17 @@
             "file": "/assets/library/monsters/solar.webp",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "solar"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2014"
+          }
+        }
       },
       {
         "id": "printing-cdb9324ab035a07b804e79b3",
@@ -32140,87 +31958,23 @@
       {
         "id": "printing-5794f268db6029390d879bbe",
         "label": "Guildmasters’ Guide to Ravnica",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 16",
-              "Hit dice · 3d8 + 3",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 12",
-              "XP · 100",
-              "Str · 13",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 11"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "Ravnica's guild soldiers fight in formation. Their gear varies with the guild and assignment."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2", "Athletics +3"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (any race), any alignment"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Chain mail and shield."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Any one language, usually Common."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Formation Tactics. While within 5 ft. of at least one ally, the soldier makes saving throws against being charmed, frightened, grappled, or restrained with advantage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two melee attacks.\nLongsword. Melee weapon attack, +3 to hit, reach 5 ft., one target. Deal 6 (1d8 + 2) slashing damage on a hit, or 7 (1d10 + 2) if the sword is wielded with two hands."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Guildmasters’ Guide to Ravnica, p. 226."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Guildmasters' Guide to Ravnica, p. 226 · https://5e.tools/bestiary.html#soldier_ggr",
-              "Chain mail (item) · https://5e.tools/items.html#chain%20mail_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#soldier_ggr",
         "art": [
           {
             "file": "/assets/library/worker-art/soldier-9a0f60380224a8f0.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "soldier"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "guildmasters_guide_to_ravnica"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -32285,117 +32039,6 @@
       {
         "id": "printing-19fd5958f935f556204fb838",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 123",
-              "Hit dice · 19d8 + 38",
-              "Challenge · 11",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 17",
-              "XP · 7200",
-              "Str · 8",
-              "Dex · 17",
-              "Con · 14",
-              "Int · 19",
-              "Wis · 15",
-              "Cha · 13"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A shadar-kai that drains a victim’s vitality and leaves nearby creatures struggling to move."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +7", "Wis +7", "Cha +5"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "urban"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +7"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (elf), neutral"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish."]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Studded leather armor."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Necrotic, psychic."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Charmed, exhaustion, frightened."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Fey Ancestry. The soul monger has advantage on saves against being charmed, and magic cannot put it to sleep.\nMagic Resistance. The soul monger has advantage on saves against spells and other magical effects.\nSoul Thirst. When the soul monger reduces a creature to 0 HP, it can gain temporary HP equal to half that creature’s maximum HP. While it has temporary HP from this trait, its attack rolls have advantage.\nWeight of Ages. A beast or humanoid other than a shadar-kai that starts its turn within 5 ft. of the soul monger loses 20 ft. of speed until the start of that creature’s next turn."
-            ]
-          },
-          {
-            "title": "Innate Spellcasting",
-            "lines": [
-              "Intelligence sets the spell save DC at 16 and the spell attack bonus at +8. The soul monger needs no material components.\nAt will. Chill Touch (3d8 damage), Poison Spray (3d12 damage).\n1/day each. Bestow Curse, Chain Lightning, Finger of Death, Gaseous Form, Phantasmal Killer, Seeming."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Phantasmal Dagger attacks.\nPhantasmal Dagger. Melee weapon attack, +7 to hit, reach 5 ft., one target. A hit deals 13 (4d4 + 3) piercing damage plus 19 (3d12) necrotic damage. The target has disadvantage on saving throws until the start of the soul monger’s next turn.\nWave of Weariness (Recharge 4–6). Each creature in a 60-ft. cube makes a DC 16 Constitution save. Failure deals 45 (10d8) psychic damage and adds one level of exhaustion. Success deals 22 (5d8) psychic damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Page 226 lists Wisdom 15 with a +3 modifier. The score of 15 normally gives +2. The Wisdom save and Perception bonus are both +7 as printed."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, p. 226."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 226 · https://5e.tools/bestiary.html#soul%20monger_mtf",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Chill touch (spell) · https://5e.tools/spells.html#chill%20touch_phb",
-              "Poison spray (spell) · https://5e.tools/spells.html#poison%20spray_phb",
-              "Bestow curse (spell) · https://5e.tools/spells.html#bestow%20curse_phb",
-              "Chain lightning (spell) · https://5e.tools/spells.html#chain%20lightning_phb",
-              "Finger of death (spell) · https://5e.tools/spells.html#finger%20of%20death_phb",
-              "Gaseous form (spell) · https://5e.tools/spells.html#gaseous%20form_phb",
-              "Phantasmal killer (spell) · https://5e.tools/spells.html#phantasmal%20killer_phb",
-              "Seeming (spell) · https://5e.tools/spells.html#seeming_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Exhaustion (condition) · https://5e.tools/conditionsdiseases.html#exhaustion_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#soul%20monger_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/271/612/1000/1000/636599107622282463.png",
         "art": [
@@ -32403,7 +32046,17 @@
             "file": "/assets/library/worker-art/shadar-kai-soul-monger-5ab20afa15c1f229.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "soul_monger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -44569,78 +44222,18 @@
       {
         "id": "printing-39d3ab595a6e1f08fca1d64b",
         "label": "Tal’Dorei Campaign Setting Reborn",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 127",
-              "Hit dice · 15d8 + 60",
-              "Challenge · 9",
-              "Type · Humanoid",
-              "Speed · 40 ft., fly 50 ft. on Broom of Flying",
-              "XP · 5000",
-              "Str · 12",
-              "Dex · 11",
-              "Con · 14",
-              "Int · 18",
-              "Wis · 8",
-              "Cha · 15"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "An adventurer and author who fights in tandem with his mechanical scribe, Doty X."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (human)"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "+1 breastplate. Constitution saves +7, Intelligence +9. Arcana +9, History +9, Perception +4, Survival +4. Passive Perception 9. Common, Draconic, Gnomish, Sylvan, Undercommon."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Alchemical Defense. He resists acid and poison damage and is immune to Poisoned.\nDoty. Doty X moves and acts on Taryon’s turn and may take only one action on that turn. As a bonus action Taryon can command Dash, Dodge, Disengage or Attack. He can also issue commands through Multitask.\nFocused. He has Advantage on Constitution saves to keep Concentration.\nToughness. His listed HP include 30 extra points.\nEquipment. Helm of Brilliance, Robe of Useful Items, Ring of the Ram, Rod of Mercurial Form, Bag of Holding, 1d4 + 4 Beads of Force, Broom of Flying and Chime of Opening."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "Level 15 caster. Intelligence, save DC 16, +8 to spell attacks.\nCantrips · Mending, Prestidigitation, Ray of Frost (3d8).\n1st (4 slots) · Detect Magic, Heroism, Identify, Shield.\n2nd (3 slots) · Alter Self, Branding Smite, See Invisibility, Warding Bond.\n3rd (3 slots) · Dispel Magic, Fly, Haste, Magic Circle, Revivify.\n4th (2 slots) · Banishment, Fabricate, Fire Shield."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multitask. Make two weapon attacks or cast a spell with a casting time of one action. He may also order Doty X to use Empowered Fist or Repair.\nMercurial Longsword. Melee weapon attack +5, reach 5 ft. Hit for 6 (1d10 + 1) slashing.\nBead of Force. Throw a bead up to 60 ft. Each creature within 10 ft. of its landing point must make a DC 15 Dexterity save or take 12 (5d4) force damage. A transparent sphere encloses that area for 1 minute. A creature entirely in the area that failed its save is trapped inside."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Brilliant Intellect. Give +4 to his own ability check or saving throw, or to one made by another creature he sees within 30 ft."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Tal’Dorei Campaign Setting Reborn, p. 273."]
-          },
-          {
-            "title": "References",
-            "lines": ["Doty X (monster) · https://www.dndbeyond.com/monsters/3768341-doty-x"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/3768364-taryon-darrington",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/36257/5/1000/1000/638278123832597650.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/36257/5/1000/1000/638278123832597650.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "taryon_darrington"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tal_dorei_campaign_setting_reborn"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -66160,72 +65753,18 @@
       {
         "id": "printing-5ec93736fc12f99ef6ce3302",
         "label": "Humblewood Campaign Setting",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Challenge · 2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 450",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 15",
-              "Wis · 16",
-              "Cha · 13"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A priest of the fox Amaranthine who can turn a spell slot into venomous melee strikes. Shyla Denn uses this profile."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Vulpin), neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Chain shirt. Medicine +7, Persuasion +3, Religion +5. Darkvision 60 ft., passive Perception 13. Speaks Birdfolk, Celestial, and Vulpin."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Evasive. Add the priest's Intelligence modifier to Dexterity saves."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack, +4 to hit, reach 5 ft., one target. Hit 5 (1d6 + 2) piercing damage.\nMace. Melee weapon attack, +2 to hit, reach 5 ft., one target. Hit 3 (1d6) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Divine Eminence. Spend a spell slot. Until the end of the turn, the priest's melee weapon hits deal an extra 10 (3d6) poison damage. Add 1d6 more damage for each slot level above 1st."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "The priest casts as a 5th-level Wisdom spellcaster (save DC 13, +5 to spell attacks).\nCantrips at will. Light, Sacred Flame, Thaumaturgy.\n1st level (4 slots). Cure Wounds, Disguise Self, Guiding Bolt.\n2nd level (3 slots). Lesser Restoration, Mirror Image, Spiritual Weapon.\n3rd level (2 slots). Blink, Spirit Guardians."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Appendix B, p. 209. Shyla Denn, p. 208."]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4237055-vulpin-priest-of-kren",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/813/1000/1000/638433706593000069.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/813/1000/1000/638433706593000069.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vulpin_priest_of_kren"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_campaign_setting"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -68797,91 +68336,6 @@
       {
         "id": "printing-b2b196ebe9839f3eff008e0b",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 127",
-              "Hit dice · 17d8 + 51",
-              "Challenge · 7",
-              "Size · Medium",
-              "Type · Elemental",
-              "Speed · 40 ft., swim 40 ft.",
-              "Passive Perception · 10",
-              "XP · 2900",
-              "Str · 18",
-              "Dex · 14",
-              "Con · 15",
-              "Int · 8",
-              "Wis · 10",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A summoned water elemental bound inside a suit of plate armor carries out its maker’s orders with an enchanted trident."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium elemental, neutral"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Plate."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Acid. Bludgeoning, piercing, and slashing from nonmagical attacks."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Paralyzed, petrified, poisoned, prone."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Aquan plus one language its creator chooses."]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Magic Weapons. The myrmidon’s weapon attacks are magical."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three Trident attacks.\nTrident. Melee or ranged weapon attack, +7 to hit, reach 5 ft. or range 20/60 ft., one target. A hit deals 7 (1d6 + 4) piercing damage, or 8 (1d8 + 4) if used with two hands to make a melee attack.\nFreezing Strikes (Recharge 6). Use Multiattack. Each hit deals an extra 5 (1d10) cold damage. A target hit by one or more of those attacks loses 10 ft. of speed until the end of the myrmidon’s next turn."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The printed Constitution score is 15 but its adjacent modifier is +3. Use the standard +2 when rolling from the score. The stat block retains the printed 127 HP and 17d8 + 51 formula."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, p. 203."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 203 · https://5e.tools/bestiary.html#water%20elemental%20myrmidon_mtf",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#water%20elemental%20myrmidon_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25139/315/1000/1000/637856389797402025.jpeg",
         "art": [
@@ -68889,7 +68343,17 @@
             "file": "/assets/library/worker-art/water-elemental-myrmidon-b46ab810c0eab101.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "water_elemental_myrmidon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Elemental"]
@@ -80832,54 +80296,16 @@
       {
         "id": "srd-5-2-1",
         "label": "SRD 5.2.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 123",
-              "Hit dice · 13d10 + 52",
-              "Challenge · 6",
-              "Type · Dragon (Chromatic)",
-              "Speed · 40 ft., Burrow 20 ft., Fly 80 ft., Swim 40 ft.",
-              "XP · 2300",
-              "Str · 18",
-              "Dex · 10",
-              "Con · 18",
-              "Int · 6",
-              "Wis · 11",
-              "Cha · 12",
-              "Initiative · +3 (13)",
-              "Proficiency bonus · +3"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "young_white_dragon"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large Dragon (Chromatic), Chaotic Evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +6, Stealth +3 Immunities Cold Senses Blindsight 30 ft., Darkvision 120 ft.; Passive Perception 16 Languages Common, Draconic"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Ice Walk. The dragon can move across and climb icy surfaces without needing to make an ability check. Additionally, Difficult Terrain composed of ice or snow doesn’t cost it extra movement."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The dragon makes three Rend attacks. Rend. Melee Attack Roll: +7, reach 10 ft. Hit: 9 (2d4 + 4) Slashing damage plus 2 (1d4) Cold damage. Cold Breath (Recharge 5–6). Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 40 (9d8) Cold damage. Success: Half damage."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +3, Int +2, Wis +3"]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ]
+        }
       },
       {
         "id": "printing-35eb20ef4ed06f3004df25ec",
@@ -83598,114 +83024,6 @@
       {
         "id": "printing-983439e6492678df44385ffa",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 307",
-              "Hit dice · 15d20 + 150",
-              "Challenge · 22",
-              "Size · Gargantuan",
-              "Type · Elemental",
-              "Speed · 40 ft., swim 40 ft.",
-              "Passive Perception · 15",
-              "XP · 41000",
-              "Str · 30",
-              "Dex · 10",
-              "Con · 30",
-              "Int · 2",
-              "Wis · 21",
-              "Cha · 18"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "Summoning this elemental from the Plane of Earth raises the ground into an armored reptile. Its steps can level buildings, and it can draw into its shell to recover."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +12", "Cha +11"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["desert", "forest", "grassland", "hill", "mountain", "underdark"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Gargantuan elemental, typically neutral"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., tremorsense 60 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "Cold, fire, lightning. Bludgeoning, piercing, and slashing from nonmagical attacks."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Exhaustion, paralyzed, petrified, poisoned, stunned."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Legendary Resistance (3/Day). When it fails a saving throw, the zaratan can choose to succeed instead.\nSiege Monster. It deals double damage to objects and structures. Earth-Shaking Movement already includes this increase."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite and one Stomp attack.\nBite. Melee weapon attack, +17 to hit, reach 20 ft., one target. A hit deals 28 (4d8 + 10) force damage.\nStomp. Melee weapon attack, +17 to hit, reach 20 ft., one target. A hit deals 26 (3d10 + 10) thunder damage.\nSpit Rock. Ranged weapon attack, +17 to hit, range 120/240 ft., one target. A hit deals 31 (6d8 + 10) force damage.\nSpew Debris (Recharge 5–6). Each creature in a 90-ft. cube makes a DC 25 Dexterity save, taking 33 (6d10) bludgeoning damage on a failure or half as much on a success. A creature that fails by 5 or more is also knocked prone."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Earth-Shaking Movement. After moving at least 10 ft. on the ground, the zaratan creates a shock wave across a 120-ft.-radius circle centered on itself. That ground is difficult terrain for 1 minute. Each concentrating creature on the ground there loses concentration unless it passes a DC 25 Constitution save. Structures touching the ground in the area take 100 thunder damage. A creature within half the height of a collapsing structure makes a DC 25 Dexterity save. On a failure, it takes 17 (5d6) bludgeoning damage, falls prone, and is trapped and restrained in the rubble. A successful save halves the damage and avoids the collapse’s prone and restrained effects. A buried creature can use an action to escape with a DC 20 Strength (Athletics) check. An adjacent helper within 5 ft. can spend an action clearing debris to grant advantage on the check. With three helpers spending their actions, the check succeeds automatically."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "The zaratan has 3 legendary actions. Use one option at a time at the end of another creature's turn, spending the listed action cost. Spent legendary actions return at the start of the creature's turn. A creature cannot use these actions while incapacitated or otherwise unable to act. If surprised, it must finish its first turn before using them.\nStomp (1 Action). Make one Stomp attack.\nMove (1 Action). Move up to its speed.\nSpit (2 Actions). Make one Spit Rock attack.\nRetract (2 Actions). Withdraw into its shell. Until it emerges, the zaratan is restrained and has resistance to all damage. Its next legendary action must be Revitalize or Emerge.\nRevitalize (2 Actions). Only while retracted, regain 52 (5d20) HP. The next legendary action must be Emerge.\nEmerge (2 Actions). Only while retracted, leave the shell and make one Spit Rock attack."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 278."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Spit Rock lists 31 fixed force damage or 6d8 + 10 when rolled. The dice average 37."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 278 · https://5e.tools/bestiary.html#zaratan_mpmm",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Athletics (skill) · https://5e.tools/skills.html#athletics_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#zaratan_mpmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/797/1000/1000/637880558224502904.jpeg",
         "art": [
@@ -83713,123 +83031,21 @@
             "file": "/assets/library/worker-art/zaratan-dd121dc7f24f0377.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "zaratan"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-1e0aa9d9b263d461c65b71ac",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 307",
-              "Hit dice · 15d20 + 150",
-              "Challenge · 22",
-              "Size · Gargantuan",
-              "Type · Elemental",
-              "Speed · 40 ft., swim 40 ft.",
-              "Passive Perception · 15",
-              "XP · 41000",
-              "Str · 30",
-              "Dex · 10",
-              "Con · 30",
-              "Int · 2",
-              "Wis · 21",
-              "Cha · 18"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A zaratan resembles an immense stone turtle. Its movements shake the ground and topple structures."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +12", "Cha +11"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["desert", "forest", "grassland", "hill", "mountain", "underdark"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Gargantuan elemental, neutral"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["Thunder."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "Cold, fire, lightning. Bludgeoning, piercing, and slashing from nonmagical attacks."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Exhaustion, paralyzed, petrified, poisoned, stunned."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., tremorsense 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["None."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Elemental Nature. The zaratan needs no air, food, drink, or sleep.\nLegendary Resistance (3/day). It can choose to succeed on a failed saving throw.\nMagic Weapons. Its weapon attacks are magical.\nSiege Monster. It deals double damage to objects and structures. The damage to structures in Earth-Shaking Movement already includes this trait."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Earth-Shaking Movement. After moving at least 10 ft. on the ground, the zaratan can send a shock wave through the ground in a 120-ft. radius centered on it. The affected area becomes difficult terrain for 1 minute. A concentrating creature on the ground makes a DC 25 Constitution save or loses concentration.\nEach structure in the area in contact with the ground takes 100 thunder damage. When one collapses, each creature within a distance equal to half the structure's height makes a DC 25 Dexterity save. On a failure it takes 17 (5d6) bludgeoning damage, falls prone, and is restrained by the rubble. On a success it takes half damage and avoids both conditions.\nA buried creature can use an action to attempt a DC 20 Strength (Athletics) check to escape. A helper within 5 ft. can use an action to clear rubble and grant advantage on the check. If three helpers do so, the check succeeds automatically."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite attack and one Stomp attack.\nBite. Melee weapon attack, +17 to hit, reach 20 ft., one target. A hit deals 28 (4d8 + 10) piercing damage.\nStomp. Melee weapon attack, +17 to hit, reach 20 ft., one target. A hit deals 26 (3d10 + 10) bludgeoning damage.\nSpit Rock. Ranged weapon attack, +17 to hit, range 120/240 ft., one target. A hit deals 31 (6d8 + 10) bludgeoning damage.\nSpew Debris (Recharge 5–6). Each creature in a 90-ft. cube makes a DC 25 Dexterity save. Deal 33 (6d10) bludgeoning damage on a failure or half on a success. A creature that fails by 5 or more also falls prone."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "The zaratan has 3 legendary actions. It can use one option at the end of another creature's turn and recovers all spent actions at the start of its turn.\nStomp (1 action). Make one Stomp attack.\nMove (1 action). Move up to its speed.\nSpit (2 actions). Use Spit Rock.\nRetract (2 actions). Withdraw into its shell. It is restrained and has resistance to all damage until it uses Emerge. Its next legendary action must be Revitalize or Emerge.\nRevitalize (2 actions). While retracted, regain 52 (5d20) hit points. Its next legendary action must be Emerge.\nEmerge (2 actions). While retracted, leave the shell and use Spit Rock."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Mordenkainen’s Tome of Foes, p. 201. The shared Elemental Nature rule appears on p. 198."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 201 · https://5e.tools/bestiary.html#zaratan_mtf",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Athletics (skill) · https://5e.tools/skills.html#athletics_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#zaratan_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/281/182/1000/1000/636603622290607574.png",
         "art": [
@@ -83837,7 +83053,17 @@
             "file": "/assets/library/worker-art/zaratan-dd121dc7f24f0377.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "zaratan"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       },
       {
         "id": "open5e-tob_zaratan",
