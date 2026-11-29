@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiSailboat',
   type: 'route',
   parent: refs.locations.ethium,
-  at: [578, 175],
+  at: [1782, 451],
   notes: [
     ['A vessel running between ', refs.locations.badesh, ' and ', refs.locations.fairhaven, '.'],
   ],

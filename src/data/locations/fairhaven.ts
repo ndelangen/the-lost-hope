@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/fairhaven-illustration.png',
   type: 'settlement',
   parent: refs.locations.ethium,
-  at: [709, 280],
+  at: [2089, 737],
   notes: [
     [
       'A harbor city gated against outsiders. Entry requires standard traveler paperwork, although membership tattoos from the regionally recognized ',

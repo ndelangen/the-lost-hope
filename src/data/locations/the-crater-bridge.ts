@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-crater-bridge-illustration.png',
   type: 'landmark',
   parent: refs.locations.ethium,
-  at: [84, 490],
+  at: [246, 1352],
   notes: [
     [
       'A wooden bridge on the forest road beyond ',

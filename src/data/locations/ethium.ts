@@ -7,5 +7,6 @@ export default createLocation({
   type: 'realm',
   parent: refs.locations.world,
   at: [1843, 1188],
+  map: { url: '/assets/maps/ethium.jpg', width: 3072, height: 2048 },
   notes: [['The continent where the party began its adventures.']],
 })

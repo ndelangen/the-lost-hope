@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'lucide/Ship',
   type: 'route',
   parent: refs.locations.ethium,
-  at: [525, 364],
+  at: [1782, 1065],
   notes: [['An otherwise unnamed civilian transport vessel from ', refs.locations.fairhaven, '.']],
 })

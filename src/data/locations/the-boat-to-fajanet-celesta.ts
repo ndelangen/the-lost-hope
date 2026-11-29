@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiCaravel',
   type: 'route',
   parent: refs.locations.ethium,
-  at: [924, 84],
+  at: [2765, 184],
   notes: [
     [
       'The vessel Celesta, which carried ',
