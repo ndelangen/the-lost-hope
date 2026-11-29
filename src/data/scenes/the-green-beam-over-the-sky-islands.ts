@@ -112,7 +112,7 @@ export default createScene({
             [
               'The destruction is not deliberate. Because ',
               refs.pcs.jim,
-              ' is ethereal and carries the guild tattoo, the second beam needed far more power to take him, and the overflow bounced into the docks.',
+              ' is ethereal, the second beam needed far more power to take him, and the overflow bounced into the docks.',
             ],
             [
               'Casualties (rolled in prep): the memory pulse kills no one. The bounce kills 27 civilians and injures 76 more. It strikes the ferry mid-crossing, the same ferry whose ferryman refused to take ',
