@@ -8,7 +8,7 @@ export default createLocation({
   illustration: '/assets/locations/the-old-battlefield-illustration.png',
   type: 'wilderness',
   parent: refs.locations.world,
-  at: [1085, 610],
+  at: [737, 840],
   notes: [
     [
       'A giant old battlefield, strewn with giant machines, mines and crashed flying ships, in layers on top of layers of destruction. ',

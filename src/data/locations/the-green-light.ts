@@ -5,8 +5,8 @@ export default createLocation({
   name: 'The Green Light',
   icon: 'gi/GiGlowingArtifact',
   type: 'wilderness',
-  parent: refs.locations.world,
-  at: [125, 410],
+  parent: refs.locations.reve,
+  at: [420, 105],
   notes: [
     [
       'A meeting point near the mountain named in the warning sent to ',

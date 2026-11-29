@@ -5,8 +5,8 @@ export default createLocation({
   name: 'Snowy Mountains',
   icon: 'lucide/MountainSnow',
   type: 'wilderness',
-  parent: refs.locations.world,
-  at: [605, 610],
+  parent: refs.locations.ethium,
+  at: [394, 595],
   notes: [
     [
       'A mountain range on the route from ',

@@ -6,8 +6,8 @@ export default createLocation({
   icon: 'gi/GiMedievalGate',
   illustration: '/assets/locations/fairhaven-illustration.png',
   type: 'settlement',
-  parent: refs.locations.world,
-  at: [605, 250],
+  parent: refs.locations.ethium,
+  at: [709, 280],
   notes: [
     [
       'A harbor city gated against outsiders. Entry requires standard traveler paperwork, although membership tattoos from the regionally recognized ',

@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-marshal-s-waters-illustration.png',
   type: 'region',
   parent: refs.locations.world,
-  at: [1085, 90],
+  at: [1690, 287],
   notes: [
     [
       'A vast open ocean with no land in sight. From the air, the only sign of life is a fishing fleet of strange iron ships that can sail under the surface as well as on it.',

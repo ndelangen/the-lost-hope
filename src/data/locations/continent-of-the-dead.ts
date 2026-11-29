@@ -7,7 +7,7 @@ export default createLocation({
   aliases: ['Rotten Continent'],
   type: 'region',
   parent: refs.locations.world,
-  at: [125, 90],
+  at: [1475, 778],
   notes: [
     [
       'A continent said by ',

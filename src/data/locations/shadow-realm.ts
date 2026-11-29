@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiSpectre',
   type: 'realm',
   parent: refs.locations.world,
-  at: [125, 610],
+  at: [614, 1802],
   notes: [['A disorienting realm of shadow where travelers lose their way.']],
 })

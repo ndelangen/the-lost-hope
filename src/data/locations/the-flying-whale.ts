@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/sylvias-flying-bazaar-illustration.png',
   type: 'route',
   parent: refs.locations.world,
-  at: [605, 90],
+  at: [1044, 553],
   notes: [
     [
       'A flying warship captained by ',

@@ -5,8 +5,8 @@ export default createLocation({
   name: 'Puzzle Room (mountain)',
   icon: 'gi/GiPuzzle',
   type: 'dungeon',
-  parent: refs.locations.world,
-  at: [605, 410],
+  parent: refs.locations.reve,
+  at: [714, 280],
   notes: [['A puzzle room with 5 elements chasing each other.']],
   map: { url: '/assets/locations/puzzle-room-mountain.png', width: 1200, height: 800 },
 })

@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/rustmoor-illustration.png',
   type: 'settlement',
   parent: refs.locations.world,
-  at: [1085, 410],
+  at: [261, 809],
   notes: [
     [
       'A city of scavengers at the edge of ',
