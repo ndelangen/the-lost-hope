@@ -380,5 +380,40 @@ export default createScene({
         ],
       ],
     },
+    {
+      icon: 'gi/GiShadowGrasp',
+      when: [
+        [
+          'The shadow took ',
+          refs.pcs.auren,
+          ' on the walk (',
+          refs.scenes.light_walks_auren_through_fajanet,
+          '), and they ask where he is.',
+        ],
+      ],
+      response: [
+        ['He does not raise it himself. Asked, he says: “The shadow took him. I let it.”'],
+      ],
+      followUps: [
+        {
+          icon: 'gi/GiConversation',
+          when: [['They ask why.']],
+          response: [['“I needed to know what he was. Now I do.”']],
+        },
+        {
+          icon: 'gi/GiSecretBook',
+          when: [['They ask what he was, or what Light knows of him.']],
+          response: [
+            [
+              'What the shadow stripped from ',
+              refs.pcs.auren,
+              ' is in his records, so he knows him better than they did. He answers each question truthfully, and can tell them things about ',
+              refs.pcs.auren,
+              ' they never knew. It costs him nothing to say.',
+            ],
+          ],
+        },
+      ],
+    },
   ],
 })
