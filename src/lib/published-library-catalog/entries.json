@@ -167,7 +167,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/advanced-huge-monstrous-crab.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -4182,7 +4188,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/black-sand-adder.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -5030,7 +5042,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/bookworm.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -5851,7 +5869,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/burrowing-owl.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -6505,7 +6529,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/carnivorous-ape.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -9687,7 +9717,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/desert-camel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -12800,7 +12836,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/dune-viper.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -13827,7 +13869,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/electric-eel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15264,7 +15312,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/fire-lizard.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15634,7 +15688,13 @@
         "status": "Stat block"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/forest-ray.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16367,7 +16427,13 @@
         }
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-ant.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17339,7 +17405,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-boring-beetle.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17798,7 +17870,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-cobra.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18833,7 +18911,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-dog.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19013,7 +19097,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-eel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20500,7 +20590,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-lamprey.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20915,7 +21011,13 @@
         "source": "https://web.archive.org/web/20030823060503/http://www.wizards.com/dnd/article.asp?x=dnd/dx20020121x7"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-marble-snake.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20975,7 +21077,13 @@
         "source": "https://web.archive.org/web/20030823060503/http://www.wizards.com/dnd/article.asp?x=dnd/dx20020121x7"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-marmoset.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21476,7 +21584,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-piranha.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22223,7 +22337,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-rhinoceros-beetle.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24159,7 +24279,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-water-beetle.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24645,7 +24771,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-wolverine.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27816,7 +27948,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huge-scorpion.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27984,7 +28122,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huge-spider.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30104,7 +30248,13 @@
         "source": "https://koboldpress.com/dungeons-doggos-dig-in-the-dirt-with-a-dwarfs-best-friends-may-6-2026/#h-kamrat-tunnel-companions"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kamrat.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30179,7 +30329,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kappu.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30267,7 +30423,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/killer-frog.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30869,7 +31031,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lamprey.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30926,7 +31094,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/land-lamprey.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31051,7 +31225,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/large-monstrous-scorpion.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31108,7 +31288,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/large-scorpion.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31264,7 +31450,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/large-spider.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -32282,7 +32474,13 @@
         "source": "https://www.dndbeyond.com/monsters/4485930-little-bear-small"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/little-bear.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33691,7 +33889,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/marine-eel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34135,7 +34339,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/medium-monstrous-spider.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34404,7 +34614,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/megalo-centipede.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34630,7 +34846,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/minotaur-lizard.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34701,7 +34923,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mobat.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35299,7 +35527,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mountain-camel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35919,7 +36153,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/night-hunter.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36622,7 +36862,13 @@
         "source": "https://koboldpress.com/dungeons-doggos-dig-in-the-dirt-with-a-dwarfs-best-friends-may-6-2026/#h-olhund-guardian-ale-hound"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/olhund.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38351,7 +38597,13 @@
         "source": "https://koboldpress.com/dungeons-doggos-loyal-dogs-of-the-halflings-and-gnomes-july-10-2026/#h-pennig-riding-hound"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pennig.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38411,7 +38663,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pernicon.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38907,7 +39165,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/poisonous-frog.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -43272,7 +43536,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/rot-grub.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -43927,7 +44197,13 @@
         "status": "Stat block"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/saragon-lyra-bird.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -44869,7 +45145,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shark.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -47756,7 +48038,13 @@
         "source": "https://koboldpress.com/dungeons-doggos-loyal-dogs-of-the-halflings-and-gnomes-july-10-2026/#h-storgin-stone-eaters"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/storgin.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -47825,7 +48113,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/subterranean-lizard.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -49129,7 +49423,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/swarm-of-tanglewasps.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -50618,7 +50918,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/tunnel-worm.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -51879,7 +52185,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/war-camel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -53022,7 +53334,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Beast"]
+    "groups": ["Beast"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/weed-eel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -54679,6 +54997,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bag-with-a-forwarding-address.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -54704,6 +55028,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-baker-buys-ash.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -54731,6 +55061,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bargain-changes-hands.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -54756,6 +55092,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bargain-with-nobody-left-to-collect.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -54783,6 +55125,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-basket-full-of-unripe-berries.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -54808,6 +55156,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-beacon-changes-its-rhythm.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -54835,6 +55189,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bell-auction-chooses-who-rings-the-thaw.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -54860,6 +55220,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bellows-draws-in-the-marsh.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -54887,6 +55253,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-boar-clears-one-path.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -54912,6 +55284,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bone-key-leaves-a-debt.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -54939,6 +55317,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-book-erases-personal-names.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -54964,6 +55348,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-book-moth-connects-two-borrowers-copies.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -54991,6 +55381,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-borrowed-sled-makes-you-responsible-for-its-next-passenger.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55016,6 +55412,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-breath-from-the-drain.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55043,6 +55445,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-brewers-open-challenge.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55068,6 +55476,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-bulette-waits-for-the-loaded-sledge.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55095,6 +55509,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-burning-beard-marks-last-call.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55120,6 +55540,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-buyer-wants-the-old-dents-left-in.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55147,6 +55573,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-campsites-welcome-mark.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55172,6 +55604,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-canceled-debt-still-guarantees-someone-elses-loan.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55199,6 +55637,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cart-with-one-coffin-too-many.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55224,6 +55668,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cat-inhabits-the-fish-scale.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55251,6 +55701,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-ceremonial-mask-appears.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55276,6 +55732,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-child-hires-guides.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55303,6 +55765,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cistern-frog-keeps-its-understudy.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55328,6 +55796,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-citys-night-shift-mislays-its-sunrise.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55355,6 +55829,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cleansing-draws-a-border.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55380,6 +55860,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cold-hand-on-warm-wax.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55407,6 +55893,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-command-nobody-swore.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55432,6 +55924,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-common-room-duel.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55459,6 +55957,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-compass-tuned-to-what-was-stolen.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55484,6 +55988,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cottage-reached-by-knocking.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55511,6 +56021,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-crab-takes-a-small-problem-off-the-deck.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55536,6 +56052,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-credible-compromise-the-villain-refuses.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55563,6 +56085,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-crop-with-one-pollinator.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55588,6 +56116,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-crown-over-a-junk-dealers-mark.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55615,6 +56149,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-crystal-eye-rides-an-empty-boat.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55640,6 +56180,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cup-repaired-each-morning.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55667,6 +56213,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-cupboard-hinge-repeats-whichever-side-opened-it.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55692,6 +56244,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-curious-monster-brings-a-replacement.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55719,6 +56277,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-curse-leaves-empty-nails-in-familiar-houses.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55744,6 +56308,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-curse-with-a-customer.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55771,6 +56341,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dance-beneath-a-quiet-house.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55796,6 +56372,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-debt-made-of-favors.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55823,6 +56405,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-deck-pet-marks-who-actually-handled-the-crate.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55848,6 +56436,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-detectives-case-moved-on.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55875,6 +56469,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-diamond-changes-pockets.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55900,6 +56500,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-disguise-exchange-goes-bad.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55927,6 +56533,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dog-guards-an-empty-camp.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55952,6 +56564,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-door-for-disguises.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -55979,6 +56597,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dragon-changes-altitude-to-make-shelter-for-another-flyer.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56004,6 +56628,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dragon-courts-through-visible-acts-of-upkeep.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56031,6 +56661,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dragon-keeps-its-molted-scales-for-repairs.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56056,6 +56692,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dragons-roof-has-two-built-in-routes-for-rainfall.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56083,6 +56725,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-drifting-fence-reveals-the-salt-road.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56108,6 +56756,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-dryad-offers-seed-instead-of-coin.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56135,6 +56789,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-factions-dues-fund-one-person-the-members-never-meet.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56160,6 +56820,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-familiar-body-carries-a-new-tool.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56187,6 +56853,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-familiar-greeting-ends-when-someone-mentions-the-change.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56212,6 +56884,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-familiar-stall-shuts.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56239,6 +56917,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-farm-keeps-one-room-aired.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56264,6 +56948,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-feather-records-a-touch.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56291,6 +56981,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-fey-village-elects-its-last-visitor.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56316,6 +57012,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-fissure-separates-the-mule-team.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56369,6 +57071,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-flower-sends-back-a-memory.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56394,6 +57102,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-forecast-needs-a-witness-in-both-places.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56446,6 +57160,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-foundation-shelters-the-town-it-displaced.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56524,6 +57244,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-gate-ring-carries-paint-from-a-distant-shutter.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -59001,6 +59727,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-song-pulls-at-doors.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -59052,6 +59784,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-spillway-has-two-legal-fishing-sides.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -64285,6 +65023,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/pay-off-a-thing-the-players-chose-to-keep.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -66183,6 +66927,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/static-as-a-clue.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -66936,6 +67686,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/the-cat-comes-with-evidence.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -72240,6 +72996,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/the-vine-conceals-the-plinth.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -162012,7 +162774,13 @@
         ]
       }
     ],
-    "groups": ["2024 fifth edition"]
+    "groups": ["2024 fifth edition"],
+    "art": [
+      {
+        "file": "/assets/library/species/draenei-manari-lineage.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "species",
@@ -163870,7 +164638,13 @@
         ]
       }
     ],
-    "groups": ["2014 fifth edition"]
+    "groups": ["2014 fifth edition"],
+    "art": [
+      {
+        "file": "/assets/library/species/dragonborn-ravenite-white.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "species",
@@ -266590,6 +267364,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/woodcarvers-tools-1-gp.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266647,6 +267427,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/brewers-supplies.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
