@@ -75787,7 +75787,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "alexandrite"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-58410af5633c0d870d00",
@@ -75927,7 +75936,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "amethyst"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-7d58beede78823b8f6aa",
@@ -76116,7 +76134,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "feed_per_day"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-da077606ca7674c57eca",
@@ -76392,7 +76419,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "aquamarine"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-f69f45e8af35cb09b8ad",
@@ -76983,7 +77019,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "azurite"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-b355420742a36022734f",
@@ -77483,7 +77528,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "merchants_scale"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-5c8d3820b431b30185c1",
@@ -78702,7 +78756,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pouch"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-9ae60577dfd79c33bdb5",
@@ -78940,7 +79003,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "bit_and_bridle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-0ae538dd4cc1885ad93d",
@@ -78988,7 +79060,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "black_pearl"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-58bd1a552a2b1864e774",
@@ -79128,7 +79209,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "spellbook"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-6218e17d496b33ac07ee",
@@ -79373,7 +79463,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "bloodstone"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-60ca5dd0ced79a4e347e",
@@ -79542,7 +79641,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "needles_50"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-af8caa84f1265bac9028",
@@ -80368,7 +80476,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "brewers_supplies"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-bc36616d562358c93c0e",
@@ -81926,7 +82043,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "canvas_1_sq_yd"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-e3630513b4f3bcd13e76",
@@ -82258,7 +82384,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "carpenters_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-e720ea0de4af335b452b",
@@ -82495,7 +82630,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cartographers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-5f7bbfb397067a68006f",
@@ -83013,7 +83157,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chalcedony"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-28056ca4acbe459ebdc7",
@@ -83073,7 +83226,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chalk_1_piece"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-5fdf513f6af1bc502780",
@@ -83727,13 +83889,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 GP", "Weight · 1 lb", "1lb of cinnamon"]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cinnamon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -83920,7 +84085,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "citrine"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-78f40df13b482adae085",
@@ -84149,7 +84323,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "climbers_kit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-565babb30229a163015b",
@@ -85011,13 +85194,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 3 GP", "Weight · 1 lb", "1lb of cloves."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cloves"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -85732,7 +85918,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "common_clothes"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-7660e6faa1bed84eef63",
@@ -85829,7 +86024,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "robe"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-9f523d67acb12dd54986",
@@ -86010,7 +86214,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cooks_utensils"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-fc497c4a927111020200",
@@ -86250,7 +86463,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "costume"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-e87ac9a895a27466a259",
@@ -86360,7 +86582,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cotton_cloth_1_sq_yd"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-2f78f2864035d3ed72d4",
@@ -86700,7 +86931,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "wagon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-af98343058b410c7d05e",
@@ -86758,13 +86998,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 1000 lb", "One cow."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cow"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -87118,7 +87361,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "bolts_20"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-95ba3e44e0da48f07fb4",
@@ -88154,7 +88406,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "diamond"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-daad09a4b29657cc74a2",
@@ -88254,7 +88515,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "dice_set"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-8b0a4ea283fbed09ca28",
@@ -88354,7 +88624,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ink_pen"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-7ba4261d1284e0a2436d",
@@ -88731,7 +89010,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "donkey"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-8c5edf46b34682ee66e8",
@@ -91110,7 +91398,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "flask"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-69da33d77c5d99882ce6",
@@ -91180,7 +91477,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "vial"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-40b3b0fe88f25b0d8342",
@@ -92519,7 +92825,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "fire_opal"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-9659459eaf985c0c8c78",
@@ -92745,17 +93060,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 1 GP",
-              "Weight · 4 lb",
-              "This kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "fishing_tackle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -94494,7 +94808,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "garnet"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-e6e6e87d62dbe8f341a2",
@@ -94640,13 +94963,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 GP", "Weight · 1 lb", "1lb of Ginger."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ginger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -95310,13 +95636,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 GP", "Weight · 75 lb", "One goat."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "goat"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -96521,13 +96850,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 GP", "Weight · 3 lb", "A hammer."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "hammer"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -96901,7 +97233,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cart"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-ab8456a666b4255bc0b9",
@@ -97890,7 +98231,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "hematite"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-ec51d4d2488b006a89a8",
@@ -99000,13 +99350,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25 GP", "Weight · 1 lb", "An hourglass."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "hourglass"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -99179,7 +99532,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "net"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-6fb770e8b38748ad9f42",
@@ -100256,7 +100618,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "jacinth"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-6052aa8522eb77a80d86",
@@ -101040,7 +101411,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "oil"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-02436262b2df1aa9fd1c",
@@ -101477,7 +101857,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lapis_lazuli"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-4058d2763e17679378e5",
@@ -102455,7 +102844,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "linen_1_sq_yd"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-2d52dafd24e2e23cd86f",
@@ -102635,7 +103033,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chicken"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-79a3af5a3b6f5d27efc0",
@@ -102695,7 +103102,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sheep"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-4d6b07cfacfed3820fa1",
@@ -102924,7 +103340,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "map"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-82d46961175e8fd40a8a",
@@ -104095,7 +104520,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "malachite"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-73a84087edbc707a2c66",
@@ -104322,7 +104756,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "case_map_or_scroll"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-76eadae529fbea89b3fa",
@@ -105201,17 +105644,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 2 SP",
-              "Weight · 1 lb",
-              "This tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "mess_kit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -105423,7 +105865,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "miners_pick"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-ba78f54d2313a3b1a68a",
@@ -105671,7 +106122,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "monster_hunters_pack"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-a0592a4875b9dd3a383e",
@@ -105775,7 +106235,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "moonstone"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-a27bdf91e226062565bc",
@@ -105835,7 +106304,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "moorbounder"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-179c3657e77ad0622e0d",
@@ -106147,7 +106625,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "muroosa_balm"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-4e13b3959a6370c8f858",
@@ -107346,7 +107833,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lamp"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-0b0f4c9278aecace1835",
@@ -107651,7 +108147,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "olisuba_leaf"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-131f191f2d43c256d220",
@@ -108010,13 +108515,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 15 GP", "Weight · 1500 lb", "One ox."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ox"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -108161,7 +108669,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pack_saddle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-c807d7f613f5ea6c56cf",
@@ -108323,7 +108840,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lock"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-f653f271b534634b27d3",
@@ -109015,7 +109541,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "parchment"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-13bcac4e0ae59acc8a5b",
@@ -109281,13 +109816,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 GP", "Weight · 1 lb", "1lb of pepper."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pepper"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -109531,7 +110069,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "perfume"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-493aa68e4083c337531d",
@@ -109829,7 +110376,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "peridot"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-d531be113c11786eee19",
@@ -110247,13 +110803,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 3 GP", "Weight · 400 lb", "One pig."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pig"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -110579,7 +111138,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pitcher"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-ebb6549d9309d400d3e0",
@@ -110673,13 +111241,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 CP", "Weight · 0.25 lb", "A piton for climbing."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "piton"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -115911,7 +116482,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rhodochrosite"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-ded9b70f561ab970c185",
@@ -118010,7 +118590,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "saddlebags"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-90429faef8845d2ebb92",
@@ -118064,13 +118653,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 15 GP", "Weight · 1 lb", "1lb of saffron."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "saffron"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -118362,7 +118954,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sardonyx"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-ca7d5ff1a3358da9706c",
@@ -119381,13 +119982,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 SP", "For sealing written letters."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sealing_wax"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -121470,13 +122074,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 GP", "A ring with a signet on it."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "signet_ring"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -121524,7 +122131,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "silk_1_sq_yd"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-435ecc2f636a8a31048a",
@@ -121567,7 +122183,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rope"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-f4b789ac5e847866512a",
@@ -122090,7 +122715,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sledgehammer"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-5e72a58dd3ff3b16e0cd",
@@ -122812,13 +123446,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 CP", "For cleaning."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "soap"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -123432,7 +124069,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "spiked_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-f3185630b6ae208d270c",
@@ -123521,7 +124167,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "spinel"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-983d2ca1e72b78bccb2f",
@@ -124379,7 +125034,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "star_sapphire"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-fc92c25bdbedee6f226e",
@@ -124479,7 +125143,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "mirror"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-13dba01a8b57e4734408",
@@ -125420,7 +126093,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "tankard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-ac068a72325fa160b59a",
@@ -125740,7 +126422,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "theki_root"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-0cab016a16e6853f6b56",
@@ -126731,7 +127422,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "topaz"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-6aced299ea457762aa56",
@@ -126897,13 +127597,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 GP", "Can be used as a druidic focus."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "totem"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -126991,7 +127694,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rations"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-85334175ef551e69180c",
@@ -127889,7 +128601,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "tent"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-4f060df99b1f372f65dd",
@@ -128779,7 +129500,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "wand_of_magic_detection"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-5212154bee386ad23f9e",
@@ -130294,13 +131024,16 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 CP", "Weight · 1 lb", "For sharpening."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "whetstone"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -130662,7 +131395,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "willowshade_oil"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-e6fd8b3a8f7213eb52f9",
@@ -131074,7 +131816,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "abacus"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
+          }
+        }
       },
       {
         "id": "printing-339531bb6d6c65dcecbe",
@@ -131482,7 +132233,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "zircon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        }
       },
       {
         "id": "printing-a32c431d1a200fd87576",

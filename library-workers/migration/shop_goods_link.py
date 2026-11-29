@@ -28,6 +28,21 @@ def variants(n):
   return [' '.join(sorted(v)) for v in out]
 
 
+# Shop names the books print differently: the shop's name, then the typed entry's key.
+ALIASES = {
+  'Animal feed (one day)': 'feed_per_day', 'Balance scales': 'merchants_scale', 'Belt pouch': 'pouch',
+  'Blank spellbook': 'spellbook', 'Brewing supplies': 'brewers_supplies', 'Carpentry tools': 'carpenters_tools',
+  'Cartography tools': 'cartographers_tools', 'Climbing kit': 'climbers_kit', 'Common robes': 'robe',
+  'Cooking utensils': 'cooks_utensils', 'Costume clothes': 'costume', 'Covered wagon': 'wagon',
+  'Crossbow bolts (20)': 'bolts_20', 'Blowgun needles (50)': 'needles_50', 'Dice': 'dice_set', 'Dip pen': 'ink_pen',
+  'Empty flask': 'flask', 'Empty vial': 'vial', 'Handcart': 'cart', 'Hunting net': 'net', 'Lamp oil (flask)': 'oil',
+  'Live chicken': 'chicken', 'Live sheep': 'sheep', 'Local map': 'map', 'Map case': 'case_map_or_scroll',
+  'Oil lamp': 'lamp', 'Padlock': 'lock', 'Parchment sheet': 'parchment', 'Perfume vial': 'perfume',
+  'Trail rations (one day)': 'rations', 'Steel mirror': 'mirror', 'Two-person tent': 'tent',
+  'Silk Rope (50 feet)': 'rope', 'Wooden abacus': 'abacus', 'Wand of Detect Magic': 'wand_of_magic_detection',
+}
+
+
 def main():
   typed = json.load(open(sys.argv[1]))
   index = {}
@@ -37,6 +52,10 @@ def main():
       # SRD 5.2.1 wins over the campaign's own and older books.
       if not cur or e['pub'] == 'srd_5_2_1':
         index[norm(e['name'])] = (ref, e['key'], e['pub'])
+  by_key = {}
+  for kind, ref in (('magic', 'magicItems'), ('equipment', 'equipment')):
+    for e in typed[kind]:
+      if e['key'] not in by_key or e['pub'] == 'srd_5_2_1': by_key[e['key']] = (ref, e['key'], e['pub'])
   raw = open(CAT).read()
   cat = json.loads(raw)
   assort_src = open(ASSORT).read()
@@ -45,7 +64,7 @@ def main():
   for r in cat:
     if r['type'] != 'items' or not any(p['label'] == 'Shop stock' for p in r['printings']): continue
     if any(p.get('typed') for p in r['printings']): continue
-    hit = next((index[v] for v in variants(r['name']) if v in index), None)
+    hit = by_key.get(ALIASES[r['name']]) if r['name'] in ALIASES else next((index[v] for v in variants(r['name']) if v in index), None)
     if not hit:
       missing.append(f"{r['group']} | {r['name']}"); continue
     ref, key, pub = hit
