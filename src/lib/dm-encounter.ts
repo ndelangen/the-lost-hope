@@ -106,6 +106,10 @@ export function combatantView(entry: RosterEntry, roster: readonly RosterEntry[]
   const record = creatureRecord(entry.source)
   const stats = resolveStatBlock(record?.stats)
   const derived = stats ? playableStats(stats) : undefined
+  // A boss whose book adds hit points per player character starts with them for this party.
+  const maxHp = derived
+    ? derived.maxHp + (derived.hitPointsPerPlayer ?? 0) * currentParty().length
+    : undefined
   return {
     id: entry.id,
     name: combatantName(entry, roster, record?.name ?? entry.source.key),
@@ -113,7 +117,7 @@ export function combatantView(entry: RosterEntry, roster: readonly RosterEntry[]
     avatar: realAvatar(record?.avatar),
     stats,
     derived,
-    start: derived ? { maxHp: derived.maxHp, ac: derived.ac } : undefined,
+    start: derived ? { maxHp, ac: derived.ac } : undefined,
     effects: record ? activeEffects(entry.source.ref, record.slug) : [],
     tracked: true,
     source: entry.source,

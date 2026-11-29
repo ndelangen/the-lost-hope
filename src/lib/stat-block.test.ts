@@ -118,6 +118,25 @@ describe('derived stat block', () => {
     ).toEqual(['piercing', 'poison'])
   })
 
+  it('adds the hit points a boss gains per player character after the base', () => {
+    const derived = deriveStatBlock({ ...direWolf, hitPointsPerPlayer: 22 })
+    expect(derived.hitPoints).toBe('22 (3d10 + 6) plus 22 per player character')
+    expect(derived.maxHp).toBe(22)
+    expect(derived.hitPointsPerPlayer).toBe(22)
+  })
+
+  it('reads the proficiency bonus of an NPC printed without a challenge rating', () => {
+    const { cr: _cr, source: _source, ...noCr } = direWolf
+    const npc = PrintedStatBlock.parse({ ...noCr, printed: { proficiencyBonus: 3 } })
+    const derived = deriveStatBlock(npc)
+    expect(derived.proficiencyBonus).toBe(3)
+    expect(derived.experience).toBe(0)
+    expect(derived.skills.map(({ label, bonus }) => [label, bonus])).toEqual([
+      ['Perception', 7],
+      ['Stealth', 5],
+    ])
+  })
+
   it('summarises save DCs from ability text', () => {
     expect(plainStatParts(abilitySummary(direWolf.abilities[1]!, direWolf)!)).toBe('DC 12 Wis save')
     expect(deriveStatBlock(direWolf).saveDc.con).toBe(12)

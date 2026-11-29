@@ -359,8 +359,10 @@ export function sourceName(key: string) {
 
 export type DerivedStats = DerivedStatBlock & {
   maxHp: number
-  /** "22 (3d10 + 6)" */
+  /** "22 (3d10 + 6)", or "175 (10d20 + 70) plus 175 per player character" */
   hitPoints: string
+  /** Hit points the book adds for each player character, on top of `maxHp`. */
+  hitPointsPerPlayer?: number
   ac: number
   initiative: number
   experience: number
@@ -369,6 +371,28 @@ export type DerivedStats = DerivedStatBlock & {
   passivePerception: number
   /** Special senses with their range in feet, in glossary order. */
   senses: { sense: Sense; feet: number }[]
+}
+
+/**
+ * Hit points as the book prints them. A printed total the dice don't produce stands alone: its
+ * formula would not add up. Hit points added per player character follow the base.
+ */
+function hitPointsText(
+  stats: AnyStatBlock,
+  derivedMaxHp: number,
+  printedHp: number | undefined,
+  conModifier: number,
+) {
+  if (!isCreature(stats)) return String(stats.maxHp)
+  const base = !stats.hitDice
+    ? // A summoned creature has hit points but no hit dice.
+      String(derivedMaxHp)
+    : printedHp !== undefined && printedHp !== derivedMaxHp
+      ? `${printedHp} (${stats.hitDice})`
+      : rollText(stats.hitDice, dice(stats.hitDice).count * conModifier)
+  return stats.hitPointsPerPlayer
+    ? `${base} plus ${stats.hitPointsPerPlayer} per player character`
+    : base
 }
 
 /** The numbers a stat block implies: HP, bonuses, DCs, and what ability text refers to. */
@@ -426,15 +450,10 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
     modifier: modifiers,
     proficiencyBonus: pb,
     maxHp: printed?.hitPoints ?? derivedMaxHp,
-    // A printed total the dice don't produce stands alone: its formula would not add up.
-    hitPoints: !isCreature(stats)
-      ? String(stats.maxHp)
-      : !stats.hitDice
-        ? // A summoned creature has hit points but no hit dice.
-          String(derivedMaxHp)
-        : printed?.hitPoints !== undefined && printed.hitPoints !== derivedMaxHp
-          ? `${printed.hitPoints} (${stats.hitDice})`
-          : rollText(stats.hitDice, dice(stats.hitDice).count * modifiers.con),
+    hitPoints: hitPointsText(stats, derivedMaxHp, printed?.hitPoints, modifiers.con),
+    ...(isCreature(stats) && stats.hitPointsPerPlayer
+      ? { hitPointsPerPlayer: stats.hitPointsPerPlayer }
+      : {}),
     ac: stats.ac,
     initiative: printed?.initiative ?? modifiers.dex + pb * proficiencyMultiplier(stats.initiative),
     experience: isCreature(stats) && stats.cr ? experience(stats.cr) : 0,
