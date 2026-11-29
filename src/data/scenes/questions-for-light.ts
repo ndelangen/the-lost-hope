@@ -55,7 +55,7 @@ export default createScene({
           say: [
             ['I believe you have questions for me.'],
             [
-              'But please be aware that every question has a cost, and you are not the ones paying it, so try to make this quick.',
+              'Please be aware that this conversation has a price, and you are not the ones paying it.',
             ],
             ['Now ask.'],
           ],
