@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiMountains',
   type: 'region',
   parent: refs.locations.ethium,
-  at: [788, 158],
+  at: [2304, 410],
   notes: [['A region of ', refs.locations.ethium, '. Its name is not a hidden clue.']],
 })

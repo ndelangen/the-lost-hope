@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiVillage',
   type: 'settlement',
   parent: refs.locations.ethium,
-  at: [236, 560],
+  at: [584, 1700],
   notes: [['A town ruled by ', refs.npcs.lord_malachar, '. Its residents fear their lord.']],
 })

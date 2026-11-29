@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiHidden',
   type: 'settlement',
   parent: refs.locations.ethium,
-  at: [315, 438],
+  at: [891, 1270],
   notes: [
     [
       'A settlement reached from ',

@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'lucide/MountainSnow',
   type: 'wilderness',
   parent: refs.locations.ethium,
-  at: [394, 595],
+  at: [1091, 1638],
   notes: [
     [
       'A mountain range on the route from ',
