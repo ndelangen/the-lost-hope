@@ -2,8 +2,8 @@ import { refs } from '#/data/generated/refs.ts'
 import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
-  name: 'Korrag Stonevow',
-  avatar: '/assets/npcs/korrag-stonevow-portrait.png',
+  name: 'Sergeant Collins',
+  avatar: '/assets/npcs/sergeant-collins-portrait.png',
   species: 'Orc',
   secretMemberships: [
     { organization: refs.organizations.the_eyeless_hand, status: 'active', rank: 'Member' },
@@ -24,7 +24,7 @@ export default createNPC({
   ],
   background: [
     [
-      'The commanding officer of the old squad of ',
+      'The sergeant who led the old squad of ',
       refs.pcs.devan,
       ': his superior and the one who taught him to fight. One on one he is still the stronger of the two.',
     ],
@@ -138,15 +138,15 @@ export default createNPC({
           dc: 'cha',
           target: { area: { shape: refs.rules.emanation, size: 30 }, chosen: true },
           onFail: {
-            also: [{ effect: 'frightened-of-korrag' }],
+            also: [{ effect: 'frightened-of-collins' }],
           },
         },
         uses: 1,
         recharge: 'Short rest',
         effects: [
           {
-            key: 'frightened-of-korrag',
-            name: 'Frightened of Korrag',
+            key: 'frightened-of-collins',
+            name: 'Frightened of Collins',
             lands: { on: 'failed-save' },
             conditions: [refs.rules.frightened],
             lasts: { kind: 'time', amount: '1', unit: 'minute' },
