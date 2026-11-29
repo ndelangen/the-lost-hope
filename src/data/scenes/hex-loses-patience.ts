@@ -149,6 +149,24 @@ export default createScene({
           ],
         },
         {
+          icon: 'gi/GiPointing',
+          when: [
+            [
+              'They come back from ',
+              refs.scenes.questions_for_light,
+              ' having wasted their questions, or ask ',
+              refs.npcs.hex,
+              ' what they should ask.',
+            ],
+          ],
+          response: [
+            [
+              refs.npcs.hex,
+              ' still will not explain anything, but gives tips on what to ask: “Ask him what he is always writing. Then ask what happens when he stops.” “Ask why he cannot leave.” “Ask if the guild is all there is.” “Ask why he does not just stop.” One or two tips at a time, never the answers.',
+            ],
+          ],
+        },
+        {
           icon: 'gi/GiShrug',
           when: [['They laugh it off, or take offence.']],
           response: [

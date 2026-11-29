@@ -28,7 +28,11 @@ export default createScene({
       ' has passed, he only answers: exactly what he is asked, truthfully, and nothing more. A vague question gets a small answer and a sharp one gets a lot. A question they have not earned yet he meets with a question of his own.',
     ],
     [
-      'There is no order to this scene. Let the players lead, and play whichever answer below fits what they ask. The second part of the test is not worked out yet.',
+      'There is no order to this scene. Let the players lead, and play whichever answer below fits what they ask. The party has a set amount of his time each day, about ten questions. Jokes and bad questions use it up just the same, and he sends them away to try again tomorrow. They can run this scene again on each later day, and ask ',
+      refs.npcs.hex,
+      ' for tips between visits (',
+      refs.scenes.hex_loses_patience,
+      ').',
     ],
     [
       'The aim: by the time they get here, the players can guess what he will tell them, from the Dust-lost, the bard and the logbooks of Rustmoor. If they guess it before he says it, that is a win. Let him confirm it.',
