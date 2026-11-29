@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Old Battlefield',
-  aliases: ['The Scrapfields', 'The Graveyard of Giants', 'The Scarred Lands'],
+  aliases: ['The Scrapfields', 'The Graveyard of Giants', 'The Scarred Lands', 'The Meeting Front'],
   icon: 'gi/GiBattleMech',
   illustration: '/assets/locations/the-old-battlefield-illustration.png',
   type: 'wilderness',
@@ -27,6 +27,9 @@ export default createLocation({
       'Old dwarven veterans of the Second Great War, who built and marched the war machines, call it the Graveyard of Giants, for the machines they left there.',
     ],
     ['The elves, who lost that war here, call it the Scarred Lands.'],
+    [
+      'In the marshals’ own records, and among their officers and soldiers, it is the Meeting Front: whichever marshals are at war, this is where they still meet.',
+    ],
   ],
   background: [
     [
