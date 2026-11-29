@@ -625,12 +625,13 @@ export default createScene({
         {
           do: [
             [
+              'If ',
               refs.pcs.auren,
-              ' makes a DC 18 ',
+              ' accepted the price, there is no roll: he lets the statement in, it catches his mind in a loop and holds him for a moment. If he refused, he makes a DC 18 ',
               refs.rules.cha,
               ' ',
               refs.rules.saving_throw,
-              '. If he fails, the statement catches his mind in a loop and holds him for a moment. ',
+              ', and on a fail the same happens. ',
               refs.npcs.light_13th_marshal,
               ' uses it to reach into his mind and bring in just enough chaos that the perfect memory starts to degrade, until it is of no use to ',
               refs.npcs.the_father,
@@ -651,7 +652,7 @@ export default createScene({
               ' agreed to the price or refused it. Even a yes gets the paradox: he does it this way for the drama of it.',
             ],
             [
-              'Not worked out yet: what a successful save gives ',
+              'Not worked out yet: what a successful save gives a refusing ',
               refs.pcs.auren,
               ', and whether the guild tattoo lets him reach into a member’s mind at all.',
             ],
