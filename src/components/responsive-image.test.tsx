@@ -20,7 +20,7 @@ describe('ResponsiveImage', () => {
     )
 
     const image = screen.getByAltText('Jim') as HTMLImageElement
-    expect(image.getAttribute('src')).toMatch(/jim\.[a-f\d]+\.w32\.jpg$/u)
+    expect(image.getAttribute('src')).toMatch(/\/derived\/[a-f\d]{16}\.w32\.jpg$/u)
     expect(image.getAttribute('srcset')).toContain('w64.jpg 64w')
     expect(image.getAttribute('srcset')).not.toContain('w128.jpg')
     expect(image.getAttribute('sizes')).toBe('20px')

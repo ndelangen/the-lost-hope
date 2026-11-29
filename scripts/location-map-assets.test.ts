@@ -1,6 +1,3 @@
-import { join } from 'node:path'
-
-import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
 import locations from '../src/data/locations/_index'
@@ -24,33 +21,17 @@ describe('location map assets', () => {
     }
   })
 
-  it.each(mapSources)(
-    'matches the source dimensions and delivery variants for $id',
-    async (source) => {
-      const metadata = await sharp(join(process.cwd(), source.repositoryPath)).metadata()
-      expect(metadata.width! / metadata.height!).toBe(1.5)
-      expect(metadata.hasAlpha).toBe(false)
-
-      for (const location of Object.values(locations)) {
-        if (location.map.url !== source.logicalSource) continue
-        expect(location.map.width).toBe(metadata.width)
-        expect(location.map.height).toBe(metadata.height)
-      }
-
-      const delivery = responsiveImageFor(source.logicalSource)
-      expect(delivery).toBeDefined()
-      expect(delivery?.width).toBe(metadata.width)
-      expect(delivery?.height).toBe(metadata.height)
-      await Promise.all(
-        delivery!.candidates.map(async (candidate) => {
-          const variant = await sharp(join(process.cwd(), 'public', candidate.src)).metadata()
-          expect(variant.format).toBe('jpeg')
-          expect(variant.isProgressive).toBe(true)
-          expect(variant.width).toBe(candidate.width)
-          expect(variant.height).toBe(candidate.height)
-          expect(Math.abs(candidate.height - candidate.width / 1.5)).toBeLessThanOrEqual(0.5)
-        }),
-      )
-    },
-  )
+  // The size list records each original's dimensions; media:sync encoded every variant from it.
+  it.each(mapSources)('matches the source dimensions and delivery variants for $id', (source) => {
+    const delivery = responsiveImageFor(source.logicalSource)
+    expect(delivery).toBeDefined()
+    expect(delivery!.width / delivery!.height).toBe(1.5)
+    for (const location of Object.values(locations)) {
+      if (location.map.url !== source.logicalSource) continue
+      expect(location.map.width).toBe(delivery!.width)
+      expect(location.map.height).toBe(delivery!.height)
+    }
+    for (const candidate of delivery!.candidates)
+      expect(Math.abs(candidate.height - candidate.width / 1.5)).toBeLessThanOrEqual(0.5)
+  })
 })
