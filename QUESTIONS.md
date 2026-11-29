@@ -186,8 +186,8 @@ Every question must include **what we already know** — many sit unanswered acr
   - _Context:_ The [Faceless Shadow](/npcs/detail/faceless-shadow) left the [Cursed Shadow Sword](/items/detail/cursed-shadow-sword) in [Roberto](/npcs/detail/roberto). It decayed [Verdant Haven Forest](/locations/detail/verdant-haven-forest), broke [Verdant Haven](/locations/detail/verdant-haven)'s ward, and later released a shadow that killed a wolf and nearly killed [Jim](/pcs/detail/jim). In Session 13, the [Gruumsh High Priest](/npcs/detail/gruumsh-high-priest) treated its curse after it blackened his hand and recoiled from him. In Session 15, Jim received the uncursed [Shadow Sword](/items/detail/shadow-sword) back. Whether both shadows are the same entity and what became of the blade's shadow remain unknown.
   - _Session:_ 9, 13, 15 ([n2-e073](/events/the-party-rescues-roberto-from-a-faceless-shadow), [n2-e078](/events/the-cursed-swords-shadow-nearly-kills-jim), [n2-e132](/events/detail/the-high-priest-frees-jim-from-pain-and-cleanses-the-shadow-sword), [n2-e162](/events/detail/jim-retrieves-the-shadow-sword-after-the-temple-departs))
 
-- **How reliable was Roberto’s interrogation, and did an Eyeless Hand splinter cell destroy Fairhaven?**
-  - _Context:_ Roberto implicated Mortimer in the Hand’s gradual takeover and claimed a splinter cell destroyed the city without necessarily receiving the Father’s approval. Devan obtained this information during the interrogation that ended in Roberto’s death.
+- **Was Mortimer really part of the Hand’s takeover of Fairhaven?**
+  - _Context:_ Roberto implicated Mortimer in the Hand’s gradual takeover during the interrogation that ended in his death. His splinter-cell claim is settled (it is the Father’s cover story), but the Mortimer part is not.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
 - **What is the Continent of the Dead?**
