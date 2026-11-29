@@ -53,6 +53,7 @@ class M:
   def __init__(s,g): s.g=g
   def group(s,i): return s.g[i]
 def lenient(text):
+  text=re.sub(r'^(?:Make an? )?Melee (Weapon|Spell) or Ranged \1 Attack',r'Melee or Ranged \1 Attack',text,flags=re.I)
   h=re.match(r'^(?:Make an? )?(Melee|Ranged|Melee or Ranged) (?:weapon |spell )?attack(?: roll)?[:,]? ?(?:at )?\+?(-?\d+)(?: to hit)?',text,re.I)
   if not h:
     # "+5 to hit with a melee…", or the bonus before the kind: "Make a +7 melee weapon attack".
@@ -386,12 +387,31 @@ def finalize(block,scores,prof,issues):
       elif t!='': merged.append(t)
     if 'spellcasting' in ab['name'].lower() or re.search(r'\bcasts? ',' '.join(x for x in merged if isinstance(x,str))):
       merged=[y for x in merged for y in (spell_tokens(x) if isinstance(x,str) else [x])]
+    # An attack roll written in prose (one that only restrains, or a spell list's attack bonus)
+    # keeps its bonus as a toHit token the block derives.
+    merged=[y for x in merged for y in (attack_tokens(x,scores,prof,caster) if isinstance(x,str) else [x])]
     # Rolls in the prose ("6 (1d12) acid damage") become roll tokens the block works out.
     merged=[y for x in merged for y in (roll_tokens(x,scores) if isinstance(x,str) else [x])]
     left=' '.join(x for x in merged if isinstance(x,str))
     if re.search(r'\d+ \(\d+d\d+',left) or re.search(r'[+−-]\d+ to hit|attack(?: roll)?:? [+−-]\d',left,re.I):
       issues.append(f"{ab['name']}: printed numbers left in prose")
     ab['text']=merged
+ATTACK_BONUS=re.compile(r'\b((?:Melee|Ranged)(?: or Ranged)?( Weapon| Spell)?(?: or Ranged(?: Weapon| Spell))? Attack(?: Roll)?:?,? )([+−-]\d+)( to hit)?',re.I)
+def attack_tokens(text,scores,prof,caster):
+  """"Ranged Weapon Attack: +5 to hit" as a toHit token on the ability its bonus derives from,
+  or on the likeliest ability with the book's bonus kept."""
+  out=[]; pos=0
+  for m in ATTACK_BONUS.finditer(text):
+    v=int(m.group(3).replace('−','-'))
+    spell=(m.group(2) or '').strip().lower()=='spell'
+    pool=(([caster] if caster else [])+['int','wis','cha']) if spell else ['str','dex']
+    hits=[a for a in pool if mod(scores[a])+prof==v]
+    out.append(text[pos:m.start()]+m.group(1))
+    out.append({'toHit':hits[0]} if hits else {'toHit':caster if spell and caster else max(pool,key=lambda x:scores[x]),'printed':v})
+    pos=m.end()
+    if m.group(4): out.append(' to hit')
+  if pos<len(text): out.append(text[pos:])
+  return [x for x in out if x!='']
 ROLL=re.compile(r'(\d+) \((\d+d(?:4|6|8|10|12|20))(?: ?([+−-]) ?(\d+))?\)')
 def roll_tokens(text,scores):
   '''"6 (1d12)" and "12 (2d6 + 5)" as roll tokens: the dice, and the ability whose modifier the
@@ -430,13 +450,16 @@ def convert(r,p):
     if not v: raise Fail('missing score '+a)
     scores[a]=int(v)
     if not 1<=scores[a]<=30: raise Fail(f"score {a} {v} out of range")
-  m=re.match(r'(\d+d\d+)(?: ?([+−-]) ?(\d+))?$',hd.replace('–','-'))
-  if not m: raise Fail('hit dice '+hd)
-  dice=m.group(1); n=int(dice.split('d')[0])
-  bonus=int(m.group(3) or 0)*(-1 if m.group(2) in ('-','−') else 1)
   # The book's own numbers win where they break the formula.
   book={}
-  if avg(dice,n*mod(scores['con']))!=int(hp): book['hitPoints']=int(hp)
+  if hd.lower()=='none' or re.fullmatch(r'\d+d1',hd.strip()):
+    # Fixed hit points with no hit dice (a minion, an animated object): the book's number.
+    dice=None; book['hitPoints']=int(hp)
+  else:
+    m=re.match(r'(\d+d\d+)(?: ?([+−-]) ?(\d+))?$',hd.replace('–','-'))
+    if not m: raise Fail('hit dice '+hd)
+    dice=m.group(1); n=int(dice.split('d')[0])
+    if avg(dice,n*mod(scores['con']))!=int(hp): book['hitPoints']=int(hp)
   cls=' '.join(sec(p,'Classification') or [])
   if not cls and g('Size') and g('Type'):
     # Encounter-reference printings keep size, type and alignment as separate statistics.
@@ -454,7 +477,7 @@ def convert(r,p):
   cr=cr.split(' ')[0]
   if not re.match(r'^\d+(/\d+)?$',cr): raise Fail('cr '+cr)
   prof=pb(cr)
-  block={**({'swarmOf':swarm.group(2).lower()} if swarm else {}),'size':size,'type':ctype,'cr':cr,'ac':int(re.match(r'\d+',ac).group()),'hitDice':dice,
+  block={**({'swarmOf':swarm.group(2).lower()} if swarm else {}),'size':size,'type':ctype,'cr':cr,'ac':int(re.match(r'\d+',ac).group()),**({'hitDice':dice} if dice else {}),
          'speed':parse_speed(g('Speed') or '0'),'scores':scores}
   other=' '.join((sec(p,'Other statistics') or [])+(sec(p,'Skills') or [])+(sec(p,'Senses') or []))
   skills={}
@@ -623,7 +646,7 @@ def convert(r,p):
         if rest: rest=rest[0].upper()+rest[1:]
         if rest: ab['text']=[rest]
       else:
-        if re.search(r'attack',text,re.I) and re.search(r'\+\d+',text) and not name.startswith('Multiattack'): issues.append(f'{name}: unparsed attack')
+        if re.search(r'attack',text,re.I) and re.search(r'\+\d+',text) and not name.startswith('Multiattack') and re.search(r'Hit:?[^.]*?\d+ \(\d+d\d+[^)]*\) \w+ damage',text,re.I): issues.append(f'{name}: unparsed attack')
         ab['text']=[text]
       abilities.append(ab)
   # A spell list can run straight into the next trait ("…faerie fire Spider Climb. The drider…"):
@@ -703,6 +726,9 @@ def convert(r,p):
     ar=t_.get('area')
     if ar and ((ar['shape']=='line')!=('width' in ar) or not ar.get('size')): issues.append(f"{ab_['name']}: save area not readable")
     if 'range' in t_ and not t_['range']: issues.append(f"{ab_['name']}: save range of 0")
+    a_=ab_.get('attack',{})
+    for d_ in a_.get('damage',[])+a_.get('twoHanded',[])+ab_.get('save',{}).get('onFail',{}).get('damage',[]):
+      if not re.fullmatch(r'\d+d(4|6|8|10|12|20)|[1-9]\d*',d_['dice']): issues.append(f"{ab_['name']}: dice {d_['dice']} the stat block can't roll")
   return block,meta,issues
 def main():
   recs=[]

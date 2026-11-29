@@ -934,4 +934,33 @@ export default createPublications({
     name: "Xanathar's Guide to Everything",
     ruleset: '5e-2014',
   },
+  adventure_with_muk: {
+    name: 'Adventure with Muk',
+    publisher: 'Wizards of the Coast',
+    ruleset: '5e-2014',
+  },
+  sapphire_anniversary_dice_set: {
+    name: 'Sapphire Anniversary Dice Set',
+    ruleset: '5e-2014',
+  },
+  baker_s_doesn_t: {
+    name: "Baker's Doesn't",
+    ruleset: '5e-2024',
+  },
+  nerds_restoring_harmony_circus_of_illusions: {
+    name: 'NERDS Restoring Harmony: Circus of Illusions',
+    ruleset: '5e-2014',
+  },
+  return_to_glory: {
+    name: 'Return to Glory',
+    ruleset: '5e-2014',
+  },
+  divine_contention: {
+    name: 'Divine Contention',
+    ruleset: '5e-2014',
+  },
+  vecna_dossier: {
+    name: 'Vecna Dossier',
+    ruleset: '5e-2014',
+  },
 })

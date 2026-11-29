@@ -92,5 +92,83 @@ export default createPublicationMonsters({
         ],
       },
     },
+    male_steeder: {
+      name: 'Male Steeder',
+      page: 62,
+      alignment: 'unaligned',
+      languages: [],
+      habitats: ['Underdark', 'Duergar settlements'],
+      appearance: [
+        ['A pony-sized tarantula-like steeder with compact body and long, bristled legs.'],
+      ],
+      stats: {
+        size: 'medium',
+        type: 'beast',
+        cr: '1/4',
+        ac: 12,
+        armor: 'natural armor',
+        hitDice: '2d8',
+        speed: { walk: 30, climb: 30 },
+        scores: { str: 15, dex: 12, con: 14, int: 2, wis: 10, cha: 3 },
+        skills: { stealth: 'expert' },
+        senses: { darkvision: 120 },
+        abilities: [
+          {
+            key: 'spider-climb',
+            name: 'Spider Climb',
+            timing: 'trait',
+            icon: 'lucide/MoveUp',
+            text: [
+              'It can climb difficult surfaces, including ceilings upside down, without an ability check.',
+            ],
+          },
+          {
+            key: 'leap',
+            name: 'Leap',
+            timing: 'trait',
+            icon: 'gi/GiFrogFoot',
+            text: [
+              'If its speed is at least 30 ft., the steeder can spend all its movement on its turn to jump up to 60 ft. vertically or horizontally.',
+            ],
+          },
+          {
+            key: 'bite',
+            name: 'Bite',
+            timing: 'action',
+            icon: 'gi/GiFangs',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 5,
+              damage: [{ dice: '1d8', type: rules.piercing, addModifier: true, printedAverage: 7 }],
+            },
+            save: {
+              ability: 'con',
+              dc: 'con',
+              target: { creatures: 1, range: 5, which: 'it hits' },
+              onFail: {
+                damage: [{ dice: '1d8', type: rules.acid }],
+              },
+              onSuccess: 'half',
+            },
+          },
+          {
+            key: 'sticky-leg-recharges-when-no-creatures-are-grappled-by-the-steeder',
+            name: 'Sticky Leg (recharges when no creatures are grappled by the steeder)',
+            timing: 'action',
+            icon: 'gi/GiBull',
+            text: [
+              'Melee weapon attack, ',
+              { toHit: 'str' },
+              ' to hit',
+              ', reach 5 ft., one Small or Tiny creature. On a hit, the target sticks to its leg and is ',
+              rules.grappled,
+              ' until it escapes (escape DC 12).',
+            ],
+          },
+        ],
+      },
+    },
   },
 })
