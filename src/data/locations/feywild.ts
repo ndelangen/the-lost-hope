@@ -4,8 +4,6 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'Feywild',
   icon: 'gi/GiFairyWand',
-  type: 'realm',
-  parent: refs.locations.world,
   notes: [
     [
       'A realm toward which ',
