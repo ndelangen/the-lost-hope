@@ -35,7 +35,9 @@ export default createScene({
     [
       'The rest of the party is asleep in ',
       refs.locations.rustmoor,
-      ', so this is a scene for one player while the others watch.',
+      ', so this is a scene for one player while the others watch. He is in ',
+      refs.locations.fajanet,
+      ' for only a few hours, and whatever happens, if he lives he is back before the party wakes.',
     ],
     [
       'Give the other players something to do at the table meanwhile: the “Still Alive” sheet that ',
@@ -745,7 +747,7 @@ export default createScene({
       ],
     },
     {
-      title: 'Saved, or alone until dawn',
+      title: 'Saved, or alone in the dark',
       lines: [
         {
           note: [
@@ -773,7 +775,7 @@ export default createScene({
               refs.locations.rustmoor,
               ': ',
               refs.pcs.auren,
-              ' steps out of the booth as the others wake, and is with the party for their second day there.',
+              ' steps out of the booth before the others wake, and is with the party for their second day there.',
             ],
             [
               refs.pcs.auren,
@@ -822,11 +824,19 @@ export default createScene({
           followUps: [
             {
               icon: 'gi/GiSunrise',
-              when: [[refs.pcs.auren, ' holds out until dawn: fighting, hiding or resisting.']],
+              when: [[refs.pcs.auren, ' holds out on his own: fighting, hiding or resisting.']],
               response: [
                 [
+                  'He does not have to last the whole night. Once he has held out long enough, ',
                   refs.npcs.light_13th_marshal,
-                  ' finds him at sunrise as if nothing happened, and asks how the walk was.',
+                  ' steps out of the dark as if nothing happened, asks how the walk was, and walks him to the booth.',
+                ],
+                [
+                  'The whole visit lasts only a few hours. ',
+                  refs.pcs.auren,
+                  ' is back in ',
+                  refs.locations.rustmoor,
+                  ' before the party wakes.',
                 ],
               ],
             },
