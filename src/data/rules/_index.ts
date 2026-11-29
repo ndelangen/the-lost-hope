@@ -102,6 +102,24 @@ import {
   slashing,
   thunder,
 } from './damage-types.ts'
+import {
+  ammunition,
+  finesse,
+  heavy,
+  light,
+  loading,
+  thrown,
+  two_handed,
+  versatile,
+  cleave,
+  graze,
+  nick,
+  push,
+  sap,
+  slow,
+  topple,
+  vex,
+} from './equipment.ts'
 import { death_saving_throw, long_rest, short_rest } from './rests.ts'
 import { blindsight, darkvision, tremorsense, truesight } from './senses.ts'
 import {
@@ -269,4 +287,20 @@ export default {
   hit_point_dice,
   expertise,
   stable,
+  ammunition,
+  finesse,
+  heavy,
+  light,
+  loading,
+  thrown,
+  two_handed,
+  versatile,
+  cleave,
+  graze,
+  nick,
+  push,
+  sap,
+  slow,
+  topple,
+  vex,
 }

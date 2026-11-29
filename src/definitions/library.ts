@@ -298,6 +298,52 @@ export const EQUIPMENT_CATEGORIES = [
   'Other',
 ] as const
 
+const RuleRef = entityRefOf('rule')
+
+/** A weapon's numbers as the equipment chapter prints them. */
+const WeaponStats = z.strictObject({
+  kind: z.enum(['simple', 'martial']),
+  attack: z.enum(['melee', 'ranged']),
+  damage: z.strictObject({
+    dice: z
+      .string()
+      .regex(
+        /^(\d+d(4|6|8|10|12|20)|[1-9]\d*)$/,
+        'Use dice like `1d8`, or a fixed amount like `1`',
+      ),
+    type: RuleRef.describe('A damage type, e.g. `refs.rules.slashing`'),
+  }),
+  versatile: z
+    .string()
+    .regex(/^\d+d(4|6|8|10|12|20)$/)
+    .optional()
+    .describe('The damage die wielded with two hands'),
+  range: z
+    .tuple([z.number().int().positive(), z.number().int().positive()])
+    .optional()
+    .describe('Feet, normal and long: for a ranged or thrown weapon'),
+  properties: z
+    .array(RuleRef)
+    .describe('Weapon properties, e.g. `refs.rules.finesse`, `refs.rules.reach`'),
+  mastery: RuleRef.optional().describe('Its mastery property, e.g. `refs.rules.sap`'),
+})
+
+/** Armor's numbers as the equipment chapter prints them. */
+const ArmorStats = z.strictObject({
+  kind: z.enum(['light', 'medium', 'heavy', 'shield']),
+  ac: z.number().int().positive().describe('Base AC, or the bonus a shield adds'),
+  dexterity: z
+    .enum(['full', 'max 2', 'none'])
+    .describe('How much of the Dexterity modifier adds to the AC'),
+  strength: z
+    .number()
+    .int()
+    .positive()
+    .optional()
+    .describe('Strength needed to move at full speed'),
+  stealthDisadvantage: z.literal(true).optional().describe('Disadvantage on Dexterity (Stealth)'),
+})
+
 /**
  * Plain equipment: gear, tools, poisons and the goods a shop sells. Unlike a magic item it has a
  * set price. Its effects use the item effect shape: Antitoxin's Advantage against poison, a
@@ -319,6 +365,8 @@ export const Equipment = z
       .optional()
       .describe('The price is our estimate, not printed by any book'),
     weight: z.number().nonnegative().optional().describe('Pounds'),
+    weapon: WeaponStats.optional().describe('A weapon’s damage, properties and mastery'),
+    armor: ArmorStats.optional().describe('Armor’s AC, Dexterity, Strength and Stealth'),
     text: Content,
     effects: z
       .array(ItemEffect)
@@ -336,6 +384,8 @@ export const Equipment = z
     publication: PublicationRef,
   })
   .refine((item) => !item.priceEstimated || item.price, 'An estimated price needs a price')
+  .refine((item) => !item.weapon || item.category === 'Weapon', 'Only a weapon has `weapon`')
+  .refine((item) => !item.armor || item.category === 'Armor', 'Only armor has `armor`')
 
 export type Equipment = z.infer<typeof Equipment>
 

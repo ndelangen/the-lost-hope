@@ -16,6 +16,8 @@ export const RULE_CATEGORIES = {
   sense: 'Sense',
   size: 'Size',
   creatureType: 'Creature type',
+  weaponProperty: 'Weapon property',
+  weaponMastery: 'Weapon mastery',
 } as const
 
 export type RuleCategory = keyof typeof RULE_CATEGORIES
@@ -25,6 +27,7 @@ const FREE_RULES_PAGES = {
   'rules-glossary': 'Rules Glossary',
   'playing-the-game': 'Playing the Game',
   'how-to-use-a-monster': 'How to Use a Monster',
+  equipment: 'Equipment',
 } as const
 
 type FreeRulesPage = keyof typeof FREE_RULES_PAGES
