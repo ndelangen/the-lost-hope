@@ -55,7 +55,7 @@ export default createNPC({
     [
       'Every moment he is not writing is lost for good. Each meeting where he has to talk is paid for by someone else, with their memories and their sense of self, and it makes the work of ',
       refs.npcs.the_father,
-      ' easier. He will reveal this to a party eventually.',
+      ' easier. He tells a party only when they earn it by asking: first what he is always writing, then what happens while he is not writing. A party that asks on its first visit hears it then; one that does not ask does not learn it.',
     ],
     [
       'He produces Arcane Dust and supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand.',
