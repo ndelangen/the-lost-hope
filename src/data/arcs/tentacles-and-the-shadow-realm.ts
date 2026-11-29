@@ -30,6 +30,15 @@ export default createArc({
       hook: [
         ['Nobody has explained the tentacles or the children’s laughter. Who in Fajanet knows?'],
       ],
+      notes: [
+        [
+          'Not answered on Light’s night walk with ',
+          refs.pcs.auren,
+          ': he sees the tentacles again, but on the walk ',
+          refs.npcs.light_13th_marshal,
+          ' only asks questions and answers none.',
+        ],
+      ],
     },
   ],
 })
