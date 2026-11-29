@@ -48,12 +48,18 @@ export default createScene({
         },
         {
           speaker: refs.npcs.light_13th_marshal,
-          say: [['You have come to ask me something.']],
+          say: [
+            ['I believe you have questions for me.'],
+            [
+              'Please be aware that this conversation has a price, and you are not the ones paying it.',
+            ],
+            ['Now ask.'],
+          ],
         },
         {
           note: [
             [
-              'Keep his answers short. Let him glance at his desk, and let his hand drift back to the pen between questions. He is friendly, never defensive, and never fills a silence.',
+              'Keep his answers short. Let him glance at his desk, and let his hand drift back to the pen between questions. He is friendly, never defensive, and never fills a silence. He does not explain the price unless they ask. Count their questions: he takes about ten, then goes to “Back to work”.',
             ],
           ],
         },
@@ -257,13 +263,13 @@ export default createScene({
         {
           note: [
             [
-              'He ends the meeting himself, kindly, once they have what their questions earned or the questions turn idle.',
+              'He ends the meeting himself, kindly, after about ten questions, or sooner if the questions turn idle.',
             ],
           ],
         },
         {
           speaker: refs.npcs.light_13th_marshal,
-          say: [['I had better get back to my work. Come back when you have better questions.']],
+          say: [['I’m afraid I must return to my work now.'], ['Return tomorrow.']],
         },
       ],
     },
@@ -345,7 +351,7 @@ export default createScene({
           when: [['They ask what happens while he is not writing.']],
           response: [
             [
-              '“Then this conversation has a price, and you are not the ones paying it.” This is the big one. Let it land, let them count back how long they have kept him talking, and go to “Back to work” soon after.',
+              '“Then it is lost. That is the price I warned you of: someone out there is paying for this conversation with their memories, and with who they are.” This is the big one. Let it land, let them count back how long they have kept him talking, and go to “Back to work” soon after.',
             ],
           ],
         },
