@@ -217,7 +217,7 @@ def mod_(s): return (s - 10) // 2
 def defense(x, key, v2024):
   out = []
   for d in x or []:
-    if isinstance(d, str): out.append(d)
+    if isinstance(d, str): out.append(d.split('|')[0])
     elif isinstance(d, dict):
       if 'special' in d: out.append(text(d['special'], v2024)); continue
       inner = defense(d.get(key, []), key, v2024)
@@ -350,7 +350,7 @@ def render(m, held, legendary_groups):
     if d: props.append(f'{label} {text(d, v2024)}')
   ci = m.get('conditionImmune')
   if ci:
-    props.append('Condition Immunities ' + text(', '.join(c if isinstance(c, str) else defense([c], 'conditionImmune', v2024) for c in ci), v2024))
+    props.append('Condition Immunities ' + text(', '.join(c.split('|')[0] if isinstance(c, str) else defense([c], 'conditionImmune', v2024) for c in ci), v2024))
   senses = [text(s, v2024) for s in m.get('senses') or []]
   props.append('Senses ' + ', '.join(senses + [f"passive Perception {m.get('passive', 10 + mod_(m['wis']))}"]))
   langs = m.get('languages')
@@ -391,7 +391,7 @@ def render(m, held, legendary_groups):
 def main():
   bdir, cdir, odir = sys.argv[1:4]
   index = {}
-  for f in glob.glob(os.path.join(bdir, 'bestiary-*.json')):
+  for f in glob.glob(os.path.join(bdir, 'bestiary-*.json')) + glob.glob(os.path.join(bdir, 'hb', '*.json')):
     for m in json.load(open(f)).get('monster', []):
       index[(m['name'].lower(), m['source'].lower())] = m
   lgs = {(g['name'].lower(), g['source'].lower()): g for g in json.load(open(os.path.join(bdir, 'legendarygroups.json')))['legendaryGroup']}
@@ -401,7 +401,13 @@ def main():
   used = 0
   # A printing whose references carry no bestiary link is matched by name, in the book its other
   # printings' links name.
-  books = {}
+  # Third-party books in the same format, by the catalog's label for them.
+  books = {'Dungeons of Drakkenheim': {'dungeonsdrakkenheim'}, 'Monsters of Drakkenheim': {'monstersofdrakkenheim'},
+           'Humblewood Campaign Setting': {'humblewoodcampaignsetting'}, 'Humblewood Tales': {'humblewoodtales'},
+           'Tal’Dorei Campaign Setting Reborn': {'taldoreicampaignsettingreborn'}, "Tal'Dorei Campaign Setting Reborn": {'taldoreicampaignsettingreborn'},
+           'Flee, Mortals!': {'fleemortals'}, 'Flee, Mortals! public preview': {'fmprev'}, 'Where Evil Lives': {'whereevillives'},
+           'Tome of Beasts': {'tob'}, 'Tome of Beasts 2': {'tob2'}, 'Tome of Beasts 3': {'tob3'}, 'Creature Codex': {'ccodex'},
+           'Tome of Beasts 1 (2023 Edition)': {'tob1-2023'}}
   for fn in ['entries', 'monsters-a-f', 'monsters-g-p', 'monsters-q-z']:
     for rec in json.load(open(os.path.join(cdir, fn + '.json'))):
       for p in rec['printings']:

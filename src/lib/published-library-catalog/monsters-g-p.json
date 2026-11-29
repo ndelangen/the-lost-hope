@@ -4265,60 +4265,17 @@
       {
         "id": "printing-c1c43a0c08c246d13d5c76dc",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Undead",
-              "Speed · 40 ft.",
-              "XP · 40",
-              "Str · 15",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 5",
-              "Wis · 8",
-              "Cha · 5"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485850-ghoul-craver",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ghoul_craver"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Immune to poison damage. Darkvision 60 ft., passive Perception 9. Speaks the languages it knew in life."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Ever So Hungry. An enemy within 5 ft. of at least three cravers cannot Disengage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Just a Taste (group attack). Melee weapon attack, +4 to hit, 10-ft. reach, one target. Hit 1 slashing damage. Before the start of the craver’s next turn, the next non-minion ghoul to attack that target adds the number of participating cravers to its attack roll."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485850-ghoul-craver"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -11680,58 +11637,17 @@
       {
         "id": "printing-8384f64eedbe5d759eae395c",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 11",
-              "Challenge · 4",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "XP · 220",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 14",
-              "Int · 7",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485858-gnoll-mage-gorger",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "gnoll_mage_gorger"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Fiend (Gnoll), typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Hide armor. Darkvision 60 ft., passive Perception 10. Abyssal and Gnoll."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Life Eater. Whenever a visible enemy within 30 ft. regains HP, choose a visible non-minion ally within 30 ft. That ally regains 2 HP."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Wizard Ripper (Group Attack). Melee weapon attack +5, reach 5 ft., one target. Each participant contributes 2 slashing plus 2 acid, cold, fire, or lightning damage on a hit. Choose one of those types for the whole attack. The target has disadvantage on Constitution saves to maintain concentration until the start of the mage-gorger’s next turn. This includes the save caused by the hit."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485858-gnoll-mage-gorger"
+        }
       }
     ],
     "groups": ["Fiend"],
@@ -11975,58 +11891,17 @@
       {
         "id": "printing-de2cf5f1a7cd36d36329c90c",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "XP · 40",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 7"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485860-gnoll-wildling",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "gnoll_wildling"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Fiend (Gnoll), typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Hide armor. Darkvision 60 ft., passive Perception 10. Abyssal and Gnoll."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Death Feast. When an ally within 5 ft. drops to 0 HP, the wildling can deal 1 piercing damage to a creature within 5 ft. without spending an action, provided the wildling is not Incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Flail (Group Attack). Melee weapon attack +4, reach 5 ft., one target. Hit 1 piercing damage per participant. Each participating wildling grapples the target. Escape DC is 10 plus the number of wildlings grappling it. The target is Restrained until the grapple ends, and grappling wildlings cannot use Flail against another creature. Any wildling may let go independently. Recalculate the escape DC using the number still holding on."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485860-gnoll-wildling"
+        }
       }
     ],
     "groups": ["Fiend"],
@@ -13332,141 +13207,32 @@
       {
         "id": "printing-9f8258d11265710f57285e87",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 6",
-              "Challenge · 1/4",
-              "Type · Humanoid",
-              "Speed · 30 ft., climb 20 ft.",
-              "XP · 10",
-              "Str · 8",
-              "Dex · 13",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 8",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485863-goblin-lackey",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "goblin_lackey"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Caves", "Ruins", "Forests", "Jagged Edge Hideaway"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A small goblin minion carrying a dagger and a light shield."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (Goblin), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Senses: darkvision 60 ft., passive Perception 9. Languages: Common and Goblin."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Crafty. Leaving an enemy's reach doesn't trigger an opportunity attack.\nMinion. Any attack or failed save that deals damage drops the lackey to 0 HP. Other damage kills it if the amount reaches 6 HP. Otherwise it ignores that damage.\nTiny Stabs. If an enemy begins its turn within 5 ft. of at least three lackeys who can see it, it must save Dexterity against DC 10 plus the number of lackeys within 5 ft. Failure deals 1 piercing damage per nearby lackey."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger (group attack). Melee or ranged weapon attack +3, reach 5 ft. or range 20/60 ft., one target. Hit: 1 piercing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five lackeys sharing a turn can each spend their action to attack a target in reach or range of each of them. Make one attack at +3 plus the number of participants. On a hit, deal 1 piercing damage per participant. A lone lackey uses +3. Advantage or disadvantage applies to the group roll only if every participant has it. If the target has different cover or concealment against some attackers, split them into groups and roll separately.\nGroup opportunity attack. If a creature provokes from multiple lackeys at once, each may spend its reaction to join. Lackeys cannot score critical hits. If a response to the attack can affect only one attacker, the target chooses which participant it affects.\nOverkill. A weapon hit dealing more than 6 damage leaves a surplus equal to the damage minus 6. Drop one eligible lackey for each 6 surplus damage or fraction thereof. Melee targets must be in reach of the weapon. Ranged targets must be on the line from the attacker through the original target and within the weapon's short range. This rule excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Where Evil Lives stat block for this creature. Check this publication for encounter-specific changes.",
-              "Minion. Publisher's Jagged Edge Hideaway stat block.",
-              "Award 10 XP per lackey. Five lackeys award the same XP as one ordinary CR 1/4 creature."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485863-goblin-lackey"
+        }
       },
       {
         "id": "printing-8727ee6902017f6d9dcaba40",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 6",
-              "Challenge · 1/4",
-              "Type · Humanoid",
-              "Speed · 30 ft., climb 20 ft.",
-              "XP · 10",
-              "Str · 8",
-              "Dex · 13",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 8",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485863-goblin-lackey",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "goblin_lackey"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Caves", "Ruins", "Forests", "Jagged Edge Hideaway"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A small goblin minion carrying a dagger and a light shield."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (Goblin), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Senses: darkvision 60 ft., passive Perception 9. Languages: Common and Goblin."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Crafty. Leaving an enemy's reach doesn't trigger an opportunity attack.\nMinion. Any attack or failed save that deals damage drops the lackey to 0 HP. Other damage kills it if the amount reaches 6 HP. Otherwise it ignores that damage.\nTiny Stabs. If an enemy begins its turn within 5 ft. of at least three lackeys who can see it, it must save Dexterity against DC 10 plus the number of lackeys within 5 ft. Failure deals 1 piercing damage per nearby lackey."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger (group attack). Melee or ranged weapon attack +3, reach 5 ft. or range 20/60 ft., one target. Hit: 1 piercing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five lackeys sharing a turn can each spend their action to attack a target in reach or range of each of them. Make one attack at +3 plus the number of participants. On a hit, deal 1 piercing damage per participant. A lone lackey uses +3. Advantage or disadvantage applies to the group roll only if every participant has it. If the target has different cover or concealment against some attackers, split them into groups and roll separately.\nGroup opportunity attack. If a creature provokes from multiple lackeys at once, each may spend its reaction to join. Lackeys cannot score critical hits. If a response to the attack can affect only one attacker, the target chooses which participant it affects.\nOverkill. A weapon hit dealing more than 6 damage leaves a surplus equal to the damage minus 6. Drop one eligible lackey for each 6 surplus damage or fraction thereof. Melee targets must be in reach of the weapon. Ranged targets must be on the line from the attacker through the original target and within the weapon's short range. This rule excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Minion. Publisher's Jagged Edge Hideaway stat block.",
-              "Award 10 XP per lackey. Five lackeys award the same XP as one ordinary CR 1/4 creature."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485863-goblin-lackey"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -28249,60 +28015,17 @@
       {
         "id": "printing-b1f914748a1ef0f85fd88c09",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 10",
-              "Challenge · 3",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "XP · 140",
-              "Str · 14",
-              "Dex · 17",
-              "Con · 19",
-              "Int · 11",
-              "Wis · 8",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485877-hellhound-cur",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hellhound_cur"
           },
-          {
-            "title": "Classification",
-            "lines": ["Small Fiend, typically neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Immune to fire damage. Darkvision 60 ft., passive Perception 9. Understands Common and Infernal and cannot speak."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Crossfire. A creature starting its turn within 10 ft. of at least two curs takes 4 fire damage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hellish Bite (group attack). Melee weapon attack, +5 to hit, reach 5 ft., one target. Hit 3 fire damage per participant. If at least two curs joined and the target is other than a hellhound, it makes a Dexterity save against DC 10 + the number of participants. On failure it burns for 1 minute, taking fire damage equal to that participant count at the start of each turn while burning. A successful repeat save at the end of a turn ends the fire early. The target or a creature within reach of it can also spend an action to put out the fire. If it catches fire again on a later turn, reset the duration to 1 minute without stacking the damage."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485877-hellhound-cur"
+        }
       }
     ],
     "groups": ["Fiend"],
@@ -29878,61 +29601,18 @@
       {
         "id": "printing-8077553126b716220b060edc",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Giant",
-              "Speed · 30 ft., climb 20 ft.",
-              "XP · 225",
-              "Str · 21",
-              "Dex · 8",
-              "Con · 18",
-              "Int · 8",
-              "Wis · 9",
-              "Cha · 7"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge Giant, any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Athletics +8, Perception +2. Passive Perception 12. Speaks Giant."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Distracted. When a flunky picks a target, another creature within the attack’s range can use a reaction to distract the attackers. Any participants that can see or hear the distractor attack that creature instead. The others make a separate attack against the original target.\nMinion. Damage from an attack or a failed save immediately drops the flunky to 0 HP. If some other effect deals at least 12 damage, the flunky dies. It ignores lesser damage from those effects.\nThe Hills Are Alive. A Large or smaller creature that ends its turn within 10 ft. of at least two flunkies makes a DC 16 Strength save or falls Prone."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rock (Group Attack). Melee or ranged weapon attack, +8 to hit, reach 10 ft. or range 60/240 ft., one target. Hit 4 bludgeoning damage per flunky, or 5 per flunky if the target is Prone."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485881-hill-giant-flunky",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/437/1000/1000/638512253931091123.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/437/1000/1000/638512253931091123.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hill_giant_flunky"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Giant"]
@@ -30852,167 +30532,38 @@
       {
         "id": "printing-930554693da64e2e2a74a887",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 225",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 15"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Camp Firefield", "War camps", "Fortified settlements"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A red-skinned hobgoblin in layered hide and bronze, carrying a brazier-topped standard and a worn round shield."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Hobgoblin), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Hide armor. Immune to fire damage. Darkvision 60 ft., passive Perception 10. Common, Goblin, Infernal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Infernal Ichor. A creature within 5 ft. that reduces the brandbearer to 0 HP takes 1 fire damage.\nToo Hot to Handle. When an enemy takes fire damage from a non-minion creature, it takes an extra 1 fire damage for each brandbearer within 5 ft. of it.\nMinion. Damage from an attack or failed save drops the brandbearer to 0 HP. Any other effect kills it if it deals at least 12 damage. The brandbearer ignores smaller amounts from those effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Searing Grasp (Group Attack). Melee spell attack +5, reach 5 ft., one target. Hit 4 fire damage. On a hit by at least three brandbearers, the target also has disadvantage on saves against fire-damaging spells, powers, and other supernatural effects until the start of the brandbearers’ next turn."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five brandbearers on the same turn can each spend an action to use Searing Grasp on a target within reach of all of them. Roll once at +5 plus the number of participants. A hit deals 4 fire damage per participant. A lone brandbearer uses +5. Advantage or disadvantage applies if all participants have it. Use separate rolls for groups with different cover or concealment. The target picks which brandbearer receives any response that can affect only one attacker.\nGroup opportunity attack. If an enemy provokes at the same time from multiple brandbearers, each can spend its reaction to join a Searing Grasp attack. Brandbearers have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the first brandbearer’s 12 HP maximum drops one eligible additional brandbearer to 0 HP per 12 surplus damage or part thereof. For melee, eligible brandbearers are within the weapon’s reach. At range, they lie on the line from the attacker through the first target, within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use behind a shield line beside a War Mage or another non-minion ally with fire attacks. A group can set up a tougher fire save, then the caster can follow while the brandbearers keep close to the enemy."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485882-hobgoblin-brandbearer",
         "art": [
           {
             "file": "/assets/library/worker-art/hobgoblin-brandbearer-d52ff2d7d525494f.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hobgoblin_brandbearer"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-ffad0356e15018cb8855fece",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 225",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 15"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485882-hobgoblin-brandbearer",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hobgoblin_brandbearer"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Camp Firefield", "War camps", "Fortified settlements"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A red-skinned hobgoblin in layered hide and bronze, carrying a brazier-topped standard and a worn round shield."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Hobgoblin), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Hide armor. Immune to fire damage. Darkvision 60 ft., passive Perception 10. Common, Goblin, Infernal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Infernal Ichor. A creature within 5 ft. that reduces the brandbearer to 0 HP takes 1 fire damage.\nToo Hot to Handle. When an enemy takes fire damage from a non-minion creature, it takes an extra 1 fire damage for each brandbearer within 5 ft. of it.\nMinion. Damage from an attack or failed save drops the brandbearer to 0 HP. Any other effect kills it if it deals at least 12 damage. The brandbearer ignores smaller amounts from those effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Searing Grasp (Group Attack). Melee spell attack +5, reach 5 ft., one target. Hit 4 fire damage. On a hit by at least three brandbearers, the target also has disadvantage on saves against fire-damaging spells, powers, and other supernatural effects until the start of the brandbearers’ next turn."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five brandbearers on the same turn can each spend an action to use Searing Grasp on a target within reach of all of them. Roll once at +5 plus the number of participants. A hit deals 4 fire damage per participant. A lone brandbearer uses +5. Advantage or disadvantage applies if all participants have it. Use separate rolls for groups with different cover or concealment. The target picks which brandbearer receives any response that can affect only one attacker.\nGroup opportunity attack. If an enemy provokes at the same time from multiple brandbearers, each can spend its reaction to join a Searing Grasp attack. Brandbearers have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the first brandbearer’s 12 HP maximum drops one eligible additional brandbearer to 0 HP per 12 surplus damage or part thereof. For melee, eligible brandbearers are within the weapon’s reach. At range, they lie on the line from the attacker through the first target, within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use behind a shield line beside a War Mage or another non-minion ally with fire attacks. A group can set up a tougher fire save, then the caster can follow while the brandbearers keep close to the enemy."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Camp Firefield, p. 76"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Camp Firefield, area C5. Eight brandbearers and a war mage tend wounded troopers. The party can go around the tent with a successful DC 12 group Dexterity (Stealth) check."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485882-hobgoblin-brandbearer"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -31477,167 +31028,38 @@
       {
         "id": "printing-f6f796b3e1ac9e7660165f1d",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 7",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 20",
-              "Str · 14",
-              "Dex · 13",
-              "Con · 12",
-              "Int · 11",
-              "Wis · 12",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Camp Firefield", "War camps", "Training yards"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A young hobgoblin in plain leather with a cloth headband, a wooden shield and a longsword."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Hobgoblin), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Leather armor and shield. Immune to fire damage. Darkvision 60 ft., passive Perception 11. Common, Goblin, Infernal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Infernal Ichor. A creature within 5 ft. that reduces the recruit to 0 HP takes 1 fire damage.\nMinion. Damage from an attack or failed save drops the recruit to 0 HP. Any other effect kills it if it deals at least 7 damage. The recruit ignores smaller amounts from those effects.\nTactical Positioning. When a non-minion ally attacks a creature, the ally adds +1 to the attack roll for each recruit within 5 ft. of the target, to a maximum of +5."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Longsword (Group Attack). Melee weapon attack +4, reach 5 ft., one target. Hit 1 slashing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five recruits on the same turn can each spend an action to attack one target within reach of all of them. Roll once at +4 plus the number of participants. A hit deals 1 slashing damage per participant. A lone recruit uses +4. Advantage or disadvantage applies if all participants have it. Roll separately for groups facing different cover or concealment. The target picks which recruit receives any response that can affect only one attacker.\nGroup opportunity attack. If an enemy provokes at the same time from multiple recruits, they can each spend a reaction to join a Longsword attack. Recruits have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the first recruit’s 7 HP maximum drops one eligible additional recruit to 0 HP for each 7 points of surplus or part thereof. For melee, eligible recruits are within reach of the weapon. At range, they lie on the line from the attacker through the first target and within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use as training-yard guards or a junior shield line. Recruit placement helps an officer’s attacks and gives the party a reason to break up the formation."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485886-hobgoblin-recruit",
         "art": [
           {
             "file": "/assets/library/worker-art/hobgoblin-recruit-d9ecc193abc04cfd.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hobgoblin_recruit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-a0e81a71434eb5ae1c06165d",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 7",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 20",
-              "Str · 14",
-              "Dex · 13",
-              "Con · 12",
-              "Int · 11",
-              "Wis · 12",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485886-hobgoblin-recruit",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hobgoblin_recruit"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Camp Firefield", "War camps", "Training yards"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A young hobgoblin in plain leather with a cloth headband, a wooden shield and a longsword."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Hobgoblin), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Leather armor and shield. Immune to fire damage. Darkvision 60 ft., passive Perception 11. Common, Goblin, Infernal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Infernal Ichor. A creature within 5 ft. that reduces the recruit to 0 HP takes 1 fire damage.\nMinion. Damage from an attack or failed save drops the recruit to 0 HP. Any other effect kills it if it deals at least 7 damage. The recruit ignores smaller amounts from those effects.\nTactical Positioning. When a non-minion ally attacks a creature, the ally adds +1 to the attack roll for each recruit within 5 ft. of the target, to a maximum of +5."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Longsword (Group Attack). Melee weapon attack +4, reach 5 ft., one target. Hit 1 slashing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five recruits on the same turn can each spend an action to attack one target within reach of all of them. Roll once at +4 plus the number of participants. A hit deals 1 slashing damage per participant. A lone recruit uses +4. Advantage or disadvantage applies if all participants have it. Roll separately for groups facing different cover or concealment. The target picks which recruit receives any response that can affect only one attacker.\nGroup opportunity attack. If an enemy provokes at the same time from multiple recruits, they can each spend a reaction to join a Longsword attack. Recruits have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the first recruit’s 7 HP maximum drops one eligible additional recruit to 0 HP for each 7 points of surplus or part thereof. For melee, eligible recruits are within reach of the weapon. At range, they lie on the line from the attacker through the first target and within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use as training-yard guards or a junior shield line. Recruit placement helps an officer’s attacks and gives the party a reason to break up the formation."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Camp Firefield, p. 78"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Camp Firefield, area C3. Twenty recruits are in the barracks. If Oki raises the alarm, they are ready at the entrance gate with the troopers and firerunner."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485886-hobgoblin-recruit"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -33874,81 +33296,6 @@
       {
         "id": "printing-2bb2d3de82fc6e63ffc76cea",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · 6",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 285",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 14",
-              "Wis · 11",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Settlements", "Arcane colleges", "Patrons’ estates"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A young mage with windswept hair, maroon studded leather, a blue cloak and an open spellbook."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Human), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Arcana +5. Passive Perception 10. Common plus any two languages."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Empower Patron. The mage chooses a non-minion patron. At the start of the patron’s turn, count the apprentice mages who chose that patron, are within 60 ft. of them, and can see them. The patron gains 2 temporary HP for each of those mages.\nExploit Weakness. An attack made with advantage deals 1 extra damage per apprentice making or joining it.\nMinion. Damage from an attack or failed save drops the mage to 0 HP. Any other effect kills it if it deals at least 13 damage. The mage ignores smaller amounts from those effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Lightning Strike (Group Attack). Ranged spell attack +5, range 120 ft., one creature. Hit 2 lightning damage. If more than one mage made the attack, each participant picks a creature within 30 ft. of the original target. Each selected creature takes 2 lightning damage for each mage that picked it. Exploit Weakness adds no extra damage to these secondary effects.\nThunder Crack (Group Attack). Melee spell attack +5, reach 5 ft., one target. Hit 4 thunder damage. The target loses opportunity attacks until the start of its next turn."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five apprentice mages on the same turn can each spend an action to use the same attack on one target they can all reach or target at range. Make a single roll at +5 plus the number of mages. A hit deals the listed damage per participant. A solo mage uses +5. Advantage or disadvantage requires every mage to have it. Make separate rolls for groups with different cover or concealment. The target picks which mage receives any response that can affect only one attacker.\nGroup opportunity attack. When the same creature provokes from multiple apprentices, each can spend its reaction to join Thunder Crack. Apprentices have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the first apprentice’s 13 HP maximum drops one eligible additional apprentice to 0 HP per 13 surplus damage or part thereof. For melee, eligible apprentices are within the weapon’s reach. At range, they lie on the line through the first target and within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Elemental variants",
-            "lines": [
-              "For an acid, cold, or fire apprentice, change both Lightning Strike and Thunder Crack to that damage type. Participants in the same group attack must deal matching damage types."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use as apprentices defending a patron or as guards at an arcane college. Breaking their line of sight weakens the patron’s protection."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485891-human-apprentice-mage",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/449/1000/1000/638512253951527233.png",
         "art": [
@@ -33956,99 +33303,33 @@
             "file": "/assets/library/worker-art/human-apprentice-mage-9a92904f434be74c.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "human_apprentice_mage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-e6a22b90ebf9cc879af2b8cd",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · 6",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 285",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 14",
-              "Wis · 11",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Settlements", "Arcane colleges", "Patrons’ estates"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A young mage with windswept hair, maroon studded leather, a blue cloak and an open spellbook."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Human), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Arcana +5. Passive Perception 10. Common plus any two languages."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Empower Patron. The mage chooses a non-minion patron. At the start of the patron’s turn, count the apprentice mages who chose that patron, are within 60 ft. of them, and can see them. The patron gains 2 temporary HP for each of those mages.\nExploit Weakness. An attack made with advantage deals 1 extra damage per apprentice making or joining it.\nMinion. Damage from an attack or failed save drops the mage to 0 HP. Any other effect kills it if it deals at least 13 damage. The mage ignores smaller amounts from those effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Lightning Strike (Group Attack). Ranged spell attack +5, range 120 ft., one creature. Hit 2 lightning damage. If more than one mage made the attack, each participant picks a creature within 30 ft. of the original target. Each selected creature takes 2 lightning damage for each mage that picked it. Exploit Weakness adds no extra damage to these secondary effects.\nThunder Crack (Group Attack). Melee spell attack +5, reach 5 ft., one target. Hit 4 thunder damage. The target loses opportunity attacks until the start of its next turn."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five apprentice mages on the same turn can each spend an action to use the same attack on one target they can all reach or target at range. Make a single roll at +5 plus the number of mages. A hit deals the listed damage per participant. A solo mage uses +5. Advantage or disadvantage requires every mage to have it. Make separate rolls for groups with different cover or concealment. The target picks which mage receives any response that can affect only one attacker.\nGroup opportunity attack. When the same creature provokes from multiple apprentices, each can spend its reaction to join Thunder Crack. Apprentices have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the first apprentice’s 13 HP maximum drops one eligible additional apprentice to 0 HP per 13 surplus damage or part thereof. For melee, eligible apprentices are within the weapon’s reach. At range, they lie on the line through the first target and within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Elemental variants",
-            "lines": [
-              "For an acid, cold, or fire apprentice, change both Lightning Strike and Thunder Crack to that damage type. Participants in the same group attack must deal matching damage types."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use as apprentices defending a patron or as guards at an arcane college. Breaking their line of sight weakens the patron’s protection."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Burnock Mill, p. 62"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "At Truss Bridge (U1), Gray Walter's three apprentice sons fight from the scaffolding 10 ft. above the bridge."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485891-human-apprentice-mage",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/449/1000/1000/638512253951527233.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/449/1000/1000/638512253951527233.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "human_apprentice_mage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -34142,163 +33423,38 @@
       {
         "id": "printing-8d61290c9bb2f421a272b9c9",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 9",
-              "Challenge · 2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 90",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 14",
-              "Cha · 14"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Crypts", "Graveyards", "Hidden shrines"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A funerary attendant in a russet hood and worn leather, carrying a candle and bone pendant."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Human), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Leather armor. Passive Perception 12. Common."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Death Chant. When an enemy succeeds on a death saving throw within 30 ft. of at least three acolytes who are not Incapacitated, count the success as a failure. On a natural 20, the enemy regains no hit points.\nExploit Weakness. An attack made with advantage deals 1 extra damage per acolyte making or joining the attack.\nMinion. Damage from an attack or failed save drops the acolyte to 0 HP. Any other effect kills it if it deals at least 9 damage. The acolyte ignores smaller amounts from those effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Transfer Life (Group Attack). Melee spell attack +4, reach 5 ft., one creature. Hit 2 necrotic damage. If more than one acolyte made the attack, a creature they choose within 30 ft. of them recovers 1 HP per participating acolyte.\nNecrotic Bolt (Group Attack). Ranged spell attack +4, range 30 ft., one target. Hit 2 necrotic damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five acolytes on the same turn can each spend an action to use the same attack against a target all can reach or attack at range. Roll once at +4 plus the number of acolytes. A hit deals 2 necrotic damage per acolyte, or 3 per acolyte with advantage. A lone acolyte uses +4. Advantage or disadvantage applies if all participants have it. Divide participants into separate rolls if the target has different cover or concealment against them. The target chooses which acolyte receives any response that affects only one attacker.\nGroup opportunity attack. If the same enemy movement provokes an opportunity attack from multiple acolytes, each can spend a reaction to join the melee Transfer Life attack. Acolytes have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the initial acolyte’s 9 HP maximum drops one eligible additional acolyte to 0 HP for each 9 points of surplus or part thereof. For melee, each eligible acolyte must be within the weapon’s reach. At range, it must be on the line from attacker through the first target and within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use as crypt attendants or a cult leader’s escort. Three or more acolytes can keep Death Chant active. Players can break the formation to protect a fallen ally."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485893-human-death-acolyte",
         "art": [
           {
             "file": "/assets/library/worker-art/human-death-acolyte-5f522f744b0e31b5.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "human_death_acolyte"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-fef68fbfe8f1cb4876d73254",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 9",
-              "Challenge · 2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 90",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 14",
-              "Cha · 14"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485893-human-death-acolyte",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "human_death_acolyte"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Crypts", "Graveyards", "Hidden shrines"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A funerary attendant in a russet hood and worn leather, carrying a candle and bone pendant."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Human), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Leather armor. Passive Perception 12. Common."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Death Chant. When an enemy succeeds on a death saving throw within 30 ft. of at least three acolytes who are not Incapacitated, count the success as a failure. On a natural 20, the enemy regains no hit points.\nExploit Weakness. An attack made with advantage deals 1 extra damage per acolyte making or joining the attack.\nMinion. Damage from an attack or failed save drops the acolyte to 0 HP. Any other effect kills it if it deals at least 9 damage. The acolyte ignores smaller amounts from those effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Transfer Life (Group Attack). Melee spell attack +4, reach 5 ft., one creature. Hit 2 necrotic damage. If more than one acolyte made the attack, a creature they choose within 30 ft. of them recovers 1 HP per participating acolyte.\nNecrotic Bolt (Group Attack). Ranged spell attack +4, range 30 ft., one target. Hit 2 necrotic damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five acolytes on the same turn can each spend an action to use the same attack against a target all can reach or attack at range. Roll once at +4 plus the number of acolytes. A hit deals 2 necrotic damage per acolyte, or 3 per acolyte with advantage. A lone acolyte uses +4. Advantage or disadvantage applies if all participants have it. Divide participants into separate rolls if the target has different cover or concealment against them. The target chooses which acolyte receives any response that affects only one attacker.\nGroup opportunity attack. If the same enemy movement provokes an opportunity attack from multiple acolytes, each can spend a reaction to join the melee Transfer Life attack. Acolytes have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the initial acolyte’s 9 HP maximum drops one eligible additional acolyte to 0 HP for each 9 points of surplus or part thereof. For melee, each eligible acolyte must be within the weapon’s reach. At range, it must be on the line from attacker through the first target and within the weapon’s short range. Overkill excludes opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use as crypt attendants or a cult leader’s escort. Three or more acolytes can keep Death Chant active. Players can break the formation to protect a fallen ally."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Burnock Mill, p. 63. Ruins of Wrathrock, p. 129."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "At Burnock Mill (U5), six acolytes pray for Brother John during his bout with Barrelhouse Jill. Ten acolytes fight alongside the Havoc Host mercenaries in Ruins of Wrathrock."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485893-human-death-acolyte"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -34367,80 +33523,23 @@
       {
         "id": "printing-ad3ef8065083723eb34f8296",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 5",
-              "Challenge · 1/8",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 5",
-              "Str · 12",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Settlements", "Town gates", "Road checkpoints"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A watch guard in a gray chain shirt and steel cap, carrying a spear and a plain shield."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Human), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Chain shirt and shield. Perception +2. Passive Perception 12. Common."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or failed save drops the guard to 0 HP. The guard dies from any other effect that deals at least 5 damage. It ignores smaller amounts from those effects.\nOverwhelm. When a Medium or smaller enemy starts its turn within 5 ft. of three or more guards that can see it, reduce its speed by 5 ft. for each guard within 5 ft. This lasts until the start of the enemy’s next turn. If this reduces its walking speed to 0, it is Restrained for the same duration.\nExploit Weakness. An attack made with advantage deals 1 extra damage per guard making or joining it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spear (Group Attack). Melee or ranged weapon attack +3, reach 5 ft. or range 20/60 ft., one target. Hit 1 piercing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five guards on the same turn can each spend their action to attack one target all of them can reach or target at range. Roll once at +3 plus the number of guards. On a hit, deal 1 piercing damage per guard, or 2 per guard if the roll had advantage. A solo guard uses +3. The group roll has advantage or disadvantage if all participants do. Divide guards with different cover or concealment into separate rolls. The target picks which guard receives any response that can affect only one attacker.\nGroup opportunity attack. If the same movement provokes from multiple guards, each can spend its reaction to join the melee Spear attack. Guards have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the initial guard’s 5 HP maximum drops one eligible additional guard to 0 HP for each 5 points of surplus or part thereof. For melee, eligible guards are within the weapon’s reach. At range, they are on the line from the attacker through the first target and within the weapon’s short range. Overkill does not apply to opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use a few guards on a short stretch of wall or at a gate. Their formation can hold a doorway or delay a fleeing suspect."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485895-human-guard",
         "art": [
           {
             "file": "/assets/library/worker-art/human-guard-1f8446c65a37ef8a.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "human_guard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-89b11fbce33f50d2d31fb4e1",
@@ -34475,85 +33574,17 @@
       {
         "id": "printing-9c5eec17a825cb4b02a6e688",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 5",
-              "Challenge · 1/8",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 5",
-              "Str · 12",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485895-human-guard",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "human_guard"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Settlements", "Town gates", "Road checkpoints"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A watch guard in a gray chain shirt and steel cap, carrying a spear and a plain shield."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Human), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Chain shirt and shield. Perception +2. Passive Perception 12. Common."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Minion. Damage from an attack or failed save drops the guard to 0 HP. The guard dies from any other effect that deals at least 5 damage. It ignores smaller amounts from those effects.\nOverwhelm. When a Medium or smaller enemy starts its turn within 5 ft. of three or more guards that can see it, reduce its speed by 5 ft. for each guard within 5 ft. This lasts until the start of the enemy’s next turn. If this reduces its walking speed to 0, it is Restrained for the same duration.\nExploit Weakness. An attack made with advantage deals 1 extra damage per guard making or joining it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spear (Group Attack). Melee or ranged weapon attack +3, reach 5 ft. or range 20/60 ft., one target. Hit 1 piercing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five guards on the same turn can each spend their action to attack one target all of them can reach or target at range. Roll once at +3 plus the number of guards. On a hit, deal 1 piercing damage per guard, or 2 per guard if the roll had advantage. A solo guard uses +3. The group roll has advantage or disadvantage if all participants do. Divide guards with different cover or concealment into separate rolls. The target picks which guard receives any response that can affect only one attacker.\nGroup opportunity attack. If the same movement provokes from multiple guards, each can spend its reaction to join the melee Spear attack. Guards have no Hit Dice and cannot score critical hits.\nOverkill. Weapon damage above the initial guard’s 5 HP maximum drops one eligible additional guard to 0 HP for each 5 points of surplus or part thereof. For melee, eligible guards are within the weapon’s reach. At range, they are on the line from the attacker through the first target and within the weapon’s short range. Overkill does not apply to opportunity attacks."
-            ]
-          },
-          {
-            "title": "Encounter uses",
-            "lines": [
-              "Use a few guards on a short stretch of wall or at a gate. Their formation can hold a doorway or delay a fleeing suspect."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Hanging Tree, p. 36. Burnock Mill, p. 64. The White Tower, p. 146."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "When Burnock Mill goes on alert, six guards leave the first floor and patrol the outside with Barrelhouse Jill. In the White Tower (X2a), ten guards share the barracks with two trickshots."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485895-human-guard"
+        }
       }
     ],
     "groups": ["Humanoid", "Medium natural humanoid"],
@@ -47779,58 +46810,17 @@
       {
         "id": "printing-592d579311c8260e9c8769f9",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 4",
-              "Challenge · 1/8",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 5",
-              "Str · 12",
-              "Dex · 11",
-              "Con · 10",
-              "Int · 11",
-              "Wis · 8",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485914-kobold-tiro",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kobold_tiro"
           },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (Kobold), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Shield. Darkvision 60 ft. Passive Perception 9. Common and Draconic."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Shield? Shield! While wielding a shield, the kobold gains +1 AC if within 5 ft. of a shield-wielding ally with the same trait who is neither Incapacitated nor Prone.\nTestudo. On finishing a long rest, choose a non-minion as the tiro’s commander. The commander gets +1 AC while the tiro is within 5 ft. and neither Incapacitated nor Prone. Combine bonuses from multiple tiros up to +5."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Pugio (group attack). Melee or ranged weapon attack, +3 to hit, 5-ft. reach or 20/60-ft. range, one target. Deal 1 piercing damage per participant on a hit."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485914-kobold-tiro"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -56227,57 +55217,18 @@
       {
         "id": "printing-b37eaa0ea0515d5a92ca4935",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 7",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 30 ft., swim 30 ft.",
-              "XP · 20",
-              "Str · 15",
-              "Dex · 12",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Lizardfolk), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Natural armor. Passive Perception 11. Common and Draconic."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Amphibious. The grunt breathes air and water."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite (group attack). Melee weapon attack, +4 to hit, 5-ft. reach, one target. Deal 1 piercing damage per participant on a hit. Each participating grunt grapples the target (escape DC 10 + the number of grunts holding it). One successful escape frees the target from all of them. Until then the target is Restrained, and participating grunts cannot Bite another target.\nJavelin (group attack). Melee or ranged weapon attack, +4 to hit, 5-ft. reach or 30/120-ft. range, one target. Deal 1 piercing damage per participant on a hit."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485934-lizardfolk-grunt",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/511/1000/1000/638512254062442078.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/511/1000/1000/638512254062442078.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lizardfolk_grunt"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -67543,80 +66494,23 @@
       {
         "id": "printing-a7a44510a6c889df9f66e88d",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Monstrosity",
-              "Speed · 15 ft., climb 15 ft.",
-              "XP · 40",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 14",
-              "Int · 5",
-              "Wis · 11",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Dungeons", "Markets", "Storerooms"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A small amorphous shapechanger that can masquerade as a palm-sized lockbox, with tiny teeth and sticky pseudopods."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Monstrosity (Shapechanger), typically neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Natural armor. Darkvision 60 ft. Passive Perception 10. No languages."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "In Your Space. The mimiature and another creature can occupy the same space. It can pass through openings at least 1 inch wide without squeezing.\nMinion. Damage from an attack or failed save reduces the mimiature to 0 HP. Other damage kills it if it reaches 8 damage. It ignores smaller amounts from those other effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Sticky Swarm (Group Attack). Melee weapon attack +3, reach 5 ft., one target. Hit 1 bludgeoning damage. Through the end of its next turn, the target has disadvantage on checks and saves to escape the Grappled condition and advantage on checks to initiate or maintain a grapple. If at least three mimiatures join the attack, for the same duration the target cannot cast spells with somatic components, drop objects, or interact with objects it is not already holding.\nGroup Shapechanger. A mimiature can turn into a Tiny object or return to its amorphous form. Four mimiatures within 5 ft. of one another can use this action together to become one Small object. Gear stays unchanged. The combined form breaks if any member moves, takes an action, or dies, returning its members to their true forms."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five mimiatures on the same turn can each spend an action to attack one target within reach of all of them. Roll once at +3 plus the number joining. A hit deals 1 bludgeoning damage per mimiature. A lone mimiature uses +3. Advantage or disadvantage applies only if all participants have it. Roll for separate groups if cover or concealment differs. The target chooses a single participant for responses that only affect one attacker.\nGroup opportunity attack. If a creature provokes from multiple mimiatures at the same time, each can spend its reaction to join. Mimiatures have no Hit Dice and cannot score critical hits.\nOverkill. If a weapon hit deals more than 8 damage, apply the surplus to other eligible mimiatures, dropping one to 0 HP for each 8 surplus damage or fraction of 8. In melee, they must be within the weapon’s reach. At range, they must be on the line through the original target within the weapon’s short range. Opportunity attacks cannot deal overkill damage."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mimic (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485947-mimic-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485948-mimic-mimiature",
         "art": [
           {
             "file": "/assets/library/worker-art/mimic-mimiature-2120f12794d7772b.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mimic_mimiature"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"],
@@ -68209,145 +67103,32 @@
       {
         "id": "printing-d8f61b786f1c6c193605db54",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 9",
-              "Challenge · 2",
-              "Type · Aberration",
-              "Speed · 10 ft., fly 30 ft.",
-              "XP · 90",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 14",
-              "Wis · 12",
-              "Cha · 12"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485949-mindkiller-whelp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mindkiller_whelp"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Underground", "Psionic lairs", "Terminal Excrescence"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A small flying psionic minion with claws and a flexible body."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Aberration, typically lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Darkvision 120 ft. Passive Perception 11. Deep Speech, Undercommon and telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amorphous. Fit through a gap 1 inch wide without squeezing.\nMinion. Damage from an attack or failed saving throw drops it to 0 HP. Other damage kills it only if the damage is at least 9. Otherwise it takes none.\nPsionic Immunity. Voiceless Talker powers affect this creature only if it chooses to allow them.\nResistance Drain. An enemy within 5 ft. of at least three whelps takes a penalty on saves against powers and psionic effects equal to the number of whelps within 5 ft."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Claws (group attack). Melee attack +4, reach 5 ft. A hit deals 2 slashing."]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five whelps on the same turn, all within reach of the target, can spend their actions to make one attack. Add the number participating to +4 and deal 2 slashing per participant on a hit. This also works with qualifying opportunity attacks using reactions. A single whelp just uses +4. Whelps cannot score critical hits. Advantage or disadvantage applies only when all participants have it. Separate participants into groups if cover or concealment differs. The target chooses one participant for any reaction that can affect only one attacker.\nOverkill. A weapon hit dealing more than 9 damage leaves the excess to defeat another eligible whelp. Drop one for each 9 excess damage or fraction thereof. Melee targets must stay within the weapon’s reach. Ranged targets must lie along the line from attacker through the first target and within the weapon’s short range. This does not apply to opportunity attacks."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Where Evil Lives stat block for this creature. Check this publication for encounter-specific changes.",
-              "Minion. Terminal Excrescence, Where Evil Lives."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Voiceless Talker (monster) · https://www.dndbeyond.com/monsters/4486040-voiceless-talker"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485949-mindkiller-whelp"
+        }
       },
       {
         "id": "printing-80ad60d317e9d2daa531a043",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 9",
-              "Challenge · 2",
-              "Type · Aberration",
-              "Speed · 10 ft., fly 30 ft.",
-              "XP · 90",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 14",
-              "Wis · 12",
-              "Cha · 12"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485949-mindkiller-whelp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mindkiller_whelp"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Underground", "Psionic lairs", "Terminal Excrescence"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A small flying psionic minion with claws and a flexible body."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Aberration, typically lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Darkvision 120 ft. Passive Perception 11. Deep Speech, Undercommon and telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amorphous. Fit through a gap 1 inch wide without squeezing.\nMinion. Damage from an attack or failed saving throw drops it to 0 HP. Other damage kills it only if the damage is at least 9. Otherwise it takes none.\nPsionic Immunity. Voiceless Talker powers affect this creature only if it chooses to allow them.\nResistance Drain. An enemy within 5 ft. of at least three whelps takes a penalty on saves against powers and psionic effects equal to the number of whelps within 5 ft."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Claws (group attack). Melee attack +4, reach 5 ft. A hit deals 2 slashing."]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five whelps on the same turn, all within reach of the target, can spend their actions to make one attack. Add the number participating to +4 and deal 2 slashing per participant on a hit. This also works with qualifying opportunity attacks using reactions. A single whelp just uses +4. Whelps cannot score critical hits. Advantage or disadvantage applies only when all participants have it. Separate participants into groups if cover or concealment differs. The target chooses one participant for any reaction that can affect only one attacker.\nOverkill. A weapon hit dealing more than 9 damage leaves the excess to defeat another eligible whelp. Drop one for each 9 excess damage or fraction thereof. Melee targets must stay within the weapon’s reach. Ranged targets must lie along the line from attacker through the first target and within the weapon’s short range. This does not apply to opportunity attacks."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Minion. Terminal Excrescence, Where Evil Lives."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Voiceless Talker (monster) · https://www.dndbeyond.com/monsters/4486040-voiceless-talker"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485949-mindkiller-whelp"
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -68748,59 +67529,18 @@
       {
         "id": "printing-1d70ce762b18f6d9c3de64d8",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 10",
-              "Challenge · 3",
-              "Type · Monstrosity",
-              "Speed · 40 ft.",
-              "XP · 140",
-              "Str · 17",
-              "Dex · 14",
-              "Con · 15",
-              "Int · 10",
-              "Wis · 13",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Monstrosity, typically chaotic neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Darkvision 60 ft. Passive Perception 11. Common."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Goring Run. If the lackey moves at least 20 ft. straight toward an enemy and finishes within 5 ft. of it, the enemy takes 1 piercing damage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Goring Horns (group attack). Melee weapon attack, +5 to hit, 5-ft. reach, one target. Deal 3 piercing damage per participant on a hit. If at least two lackeys took part, the target makes a Strength save (DC 10 + the number that joined). On a failure, move the target 5 ft. horizontally per participant."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485951-minotaur-lackey",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/537/1000/1000/638512254104405766.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/537/1000/1000/638512254104405766.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "minotaur_lackey"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -68815,81 +67555,18 @@
       {
         "id": "printing-17d3815973a6dcf8abd42390",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 10",
-              "Challenge · 3",
-              "Type · Monstrosity",
-              "Speed · 40 ft., swim 40 ft.",
-              "XP · 140",
-              "Str · 17",
-              "Dex · 14",
-              "Con · 15",
-              "Int · 10",
-              "Wis · 13",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "These horned slime servants rush intruders in groups, on land or underwater."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity, typically chaotic neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Immune to Charmed and Frightened. Darkvision 60 ft., passive Perception 11. Speaks Common."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amphibious. The servant breathes air and water.\nGoring Run. If the lackey moves at least 20 ft. straight toward an enemy and finishes within 5 ft. of that enemy, it deals 1 piercing damage.\nMinion. Damage from an attack or a failed saving throw drops the lackey to 0 HP. Damage from another source kills it if that damage meets or exceeds its maximum HP. Otherwise it takes no damage.\nServant Senses. Ithu’rath shares the servant’s senses and can use the servant’s body to speak."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Goring Horns (group attack). Melee weapon attack, +5 to hit, reach 5 ft., one target. Hit 3 piercing damage. If at least two lackeys joined the attack, the target makes a Strength save with DC 10 plus the number of participants. On a failure, move the target horizontally 5 ft. per participating lackey."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions with the same stat block can share a turn. They use fixed damage, cannot score critical hits, and have no Hit Dice.\nGroup attacks. Two to five minions sharing a turn can spend their actions on a single attack against a target in every participant’s range or reach. Add +1 to the roll per participant. On a hit, multiply the listed damage by the number of participants. Only use advantage or disadvantage when it applies to everyone involved. Split groups if the target has different cover or concealment from different attackers.\nA minion attacking alone uses its printed bonus and damage. Eligible minions can each spend a reaction to join the same group opportunity attack. If a reaction or similar effect from the target would affect one attacker, the target chooses which participant it affects.\nOverkill. A weapon attack that deals more damage than the minion’s maximum HP can apply the excess to another minion with the same block. Keep subtracting each extra target’s HP from the excess to find what carries over. Extra melee targets must be in reach. Extra ranged targets must be on the attack’s line and within the weapon’s short range. An opportunity attack cannot overkill."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Ruins of Wrathrock, p. 136"]
-          },
-          {
-            "title": "Encounter notes",
-            "lines": [
-              "Ruins of Wrathrock (p. 125, J2). In the flooded caverns, the party can keep its distance with a DC 16 group Dexterity (Stealth) or Charisma (Deception) check. Each character chooses their check and rolls with disadvantage if using a source of bright light. On a failed group check, fifteen lackeys attack. Ten more arrive every third round until the party wins or retreats."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Ithu’rath (monster) · https://www.dndbeyond.com/monsters/4485902-ithurath"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4516793-minotaur-lackey-slime-servant",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41974/461/1000/1000/638521817093115651.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41974/461/1000/1000/638521817093115651.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "minotaur_lackey_slime_servant"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -73245,54 +71922,17 @@
       {
         "id": "printing-529782c0ddc69dcffd5611ec",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 11",
-              "Challenge · 4",
-              "Type · Undead",
-              "Speed · 30 ft.",
-              "XP · 220",
-              "Str · 16",
-              "Dex · 8",
-              "Con · 16",
-              "Int · 10",
-              "Wis · 17",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485957-mummy-rotwrap",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mummy_rotwrap"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Blindsight 60 ft., passive Perception 13. Speaks the languages it knew in life."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Words of Ancient Doom (group attack). Melee or ranged spell attack, +5 to hit, 5-ft. reach or 30-ft. range, one creature. Hit 4 necrotic damage. With at least three rotwraps participating, the target cannot speak or use telepathy until the end of its next turn."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485957-mummy-rotwrap"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -82273,52 +80913,17 @@
       {
         "id": "printing-71a971b68d5a673873d31678",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 9",
-              "Challenge · 2",
-              "Type · Giant",
-              "Speed · 30 ft.",
-              "XP · 90",
-              "Str · 15",
-              "Dex · 8",
-              "Con · 15",
-              "Int · 7",
-              "Wis · 10",
-              "Cha · 7"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485960-ogre-goon",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ogre_goon"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large Giant, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Darkvision 60 ft. Passive Perception 10. Common and Giant."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Fist (group attack). Melee weapon attack, +4 to hit, 5-ft. reach, one target. Deal 2 bludgeoning damage per participant on a hit. If at least two goons took part, the target makes a Strength save (DC 10 + the number that joined). On a failure it falls Prone and can be moved up to 10 ft. horizontally."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485960-ogre-goon"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -84036,129 +82641,32 @@
       {
         "id": "printing-2806260960db11e9e8549219",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 7",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 35 ft.",
-              "XP · 20",
-              "Str · 15",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 11"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485964-orc-blitzer",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_blitzer"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Orc), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Darkvision 60 ft., passive Perception 10. Speaks Common and Orc."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Gnashing Horde. When an enemy the blitzer sees starts its turn within 5 ft. of at least three blitzers, it takes 1 piercing damage per blitzer within 5 ft.\nRelentless Minion. When the blitzer drops to 0 HP without being Incapacitated, it can deal 1 piercing damage to an enemy within 5 ft."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spear (group attack). Melee or ranged weapon attack, +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit 1 piercing damage per participant."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485964-orc-blitzer"
+        }
       },
       {
         "id": "printing-43c3a3e7273300f321ec34a6",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 7",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 35 ft.",
-              "XP · 20",
-              "Str · 15",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 11"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485964-orc-blitzer",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_blitzer"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Orc), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Darkvision 60 ft., passive Perception 10. Speaks Common and Orc."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Gnashing Horde. When an enemy the blitzer sees starts its turn within 5 ft. of at least three blitzers, it takes 1 piercing damage per blitzer within 5 ft.\nRelentless Minion. When the blitzer drops to 0 HP without being Incapacitated, it can deal 1 piercing damage to an enemy within 5 ft."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spear (group attack). Melee or ranged weapon attack, +4 to hit, reach 5 ft. or range 20/60 ft., one target. Hit 1 piercing damage per participant."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Hanging Tree, p. 39."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Five blitzers play with Brunsa and the human guards in the meeting area (O2). Dohma Raskovar can call ten more with Reinforcements."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485964-orc-blitzer"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -84545,60 +83053,17 @@
       {
         "id": "printing-680f6f6f28177bf00155ac15",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Humanoid",
-              "Speed · 35 ft.",
-              "XP · 40",
-              "Str · 15",
-              "Dex · 11",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 15"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485967-orc-forcecaller",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_forcecaller"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (Orc), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Hide armor. Darkvision 60 ft., passive Perception 10. Speaks Common and Orc."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Relentless Minion. When the forcecaller drops to 0 HP without being Incapacitated, it can deal 1 force damage to an enemy within 5 ft."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Chainspoken (group attack). Melee or ranged spell attack, +3 to hit, reach 5 ft. or range 30/60 ft., one target. Hit 1 force damage per participant. If at least two forcecallers joined, they can deal that much force damage to another creature within 10 ft. of the target."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485967-orc-forcecaller"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -86757,64 +85222,17 @@
       {
         "id": "printing-af9e0bcc91b5d9552a140b1a",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Aberration",
-              "Speed · 40 ft.",
-              "XP · 225",
-              "Str · 16",
-              "Dex · 10",
-              "Con · 18",
-              "Int · 6",
-              "Wis · 12",
-              "Cha · 6"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4485973-otyugh-dregsbelcher",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "otyugh_dregsbelcher"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large Aberration, typically neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Natural armor. Darkvision 60 ft. Passive Perception 11. Otyugh."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Trash Traversal. Ignore difficult terrain. The dregsbelcher has advantage on Stealth checks to hide in refuse.\nWhetted Appetites. A friendly non-minion otyugh gets +1 to attack rolls for each dregsbelcher within 60 ft., up to +5."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Regurgitate (group attack). Melee or ranged weapon attack, +4 to hit, 5-ft. reach or 20/40-ft. range, one target. Deal 2 bludgeoning plus 2 acid damage per participant on a hit."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Otyugh (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485974-otyugh-mcdm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485973-otyugh-dregsbelcher"
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -90175,81 +88593,18 @@
       {
         "id": "printing-29980a65b37ea5608d53292f",
         "label": "Tal’Dorei Campaign Setting Reborn",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 23",
-              "Hit points · 170",
-              "Hit dice · 20d8 + 80",
-              "Challenge · 17",
-              "Type · Humanoid",
-              "Speed · 25 ft.",
-              "XP · 18000",
-              "Str · 19",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 14",
-              "Wis · 20",
-              "Cha · 14"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["The Everlight’s armored cleric and a member of Vox Machina."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (gnome)"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Plate of the Dawnmartyr and Shield. Wisdom saves +11, Charisma +8. Athletics +10, Perception +11, Persuasion +8, Religion +8, Stealth +7. Resists fire and nonmagical bludgeoning, piercing and slashing attacks. Immune to Frightened. Darkvision 60 ft., passive Perception 21. Common, Dwarvish, Gnomish, Undercommon."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Gnome Cunning. She has Advantage on Intelligence, Wisdom and Charisma saves against magic.\nEquipment. Mace of Disruption, Gauntlets of Ogre Power, Boots of Speed and Plate of the Dawnmartyr.\nDawnmartyr’s Grace (once per long rest). When she reaches 0 HP in her armor, she can regain 1 HP and stand. Enemies within 10 ft. take 7 (2d6) fire or radiant damage, her choice."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "Level 20 caster. Wisdom, save DC 19, +11 to spell attacks.\nCantrips · Light, Sacred Flame (4d8), Spare the Dying, Thaumaturgy.\n1st (4 slots) · Command, Cure Wounds, Guiding Bolt, Healing Word, Sanctuary, Shield of Faith.\n2nd (3 slots) · Aid, Lesser Restoration, Spiritual Weapon.\n3rd (3 slots) · Glyph of Warding, Mass Healing Word, Protection from Energy, Revivify, Speak with Dead.\n4th (3 slots) · Death Ward, Freedom of Movement, Guardian of Faith.\n5th (3 slots) · Flame Strike, Greater Restoration, Hallow, Mass Cure Wounds, Scrying.\n6th (2 slots) · Heal, Heroes’ Feast, Planar Ally.\n7th (2 slots) · Resurrection.\n8th (1 slot) · Holy Aura.\n9th (1 slot) · Mass Heal."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Mace of Disruption. Melee weapon attack +10, reach 5 ft. Hit for 17 (3d8 + 4) bludgeoning, plus 7 (2d6) radiant against a Fiend or Undead. If that creature is left with 25 HP or fewer, it makes a DC 15 Wisdom save. Failure destroys it. Success leaves it Frightened of her through the end of her next turn.\nGuiding Bolt (5th level). Ranged spell attack +11, range 120 ft. Hit for 28 (8d6) radiant. The next attack on that target before the end of her next turn has Advantage."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Battle Priest (5 per long rest). After using the Attack action, make one weapon attack.\nHealing Word (4th level). She or a creature she can see within 60 ft. regains 16 (4d4 + 6) HP."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Dawnmartyr’s Rebuke. When hit by a creature’s melee attack from within 5 ft., choose fire or radiant and deal 7 (2d6) damage of that type.\nEverlight’s Guidance (3 per short rest). Add +10 to her own attack roll or that of a creature she sees within 30 ft., after rolling and before determining the outcome."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Tal’Dorei Campaign Setting Reborn, p. 269.",
-              "The printed Healing Word uses +6 despite Pike’s listed Wisdom modifier of +5. The action keeps the printed healing value."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/3768354-pike-trickfoot",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/36256/976/1000/1000/638278123777998289.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/36256/976/1000/1000/638278123777998289.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "pike_trickfoot"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tal_dorei_campaign_setting_reborn"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -90922,79 +89277,6 @@
       {
         "id": "printing-274be6059ac0cd3d3389e998",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 11",
-              "Challenge · 4",
-              "Type · Fiend",
-              "Speed · 30 ft., fly 30 ft.",
-              "XP · 220",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 3",
-              "Wis · 6",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Abyssal Wasteland"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A tiny verminlike demon with green eyes and wiry tendrils, whose shape resembles local pests."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny Fiend (Demon, Category 1), typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Poison damage immunity. Immune to Poisoned. Darkvision 60 ft., Soulsight 10 ft., passive Perception 8. Language Abyssal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Horrid Stench. An enemy that starts its turn within 10 ft. of at least three pitlings becomes Poisoned until the start of its next turn.\nMinion. An attack or failed save that deals damage drops the pitling to 0 HP. Other damage kills it if it deals at least 11 damage. It ignores smaller amounts from such effects.\nSoul Feast. When the pitling reduces a creature other than a Construct or Undead to 0 HP, or deals damage to a dying creature, that creature makes a DC 11 Wisdom save. On failure it dies, its soul is consumed and the pitling becomes a Category 2 demon of the GM’s choice with 1 soul. Only Wish can restore the victim to life. If a group attack brought the victim to 0 HP, the GM picks one participating pitling to consume the soul.\nSoulsight. The pitling can sense creatures within 10 ft. except Constructs and Undead. This counts as sight for features that require it. Physical objects, total cover, and supernatural effects do not block this sense unless a rule says they do."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spit (Group Attack). Melee or ranged weapon attack +4, reach 5 ft. or range 15/30 ft., one target. Hit 4 poison damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five pitlings on the same turn can each use an action to attack a target in reach or range of all of them. A single roll gets +4 plus the number joining. On a hit, deal 4 poison damage per pitling. A lone pitling uses +4. Advantage or disadvantage applies if every participant has it. Split attackers into separate rolls when cover or concealment differs. The target chooses which participant is affected by a response that can affect just one attacker.\nGroup opportunity attack. If the target provokes from multiple pitlings at once, each can use its reaction to join the melee Spit attack. Pitlings have no Hit Dice and cannot score critical hits.\nOverkill. A weapon hit dealing more than 11 damage leaves surplus that can drop another eligible pitling for every 11 points of surplus damage or part thereof. Melee targets must be in reach. Ranged targets must lie on the line from the attacker through the original target within the weapon’s short range. Opportunity attacks cannot deal overkill damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The Ruinant is one published Category 2 form a Pitling may take after Soul Feast."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Ruinant (monster) · https://www.dndbeyond.com/monsters/4485987-ruinant"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485977-pitling",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/570/1000/1000/638512254164465691.png",
         "art": [
@@ -91002,92 +89284,33 @@
             "file": "/assets/library/worker-art/pitling-0fb059e801714000.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "pitling"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-69b14932ed85d18a7d0d8b38",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 11",
-              "Challenge · 4",
-              "Type · Fiend",
-              "Speed · 30 ft., fly 30 ft.",
-              "XP · 220",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 3",
-              "Wis · 6",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Abyssal Wasteland"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A tiny verminlike demon with green eyes and wiry tendrils, whose shape resembles local pests."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny Fiend (Demon, Category 1), typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Poison damage immunity. Immune to Poisoned. Darkvision 60 ft., Soulsight 10 ft., passive Perception 8. Language Abyssal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Horrid Stench. An enemy that starts its turn within 10 ft. of at least three pitlings becomes Poisoned until the start of its next turn.\nMinion. An attack or failed save that deals damage drops the pitling to 0 HP. Other damage kills it if it deals at least 11 damage. It ignores smaller amounts from such effects.\nSoul Feast. When the pitling reduces a creature other than a Construct or Undead to 0 HP, or deals damage to a dying creature, that creature makes a DC 11 Wisdom save. On failure it dies, its soul is consumed and the pitling becomes a Category 2 demon of the GM’s choice with 1 soul. Only Wish can restore the victim to life. If a group attack brought the victim to 0 HP, the GM picks one participating pitling to consume the soul.\nSoulsight. The pitling can sense creatures within 10 ft. except Constructs and Undead. This counts as sight for features that require it. Physical objects, total cover, and supernatural effects do not block this sense unless a rule says they do."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spit (Group Attack). Melee or ranged weapon attack +4, reach 5 ft. or range 15/30 ft., one target. Hit 4 poison damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five pitlings on the same turn can each use an action to attack a target in reach or range of all of them. A single roll gets +4 plus the number joining. On a hit, deal 4 poison damage per pitling. A lone pitling uses +4. Advantage or disadvantage applies if every participant has it. Split attackers into separate rolls when cover or concealment differs. The target chooses which participant is affected by a response that can affect just one attacker.\nGroup opportunity attack. If the target provokes from multiple pitlings at once, each can use its reaction to join the melee Spit attack. Pitlings have no Hit Dice and cannot score critical hits.\nOverkill. A weapon hit dealing more than 11 damage leaves surplus that can drop another eligible pitling for every 11 points of surplus damage or part thereof. Melee targets must be in reach. Ranged targets must lie on the line from the attacker through the original target within the weapon’s short range. Opportunity attacks cannot deal overkill damage."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Canyon of the Tower Crown, p. 162."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "In the canyon's narrow hallway (D2), twenty pitlings wait for the first character to reach the halfway point before attacking if the group alerts them. Another ten attend Aurumvas with the two ruinants Xaxos and Zeron.",
-              "The Ruinant is one published Category 2 form a Pitling may take after Soul Feast."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Ruinant (monster) · https://www.dndbeyond.com/monsters/4485987-ruinant"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485977-pitling",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/570/1000/1000/638512254164465691.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/570/1000/1000/638512254164465691.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "pitling"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]

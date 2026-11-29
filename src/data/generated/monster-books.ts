@@ -300,6 +300,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   abyssal_chicken: {
     baldur_s_gate_descent_into_avernus: [],
   },
+  abyssal_hyena: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   abyssal_wretch: {
     mordenkainen_s_tome_of_foes: [],
   },
@@ -533,6 +537,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ddep2_mulmaster_undone_v2: [],
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
+  },
+  air_spark: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   air_totem_elemental: {
     plane_shift_ixalan: [],
@@ -958,6 +966,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     flee_mortals: [],
   },
   angulotl_slink: {
+    flee_mortals: [],
+  },
+  angulotl_tadpole: {
     flee_mortals: [],
   },
   anhkolox: {
@@ -2272,6 +2283,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   blood_queen_lanathel: {
     world_of_warcraft_icecrown_citadel: [],
   },
+  blood_starved_vampire: {
+    flee_mortals: [],
+  },
   blood_toll_harpy: {
     mythic_odysseys_of_theros: [],
   },
@@ -2653,6 +2667,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   bugbear_predator: {
     flee_mortals: [],
   },
+  bugbear_regular: {
+    flee_mortals: [],
+  },
   bugbear_roughneck: {
     flee_mortals: [],
   },
@@ -2878,6 +2895,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   category_3_krasis: {
     guildmasters_guide_to_ravnica: [],
+  },
+  caterpede: {
+    humblewood_tales: [],
   },
   cathus_gright: {
     humblewood_tales: [],
@@ -3544,6 +3564,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   cosmic_horror: {
     spelljammer_adventures_in_space: [],
   },
+  cosmoth: {
+    humblewood_tales: [],
+  },
   cosmotronic_blastseeker: {
     guildmasters_guide_to_ravnica: [],
   },
@@ -4105,6 +4128,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   deck_defender: {
     the_book_of_many_things: [],
   },
+  decrepit_skeleton: {
+    flee_mortals: [],
+  },
   deep_crow: {
     acquisitions_incorporated: [],
   },
@@ -4215,6 +4241,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   demon_inciter: {
     tome_of_beasts_3: [],
   },
+  demonfeed_spider: {
+    tal_dorei_campaign_setting_reborn: [],
+  },
   demonfeed_spiderling: {
     tal_dorei_campaign_setting_reborn: [],
   },
@@ -4315,6 +4344,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   devil_moldering: {
     tome_of_beasts_3: [],
+  },
+  devil_notary: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   devil_shark: {
     creature_codex: [],
@@ -5029,6 +5062,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   dusk_hag: {
     eberron_rising_from_the_last_war: [],
   },
+  dusktail: {
+    humblewood_tales: [],
+  },
   duskwalker: {
     dragonlance_shadow_of_the_dragon_queen: [],
   },
@@ -5087,6 +5123,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   earth_elemental_myrmidon: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
+  },
+  earth_spark: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   earth_totem_elemental: {
     plane_shift_ixalan: [],
@@ -5535,6 +5575,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   euryale: {
     the_book_of_many_things: [],
   },
+  everbug: {
+    humblewood_tales: [],
+  },
   evil_mage: {
     hunt_for_the_thessalhydra: ['lost_mine_of_phandelver'],
   },
@@ -5899,6 +5942,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   fire_giant_servant: {
     tales_from_the_yawning_portal: [],
   },
+  fire_giant_trooper: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   fire_giant_whelp: {
     ddex3_04_it_s_all_in_the_blood: [],
   },
@@ -5924,6 +5971,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'tomb_of_annihilation',
     ],
   },
+  fire_spark: {
+    flee_mortals: [],
+  },
   fire_stirge: {
     ddal04_01_the_suits_of_the_mists: [],
   },
@@ -5935,6 +5985,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   firegeist: {
     tome_of_beasts: [],
+  },
+  firelance: {
+    humblewood_tales: [],
   },
   firemane_angel: {
     guildmasters_guide_to_ravnica: [],
@@ -6152,6 +6205,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   force_of_earth: {
     flee_mortals: [],
+    where_evil_lives: [],
   },
   force_of_iron: {
     flee_mortals: ['where_evil_lives'],
@@ -6425,6 +6479,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   gargantuan_rug_of_smothering: {
     tales_from_the_yawning_portal: [],
   },
+  gargath: {
+    humblewood_tales: [],
+  },
   gargoctopus: {
     creature_codex: [],
   },
@@ -6617,6 +6674,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   ghoul_bat: {
     tome_of_beasts_2: [],
+  },
+  ghoul_craver: {
+    flee_mortals: [],
   },
   ghoul_darakhul: {
     tome_of_beasts: [],
@@ -7128,6 +7188,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   glass_pegasus: {
     the_wild_beyond_the_witchlight: [],
   },
+  glassbeetle: {
+    humblewood_tales: [],
+  },
   glasswork_golem: {
     the_wild_beyond_the_witchlight: [],
   },
@@ -7200,6 +7263,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     volo_s_guide_to_monsters: [],
   },
+  gnoll_mage_gorger: {
+    flee_mortals: [],
+  },
   gnoll_marauder: {
     flee_mortals: [],
   },
@@ -7217,6 +7283,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   gnoll_warrior: {
     monster_manual_2024: ['srd_5_2_1', 'stranger_things_welcome_to_the_hellfire_club'],
+  },
+  gnoll_wildling: {
+    flee_mortals: [],
   },
   gnoll_witherling: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
@@ -7275,6 +7344,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   goblin_hexer: {
     monster_manual_2024: [],
+  },
+  goblin_lackey: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   goblin_minion: {
     srd_5_2_1: ['monster_manual_2024'],
@@ -8196,6 +8269,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
   },
+  hellhound_cur: {
+    flee_mortals: [],
+  },
   hellhound_mcdm: {
     flee_mortals: ['where_evil_lives'],
   },
@@ -8324,6 +8400,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   hill_giant_clobberer: {
     flee_mortals: [],
   },
+  hill_giant_flunky: {
+    flee_mortals: [],
+  },
   hill_giant_sergeant: {
     tales_from_the_yawning_portal: [],
   },
@@ -8371,6 +8450,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'hoard_of_the_dragon_queen_online_supplement',
     ],
   },
+  hobgoblin_brandbearer: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   hobgoblin_captain: {
     monster_manual_2014: [
       'ddep1_corruption_in_kryptgarden',
@@ -8398,6 +8481,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   hobgoblin_iron_shadow: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     volo_s_guide_to_monsters: [],
+  },
+  hobgoblin_recruit: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   hobgoblin_smokebinder: {
     flee_mortals: ['where_evil_lives'],
@@ -8569,14 +8656,26 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   hulking_shadow: {
     dragonlance_shadow_of_the_dragon_queen: [],
   },
+  human_apprentice_mage: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   human_brawler: {
     flee_mortals: ['where_evil_lives'],
   },
   human_brawler_slime_servant: {
     where_evil_lives: [],
   },
+  human_death_acolyte: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   human_death_cultist: {
     flee_mortals: ['where_evil_lives'],
+  },
+  human_guard: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   human_knave: {
     flee_mortals: ['where_evil_lives'],
@@ -9236,6 +9335,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   juvenile_eldritch_horror: {
     keys_from_the_golden_vault: [],
   },
+  juvenile_forest_prowler: {
+    humblewood_tales: [],
+  },
   juvenile_hook_horror: {
     out_of_the_abyss: [],
   },
@@ -9604,6 +9706,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   kobold_tinkerer: {
     dragons_of_stormwreck_isle: [],
+  },
+  kobold_tiro: {
+    flee_mortals: [],
   },
   kobold_underling: {
     explorer_s_guide_to_wildemount: [],
@@ -10157,6 +10262,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lizardfolk_geomancer: {
     monster_manual_2024: [],
+  },
+  lizardfolk_grunt: {
+    flee_mortals: [],
   },
   lizardfolk_render: {
     ghosts_of_saltmarsh: [],
@@ -10893,6 +11001,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   mimic_mcdm: {
     flee_mortals: ['where_evil_lives'],
   },
+  mimic_mimiature: {
+    flee_mortals: [],
+  },
   minazorond: {
     dungeons_of_drakkenheim: [],
   },
@@ -10938,6 +11049,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   mindkiller: {
     where_evil_lives: ['flee_mortals'],
   },
+  mindkiller_whelp: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   mindrot_thrall: {
     tome_of_beasts: [],
   },
@@ -10970,6 +11085,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   minotaur_infiltrator: {
     the_book_of_many_things: [],
+  },
+  minotaur_lackey: {
+    flee_mortals: [],
+  },
+  minotaur_lackey_slime_servant: {
+    where_evil_lives: [],
   },
   minotaur_living_crystal_statue: {
     ghosts_of_saltmarsh: [],
@@ -11267,6 +11388,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   mummy_mcdm: {
     flee_mortals: ['where_evil_lives'],
+  },
+  mummy_rotwrap: {
+    flee_mortals: [],
   },
   murder_comet: {
     spelljammer_adventures_in_space: [],
@@ -11887,6 +12011,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ogre_goblin_hucker: {
     storm_king_s_thunder: [],
   },
+  ogre_goon: {
+    flee_mortals: [],
+  },
   ogre_howdah: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
@@ -12036,6 +12163,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   orc_blade_of_ilneval: {
     volo_s_guide_to_monsters: [],
   },
+  orc_blitzer: {
+    flee_mortals: [],
+    where_evil_lives: [],
+  },
   orc_bloodrunner: {
     flee_mortals: ['where_evil_lives'],
   },
@@ -12051,6 +12182,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'icewind_dale_rime_of_the_frostmaiden',
       'princes_of_the_apocalypse_online_supplement',
     ],
+  },
+  orc_forcecaller: {
+    flee_mortals: [],
   },
   orc_fury: {
     flee_mortals: ['where_evil_lives'],
@@ -12193,6 +12327,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ],
     monster_manual_2024: ['srd_5_2_1'],
     srd_5_1: ['rise_of_tiamat_online_supplement'],
+  },
+  otyugh_dregsbelcher: {
+    flee_mortals: [],
   },
   otyugh_mcdm: {
     flee_mortals: [],
@@ -12467,6 +12604,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   piggy_wiggle_butt: {
     the_lost_dungeon_of_rickedness_big_rick_energy: [],
   },
+  pike_trickfoot: {
+    tal_dorei_campaign_setting_reborn: [],
+  },
   pilgrim: {
     monsters_of_drakkenheim: [],
   },
@@ -12510,6 +12650,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   pit_lord: {
     d_d_world_of_warcraft: [],
+  },
+  pitling: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   pixie: {
     ddex1_08_tales_trees_tell: ['monster_manual_2014'],
@@ -13569,6 +13713,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   rotter: {
     return_to_glory: [],
   },
+  rotting_zombie: {
+    flee_mortals: [],
+  },
   rowboat_mimic: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
@@ -14041,6 +14188,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   sentient_ochre_jelly: {
     tales_from_the_yawning_portal: [],
+  },
+  sentient_planetoid: {
+    monsters_of_drakkenheim: [],
   },
   sentinel_in_darkness: {
     creature_codex: [],
@@ -14734,6 +14884,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   sleipnir: {
     creature_codex: [],
   },
+  slicar: {
+    humblewood_tales: [],
+  },
   slime_familiar: {
     humblewood_tales: [],
   },
@@ -15178,6 +15331,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   starlight_apparition: {
     spelljammer_adventures_in_space: [],
   },
+  starving_harpy: {
+    flee_mortals: [],
+  },
   statue_of_lolth: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
@@ -15231,6 +15387,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'srd_5_1',
     ],
     monster_manual_2024: ['srd_5_2_1'],
+  },
+  stirge_broodling: {
+    flee_mortals: [],
   },
   stirge_mcdm: {
     flee_mortals: [],
@@ -15507,6 +15666,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   swarm_of_compsognathus: {
     tome_of_beasts_2: [],
   },
+  swarm_of_contaminated_insects: {
+    monsters_of_drakkenheim: [],
+  },
   swarm_of_corrupted_rats: {
     stranger_things_welcome_to_the_hellfire_club: [],
   },
@@ -15520,6 +15682,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   swarm_of_dretches: {
     monster_manual_2024: [],
   },
+  swarm_of_dusktails: {
+    humblewood_tales: [],
+  },
   swarm_of_emberbats: {
     humblewood_campaign_setting: [],
   },
@@ -15528,6 +15693,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   swarm_of_gibberlings: {
     quests_from_the_infinite_staircase: [],
+  },
+  swarm_of_gimlets: {
+    humblewood_tales: [],
   },
   swarm_of_gremishkas: {
     ravenloft_the_horrors_within: [],
@@ -15604,6 +15772,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     van_richten_s_guide_to_ravenloft: [],
   },
   swarm_of_skitterlings: {
+    flee_mortals_public_preview: [],
     flee_mortals: ['where_evil_lives'],
   },
   swarm_of_sluaghs: {
@@ -16109,6 +16278,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     morte_s_planar_parade: [],
     planescape_adventures_in_the_multiverse: [],
   },
+  time_raider_archon: {
+    flee_mortals: [],
+  },
   time_raider_armiger: {
     flee_mortals: [],
   },
@@ -16388,6 +16560,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   troll_limb: {
     srd_5_2_1: ['monster_manual_2024'],
   },
+  troll_limbjumble: {
+    flee_mortals: [],
+  },
   troll_loathsome_limbs: {
     monster_manual_2014: [],
   },
@@ -16399,6 +16574,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   troll_tumor: {
     tome_of_beasts_3: [],
+  },
+  troll_whelp: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   trollkin_ironmonger: {
     tome_of_beasts_3: [],
@@ -17073,6 +17252,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   void_pirate_quartermaster: {
     monsters_of_drakkenheim: [],
   },
+  void_pirate_squib: {
+    monsters_of_drakkenheim: [],
+  },
   void_scavver: {
     spelljammer_adventures_in_space: [],
   },
@@ -17281,6 +17463,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   warlord: {
     volo_s_guide_to_monsters: ['mordenkainen_presents_monsters_of_the_multiverse'],
   },
+  warp_marauder: {
+    monsters_of_drakkenheim: [],
+  },
   warp_witch: {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: ['dungeons_of_drakkenheim'],
@@ -17329,6 +17514,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   water_leaper: {
     tome_of_beasts: [],
+  },
+  water_spark: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   water_totem_elemental: {
     plane_shift_ixalan: [],
@@ -17484,6 +17673,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   wight_mcdm: {
     flee_mortals: ['where_evil_lives'],
+  },
+  wight_siphoner: {
+    flee_mortals: [],
   },
   wild_dog: {
     ddex3_01_harried_in_hillsfar: ['tomb_of_annihilation'],
@@ -18132,6 +18324,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   young_void_dragon: {
     tome_of_beasts: [],
   },
+  young_wakewyrm: {
+    humblewood_tales: [],
+  },
   young_wasteland_dragon: {
     creature_codex: [],
   },
@@ -18228,6 +18423,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   yumerai: {
     tome_of_beasts_2: [],
+  },
+  yumgrub: {
+    flee_mortals: [],
   },
   yusdrayl: {
     tales_from_the_yawning_portal: [],
