@@ -1,0 +1,11 @@
+Repaint base.png in this folder as a sharper REGIONAL MAP with your built-in image generation tool, and save exactly one PNG named map.png in this folder, 1536x1024.
+
+base.png is an enlarged piece of the approved painted world map. It is the master: KEEP ITS GEOGRAPHY EXACTLY. Every coastline, island, bay, mountain, river, lake, crater and biome area stays in the same place with the same shape and size, in the same colours and warm painted style.
+
+This map covers a few hundred kilometres at realistic scale. Add only NATURAL TERRAIN detail that belongs at that scale:
+- slightly finer, natural coastline wiggles, coves and turquoise shallows along the existing coasts;
+- small tributary streams joining the existing rivers, always running downhill into them or into the sea;
+- gentle hills, valleys and fine shaded relief on the mountains;
+- forests as fine textured canopy with natural edges (no individual large trees);
+{REGION_NOTE}
+NOTHING MAN-MADE: no towns, buildings, harbours, ships, wreckage, roads or paths. Do not enlarge anything. Clean, coherent painting with no smears or melted shapes. No text, labels, compass, grid, border or frame; do not draw any guide outline.
