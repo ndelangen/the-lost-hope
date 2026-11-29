@@ -3,6 +3,10 @@
  * locked original is missing from R2, or when an image's resized JPEGs are not listed in
  * `assets/images.derived.json` and in R2 (that is, `media:sync` was not run).
  * CI runs it on every pull request, and `main` requires it.
+ *
+ * With `MEDIA_GATE_BASE` set to a git revision, only lock and resized-set entries that are new or
+ * changed since that revision are checked against R2: unchanged entries were checked when they
+ * changed. Without it every entry is checked, as CI's weekly scheduled run does.
  */
 import { execFileSync } from 'node:child_process'
 
@@ -21,21 +25,55 @@ const tracked = execFileSync('git', ['ls-files', '-z', 'assets/images'], { encod
   .split('\0')
   .filter((path) => path && isOriginalRaster(path))
 
+const base = process.env.MEDIA_GATE_BASE?.trim() || undefined
+
+/** The list as committed at `base`, or undefined when it cannot be read there. */
+function atBase<T>(path: string): Record<string, T> | undefined {
+  if (!base) return undefined
+  try {
+    return JSON.parse(
+      execFileSync('git', ['show', `${base}:${path}`], {
+        encoding: 'utf8',
+        maxBuffer: 256 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }),
+    ) as Record<string, T>
+  } catch {
+    return undefined
+  }
+}
+
+/** Keys whose entry differs from `before`; every key when there is no `before`. */
+function changedSince<T>(now: Record<string, T>, before: Record<string, T> | undefined): string[] {
+  return Object.keys(now).filter(
+    (key) => !before || JSON.stringify(before[key]) !== JSON.stringify(now[key]),
+  )
+}
+
 const lock = await readLock()
+const lockAtBase = atBase<(typeof lock)[string]>(LOCK_PATH)
 const registered = new Set(registeredPaths())
 const unlocked = [...registered].filter((path) => !lock[path])
 const stale = Object.keys(lock).filter((path) => !registered.has(path))
 
 /* Every locked original must really be in R2, so a lock written without a sync cannot merge. */
+const lockToCheck = changedSince(lock, lockAtBase)
 const notInR2: string[] = []
-await eachLimited(Object.keys(lock), async (path) => {
-  const { sha256, bytes } = lock[path]
-  const response = await fetch(objectUrl(path, sha256), { method: 'HEAD' }).catch(() => undefined)
-  if (!response?.ok || Number(response.headers.get('content-length')) !== bytes) notInR2.push(path)
-})
+await eachLimited(
+  lockToCheck,
+  async (path) => {
+    const { sha256, bytes } = lock[path]
+    const response = await fetch(objectUrl(path, sha256), { method: 'HEAD' }).catch(() => undefined)
+    if (!response?.ok || Number(response.headers.get('content-length')) !== bytes)
+      notInR2.push(path)
+  },
+  64,
+)
 
 /* Every image pages show must have current resized copies listed, and each listed file in R2. */
 const derived = await readDerived()
+const derivedAtBase = atBase<(typeof derived)[string]>(DERIVED_PATH)
+const derivedToCheck = changedSince(derived, derivedAtBase)
 const notResized = RESPONSIVE_IMAGE_SOURCES.filter(
   (source) =>
     !lock[source.repositoryPath] ||
@@ -46,10 +84,10 @@ const shown = new Set(RESPONSIVE_IMAGE_SOURCES.map((source) => source.logicalSou
 const unshown = Object.keys(derived).filter((logical) => !shown.has(logical))
 const derivedNotInR2: string[] = []
 await eachLimited(
-  Object.entries(derived).flatMap(([logical, entry]) =>
-    entry.candidates.map((candidate) => ({
+  derivedToCheck.flatMap((logical) =>
+    derived[logical].candidates.map((candidate) => ({
       logical,
-      url: derivedUrl(entry.digest, candidate.width),
+      url: derivedUrl(derived[logical].digest, candidate.width),
       bytes: candidate.bytes,
     })),
   ),
@@ -78,6 +116,10 @@ if (problems.length > 0) {
   )
   process.exit(1)
 }
+const scope =
+  lockAtBase && derivedAtBase
+    ? `checked ${lockToCheck.length} originals and ${derivedToCheck.length} resized sets changed since ${base}`
+    : 'checked all'
 console.log(
-  `media:gate: ${registered.size} originals and ${Object.keys(derived).length} resized sets, all in R2, none in git`,
+  `media:gate: ${registered.size} originals and ${Object.keys(derived).length} resized sets, all in R2, none in git (${scope})`,
 )
