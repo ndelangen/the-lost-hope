@@ -1,0 +1,5 @@
+Clean up tile.png in this folder with your built-in image generation tool and save exactly one PNG named refined.png in this folder, 1024x1024.
+
+tile.png is a piece of a finished painted regional map (overview.png shows where). This is a CLEAN-UP pass only. Keep everything exactly as it is: every coastline, island, river, stream, mountain, crater, colour, forest and the painting style stay identical.
+
+Find and repair AI generation artifacts only: smeared or melted patches, blurry mush, doubled or broken lines, repeated stamp-like textures, odd seams or colour bands, rivers that run into nothing or into the sea wrongly, half-formed shapes, stray specks or noise. Repaint those spots so they blend seamlessly with their surroundings. Do not add anything new, do not enlarge anything, nothing man-made. No text, labels, border or frame.

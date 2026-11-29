@@ -1,0 +1,8 @@
+Refine tile.png in this folder with your built-in image generation tool and save exactly one PNG named refined.png in this folder, 1024x1024.
+
+tile.png is one piece of a painted REGIONAL map (overview.png shows the whole map with this piece outlined). world-ref.png shows the same area on the approved world map: match its colours and painting style.
+
+KEEP THE COMPOSITION EXACTLY: every coastline, island, bay, river, stream, lake, mountain, crater and every biome area stay in the same place, same shape, same size.
+
+Realistic scale: this tile covers well over a hundred kilometres. Forests are a fine textured canopy, never big individual trees; craters, hills and mountains keep their size with fine shaded relief. Remove AI artifacts (smears, melted shapes, repeated stamps, odd seams) and add only fine natural detail.
+NOTHING MAN-MADE: no towns, buildings, harbours, ships, wreckage, roads or paths. No text, labels, compass, grid, border or frame. Keep the edges consistent with the neighbouring tiles.

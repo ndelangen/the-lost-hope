@@ -1,0 +1,229 @@
+{
+ "labels": [
+  {
+   "index": 0,
+   "name": "Hekragoth",
+   "slug": "hekragoth",
+   "sea": false
+  },
+  {
+   "index": 1,
+   "name": "Khardüm",
+   "slug": "khardum",
+   "sea": false
+  },
+  {
+   "index": 2,
+   "name": "Vharzakar",
+   "slug": "vharzakar",
+   "sea": false
+  },
+  {
+   "index": 3,
+   "name": "The Old Battlefield",
+   "slug": "the-old-battlefield",
+   "sea": false
+  },
+  {
+   "index": 4,
+   "name": "Wargol",
+   "slug": "wargol",
+   "sea": false
+  },
+  {
+   "index": 5,
+   "name": "Drakemoor",
+   "slug": "drakemoor",
+   "sea": false
+  },
+  {
+   "index": 6,
+   "name": "Sundered March",
+   "slug": "the-sundered-march",
+   "sea": false
+  },
+  {
+   "index": 7,
+   "name": "Aetherion",
+   "slug": "aetherion",
+   "sea": false
+  },
+  {
+   "index": 8,
+   "name": "Selane",
+   "slug": "selane",
+   "sea": false
+  },
+  {
+   "index": 9,
+   "name": "Sylvaranth",
+   "slug": "sylvaranth",
+   "sea": false
+  },
+  {
+   "index": 10,
+   "name": "Ehoz",
+   "slug": "ehoz",
+   "sea": false
+  },
+  {
+   "index": 11,
+   "name": "Korgar",
+   "slug": "korgar",
+   "sea": false
+  },
+  {
+   "index": 12,
+   "name": "Silencio",
+   "slug": "silencio",
+   "sea": false
+  },
+  {
+   "index": 13,
+   "name": "Continent of the Dead",
+   "slug": "continent-of-the-dead",
+   "sea": false
+  },
+  {
+   "index": 14,
+   "name": "The Marshal's Waters",
+   "slug": "the-marshal-s-waters",
+   "sea": true
+  },
+  {
+   "index": 15,
+   "name": "The Northern Sea",
+   "slug": "the-northern-sea",
+   "sea": true
+  },
+  {
+   "index": 16,
+   "name": "Sea of Unknown",
+   "slug": "sea-of-unknown",
+   "sea": true
+  },
+  {
+   "index": 17,
+   "name": "The Eastern Gulf",
+   "slug": "the-eastern-gulf",
+   "sea": true
+  },
+  {
+   "index": 18,
+   "name": "The Southern Ocean",
+   "slug": "the-southern-ocean",
+   "sea": true
+  }
+ ],
+ "boxes": {
+  "hekragoth": [
+   0.009,
+   0.0246,
+   0.3035,
+   0.3192
+  ],
+  "khardum": [
+   0.0,
+   0.0485,
+   0.735,
+   0.7835
+  ],
+  "vharzakar": [
+   0.0,
+   0.4261,
+   0.3587,
+   0.7848
+  ],
+  "the-old-battlefield": [
+   0.0,
+   0.2574,
+   0.2742,
+   0.5316
+  ],
+  "wargol": [
+   0.0478,
+   0.5552,
+   0.4926,
+   1.0
+  ],
+  "drakemoor": [
+   0.256,
+   0.5675,
+   0.5995,
+   0.911
+  ],
+  "aetherion": [
+   0.4188,
+   0.5041,
+   0.8169,
+   0.9022
+  ],
+  "the-sundered-march": [
+   0.5815,
+   0.4084,
+   0.7609,
+   0.5877
+  ],
+  "selane": [
+   0.6617,
+   0.4177,
+   1.0,
+   0.7561
+  ],
+  "silencio": [
+   0.7159,
+   0.6381,
+   0.9886,
+   0.9108
+  ],
+  "ehoz": [
+   0.6859,
+   0.0895,
+   0.9834,
+   0.387
+  ],
+  "korgar": [
+   0.4859,
+   0.1365,
+   1.0,
+   0.6506
+  ],
+  "the-marshal-s-waters": [
+   0.0,
+   0.1613,
+   0.2829,
+   0.4442
+  ],
+  "hekra": [
+   0.0,
+   0.0295,
+   0.3238,
+   0.3533
+  ],
+  "vharza": [
+   0.0,
+   0.3018,
+   0.6366,
+   0.9384
+  ],
+  "continent-of-the-dead": [
+   0.3448,
+   0.2387,
+   0.6292,
+   0.523
+  ],
+  "ethium": [
+   0.4458,
+   0.3782,
+   1.0,
+   0.9324
+  ],
+  "korga": [
+   0.4203,
+   0.0744,
+   1.0,
+   0.6541
+  ]
+ },
+ "note": "realm-labels.png: 768x512, pixel value = index into labels; boxes: map crop [x0,y0,x1,y1] as fractions of the world map, the exact crop each region map was made from"
+}
