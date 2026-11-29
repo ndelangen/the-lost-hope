@@ -18987,7 +18987,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://fontawesome.com/v5/icons/dragon",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/drakemoor.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "fa/FaDrawPolygon",
@@ -83017,7 +83020,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ancient-columns.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/selane.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiAncientRuins",
@@ -92919,7 +92925,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/bellows.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/korga.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBellPepper",
@@ -94660,7 +94669,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/blacksmith.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/korgar.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBladeBite",
@@ -100710,7 +100722,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/broken-ribbon.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/vharza.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBrokenShield",
@@ -104310,7 +104325,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/camel.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/vharzakar.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiCamelHead",
@@ -116183,7 +116201,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/column-vase.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/silencio.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiComa",
@@ -117324,7 +117345,7 @@
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
-        "src/data/scenes/thieves-on-the-building-site.ts",
+        "src/data/scenes/the-rustmoor-job-board.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/dm-campaign.test.ts",
         "src/lib/outcome-icons.tsx",
@@ -120019,7 +120040,9 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/crossed-axes.html",
       "usedIn": [
+        "src/data/locations/khardum.ts",
         "src/data/organizations/church-of-gruumsh.ts",
+        "src/lib/location-icons.tsx",
         "src/lib/organization-icons.tsx"
       ]
     },
@@ -129457,7 +129480,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/drakkar.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/hekragoth.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiDrakkarDragon",
@@ -133502,7 +133528,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/elf-ear.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/sylvaranth.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiElfHelmet",
@@ -148514,6 +148543,7 @@
       "usedIn": [
         "src/data/events/n2-e062.ts",
         "src/data/events/n2-e201.ts",
+        "src/data/organizations/scam.ts",
         "src/data/sessions/fairhaven-fallout.ts",
         "src/lib/event-icons.tsx",
         "src/lib/session-icons.tsx"
@@ -152299,7 +152329,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/greek-temple.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/aetherion.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiGreenhouse",
@@ -155884,8 +155917,8 @@
         "src/data/library/monsters/player-s-handbook-2024.ts",
         "src/data/npcs/captain-garran.ts",
         "src/data/npcs/durgan-ashfang.ts",
-        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/misha.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/npcs/tempest-soldier.ts",
         "src/data/pcs/auren.ts",
@@ -168338,10 +168371,12 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/knight-banner.html",
       "usedIn": [
+        "src/data/locations/ehoz.ts",
         "src/data/npcs/captain-garran.ts",
         "src/data/npcs/sergeant-collins.ts",
         "src/data/pcs/jim.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/location-icons.tsx"
       ]
     },
     {
@@ -169925,6 +169960,7 @@
       "usedIn": [
         "src/data/quests/make-abraham-known-among-his-peers.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
+        "src/data/scenes/two-crews-one-crystal.ts",
         "src/lib/outcome-icons.tsx",
         "src/lib/quest-icons.tsx"
       ]
@@ -198086,9 +198122,11 @@
       "usedIn": [
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
+        "src/data/scenes/hex-loses-patience.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
+        "src/data/scenes/the-clogged-mill.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -200181,7 +200219,6 @@
         "src/data/npcs/hex.ts",
         "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/knukkles.ts",
-        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/lord-malachar.ts",
         "src/data/npcs/misha.ts",
@@ -200190,6 +200227,7 @@
         "src/data/npcs/rudolf-tempest.ts",
         "src/data/npcs/ryan.ts",
         "src/data/npcs/sarogarth.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/skynet-gang-leader.ts",
         "src/data/npcs/sylvia-s-brother.ts",
         "src/data/npcs/tempest-patriarch.ts",
@@ -213336,6 +213374,7 @@
         "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
@@ -213388,6 +213427,7 @@
       "usedIn": [
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/picking-up-swift-at-nimbus.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/lib/outcome-icons.tsx"
@@ -216193,6 +216233,7 @@
         "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/hex-loses-patience.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/the-rustmoor-job-board.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -220440,7 +220481,9 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/snowflake-1.html",
       "usedIn": [
+        "src/data/locations/hekra.ts",
         "src/data/rules/damage-types.ts",
+        "src/lib/location-icons.tsx",
         "src/lib/rule-icons.tsx"
       ]
     },
@@ -221259,9 +221302,9 @@
         "src/data/creatures/pirate-captain.ts",
         "src/data/npcs/barbara.ts",
         "src/data/npcs/dust-lost-sailor.ts",
-        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/lord-malachar.ts",
         "src/data/npcs/ryan.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/the-mountain.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -234456,7 +234499,7 @@
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-crew-that-never-left.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
-        "src/data/scenes/thieves-on-the-building-site.ts",
+        "src/data/scenes/two-crews-one-crystal.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -235306,7 +235349,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/tattered-banner.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-sundered-march.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiTaurus",
@@ -247642,7 +247688,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/vertical-banner.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/wargol.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiVerticalFlip",
@@ -251246,7 +251295,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/wave-crest.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-northern-sea.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiWaves",
@@ -251323,7 +251375,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/wave-strike.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-eastern-gulf.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiWaveSurfer",
@@ -255056,6 +255111,7 @@
       "usedIn": [
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/the-clogged-mill.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -280066,7 +280122,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/earth",
-      "usedIn": []
+      "usedIn": [
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "lucide/EarthLock",
@@ -300589,7 +300647,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/move",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/new-place-on-map.tsx"
+      ]
     },
     {
       "id": "lucide/Move3d",
@@ -326826,7 +326886,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/waves-arrow-down",
-      "usedIn": []
+      "usedIn": [
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "lucide/WavesArrowUp",
