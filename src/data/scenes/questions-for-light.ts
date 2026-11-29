@@ -455,11 +455,11 @@ export default createScene({
           when: [['They ask what he was, or what Light knows of him.']],
           response: [
             [
-              'What the shadow stripped from ',
+              'Nothing of ',
               refs.pcs.auren,
-              ' is in his records, so he knows him better than they did. He answers each question truthfully, and can tell them things about ',
+              ' is in his records: the shadow only kills and takes people, and ',
               refs.pcs.auren,
-              ' they never knew. It costs him nothing to say.',
+              ' never used Arcane Dust. He answers each question truthfully from what he saw on the walk. It costs him nothing to say.',
             ],
           ],
         },
