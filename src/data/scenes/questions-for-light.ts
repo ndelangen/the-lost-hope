@@ -381,6 +381,22 @@ export default createScene({
       ],
     },
     {
+      icon: 'gi/GiMilkCarton',
+      when: [
+        [
+          refs.pcs.cassian_veyl,
+          ' asks why his favour, the cure for his lactose intolerance, never worked (',
+          refs.events.n2_e100,
+          ').',
+        ],
+      ],
+      response: [
+        [
+          '“I couldn’t. I make promises I no longer have the power to keep.” He says it plainly, a little sad, and does not offer to try again.',
+        ],
+      ],
+    },
+    {
       icon: 'gi/GiShadowGrasp',
       when: [
         [
