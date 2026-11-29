@@ -1,10 +1,23 @@
 import { CalendarRange } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 
+import {
+  CardSuitIcon,
+  EffectIcon,
+  EventMarkIcon,
+  ItemIcon,
+  LocationIcon,
+  LocationTypeIcon,
+  LocationTypeName,
+  OrganizationIcon,
+  QuestIcon,
+  SessionIcon,
+} from '#/components/entity-icons'
 import { Avatar } from '#/components/ui/avatar'
 import { EntityReference as EntityReferenceLink } from '#/components/ui/entity-reference'
 import type { PreviewSide } from '#/components/ui/hover-preview'
 import { Inline } from '#/components/ui/layout'
+import { CARD_TONE_LABELS } from '#/definitions/card'
 import { DEFAULT_AVATAR } from '#/definitions/media'
 import {
   contentToText,
@@ -26,15 +39,8 @@ import {
   type EntityKind,
   type EventMarkVisual,
 } from '#/lib/campaign'
-import { EffectIcon } from '#/lib/effect-icons'
 import { EFFECT_STATUS_LABELS } from '#/lib/effects'
-import { EventMarkIcon } from '#/lib/event-icons'
-import { ItemIcon } from '#/lib/item-icons'
-import { LocationIcon, LocationTypeIcon, locationTypeLabel } from '#/lib/location-icons'
-import { OrganizationIcon } from '#/lib/organization-icons'
-import { QuestIcon } from '#/lib/quest-icons'
 import { formatSessionDate } from '#/lib/session-date'
-import { SessionIcon } from '#/lib/session-icons'
 
 export type EntityReferenceRenderData = {
   label: string
@@ -52,6 +58,11 @@ export type EntityReferenceProps = {
   unstyled?: boolean
   children?: (reference: EntityReferenceRenderData) => ReactNode
   onNavigate?: () => void
+}
+
+/** The small face beside a character's or creature's name in running text. */
+export function ReferenceAvatar({ src }: { src: string | undefined }) {
+  return <Avatar src={src ?? DEFAULT_AVATAR} sizes="14px" maxWidth={32} className="size-3.5" />
 }
 
 /** The exhaustive canonical inline reference for every campaign entity kind. */
@@ -96,14 +107,7 @@ function referencePresentation(
     case 'pc': {
       const pc = getEntity('pc', slug)?.data
       const name = label ?? pc?.name ?? slug
-      const icon = (
-        <Avatar
-          src={pc?.avatar ?? DEFAULT_AVATAR}
-          sizes="14px"
-          maxWidth={32}
-          className="size-3.5"
-        />
-      )
+      const icon = <ReferenceAvatar src={pc?.avatar} />
       return {
         label: name,
         icon,
@@ -126,14 +130,7 @@ function referencePresentation(
       const npc = getEntity('npc', slug)?.data
       const name = label ?? npc?.name ?? slug
       const home = npc ? npcLocation(npc) : undefined
-      const icon = (
-        <Avatar
-          src={npc?.avatar ?? DEFAULT_AVATAR}
-          sizes="14px"
-          maxWidth={32}
-          className="size-3.5"
-        />
-      )
+      const icon = <ReferenceAvatar src={npc?.avatar} />
       return {
         label: name,
         icon,
@@ -152,14 +149,7 @@ function referencePresentation(
       const name = label ?? beast?.name ?? slug
       const locationEntity = beast?.location ? resolveRef(beast.location) : undefined
       const home = locationEntity?.kind === 'location' ? locationEntity.data : undefined
-      const icon = (
-        <Avatar
-          src={beast?.avatar ?? DEFAULT_AVATAR}
-          sizes="14px"
-          maxWidth={32}
-          className="size-3.5"
-        />
-      )
+      const icon = <ReferenceAvatar src={beast?.avatar} />
       return {
         label: name,
         icon,
@@ -186,7 +176,7 @@ function referencePresentation(
           <ReferencePreviewHeader icon={icon} name={name}>
             <Inline as="span" inline gap="xs" className="text-muted-foreground">
               {type ? <LocationTypeIcon type={type} className="size-3.5" /> : null}
-              {type ? locationTypeLabel(type) : 'Location'}
+              {type ? <LocationTypeName type={type} /> : 'Location'}
             </Inline>
             {parent ? <PreviewLocation name={`in ${parent.name}`} icon={parent.icon} /> : null}
           </ReferencePreviewHeader>
@@ -284,7 +274,11 @@ function referencePresentation(
       const name = label ?? item?.name ?? slug
       const owner = item?.currentOwner ? refLink(item.currentOwner) : undefined
       const carrier = item?.carriedBy ? refLink(item.carriedBy) : undefined
-      const icon = item ? <ItemIcon icon={item.icon} className="size-3.5" /> : null
+      const icon = item?.avatar ? (
+        <Avatar src={item.avatar} sizes="14px" maxWidth={32} className="size-3.5" />
+      ) : (
+        item && <ItemIcon icon={item.icon} className="size-3.5" />
+      )
       return {
         label: name,
         icon,
@@ -312,6 +306,28 @@ function referencePresentation(
           <ReferencePreviewHeader icon={icon} name={name}>
             <span className="text-muted-foreground">Effect{bearers ? ` on ${bearers}` : ''}</span>
             {status ? <span className="text-muted-foreground">{status}</span> : null}
+          </ReferencePreviewHeader>
+        ),
+      }
+    }
+    case 'card': {
+      const card = getEntity('card', slug)
+      const name = label ?? card?.data.name ?? slug
+      const icon = card ? <CardSuitIcon suit={card.data.suit} className="size-3.5" /> : null
+      return {
+        label: name,
+        icon,
+        preview: (
+          <ReferencePreviewHeader icon={icon} name={name}>
+            <span className="text-muted-foreground">
+              Card{card ? ` · ${CARD_TONE_LABELS[card.data.tone]}` : ''}
+            </span>
+            {card?.data.benefit ? (
+              <span className="text-muted-foreground">Benefit: {card.data.benefit}</span>
+            ) : null}
+            {card?.data.drawback ? (
+              <span className="text-muted-foreground">Drawback: {card.data.drawback}</span>
+            ) : null}
           </ReferencePreviewHeader>
         ),
       }

@@ -10,12 +10,13 @@
  * - `POST /__dm/npc/portrait`        starts or retries that job
  * - `POST /__dm/tokens`              adds or removes one of a PC's DM or curse tokens
  */
-import { spawn } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { promisify } from 'node:util'
 
 import type { Plugin, ViteDevServer } from 'vite'
 
@@ -58,6 +59,9 @@ const CODEX_BIN =
   ].find((candidate) => existsSync(candidate)) ??
   'codex'
 
+/** The model every Codex run in this repository uses: Sol 6.2, which costs less than the default. */
+const CODEX_MODEL = 'gpt-6.2-sol'
+
 /** Runs `codex exec` in the checkout and returns its final message. */
 export async function runCodex({
   prompt,
@@ -65,18 +69,30 @@ export async function runCodex({
   schema,
   cwd = ROOT,
   timeoutMs,
+  effort = 'medium',
 }: {
   prompt: string
   sandbox: 'read-only' | 'workspace-write'
   schema?: object
   cwd?: string
   timeoutMs: number
+  /** How hard the model thinks: medium unless a caller needs less. */
+  effort?: 'minimal' | 'low' | 'medium' | 'high'
 }): Promise<string> {
   const scratch = await mkdtemp(path.join(tmpdir(), 'dm-codex-'))
   try {
     const out = path.join(scratch, 'last-message.txt')
-    const args = ['exec', '--sandbox', sandbox, '--output-last-message', out]
+    const args = [
+      'exec',
+      '--model',
+      CODEX_MODEL,
+      '--sandbox',
+      sandbox,
+      '--output-last-message',
+      out,
+    ]
     if (cwd !== ROOT) args.push('--skip-git-repo-check')
+    args.push('-c', `model_reasoning_effort="${effort}"`)
     if (schema) {
       const schemaFile = path.join(scratch, 'schema.json')
       await writeFile(schemaFile, JSON.stringify(schema))
@@ -211,6 +227,12 @@ async function installPortrait(slug: string, png: string) {
     await writeFile(recordPath, withAvatar)
   }
   await run('bunx', ['oxfmt', sourcesPath, recordPath])
+  // Upload first: a repainted portrait differs from the lock, and generation refuses that.
+  await run('bun', ['scripts/media-sync.ts']).catch(() => {
+    throw new Error(
+      'The portrait is saved, but uploading it failed. Run `bun run media:sync` on the Mac to retry.',
+    )
+  })
   await run('bun', ['scripts/generate-responsive-images.ts'])
 }
 
@@ -228,7 +250,25 @@ async function registered(key: string) {
   return new RegExp(`ref\\(\\s*'npc',\\s*'${key}',?\\s*\\)`).test(generated)
 }
 
-const REFERENCE_AVATARS = ['sarogarth.png', 'bob-the-merchant.png']
+type ArtStyleBrief = {
+  guide: string[]
+  references: { name: string; file: string; present: boolean }[]
+}
+
+/**
+ * The portrait style from `src/data/dm/art-styles.ts`: its guide and reference portraits. Read
+ * through the script on every job, so a change to the picks applies without restarting Vite.
+ */
+async function portraitStyle(): Promise<ArtStyleBrief> {
+  const { stdout } = await promisify(execFile)(
+    'bun',
+    ['scripts/art-style.ts', 'portrait', '--json'],
+    {
+      cwd: ROOT,
+    },
+  )
+  return JSON.parse(stdout) as ArtStyleBrief
+}
 
 const TOKENS_MODULE = '/src/data/dm/tokens.ts'
 const TOKENS_PATH = path.resolve('src/data/dm/tokens.ts')
@@ -251,13 +291,13 @@ export function dmAuthoringPlugin(): Plugin {
     void (async () => {
       const scratch = await mkdtemp(path.join(tmpdir(), 'dm-portrait-'))
       try {
+        const style = await portraitStyle()
+        const references = style.references
+          .filter(({ present }) => present)
+          .map(({ file }, index) => ({ file, name: `reference-${index + 1}${path.extname(file)}` }))
+        if (references.length === 0) throw new Error('The portrait style has no reference files')
         await Promise.all(
-          REFERENCE_AVATARS.map((avatar) =>
-            copyFile(
-              path.join(ROOT, 'assets/images/content/npcs', avatar),
-              path.join(scratch, avatar),
-            ),
-          ),
+          references.map(({ file, name }) => copyFile(file, path.join(scratch, name))),
         )
         await runCodex({
           cwd: scratch,
@@ -266,7 +306,9 @@ export function dmAuthoringPlugin(): Plugin {
           prompt: [
             `Generate a square portrait for ${npc.name}, an NPC in a fantasy campaign, with your built-in image generation tool.`,
             `Look: ${description}`,
-            `Match the painted style of ${REFERENCE_AVATARS.join(' and ')} in this folder: head and shoulders, face clearly visible, works as a circular thumbnail.`,
+            `Match the painted style of the reference portraits in this folder (${references.map(({ name }) => name).join(', ')}). Copy their look, not their subjects.`,
+            'House style:',
+            ...style.guide.map((line) => `- ${line}`),
             'Save exactly one square PNG named portrait.png in this folder.',
           ].join('\n'),
         })

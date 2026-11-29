@@ -12,6 +12,11 @@ because it follows `refs.*` links and backlinks, derives what the party has met,
 data changes.
 
 - Start with `overview`. Read records with `get`, `links`, `timeline`, `motives`, `met` and `arc`.
+- For the published library (creatures, spells, magic items, equipment, species, NPCs, rules,
+  encounter ideas), use `library_search` and `library_get`. `get` and `check_idea` also show the
+  library entries their records point at, and `check_idea` the ones an idea names in capitals.
+  Library entries are rules reference, not canon: the party has met none of them unless campaign
+  data says so.
 - Run `check_idea` on every suggestion before proposing it, and resolve each warning: a
   contradicted event or motivation, a retired PC, a dead NPC, or a reveal of a record the party has
   not met.
@@ -72,10 +77,29 @@ data changes.
   stretch images or blindly centre-crop them. Register avatar sources with `role: 'avatar'` so
   image generation rejects non-square sources. Keep uncropped backups locally under `output/`.
 
-- Commit approved artwork under `assets/images/` and the pipeline code. Do not commit responsive
-  JPEG derivatives or generated app icons. The image pipeline recreates those during development,
-  tests, and builds. The entire `output/` directory is local and ignored, including drafts, prompts,
-  and browser screenshots. Put useful generation context and review evidence in the pull request.
+- To add, revise, remove or use artwork, use the `campaign-images` skill.
+- Generate new art in the house style: `bun run art:style <style>` prints the guide and the
+  reference pictures for each kind of art (portraits, maps, illustrations, items, library
+  creatures). The styles and their references live in `src/data/dm/art-styles.ts`.
+- Original artwork and the resized JPEGs pages show both live in Cloudflare R2 (bucket
+  `thelosthope-media-src`, served at `https://lost-hope-media.dune.zone`), not git or the deploy.
+  Place approved art under `assets/images/` and register it in `scripts/image-sources.ts`; git
+  ignores those rasters (only the small `assets/images/app/` icons stay committed).
+  `assets/images.lock.json` records each registered original by SHA-256, and
+  `assets/images.derived.json` lists each image's resized JPEGs. Both are derived: never edit them
+  by hand. `bun run media:sync` on the Mac uploads new or edited originals, resizes them, uploads
+  the resized copies and rewrites both lists; commit what it writes. It uses the bucket-scoped R2
+  key in the Mac's Keychain (service `thelosthope-r2`). `generate:images` (and so dev, tests and
+  builds) only points pages at R2 and needs no originals; an image not synced yet is resized
+  locally so dev still shows it. A lock conflict is resolved by running `media:sync`.
+- Without the Mac's R2 key (cloud sessions), commit new originals with
+  `git add -f assets/images/...` and expect the `media:gate` check to fail. Before merge, the Mac
+  runs `bun run media:sync --adopt` on that branch, which uploads and resizes them, lists them and
+  takes them back out of git.
+- Do not commit responsive JPEG derivatives or generated app icons. Derivatives live in R2; app
+  icons are recreated during development, tests, and builds. The entire `output/` directory is local and ignored,
+  including drafts, prompts, and browser screenshots. Put useful generation context and review
+  evidence in the pull request.
 
 - Every location map uses a 3:2 landscape canvas, including schematic maps. Generate new artwork at
   1536 by 1024 pixels unless a larger 3:2 source is needed.

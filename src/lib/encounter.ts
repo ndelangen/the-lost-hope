@@ -6,9 +6,16 @@ import type { Condition } from '#/lib/rules'
 import {
   CombatFields,
   applyTurnBoundary,
+  applyEffectTo,
+  endConcentrationEffects,
+  replaceable,
   makeCondition,
   recordDeathSave,
+  recordEffectSave,
+  removeConditionFrom,
+  removeEffectFrom,
   type DurationChoice,
+  type EffectApplication,
   type TurnNote,
 } from './encounter-combat'
 
@@ -36,6 +43,12 @@ const CombatantValues = z.strictObject({
   hp: z.number().int().nonnegative().optional(),
   maxHp: z.number().int().positive().optional(),
   ac: z.number().int().nonnegative().optional(),
+  /** Temporary hit points, which damage uses up first. */
+  temp: z.number().int().positive().optional(),
+  /** Exhaustion level, 1 to 6. Absent when not exhausted. */
+  exhaustion: z.number().int().min(1).max(6).optional(),
+  /** Heroic Inspiration, held until spent. */
+  inspiration: z.boolean().optional(),
   uses: z.record(z.string(), z.number().int().nonnegative()).optional(),
   maxUses: z.record(z.string(), z.number().int().nonnegative()).optional(),
   ...CombatFields,
@@ -55,7 +68,7 @@ const Encounter = z.strictObject({
 
 export type CreatureRef = EntityRef<'npc'> | EntityRef<'beast'>
 export type RosterEntry = z.infer<typeof RosterEntry>
-type CombatantValues = z.infer<typeof CombatantValues>
+export type CombatantValues = z.infer<typeof CombatantValues>
 export type Encounter = z.infer<typeof Encounter>
 
 export const ENCOUNTER_STORAGE_KEY = 'lost-hope:dm-encounter'
@@ -209,7 +222,8 @@ export function removeCombatant(encounter: Encounter, id: string): Encounter {
   if (index < 0) return encounter
   const roster = encounter.roster.toSpliced(index, 1)
   const active = encounter.active === id ? (roster[index] ?? roster[0])?.id : encounter.active
-  const { [id]: _removed, ...values } = encounter.values
+  // A caster who leaves the fight stops concentrating, which ends what it was holding.
+  const { [id]: _removed, ...values } = setConcentration(encounter, id, undefined).values
   return { ...encounter, roster, active, values }
 }
 
@@ -268,15 +282,55 @@ export function advanceTurn(
 ): { encounter: Encounter; notes: TurnNote[] } {
   const moved = stepTurn(encounter, 1, isOut)
   if (moved === encounter || !moved.active) return { encounter: moved, notes: [] }
-  const { values, notes } = applyTurnBoundary(encounter.values, {
-    ending: encounter.active,
-    starting: moved.active,
-    endingRound: encounter.round,
-    startingRound: moved.round,
-    legendaryUses: legendaryUses(moved.active),
-    legendaryPool: LEGENDARY_POOL,
-  })
+  // A skipped combatant's turn still passes: what lasts until its turn starts or ends expires.
+  const turns = [...skippedTurns(encounter, moved), { id: moved.active, round: moved.round }]
+  let previous = { id: encounter.active, round: encounter.round }
+  let values = encounter.values
+  const notes: TurnNote[] = []
+  for (const turn of turns) {
+    const final = turn.id === moved.active && turn.round === moved.round
+    const boundary = applyTurnBoundary(values, {
+      ending: previous.id,
+      starting: turn.id,
+      endingRound: previous.round,
+      startingRound: turn.round,
+      legendaryUses: final ? legendaryUses(turn.id) : undefined,
+      legendaryPool: LEGENDARY_POOL,
+    })
+    values = boundary.values
+    const skipped = previous.id !== encounter.active
+    // A combatant that is out of the fight makes no repeat saves.
+    notes.push(
+      ...boundary.notes.filter(
+        (note) =>
+          !skipped ||
+          !(note.kind === 'effect-save' || note.kind === 'save-to-end') ||
+          note.combatant !== previous.id,
+      ),
+    )
+    previous = turn
+  }
   return { encounter: { ...moved, values }, notes }
+}
+
+/** The turns `stepTurn` passed over between two positions in the order. */
+function skippedTurns(from: Encounter, to: Encounter) {
+  const { roster } = from
+  let index = roster.findIndex((entry) => entry.id === from.active)
+  if (index < 0) return []
+  let round = from.round
+  const skipped: { id: string; round: number }[] = []
+  for (let step = 0; step < roster.length; step += 1) {
+    index += 1
+    if (index >= roster.length) {
+      index = 0
+      round += 1
+    }
+    const { id } = roster[index]!
+    if (id === to.active && round === to.round) break
+    skipped.push({ id, round })
+  }
+  return skipped
 }
 
 export function canStepBack(encounter: Encounter) {
@@ -290,14 +344,19 @@ export function addParty(encounter: Encounter, pcs: readonly EntityRef<'pc'>[]):
 
 // --- Live values --------------------------------------------------------------------------------
 
-export type LiveStats = { hp?: number; maxHp?: number; ac?: number }
+export type LiveStats = { hp?: number; maxHp?: number; ac?: number; temp?: number }
 
 /** Starting values from the creature's derived stat block. */
 export type StartingStats = { maxHp?: number; ac?: number }
 
 export function liveStats(start: StartingStats | undefined, saved: CombatantValues | undefined) {
   const maxHp = saved?.maxHp ?? start?.maxHp
-  return { maxHp, hp: saved?.hp ?? maxHp, ac: saved?.ac ?? start?.ac } satisfies LiveStats
+  return {
+    maxHp,
+    hp: saved?.hp ?? maxHp,
+    ac: saved?.ac ?? start?.ac,
+    temp: saved?.temp,
+  } satisfies LiveStats
 }
 
 export function abilityKey(timing: string, name: string) {
@@ -335,17 +394,30 @@ export function setStat(
   return updateValues(encounter, id, (values) => ({ ...values, [field]: value }))
 }
 
-/** Apply damage (negative) or healing (positive). Healing stops at maximum HP. */
+/**
+ * Apply damage (negative) or healing (positive). Damage uses up temporary hit points first;
+ * healing stops at maximum HP.
+ */
 export function adjustHp(
   encounter: Encounter,
   id: string,
   start: StartingStats | undefined,
   delta: number,
 ): Encounter {
-  const { hp, maxHp } = liveStats(start, encounter.values[id])
+  const { hp, maxHp, temp = 0 } = liveStats(start, encounter.values[id])
   if (hp === undefined) return encounter
+  const absorbed = delta < 0 ? Math.min(temp, -delta) : 0
   const ceiling = delta > 0 && maxHp !== undefined ? Math.max(hp, maxHp) : Infinity
-  return setStat(encounter, id, 'hp', Math.max(0, Math.min(ceiling, hp + delta)))
+  const shielded = absorbed ? setTemp(encounter, id, temp - absorbed) : encounter
+  return setStat(shielded, id, 'hp', Math.max(0, Math.min(ceiling, hp + delta + absorbed)))
+}
+
+/** Set temporary hit points. They don't stack: a new amount replaces the old one. */
+export function setTemp(encounter: Encounter, id: string, temp: number): Encounter {
+  if (!Number.isInteger(temp) || temp < 0) return encounter
+  return updateValues(encounter, id, ({ temp: _previous, ...values }) =>
+    temp > 0 ? { ...values, temp } : values,
+  )
 }
 
 export function setUses(
@@ -381,6 +453,19 @@ export function recharge(
   return setUses(encounter, id, key, 'uses', count.maxUses)
 }
 
+export function setExhaustion(encounter: Encounter, id: string, level: number): Encounter {
+  const exhaustion = Math.max(0, Math.min(6, Math.trunc(level)))
+  return updateValues(encounter, id, ({ exhaustion: _previous, ...values }) =>
+    exhaustion > 0 ? { ...values, exhaustion } : values,
+  )
+}
+
+export function setInspiration(encounter: Encounter, id: string, held: boolean): Encounter {
+  return updateValues(encounter, id, ({ inspiration: _previous, ...values }) =>
+    held ? { ...values, inspiration: true } : values,
+  )
+}
+
 // --- Conditions, concentration, and 0 HP ---------------------------------------------------------
 
 export function addCondition(
@@ -397,24 +482,83 @@ export function addCondition(
   })
   return updateValues(encounter, id, (values) => ({
     ...values,
-    conditions: [...(values.conditions ?? []).filter((c) => c.condition !== condition), held],
+    conditions: [...replaceable(values, [condition]), held],
   }))
 }
 
 export function removeCondition(encounter: Encounter, id: string, conditionId: string): Encounter {
-  return updateValues(encounter, id, (values) => ({
-    ...values,
-    conditions: (values.conditions ?? []).filter((held) => held.id !== conditionId),
-  }))
+  return updateValues(encounter, id, (values) => removeConditionFrom(values, conditionId))
 }
 
+/**
+ * Apply a spell or ability's effect to each target. `newId` gives each target's share its own id,
+ * so one can end (a save succeeds) while the others hold.
+ */
+export function applyEffect(
+  encounter: Encounter,
+  targets: readonly string[],
+  application: EffectApplication,
+  newId: () => string,
+): Encounter {
+  return targets.reduce(
+    (current, target) =>
+      updateValues(current, target, (values) =>
+        applyEffectTo(values, application, {
+          id: newId(),
+          target,
+          round: current.round,
+          active: current.active,
+        }),
+      ),
+    encounter,
+  )
+}
+
+export function removeEffect(encounter: Encounter, id: string, effectId: string): Encounter {
+  return updateValues(encounter, id, (values) => removeEffectFrom(values, effectId))
+}
+
+/**
+ * The target's repeat save against an effect: a success ends it or counts towards ending it, and
+ * a failure counts towards its next stage, which `newId` names when it lands.
+ */
+export function recordSave(
+  encounter: Encounter,
+  id: string,
+  effectId: string,
+  result: 'saved' | 'failed',
+  newId: () => string,
+): Encounter {
+  return updateValues(
+    encounter,
+    id,
+    (values) =>
+      recordEffectSave(values, effectId, result, {
+        id: newId(),
+        target: id,
+        round: encounter.round,
+        active: encounter.active,
+      }).held,
+  )
+}
+
+/**
+ * Start or stop concentrating. Concentrating on a spell from the library (`spell`) ties it to the
+ * effects of that casting: when the caster stops, or starts concentrating on anything else (a new
+ * casting of the same spell too), those effects end on everyone.
+ */
 export function setConcentration(
   encounter: Encounter,
   id: string,
   on: string | undefined,
+  spell?: EntityRef<'spell'>,
 ): Encounter {
-  return updateValues(encounter, id, ({ concentration: _previous, ...values }) =>
-    on === undefined ? values : { ...values, concentration: { on } },
+  const previous = encounter.values[id]?.concentration?.spell
+  const values = previous
+    ? endConcentrationEffects(encounter.values, id, previous)
+    : encounter.values
+  return updateValues({ ...encounter, values }, id, ({ concentration: _previous, ...rest }) =>
+    on === undefined ? rest : { ...rest, concentration: { on, ...(spell ? { spell } : {}) } },
   )
 }
 
@@ -468,7 +612,8 @@ export function recordLairAction(encounter: Encounter, id: string, key: string):
 
 /** Restore a combatant's starting values from the campaign record. */
 export function resetCombatant(encounter: Encounter, id: string): Encounter {
-  const { [id]: _reset, ...values } = encounter.values
+  // Resetting a caster ends its concentration, and with it what it was holding on others.
+  const { [id]: _reset, ...values } = setConcentration(encounter, id, undefined).values
   return { ...encounter, values }
 }
 

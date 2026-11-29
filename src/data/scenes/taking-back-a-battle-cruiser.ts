@@ -39,6 +39,13 @@ export default createScene({
       refs.npcs.onana_tempest,
       ' wants it back.',
     ],
+    [
+      'Whenever a ',
+      refs.npcs.dust_lost_sailor,
+      ' comes into view, describe the look: Silver glitter sits in their glassy eyes, and those eyes never really look at another person. They are emotionally and intellectually absent, almost like zombies, but they are not dead. Make it stick: the party will see the same look again in ',
+      refs.locations.rustmoor,
+      '.',
+    ],
   ],
   beats: [
     {
@@ -101,22 +108,6 @@ export default createScene({
             ],
           ],
         },
-        {
-          note: [
-            [
-              refs.npcs.crowy,
-              ' can scout the deck before they land and warn them about the helm, or carry a message to ',
-              refs.items.master_of_puppets,
-              '.',
-            ],
-            [
-              refs.pcs.fix,
-              ' is not aboard the cruiser of ',
-              refs.npcs.onana_tempest,
-              ', but may show up again on the cruiser the party boards.',
-            ],
-          ],
-        },
       ],
     },
     {
@@ -134,7 +125,9 @@ export default createScene({
         {
           note: [
             [
-              'Escape pods: the room board shows which rooms have them. Climbing in and launching costs an action, and that character is out of the fight.',
+              'Escape pods: the deck plan of ',
+              refs.items.ride_the_lightning,
+              ' shows which rooms have them. Climbing in and launching costs an action, and that character is out of the fight.',
             ],
           ],
         },
@@ -142,7 +135,6 @@ export default createScene({
     },
     {
       title: 'The bow',
-      cleared: [{ deck: refs.locations.ride_the_lightning_main_deck, slice: 1 }],
       lines: [
         {
           do: [
@@ -157,29 +149,35 @@ export default createScene({
     {
       title: 'The batteries',
       fight: {
-        where: [{ deck: refs.locations.ride_the_lightning_main_deck, slice: 2 }],
         opponents: [
-          { creature: refs.npcs.hand_breaker, count: 2 },
-          { creature: refs.npcs.cloaked_snatcher, count: 2 },
-        ],
-        tactics: [
-          [
-            'Both ',
-            refs.npcs.hand_breaker,
-            's go for ',
-            refs.pcs.devan,
-            ': one bashes him ',
-            refs.rules.prone,
-            ', the other hits him with ',
-            refs.rules.advantage,
-            '. They knock him out rather than kill him. The ',
-            refs.npcs.cloaked_snatcher,
-            's keep ',
-            refs.pcs.swift_starblade,
-            ' and ',
-            refs.pcs.cassian_veyl,
-            ' busy, and drag one of them through a door if they can.',
-          ],
+          {
+            creature: refs.npcs.hand_breaker,
+            count: 2,
+            plan: [
+              [
+                'Both go for ',
+                refs.pcs.devan,
+                ': one bashes him ',
+                refs.rules.prone,
+                ', the other hits him with ',
+                refs.rules.advantage,
+                '. Knock him out, don’t kill him. They never run.',
+              ],
+            ],
+          },
+          {
+            creature: refs.npcs.cloaked_snatcher,
+            count: 2,
+            plan: [
+              [
+                'Keep ',
+                refs.pcs.swift_starblade,
+                ' and ',
+                refs.pcs.cassian_veyl,
+                ' busy, and drag one of them through a door if they can. Once the Breakers are down, they run for the escape pod.',
+              ],
+            ],
+          },
         ],
       },
       lines: [
@@ -197,12 +195,16 @@ export default createScene({
     {
       title: 'The lower deck',
       fight: {
-        where: [{ deck: refs.locations.ride_the_lightning_gun_deck }],
-        opponents: [{ creature: refs.npcs.cloaked_snatcher, count: 4 }],
-        tactics: [
-          [
-            'Only one group at a time: the rest keep working the guns. A new group turns on the party only if the party attacks again. If the players walk through without engaging anyone, let them.',
-          ],
+        opponents: [
+          {
+            creature: refs.npcs.cloaked_snatcher,
+            count: 4,
+            plan: [
+              [
+                'Keep working the guns. One group at a time turns on the party, and only if the party attacks. If the players walk through without engaging anyone, let them. They run for the escape pod as soon as it goes badly.',
+              ],
+            ],
+          },
         ],
       },
       onlyIf: [
@@ -232,20 +234,26 @@ export default createScene({
     {
       title: 'The Barracks',
       fight: {
-        where: [{ deck: refs.locations.ride_the_lightning_main_deck, slice: 3, side: 'port' }],
         opponents: [
-          { creature: refs.npcs.hand_breaker, count: 1 },
-          { creature: refs.npcs.cloaked_snatcher, count: 2 },
+          {
+            creature: refs.npcs.hand_breaker,
+            count: 1,
+            plan: [['Goes for ', refs.pcs.devan, '. Never runs.']],
+          },
+          {
+            creature: refs.npcs.cloaked_snatcher,
+            count: 2,
+            plan: [['Hold the Barracks. Once the Breaker is down, they run for the escape pod.']],
+          },
         ],
-        allies: [{ creature: refs.npcs.tempest_soldier, count: 4 }],
+        allies: [
+          {
+            creature: refs.npcs.tempest_soldier,
+            count: 4,
+            plan: [['Once healed, fight beside the party and soak hits meant for them.']],
+          },
+        ],
         tactics: [
-          [
-            'The guards hold the Barracks. The ',
-            refs.npcs.hand_breaker,
-            ' goes for ',
-            refs.pcs.devan,
-            '.',
-          ],
           [
             'Cutting one soldier loose takes an action. They are too exhausted to fight until someone heals them: any healing, such as a Potion of Healing or Lay on Hands, gets one up with that many hit points. Roll initiative once for all who are up.',
           ],
@@ -305,39 +313,51 @@ export default createScene({
       title: 'Korrag, just before the bridge',
       fight: {
         opponents: [
-          { creature: refs.npcs.korrag_stonevow, count: 1 },
-          { creature: refs.npcs.durgan_ashfang, count: 1 },
-          { creature: refs.npcs.hand_spellbinder, count: 1 },
+          {
+            creature: refs.npcs.korrag_stonevow,
+            count: 1,
+            plan: [
+              [
+                'Conquering Presence first, then Hold Person on ',
+                refs.pcs.devan,
+                '. While he is held, hit him from 5 ft.: every hit is a critical hit.',
+              ],
+            ],
+          },
+          {
+            creature: refs.npcs.durgan_ashfang,
+            count: 1,
+            plan: [
+              [
+                'Hits ',
+                refs.pcs.devan,
+                ' while he is held. Fights as ',
+                refs.pcs.devan,
+                ' would: shield up, smiting, covering any ally beside him.',
+              ],
+            ],
+          },
+          {
+            creature: refs.npcs.hand_spellbinder,
+            count: 1,
+            plan: [
+              [
+                'Stays behind the orcs. Hold Person on ',
+                refs.pcs.auren,
+                ', then Command if that fails. Fireball only when ',
+                refs.pcs.swift_starblade,
+                ' and ',
+                refs.pcs.cassian_veyl,
+                ' stand together. Misty Step away from anyone who reaches it.',
+              ],
+            ],
+          },
         ],
         tactics: [
           [
-            refs.npcs.korrag_stonevow,
-            ' opens with Conquering Presence, then casts Hold Person on ',
+            'A held creature cannot drink a potion: ',
             refs.pcs.devan,
-            '. While ',
-            refs.pcs.devan,
-            ' is held, ',
-            refs.npcs.durgan_ashfang,
-            ' and ',
-            refs.npcs.korrag_stonevow,
-            ' hit him from 5 ft., where every hit is a critical hit. A held creature cannot drink a potion: his friends have to break it.',
-          ],
-          [
-            'The ',
-            refs.npcs.hand_spellbinder,
-            ' stays behind the orcs and goes around ',
-            refs.pcs.auren,
-            '’s armour: Hold Person on him first, then Command if that fails. Fireball only when ',
-            refs.pcs.swift_starblade,
-            ' and ',
-            refs.pcs.cassian_veyl,
-            ' stand together. Misty Step away from anyone who reaches it.',
-          ],
-          [
-            refs.npcs.durgan_ashfang,
-            ' fights as ',
-            refs.pcs.devan,
-            ' would: shield up, smiting, covering any ally beside him.',
+            '’s friends have to break the hold.',
           ],
           [
             'Your dial: if ',
@@ -361,16 +381,96 @@ export default createScene({
         {
           say: [
             [
-              'The orc coming down the stairs is Korrag, your old commander, the one who taught you to fight. Behind him walks Durgan, your best mate in the old squad. Durgan’s eyes are veined with grey, and they pass over you like you are a stranger. Korrag’s do not. He knows you.',
+              'The orc coming down the stairs is Korrag, your old commander, the one who taught you to fight. Behind him walks Durgan, your best mate in the old squad. Durgan’s eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger. Korrag’s do not. He knows you.',
             ],
           ],
         },
-        { speaker: refs.npcs.korrag_stonevow, say: [['Stand down, soldier.']] },
+        {
+          speaker: refs.npcs.korrag_stonevow,
+          say: [['Coward. Come meet my hammer, so I may put you out of your disgraceful misery.']],
+        },
         {
           do: [
             [
+              'The party chooses: start the fight straight away, or talk first. If they talk, how the talk goes decides who goes first.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'If they talk: ',
               refs.npcs.korrag_stonevow,
-              ' is sober and can talk. What drives him is in his motivations.',
+              ' is sober and can talk. He blames ',
+              refs.pcs.devan,
+              ' for the squad dying in ',
+              refs.locations.fairhaven,
+              ': ',
+              refs.pcs.devan,
+              ' left to join a guild and never came back to help protect the city. ',
+              refs.npcs.the_father,
+              ' brought him back for a new chance at glory. All he offers ',
+              refs.pcs.devan,
+              ' is an end to his coward’s existence.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.korrag_stonevow,
+          say: [['You fled like a coward, took a ship and sailed as your friends died.']],
+        },
+        {
+          note: [
+            [
+              'He believes every word, because his memory was rewritten to fit. Each piece is close to the truth: ',
+              refs.pcs.devan,
+              ' did leave on a ship, while loading civilians onto it in ',
+              refs.events.n2_e069,
+              '. Do not explain who changed his memory.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'Catching him out: the way through is for ',
+              refs.pcs.devan,
+              ' to spot the twist in the memory and point it out, by asking questions or by putting the real story against his. Answer the questions as ',
+              refs.npcs.korrag_stonevow,
+              ' and let him trip over the gaps. If they catch an inconsistency and point it out, he is confused: see the outcomes.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Gaps they can find: he died in the city, so how did he watch the ship sail? He calls it fleeing, but it was the third ship out, full of civilians, while the military had already left on the first. And ',
+              refs.pcs.devan,
+              ' had joined the guild days earlier, in ',
+              refs.locations.fajanet,
+              ', so he cannot have walked out on the squad in the middle of the fight.',
+            ],
+            [
+              'The strongest gap: ',
+              refs.npcs.korrag_stonevow,
+              ' himself approved ',
+              refs.pcs.devan,
+              ' leaving the squad, as his commanding officer, in ',
+              refs.events.n2_e026,
+              '. The man calling him a coward is the one who let him go.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'If they only want to roll: ',
+              refs.pcs.devan,
+              ' rolls ',
+              refs.rules.persuasion,
+              ', DC 15. Another player can help only by making a convincing argument for how they could possibly help, which gives him ',
+              refs.rules.advantage,
+              '. If the roll fails, the fight starts as usual.',
             ],
           ],
         },
@@ -383,9 +483,9 @@ export default createScene({
               refs.pcs.devan,
               ' can spend his action on a shared memory, an old squad call, or his name. Roll ',
               refs.rules.persuasion,
-              ', DC 15. Each success breaks through for a moment: ',
+              ', DC 15. A success makes him hesitate, as if at a sound he cannot place: ',
               refs.npcs.durgan_ashfang,
-              ' loses his next turn. After three successes he remembers. Other characters can help with a good line, which gives ',
+              ' loses his next turn. Nothing more comes back, however often it works. Other characters can help with a good line, which gives ',
               refs.pcs.devan,
               ' ',
               refs.rules.advantage,
@@ -396,14 +496,36 @@ export default createScene({
       ],
       outcomes: [
         {
-          icon: 'gi/GiHand',
-          when: [[refs.pcs.devan, ' reaches ', refs.npcs.durgan_ashfang, '.']],
+          icon: 'gi/GiPointing',
+          when: [
+            [
+              refs.pcs.devan,
+              ' catches ',
+              refs.npcs.korrag_stonevow,
+              ' on an inconsistency in his memory.',
+            ],
+          ],
           response: [
             [
-              refs.npcs.durgan_ashfang,
-              ' remembers, in pieces. He drops his warhammer, or turns it on ',
+              'The two memories collide. ',
               refs.npcs.korrag_stonevow,
-              '. He still craves the dust, and he will need help.',
+              ' hesitates, grabs his head, then breaks into a rage he cannot aim. He reels for the first round and does not act in it.',
+            ],
+            [
+              'The reward: the whole party goes first in this fight, in the order they choose, and has a round to deal with the others before ',
+              refs.npcs.korrag_stonevow,
+              ' comes for them.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['They only roll ', refs.rules.persuasion, ' and succeed.']],
+          response: [
+            [
+              'His certainty slips for a moment: ',
+              refs.npcs.korrag_stonevow,
+              ' takes a −1 on his initiative.',
             ],
           ],
         },
@@ -412,9 +534,9 @@ export default createScene({
           when: [['They kill ', refs.npcs.durgan_ashfang, '.']],
           response: [
             [
-              'As he falls, the grey leaves his eyes for one breath, and he says ',
+              'He falls a stranger. His glassy, glittering eyes pass over ',
               refs.pcs.devan,
-              '’s name.',
+              ' one last time, and there is nothing in them.',
             ],
           ],
         },
@@ -481,33 +603,43 @@ export default createScene({
     {
       title: 'The Helm',
       fight: {
-        where: [{ deck: refs.locations.ride_the_lightning_main_deck, slice: 4, side: 'starboard' }],
         opponents: [
-          { creature: refs.npcs.ilsa_corrow, count: 1 },
-          { creature: refs.npcs.silas_wren, count: 1 },
-          { creature: refs.npcs.dust_lost_sailor, count: 2 },
-        ],
-        tactics: [
-          [
-            refs.npcs.ilsa_corrow,
-            ' fights from the wheel at range, with her sailors as a wall: Fireball on a cluster, then Arcane Burst on whoever is hurt. The ',
-            refs.npcs.dust_lost_sailor,
-            's charge the nearest target and never take cover.',
-          ],
-          [
-            refs.npcs.silas_wren,
-            ' takes people out of the fight without blood: Hold Person on whoever hits hardest, and his blade knocks out instead of killing. He keeps ',
-            refs.npcs.ilsa_corrow,
-            ' on her feet with Healing Word. He has Spirit Guardians up by the time the party reaches the stairs.',
-          ],
-          [
-            refs.npcs.ilsa_corrow,
-            ' keeps Shield for a hit that would hurt, Counterspell for a heal or a big spell, and Misty Step to get away from melee.',
-          ],
-          [
-            refs.npcs.silas_wren,
-            ' leaving is your dial: once the fight starts to turn against them, he turns himself invisible with his Invisibility spell and bails.',
-          ],
+          {
+            creature: refs.npcs.ilsa_corrow,
+            count: 1,
+            plan: [
+              [
+                'Stays at the wheel, at range. Fireball on a cluster, then Arcane Burst on whoever is hurt. Shield for a hit that would hurt, Counterspell for a heal or a big spell, Misty Step away from melee.',
+              ],
+            ],
+          },
+          {
+            creature: refs.npcs.silas_wren,
+            count: 1,
+            plan: [
+              [
+                'Spirit Guardians up before the party reaches the stairs. Hold Person on whoever hits hardest; his blade knocks out instead of killing. Healing Word keeps ',
+                refs.npcs.ilsa_corrow,
+                ' on her feet.',
+              ],
+              [
+                'Leaves the moment he drops below 60% of his hit points (39), or ',
+                refs.npcs.ilsa_corrow,
+                ' drops below 20% of hers (16): Invisibility, out of the window.',
+              ],
+            ],
+          },
+          {
+            creature: refs.npcs.dust_lost_sailor,
+            count: 2,
+            plan: [
+              [
+                'Hold the stairs as a wall for ',
+                refs.npcs.ilsa_corrow,
+                '. Charge the nearest target and never take cover.',
+              ],
+            ],
+          },
         ],
       },
       lines: [
@@ -534,7 +666,7 @@ export default createScene({
           do: [
             [
               refs.npcs.silas_wren,
-              ' does not stay to the end. He bails the moment he thinks they might lose: not too early, but always before he is in serious danger of dying. He jumps out of a window. As he leaves, he says to ',
+              ' does not stay to the end. When his plan says he leaves, he jumps out of a window. As he leaves, he says to ',
               refs.npcs.ilsa_corrow,
               ':',
             ],
@@ -609,9 +741,7 @@ export default createScene({
         [
           'Supplies in the middle of the fight: ',
           refs.npcs.captain_garran,
-          ' can fire a boarding torpedo packed with supplies into whatever part of the ship the party holds. It opens like the others, with Potions of Healing inside. This is your call, not something they can count on: watch how they are doing, and send it when the fight is going badly and they would rather go on than bail out through the escape pods. A player can also think to signal for it. ',
-          refs.npcs.crowy,
-          ' can carry the request across.',
+          ' can fire a boarding torpedo packed with supplies into whatever part of the ship the party holds. It opens like the others, with Potions of Healing inside. This is your call, not something they can count on: watch how they are doing, and send it when the fight is going badly and they would rather go on than bail out through the escape pods. A player can also think to signal for it.',
         ],
       ],
     },
@@ -660,7 +790,16 @@ export default createScene({
   combat: {
     morale: [
       [
-        'The Hand does not surrender. The ',
+        'The Hand does not surrender, and the ',
+        refs.npcs.hand_breaker,
+        's never run. The ',
+        refs.npcs.dust_lost_sailor,
+        's and ',
+        refs.npcs.cloaked_snatcher,
+        's are the exception: once they are the only enemies left in a room that has escape pods, they Disengage and run for one. When one of them reaches it, the pod pulls them all in and ejects, and every PC in that room hears in their mind “Do you wish to eject?”. Whoever answers yes is pulled in too.',
+      ],
+      [
+        'The Helm has no escape pods: there the ',
         refs.npcs.dust_lost_sailor,
         's fight until ',
         refs.npcs.ilsa_corrow,

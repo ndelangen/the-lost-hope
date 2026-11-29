@@ -15,6 +15,7 @@ const round = (dc: number) => ({
 export default createScene({
   name: 'Fix’s last delivery',
   location: refs.locations.skynet_s_second_best_inn,
+  illustrations: ['/assets/scenes/fix-s-last-delivery.png'],
   setup: [
     [
       'The next time the party stops in a town, ',
@@ -24,18 +25,18 @@ export default createScene({
       ' to find them, against her will. The inn is a stand-in: play it wherever they are.',
     ],
     [
-      'Play it on an evening when ',
+      'It comes on the party’s second evening in ',
+      refs.locations.rustmoor,
+      ', or wherever else they have gone by then. ',
       refs.pcs.auren,
-      ' is away in ',
-      refs.scenes.light_walks_auren_through_fajanet,
-      ', and cut back and forth between the two. He never met ',
+      ' never met ',
       refs.pcs.jim,
       ', so the warning is not for him.',
     ],
     [
       'What the party does not know: when ',
       refs.pcs.jim,
-      ' came home to the flying fortress, ',
+      ' came home to the flying fortress as a ghost, they turned him back into physical form, and then ',
       refs.npcs.the_father,
       ' cut out his tongue to rid him of the mark of ',
       refs.npcs.light_13th_marshal,

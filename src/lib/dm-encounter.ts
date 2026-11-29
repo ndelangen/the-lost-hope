@@ -1,19 +1,19 @@
 import type { DmContent } from '#/definitions/content'
 import type { EntityRef } from '#/definitions/kind'
 import { DEFAULT_AVATAR } from '#/definitions/media'
-import type { PcCombat } from '#/definitions/pc'
-import type { FightPlace, Scene, SceneBeatFight, SceneOpponent } from '#/definitions/scene'
-import type { OwnOrSharedStatBlock, StatBlock } from '#/definitions/stat-block'
+import type { Scene, SceneBeatFight, SceneOpponent } from '#/definitions/scene'
+import type { OwnOrSharedStatBlock, PcStatBlock } from '#/definitions/stat-block'
 import { effectsOn, type EntityOf } from '#/lib/campaign'
 import { PLAYER_VISIBLE_KEYS, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { resolveScene, resolveStatBlock, table } from '#/lib/dm-campaign'
 import { partyBudget, xpForCr, type DifficultyBudget } from '#/lib/encounter-difficulty'
 import type { TurnOrderInput } from '#/lib/player-turn-order'
-import { deriveStatBlock, type DerivedStats } from '#/lib/stat-block'
+import { deriveStatBlock, type AnyStatBlock, type DerivedStats } from '#/lib/stat-block'
 
 import { stepsByAbility } from './ability-steps'
 import {
   combatantName,
+  fightKey,
   liveStats,
   type CreatureRef,
   type Encounter,
@@ -46,7 +46,7 @@ function pcRecord(source: EntityRef<'pc'>) {
               avatar: string
               url: string
               level?: number
-              combat?: PcCombat
+              stats?: PcStatBlock
             }
           >
         >
@@ -60,23 +60,23 @@ export type CombatantView = {
   kind: 'NPC' | 'Beast' | 'PC' | 'Player'
   /** Portrait, when the campaign record has a real one. */
   avatar?: string
-  stats?: StatBlock
+  stats?: AnyStatBlock
   /** Numbers derived from the stat block, which ability text refers to. */
   derived?: DerivedStats
-  /** Starting HP and AC: from the stat block, or the numbers a PC's player shared. */
+  /** Starting HP and AC, from the stat block. */
   start?: StartingStats
-  /** A PC's quick facts for the party strip. */
-  party?: PcCombat
   /** A PC's online character sheet, for anything the quick facts don't cover. */
   sheetUrl?: string
   /** Campaign effects active on this PC, NPC, or beast, read-only in the fight. */
   effects: readonly EntityOf<'effect'>['data'][]
   /** Whether the tracker follows HP and abilities for this entry. */
   tracked: boolean
+  /** The NPC or beast record, for anything looked up per creature. None for PCs and players. */
+  source?: CreatureRef
 }
 
 /** A stat block's derived numbers plus the step-by-step rolls for each ability, as the DM plays it. */
-export function playableStats(stats: StatBlock): DerivedStats {
+export function playableStats(stats: AnyStatBlock): DerivedStats {
   return { ...deriveStatBlock(stats), steps: stepsByAbility(stats) }
 }
 
@@ -86,13 +86,18 @@ export function combatantView(entry: RosterEntry, roster: readonly RosterEntry[]
     return { id: entry.id, name: entry.label, kind: 'Player', tracked: false, effects: [] }
   if (entry.kind === 'pc') {
     const record = pcRecord(entry.source)
+    // A PC's stat block needs the character level for its proficiency bonus.
+    const stats =
+      record?.stats && record.level ? { ...record.stats, level: record.level } : undefined
+    const derived = stats ? playableStats(stats) : undefined
     return {
       id: entry.id,
       name: record?.name ?? entry.source.key,
       kind: 'PC',
       avatar: realAvatar(record?.avatar),
-      start: { maxHp: record?.combat?.maxHp, ac: record?.combat?.ac },
-      party: record?.combat ?? {},
+      stats,
+      derived,
+      start: derived ? { maxHp: derived.maxHp, ac: derived.ac } : undefined,
       sheetUrl: record?.url || undefined,
       effects: record ? activeEffects('pc', record.slug) : [],
       tracked: true,
@@ -111,7 +116,39 @@ export function combatantView(entry: RosterEntry, roster: readonly RosterEntry[]
     start: derived ? { maxHp: derived.maxHp, ac: derived.ac } : undefined,
     effects: record ? activeEffects(entry.source.ref, record.slug) : [],
     tracked: true,
+    source: entry.source,
   }
+}
+
+/** One plan for a creature: who it goes for, from the prepared fight it came in with. */
+export type CombatantPlan = { fight: string; plan: DmContent }
+
+/**
+ * How to play a creature in the running fight: the plans its group carries in the fights of the
+ * encounter's scene. The fights already brought in come first; without any, every fight of the
+ * scene it is in.
+ */
+export function combatantPlans(encounter: Encounter, source: CreatureRef): CombatantPlan[] {
+  const scene = encounter.scene ? resolveScene(encounter.scene) : undefined
+  if (!scene || !encounter.scene) return []
+  const sceneRef = encounter.scene
+  const plans = sceneFights(scene).flatMap((fight) =>
+    [...fight.opponents, ...fight.allies]
+      .filter((group) => group.creature.ref === source.ref && group.creature.key === source.key)
+      .flatMap((group) =>
+        group.plan
+          ? [
+              {
+                fight: fight.key,
+                plan: group.plan,
+                joined: fightKey(sceneRef, fight.key) in encounter.joined,
+              },
+            ]
+          : [],
+      ),
+  )
+  const joined = plans.filter((plan) => plan.joined)
+  return (joined.length > 0 ? joined : plans).map(({ fight, plan }) => ({ fight, plan }))
 }
 
 /** The campaign effects in force on a record now. */
@@ -182,8 +219,8 @@ function creaturesOf(groups: readonly SceneOpponent[]): CreatureRef[] {
   return groups.flatMap(({ creature, count }) => Array.from({ length: count }, () => creature))
 }
 
-/** One kind of creature in a fight, named and counted for display. */
-export type FightGroup = { creature: CreatureRef; name: string; count: number }
+/** One kind of creature in a fight, named and counted for display, with who it goes for. */
+export type FightGroup = { creature: CreatureRef; name: string; count: number; plan?: DmContent }
 
 /** A beat's fight ready to display: who is in it, on which side, and how to play them. */
 export type FightLineUp = {
@@ -193,10 +230,11 @@ export type FightLineUp = {
 }
 
 function fightGroups(groups: readonly SceneOpponent[]): FightGroup[] {
-  return groups.map(({ creature, count }) => ({
+  return groups.map(({ creature, count, plan }) => ({
     creature,
     name: creatureRecord(creature)?.name ?? creature.key,
     count,
+    plan,
   }))
 }
 
@@ -214,13 +252,6 @@ export type SceneFight = FightLineUp & {
   key: string
   onlyIf: DmContent | undefined
   creatures: CreatureRef[]
-  /** The rooms of the vessel it is fought in. Empty when it is not tied to a room. */
-  where: FightPlace[]
-}
-
-/** The rooms of its vessel that the party has already fought through, from every beat. */
-export function sceneCleared(scene: Scene): FightPlace[] {
-  return scene.beats.flatMap((beat) => beat.cleared)
 }
 
 /** The fights of a scene, in the order of its script. */
@@ -233,7 +264,6 @@ export function sceneFights(scene: Scene): SceneFight[] {
             onlyIf: beat.onlyIf,
             ...fightLineUp(beat.fight),
             creatures: creaturesOf([...beat.fight.opponents, ...beat.fight.allies]),
-            where: beat.fight.where,
           },
         ]
       : [],

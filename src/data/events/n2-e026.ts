@@ -5,6 +5,7 @@ export default createEvent({
   name: 'Devan joins while Swift continues with the party',
   day: 8,
   location: refs.locations.fajanet,
+  illustrations: ['/assets/scenes/devan-joins-while-swift-continues-with-the-party.png'],
   mark: { type: 'icon', name: 'gi/GiTeamUpgrade' },
   notes: [
     [
@@ -24,6 +25,10 @@ export default createEvent({
       ' tattoo on his collarbone. He used his favor from ',
       refs.npcs.light_13th_marshal,
       ' to ask to be handsome and became the most handsome orc.',
+    ],
+    [
+      refs.pcs.devan,
+      ' left his old squad to join the party, with the approval of his commanding officer.',
     ],
     [refs.pcs.swift_starblade, ' — Half-Elf Rogue. Session notes called him "a human-elf pirate."'],
     [

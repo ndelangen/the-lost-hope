@@ -1,6 +1,6 @@
 import { Crown } from 'lucide-react'
 
-import type { Ability, StatBlock } from '#/definitions/stat-block'
+import type { Ability, PrintedStatBlock, StatBlock } from '#/definitions/stat-block'
 import type { DerivedStatBlock } from '#/lib/dm-ability-text'
 import { LEGENDARY_POOL, type UseCount } from '#/lib/encounter'
 import { cn } from '#/lib/utils'
@@ -15,7 +15,7 @@ export type LegendaryGroup = {
   name: string
   actions: readonly Ability[]
   pool: UseCount
-  stats: StatBlock
+  stats: StatBlock | PrintedStatBlock
   block: DerivedStatBlock
 }
 
@@ -82,7 +82,14 @@ export function LegendaryRow({
           ability={openAction}
           uses={{
             count: openGroup.pool,
-            onUse: () => actionsFor(openGroup.id).use(LEGENDARY_POOL, openGroup.pool),
+            onUse: () => {
+              // An action that costs more uses than are left can't be taken.
+              const cost = openAction.cost ?? 1
+              if (openGroup.pool.uses < cost) return
+              if (cost === 1) actionsFor(openGroup.id).use(LEGENDARY_POOL, openGroup.pool)
+              else
+                actionsFor(openGroup.id).setUses(LEGENDARY_POOL, 'uses', openGroup.pool.uses - cost)
+            },
             onRecharge: () => actionsFor(openGroup.id).recharge(LEGENDARY_POOL, openGroup.pool),
             onSetUses: (value) => actionsFor(openGroup.id).setUses(LEGENDARY_POOL, 'uses', value),
             onSetMaxUses: (value) =>
