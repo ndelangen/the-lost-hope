@@ -72,7 +72,7 @@ export default createNPC({
       'Corruption among the marshals is rampant and open. A secondary market in Dust exists, and there is nothing he can do about it.',
     ],
     [
-      'It never occurred to him that writing could be used to change a person until ',
+      'Only people who use Arcane Dust can be changed through writing. It never occurred to him that writing could be used to change a person until ',
       refs.npcs.the_father,
       ' worked it out. He has neither the skill nor the wish to practise it, and he does not want it to be how this ends. Under his workload he does make the occasional mistake in what he writes.',
     ],

@@ -698,7 +698,9 @@ export default createScene({
               ' choosing for himself is the first step toward becoming human by his own hand. The DC 15 is a proposal.',
             ],
             [
-              'Not worked out yet: whether the guild tattoo lets him reach into a member’s mind at all.',
+              'This is not writing, which only changes people who use Arcane Dust. The paradox is a trick played on the mind directly, so it works whether or not ',
+              refs.pcs.auren,
+              ' has ever used Dust or carries the guild tattoo.',
             ],
           ],
         },
