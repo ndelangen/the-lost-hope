@@ -24,12 +24,14 @@ import {
   locationConnections,
   locationParent,
   locationTypeOf,
+  visitedLocationSlugs,
 } from '#/lib/campaign'
 import { sourceRecordBySlug } from '#/lib/dm-campaign'
 import { entityContextData } from '#/lib/entity-context-data'
 import {
   buildLocationExplorationMap,
   buildLocationHierarchyMap,
+  markUnvisitedPlaces,
 } from '#/lib/location-hierarchy-map'
 import { LocationTypeIcon, locationTypeLabel } from '#/lib/location-icons'
 import { locationOnPlayerScreen } from '#/lib/player-screen-state'
@@ -55,8 +57,14 @@ function LocationDetailPage() {
   const siblings = parent ? locationChildren(parent.slug) : []
   const children = locationChildren(slug)
   const connections = locationConnections(location)
-  const contextMap = parent ? buildLocationHierarchyMap(parent, siblings, location.slug) : undefined
-  const destinationMap = buildLocationExplorationMap(location, children, connections)
+  const visited = visitedLocationSlugs()
+  const contextMap = parent
+    ? markUnvisitedPlaces(buildLocationHierarchyMap(parent, siblings, location.slug), visited)
+    : undefined
+  const destinationMap = markUnvisitedPlaces(
+    buildLocationExplorationMap(location, children, connections),
+    visited,
+  )
   const hasDestinations = destinationMap.points.length > 0
   const locationType = locationTypeOf(location)
   const illustrationAlt =
