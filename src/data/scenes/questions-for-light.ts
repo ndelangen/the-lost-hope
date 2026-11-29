@@ -10,7 +10,7 @@ export default createScene({
     [
       'The party comes to ',
       refs.npcs.light_13th_marshal,
-      ' with questions of their own. He has been waiting for this, and it is the first part of his test. What is true behind every answer is in his background and that of the ',
+      ' with questions of their own. He has been waiting for this. This is the real recruitment into the guild, and there are no secrets: he simply answers. What is true behind every answer is in his background and that of the ',
       refs.organizations.adventurers_guild,
       '.',
     ],
@@ -25,7 +25,7 @@ export default createScene({
       refs.pcs.auren,
       ' alone and only asked. Once ',
       refs.pcs.auren,
-      ' has passed, he only answers: exactly what he is asked, truthfully, and nothing more. A vague question gets a small answer and a sharp one gets a lot. A question they have not earned yet he meets with a question of his own.',
+      ' has passed, he only answers. He keeps nothing back, but the party must ask directed questions: a vague question gets a small answer, and a directed one gets everything he knows about it, truthfully.',
     ],
     [
       'There is no order to this scene. Let the players lead, and play whichever answer below fits what they ask. The party has a set amount of his time each day, about ten questions. Jokes and bad questions use it up just the same, and he sends them away to try again tomorrow. They can run this scene again on each later day, and ask ',
@@ -55,7 +55,7 @@ export default createScene({
           say: [
             ['I believe you have questions for me.'],
             [
-              'Please be aware that this conversation has a price, and you are not the ones paying it.',
+              'But please be aware that every question has a cost, and you are not the ones paying it, so try to make this quick.',
             ],
             ['Now ask.'],
           ],
@@ -284,7 +284,7 @@ export default createScene({
       when: [[refs.pcs.cassian_veyl, ' asks what he meant by “a necessary evil”.']],
       response: [
         [
-          '“I make the thing that is poisoning the world, and I hand it to the twelve who burn it.” He stops there.',
+          '“I make the thing that is poisoning the world, and I hand it to the twelve who burn it.” A directed follow-up gets the rest of what he meant: the four meanings in his background.',
         ],
       ],
       followUps: [
@@ -337,11 +337,7 @@ export default createScene({
         {
           icon: 'gi/GiFlyingFlag',
           when: [['They ask what happened.']],
-          response: [
-            [
-              'He tells them about the invasion and how he gave in. This is his strongest card, and he plays it only when asked.',
-            ],
-          ],
+          response: [['He tells them about the invasion and how he gave in.']],
         },
       ],
     },
@@ -377,7 +373,9 @@ export default createScene({
       when: [['They ask who ', refs.npcs.the_father, ' is.']],
       response: [
         [
-          '“A recruit who asked the right questions and drew the wrong conclusion.” No more than that.',
+          '“A recruit who asked the right questions and drew the wrong conclusion.” Asked what he means, he tells them plainly: one of his earlier recruits learned that writing can change a person, and turned it into a weapon. He made ',
+          refs.npcs.the_father,
+          '.',
         ],
       ],
     },
@@ -386,7 +384,7 @@ export default createScene({
       when: [['They ask how he means it to end.']],
       response: [
         [
-          'They have not earned this one. He answers with a question: “What would you give up to end it?” and listens to each of them.',
+          'He tells them his plan: one day he will put down the pen. Then the true cost lands on everyone at once, and the guild is meant to be the hope still standing. Then he asks: “What would you give up to end it?” and listens to each of them.',
         ],
       ],
     },
