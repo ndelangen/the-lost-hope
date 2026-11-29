@@ -83,11 +83,10 @@ test("splits a held printing's statistics into the original sheet sections", () 
 })
 
 test('separates combined-range attacks for printings without reviewed metadata', () => {
-  const entry = getLibraryEntry('monsters', 'archmage', true, 'srd-5-2-1')!
-  const actions = entry.sections.find(({ title }) => title === 'Actions')!
-  const burst = actions.lines
-    .flatMap((line) => creatureRuleParagraphs(line))
-    .find(({ title }) => title === 'Arcane Burst.')
+  // The SRD 5.2.1 archmage's line, as a held printing prints it (the archmage itself is typed now).
+  const burst = creatureRuleParagraphs(
+    'Arcane Burst. Melee or Ranged Attack Roll: +9, reach 5 ft. or range 150 ft. Hit: 32 (5d10 + 5) Force damage.',
+  ).find(({ title }) => title === 'Arcane Burst.')
   expect(burst && printedCreatureAbilityKind('Arcane Burst.', burst.text)).toBe('attack')
 })
 
