@@ -61,7 +61,12 @@ export default createNPC({
       'He produces Arcane Dust and supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand.',
     ],
     [
-      'The twelve fuel their war machines with it and fight each other. They see him as a thing that has to go on but must never grow too strong. They keep him to his own land, he may not go wherever he wants, and their use of the Dust floods him with more records than he can keep.',
+      'The twelve fuel their war machines with it and fight each other. They see him as a thing that has to go on but must never grow too strong. He may not go wherever he wants, and their use of the Dust floods him with more records than he can keep.',
+    ],
+    [
+      'He is not allowed to hold land. After the invasion his land was taken from him in plain view, and the public believes all of it is gone. In truth he keeps one small sliver, ',
+      refs.locations.fajanet,
+      ', only because the twelve could not agree how to divide it, how to enforce the ban, or who would answer for the shadow if they took it. Few people even know Fajanet exists. So the rumours are mostly true: what the world sees and what is real differ only by that sliver.',
     ],
     [
       'Corruption among the marshals is rampant and open. A secondary market in Dust exists, and there is nothing he can do about it.',
