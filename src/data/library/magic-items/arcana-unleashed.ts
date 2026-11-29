@@ -1075,4 +1075,180 @@ export default createMagicItems({
     ],
     publication: refs.publications.arcana_unleashed,
   },
+  chattering_staff_of_skulls: {
+    name: 'Chattering Staff of Skulls',
+    category: 'Staff',
+    detail: 'Quarterstaff',
+    rarity: 'rare',
+    attunement: 'by a Spellcaster',
+    text: [
+      ['Ominous. A skull adorns the top of the staff.'],
+      [
+        "While you hold the staff, you can cast Chill Touch from it, using your spell attack bonus. Additionally, you have Advantage on Charisma (Intimidation) checks made while holding the staff, and the staff's eye sockets glow a disquieting green, shedding Dim Light in a 5-foot radius.",
+      ],
+      ['Chattering. Several skulls fused together adorn the top of the staff.'],
+      [
+        "When a creature you can see within 30 feet of you makes an attack roll, you can take a Reaction to impose Disadvantage on that roll, as the skulls' eyes glow green and their teeth chatter unnervingly.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  flowering_blossom_rod: {
+    name: 'Flowering Blossom Rod',
+    category: 'Rod',
+    rarity: 'rare',
+    attunement: 'by a Spellcaster',
+    text: [
+      [
+        "Budding. Multicolored leaves decorate the rod's stems, and a few buds cluster near each end.",
+      ],
+      [
+        "While you hold the rod, you can cast Druidcraft or Plant Growth (Overgrowth only) from it. Once the rod has been used to cast Plant Growth, it can't be used to cast this spell again until the next dawn.",
+      ],
+      [
+        'While you hold the rod, as a Magic action, you can rejuvenate nonmagical plants in a 5-foot Cube you can see within 15 feet of yourself. The rejuvenated plants remain verdant for 1d4 days, after which they grow or wither as normal plants would.',
+      ],
+      ['Flowering. Both ends of the rod bear colorful, fragrant flowers.'],
+      [
+        "While you hold the rod, you can cast Insect Plague from it, using your spell save DC. When you do so, the insects appear as bumblebees. Once the rod has been used to cast this spell, it can't be used to cast this spell again until the next dawn.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  pulverizing_staff_of_skulls: {
+    name: 'Pulverizing Staff of Skulls',
+    category: 'Staff',
+    detail: 'Quarterstaff',
+    rarity: 'very rare',
+    attunement: 'by a Spellcaster',
+    text: [
+      ['Ominous. A skull adorns the top of the staff.'],
+      [
+        "While you hold the staff, you can cast Chill Touch from it, using your spell attack bonus. Additionally, you have Advantage on Charisma (Intimidation) checks made while holding the staff, and the staff's eye sockets glow a disquieting green, shedding Dim Light in a 5-foot radius.",
+      ],
+      ['Chattering. Several skulls fused together adorn the top of the staff.'],
+      [
+        "When a creature you can see within 30 feet of you makes an attack roll, you can take a Reaction to impose Disadvantage on that roll, as the skulls' eyes glow green and their teeth chatter unnervingly.",
+      ],
+      ['Pulverizing. The entire staff is made of fused skulls.'],
+      [
+        'While you hold the staff, you can take a Magic action to point the staff at a Humanoid you can see. That creature makes a DC 17 Constitution saving throw. On a failed save, the creature takes 10d8 Necrotic damage and has the ',
+        rules.prone,
+        " condition as it's crushed from the inside. On a successful save, the creature takes half as much damage only. Once used, this property can't be used again until the next dawn.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  somniferous_blossom_rod: {
+    name: 'Somniferous Blossom Rod',
+    category: 'Rod',
+    rarity: 'very rare',
+    attunement: 'by a Spellcaster',
+    text: [
+      [
+        "Budding. Multicolored leaves decorate the rod's stems, and a few buds cluster near each end.",
+      ],
+      [
+        "While you hold the rod, you can cast Druidcraft or Plant Growth (Overgrowth only) from it. Once the rod has been used to cast Plant Growth, it can't be used to cast this spell again until the next dawn.",
+      ],
+      [
+        'While you hold the rod, as a Magic action, you can rejuvenate nonmagical plants in a 5-foot Cube you can see within 15 feet of yourself. The rejuvenated plants remain verdant for 1d4 days, after which they grow or wither as normal plants would.',
+      ],
+      ['Flowering. Both ends of the rod bear colorful, fragrant flowers.'],
+      [
+        "While you hold the rod, you can cast Insect Plague from it, using your spell save DC. When you do so, the insects appear as bumblebees. Once the rod has been used to cast this spell, it can't be used to cast this spell again until the next dawn.",
+      ],
+      ["Somniferous. Robust bursts of flowers grow along the rod's length."],
+      [
+        'While you hold the rod, you can take a Magic action to expel a puff of sleep-inducing pollen in a 30-foot Emanation originating from you. Creatures of your choice in the Emanation must succeed on a DC 17 Constitution saving throw or have the ',
+        rules.unconscious,
+        " condition for 1 hour. Creatures that don't sleep, such as elves, or that have Immunity to the Exhaustion condition automatically succeed on the save. The effect ends on a target if it takes damage or a creature within 5 feet of it takes an action to shake it awake. Once the rod has produced this effect, it can't do so again until the next dawn.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  tarnished_idol_of_good_fortunes: {
+    name: 'Tarnished Idol of Good Fortunes',
+    category: 'Wondrous Item',
+    rarity: 'rare',
+    attunement: true,
+    text: [
+      [
+        'Blemished. The idol is made of tarnished bronze, with minor dings and dents scattered over its surface.',
+      ],
+      [
+        "You can cast the Augury spell from the idol. The idol speaks the omen aloud in response. Once the idol has been used to cast this spell, it can't be used to cast this spell again until the next dawn.",
+      ],
+      ['Tarnished. The idol is made of gold, with a patina of dust settled into its crevices.'],
+      [
+        'While attuned to the idol, you gain a +1 bonus to your Armor Class. Additionally, while holding the idol, you can take a Magic action to touch a nonmagical trade bar or gemstone. The item is then transformed into coinage equivalent to its value. For example, if you take a Magic action to touch a 5-pound silver bar while holding the idol, the bar is transformed into 25 GP worth of coins.',
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  ten_keyholes_dagger: {
+    name: 'Ten Keyholes Dagger',
+    category: 'Weapon',
+    detail: 'Dagger',
+    rarity: 'rare',
+    attunement: true,
+    text: [
+      ["Three. Three ornamental keyholes adorn the weapon's hilt."],
+      [
+        "You have a +1 bonus to attack rolls and damage rolls made with this magic weapon. When you take the Attack action, you can transform this weapon into a Handaxe or Mace. It remains transformed in this way until the start of your next turn, at which point it reverts back to its Dagger form. Regardless of the weapon's form, you can use your choice of your Strength or Dexterity modifier for the attack and damage rolls; you must use the same modifier for both rolls.",
+      ],
+      [
+        "Ten. Ten ornamental keyholes adorn the weapon's hilt. Your bonus to attack rolls and damage rolls made with this magic weapon increases to +2. Additionally, when you transform the weapon, you can now transform it into any Simple Melee weapon.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  golden_idol_of_good_fortunes: {
+    name: 'Golden Idol of Good Fortunes',
+    category: 'Wondrous Item',
+    rarity: 'very rare',
+    attunement: true,
+    text: [
+      [
+        'Blemished. The idol is made of tarnished bronze, with minor dings and dents scattered over its surface.',
+      ],
+      [
+        "You can cast the Augury spell from the idol. The idol speaks the omen aloud in response. Once the idol has been used to cast this spell, it can't be used to cast this spell again until the next dawn.",
+      ],
+      ['Tarnished. The idol is made of gold, with a patina of dust settled into its crevices.'],
+      [
+        'While attuned to the idol, you gain a +1 bonus to your Armor Class. Additionally, while holding the idol, you can take a Magic action to touch a nonmagical trade bar or gemstone. The item is then transformed into coinage equivalent to its value. For example, if you take a Magic action to touch a 5-pound silver bar while holding the idol, the bar is transformed into 25 GP worth of coins.',
+      ],
+      [
+        "Golden. The idol is made of gleaming gold, and the elephant's eyes are set with shining rubies.",
+      ],
+      [
+        "While holding the idol, you can cast Globe of Invulnerability from it. Once the idol has been used to cast this spell, it can't be used to cast this spell again until the next dawn.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
+  many_keyholes_dagger: {
+    name: 'Many Keyholes Dagger',
+    category: 'Weapon',
+    detail: 'Dagger',
+    rarity: 'very rare',
+    attunement: true,
+    text: [
+      ["Three. Three ornamental keyholes adorn the weapon's hilt."],
+      [
+        "You have a +1 bonus to attack rolls and damage rolls made with this magic weapon. When you take the Attack action, you can transform this weapon into a Handaxe or Mace. It remains transformed in this way until the start of your next turn, at which point it reverts back to its Dagger form. Regardless of the weapon's form, you can use your choice of your Strength or Dexterity modifier for the attack and damage rolls; you must use the same modifier for both rolls.",
+      ],
+      [
+        "Ten. Ten ornamental keyholes adorn the weapon's hilt. Your bonus to attack rolls and damage rolls made with this magic weapon increases to +2. Additionally, when you transform the weapon, you can now transform it into any Simple Melee weapon.",
+      ],
+      [
+        "Many. Overlapping ornamental keyholes adorn the weapon's hilt in a dizzying pattern. Your bonus to attack rolls and damage rolls made with this magic weapon increases to +3. When you transform the weapon, you can now also transform it into a Battleaxe, Longsword, Rapier, Scimitar, or Warhammer.",
+      ],
+      [
+        "Additionally, when you miss with an attack roll using this weapon, you can reroll the attack, potentially turning the miss into a hit. You must use the second roll. Once used, this property can't be used again until the next dawn.",
+      ],
+    ],
+    publication: refs.publications.arcana_unleashed,
+  },
 })
