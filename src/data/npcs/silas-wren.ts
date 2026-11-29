@@ -19,7 +19,7 @@ export default createNPC({
       refs.pcs.jim,
       ' home to ',
       refs.npcs.the_father,
-      ' without a drop of blood. He knew ',
+      ' without a drop of his blood being spilled. Anyone else’s does not count. He knew ',
       refs.pcs.jim,
       ' as a boy and still thinks of him fondly. To him this is a rescue, not an arrest.',
     ],
@@ -51,6 +51,24 @@ export default createNPC({
       'What he says: “He isn’t a prisoner where he’s going, Starblade. He’s an heir.” “If you want to help him, don’t make this bloody.” “Your name buys you one courtesy. This is it.”',
     ],
     ['He does not know who ', refs.npcs.the_father, ' really is. Nobody he knows does.'],
+    [
+      'He destroyed ',
+      refs.locations.fairhaven,
+      ' (',
+      refs.events.n2_e066,
+      '). The order from ',
+      refs.npcs.the_father,
+      ' was to make it clear to ',
+      refs.pcs.jim,
+      ' that his path would leave a wake of destruction. He had grown impatient with ',
+      refs.pcs.jim,
+      ' and decided to make a point, so he made the destruction complete. He had the help of multiple abominations to level the city. In doing so he overstepped.',
+    ],
+    [
+      'He takes joy in reading the commands of ',
+      refs.npcs.the_father,
+      ' in their most destructive sense.',
+    ],
     [
       'He knows the beam is the fallback plan. When it strikes, he glances up at the flying fortress, says nothing, and melts into the crowd.',
     ],
@@ -113,6 +131,7 @@ export default createNPC({
           { ability: 'pass-without-trace' },
           '.',
         ],
+        effects: [],
       },
       {
         key: 'hooked-blade',
@@ -142,6 +161,7 @@ export default createNPC({
             also: ['The target gains no benefit from ', refs.rules.cover, '.'],
           },
         },
+        effects: [],
       },
       {
         key: 'command',
@@ -153,15 +173,24 @@ export default createNPC({
           dc: 'wis',
           target: { creatures: 1, range: 60 },
           onFail: {
-            also: [
-              'On its next turn it obeys one word: “Kneel” (it falls ',
-              refs.rules.prone,
-              ' and ends its turn), “Drop” (it drops what it holds), “Halt” (it does nothing) or “Flee” (it moves away from him).',
-            ],
+            also: [{ effect: 'commanded' }],
           },
         },
         uses: 2,
         recharge: 'Long rest',
+        effects: [
+          {
+            key: 'commanded',
+            name: 'Commanded',
+            lands: { on: 'failed-save' },
+            text: [
+              'On its next turn it obeys one word: “Kneel” (it falls ',
+              refs.rules.prone,
+              ' and ends its turn), “Drop” (it drops what it holds), “Halt” (it does nothing) or “Flee” (it moves away from him).',
+            ],
+            lasts: { kind: 'turn', boundary: 'end', whose: 'target' },
+          },
+        ],
       },
       {
         key: 'hold-person',
@@ -173,9 +202,19 @@ export default createNPC({
           dc: 'wis',
           target: { creatures: 1, range: 60, which: 'humanoid' },
           onFail: {
+            also: [{ effect: 'held' }],
+          },
+        },
+        uses: 2,
+        recharge: 'Long rest',
+        effects: [
+          {
+            key: 'held',
+            name: 'Paralyzed',
+            lands: { on: 'failed-save' },
             conditions: [refs.rules.paralyzed],
-            also: [
-              'It repeats the save at the end of each of its turns, ending the effect on a success. Lasts up to 1 minute (',
+            text: [
+              'Lasts up to 1 minute (',
               refs.rules.concentration,
               '). Melee hits from within 5 ft. on a ',
               refs.rules.paralyzed,
@@ -183,10 +222,10 @@ export default createNPC({
               refs.rules.critical_hit,
               's.',
             ],
+            lasts: { kind: 'time', amount: '1', unit: 'minute' },
+            ends: { repeatSave: ['end-of-turn'] },
           },
-        },
-        uses: 2,
-        recharge: 'Long rest',
+        ],
       },
       {
         key: 'spirit-guardians',
@@ -210,6 +249,7 @@ export default createNPC({
         },
         uses: 1,
         recharge: 'Long rest',
+        effects: [],
       },
       {
         key: 'dispel-magic',
@@ -229,12 +269,20 @@ export default createNPC({
         name: 'Invisibility',
         timing: 'action',
         icon: 'gi/GiInvisible',
-        text: [
-          'Touches himself or a willing creature, which turns ',
-          refs.rules.invisible,
-          ' for up to 1 hour (',
-          refs.rules.concentration,
-          '). It ends as soon as that creature attacks, deals damage or casts a spell.',
+        text: ['Touches himself or a willing creature, which turns ', { effect: 'invisible' }, '.'],
+        effects: [
+          {
+            key: 'invisible',
+            name: 'Invisible',
+            lands: { on: 'use' },
+            conditions: [refs.rules.invisible],
+            text: [
+              'For up to 1 hour (',
+              refs.rules.concentration,
+              '). It ends as soon as that creature attacks, deals damage or casts a spell.',
+            ],
+            lasts: { kind: 'time', amount: '1', unit: 'hour' },
+          },
         ],
       },
       {
@@ -264,6 +312,7 @@ export default createNPC({
           { dc: 'wis' },
           '.',
         ],
+        effects: [],
       },
       {
         key: 'guidance',
@@ -303,6 +352,7 @@ export default createNPC({
           { dc: 'wis' },
           '.',
         ],
+        effects: [],
       },
       {
         key: 'spiritual-weapon',
@@ -365,6 +415,7 @@ export default createNPC({
         ],
         uses: 3,
         recharge: 'One on a short rest, all on a long rest',
+        effects: [],
       },
       {
         key: 'signal',

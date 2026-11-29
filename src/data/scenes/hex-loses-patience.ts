@@ -3,15 +3,49 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Hex loses patience',
-  location: refs.locations.fajanet_guildhall,
-  npcs: [refs.npcs.hex],
+  location: refs.locations.rustmoor_guildhall,
+  illustrations: ['/assets/scenes/hex-loses-patience.png'],
+  npcs: [refs.npcs.hex, refs.npcs.sneeve],
   setup: [
     [
-      'The guildhall is a stand-in: play it wherever the party next runs into ',
       refs.npcs.hex,
-      ', once they have been members for a while and still have not asked ',
+      ' is facilitating the construction of the guildhall the party goes to on the advice of ',
+      refs.npcs.onana_tempest,
+      ' in ',
+      refs.scenes.onana_sends_the_party_on,
+      '. They have been members for a while and still have not asked ',
       refs.npcs.light_13th_marshal,
       ' a single hard question.',
+    ],
+    [
+      'The guildhall is up and its job board is out, but its booth has no standing connection to ',
+      refs.locations.fajanet,
+      ' yet: establishing the portal is something only ',
+      refs.npcs.light_13th_marshal,
+      ' can do, and he is a very, very busy person. ',
+      refs.locations.the_flying_whale,
+      ', the ship of ',
+      refs.npcs.sylvia,
+      ', is in ',
+      refs.locations.rustmoor,
+      ' too.',
+    ],
+    [
+      'It is the party’s second day in ',
+      refs.locations.rustmoor,
+      ', the day after the full moon. They come back from a job off ',
+      refs.scenes.the_rustmoor_job_board,
+      ', pleased with themselves, and ',
+      refs.npcs.hex,
+      ' is waiting for them: taking a simple job is what makes ',
+      refs.npcs.hex,
+      ' lose patience. ',
+      refs.pcs.auren,
+      ' is with them again: after ',
+      refs.scenes.light_walks_auren_through_fajanet,
+      ', ',
+      refs.npcs.light_13th_marshal,
+      ' sent him back through the booth at dawn.',
     ],
     [
       'What the party does not know is in the motivations of ',
@@ -24,6 +58,21 @@ export default createScene({
     ],
   ],
   beats: [
+    {
+      title: 'Hex is waiting',
+      lines: [
+        {
+          do: [
+            [
+              refs.npcs.hex,
+              ' is waiting for the party when they come back from their job. ',
+              refs.npcs.sneeve,
+              ' is running errands around them.',
+            ],
+          ],
+        },
+      ],
+    },
     {
       title: 'Why are you not asking?',
       lines: [
@@ -47,8 +96,9 @@ export default createScene({
             [
               'You must have heard by now that ',
               refs.npcs.light_13th_marshal,
-              ' is not allowed to have land, and can’t travel. Why are you not asking questions?!',
+              ' is not allowed to have land, and can’t travel.',
             ],
+            ['WHEN ARE YOU GOING TO START ASKING QUESTIONS?!'],
           ],
         },
         {
@@ -73,7 +123,15 @@ export default createScene({
         {
           icon: 'gi/GiPathDistance',
           when: [['They decide to go and ask.']],
-          response: [['Run ', refs.scenes.questions_for_light, ' when they reach him.']],
+          response: [
+            [
+              'From this guildhall the way to ask is the booth, and it opens only when ',
+              refs.npcs.light_13th_marshal,
+              ' establishes the portal. All the party had to do was be determined to go and see him, and not be distracted by the filler jobs on the board: the moment they are, the booth opens, just for them. Run ',
+              refs.scenes.questions_for_light,
+              '.',
+            ],
+          ],
         },
         {
           icon: 'gi/GiShrug',

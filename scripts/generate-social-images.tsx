@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 
 import { Resvg } from '@resvg/resvg-js'
 import {
@@ -23,12 +23,13 @@ import sharp from 'sharp'
 /* oxlint-disable no-await-in-loop -- generation is intentionally deterministic and memory-bounded */
 
 import {
+  PRERENDERED_PUBLIC_PAGE_DESCRIPTORS,
   PUBLIC_PAGE_DESCRIPTORS,
   SOCIAL_PREVIEW_VERSION,
   validatePublicPageDescriptors,
   type PublicPageDescriptor,
 } from '../src/lib/public-page-descriptors'
-import { SITE_ORIGIN } from '../src/lib/site-origin'
+import { pullOriginals, readLock, sha256 } from './media/originals.ts'
 import { PUBLIC_PAGE_PATHS_FILE } from './public-page-paths'
 import { localSocialImagePath } from './social-image-assets'
 
@@ -71,6 +72,11 @@ async function loadFonts(): Promise<Font[]> {
   )
 }
 
+/**
+ * Every file under public/assets that a page may name as an image source. The responsive JPEGs
+ * under generated-images are left out: pages reach them through the responsive-image manifest,
+ * and listing all of them would make every page download about 200 KB of paths.
+ */
 async function listPublicAssets(
   directory = join(ROOT, 'public/assets'),
   publicPrefix = '/assets',
@@ -79,6 +85,7 @@ async function listPublicAssets(
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const filePath = join(directory, entry.name)
     const publicPath = `${publicPrefix}/${entry.name}`
+    if (publicPath === '/assets/generated-images') continue
     if (entry.isDirectory()) {
       assets.push(...(await listPublicAssets(filePath, publicPath)))
     } else if (entry.isFile()) {
@@ -98,9 +105,11 @@ function mimeType(bytes: Buffer): string {
   throw new Error('Unsupported social-preview image format')
 }
 
-function prepareBackgroundImage(bytes: Buffer): string {
+function prepareBackgroundImage(bytes: Buffer, scale = 1): string {
   const source = `data:${mimeType(bytes)};base64,${bytes.toString('base64')}`
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="315" viewBox="0 0 600 315"><image href="${source}" width="600" height="315" preserveAspectRatio="xMidYMin slice"/></svg>`
+  const width = 600 * scale
+  const height = 315 * scale
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><image href="${source}" width="${width}" height="${height}" preserveAspectRatio="xMidYMin slice"/></svg>`
   const resized = new Resvg(svg).render().asPng()
   return `data:image/png;base64,${resized.toString('base64')}`
 }
@@ -148,7 +157,76 @@ function titleSize(title: string): number {
   return 76
 }
 
+function novelCard(page: PublicPageDescriptor, imageDataUrl: string): ReactNode {
+  return (
+    <div
+      style={{
+        width: 1200,
+        height: 630,
+        display: 'flex',
+        position: 'relative',
+        background: '#07111f',
+        color: '#fff',
+        fontFamily: 'Inter',
+      }}
+    >
+      <img
+        src={imageDataUrl}
+        alt=""
+        width={1200}
+        height={630}
+        style={{ position: 'absolute', inset: 0 }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage:
+            'linear-gradient(0deg, #07111f 0%, rgba(7,17,31,.94) 17%, rgba(7,17,31,.52) 35%, transparent 65%)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: 54,
+          right: 54,
+          bottom: 38,
+          borderTop: `2px solid ${page.accent}`,
+          paddingTop: 22,
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+          <span
+            style={{
+              color: page.softAccent,
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: '.18em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {page.eyebrow}
+          </span>
+          <span style={{ fontSize: 86, fontWeight: 900, lineHeight: 1, letterSpacing: '-.045em' }}>
+            {page.title}
+          </span>
+        </div>
+        <span style={{ marginBottom: 8, fontSize: 21, fontWeight: 700, color: page.softAccent }}>
+          {page.context}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): ReactNode {
+  if (page.pageKind === 'novel') {
+    if (!imageDataUrl) throw new Error('The Novel social preview requires opening voyage artwork')
+    return novelCard(page, imageDataUrl)
+  }
   const Icon = iconFor(page)
   const iconMarkup = renderToStaticMarkup(
     <Icon width={66} height={66} strokeWidth={1.7} color="#ffffff" />,
@@ -373,10 +451,30 @@ async function generate(): Promise<void> {
   }
   await mkdir(dirname(GENERATED_MODULE), { recursive: true })
 
+  // A locked original is named by its content hash, so paths need no artwork on disk. Rendering
+  // does, and fetches just the originals these cards use.
+  const lock = await readLock()
+  const images = new Map(
+    PUBLIC_PAGE_DESCRIPTORS.flatMap((page) => {
+      const path = localSocialImagePath(ROOT, page)
+      return path ? [[page.path, path] as const] : []
+    }),
+  )
+  const lockedPath = (path: string) => relative(ROOT, path)
+  if (!pathsOnly) {
+    const pulled = await pullOriginals(
+      [...new Set(images.values())].map(lockedPath).filter((path) => lock[path]),
+    )
+    if (pulled.failed.length > 0) throw new Error(`Could not fetch:\n${pulled.failed.join('\n')}`)
+  }
+
   const paths: Record<string, string> = {}
   for (const page of PUBLIC_PAGE_DESCRIPTORS) {
-    const imagePath = localSocialImagePath(ROOT, page)
-    const imageBytes = imagePath ? await readFile(imagePath) : undefined
+    const imagePath = images.get(page.path)
+    const imageBytes = imagePath && !pathsOnly ? await readFile(imagePath) : undefined
+    const imageIdentity = imagePath
+      ? (lock[lockedPath(imagePath)]?.sha256 ?? sha256(imageBytes ?? (await readFile(imagePath))))
+      : ''
     const digest = createHash('sha256')
       .update(JSON.stringify(page))
       .update(SOCIAL_PREVIEW_VERSION)
@@ -384,13 +482,15 @@ async function generate(): Promise<void> {
       .update(fontBytes[0])
       .update(fontBytes[1])
       .update(fontBytes[2])
-      .update(imageBytes ?? '')
+      .update(imageIdentity)
       .digest('hex')
       .slice(0, 16)
     const fileName = `${safeFileStem(page.path)}.${digest}.jpg`
     const publicPath = `/social-previews/${fileName}`
     if (!pathsOnly) {
-      const imageDataUrl = imageBytes ? prepareBackgroundImage(imageBytes) : undefined
+      const imageDataUrl = imageBytes
+        ? prepareBackgroundImage(imageBytes, page.pageKind === 'novel' ? 2 : 1)
+        : undefined
       const svg = await satori(card(page, imageDataUrl), {
         width: 1200,
         height: 630,
@@ -422,7 +522,7 @@ async function generate(): Promise<void> {
   )
   await writeFile(
     GENERATED_PUBLIC_PAGE_PATHS,
-    `${JSON.stringify(PUBLIC_PAGE_DESCRIPTORS.map(({ path }) => path))}\n`,
+    `${JSON.stringify(PRERENDERED_PUBLIC_PAGE_DESCRIPTORS.map(({ path }) => path))}\n`,
   )
   await writeFile(
     GENERATED_PUBLIC_ASSETS_MODULE,
@@ -435,15 +535,12 @@ async function generate(): Promise<void> {
       ),
     )
   } else {
-    await writeFile(
-      join(ROOT, 'public/robots.txt'),
-      `User-agent: *\nAllow: /\nDisallow: /_icons\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
-    )
+    await writeFile(join(ROOT, 'public/robots.txt'), 'User-agent: *\nDisallow: /\n')
     await writeFile(
       join(ROOT, 'public/_redirects'),
       [
         '/locations /locations/map 301',
-        ...PUBLIC_PAGE_DESCRIPTORS.filter((page) => page.path !== '/').map(
+        ...PRERENDERED_PUBLIC_PAGE_DESCRIPTORS.filter((page) => page.path !== '/').map(
           (page) => `${page.path} ${page.path}.html 200`,
         ),
         '',

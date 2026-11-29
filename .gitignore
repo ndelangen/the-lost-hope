@@ -27,7 +27,19 @@ public/robots.txt
 src/generated/social-image-paths.ts
 src/generated/public-asset-paths.ts
 src/generated/responsive-images.ts
+src/generated/library-responsive-images.ts
 src/generated/public-page-paths.json
 
 # Local drafts, prompts, and review artifacts
 /output/
+
+# Original artwork lives in Cloudflare R2, recorded in assets/images.lock.json (bun run media:sync)
+/assets/images/**/*.png
+/assets/images/**/*.jpg
+/assets/images/**/*.jpeg
+/assets/images/**/*.webp
+!/assets/images/app/**
+
+# Fight sim stat export, rebuilt by bun run sims:rtl
+scripts/sims/stats.json
+scripts/sims/__pycache__/

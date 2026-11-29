@@ -4,6 +4,7 @@ import { create as createItem } from '#/definitions/item.ts'
 export default createItem({
   name: 'Ride the Lightning',
   icon: 'gi/GiGalleon',
+  category: 'Mount or Vehicle',
   currentOwner: refs.organizations.tempest_family,
   carriedBy: null,
   craftedBy: null,
@@ -31,6 +32,9 @@ export default createItem({
       'The vessel draws its exceptional speed from a unique propulsion crystal. Around it, time runs much faster than in the rest of the world: a time warp. The closer to the crystal, the faster. Whoever spends time in the crystal room, even a ',
       refs.rules.long_rest,
       ', comes out to find that almost no time has passed outside.',
+    ],
+    [
+      'Whoever looks at the crystal very carefully can see that it is infused with Arcane Dust. The ship is a hybrid of the two ways of powering large machinery, and crystals are the more antiquated of the two.',
     ],
   ],
 })

@@ -1,9 +1,6 @@
+import { DamageType } from '#/components/damage-type'
 import { RuleTerm } from '#/components/rule-term'
-import { DAMAGE_TYPE_COLORS } from '#/lib/damage-type-colors'
-import { RULE_ICONS } from '#/lib/rule-icons'
-import { ruleOf, type DamageType as DamageTypeKey, type RuleRef } from '#/lib/rules'
-import { damageLabel, type StatPart } from '#/lib/stat-block'
-import { cn } from '#/lib/utils'
+import { type StatPart } from '#/lib/stat-block'
 
 /**
  * Derived numbers such as "+5, 8 (1d10 + 3) piercing" with rules words explained in place and
@@ -26,14 +23,23 @@ export function StatParts({
           case 'text':
             return <span key={key}>{part.text}</span>
           case 'value':
-            return (
+            return part.note ? (
+              // The book prints this number differently from the formula; the DM sees which.
+              <span
+                key={key}
+                title={part.note}
+                className="tabular-nums underline decoration-amber-500 decoration-dotted underline-offset-4"
+              >
+                {part.text}
+              </span>
+            ) : (
               <span key={key} className="tabular-nums">
                 {part.text}
               </span>
             )
           case 'term':
             return interactive ? (
-              <RuleTerm key={key} rule={part.rule}>
+              <RuleTerm key={key} rule={part.rule} area={part.area}>
                 {part.label}
               </RuleTerm>
             ) : (
@@ -42,7 +48,8 @@ export function StatParts({
           case 'damage':
             return (
               <span key={key} className="tabular-nums">
-                {part.amount} ({part.roll})
+                {part.amount}
+                {part.roll === String(part.amount) ? null : ` (${part.roll})`}
                 {part.type ? (
                   <>
                     {' '}
@@ -54,20 +61,5 @@ export function StatParts({
         }
       })}
     </>
-  )
-}
-
-/** A damage type with its icon and colour; a rules term with an explanation when interactive. */
-export function DamageType({ type, interactive = true }: { type: RuleRef; interactive?: boolean }) {
-  if (interactive) return <RuleTerm rule={type}>{damageLabel(type)}</RuleTerm>
-  const term = ruleOf(type)
-  const Icon = term.icon ? RULE_ICONS[term.icon] : undefined
-  return (
-    <span className={cn('font-semibold', DAMAGE_TYPE_COLORS[type.key as DamageTypeKey])}>
-      {Icon ? (
-        <Icon aria-hidden className="mr-0.5 inline-block size-[1.1em] align-[-0.2em]" />
-      ) : null}
-      {damageLabel(type)}
-    </span>
   )
 }

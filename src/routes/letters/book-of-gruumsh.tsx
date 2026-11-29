@@ -7,10 +7,7 @@ const PAGE = HANDOUTS.book_of_gruumsh_page_4
 
 export const Route = createFileRoute('/letters/book-of-gruumsh')({
   head: () => ({
-    meta: [
-      { title: `${PAGE.name} | The Lost Hope` },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: `${PAGE.name} | The Lost Hope` }],
   }),
   component: BookOfGruumshPage,
 })

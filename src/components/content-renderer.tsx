@@ -1,26 +1,22 @@
-import { createContext, useContext, type ComponentType } from 'react'
+import { useContext } from 'react'
 
+import { DmReferenceContext } from '#/components/dm-reference-context'
 import { EntityReference } from '#/components/entity-reference'
 import { ResponsiveImage } from '#/components/responsive-image'
 import { RuleTerm } from '#/components/rule-term'
 import { Stack } from '#/components/ui/layout'
 import type { Content, DmContent } from '#/definitions/content.ts'
-import { isEntityRef, isSceneRef, type EntityRef } from '#/definitions/kind.ts'
+import {
+  isEntityRef,
+  isLibraryRef,
+  isSceneRef,
+  type EntityRef,
+  type LinkedLibraryKind,
+} from '#/definitions/kind.ts'
 import type { Reference } from '#/definitions/reference.ts'
 import { refLink } from '#/lib/campaign'
 import { isRuleRef, ruleOf, termLabel } from '#/lib/rules'
 import { cn } from '#/lib/utils'
-
-/** A reference to a record players cannot see: one they have not met, or a prepared scene. */
-export type HiddenReference = Reference | EntityRef<'scene'>
-
-/**
- * How content renders a reference to a record players cannot see. The player app leaves it out;
- * DM pages provide a renderer that names and links it.
- */
-export const HiddenReferenceContext = createContext<
-  ComponentType<{ reference: HiddenReference }> | undefined
->(undefined)
 
 /** Player content, or DM content that may also point at prepared scenes. */
 type AnyContent = Content | DmContent
@@ -96,7 +92,11 @@ function ContentPart({ part }: { part: ContentParagraph | ContentAtom }) {
   }
 
   if (isSceneRef(part)) {
-    return <SceneReference reference={part} />
+    return <DmOnlyReference reference={part} />
+  }
+
+  if (isLibraryRef(part)) {
+    return <DmOnlyReference reference={part} />
   }
 
   if (isRuleRef(part)) {
@@ -139,7 +139,13 @@ function InlineRun({ items }: { items: ContentParagraph }) {
         if (isSceneRef(item)) {
           return (
             // oxlint-disable-next-line react/no-array-index-key -- content runs lack stable ids
-            <SceneReference key={index} reference={item} />
+            <DmOnlyReference key={index} reference={item} />
+          )
+        }
+        if (isLibraryRef(item)) {
+          return (
+            // oxlint-disable-next-line react/no-array-index-key -- content runs lack stable ids
+            <DmOnlyReference key={index} reference={item} />
           )
         }
         if (isExternalLink(item)) {
@@ -168,16 +174,23 @@ function ContentExternalLink({ link }: { link: ExternalLink }) {
 }
 
 function ContentReference({ reference }: { reference: Reference }) {
-  const Hidden = useContext(HiddenReferenceContext)
+  const Dm = useContext(DmReferenceContext)
+  // On DM pages, characters and creatures always render the DM's way, met or not.
+  if (Dm && (reference.ref === 'npc' || reference.ref === 'beast'))
+    return <Dm reference={reference} />
   const link = refLink(reference)
-  if (!link) return Hidden ? <Hidden reference={reference} /> : null
+  if (!link) return Dm ? <Dm reference={reference} /> : null
   return <EntityReference kind={link.kind} slug={link.slug} label={link.name} />
 }
 
-/** Scenes are DM-only, so only a DM page's hidden-reference renderer can show them. */
-function SceneReference({ reference }: { reference: EntityRef<'scene'> }) {
-  const Hidden = useContext(HiddenReferenceContext)
-  return Hidden ? <Hidden reference={reference} /> : null
+/** Scenes and library links live only in DM prose, so only a DM page's renderer can show them. */
+function DmOnlyReference({
+  reference,
+}: {
+  reference: EntityRef<'scene'> | EntityRef<LinkedLibraryKind>
+}) {
+  const Dm = useContext(DmReferenceContext)
+  return Dm ? <Dm reference={reference} /> : null
 }
 
 function isReference(value: unknown): value is Reference {
@@ -191,6 +204,7 @@ function isInlineRun(items: ContentParagraph): boolean {
       typeof item === 'string' ||
       isReference(item) ||
       isSceneRef(item) ||
+      isLibraryRef(item) ||
       isRuleRef(item) ||
       isExternalLink(item),
   )

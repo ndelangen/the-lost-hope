@@ -2,6 +2,7 @@ import abraham from './abraham.ts'
 import aeliana from './aeliana.ts'
 import alberto from './alberto.ts'
 import anton_tempest from './anton-tempest.ts'
+import auntie_sloo from './auntie-sloo.ts'
 import barbara from './barbara.ts'
 import bart from './bart.ts'
 import bernard from './bernard.ts'
@@ -14,6 +15,7 @@ import brend_tempest from './brend-tempest.ts'
 import brodus from './brodus.ts'
 import captain_blackthorn from './captain-blackthorn.ts'
 import captain_garran from './captain-garran.ts'
+import caves_of_steel_fisher from './caves-of-steel-fisher.ts'
 import celeste_s_mother from './celeste-s-mother.ts'
 import celeste_tempest from './celeste-tempest.ts'
 import celeste from './celeste.ts'
@@ -22,22 +24,26 @@ import cloaked_snatcher from './cloaked-snatcher.ts'
 import corwin_hale from './corwin-hale.ts'
 import crowy from './crowy.ts'
 import dax from './dax.ts'
+import dobb from './dobb.ts'
 import dragon_of_the_mountain from './dragon-of-the-mountain.ts'
 import durgan_ashfang from './durgan-ashfang.ts'
 import dust_lost_sailor from './dust-lost-sailor.ts'
 import esia from './esia.ts'
 import faceless_shadow from './faceless-shadow.ts'
+import flyn_etchersen from './flyn-etchersen.ts'
 import frog_medicine_man_of_verdant_haven from './frog-medicine-man-of-verdant-haven.ts'
 import giggles from './giggles.ts'
 import goblin_grass_keepers from './goblin-grass-keepers.ts'
 import gridswald from './gridswald.ts'
 import grimgor_the_bloody from './grimgor-the-bloody.ts'
 import gruumsh_high_priest from './gruumsh-high-priest.ts'
+import hagel_boos from './hagel-boos.ts'
 import hand_breaker from './hand-breaker.ts'
 import hand_spellbinder from './hand-spellbinder.ts'
 import hex from './hex.ts'
 import hollin_slowbough from './hollin-slowbough.ts'
 import ilsa_corrow from './ilsa-corrow.ts'
+import jake_kinner from './jake-kinner.ts'
 import knukkles from './knukkles.ts'
 import korrag_stonevow from './korrag-stonevow.ts'
 import light_13th_marshal from './light-13th-marshal.ts'
@@ -49,21 +55,27 @@ import mayor_of_fairhaven from './mayor-of-fairhaven.ts'
 import misha from './misha.ts'
 import mortimer_mafioso from './mortimer-mafioso.ts'
 import mr_bumblefoot from './mr-bumblefoot.ts'
+import nessa from './nessa.ts'
+import old_murl from './old-murl.ts'
 import old_pell from './old-pell.ts'
 import onana_tempest from './onana-tempest.ts'
+import pell from './pell.ts'
 import penelope from './penelope.ts'
 import rare_animal_dealer from './rare-animal-dealer.ts'
 import rhys_s_parents from './rhys-s-parents.ts'
 import roberto from './roberto.ts'
 import rudolf_tempest from './rudolf-tempest.ts'
+import rustmoor_scavenger from './rustmoor-scavenger.ts'
 import ryan from './ryan.ts'
 import samantha from './samantha.ts'
 import sarogarth from './sarogarth.ts'
+import scrap_thief from './scrap-thief.ts'
 import selene_tempest from './selene-tempest.ts'
 import sergeant_bruna_kell from './sergeant-bruna-kell.ts'
 import sering_ravenwood from './sering-ravenwood.ts'
 import shipyard_ent from './shipyard-ent.ts'
 import silas_wren from './silas-wren.ts'
+import skipper_gubb from './skipper-gubb.ts'
 import skynet_gang_leader from './skynet-gang-leader.ts'
 import sneeve from './sneeve.ts'
 import stefanio from './stefanio.ts'
@@ -73,6 +85,7 @@ import sylvia_s_brother from './sylvia-s-brother.ts'
 import sylvia from './sylvia.ts'
 import tempest_patriarch from './tempest-patriarch.ts'
 import tempest_soldier from './tempest-soldier.ts'
+import the_11th_marshal from './the-11th-marshal.ts'
 import the_12th_marshal from './the-12th-marshal.ts'
 import the_father from './the-father.ts'
 import the_fiddler_s_knight from './the-fiddler-s-knight.ts'
@@ -100,8 +113,12 @@ export default {
   cloaked_snatcher,
   ilsa_corrow,
   korrag_stonevow,
+  hagel_boos,
+  flyn_etchersen,
+  jake_kinner,
   durgan_ashfang,
   dust_lost_sailor,
+  rustmoor_scavenger,
   celeste_tempest,
   brend_tempest,
   selene_tempest,
@@ -169,4 +186,13 @@ export default {
   the_merchant_skipper,
   rhys_s_parents,
   tobin_reedwhistle,
+  the_11th_marshal,
+  caves_of_steel_fisher,
+  pell,
+  skipper_gubb,
+  old_murl,
+  auntie_sloo,
+  dobb,
+  nessa,
+  scrap_thief,
 }

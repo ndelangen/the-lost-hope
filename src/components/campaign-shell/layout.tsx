@@ -31,7 +31,7 @@ export function CampaignShellLayout({
   if (focused) {
     return (
       <div className="bg-background text-foreground min-h-screen">
-        <main className="min-w-0 px-3 pt-3 pb-24 sm:px-4">{children}</main>
+        <main className="min-w-0 p-3 sm:px-4">{children}</main>
       </div>
     )
   }
@@ -79,7 +79,9 @@ export function CampaignShellLayout({
               'min-w-0 pt-8 pl-0',
               // Local dev floats the player-screen dock over the page bottom; leave room for it.
               import.meta.env.DEV ? 'pb-24' : 'pb-8',
-              hasNavigation && 'lg:pl-8',
+              // Pinned to the second column, so a hidden navigation never leaves the page in the
+              // auto-sized first one.
+              hasNavigation && 'col-start-2 lg:pl-8',
             )}
           >
             {children}

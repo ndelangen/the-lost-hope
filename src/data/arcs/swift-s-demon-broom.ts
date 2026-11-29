@@ -37,7 +37,9 @@ export default createArc({
       name: 'The heart of an innocent',
       hook: [
         [
-          'The ritual asks for the heart of an innocent. Who would the party accept, and who would stop them?',
+          'The demon wants an innocent, through either door: the crossroads ritual takes the heart of one, the broom closet behind ',
+          refs.items.swifts_silver_container,
+          '’s key takes the whole person, locked in where the broom stands. Who would the party accept, and who would stop them?',
         ],
       ],
     },
