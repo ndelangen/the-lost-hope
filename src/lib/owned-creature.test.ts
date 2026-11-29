@@ -25,10 +25,16 @@ describe('creatures that follow their owner', () => {
     // Every function is for a stat block the library holds.
     for (const { publication, monster, stats } of scaled)
       expect(stats, `${publication}/${monster}`).toBeDefined()
-    // A creature without a challenge rating is one that follows its owner.
+    // A creature without a challenge rating follows its owner, unless the book prints its own
+    // proficiency bonus (an NPC printed without a CR).
     const unrated = [...printingsByMonster].flatMap(([monster, printings]) =>
       [...printings]
-        .filter(([, printing]) => printing.stats && !printing.stats.cr)
+        .filter(
+          ([, printing]) =>
+            printing.stats &&
+            !printing.stats.cr &&
+            printing.stats.printed?.proficiencyBonus === undefined,
+        )
         .map(([publication]) => `${publication}/${monster}`),
     )
     expect(unrated.toSorted()).toEqual(ownedCreatureKeys.toSorted())
