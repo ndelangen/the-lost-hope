@@ -8,6 +8,6 @@ export default createLocation({
   type: 'continent',
   parent: refs.locations.world,
   at: [2450, 1314],
-  map: { url: '/assets/maps/ethium.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/ethium.jpg', width: 3072, height: 2048 },
   notes: [['The continent where the party began its adventures.']],
 })

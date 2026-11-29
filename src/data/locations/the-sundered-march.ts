@@ -7,7 +7,7 @@ export default createLocation({
   icon: 'gi/GiTatteredBanner',
   type: 'region',
   parent: refs.locations.ethium,
-  at: [632, 230],
+  at: [1264, 460],
   map: { url: '/assets/maps/the-sundered-march.jpg', width: 3072, height: 2048 },
   notes: [['Neutral land between the marshals’ realms. No marshal holds it.']],
   background: [
