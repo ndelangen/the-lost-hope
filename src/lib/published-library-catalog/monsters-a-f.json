@@ -17799,7 +17799,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ashdra.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36912,7 +36918,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/brom-martikov.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -40385,7 +40397,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/captain-xendros.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -42237,7 +42255,13 @@
         }
       }
     ],
-    "groups": ["Celestial"]
+    "groups": ["Celestial"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/celestial-spirit.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -46230,7 +46254,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/clasp-cutthroat.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -46722,7 +46752,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/cloaker-mutate.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -51183,7 +51219,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/crater-wurm.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -52352,7 +52394,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/crux-of-frost.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -55320,7 +55368,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/darkenbeast.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -62793,7 +62847,13 @@
         "source": "https://5e.tools/bestiary.html#dirt-under-nails_rtg"
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/dirt-under-nails.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -76034,7 +76094,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/durstan-rial.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -81825,7 +81891,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ember.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -94220,7 +94292,13 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/382/1000/1000/638512253840866275.png"
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/force-of-earth.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -100647,6 +100725,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/bearfolk.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -100669,6 +100753,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/behtu.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -101106,6 +101196,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/exploding-toad.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
