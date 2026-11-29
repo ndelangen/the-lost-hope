@@ -4600,65 +4600,17 @@
       {
         "id": "printing-d145bc7ed71a1f295c280a6c",
         "label": "Stranger Things: Welcome to the Hellfire Club",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 18",
-              "Hit dice · 4d6",
-              "Challenge · 1/2",
-              "Size · Small",
-              "Type · Monstrosity",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 7",
-              "Dexterity · 16",
-              "Constitution · 12",
-              "Intelligence · 2",
-              "Wisdom · 10",
-              "Charisma · 4",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#giant%20corrupted%20rat_wtthc",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "giant_corrupted_rat"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small monstrosity with challenge rating 1/2. Named abilities include Death Burst, Bite."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +12, Stealth +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Death Burst · DC 11 · 2d4 acid damage · Saving Throw · Emanation [Area of Effect]"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bite · Melee attack · +5 to hit · 1d6 + 3 piercing damage · 2d4 acid damage · Reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Stranger Things: Welcome to the Hellfire Club · https://5e.tools/bestiary.html#giant%20corrupted%20rat_wtthc",
-              "Saving Throw (rule) · https://5e.tools/variantrules.html#saving%20throw_xphb",
-              "Emanation [Area of Effect] (rule) · https://5e.tools/variantrules.html#emanation%20%5Barea%20of%20effect%5D_xphb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "stranger_things_welcome_to_the_hellfire_club"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#giant%20corrupted%20rat_wtthc"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -16673,111 +16625,17 @@
       {
         "id": "printing-20677be34c3c3dfaa8c603de",
         "label": "Chains of Asmodeus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 372",
-              "Hit dice · 24d20 + 120",
-              "Challenge · 22",
-              "Size · Gargantuan",
-              "Type · Aberration",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 20",
-              "Strength · 25",
-              "Dexterity · 15",
-              "Constitution · 20",
-              "Intelligence · 24",
-              "Wisdom · 16",
-              "Charisma · 22",
-              "Alignment · lawful evil",
-              "Lair profile · Greater Tyrant Shadow"
-            ]
+        "source": "https://5e.tools/bestiary.html#greater%20tyrant%20shadow_coa",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "greater_tyrant_shadow"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Gargantuan aberration with challenge rating 22. Named abilities include Empath, Undying Connection, Claw."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +14", "Wis +10", "Intelligence +14, Wisdom +10"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claw · melee · +14 to hit · reach 5 ft. · 4d6 + 7 necrotic · 3d6 psychic"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +14, Deception +20, Perception +10, Stealth +16"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands all, telepathy 300 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "necrotic, poison, psychic, bludgeoning, piercing, slashing from nonmagical attacks"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, charmed, frightened, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Empath", "Undying Connection · 1d20 · within 1 mile"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claw · Melee attack · +14 to hit · 4d6 + 7 necrotic damage · 3d6 psychic damage · reach 5 ft.",
-              "Cloak of Shadows · 1 minute · Invisible · Daylight",
-              "Empathic Link · DC 22 Intelligence save · 4d12 psychic damage · Repeat the save at the end of each turn",
-              "Shadows of Death (Recharge 5–6) · DC 22 Wisdom save · 8d8 necrotic damage · 1 minute · Repeat the save at the end of each turn · Frightened"
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Change Shape"]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Shadow Blink · up to 60 feet",
-              "Shapeshift",
-              "Mind Spike (Costs 2 Actions) · Ranged attack · +14 to hit · 3d10 + 7 psychic damage · range 300 ft."
-            ]
-          },
-          {
-            "title": "Lair actions reference",
-            "lines": ["Despair · DC 22 Charisma save · 1 minute · within 300 feet", "Renewal"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Bred from Denial", "Shifting Stalkers", "Personal Nemeses"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Chains of Asmodeus, p. 256 · https://5e.tools/bestiary.html#greater%20tyrant%20shadow_coa",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Daylight (spell) · https://5e.tools/spells.html#daylight_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "chains_of_asmodeus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#greater%20tyrant%20shadow_coa"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -25507,96 +25365,17 @@
       {
         "id": "printing-d3ce8ddfeb00fd00941ee669",
         "label": "Spelljammer: Adventures in Space",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 82",
-              "Hit dice · 15d8 + 15",
-              "Challenge · 8",
-              "Size · Medium",
-              "Type · Celestial",
-              "Speed · walk 30 ft., swim 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 18",
-              "Dexterity · 15",
-              "Constitution · 12",
-              "Intelligence · 19",
-              "Wisdom · 16",
-              "Charisma · 24",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#hastain_lox",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hastain"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium celestial with challenge rating 8. Named abilities include Glory, Hold Breath, Special Equipment."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Dex +5",
-              "Con +4",
-              "Wis +6",
-              "Cha +10",
-              "Dexterity +5, Constitution +4, Wisdom +6, Charisma +10"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +7, History +7, Performance +10, Persuasion +10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Celestial, Common, Deep Speech, Draconic"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Glory", "Hold Breath · 1 hour", "Special Equipment · Talarith"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Trident · Melee or ranged attack · +7 to hit · 1d6 + 4 piercing damage · 1d8 + 4 piercing damage · 1d6 force damage · reach 5 ft. · range 20/60 ft.",
-              "Chromatic Bolt · Ranged attack · +10 to hit · 5d8 · range 90 ft.",
-              "Summon Duplicate (Recharges after a Short or Long Rest) · 1 hour · 0 hit points"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting (Psionics) · Charisma · DC 18 · Light · Mage hand · Prestidigitation · Dimension door · Phantasmal force · Mass suggestion · Sending",
-              "At will · light, mage hand, prestidigitation",
-              "2/day each · dimension door, phantasmal force",
-              "1/day each · mass suggestion, sending"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Reigar"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Light of Xaryxis, p. 25 · https://5e.tools/bestiary.html#hastain_lox",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Dimension door (spell) · https://5e.tools/spells.html#dimension%20door_phb",
-              "Phantasmal force (spell) · https://5e.tools/spells.html#phantasmal%20force_phb",
-              "Mass suggestion (spell) · https://5e.tools/spells.html#mass%20suggestion_phb",
-              "Sending (spell) · https://5e.tools/spells.html#sending_phb",
-              "Talarith (item) · https://5e.tools/items.html#talarith_bam",
-              "Reigar (creature) · https://5e.tools/bestiary.html#reigar_bam"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "spelljammer_adventures_in_space"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#hastain_lox"
+        }
       }
     ],
     "groups": ["Celestial"]
@@ -26868,14 +26647,17 @@
       {
         "id": "printing-236eac9ba9d1ee897730f14b",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/2", "Type · Humanoid"]
+        "source": "https://www.dndbeyond.com/monsters/5174369-hedy-crest",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hedy_crest"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "source": "https://www.dndbeyond.com/monsters/5174369-hedy-crest"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -35033,72 +34815,17 @@
       {
         "id": "printing-8a6ae1cfc9c7c24d55782035",
         "label": "Icewind Dale: Rime of the Frostmaiden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 22",
-              "Hit dice · 3d8 + 9",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · walk 5 ft., climb 5 ft.",
-              "Passive Perception · 8",
-              "Strength · 10",
-              "Dexterity · 13",
-              "Constitution · 16",
-              "Intelligence · 1",
-              "Wisdom · 7",
-              "Charisma · 3",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#ice%20piercer_idrotf",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ice_piercer"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium monstrosity with challenge rating 1/2. Named abilities include False Appearance, Spider Climb, Drop."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Stealth +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 30 ft., darkvision 60 ft."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["cold"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["False Appearance", "Spider Climb"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Drop · Melee attack · +3 to hit · 3d6 piercing damage · 3d6 cold damage"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Piercer"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Icewind Dale: Rime of the Frostmaiden, p. 226 · https://5e.tools/bestiary.html#ice%20piercer_idrotf",
-              "Piercer (creature) · https://5e.tools/bestiary.html#piercer_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "icewind_dale_rime_of_the_frostmaiden"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#ice%20piercer_idrotf"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -46628,111 +46355,17 @@
       {
         "id": "printing-e4c849f81d0fdfc83179b6b9",
         "label": "Turn of Fortune's Wheel",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 22",
-              "Hit points · 313",
-              "Hit dice · 19d12 + 190",
-              "Challenge · 23",
-              "Size · Huge",
-              "Type · Celestial",
-              "Speed · walk 50 ft., fly 50 ft., swim 50 ft.",
-              "Passive Perception · 16",
-              "Strength · 30",
-              "Dexterity · 21",
-              "Constitution · 30",
-              "Intelligence · 21",
-              "Wisdom · 22",
-              "Charisma · 27",
-              "Creature tags · titan",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#kopoha_tofw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kopoha"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge celestial with challenge rating 23. Named abilities include Legendary Resistance (3/Day), Magic Resistance, Magic Weapons."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +17",
-              "Int +12",
-              "Wis +13",
-              "Cha +15",
-              "Strength +17, Intelligence +12, Wisdom +13, Charisma +15"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +13, Persuasion +15"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["bludgeoning, piercing, slashing from nonmagical attacks"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Legendary Resistance (3/Day)", "Magic Resistance", "Magic Weapons"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Bolt · Ranged attack · +15 to hit · 7d6 · range 600 ft."]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Attack",
-              "Bolster · within 120 feet · end of its next turn · Charmed · Frightened",
-              "Trembling Strike (Costs 2 Actions) · DC 25 Strength save · within 60 feet · Prone"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Charisma · DC 23 · +15 to hit · Greater restoration · Pass without trace · Water breathing · Water walk · Commune · Dispel evil and good · Earthquake · Fire storm · Plane shift",
-              "At will · greater restoration, pass without trace, water breathing, water walk",
-              "1/day each · commune, dispel evil and good, earthquake, fire storm, plane shift (self only)"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Empyrean"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Turn of Fortune's Wheel, p. 61 · https://5e.tools/bestiary.html#kopoha_tofw",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Pass without trace (spell) · https://5e.tools/spells.html#pass%20without%20trace_phb",
-              "Water breathing (spell) · https://5e.tools/spells.html#water%20breathing_phb",
-              "Water walk (spell) · https://5e.tools/spells.html#water%20walk_phb",
-              "Commune (spell) · https://5e.tools/spells.html#commune_phb",
-              "Dispel evil and good (spell) · https://5e.tools/spells.html#dispel%20evil%20and%20good_phb",
-              "Earthquake (spell) · https://5e.tools/spells.html#earthquake_phb",
-              "Fire storm (spell) · https://5e.tools/spells.html#fire%20storm_phb",
-              "Plane shift (spell) · https://5e.tools/spells.html#plane%20shift_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Empyrean (creature) · https://5e.tools/bestiary.html#empyrean_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "turn_of_fortune_s_wheel"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#kopoha_tofw"
+        }
       }
     ],
     "groups": ["Celestial"]
@@ -51057,15 +50690,18 @@
       {
         "id": "printing-16c6a339d05d805a0fa143c6",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5174378-lenny",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/285/1000/1000/638735984469751120.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/285/1000/1000/638735984469751120.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lenny"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -72986,97 +72622,17 @@
       {
         "id": "printing-f9c00817577280b74bf325c8",
         "label": "Minsc and Boo's Journal of Villainy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 170",
-              "Hit dice · 20d8 + 80",
-              "Challenge · 9",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 20",
-              "Dexterity · 12",
-              "Constitution · 18",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 14",
-              "Creature tags · half-orc",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#nauk_mabjov",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "nauk"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 9. Named abilities include Potion Mishap, Relentless, Special Items."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +9", "Dex +5", "Con +8", "Strength +9, Dexterity +5, Constitution +8"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Magic Maul · melee · +10 to hit · reach 5 ft. · 2d6 + 6 bludgeoning"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Intimidation +10, Persuasion +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Goblin, Orc, Undercommon"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Potion Mishap · 1d4 · 1 minute · 6d6 fire damage · Invisible",
-              "Relentless · 24 hours · 0 hit points",
-              "Special Items · Adamantine plate armor · +1 maul · +1 heavy crossbow · Potion of cold resistance · Potion of fire resistance · Potion of lightning resistance · Potion of heroism · Potion of superior healing"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Magic Maul · Melee attack · +10 to hit · 2d6 + 6 bludgeoning damage · reach 5 ft.",
-              "Heavy Crossbow · Ranged attack · +6 to hit · 1d10 + 2 piercing damage",
-              "Imbibe Potion · 1 hour · 10 temporary hit points · 28 hit points · Bless · Concentration"
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Parry"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Nauk as a Contact"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Minsc and Boo's Journal of Villainy, p. 54 · https://5e.tools/bestiary.html#nauk_mabjov",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Adamantine plate armor (item) · https://5e.tools/items.html#adamantine%20plate%20armor_dmg",
-              "+1 maul (item) · https://5e.tools/items.html#%2B1%20maul_dmg",
-              "+1 heavy crossbow (item) · https://5e.tools/items.html#%2B1%20heavy%20crossbow_dmg",
-              "Potion of cold resistance (item) · https://5e.tools/items.html#potion%20of%20cold%20resistance_dmg",
-              "Potion of fire resistance (item) · https://5e.tools/items.html#potion%20of%20fire%20resistance_dmg",
-              "Potion of lightning resistance (item) · https://5e.tools/items.html#potion%20of%20lightning%20resistance_dmg",
-              "Potion of heroism (item) · https://5e.tools/items.html#potion%20of%20heroism_dmg",
-              "Potion of superior healing (item) · https://5e.tools/items.html#potion%20of%20superior%20healing_dmg",
-              "Bless (spell) · https://5e.tools/spells.html#bless_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "minsc_and_boo_s_journal_of_villainy"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#nauk_mabjov"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -86784,84 +86340,6 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
-      },
-      {
-        "id": "printing-f310fdd04db300361f86294f",
-        "label": "Icewind Dale: Rime of the Frostmaiden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 22",
-              "Hit dice · 3d8 + 9",
-              "Challenge · 1/2",
-              "Type · Monstrosity",
-              "Speed · 5 ft., climb 5 ft.",
-              "XP · 100",
-              "Str · 10",
-              "Dex · 13",
-              "Con · 16",
-              "Int · 1",
-              "Wis · 7",
-              "Cha · 3"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Caves of Hunger", "East Observation Platform"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A transparent, sharp-tipped icicle that crawls along a ceiling and drops onto prey."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Skills Stealth +5. Senses: blindsight 30 ft., darkvision 60 ft. Damage immunities: cold. Passive Perception 8. No languages."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. An ice piercer hanging motionless blends in with ordinary icicles.\nSpider Climb. It can climb difficult surfaces, including ceilings, without an ability check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Drop. Melee weapon attack +3 against one creature directly below it. Hit: 10 (3d6) piercing plus 10 (3d6) cold damage. On a miss the piercer takes half the normal falling damage for the distance fallen."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Auril animated ten icicles above the East Observation Platform. They crawl across the cavern ceiling and fall on creatures below. The drow in the neighboring rooms know about the ambush and avoid them."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Rules source: Icewind Dale: Rime of the Frostmaiden, p. 226."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Piercer (monster) · https://5e.tools/bestiary.html#piercer_mm",
-              "Ice Piercer (monster) · https://5e.tools/bestiary.html#ice%20piercer_idrotf",
-              "Auril (First Form) (monster) · https://5e.tools/bestiary.html#auril%20(first%20form)_idrotf"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/1123098-piercer-ice-variant",
-        "variantName": "Ice variant"
       }
     ],
     "groups": ["Aberration", "Monstrosity"],

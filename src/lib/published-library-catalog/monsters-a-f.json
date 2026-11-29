@@ -4374,14 +4374,17 @@
       {
         "id": "printing-3aca7437b3c69ea97e1c5bcc",
         "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 4", "Type · Humanoid"]
+        "source": "https://www.dndbeyond.com/monsters/5174333-aida-reedmane",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "aida_reedmane"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_tales"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "source": "https://www.dndbeyond.com/monsters/5174333-aida-reedmane"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -14046,75 +14049,17 @@
       {
         "id": "printing-3e05ae5ba3c3379acca11d34",
         "label": "The House of Lament",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 7",
-              "Hit dice · 2d8 - 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 8",
-              "Dexterity · 10",
-              "Constitution · 9",
-              "Intelligence · 13",
-              "Wisdom · 11",
-              "Charisma · 12",
-              "Proficiency bonus · +2"
-            ]
+        "source": "https://5e.tools/bestiary.html#apprentice_hol",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "apprentice"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Quarterstaff, Burning Hands (1st-Level Spell; 2/Day), Fire Bolt (Cantrip)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +3", "Intelligence +3"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +3, History +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +1 to hit · 1d6 - 1 bludgeoning damage · 1d8 - 1 bludgeoning damage · reach 5 ft.",
-              "Burning Hands (1st-Level Spell; 2/Day) · DC 11 Dexterity save · 3d6 fire damage · 15-foot cone · Half damage on a successful save",
-              "Fire Bolt (Cantrip) · Ranged attack · +3 to hit · 1d10 fire damage · range 120 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 11 · Minor illusion · Fire Bolt · Grease · Burning Hands",
-              "At will · minor illusion, Fire Bolt",
-              "2/day · grease",
-              "2/day each · entry Burning Hands"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The House of Lament, p. 201 · https://5e.tools/bestiary.html#apprentice_hol",
-              "Minor illusion (spell) · https://5e.tools/spells.html#minor%20illusion_phb",
-              "Fire Bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Grease (spell) · https://5e.tools/spells.html#grease_phb",
-              "Burning Hands (spell) · https://5e.tools/spells.html#burning%20hands_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_house_of_lament"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#apprentice_hol"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -27761,66 +27706,17 @@
       {
         "id": "printing-a36ca768197972c3df72cbec",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 58",
-              "Challenge · 3",
-              "Size · Large",
-              "Type · Elemental",
-              "Speed · walk 0 ft., swim 60 ft.",
-              "Initiative · 3",
-              "Strength · 17",
-              "Dexterity · 16",
-              "Constitution · 13",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#big%20water%20slurpent_awm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "big_water_slurpent"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large elemental with challenge rating 3. Named abilities include Invisible in Water, Water Bound, Constrict."
-            ]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Invisible in Water · invisible", "Water Bound"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Constrict · melee · +5 to hit · 3d6 + 3 bludgeoning (hit) · grappled · restrained"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Invisible in Water · Invisible", "Water Bound"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Constrict · Melee attack · +5 to hit · 3d6+3 bludgeoning damage · Escape DC 13 · Grappled · Grapple · Restrained"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventure with Muk, p. 29 · https://5e.tools/bestiary.html#big%20water%20slurpent_awm",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Grapple (action) · https://5e.tools/actions.html#grapple_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#big%20water%20slurpent_awm"
+        }
       }
     ],
     "groups": ["Elemental"]
@@ -49938,61 +49834,17 @@
       {
         "id": "printing-b3de5962a9a27a838c430cd3",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 11",
-              "Challenge · 1/8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 10 ft., swim 40 ft.",
-              "Initiative · 1",
-              "Strength · 10",
-              "Dexterity · 13",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 11",
-              "Charisma · 12",
-              "Creature tags · merfolk",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#crystal%20cave%20merfolk_awm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "crystal_cave_merfolk"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/8. Named abilities include Amphibious, Siren Song, Bite."
-            ]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Amphibious", "Siren Song · DC 11 Wis · charmed"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": ["Bite · melee · +2 to hit · 1d6 piercing (hit)"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Amphibious", "Siren Song · DC 11 Wisdom save · within 300 feet · Charmed"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Bite · Melee attack · +2 to hit · 1d6 piercing damage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventure with Muk, p. 31 · https://5e.tools/bestiary.html#crystal%20cave%20merfolk_awm",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Potion of Water Breathing (item) · https://5e.tools/items.html#potion%20of%20water%20breathing_dmg"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#crystal%20cave%20merfolk_awm"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -51986,84 +51838,17 @@
       {
         "id": "printing-c0a361ba76c69562409548f6",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 82",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Fey",
-              "Speed · walk 30 ft.",
-              "Initiative · 1",
-              "Strength · 18",
-              "Dexterity · 12",
-              "Constitution · 16",
-              "Intelligence · 13",
-              "Wisdom · 14",
-              "Charisma · 14",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#dankwood%20hag_awm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dankwood_hag"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium fey with challenge rating 3. Named abilities include Amphibious, Mimicry (Green Hag), Illusory Appearance."
-            ]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Amphibious", "Mimicry (Green Hag)"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Illusory Appearance",
-              "Invisible Passage · invisible",
-              "Claws · melee · +6 to hit · 2d8 + 4 slashing (hit)"
-            ]
-          },
-          {
-            "title": "Spellcasting mechanics",
-            "lines": ["Innate Spellcasting"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Amphibious", "Mimicry (Green Hag) · DC 14 · Insight"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Illusory Appearance · DC 20 · Investigation",
-              "Invisible Passage · Invisible · Concentration",
-              "Claws · Melee attack · +6 to hit · 2d8 + 4 slashing damage"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · DC 12 · Dancing lights · Minor illusion · Vicious mockery",
-              "At will · dancing lights, minor illusion, vicious mockery"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventure with Muk, p. 31 · https://5e.tools/bestiary.html#dankwood%20hag_awm",
-              "Dancing lights (spell) · https://5e.tools/spells.html#dancing%20lights_phb",
-              "Minor illusion (spell) · https://5e.tools/spells.html#minor%20illusion_phb",
-              "Vicious mockery (spell) · https://5e.tools/spells.html#vicious%20mockery_phb",
-              "Insight (skill) · https://5e.tools/skills.html#insight_phb",
-              "Investigation (skill) · https://5e.tools/skills.html#investigation_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dankwood%20hag_awm"
+        }
       }
     ],
     "groups": ["Fey"]
@@ -57036,83 +56821,17 @@
       {
         "id": "printing-8276164eba8d12def0f1e23c",
         "label": "Quests from the Infinite Staircase",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 22",
-              "Hit dice · 5d6 + 5",
-              "Challenge · 1",
-              "Size · Small",
-              "Type · Aberration",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 7",
-              "Strength · 9",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 5",
-              "Charisma · 12",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#derro%20apprentice_qftis",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "derro_apprentice"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small aberration with challenge rating 1. Named abilities include Magic Resistance, Sunlight Sensitivity, Chaos Blast."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Stealth +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Dwarvish, Undercommon"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance", "Sunlight Sensitivity"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Chaos Blast · Melee or ranged attack · +3 to hit · 3d6 · d4 · reach 5 ft. · range 60 ft.",
-              "Force Burst (Recharge 4–6) · DC 11 Strength save · 2d6 force damage · within 10 feet · Prone"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Charisma · DC 11 · Message · Prestidigitation · Charm Person",
-              "At will · Message, Prestidigitation",
-              "1/day · Charm Person"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Derro"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Quests from the Infinite Staircase, p. 196 · https://5e.tools/bestiary.html#derro%20apprentice_qftis",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Message (spell) · https://5e.tools/spells.html#message_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Charm Person (spell) · https://5e.tools/spells.html#charm%20person_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "quests_from_the_infinite_staircase"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#derro%20apprentice_qftis"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -59525,130 +59244,17 @@
       {
         "id": "printing-4909a0ac098d84a5e5fc9191",
         "label": "Chains of Asmodeus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 412",
-              "Hit dice · 33d10 + 231",
-              "Challenge · 27",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 24",
-              "Strength · 28",
-              "Dexterity · 17",
-              "Constitution · 25",
-              "Intelligence · 25",
-              "Wisdom · 22",
-              "Charisma · 24",
-              "Creature tags · devil",
-              "Alignment · lawful evil",
-              "Lair profile · Dispater"
-            ]
+        "source": "https://5e.tools/bestiary.html#dispater_coa",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dispater"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large fiend with challenge rating 27. Named abilities include Devil's Sight, Fear Aura, Fiendish Regeneration."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +17",
-              "Dex +11",
-              "Con +15",
-              "Int +15",
-              "Strength +17, Dexterity +11, Constitution +15, Intelligence +15"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Wrought-Iron Tower · melee · +20 to hit · reach 10 ft. · 2d8 + 12 bludgeoning · 2d6 fire",
-              "Iron Column · ranged · +15 to hit · range 60 ft. · 2d8 + 12 bludgeoning · 2d6 fire"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Arcana +23, Insight +22, Intimidation +15, Perception +14, Persuasion +15, Stealth +11"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Celestial, Common, Draconic, Infernal, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "cold, bludgeoning, piercing, slashing from nonmagical attacks that aren't silvered"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["fire, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, frightened, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Devil's Sight",
-              "Fear Aura · DC 22 Wisdom save · 1 hour · within 120 feet · Frightened",
-              "Fiendish Regeneration · 20 hit points · 0 hit points",
-              "Legendary Resistance (3/Day)",
-              "Magic Resistance",
-              "Rust Metal"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Wrought-Iron Tower · Melee attack · +20 to hit · 2d8 + 12 bludgeoning damage · 2d6 fire damage · reach 10 ft.",
-              "Iron Column · Ranged attack · +15 to hit · 2d8 + 12 bludgeoning damage · 2d6 fire damage · range 60 ft.",
-              "Superheat Metal (Recharge 4–6) · DC 23 Dexterity save · 10d8 fire damage · within 90 feet",
-              "Nail Spray (2/Day) · DC 23 Dexterity save · 16d4 piercing damage · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Staff",
-              "Flesh to Iron (Costs 2 Actions) · Melee attack · +15 to hit · 6d10 + 7 force damage · DC 23 Constitution save · reach 5 ft. · 1 minute · Half speed",
-              "Call Underling (Costs 3 Actions) · Erinyes"
-            ]
-          },
-          {
-            "title": "Regional effects reference",
-            "lines": ["Din · DC 21 Constitution save · Within 6 miles", "Regional effects · 1d10"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Dispater's Lair"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Chains of Asmodeus, p. 222 · https://5e.tools/bestiary.html#dispater_coa",
-              "Wrought-iron tower (item) · https://5e.tools/items.html#wrought-iron%20tower_coa",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Erinyes (creature) · https://5e.tools/bestiary.html#erinyes_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "chains_of_asmodeus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dispater_coa"
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -61552,84 +61158,6 @@
       {
         "id": "printing-b9c62d11e2b01ab63cc4c038",
         "label": "Fizban's Treasury of Dragons",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 218",
-              "Hit dice · 19d12 + 95",
-              "Challenge · 11",
-              "Size · Huge",
-              "Type · Monstrosity",
-              "Speed · 30 ft., fly 30 ft., swim 30 ft.",
-              "Passive Perception · 19",
-              "XP · 7200",
-              "Str · 20",
-              "Dex · 12",
-              "Con · 20",
-              "Int · 6",
-              "Wis · 12",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A winged, many-tailed hydra made in an attempt to reproduce Tiamat’s power. Its five heads feed constantly and can pour their breath into a single cone."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +9"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge monstrosity, typically chaotic evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Understands Draconic but can't speak."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Multiple Heads. The dracohydra starts with five heads. While it has more than one, it has advantage on saving throws against being blinded, charmed, deafened, frightened, stunned or knocked unconscious. Whenever it takes 30 or more damage in one turn, one head dies. It dies if it loses all its heads. At the end of its turn, it grows two heads for each one that died since its last turn and regains 10 hit points per head grown. Radiant damage taken since its last turn prevents this regrowth.\nReactive Heads. For each head beyond the first, it has an extra reaction usable only for opportunity attacks.\nWakeful. At least one head stays awake while the dracohydra sleeps."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite attack per living head.\nBite. Melee weapon attack, +9 to hit, reach 10 ft., one target. A hit deals 10 (1d10 + 5) damage. Choose acid, cold, fire, lightning or poison.\nPrismatic Breath (Recharge 4–6). All heads exhale together in a 60-ft. cone. Choose acid, cold, fire, lightning or poison. Each creature in the cone makes a DC 17 Dexterity save, taking 33 (6d10) damage of that type on a failure or half as much on a success."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Fizban's Treasury of Dragons, p. 176."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Fizban's Treasury of Dragons, p. 176 · https://5e.tools/bestiary.html#dracohydra_ftd",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Deafened (condition) · https://5e.tools/conditionsdiseases.html#deafened_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Stunned (condition) · https://5e.tools/conditionsdiseases.html#stunned_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#dracohydra_ftd",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/192/1000/1000/637707682408394683.jpeg",
         "art": [
@@ -61637,7 +61165,17 @@
             "file": "/assets/library/worker-art/dracohydra-865f57fa1a4c2c9a.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dracohydra"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "fizban_s_treasury_of_dragons"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -72059,61 +71597,17 @@
       {
         "id": "printing-abd64dacc3930001d746821d",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 30",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Initiative · 1",
-              "Strength · 16",
-              "Dexterity · 13",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 11",
-              "Charisma · 10",
-              "Creature tags · dwarf",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#dwarf_awm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dwarf"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/4. Named abilities include Dwarven Resilience, Shortbow."
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Dwarven Resilience"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": ["Shortbow · melee · +3 to hit · 1d6 + 1 slashing (hit)"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Dwarven Resilience"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Shortbow · Melee attack · +3 to hit · 1d6 + 1 slashing damage"]
-          },
-          {
-            "title": "References",
-            "lines": ["Adventure with Muk, p. 32 · https://5e.tools/bestiary.html#dwarf_awm"]
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dwarf_awm"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -75792,100 +75286,6 @@
       {
         "id": "printing-bf7c3f476057a0679792de37",
         "label": "Monster Manual (2024)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 135",
-              "Hit dice · 18d8 + 54",
-              "Challenge · 8",
-              "Size · Small / Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 17",
-              "XP · 3900",
-              "Str · 18",
-              "Dex · 12",
-              "Con · 16",
-              "Int · 14",
-              "Wis · 18",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A cultist who can vary the element behind its attacks and move enemies from a distance."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +6", "Wis +7"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +5", "Perception +7", "Religion +5"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small or Medium humanoid, chaotic evil"]
-          },
-          {
-            "title": "Initiative",
-            "lines": ["+4 (14)."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Primordial."]
-          },
-          {
-            "title": "Gear",
-            "lines": ["Chain Mail."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three attacks, choosing Elemental Flail or Elemental Claw for each.\nElemental Flail. Melee attack, +7 to hit, reach 5 ft. A hit deals 25 (6d6 + 4) damage. The cultist chooses acid, cold, fire, lightning, or thunder for the damage type.\nElemental Claw. Ranged attack, +7 to hit, range 120 ft. A hit deals 22 (4d10) damage. The cultist chooses acid, cold, fire, lightning, or thunder for the damage type. On a hit against a Medium or smaller creature, the cultist can move it up to 10 ft. straight toward or away from the cultist."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "Cast one listed spell as an action using Wisdom (spell save DC 15).\nAt will. Elementalism, Mage Hand."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Elemental Absorption (1/day). When the cultist takes acid, cold, fire, lightning, or thunder damage, it gains Resistance to that instance of damage and gains 10 Temporary Hit Points."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Any."]
-          },
-          {
-            "title": "Treasure",
-            "lines": ["Individual, Relics."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Monster Manual (2024), p. 87."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2025), p. 87 · https://5e.tools/bestiary.html#elemental%20cultist_xmm",
-              "Elementalism (spell) · https://5e.tools/spells.html#elementalism_xphb",
-              "Mage Hand (spell) · https://5e.tools/spells.html#mage%20hand_xphb",
-              "Resistance (rule) · https://5e.tools/variantrules.html#resistance_xphb",
-              "Temporary Hit Points (rule) · https://5e.tools/variantrules.html#temporary%20hit%20points_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#elemental%20cultist_xmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/790/1000/1000/638741964016629602.jpeg",
         "art": [
@@ -75893,7 +75293,17 @@
             "file": "/assets/library/worker-art/elemental-cultist-3fd864447a3e6d22.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "elemental_cultist"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2024"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
