@@ -587,7 +587,9 @@ export default createScene({
           note: [
             [
               refs.npcs.light_13th_marshal,
-              ' names his price before he lifts a finger: he saves him, but the perfect memory must be disabled.',
+              ' names his price before he lifts a finger: he saves him, but the perfect memory must be disabled. Nothing ',
+              refs.pcs.auren,
+              ' already remembers is taken: he only loses the ability to record everything perfectly from now on.',
             ],
           ],
         },
@@ -627,7 +629,7 @@ export default createScene({
               refs.rules.wis,
               ' ',
               refs.rules.saving_throw,
-              '. On a success he disables the perfect memory himself: he reaches into his own core and chooses what goes and how, the way ',
+              '. On a success he disables the perfect memory himself: he reaches into his own core and switches off the perfect recording, the way ',
               refs.npcs.aeliana,
               ' once broke his runes. ',
               refs.npcs.light_13th_marshal,
@@ -655,7 +657,7 @@ export default createScene({
               refs.rules.saving_throw,
               ' to keep it out. ',
               refs.npcs.light_13th_marshal,
-              ' uses the moment to reach into his mind and bring in just enough chaos that the perfect memory starts to degrade, until it is of no use to ',
+              ' uses the moment to reach into his mind and bring in just enough chaos that from now on he no longer records everything perfectly, so that what he sees next is of no use to ',
               refs.npcs.the_father,
               ', nor to himself.',
             ],
@@ -669,7 +671,7 @@ export default createScene({
               ' has been accused of not telling the whole truth.',
             ],
             [
-              'Either way the memory goes. What the saves decide is who does it: ',
+              'Either way the perfect recording stops, and everything he already remembers stays. What the saves decide is who does it: ',
               refs.pcs.auren,
               ' choosing for himself is the first step toward becoming human by his own hand. The DC 15 is a proposal.',
             ],
