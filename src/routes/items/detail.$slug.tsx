@@ -7,25 +7,29 @@ import { EntityCorrectionSubmission } from '#/components/entity-correction-submi
 import { EntityDetail } from '#/components/entity-page'
 import { EntityReference } from '#/components/entity-reference'
 import { ForetoldList } from '#/components/foretold-list'
+import { ImageViewer } from '#/components/image-viewer'
 import { Grid, Stack } from '#/components/ui/layout'
 import { VESSEL_CLASS_LABELS } from '#/definitions/item'
 import { getEntity, refLink } from '#/lib/campaign'
 import { entityContextData } from '#/lib/entity-context-data'
 import { ItemIcon } from '#/lib/item-icons'
+import { formatItemPrice } from '#/lib/item-view'
 import { publicEntityPageHead } from '#/lib/public-page-metadata'
 
 export const Route = createFileRoute('/items/detail/$slug')({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const entity = getEntity('item', params.slug)
     if (!entity) throw notFound()
-    return entity
+    // Imported here so the library catalog it reads stays out of the route tree every page carries.
+    const { loadItemFacts } = await import('#/lib/item-view')
+    return { entity, facts: await loadItemFacts(entity.data) }
   },
   head: ({ params }) => publicEntityPageHead('item', params.slug),
   component: ItemPage,
 })
 
 function ItemPage() {
-  const entity = Route.useLoaderData()
+  const { entity, facts } = Route.useLoaderData()
 
   const item = entity.data
   const owner = item.currentOwner ? refLink(item.currentOwner) : undefined
@@ -37,10 +41,25 @@ function ItemPage() {
     <EntityDetail
       kind="item"
       title={item.name}
-      visual={{
-        variant: 'icon',
-        content: <ItemIcon icon={item.icon} className="size-10" />,
-      }}
+      visual={
+        item.avatar
+          ? {
+              variant: 'avatar',
+              content: (
+                <ImageViewer
+                  src={item.avatar}
+                  alt={item.name}
+                  title={item.name}
+                  eyebrow="Item artwork"
+                  accessibleLabel={`image of ${item.name}`}
+                />
+              ),
+            }
+          : {
+              variant: 'icon',
+              content: <ItemIcon icon={item.icon} className="size-10" />,
+            }
+      }
       dm={<DmFields kind="item" slug={entity.slug} />}
       correction={<EntityCorrectionSubmission entity={entity} />}
       context={
@@ -48,6 +67,8 @@ function ItemPage() {
       }
     >
       <Grid as="section" gap="lg" smTemplate={2}>
+        <Attribute label="Category" value={facts.category} />
+        {facts.price ? <Attribute label="Worth" value={formatItemPrice(facts.price)} /> : null}
         <Relationship label="Current owner" relationship={owner} />
         {controller ? <Relationship label="Controlled by" relationship={controller} /> : null}
         <Relationship label="Carried by" relationship={carrier} />

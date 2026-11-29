@@ -75,7 +75,6 @@ export default createArc({
           ' cannot watch the party go on simple adventures any longer. Do they hear the question inside the taunt?',
         ],
       ],
-      npcs: [refs.npcs.light_13th_marshal],
       scene: refs.scenes.hex_loses_patience,
     },
     {
@@ -87,6 +86,25 @@ export default createArc({
         ],
       ],
       scene: refs.scenes.questions_for_light,
+    },
+    {
+      name: 'A war for the 11th',
+      hook: [
+        [
+          refs.npcs.the_11th_marshal,
+          ' would come out of the end of the writing stronger than anyone. Does ',
+          refs.npcs.light_13th_marshal,
+          ' start a war between it and another marshal first?',
+        ],
+      ],
+      notes: [
+        ['One option for Light, not settled.'],
+        [
+          'Another way: the party finds a way for the people of ',
+          refs.locations.the_caves_of_steel,
+          ' to leave without breaking the three laws. Every one who leaves is a soldier the Marshal loses.',
+        ],
+      ],
     },
   ],
 })

@@ -8,15 +8,16 @@ import { collectReferences } from './campaign-read-model'
  */
 export const DM_FIELDS = {
   beast: ['stats', 'background'],
-  pc: ['secretMemberships', 'combat', 'background'],
+  pc: ['secretMemberships', 'companions', 'stats', 'background'],
   npc: ['motivations', 'secretMemberships', 'stats', 'background'],
-  location: ['background'],
+  location: ['shop', 'background'],
   event: ['background'],
   session: [],
   quest: ['background'],
   organization: ['background'],
   item: ['status', 'background'],
   effect: ['background'],
+  card: ['background'],
 } as const satisfies Record<EntityKind, readonly string[]>
 
 export type DmField<K extends EntityKind> = (typeof DM_FIELDS)[K][number]

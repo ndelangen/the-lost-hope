@@ -16,8 +16,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verify:
-    name: Verify
+  # A quick, separate check so main can require it: original artwork lives in R2, not git.
+  media-gate:
+    name: Original artwork
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -33,19 +34,27 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # The generator reuses derivatives whose source digest is unchanged, so a partial
-      # restore (restore-keys) still skips every image the change did not touch.
-      - name: Restore responsive images
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Original artwork is uploaded and out of git
+        run: bun run media:gate
+
+  verify:
+    name: Verify
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: |
-            public/assets/generated-images
-            node_modules/.cache/responsive-images.json
-          key: responsive-images-${{ hashFiles('assets/images/**', 'scripts/image-sources.ts', 'scripts/generate-responsive-images.ts') }}
-          restore-keys: responsive-images-
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
       # Same checks as `bun run verify`, split into steps so a failure is easy to spot.
-      # Responsive images are generated once (by typecheck) and reused by the steps after it.
       - name: Generated refs are current
         run: bun run generate:refs:check
 
@@ -164,7 +173,7 @@ jobs:
     needs: [verify, workflow-lint, codecov, dependency-audit]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment:
       name: production
       url: https://the-lost-hope.netlify.app
@@ -177,7 +186,7 @@ jobs:
         with:
           bun-version: 1.4.4
 
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26'
           package-manager-cache: false

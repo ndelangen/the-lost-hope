@@ -18,10 +18,7 @@ export const Route = createFileRoute('/events/replay/$slug')({
     return entity
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: loaderData ? `Replay · ${loaderData.data.name}` : 'Replay' },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: loaderData ? `Replay · ${loaderData.data.name}` : 'Replay' }],
   }),
   component: ReplayPage,
 })

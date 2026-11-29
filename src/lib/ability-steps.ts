@@ -1,5 +1,7 @@
-import type { Ability, AbilityTextToken, Attack, Save, StatBlock } from '#/definitions/stat-block'
+import type { Ability, AbilityTextToken, Attack, Save } from '#/definitions/stat-block'
 
+import { SQUARES_WIDE, type AreaSize } from './area-grid'
+import { abilityTextSegments, plainAbilityText, type DerivedStatBlock } from './dm-ability-text'
 import { ruleOf, ruleRef, rules, type RuleKey } from './rules'
 import {
   damageLabel,
@@ -7,7 +9,10 @@ import {
   deriveSaveDamage,
   modifier,
   plainStatParts,
-  proficiencyBonus,
+  allAbilities,
+  isCreature,
+  proficiencyOf,
+  type AnyStatBlock,
   signed,
   type StatPart,
 } from './stat-block'
@@ -37,13 +42,40 @@ type AbilitySource = 'action' | 'bonus action' | 'reaction' | 'trait' | 'legenda
 
 const text = (value: string): StepPart => ({ kind: 'text', text: value })
 const value = (shown: string): StepPart => ({ kind: 'value', text: shown })
-const term = (key: RuleKey, label: string): StepPart => ({
+const term = (key: RuleKey, label: string, area?: AreaSize): StepPart => ({
   kind: 'term',
   rule: ruleRef(key),
   label,
+  ...(area ? { area } : {}),
 })
 
-function timingStep(source: AbilitySource, stats: StatBlock): DmStep {
+/** A PC's block is read by its own player, so its steps say "you" where a creature's say "it". */
+function isPc(stats: AnyStatBlock) {
+  return !isCreature(stats)
+}
+
+/** What using an ability costs the player: nothing to pick or roll yet, so no one is named. */
+function playerTimingStep(source: AbilitySource): DmStep {
+  switch (source) {
+    case 'bonus action':
+      return { parts: [text('Costs your '), term('bonus_action', 'Bonus Action'), text('.')] }
+    case 'reaction':
+      return {
+        parts: [
+          text('Costs your '),
+          term('reaction', 'Reaction'),
+          text(', when the trigger below happens.'),
+        ],
+      }
+    case 'trait':
+      return { parts: [text('Always on. No action needed.')] }
+    default:
+      return { parts: [text('Costs your action this turn.')] }
+  }
+}
+
+function timingStep(source: AbilitySource, stats: AnyStatBlock): DmStep {
+  if (isPc(stats)) return playerTimingStep(source)
   switch (source) {
     case 'action':
       return { who: 'dm', parts: [text('Uses its action on its turn.')] }
@@ -68,7 +100,7 @@ function timingStep(source: AbilitySource, stats: StatBlock): DmStep {
         who: 'dm',
         parts: [
           text('At the end of another creature’s turn, spend 1 of its '),
-          value(String(stats.legendary?.uses ?? 1)),
+          value(String((isCreature(stats) ? stats.legendary?.uses : undefined) ?? 1)),
           text(' '),
           term('legendary_action', 'legendary actions'),
           text('. They refill at the start of its own turn.'),
@@ -88,34 +120,50 @@ function timingStep(source: AbilitySource, stats: StatBlock): DmStep {
   }
 }
 
-function attackSteps(attack: Attack, stats: StatBlock): DmStep[] {
+function attackSteps(attack: Attack, stats: AnyStatBlock): DmStep[] {
   const derived = deriveAttack(attack, stats)
+  const you = isPc(stats)
   const target: DmStep =
-    attack.kind === 'melee'
+    attack.kind === 'melee' && attack.reach === 0
       ? {
           who: 'dm',
-          parts: [
-            text('Pick one target within '),
-            value(`${attack.reach} ft.`),
-            text(' (its '),
-            term('reach', 'reach'),
-            text(').'),
-          ],
+          parts: [text('Pick one target in '), text(you ? 'your' : 'its'), text(' space.')],
         }
-      : {
-          who: 'dm',
-          parts: [
-            text('Pick one target within '),
-            value(`${attack.range[0]} ft.`),
-            text(' (its '),
-            term('range', 'range'),
-            text('). Out to '),
-            value(`${attack.range[1]} ft.`),
-            text(' it can still shoot, with '),
-            term('disadvantage', 'disadvantage'),
-            text('.'),
-          ],
-        }
+      : attack.kind === 'melee'
+        ? {
+            who: 'dm',
+            parts: [
+              text('Pick one target within '),
+              value(`${attack.reach} ft.`),
+              text(you ? ' (your ' : ' (its '),
+              term('reach', 'reach'),
+              ...(attack.thrown
+                ? [
+                    text('), or throw it at one within '),
+                    value(`${attack.thrown[0]} ft.`),
+                    text(', out to '),
+                    value(`${attack.thrown[1]} ft.`),
+                    text(' with '),
+                    term('disadvantage', 'disadvantage'),
+                    text('.'),
+                  ]
+                : [text(').')]),
+            ],
+          }
+        : {
+            who: 'dm',
+            parts: [
+              text('Pick one target within '),
+              value(`${attack.range[0]} ft.`),
+              text(you ? ' (your ' : ' (its '),
+              term('range', 'range'),
+              text('). Out to '),
+              value(`${attack.range[1]} ft.`),
+              text(you ? ' you can still shoot, with ' : ' it can still shoot, with '),
+              term('disadvantage', 'disadvantage'),
+              text('.'),
+            ],
+          }
   return [
     target,
     {
@@ -127,7 +175,7 @@ function attackSteps(attack: Attack, stats: StatBlock): DmStep[] {
         value(`d20 ${signed(derived.bonus).replace(/^([+−])/, '$1 ')}`),
         text('. If the total equals or beats the target’s '),
         term('armor_class', 'AC'),
-        text(', it hits.'),
+        text(you ? ', you hit.' : ', it hits.'),
       ],
     },
     {
@@ -136,6 +184,14 @@ function attackSteps(attack: Attack, stats: StatBlock): DmStep[] {
         ...derived.damage.flatMap((damage, index): StepPart[] =>
           index === 0 ? [damage] : [text(' plus '), damage],
         ),
+        ...(derived.twoHanded
+          ? [
+              text(you ? ', or with two hands ' : ', or wielded with two hands '),
+              ...derived.twoHanded.flatMap((damage, index): StepPart[] =>
+                index === 0 ? [damage] : [text(' plus '), damage],
+              ),
+            ]
+          : []),
         text('.'),
       ],
     },
@@ -151,7 +207,7 @@ function attackSteps(attack: Attack, stats: StatBlock): DmStep[] {
 
 const COUNT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six']
 
-function targetParts(save: Save): DmStep {
+function targetParts(save: Save, you: boolean, creature: number): DmStep {
   const { target } = save
   if ('creatures' in target) {
     const count = COUNT[target.creatures] ?? String(target.creatures)
@@ -169,18 +225,27 @@ function targetParts(save: Save): DmStep {
   const { shape, size, width } = target.area
   const where = target.range
     ? [text(' anywhere within '), value(`${target.range} ft.`)]
-    : [text(' starting from it')]
+    : [text(you ? ' starting from you' : ' starting from it')]
   const chosen = target.chosen
-    ? [text(' It picks which creatures in it are affected; the rest are safe.')]
+    ? [
+        text(
+          ` ${you ? 'You pick' : 'It picks'} which creatures in it are affected; the rest are safe.`,
+        ),
+      ]
     : []
-  const name = (label: string) => term(shape.key as RuleKey, label)
+  const name = (label: string) =>
+    term(shape.key as RuleKey, label, {
+      size,
+      ...(width ? { width } : {}),
+      ...(shape.key === 'emanation' ? { creature } : {}),
+    })
   switch (shape.key) {
     case 'emanation':
       return {
         parts: [
           text('Everything within '),
           value(`${size} ft.`),
-          text(' of it is caught (an '),
+          text(you ? ' of you is caught (an ' : ' of it is caught (an '),
           name('emanation'),
           text(').'),
           ...chosen,
@@ -226,12 +291,12 @@ function targetParts(save: Save): DmStep {
   }
 }
 
-function targetStep(save: Save): DmStep {
-  return { who: 'dm', ...targetParts(save) }
+function targetStep(save: Save, stats: AnyStatBlock): DmStep {
+  return { who: 'dm', ...targetParts(save, isPc(stats), SQUARES_WIDE[stats.size]) }
 }
 
-function saveSteps(save: Save, stats: StatBlock): DmStep[] {
-  const dc = 8 + proficiencyBonus(stats.cr) + modifier(stats.scores[save.dc])
+function saveSteps(save: Save, stats: AnyStatBlock): DmStep[] {
+  const dc = save.printedDc ?? 8 + proficiencyOf(stats) + modifier(stats.scores[save.dc])
   const ability = rules[save.ability].name
   const who =
     'creatures' in save.target && save.target.creatures === 1
@@ -265,7 +330,7 @@ function saveSteps(save: Save, stats: StatBlock): DmStep[] {
   ]
   const half = damage.map((part) => Math.floor(part.amount / 2))
   return [
-    targetStep(save),
+    targetStep(save, stats),
     {
       who: 'target',
       parts: [
@@ -337,7 +402,7 @@ function textSteps(ability: Ability, attackKeys: ReadonlySet<string>): DmStep[] 
   })
 }
 
-function usesStep(ability: Ability): DmStep | undefined {
+function usesStep(ability: Ability, you: boolean): DmStep | undefined {
   const dice = ability.recharge ? /^Recharge (\d)(?:[–-](\d))?$/.exec(ability.recharge) : null
   if (dice) {
     const range = dice[2] ? `${dice[1]}–${dice[2]}` : dice[1]!
@@ -351,6 +416,7 @@ function usesStep(ability: Ability): DmStep | undefined {
       ],
     }
   }
+  if (you) return undefined
   if (ability.uses === undefined) return undefined
   const times = ability.uses === 1 ? 'once' : `${ability.uses} times`
   const rest = ability.recharge?.toLowerCase()
@@ -368,13 +434,18 @@ function usesStep(ability: Ability): DmStep | undefined {
 }
 
 /** Plain steps for one ability of a stat block. */
-export function abilitySteps(ability: Ability, stats: StatBlock, source: AbilitySource): DmStep[] {
+export function abilitySteps(
+  ability: Ability,
+  stats: AnyStatBlock,
+  source: AbilitySource,
+): DmStep[] {
   const attackKeys = new Set(
-    [...stats.abilities, ...(stats.legendary?.actions ?? [])]
+    [...stats.abilities, ...(isCreature(stats) ? (stats.legendary?.actions ?? []) : [])]
       .filter((candidate) => candidate.attack)
       .map((candidate) => candidate.key),
   )
-  const uses = usesStep(ability)
+  // A player's sheet counts uses beside the ability and says which rest brings them back.
+  const uses = usesStep(ability, isPc(stats))
   const steps = [
     timingStep(source, stats),
     ...(ability.attack ? attackSteps(ability.attack, stats) : []),
@@ -402,27 +473,38 @@ function tidy(step: DmStep): DmStep {
 }
 
 /** Every ability's source, so steps know when each one can be used. */
-export function abilitySources(stats: StatBlock): ReadonlyMap<string, AbilitySource> {
+export function abilitySources(stats: AnyStatBlock): ReadonlyMap<string, AbilitySource> {
   return new Map<string, AbilitySource>([
     ...stats.abilities.map((ability) => [ability.key, ability.timing] as const),
-    ...(stats.legendary?.actions ?? []).map((ability) => [ability.key, 'legendary'] as const),
-    ...(stats.lairActions ?? []).map((ability) => [ability.key, 'lair'] as const),
+    ...(isCreature(stats) ? (stats.legendary?.actions ?? []) : []).map(
+      (ability) => [ability.key, 'legendary'] as const,
+    ),
+    ...(isCreature(stats) ? (stats.lairActions ?? []) : []).map(
+      (ability) => [ability.key, 'lair'] as const,
+    ),
   ])
 }
 
 /** The steps as one line of plain text, for tooltips and tests. */
-export function plainSteps(steps: readonly DmStep[]) {
+export function plainSteps(steps: readonly DmStep[], block?: DerivedStatBlock) {
   return steps.map((step) =>
     step.parts
       .map((part) => {
+        // With the creature's numbers, tokens read as the tracker shows them, effects included.
+        if (part.kind === 'tokens' && block)
+          return plainAbilityText(abilityTextSegments(part.tokens, block))
         if (part.kind === 'tokens')
           return part.tokens
             .map((token) =>
               typeof token === 'string'
                 ? token
-                : 'ref' in token
-                  ? ruleOf(token).name.toLowerCase()
-                  : '…',
+                : 'effect' in token
+                  ? token.effect
+                  : 'ref' in token
+                    ? token.ref === 'spell'
+                      ? token.key.replaceAll('_', ' ')
+                      : ruleOf(token).name.toLowerCase()
+                    : '…',
             )
             .join('')
         if (part.kind === 'damage')
@@ -434,14 +516,12 @@ export function plainSteps(steps: readonly DmStep[]) {
 }
 
 /** Steps for every ability in a stat block, keyed by ability key. */
-export function stepsByAbility(stats: StatBlock): Readonly<Record<string, readonly DmStep[]>> {
+export function stepsByAbility(stats: AnyStatBlock): Readonly<Record<string, readonly DmStep[]>> {
   const sources = abilitySources(stats)
   return Object.fromEntries(
-    [...stats.abilities, ...(stats.legendary?.actions ?? []), ...(stats.lairActions ?? [])].map(
-      (ability) => [
-        ability.key,
-        abilitySteps(ability, stats, sources.get(ability.key) ?? 'action'),
-      ],
-    ),
+    allAbilities(stats).map((ability) => [
+      ability.key,
+      abilitySteps(ability, stats, sources.get(ability.key) ?? 'action'),
+    ]),
   )
 }

@@ -5,9 +5,11 @@ import viteReact from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import type { Connect, Plugin } from 'vite'
 
-import { devIconModulesPlugin } from './scripts/dev-icon-modules.ts'
+import { devRecordsPlugin } from './scripts/dev-records.ts'
 import { dmAuthoringPlugin } from './scripts/dm-authoring.ts'
 import { generateRefs, REFERENCE_SOURCE_PATHS } from './scripts/generate-refs.ts'
+import { iconModulesPlugin } from './scripts/icon-modules.ts'
+import { libraryCatalogPlugin } from './scripts/library-catalog.ts'
 import { readPublicPagePaths } from './scripts/public-page-paths.ts'
 import { HANDOUT_PATHS } from './src/lib/handouts.ts'
 import { SITE_ORIGIN } from './src/lib/site-origin.ts'
@@ -21,11 +23,11 @@ function generatedRefsPlugin(): Plugin {
       for (const sourcePath of sourcePaths) this.addWatchFile(sourcePath)
       await generateRefs()
     },
-    async handleHotUpdate({ file, server }) {
+    async handleHotUpdate({ file }) {
       if (!sourcePaths.has(file)) return
 
-      const changed = await generateRefs()
-      if (changed) server.ws.send({ type: 'full-reload' })
+      // The regenerated refs reach the page as an ordinary hot update.
+      await generateRefs()
     },
   }
 }
@@ -73,6 +75,30 @@ const config = defineConfig(({ mode }) => {
     ''
 
   return {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: (id) => {
+                  if (id === '\0virtual:library-index') return 'published-library-index'
+                  const typeIndex = '\0virtual:library-type/'
+                  if (id.startsWith(typeIndex))
+                    return `published-library-index-${id.slice(typeIndex.length)}`
+                  if (id === '\0virtual:library-search') return 'published-library-search'
+                  const detail = '\0virtual:library-detail/'
+                  return id.startsWith(detail)
+                    ? `published-library-detail-${id.slice(detail.length)}`
+                    : null
+                },
+                includeDependenciesRecursively: false,
+              },
+            ],
+          },
+        },
+      },
+    },
     define: {
       CORRECTIONS_ACCESS_CODE_DIGEST: JSON.stringify(accessCodeHash),
     },
@@ -90,10 +116,16 @@ const config = defineConfig(({ mode }) => {
     preview: {
       host: '127.0.0.1',
     },
+    server: {
+      // Builds, drafts and screenshots land in these; a page reload for each would disturb the app.
+      watch: { ignored: ['**/output/**', '**/dist/**', '**/.netlify/**'] },
+    },
     plugins: [
       generatedRefsPlugin(),
+      libraryCatalogPlugin(),
       dmAuthoringPlugin(),
-      devIconModulesPlugin(),
+      devRecordsPlugin(),
+      iconModulesPlugin(),
       tanstackStart({
         pages: [
           ...publicPagePaths.map((path) => ({ path })),

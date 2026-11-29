@@ -89,6 +89,51 @@ describe('condition durations', () => {
     expect(after.values[w1]?.conditions).toHaveLength(1)
   })
 
+  it('ends a duration tied to a skipped combatant’s turn when that turn passes', () => {
+    const encounter = addCondition(
+      fight(),
+      w1,
+      'frightened',
+      { kind: 'start-of-turn', of: w2 },
+      'c1',
+    )
+    const skipped = advanceTurn(encounter, { isOut: (id) => id === w2 })
+    expect(skipped.encounter.active).toBe(m)
+    expect(skipped.encounter.values[w1]?.conditions).toEqual([])
+    expect(skipped.notes).toContainEqual({
+      kind: 'expired',
+      combatant: w1,
+      condition: 'frightened',
+    })
+  })
+
+  it('asks no repeat save of a combatant that is out of the fight', () => {
+    const encounter = addCondition(
+      fight(),
+      w2,
+      'restrained',
+      { kind: 'save-ends', dc: 12, ability: 'str' },
+      'c1',
+    )
+    const { encounter: after, notes } = advanceTurn(encounter, { isOut: (id) => id === w2 })
+    expect(after.active).toBe(m)
+    expect(notes.filter((note) => note.kind === 'save-to-end')).toEqual([])
+    expect(next(encounter).notes).toEqual([]) // wolf 2's own turn starts; its save comes at the end
+  })
+
+  it('ends a save-ends condition at its time limit even when the saves keep failing', () => {
+    let encounter = addCondition(
+      fight(),
+      m,
+      'poisoned',
+      { kind: 'save-ends', dc: 12, ability: 'con', limit: { rounds: 1, of: w1 } },
+      'c1',
+    )
+    for (let step = 0; step < 2; step += 1) encounter = next(encounter).encounter
+    expect(encounter.values[m]?.conditions).toHaveLength(1)
+    expect(next(encounter).encounter.values[m]?.conditions).toEqual([]) // round 2, wolf 1
+  })
+
   it('keeps conditions until removed, and replaces a repeated condition', () => {
     let encounter = addCondition(fight(), w1, 'grappled', { kind: 'until-removed' }, 'a')
     encounter = addCondition(encounter, w1, 'grappled', { kind: 'end-of-turn', of: w2 }, 'b')
@@ -132,6 +177,7 @@ describe('concentration', () => {
   it('sets the save DC to 10 or half the damage', () => {
     expect(concentrationDc(7)).toBe(10)
     expect(concentrationDc(30)).toBe(15)
+    expect(concentrationDc(999)).toBe(30)
   })
 
   it('marks and clears concentration', () => {
