@@ -4615,6 +4615,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   dr_cassee_dannell: {
     keys_from_the_golden_vault: [],
   },
+  dr_everett_freed_reanimator: {
+    monsters_of_drakkenheim: [],
+  },
   dracolich: {
     monster_manual_2024: [],
   },
@@ -5566,6 +5569,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   essence_of_mist: {
     flee_mortals: ['where_evil_lives'],
+  },
+  essence_of_storms: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   essence_of_tides: {
     flee_mortals: ['where_evil_lives'],
@@ -9638,6 +9645,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   kingfissure_worm: {
     flee_mortals: ['where_evil_lives'],
   },
+  kingkiller_hydra: {
+    monsters_of_drakkenheim: [],
+  },
   kingsport: {
     icewind_dale_rime_of_the_frostmaiden: [],
   },
@@ -9800,6 +9810,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   kongamato: {
     tome_of_beasts: [],
+  },
+  koptourok: {
+    flee_mortals: [],
+    where_evil_lives: [],
   },
   korex: {
     stranger_things_welcome_to_the_hellfire_club: [],
@@ -10482,6 +10496,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lucretia_mathias: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   ludmilla_vilisevic: {
     curse_of_strahd: [],
@@ -10639,6 +10654,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   magma_octopus: {
     tome_of_beasts_2: [],
+  },
+  magma_troll: {
+    monsters_of_drakkenheim: [],
   },
   magmin: {
     srd_5_1: [
@@ -11623,6 +11641,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   nat: {
     waterdeep_dragon_heist: [],
+  },
+  nathaniel_flint_pilgrimage_leader: {
+    monsters_of_drakkenheim: [],
   },
   navid: {
     journeys_through_the_radiant_citadel: [],
@@ -14016,6 +14037,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   sanbalet: {
     ghosts_of_saltmarsh: [],
   },
+  sanctified_monk: {
+    monsters_of_drakkenheim: [],
+  },
+  sanctified_soul: {
+    monsters_of_drakkenheim: [],
+  },
   sand_hag: {
     tome_of_beasts: [],
   },
@@ -14371,7 +14398,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: [],
   },
   shade: {
+    flee_mortals: [],
     plane_shift_zendikar: [],
+    where_evil_lives: [],
   },
   shadow: {
     monster_manual_2014: [],
@@ -14535,6 +14564,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   shambling_mound_totem_elemental: {
     plane_shift_ixalan: [],
+  },
+  shambling_pile: {
+    flee_mortals: [],
   },
   shantak: {
     creature_codex: [],
@@ -16904,6 +16936,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   unspeakable_horror: {
     ravenloft_the_horrors_within: [],
+    van_richten_s_guide_to_ravenloft: [],
   },
   uraeus: {
     tome_of_beasts: [],

@@ -12220,15 +12220,18 @@
       {
         "id": "printing-53245229a2493bed8f4ec6e6",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 4", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525104-sanctified-monk",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/703/1000/1000/638844714222197902.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/703/1000/1000/638844714222197902.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sanctified_monk"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -12243,15 +12246,18 @@
       {
         "id": "printing-0a682db48cc24867d4536585",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 6", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525105-sanctified-soul",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/705/1000/1000/638844714224849959.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/705/1000/1000/638844714224849959.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sanctified_soul"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -17021,61 +17027,18 @@
       {
         "id": "printing-e453ecbbdcba6c8692299c13",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Undead",
-              "Speed · 0 ft., fly 50 ft. (hover)",
-              "XP · 40",
-              "Str · 1",
-              "Dex · 13",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 14"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead (Incorporeal), typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Immune to necrotic and poison damage and to Charmed, Dazed, Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, and Unconscious. Darkvision 60 ft., passive Perception 10. Speaks the languages it knew in life."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Incorporeal Movement. It treats creatures and objects it passes through as difficult terrain. Ending its turn inside an object destroys it.\nTerrifying. An enemy that starts its turn within 5 ft. of at least three shades makes a Wisdom save with DC 10 plus the number of shades within 5 ft. Failure leaves it Frightened of them until the start of its next turn. Success gives it 24 hours of immunity to Terrifying from every shade."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Life Drain (group attack). Melee spell attack, +4 to hit, 5-ft. reach, one creature. Hit 1 necrotic damage."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485995-shade",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/607/1000/1000/638512254234976678.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/607/1000/1000/638512254234976678.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shade"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-8a503dd3b5a9c54aa90eb1b9",
@@ -17095,72 +17058,18 @@
       {
         "id": "printing-704f26320d452edf831fd856",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 8",
-              "Challenge · 1",
-              "Type · Undead",
-              "Speed · 0 ft., fly 50 ft. (hover)",
-              "XP · 40",
-              "Str · 1",
-              "Dex · 13",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 14"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead (Incorporeal), typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Immune to necrotic and poison damage and to Charmed, Dazed, Exhaustion, Grappled, Paralyzed, Petrified, Poisoned, Prone, Restrained, and Unconscious. Darkvision 60 ft., passive Perception 10. Speaks the languages it knew in life."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Incorporeal Movement. It treats creatures and objects it passes through as difficult terrain. Ending its turn inside an object destroys it.\nTerrifying. An enemy that starts its turn within 5 ft. of at least three shades makes a Wisdom save with DC 10 plus the number of shades within 5 ft. Failure leaves it Frightened of them until the start of its next turn. Success gives it 24 hours of immunity to Terrifying from every shade."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Life Drain (group attack). Melee spell attack, +4 to hit, 5-ft. reach, one creature. Hit 1 necrotic damage."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Shifting Library, p. 91. Shadowkeep, p. 220."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Each floor of the Shifting Library bookstacks (K3) has five shades that work with a specter and a wraith. In Shadowkeep, ten shades witness the occult ritual (V6). If the ritual is still active when the last shade falls, it summons a devil magistrate."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485995-shade",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/607/1000/1000/638512254234976678.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/607/1000/1000/638512254234976678.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shade"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       },
       {
         "id": "printing-b979c7095e4e72e6c896c2fb",
@@ -19916,82 +19825,23 @@
       {
         "id": "printing-0fea1935fe31d1d57864a673",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Plant",
-              "Speed · 20 ft.",
-              "XP · 225",
-              "Str · 16",
-              "Dex · 7",
-              "Con · 16",
-              "Int · 5",
-              "Wis · 10",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Swamps", "Marshes", "Rainforests"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A low heap of wet leaves, roots and grabbing fronds, smaller than a full-grown shambling mound."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Plant, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Poison damage immunity. Immune to Blinded, Charmed, Deafened, Flanked, Frightened, Poisoned and Prone. Blindsight 60 ft., blind beyond that range. Passive Perception 10. No languages."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. A motionless pile passes for an ordinary heap of vegetation.\nHungry Grab. An enemy starting its turn within 5 ft. of at least three piles makes a Dexterity save or is Grappled. While grappled this way, it is Restrained and takes poison damage at the start of each of its turns equal to the number of piles within 5 ft. of it. The save and escape DC are 10 plus that number. The grapple ends if fewer than three piles remain within 5 ft.\nMinion. Damage from an attack or failed saving throw drops the pile to 0 HP. It ignores other damage below 12 and dies if such an effect deals at least 12 damage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Vine Lash (Group Attack). Melee weapon attack +6, reach 5 ft., one target. Hit 4 piercing damage."
-            ]
-          },
-          {
-            "title": "Minion rules",
-            "lines": [
-              "Group attack. Two to five piles on the same turn can each spend an action to lash one target within reach of all of them. Make a single attack at +6 plus the number joining. A hit deals 4 piercing damage per pile. A solo pile attacks at +6. If all participants have advantage or disadvantage, so does the roll. Separate groups when cover or concealment differs. The target chooses one attacker for a response that can only affect one.\nGroup opportunity attack. If the target provokes from multiple piles at once, each can spend its reaction to join. Piles have no Hit Dice and cannot score critical hits.\nOverkill. After a weapon attack exceeds a pile’s 12 HP, each additional 12 points of damage or part of 12 can drop another eligible pile to 0 HP. For melee, each additional pile must be within the weapon’s reach. For ranged, it must be on the line from attacker through the original target and within the weapon’s short range. This rule does not apply to opportunity attacks."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Shambling Mound (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485997-shambling-mound-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4340229-shambling-pile",
         "art": [
           {
             "file": "/assets/library/worker-art/shambling-pile-2d912c8855bd35cb.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shambling_pile"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Plant"],
@@ -52801,92 +52651,17 @@
       {
         "id": "printing-cdfe6f0cb147a733ea763ddd",
         "label": "Van Richten’s Guide to Ravenloft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 95",
-              "Hit dice · 10d10 + 40",
-              "Challenge · 8",
-              "Size · Huge",
-              "Type · Monstrosity",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 15",
-              "Strength · 21",
-              "Dexterity · 13",
-              "Constitution · 19",
-              "Intelligence · 3",
-              "Wisdom · 14",
-              "Charisma · 17"
-            ]
+        "source": "https://5e.tools/bestiary.html#unspeakable%20horror_vrgr",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "unspeakable_horror"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge monstrosity with challenge rating 8. Named abilities include Formed by the Mists, Amorphous (Malleable Mass Only), Bile Body (Oozing Organs Only)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +7", "Wis +5", "Constitution +7, Wisdom +5"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["17"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Limbs · melee · +8 to hit · reach 5 ft. · 3d10 + 5 bludgeoning"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Formed by the Mists",
-              "Amorphous (Malleable Mass Only)",
-              "Bile Body (Oozing Organs Only) · 1d10 acid damage",
-              "Relentless Stride (Loathsome Limbs Only) · DC 16 Strength save · Prone"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Limbs · Melee attack · +8 to hit · 3d10 + 5 bludgeoning damage · reach 5 ft.",
-              "Hex Blast (Recharge 5–6) · DC 15 Constitution save · 7d12 necrotic damage · 30-foot cone · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Customizing a Horror", "Mist Horrors"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Van Richten's Guide to Ravenloft, p. 250 · https://5e.tools/bestiary.html#unspeakable%20horror_vrgr",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Petrified (condition) · https://5e.tools/conditionsdiseases.html#petrified_phb",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Deafened (condition) · https://5e.tools/conditionsdiseases.html#deafened_phb",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "van_richten_s_guide_to_ravenloft"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#unspeakable%20horror_vrgr"
+        }
       }
     ],
     "groups": ["Monstrosity"],

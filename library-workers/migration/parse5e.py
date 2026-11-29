@@ -7,6 +7,11 @@ ANAME={'strength':'str','dexterity':'dex','constitution':'con','intelligence':'i
 SKILLS={'acrobatics':'dex','animal handling':'wis','arcana':'int','athletics':'str','deception':'cha','history':'int','insight':'wis','intimidation':'cha','investigation':'int','medicine':'wis','nature':'int','perception':'wis','performance':'cha','persuasion':'cha','religion':'int','sleight of hand':'dex','stealth':'dex','survival':'wis'}
 DAMAGE=['acid','bludgeoning','cold','fire','force','lightning','necrotic','piercing','poison','psychic','radiant','slashing','thunder']
 CONDS=['blinded','charmed','deafened','exhaustion','frightened','grappled','incapacitated','invisible','paralyzed','petrified','poisoned','prone','restrained','stunned','unconscious']
+# Conditions a third-party book adds, by the book's label: the word it prints, and the rules key.
+_MCDM={'dazed':'dazed_mcdm','flanked':'flanked_mcdm'}
+_DRAKKENHEIM={'contamination':'contamination','burning':'burning_drakkenheim','weakened':'weakened_drakkenheim'}
+BOOK_CONDITIONS={'Flee, Mortals!':_MCDM,'Where Evil Lives':_MCDM,'Flee, Mortals! public preview':_MCDM,
+  'Monsters of Drakkenheim':_DRAKKENHEIM,'Dungeons of Drakkenheim':_DRAKKENHEIM}
 SIZES=['tiny','small','medium','large','huge','gargantuan']
 FIVE_E={'2014 fifth edition','2024 fifth edition','2014 fifth edition compatible','2024 fifth edition compatible','Fifth edition compatible',None}
 def mod(s): return (s-10)//2
@@ -40,7 +45,7 @@ def ability_for(bonus,scores,prof,cands=('str','dex')):
 def split_abilities(lines):
   # Join, then split on "Name. " headings (Capitalized words followed by optional parenthetical then '.')
   text=' '.join(x.strip() for l in lines for x in l.split('\n') if x.strip())
-  parts=re.split(r'(?:(?<=^)|(?<=\. )|(?<=\.\) ))((?:[A-Z][\w’\'-]*)(?: (?:[A-Z][\w’\'-]*|of|the|and|to|in|a|from|with|\d+))*(?: \([^)]*\))?)\. ',text)
+  parts=re.split(r'(?:(?<=^)|(?<=\. )|(?<=\.\) ))((?:[A-Z][\w’\'-]*)(?: (?:[A-Z][\w’\'-]*|of|the|and|to|in|a|from|with|by|\d+))*(?: \([^)]*\))?)\. ',text)
   res=[]; i=1
   pre=parts[0].strip()
   while i<len(parts):
@@ -530,6 +535,9 @@ def convert(r,p):
     +[t+' '+'; '.join(sec(p,t) or []) for t in ['Damage resistances','Damage immunities','Condition immunities','Damage vulnerabilities'] if sec(p,t)])
   for m in re.finditer('('+KW+r')\s*:?\s*(.*?)(?=\s'+KW+r'|\sSenses|\sLanguages|\. |\.$|;\s*(?:Senses|Languages)|$)',defense_text,re.I):
     head=m.group(1).lower(); body=m.group(2).lower()
+    book_conds=BOOK_CONDITIONS.get(p.get('label'),{})
+    # MCDM calls nonmagical attacks "mundane".
+    if book_conds: body=re.sub(r'\bmundane (attacks|weapons)\b',r'nonmagical \1',body)
     qm=re.search(r"(?:from )?nonmagical (?:attacks|weapons)(?: that aren['’]?t (silvered|adamantine)(?: weapons)?)?",body)
     if qm and ('resist' in head or 'immun' in head):
       # "bludgeoning, piercing, and slashing from nonmagical attacks (that aren't silvered)"
@@ -544,8 +552,8 @@ def convert(r,p):
     if 'nonmagical' in body or 'silvered' in body or 'adamantine' in body or 'magic' in body:
       issues.append('qualified damage defense needs a rule'); continue
     dmg=[d for d in DAMAGE if re.search(r'\b'+d+r'\b',body)]
-    cond=[c for c in CONDS if re.search(r'\b'+c+r'\b',body)]
-    leftover=re.sub(r'\b('+'|'.join(DAMAGE+CONDS)+r'|and|or|damage|the|condition|conditions)\b|[,;.]','',body).strip()
+    cond=[c for c in CONDS if re.search(r'\b'+c+r'\b',body)]+[k for w,k in book_conds.items() if re.search(r'\b'+w+r'\b',body)]
+    leftover=re.sub(r'\b('+'|'.join(DAMAGE+CONDS+list(book_conds))+r'|and|or|damage|the|condition|conditions)\b|[,;.]','',body).strip()
     if leftover: issues.append(f'defense words not understood: {leftover[:40]}')
     if 'vulnerab' in head: field='damageVulnerabilities'
     elif 'resist' in head:
@@ -553,7 +561,7 @@ def convert(r,p):
       if cond: issues.append('condition resistance has no field'); cond=[]
     else: field='damageImmunities'
     if dmg: block[field]=sorted(set(block.get(field,[])+dmg),key=DAMAGE.index)
-    if cond and 'immun' in head: block['conditionImmunities']=sorted(set(block.get('conditionImmunities',[])+cond),key=CONDS.index)
+    if cond and 'immun' in head: block['conditionImmunities']=sorted(set(block.get('conditionImmunities',[])+cond),key=lambda c:(CONDS.index(c) if c in CONDS else len(CONDS),c))
   for word,field in [('resist','damageResistances'),('immun','damageImmunities'),('vulnerab','damageVulnerabilities')]:
     if re.search(word,defense_text,re.I) and field not in block and not (word=='immun' and ('conditionImmunities' in block or 'nonmagicalImmunities' in block)) and not (word=='resist' and 'nonmagicalResistances' in block) and not any('defense' in i for i in issues):
       issues.append(f'{word} mentioned but not captured')
