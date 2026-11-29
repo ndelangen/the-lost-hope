@@ -128,8 +128,15 @@ def stitch(workdir, out):
 
 
 def water(image):
+    """Sea and lakes only: blue-shadowed snow and thin rivers would otherwise count as water."""
     a = np.asarray(image.resize((600, 400))).astype(float)
-    return (a[..., 2] > a[..., 0] + 25) & (a[..., 2] >= a[..., 1] - 12)
+    raw = (a[..., 2] > a[..., 0] + 25) & (a[..., 2] >= a[..., 1] - 12)
+    opened = nd.binary_opening(raw, iterations=2)
+    labels, count = nd.label(opened)
+    if count == 0:
+        return opened
+    sizes = nd.sum(opened, labels, range(1, count + 1))
+    return np.isin(labels, np.where(sizes >= 40)[0] + 1)
 
 
 def overlay(slug, map_path, outdir):
