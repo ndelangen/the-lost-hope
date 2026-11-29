@@ -198,6 +198,15 @@ export default createScene({
               ' asks and never answers. He turns every question back, or lets it hang. He watches for anything that sounds too informed or too rehearsed.',
             ],
             [
+              'This walk is about ',
+              refs.npcs.light_13th_marshal,
+              ' starting to trust ',
+              refs.pcs.auren,
+              ', so he reveals extremely little. His answers wait for ',
+              refs.scenes.questions_for_light,
+              '.',
+            ],
+            [
               'Keep to the rhythm: a serious question, then a casual one, then a serious one, then a casual one. The casual ones keep him friendly and hard to read.',
             ],
             [
@@ -710,7 +719,11 @@ export default createScene({
               'He says this as the price of saving him, before he pulls him in. The wording is a draft: it gives the vibe and is not finished yet.',
             ],
             [
-              'His reason, which he does not give: a perfect memory could do the work of ',
+              'His reason, which he does not give on the walk: he answers it only if ',
+              refs.pcs.auren,
+              ' asks in ',
+              refs.scenes.questions_for_light,
+              '. A perfect memory could do the work of ',
               refs.pcs.jim,
               ' for ',
               refs.npcs.the_father,
