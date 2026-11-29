@@ -4,6 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'The Rustmoor job board',
   location: refs.locations.rustmoor_guildhall,
+  illustrations: ['/assets/scenes/the-rustmoor-job-board.png'],
   npcs: [refs.npcs.hex],
   setup: [
     [

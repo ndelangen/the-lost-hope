@@ -3204,6 +3204,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/two-crews-one-crystal.png',
   },
   {
+    id: 'scenes-the-rustmoor-job-board',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/the-rustmoor-job-board.png',
+    repositoryPath: 'assets/images/content/scenes/the-rustmoor-job-board.png',
+  },
+  {
     id: 'scenes-light-walks-auren-through-fajanet',
     role: 'illustration',
     logicalSource: '/assets/scenes/light-walks-auren-through-fajanet.png',
