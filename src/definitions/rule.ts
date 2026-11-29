@@ -18,6 +18,7 @@ export const RULE_CATEGORIES = {
   creatureType: 'Creature type',
   weaponProperty: 'Weapon property',
   weaponMastery: 'Weapon mastery',
+  publisherCondition: 'Condition from a third-party book',
 } as const
 
 export type RuleCategory = keyof typeof RULE_CATEGORIES

@@ -60,7 +60,10 @@ describe('rules glossary', () => {
     const problems = found.flatMap(({ path, key, expected }) => {
       const rule = (rules as Record<string, { category: RuleCategory }>)[key]
       if (!rule) return [`${path}: unknown term ${key}`]
-      if (expected && rule.category !== expected)
+      // A creature can be immune to a condition its own book adds.
+      const accepted =
+        expected === 'condition' ? ['condition', 'publisherCondition'] : expected ? [expected] : []
+      if (expected && !accepted.includes(rule.category))
         return [`${path}: ${key} is a ${rule.category}, expected a ${expected}`]
       return []
     })

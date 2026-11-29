@@ -120,6 +120,13 @@ import {
   topple,
   vex,
 } from './equipment.ts'
+import {
+  dazed_mcdm,
+  flanked_mcdm,
+  contamination,
+  burning_drakkenheim,
+  weakened_drakkenheim,
+} from './publisher-conditions.ts'
 import { death_saving_throw, long_rest, short_rest } from './rests.ts'
 import { blindsight, darkvision, tremorsense, truesight } from './senses.ts'
 import {
@@ -303,4 +310,9 @@ export default {
   slow,
   topple,
   vex,
+  dazed_mcdm,
+  flanked_mcdm,
+  contamination,
+  burning_drakkenheim,
+  weakened_drakkenheim,
 }
