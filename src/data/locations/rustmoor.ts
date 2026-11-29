@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Rustmoor',
+  publicMapLandmark: true,
   icon: 'gi/GiWreckingBall',
   illustration: '/assets/locations/rustmoor-illustration.png',
   type: 'settlement',

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Ethium',
+  publicMapLandmark: true,
   icon: 'fa/FaMap',
   type: 'continent',
   parent: refs.locations.world,

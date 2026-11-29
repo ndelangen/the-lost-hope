@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Southern Ocean',
+  publicMapLandmark: true,
   icon: 'lucide/WavesArrowDown',
   type: 'region',
   parent: refs.locations.world,

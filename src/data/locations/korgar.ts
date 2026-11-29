@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Korgar',
+  publicMapLandmark: true,
   icon: 'gi/GiBlacksmith',
   type: 'region',
   parent: refs.locations.korga,

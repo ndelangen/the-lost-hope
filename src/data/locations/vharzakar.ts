@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Vharzakar',
+  publicMapLandmark: true,
   icon: 'gi/GiCamel',
   type: 'region',
   parent: refs.locations.vharza,

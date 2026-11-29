@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Korga',
+  publicMapLandmark: true,
   icon: 'gi/GiBellows',
   type: 'continent',
   parent: refs.locations.world,
