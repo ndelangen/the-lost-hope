@@ -16,6 +16,7 @@
     "src/lib/sims/ride-the-lightning.json",
     "src/icon-catalog/upstream/*.json",
     "bun.lock",
-    "assets/images.lock.json"
+    "assets/images.lock.json",
+    "assets/images.derived.json"
   ]
 }

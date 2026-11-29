@@ -81,21 +81,23 @@ data changes.
 - Generate new art in the house style: `bun run art:style <style>` prints the guide and the
   reference pictures for each kind of art (portraits, maps, illustrations, items, library
   creatures). The styles and their references live in `src/data/dm/art-styles.ts`.
-- Original artwork lives in Cloudflare R2 (bucket `thelosthope-media-src`), not git. Place
-  approved art under `assets/images/` and register it in `scripts/image-sources.ts` as before; git
+- Original artwork and the resized JPEGs pages show both live in Cloudflare R2 (bucket
+  `thelosthope-media-src`, served at `https://lost-hope-media.dune.zone`), not git or the deploy.
+  Place approved art under `assets/images/` and register it in `scripts/image-sources.ts`; git
   ignores those rasters (only the small `assets/images/app/` icons stay committed).
-  `assets/images.lock.json` records each registered original by SHA-256 and is derived: never edit
-  it by hand. `bun run media:sync` fetches missing art, uploads new or edited art with the Mac's
-  `wrangler` login, and rewrites the lock; commit the lock it writes. `generate:images` (and so dev,
-  tests and builds) fetches missing originals automatically, from one store shared by every clone and worktree on the machine (`~/.cache/the-lost-hope/media-originals`),
-  and refuses to run while a file differs from the lock. A lock conflict is resolved by running
-  `media:sync`.
-- Without the Mac's `wrangler` login (cloud sessions), commit new originals with
+  `assets/images.lock.json` records each registered original by SHA-256, and
+  `assets/images.derived.json` lists each image's resized JPEGs. Both are derived: never edit them
+  by hand. `bun run media:sync` on the Mac uploads new or edited originals, resizes them, uploads
+  the resized copies and rewrites both lists; commit what it writes. It uses the bucket-scoped R2
+  key in the Mac's Keychain (service `thelosthope-r2`). `generate:images` (and so dev, tests and
+  builds) only points pages at R2 and needs no originals; an image not synced yet is resized
+  locally so dev still shows it. A lock conflict is resolved by running `media:sync`.
+- Without the Mac's R2 key (cloud sessions), commit new originals with
   `git add -f assets/images/...` and expect the `media:gate` check to fail. Before merge, the Mac
-  runs `bun run media:sync --adopt` on that branch, which uploads them, locks them and takes them
-  back out of git.
-- Do not commit responsive JPEG derivatives or generated app icons. The image pipeline recreates
-  those during development, tests, and builds. The entire `output/` directory is local and ignored,
+  runs `bun run media:sync --adopt` on that branch, which uploads and resizes them, lists them and
+  takes them back out of git.
+- Do not commit responsive JPEG derivatives or generated app icons. Derivatives live in R2; app
+  icons are recreated during development, tests, and builds. The entire `output/` directory is local and ignored,
   including drafts, prompts, and browser screenshots. Put useful generation context and review
   evidence in the pull request.
 
