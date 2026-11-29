@@ -16,19 +16,63 @@ export default createScene({
   ],
   beats: [
     {
-      title: 'The stake-out',
+      title: 'Clues on the site',
       lines: [
         {
           do: [
             [
-              'Scaffolding, crates and stacks of pipe. Tracks in the dust lead to a loose board in the fence.',
+              'Scaffolding, crates and stacks of pipe. The foreman shows them his tally board: chalk marks for what went missing, and when.',
             ],
           ],
         },
         {
           note: [
             [
-              'If they wait for dusk, three thieves slip in. In daylight, the tracks lead to their hut nearby.',
+              'A short trail of clues. Let any sensible idea find the next one; the checks are easy.',
+            ],
+            [
+              'The tally: only copper and rivets go, never the iron. Whoever it is knows what sells. And they come every third night: the last was two nights ago, so tonight is next.',
+            ],
+            [
+              'The fence: a loose board, and on its edge a faint silver glitter (Arcana or Medicine: Arcane Dust, rubbed off fingers).',
+            ],
+            [
+              'The tracks: three sets in the dust, one dragging a foot. They lead to a scrap dealer who buys copper by weight, no questions asked.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'The fence',
+      lines: [
+        {
+          do: [
+            [
+              'A grubby scrap stall with a scale and a locked tin. Fresh copper pipe lies on the pile, still with guild chalk marks on it.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'The dealer pays them in pinches of Dust, not coin. Pressed or bribed, he gives them up: three of them, living in a hut at the edge of the scrapyard, the one with the limp is their leader.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiHourglass',
+          when: [['They wait for tonight, as the tally says.']],
+          response: [['At dusk the three slip in through the loose board, sacks in hand.']],
+        },
+        {
+          icon: 'gi/GiWalk',
+          when: [['They go to the hut.']],
+          response: [
+            [
+              'A lean-to of scrap. Inside: sacks of copper, three bedrolls, and an empty Dust pouch licked clean. The thieves are there, or come back soon.',
             ],
           ],
         },
