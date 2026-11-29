@@ -305768,5 +305768,741 @@
         "credit": "OpenAI ImageGen"
       }
     ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-endless-courage",
+    "name": "Ashen Band of Endless Courage",
+    "summary": "Immunity to being charmed or frightened, plus +1 to Armor Class and saving throws.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_endless_courage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-endless-destruction",
+    "name": "Ashen Band of Endless Destruction",
+    "summary": "+3 to spell attacks and spell save DCs, spellcasting ability +2, and stronger spell damage.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_endless_destruction"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-endless-might",
+    "name": "Ashen Band of Endless Might",
+    "summary": "Strength 25, +1 to melee weapon damage, and damage dice of 1 count as 2.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_endless_might"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-endless-vengeance",
+    "name": "Ashen Band of Endless Vengeance",
+    "summary": "+2 ranged weapon damage, no long-range disadvantage, ignore three-quarters cover, double range, and 1s and 2s count as 3.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_endless_vengeance"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-endless-wisdom",
+    "name": "Ashen Band of Endless Wisdom",
+    "summary": "Better healing that spreads to a second creature, touch spells at 30 feet, and spellcasting ability +2.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_endless_wisdom"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-greater-courage",
+    "name": "Ashen Band of Greater Courage",
+    "summary": "Advantage on saves against being charmed or frightened, and +1 to Armor Class.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_greater_courage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-greater-destruction",
+    "name": "Ashen Band of Greater Destruction",
+    "summary": "+2 to spell attack rolls and spell save DCs.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_greater_destruction"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-greater-might",
+    "name": "Ashen Band of Greater Might",
+    "summary": "Strength 19 and +1 to melee weapon damage.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_greater_might"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-greater-vengeance",
+    "name": "Ashen Band of Greater Vengeance",
+    "summary": "+2 ranged weapon damage, ignore half cover, and no disadvantage at long range.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_greater_vengeance"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-greater-wisdom",
+    "name": "Ashen Band of Greater Wisdom",
+    "summary": "Healing dice of 1 count as 2, and your healing also restores half as much to a second creature nearby.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_greater_wisdom"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-unmatched-courage",
+    "name": "Ashen Band of Unmatched Courage",
+    "summary": "Advantage on saves against being charmed or frightened, and +1 to Armor Class and saving throws.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_unmatched_courage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-unmatched-destruction",
+    "name": "Ashen Band of Unmatched Destruction",
+    "summary": "+3 to spell attack rolls and spell save DCs, and spell damage dice of 1 count as 2.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_unmatched_destruction"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-unmatched-might",
+    "name": "Ashen Band of Unmatched Might",
+    "summary": "Strength 21, +1 to melee weapon damage, and damage dice of 1 count as 2.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_unmatched_might"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-unmatched-vengeance",
+    "name": "Ashen Band of Unmatched Vengeance",
+    "summary": "+2 ranged weapon damage, no long-range disadvantage, ignore three-quarters cover, and double range.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_unmatched_vengeance"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ashen-band-of-unmatched-wisdom",
+    "name": "Ashen Band of Unmatched Wisdom",
+    "summary": "Better healing that spreads to a second creature, and touch spells at 30 feet.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "world-of-warcraft-icecrown-citadel",
+        "publication": {
+          "ref": "publication",
+          "key": "world_of_warcraft_icecrown_citadel"
+        },
+        "label": "World of Warcraft: Icecrown Citadel",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ashen_band_of_unmatched_wisdom"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "world_of_warcraft_icecrown_citadel"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "chattering-staff-of-skulls",
+    "name": "Chattering Staff of Skulls",
+    "summary": "Cast chill touch, gain Intimidation advantage, and use a reaction to give an attack roll near you disadvantage.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "chattering_staff_of_skulls"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "flowering-blossom-rod",
+    "name": "Flowering Blossom Rod",
+    "summary": "The blossom rod's powers, plus cast insect plague (as bumblebees) once per dawn.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "flowering_blossom_rod"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "pulverizing-staff-of-skulls",
+    "name": "Pulverizing Staff of Skulls",
+    "summary": "The skull staff's powers, plus once per dawn crush a humanoid from inside for 10d8 necrotic damage.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "pulverizing_staff_of_skulls"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "somniferous-blossom-rod",
+    "name": "Somniferous Blossom Rod",
+    "summary": "The blossom rod's powers, plus once per dawn put nearby creatures to sleep for 1 hour.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "somniferous_blossom_rod"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "tarnished-idol-of-good-fortunes",
+    "name": "Tarnished Idol of Good Fortunes",
+    "summary": "+1 to Armor Class, and touch a trade bar or gemstone to turn it into coins of the same value.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "tarnished_idol_of_good_fortunes"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ten-keyholes-dagger",
+    "name": "Ten Keyholes Dagger",
+    "summary": "A +2 weapon that can transform into any simple melee weapon.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "ten_keyholes_dagger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "golden-idol-of-good-fortunes",
+    "name": "Golden Idol of Good Fortunes",
+    "summary": "The idol's powers, plus cast globe of invulnerability once per dawn.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "golden_idol_of_good_fortunes"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "many-keyholes-dagger",
+    "name": "Many Keyholes Dagger",
+    "summary": "A +3 weapon that can become a battleaxe, longsword, rapier, scimitar or warhammer, and reroll a miss once per dawn.",
+    "group": "Magic items",
+    "groups": ["Magic items"],
+    "printings": [
+      {
+        "id": "arcana-unleashed",
+        "publication": {
+          "ref": "publication",
+          "key": "arcana_unleashed"
+        },
+        "label": "Arcana Unleashed",
+        "edition": "2024 fifth edition",
+        "status": "Published rules",
+        "player": [],
+        "gm": [],
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "many_keyholes_dagger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
+          }
+        }
+      }
+    ]
   }
 ]

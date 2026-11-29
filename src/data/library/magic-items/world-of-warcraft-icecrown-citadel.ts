@@ -388,4 +388,241 @@ export default createMagicItems({
     ],
     publication: refs.publications.world_of_warcraft_icecrown_citadel,
   },
+  ashen_band_of_endless_courage: {
+    name: 'Ashen Band of Endless Courage',
+    category: 'Ring',
+    rarity: 'legendary',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        "This metal band is adorned with five gleaming crystals suggesting a beast's claw. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.",
+      ],
+      [
+        'While wearing this ring, you have Immunity to the ',
+        rules.charmed,
+        ' and ',
+        rules.frightened,
+        ' conditions, and you gain a +1 bonus to Armor Class. In addition, you gain a +1 bonus to saving throws.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_endless_destruction: {
+    name: 'Ashen Band of Endless Destruction',
+    category: 'Ring',
+    rarity: 'legendary',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This thick metal band is adorned with a skull design, with two luminous blue gems serving as eyes. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        'While wearing this ring, you gain a +3 bonus to spell attack rolls, and your spell saving throw DC increases by 3, and you can treat any 1 you roll on a damage die for a spell you cast as a 2. In addition, your spellcasting ability increases by 2 (to a maximum of 30). You can also add a +3 bonus to one damage roll of each spell you cast.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_endless_might: {
+    name: 'Ashen Band of Endless Might',
+    category: 'Ring',
+    rarity: 'legendary',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with a stylized helm design, with purple gems forming the nose guard and crest. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you gain a +1 bonus to damage rolls for melee weapon attacks, and you can treat any 1 you roll on a melee weapon's damage die as a 2. In addition, your Strength is 25. This property has no effect if your Strength is 25 or higher without it.",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_endless_vengeance: {
+    name: 'Ashen Band of Endless Vengeance',
+    category: 'Ring',
+    rarity: 'legendary',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with a stylized helm design, with deep-blue gems forming the nose guard and crest. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you ignore Half Cover when making a ranged weapon attack roll, you gain a +2 bonus to damage rolls made with ranged weapons, and using a ranged weapon at long range doesn't impose Disadvantage on your attack roll. In addition, you ignore Three-Quarters Cover when making a ranged attack roll, and the maximum range of your ranged weapon attacks is doubled. You can treat any 1 or 2 you roll on a ranged weapon's damage die as a 3.",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_endless_wisdom: {
+    name: 'Ashen Band of Endless Wisdom',
+    category: 'Ring',
+    rarity: 'legendary',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with an oval design suggestive of an eye, with a luminous turquoise stone at the center. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you can treat any 1 you roll on a die to restore Hit Points to yourself or another creature as a 2. In addition, whenever an effect you create restores Hit Points to one creature, you can choose another creature within 30 feet of the first to also regain half that many Hit Points (round down). When you cast a spell with a range of touch that doesn't require an attack roll, you can increase the spell's range to 30 feet. Your spellcasting ability also increases by 2 (to a maximum of 30).",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_greater_courage: {
+    name: 'Ashen Band of Greater Courage',
+    category: 'Ring',
+    rarity: 'rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        "This metal band is adorned with five gleaming crystals suggesting a beast's claw. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.",
+      ],
+      [
+        'While wearing this ring, you have Advantage on saving throws to avoid or end the ',
+        rules.charmed,
+        ' and ',
+        rules.frightened,
+        ' conditions. In addition, you gain a +1 bonus to Armor Class.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_greater_destruction: {
+    name: 'Ashen Band of Greater Destruction',
+    category: 'Ring',
+    rarity: 'rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This thick metal band is adorned with a skull design, with two luminous blue gems serving as eyes. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        'While wearing this ring, you gain a +2 bonus to spell attack rolls, and your spell saving throw DC increases by 2.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_greater_might: {
+    name: 'Ashen Band of Greater Might',
+    category: 'Ring',
+    rarity: 'rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with a stylized helm design, with purple gems forming the nose guard and crest. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        'While wearing this ring, you gain a +1 bonus to damage rolls for melee weapon attacks. In addition, your Strength is 19. This property has no effect if your Strength is 19 or higher without it.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_greater_vengeance: {
+    name: 'Ashen Band of Greater Vengeance',
+    category: 'Ring',
+    rarity: 'rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with a stylized helm design, with deep-blue gems forming the nose guard and crest. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you ignore Half Cover when making a ranged weapon attack roll, and you gain a +2 bonus to damage rolls made with ranged weapons. In addition, using a ranged weapon at long range doesn't impose Disadvantage on your attack roll.",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_greater_wisdom: {
+    name: 'Ashen Band of Greater Wisdom',
+    category: 'Ring',
+    rarity: 'rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with an oval design suggestive of an eye, with a luminous turquoise stone at the center. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        'While wearing this ring, you can treat any 1 you roll on a die to restore Hit Points to yourself or another creature as a 2. In addition, whenever an effect you create restores Hit Points to one creature, you can choose another creature within 30 feet of the first to also regain half that many Hit Points (round down).',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_unmatched_courage: {
+    name: 'Ashen Band of Unmatched Courage',
+    category: 'Ring',
+    rarity: 'very rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        "This metal band is adorned with five gleaming crystals suggesting a beast's claw. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.",
+      ],
+      [
+        'While wearing this ring, you have Advantage on saving throws to avoid or end the ',
+        rules.charmed,
+        ' and ',
+        rules.frightened,
+        ' conditions, and you gain a +1 bonus to Armor Class. In addition, you gain a +1 bonus to saving throws.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_unmatched_destruction: {
+    name: 'Ashen Band of Unmatched Destruction',
+    category: 'Ring',
+    rarity: 'very rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This thick metal band is adorned with a skull design, with two luminous blue gems serving as eyes. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        'While wearing this ring, you gain a +3 bonus to spell attack rolls, and your spell saving throw DC increases by 3. In addition, you can treat any 1 you roll on a damage die for a spell you cast as a 2.',
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_unmatched_might: {
+    name: 'Ashen Band of Unmatched Might',
+    category: 'Ring',
+    rarity: 'very rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with a stylized helm design, with purple gems forming the nose guard and crest. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you gain a +1 bonus to damage rolls for melee weapon attacks, and you can treat any 1 you roll on a melee weapon's damage die as a 2. In addition, your Strength is 21. This property has no effect if your Strength is 21 or higher without it.",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_unmatched_vengeance: {
+    name: 'Ashen Band of Unmatched Vengeance',
+    category: 'Ring',
+    rarity: 'very rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with a stylized helm design, with deep-blue gems forming the nose guard and crest. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you ignore Half Cover when making a ranged weapon attack roll, you gain a +2 bonus to damage rolls made with ranged weapons, and using a ranged weapon at long range doesn't impose Disadvantage on your attack roll. In addition, you ignore Three-Quarters Cover when making a ranged attack roll, and the maximum range of your ranged weapon attacks is doubled.",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
+  ashen_band_of_unmatched_wisdom: {
+    name: 'Ashen Band of Unmatched Wisdom',
+    category: 'Ring',
+    rarity: 'very rare',
+    attunement: 'by a Character with Ashen Verdict Renown 3+',
+    text: [
+      [
+        'This metal band is adorned with an oval design suggestive of an eye, with a luminous turquoise stone at the center. The forge mark of Ormus the Penitent—a stylized O—is imprinted inside the band.',
+      ],
+      [
+        "While wearing this ring, you can treat any 1 you roll on a die to restore Hit Points to yourself or another creature as a 2. In addition, whenever an effect you create restores Hit Points to one creature, you can choose another creature within 30 feet of the first to also regain half that many Hit Points (round down). When you cast a spell with a range of touch that doesn't require an attack roll, you can increase the spell's range to 30 feet.",
+      ],
+    ],
+    publication: refs.publications.world_of_warcraft_icecrown_citadel,
+  },
 })
