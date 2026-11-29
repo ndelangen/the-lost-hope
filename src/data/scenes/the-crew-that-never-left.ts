@@ -4,6 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'The crew that never left',
   location: refs.locations.the_old_battlefield,
+  illustrations: ['/assets/scenes/the-crew-that-never-left.png'],
   setup: [
     [
       'A job from ',
