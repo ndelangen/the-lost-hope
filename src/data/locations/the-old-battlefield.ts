@@ -38,6 +38,5 @@ export default createLocation({
     [
       'The war of the marshals against the elves is the Second Great War. The marshals ordered it, and the dwarves built the machines and marched.',
     ],
-    ['Its map position is a guess.'],
   ],
 })
