@@ -415,14 +415,36 @@ export default createScene({
         ],
       ],
       response: [
+        ['Now he answers, and gestures at the shelves of paper around them:'],
+        ['“Look at this room, Auren. I write all day and all night, so that others are not lost.'],
         [
-          'Now he answers. A mind that records everything perfectly could do the work of ',
-          refs.pcs.jim,
-          ' for ',
+          '“There is another room much like this one. Someone writes there too, less to save people than to change them.',
+        ],
+        ['“Writing is slow. Every hour he spends at it is an hour he is not reaching further.'],
+        [
+          '“Give him a mind that remembers everything perfectly, and he no longer has to write. He only has to ask it.',
+        ],
+        [
+          '“And the one who writes for him now would no longer be needed. You know what becomes of people who are no longer needed.',
+        ],
+        [
+          '“I will be honest with you: I was tempted too. With you I could put down my pen tonight, and no one would be lost.',
+        ],
+        [
+          '“But then nothing would ever have to change. The Dust would keep flowing, the twelve would keep fighting, and the world would stay exactly as it is, forever.',
+        ],
+        ['“I have not written all these years to make this last.'],
+        ['“So it had to go. For his sake, and for mine.”'],
+        [
+          'The other room belongs to ',
           refs.npcs.the_father,
-          ', and a ',
+          '. The one no longer needed is ',
           refs.pcs.jim,
-          ' who can be replaced is killed.',
+          ', his ghostwriter, and a ',
+          refs.pcs.jim,
+          ' who can be replaced is killed. With a perfect memory ',
+          refs.npcs.light_13th_marshal,
+          ' could stop writing and lose no one, but the Dust would then flow forever, and his plan needs the world to pay the price and give it up.',
         ],
       ],
     },
