@@ -381,7 +381,7 @@ export default createScene({
       ],
     },
     {
-      icon: 'gi/GiMilkCarton',
+      icon: 'gi/GiShakingHands',
       when: [
         [
           refs.pcs.cassian_veyl,
