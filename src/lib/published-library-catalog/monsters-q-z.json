@@ -5548,139 +5548,17 @@
       {
         "id": "printing-d9158f5c8172b782fd7fc4eb",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 67",
-              "Hit dice · floor((18d10 + 36) ÷ 2)",
-              "Challenge · 10",
-              "Size · Large",
-              "Type · Aberration",
-              "Speed · 10 ft., swim 40 ft.",
-              "Passive Perception · 20",
-              "Initiative · -1",
-              "XP · 2950",
-              "Strength · 21",
-              "Dexterity · 9",
-              "Constitution · 15",
-              "Intelligence · 18",
-              "Wisdom · 15",
-              "Charisma · 18",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20aboleth_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_aboleth"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large aberration with challenge rating 10. Named abilities include Reduced Threat, Amphibious, Mucous Cloud."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +4", "Int +6", "Wis +4", "Constitution +4, Intelligence +6, Wisdom +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Deep Speech", "telepathy 120 ft.", "Deep Speech, telepathy 120 ft."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["History +10", "Perception +8", "History +10, Perception +8"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Aboleth"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large aberration, lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Con +4, Int +6, Wis +4 Skills History +10, Perception +8 Senses darkvision 120 ft., passive Perception 20 Languages Deep Speech, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amphibious. The aboleth can breathe air and water. Mucous Cloud. While underwater, the aboleth is surrounded by transformative mucus. A creature that touches the aboleth or that hits it with a melee attack while within 5 feet of it must make a DC 12 Constitution saving throw. On a failure, the creature is diseased for 1d4 hours. The diseased creature can breathe only underwater. Probing Telepathy. If a creature communicates telepathically with the aboleth, the aboleth learns the creature’s greatest desires if the aboleth can see the creature."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The aboleth makes three tentacle attacks. Tentacle. Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 12 (2d6 + 5) bludgeoning damage. If the target is a creature, it must succeed on a DC 12 Constitution saving throw or become diseased. The disease has no effect for 1 minute and can be removed by any magic that cures disease. After 1 minute, the diseased creature’s skin becomes translucent and slimy, the creature can’t regain hit points unless it is underwater, and the disease can be removed only by heal or another disease-curing spell of 6th level or higher. When the creature is outside a body of water, it takes 6 (1d12) acid damage every 10 minutes unless moisture is applied to the skin before 10 minutes have passed. Tail. Melee Weapon Attack: +7 to hit, reach 10 ft. one target. Hit: 15 (3d6 + 5) bludgeoning damage. Enslave (3/Day). The aboleth targets one creature it can see within 30 feet of it. The target must succeed on a DC 12 Wisdom saving throw or be magically charmed by the aboleth until the aboleth dies or until it is on a different plane of existence from the target. The charmed target is under the aboleth’s control and can’t take reactions, and the aboleth and the target can communicate telepathically with each other over any distance. Whenever the charmed target takes damage, the target can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the aboleth."
-            ]
-          },
-          {
-            "title": "Legendary Actions",
-            "lines": [
-              "The aboleth can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature’s turn. The aboleth regains spent legendary actions at the start of its turn. Detect. The aboleth makes a Wisdom (Perception) check. Tail Swipe. The aboleth makes one tail attack. Psychic Drain (Costs 2 Actions). One creature charmed by the aboleth takes 10 (3d6) psychic damage, and the aboleth regains hit points equal to the damage the creature takes."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Amphibious",
-              "Mucous Cloud · DC 12 Constitution save · 1d4 · within 5 feet",
-              "Probing Telepathy"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Tentacle · Melee attack · +7 to hit · 2d6 + 5 bludgeoning damage · DC 12 Constitution save · 1d12 acid damage · reach 10 ft. · 1 minute · 10 minutes · Heal",
-              "Tail · Melee attack · +7 to hit · 3d6 + 5 bludgeoning damage · reach 10 ft.",
-              "Enslave (3/Day) · DC 12 Wisdom save · within 30 feet · Reactions unavailable · 24 hours · Charmed"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Detect · Perception",
-              "Tail Swipe",
-              "Psychic Drain (Costs 2 Actions) · 3d6 psychic damage · Charmed"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Aboleth"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20aboleth_tftyp",
-              "Heal (spell) · https://5e.tools/spells.html#heal_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Aboleth (creature) · https://5e.tools/bestiary.html#aboleth_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20aboleth_tftyp"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -5695,108 +5573,17 @@
       {
         "id": "printing-d394de1cf93f2f395ff85ecf",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 26",
-              "Hit dice · floor((8d8 + 16) ÷ 2)",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · 20 ft.",
-              "Passive Perception · 9",
-              "Initiative · -1",
-              "XP · 350",
-              "Strength · 16",
-              "Dexterity · 8",
-              "Constitution · 15",
-              "Intelligence · 2",
-              "Wisdom · 8",
-              "Charisma · 7",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20basilisk_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_basilisk"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium monstrosity with challenge rating 3. Named abilities include Reduced Threat, Petrifying Gaze, Bite."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Basilisk"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Senses darkvision 60 ft., passive Perception 9 Languages —"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Petrifying Gaze. If a creature starts its turn within 30 feet of the basilisk and the two of them can see each other, the basilisk can force the creature to make a DC 10 Constitution saving throw if the basilisk isn’t incapacitated. On a failed save, the creature magically begins to turn to stone and is restrained. It must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is petrified until freed by the greater restoration spell or other magic. A creature that isn’t surprised can avert its eyes to avoid the saving throw at the start of its turn. If it does so, it can’t see the basilisk until the start of its next turn, when it can avert its eyes again. If it looks at the basilisk in the meantime, it must immediately make the save. If the basilisk sees its reflection within 30 feet of it in bright light, it mistakes itself for a rival and targets itself with its gaze."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage plus 7 (2d6) poison damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Petrifying Gaze · DC 10 Constitution save · within 30 feet · Repeat the save at the end of the next turn · end of its next turn · start of its next turn · Incapacitated · Restrained · Petrified · Greater restoration · Surprised"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bite · Melee attack · +3 to hit · 2d6 + 3 piercing damage · 2d6 poison damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Basilisk"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20basilisk_tftyp",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Petrified (condition) · https://5e.tools/conditionsdiseases.html#petrified_phb",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Surprised (status) · https://5e.tools/conditionsdiseases.html#surprised_phb",
-              "Basilisk (creature) · https://5e.tools/bestiary.html#basilisk_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20basilisk_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -5811,110 +5598,17 @@
       {
         "id": "printing-2ec6bc0307132647a2c32cae",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 84",
-              "Hit dice · floor((16d12 + 64) ÷ 2)",
-              "Challenge · 11",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · 50 ft., climb 40 ft.",
-              "Passive Perception · 16",
-              "Initiative · 3",
-              "XP · 3600",
-              "Strength · 23",
-              "Dexterity · 16",
-              "Constitution · 18",
-              "Intelligence · 7",
-              "Wisdom · 14",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20behir_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_behir"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 11. Named abilities include Reduced Threat, Bite, Lightning Breath (Recharge 5–6)."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 90 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Draconic"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +4", "Stealth +5", "Perception +4, Stealth +5"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["lightning"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Behir"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge monstrosity, neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +4, Stealth +5 Damage Immunities lightning Senses darkvision 90 ft., passive Perception 16 Languages Draconic"
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The behir makes two attacks: one with its bite and one to constrict. Bite. Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 22 (3d10 + 6) piercing damage. Constrict. Melee Weapon Attack: +8 to hit, reach 5 ft., one Large or smaller creature. Hit: 17 (2d10 + 6) bludgeoning damage plus 17 (2d10 + 6) slashing damage. The target is grappled (escape DC 14) if the behir isn’t already constricting a creature, and the target is restrained until this grapple ends. Lightning Breath (Recharge 5–6). The behir exhales a line of lightning that is 20 feet long and 5 feet wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 66 (12d10) lightning damage on a failed save, or half as much damage on a successful one. Swallow. The behir makes one bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is also swallowed, and the grapple ends. While swallowed, the target is blinded and restrained, it has total cover against attacks and other effects outside the behir, and it takes 21 (6d6) acid damage at the start of each of the behir’s turns. A behir can have only one creature swallowed at a time. If the behir takes 30 damage or more on a single turn from the swallowed creature, the behir must succeed on a DC 12 Constitution saving throw at the end of that turn or regurgitate the creature, which falls prone in a space within 10 feet of the behir. If the behir dies, a swallowed creature is no longer restrained by it and can escape from the corpse by using 15 feet of movement, exiting prone."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +8 to hit · 3d10 + 6 piercing damage · reach 10 ft.",
-              "Lightning Breath (Recharge 5–6) · DC 14 Dexterity save · 12d10 lightning damage · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Behir"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20behir_tftyp",
-              "Behir (creature) · https://5e.tools/bestiary.html#behir_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20behir_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -5929,139 +5623,17 @@
       {
         "id": "printing-45d349e0267df856b78da3ae",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 90",
-              "Hit dice · floor((19d10 + 76) ÷ 2)",
-              "Challenge · 13",
-              "Size · Large",
-              "Type · Aberration",
-              "Speed · walk 0 ft., fly 20 ft.",
-              "Passive Perception · 22",
-              "Initiative · 2",
-              "XP · 5000",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 18",
-              "Intelligence · 17",
-              "Wisdom · 15",
-              "Charisma · 17",
-              "Alignment · lawful evil",
-              "Challenge in lair · 14"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20beholder_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_beholder"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large aberration with challenge rating 13. Named abilities include Reduced Threat, Antimagic Cone, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +6", "Wis +5", "Cha +6", "Intelligence +6, Wisdom +5, Charisma +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Deep Speech", "Undercommon", "Deep Speech, Undercommon"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +10"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["prone"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Beholder"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Reduced Threat", "Antimagic Cone · antimagic field"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Bite · melee · +3 to hit · reach 5 ft. · 4d6 piercing (hit)",
-              "Eye Rays · greater restoration · DC 14 Wis · DC 14 Con · DC 14 Dex · DC 14 Str · 8d8 necrotic · 10d8 force · 10d10 necrotic · charmed · paralyzed · frightened · restrained · incapacitated · unconscious · petrified"
-            ]
-          },
-          {
-            "title": "Legendary Actions mechanics",
-            "lines": ["Eye Ray"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Antimagic Cone · 150-foot cone · Antimagic field"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bite · Melee attack · +3 to hit · 4d6 piercing damage · reach 5 ft.",
-              "Eye Rays · within 120 feet",
-              "1. Charm Ray · DC 14 Wisdom save · 1 hour · Charmed",
-              "2. Paralyzing Ray · DC 14 Constitution save · 1 minute · Repeat the save at the end of each turn · Paralyzed",
-              "3. Fear Ray · DC 14 Wisdom save · 1 minute · Repeat the save at the end of each turn · Frightened",
-              "4. Slowing Ray · DC 14 Dexterity save · 1 minute · Repeat the save at the end of each turn · Reactions unavailable · Half speed",
-              "5. Enervation Ray · DC 14 Constitution save · 8d8 necrotic damage · Half damage on a successful save",
-              "6. Telekinetic Ray · DC 14 Strength save · up to 30 feet · 300 pounds · Restrained · Incapacitated",
-              "7. Sleep Ray · DC 14 Wisdom save · 1 minute · Unconscious",
-              "8. Petrification Ray · DC 14 Dexterity save · Repeat the save at the end of the next turn · end of its next turn · Restrained · Petrified · Greater restoration",
-              "9. Disintegration Ray · DC 14 Dexterity save · 10d8 force damage · 0 hit points · Additional effect upon reaching 0 HP · 10-foot cube",
-              "10. Death Ray · DC 14 Dexterity save · 10d10 necrotic damage · 0 hit points"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": ["Eye Ray"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Beholder"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20beholder_tftyp",
-              "Antimagic field (spell) · https://5e.tools/spells.html#antimagic%20field_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Paralyzed (condition) · https://5e.tools/conditionsdiseases.html#paralyzed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb",
-              "Petrified (condition) · https://5e.tools/conditionsdiseases.html#petrified_phb",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Beholder (creature) · https://5e.tools/bestiary.html#beholder_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20beholder_tftyp"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -6076,133 +5648,17 @@
       {
         "id": "printing-9885762c6c9e4f363c95bf3f",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 7",
-              "Hit points · 42",
-              "Hit dice · floor((10d10 + 30) ÷ 2)",
-              "Challenge · 4",
-              "Size · Large",
-              "Type · Ooze",
-              "Speed · 20 ft., climb 20 ft.",
-              "Passive Perception · 8",
-              "Initiative · -3",
-              "XP · 550",
-              "Strength · 16",
-              "Dexterity · 5",
-              "Constitution · 16",
-              "Intelligence · 1",
-              "Wisdom · 6",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20black%20pudding_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_black_pudding"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large ooze with challenge rating 4. Named abilities include Reduced Threat, Amorphous, Corrosive Form."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["acid", "cold", "lightning", "slashing", "acid, cold, lightning, slashing"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded",
-              "charmed",
-              "deafened",
-              "exhaustion",
-              "frightened",
-              "prone",
-              "blinded, charmed, deafened, exhaustion, frightened, prone"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Black Pudding"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large ooze, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Damage Immunities acid, cold, lightning, slashing Condition Immunities blinded, charmed, deafened, exhaustion, frightened, prone Senses blindsight 60 ft. (blind beyond this radius), passive Perception 8 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amorphous. The pudding can move through a space as narrow as 1 inch wide without squeezing. Corrosive Form. A creature that touches the pudding or hits it with a melee attack while within 5 feet of it takes 4 (1d8) acid damage. Any nonmagical weapon made of metal or wood that hits the pudding corrodes. After dealing damage, the weapon takes a permanent and cumulative −1 penalty to damage rolls. If its penalty drops to −5, the weapon is destroyed. Nonmagical ammunition made of metal or wood that hits the pudding is destroyed after dealing damage. The pudding can eat through 2-inch-thick, nonmagical wood or metal in 1 round. Spider Climb. The pudding can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Pseudopod. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) bludgeoning damage plus 18 (4d8) acid damage. In addition, nonmagical armor worn by the target is partly dissolved and takes a permanent and cumulative −1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Split. When a pudding that is Medium or larger is subjected to lightning or slashing damage, it splits into two new puddings if it has at least 10 hit points. Each new pudding has hit points equal to half the original pudding’s, rounded down. New puddings are one size smaller than the original pudding."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Amorphous",
-              "Corrosive Form · 1d8 acid damage · 1 round · within 5 feet",
-              "Spider Climb"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Pseudopod · Melee attack · +3 to hit · 1d6 + 3 bludgeoning damage · 4d8 acid damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Split · 10 hit points"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Black Pudding"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20black%20pudding_tftyp",
-              "Black Pudding (creature) · https://5e.tools/bestiary.html#black%20pudding_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20black%20pudding_tftyp"
+        }
       }
     ],
     "groups": ["Ooze"]
@@ -6217,100 +5673,17 @@
       {
         "id": "printing-d542c1b780d4c2686eeaaa87",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 25",
-              "Hit dice · floor((6d10 + 18) ÷ 2)",
-              "Challenge · 2",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 13",
-              "Initiative · 1",
-              "XP · 225",
-              "Strength · 14",
-              "Dexterity · 13",
-              "Constitution · 16",
-              "Intelligence · 1",
-              "Wisdom · 12",
-              "Charisma · 5",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20carrion%20crawler_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_carrion_crawler"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 2. Named abilities include Reduced Threat, Keen Smell, Spider Climb."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +1"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Carrion Crawler"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Reduced Threat", "Keen Smell", "Spider Climb"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack · 2 attacks",
-              "Tentacles · melee · +6 to hit · reach 10 ft. · DC 11 Con · 1d4 + 2 poison (hit) · poisoned · paralyzed",
-              "Bite · melee · +2 to hit · reach 5 ft. · 2d4 + 2 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Keen Smell · Perception", "Spider Climb"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Tentacles · Melee attack · +6 to hit · 1d4 + 2 poison damage · DC 11 Constitution save · reach 10 ft. · 1 minute · Repeat the save at the end of each turn · Poisoned · Paralyzed",
-              "Bite · Melee attack · +2 to hit · 2d4 + 2 piercing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Carrion Crawler"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20carrion%20crawler_tftyp",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Paralyzed (condition) · https://5e.tools/conditionsdiseases.html#paralyzed_phb",
-              "Carrion Crawler (creature) · https://5e.tools/bestiary.html#carrion%20crawler_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20carrion%20crawler_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -6325,138 +5698,17 @@
       {
         "id": "printing-8207eaaa378e277dffdf184c",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 66",
-              "Hit dice · floor((14d10 + 56) ÷ 2)",
-              "Challenge · 9",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · 20 ft.",
-              "Passive Perception · 9",
-              "Initiative · -1",
-              "XP · 2500",
-              "Strength · 20",
-              "Dexterity · 9",
-              "Constitution · 18",
-              "Intelligence · 3",
-              "Wisdom · 8",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20clay%20golem_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_clay_golem"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large construct with challenge rating 9. Named abilities include Reduced Threat, Acid Absorption, Berserk."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands the languages of its creator but can't speak"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "acid",
-              "poison",
-              "psychic",
-              "bludgeoning, piercing, slashing (from nonmagical attacks that aren't adamantine)",
-              "acid, poison, psychic, bludgeoning, piercing, slashing from nonmagical attacks that aren't adamantine"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "charmed",
-              "exhaustion",
-              "frightened",
-              "paralyzed",
-              "petrified",
-              "poisoned",
-              "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Clay Golem"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large construct, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Damage Immunities acid, poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren’t adamantine Condition Immunities charmed, exhaustion, frightened, paralyzed, petrified, poisoned Senses darkvision 60 ft., passive Perception 9 Languages understands the languages of its creator but can’t speak"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Acid Absorption. Whenever the golem is subjected to acid damage, it takes no damage and instead regains a number of hit points equal to the acid damage dealt. Berserk. Whenever the golem starts its turn with 60 hit points or fewer, roll a d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points. Immutable Form. The golem is immune to any spell or effect that would alter its form. Magic Resistance. The golem has advantage on saving throws against spells and other magical effects. Magic Weapons. The golem’s weapon attacks are magical."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The golem makes two slam attacks. Slam. Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw or have its hit point maximum reduced by an amount equal to the damage taken. The target dies if this attack reduces its hit point maximum to 0. The reduction lasts until removed by the greater restoration spell or other magic. Haste (Recharge 5–6). Until the end of its next turn, the golem magically gains a +2 bonus to its AC, has advantage on Dexterity saving throws, and can use its slam attack as a bonus action."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Acid Absorption",
-              "Berserk · d6 · 60 hit points",
-              "Immutable Form",
-              "Magic Resistance",
-              "Magic Weapons"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Slam · Melee attack · +6 to hit · 2d10 + 5 bludgeoning damage · DC 13 Constitution save · reach 5 ft. · Greater restoration",
-              "Haste (Recharge 5–6) · end of its next turn"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Clay Golem"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20clay%20golem_tftyp",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Clay Golem (creature) · https://5e.tools/bestiary.html#clay%20golem_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20clay%20golem_tftyp"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -6471,110 +5723,17 @@
       {
         "id": "printing-89508057d489b10692ddb4d0",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 11",
-              "Hit dice · floor((5d6 + 5) ÷ 2)",
-              "Challenge · 1/2",
-              "Size · Small",
-              "Type · Monstrosity",
-              "Speed · 10 ft., fly 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "XP · 50",
-              "Strength · 16",
-              "Dexterity · 12",
-              "Constitution · 13",
-              "Intelligence · 2",
-              "Wisdom · 10",
-              "Charisma · 5",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20darkmantle_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_darkmantle"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small monstrosity with challenge rating 1/2. Named abilities include Reduced Threat, Echolocation, False Appearance."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Stealth +1"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Darkmantle"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Stealth +1 Senses blindsight 60 ft., passive Perception 10 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Echolocation. The darkmantle can’t use its blindsight while deafened. False Appearance. While the darkmantle remains motionless, it is indistinguishable from a cave formation such as a stalactite or stalagmite."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Crush. Melee Weapon Attack: +3 to hit, reach 5 ft., one creature. Hit: 6 (1d6 + 3) bludgeoning damage, and the darkmantle attaches to the target. If the target is Medium or smaller and the darkmantle has advantage on the attack roll, it attaches by engulfing the target’s head, and the target is also blinded and unable to breathe while the darkmantle is attached in this way. While attached to the target, the darkmantle can attack no other creature except the target but has advantage on its attack rolls. The darkmantle’s speed also becomes 0, it can’t benefit from any bonus to its speed, and it moves with the target. A creature can detach the darkmantle by making a successful DC 11 Strength check as an action. On its turn, the darkmantle can detach itself from the target by using 5 feet of movement. Darkness Aura (1/Day). A 15-foot radius of magical darkness extends out from the darkmantle, moves with it, and spreads around corners. The darkness lasts as long as the darkmantle maintains concentration, up to 10 minutes (as if concentrating on a spell). Darkvision can’t penetrate this darkness, and no natural light can illuminate it. If any of the darkness overlaps with an area of light created by a spell of 2nd level or lower, the spell creating the light is dispelled."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Echolocation · Deafened", "False Appearance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Crush · Melee attack · +3 to hit · 1d6 + 3 bludgeoning damage · reach 5 ft. · DC 11 · Blinded",
-              "Darkness Aura (1/Day) · 15-foot radius · 10 minutes · Concentration"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Darkmantle"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20darkmantle_tftyp",
-              "Deafened (condition) · https://5e.tools/conditionsdiseases.html#deafened_phb",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb",
-              "Darkmantle (creature) · https://5e.tools/bestiary.html#darkmantle_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20darkmantle_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -6589,96 +5748,17 @@
       {
         "id": "printing-ccc9e981f895dcc6ac5a753f",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 42",
-              "Hit dice · floor((10d10 + 30) ÷ 2)",
-              "Challenge · 3",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 11",
-              "Initiative · 2",
-              "XP · 350",
-              "Strength · 18",
-              "Dexterity · 15",
-              "Constitution · 16",
-              "Intelligence · 6",
-              "Wisdom · 12",
-              "Charisma · 8",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20displacer%20beast_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_displacer_beast"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 3. Named abilities include Reduced Threat, Avoidance, Displacement."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Displacer Beast"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Reduced Threat", "Avoidance", "Displacement · incapacitated"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack · 2 attacks",
-              "Tentacle · melee · +4 to hit · reach 10 ft. · 1d6 + 4 bludgeoning (hit) · 1d6 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Avoidance",
-              "Displacement · end of its next turn · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Tentacle · Melee attack · +4 to hit · 1d6 + 4 bludgeoning damage · 1d6 piercing damage · reach 10 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Displacer Beast"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20displacer%20beast_tftyp",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Displacer Beast (creature) · https://5e.tools/bestiary.html#displacer%20beast_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20displacer%20beast_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -6693,115 +5773,17 @@
       {
         "id": "printing-7c82567e3d9d0a15a07aba70",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 170",
-              "Hit dice · floor((22d20 + 110) ÷ 2)",
-              "Challenge · 17",
-              "Size · Large",
-              "Type · Dragon",
-              "Speed · 20 ft., swim 40 ft.",
-              "Passive Perception · 11",
-              "Initiative · 0",
-              "XP · 9000",
-              "Strength · 25",
-              "Dexterity · 10",
-              "Constitution · 20",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 12",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20dragon%20turtle_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_dragon_turtle"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large dragon with challenge rating 17. Named abilities include Reduced Threat, Amphibious, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +4", "Con +9", "Wis +5", "Dexterity +4, Constitution +9, Wisdom +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Aquan", "Draconic", "Aquan, Draconic"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Dragon Turtle"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Gargantuan dragon, neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Dex +4, Con +9, Wis +5 Damage Resistances fire Senses darkvision 120 ft., passive Perception 11 Languages Aquan, Draconic"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Amphibious. The dragon turtle can breathe air and water."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The dragon turtle makes three attacks: one with its bite and two with its claws. It can make one tail attack in place of its two claw attacks. Bite. Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 26 (3d12 + 7) piercing damage. Claw. Melee Weapon Attack: +11 to hit, reach 10 ft., one target. Hit: 16 (2d8 + 7) slashing damage. Tail. Melee Weapon Attack: +11 to hit, reach 15 ft., one target. Hit: 26 (3d12 + 7) bludgeoning damage. If the target is a creature, it must succeed on a DC 18 Strength saving throw or be pushed up to 10 feet away from the dragon turtle and knocked prone. Steam Breath (Recharge 5–6). The dragon turtle exhales scalding steam in a 60-foot cone. Each creature in that area must make a DC 16 Constitution saving throw, taking 52 (15d6) fire damage on a failed save, or half as much damage on a successful one. Being underwater doesn’t grant resistance against this damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Amphibious"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +11 to hit · 3d12 + 7 piercing damage · reach 15 ft.",
-              "Claw · Melee attack · +11 to hit · 2d8 + 7 slashing damage · reach 10 ft.",
-              "Steam Breath (Recharge 5–6) · DC 16 Constitution save · 15d6 fire damage · 60-foot cone · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Dragon Turtle"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20dragon%20turtle_tftyp",
-              "Dragon Turtle (creature) · https://5e.tools/bestiary.html#dragon%20turtle_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20dragon%20turtle_tftyp"
+        }
       }
     ],
     "groups": ["Dragon"]
@@ -6816,116 +5798,17 @@
       {
         "id": "printing-a69e9301ae77bdaad24ebe50",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 22",
-              "Hit dice · floor((8d8 + 8) ÷ 2)",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · 30 ft., climb 30 ft.",
-              "Passive Perception · 13",
-              "Initiative · 2",
-              "XP · 225",
-              "Strength · 14",
-              "Dexterity · 15",
-              "Constitution · 13",
-              "Intelligence · 7",
-              "Wisdom · 12",
-              "Charisma · 8",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20ettercap_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_ettercap"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium monstrosity with challenge rating 2. Named abilities include Reduced Threat, Spider Climb, Web Sense."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Perception +1",
-              "Stealth +2",
-              "Survival +1",
-              "Perception +1, Stealth +2, Survival +1"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Ettercap"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium monstrosity, neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +1, Stealth +2, Survival +1 Senses darkvision 60 ft., passive Perception 13 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Spider Climb. The ettercap can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check. Web Sense. While in contact with a web, the ettercap knows the exact location of any other creature in contact with the same web. Web Walker. The ettercap ignores movement restrictions caused by webbing."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The ettercap makes two attacks: one with its bite and one with its claws. Bite. Melee Weapon Attack: +2 to hit, reach 5 ft., one creature. Hit: 6 (1d8 + 2) piercing damage plus 4 (1d8) poison damage. The target must succeed on a DC 9 Constitution saving throw or be poisoned for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Claws. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) slashing damage. Web (Recharge 5–6). Ranged Weapon Attack: +2 to hit, range 30/60 ft., one Large or smaller creature. Hit: The creature is restrained by webbing. As an action, the restrained creature can make a DC 9 Strength check, escaping from the webbing on a success. The effect also ends if the webbing is destroyed. The webbing has AC 10, 5 hit points, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Spider Climb", "Web Sense", "Web Walker"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +2 to hit · 1d8 + 2 piercing damage · 1d8 poison damage · DC 9 Constitution save · reach 5 ft. · 1 minute · Repeat the save at the end of each turn · Poisoned",
-              "Claws · Melee attack · +2 to hit · 2d4 + 2 slashing damage · reach 5 ft.",
-              "Web (Recharge 5–6) · Ranged attack · +2 to hit · DC 9 · range 30/60 ft. · 5 hit points · Restrained"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Ettercap"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20ettercap_tftyp",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Ettercap (creature) · https://5e.tools/bestiary.html#ettercap_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20ettercap_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -6940,137 +5823,17 @@
       {
         "id": "printing-3a6ad0049322a92c84e9b689",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 9",
-              "Hit points · 46",
-              "Hit dice · floor((11d8 + 44) ÷ 2)",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Construct",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · -1",
-              "XP · 900",
-              "Strength · 19",
-              "Dexterity · 9",
-              "Constitution · 18",
-              "Intelligence · 6",
-              "Wisdom · 10",
-              "Charisma · 5",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20flesh%20golem_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_flesh_golem"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium construct with challenge rating 5. Named abilities include Reduced Threat, Berserk, Aversion of Fire."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands the languages of its creator but can't speak"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "lightning",
-              "poison",
-              "bludgeoning, piercing, slashing (from nonmagical attacks that aren't adamantine)",
-              "lightning, poison, bludgeoning, piercing, slashing from nonmagical attacks that aren't adamantine"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "charmed",
-              "exhaustion",
-              "frightened",
-              "paralyzed",
-              "petrified",
-              "poisoned",
-              "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Flesh Golem"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium construct, neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Damage Immunities lightning, poison; bludgeoning, piercing, and slashing from nonmagical attacks that aren’t adamantine Condition Immunities charmed, exhaustion, frightened, paralyzed, petrified, poisoned Senses darkvision 60 ft., passive Perception 10 Languages understands the languages of its creator but can’t speak"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Berserk. Whenever the golem starts its turn with 40 hit points or fewer, roll a d6. On a 6, the golem goes berserk. On each of its turns while berserk, the golem attacks the nearest creature it can see. If no creature is near enough to move to and attack, the golem attacks an object, with preference for an object smaller than itself. Once the golem goes berserk, it continues to do so until it is destroyed or regains all its hit points. The golem’s creator, if within 60 feet of the berserk golem, can try to calm it by speaking firmly and persuasively. The golem must be able to hear its creator, who must take an action to make a DC 13 Charisma (Persuasion) check. If the check succeeds, the golem ceases being berserk. If it takes damage while still at 40 hit points or fewer, the golem might go berserk again. Aversion of Fire. If the golem takes fire damage, it has disadvantage on attack rolls and ability checks until the end of its next turn. Immutable Form. The golem is immune to any spell or effect that would alter its form. Lightning Absorption. Whenever the golem is subjected to lightning damage, it takes no damage and instead regains a number of hit points equal to the lightning damage dealt. Magic Resistance. The golem has advantage on saving throws against spells and other magical effects. Magic Weapons. The golem’s weapon attacks are magical."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The golem makes two slam attacks. Slam. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Berserk · d6 · 40 hit points · DC 13 · within 60 feet · Persuasion",
-              "Aversion of Fire · end of its next turn",
-              "Immutable Form",
-              "Lightning Absorption",
-              "Magic Resistance",
-              "Magic Weapons"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Slam · Melee attack · +5 to hit · 2d8 + 4 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Flesh Golem"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20flesh%20golem_tftyp",
-              "Persuasion (skill) · https://5e.tools/skills.html#persuasion_phb",
-              "Flesh Golem (creature) · https://5e.tools/bestiary.html#flesh%20golem_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20flesh%20golem_tftyp"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -7091,152 +5854,17 @@
       {
         "id": "printing-69862c86afbaf74861348e72",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 78",
-              "Hit dice · floor((15d10 + 75) ÷ 2)",
-              "Challenge · 9",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · 40 ft.",
-              "Passive Perception · 13",
-              "Initiative · 2",
-              "XP · 2500",
-              "Strength · 20",
-              "Dexterity · 15",
-              "Constitution · 21",
-              "Intelligence · 19",
-              "Wisdom · 17",
-              "Charisma · 16",
-              "Creature tags · demon",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20glabrezu_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_glabrezu"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large fiend with challenge rating 9. Named abilities include Reduced Threat, Magic Resistance, Pincer."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +7",
-              "Con +7",
-              "Wis +5",
-              "Cha +5",
-              "Strength +7, Constitution +7, Wisdom +5, Charisma +5"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal", "telepathy 120 ft.", "Abyssal, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "cold",
-              "fire",
-              "lightning",
-              "bludgeoning, piercing, slashing (from nonmagical attacks)",
-              "cold, fire, lightning, bludgeoning, piercing, slashing from nonmagical attacks"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["poisoned"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Glabrezu"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Str +7, Con +7, Wis +5, Cha +5 Damage Resistances cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks Damage Immunities poison Condition Immunities poisoned Senses truesight 120 ft., passive Perception 13 Languages Abyssal, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Innate Spellcasting. The glabrezu’s spellcasting ability is Intelligence (spell save DC 14). The glabrezu can innately cast the following spells, requiring no material components: At will: darkness, detect magic, dispel magic 1/day each: confusion, fly, power word stun Magic Resistance. The glabrezu has advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The glabrezu makes four attacks: two with its pincers and two with its fists. Alternatively, it makes two attacks with its pincers and casts one spell. Pincer. Melee Weapon Attack: +7 to hit, reach 10 ft., one target. Hit: 16 (2d10 + 5) bludgeoning damage. If the target is a Medium or smaller creature, it is grappled (escape DC 13). The glabrezu has two pincers, each of which can grapple only one target. Fist. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Pincer · Melee attack · +7 to hit · 2d10 + 5 bludgeoning damage · Escape DC 13 · reach 10 ft. · Grappled",
-              "Fist · Melee attack · +7 to hit · 2d4 + 2 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Intelligence · DC 14 · Darkness · Detect magic · Dispel magic · Confusion · Fly · Power word stun",
-              "At will · darkness, detect magic, dispel magic",
-              "1/day each · confusion, fly, power word stun"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Glabrezu"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20glabrezu_tftyp",
-              "Darkness (spell) · https://5e.tools/spells.html#darkness_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Confusion (spell) · https://5e.tools/spells.html#confusion_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Power word stun (spell) · https://5e.tools/spells.html#power%20word%20stun_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Glabrezu (creature) · https://5e.tools/bestiary.html#glabrezu_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20glabrezu_tftyp"
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -7251,122 +5879,17 @@
       {
         "id": "printing-0136ecb2f287a179f0d57103",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 8",
-              "Hit points · 11",
-              "Hit dice · floor((3d8 + 9) ÷ 2)",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Ooze",
-              "Speed · 10 ft., climb 10 ft.",
-              "Passive Perception · 8",
-              "Initiative · -2",
-              "XP · 50",
-              "Strength · 12",
-              "Dexterity · 6",
-              "Constitution · 16",
-              "Intelligence · 1",
-              "Wisdom · 6",
-              "Charisma · 2",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20gray%20ooze_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_gray_ooze"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium ooze with challenge rating 1/2. Named abilities include Reduced Threat, Amorphous, Corrode Metal."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Stealth +0"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["acid", "cold", "fire", "acid, cold, fire"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded",
-              "charmed",
-              "deafened",
-              "exhaustion",
-              "frightened",
-              "prone",
-              "blinded, charmed, deafened, exhaustion, frightened, prone"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Gray Ooze"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium ooze, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Stealth +0 Damage Resistances acid, cold, fire Condition Immunities blinded, charmed, deafened, exhaustion, frightened, prone Senses blindsight 60 ft. (blind beyond this radius), passive Perception 8 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amorphous. The ooze can move through a space as narrow as 1 inch wide without squeezing. Corrode Metal. Any nonmagical weapon made of metal that hits the ooze corrodes. After dealing damage, the weapon takes a permanent and cumulative −1 penalty to damage rolls. If its penalty drops to −5, the weapon is destroyed. Nonmagical ammunition made of metal that hits the ooze is destroyed after dealing damage. The ooze can eat through 2-inch-thick, nonmagical metal in 1 round. False Appearance. While the ooze remains motionless, it is indistinguishable from an oily pool or wet rock."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Pseudopod. Melee Weapon Attack: +1 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage plus 7 (2d6) acid damage, and if the target is wearing nonmagical metal armor, its armor is partly corroded and takes a permanent and cumulative −1 penalty to the AC it offers. The armor is destroyed if the penalty reduces its AC to 10."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Amorphous", "Corrode Metal · 1 round", "False Appearance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Pseudopod · Melee attack · +1 to hit · 1d6 + 1 bludgeoning damage · 2d6 acid damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Gray Ooze"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20gray%20ooze_tftyp",
-              "Gray Ooze (creature) · https://5e.tools/bestiary.html#gray%20ooze_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20gray%20ooze_tftyp"
+        }
       }
     ],
     "groups": ["Ooze"]
@@ -7381,137 +5904,17 @@
       {
         "id": "printing-3ecb99239142386696204562",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 30",
-              "Hit dice · floor((8d8 + 24) ÷ 2)",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Construct",
-              "Speed · walk 30 ft., fly 30 ft.",
-              "Passive Perception · 14",
-              "Initiative · 1",
-              "XP · 550",
-              "Strength · 18",
-              "Dexterity · 13",
-              "Constitution · 16",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20helmed%20horror_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_helmed_horror"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium construct with challenge rating 4. Named abilities include Reduced Threat, Magic Resistance, Spell Immunity."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands the languages of its creator but can't speak"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "bludgeoning, piercing, slashing (from nonmagical attacks that aren't adamantine)",
-              "bludgeoning, piercing, slashing from nonmagical attacks that aren't adamantine"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["force", "necrotic", "poison", "force, necrotic, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded",
-              "charmed",
-              "deafened",
-              "frightened",
-              "paralyzed",
-              "petrified",
-              "poisoned",
-              "stunned",
-              "blinded, charmed, deafened, frightened, paralyzed, petrified, poisoned, stunned"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Helmed Horror"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": [
-              "Reduced Threat",
-              "Magic Resistance",
-              "Spell Immunity · fireball · heat metal · lightning bolt"
-            ]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack",
-              "Longsword · melee · +4 to hit · reach 5 ft. · 1d8 + 4 slashing (hit while wielding the weapon one-handed) · 1d10 + 4 slashing (hit while wielding the weapon two-handed)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Magic Resistance",
-              "Spell Immunity · Fireball · Heat metal · Lightning bolt"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Longsword · Melee attack · +4 to hit · 1d8 + 4 slashing damage · 1d10 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Helmed Horror"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20helmed%20horror_tftyp",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Heat metal (spell) · https://5e.tools/spells.html#heat%20metal_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Helmed Horror (creature) · https://5e.tools/bestiary.html#helmed%20horror_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20helmed%20horror_tftyp"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -7526,136 +5929,17 @@
       {
         "id": "printing-ce561166a03cff95824f8c80",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 68",
-              "Hit dice · floor((13d10 + 65) ÷ 2)",
-              "Challenge · 8",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · 30 ft.",
-              "Passive Perception · 11",
-              "Initiative · 3",
-              "XP · 1950",
-              "Strength · 19",
-              "Dexterity · 17",
-              "Constitution · 20",
-              "Intelligence · 5",
-              "Wisdom · 12",
-              "Charisma · 13",
-              "Creature tags · demon",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20hezrou_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_hezrou"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large fiend with challenge rating 8. Named abilities include Reduced Threat, Magic Resistance, Stench."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +5", "Con +6", "Wis +2", "Strength +5, Constitution +6, Wisdom +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal", "telepathy 120 ft.", "Abyssal, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "cold",
-              "fire",
-              "lightning",
-              "bludgeoning, piercing, slashing (from nonmagical attacks)",
-              "cold, fire, lightning, bludgeoning, piercing, slashing from nonmagical attacks"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["poisoned"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Hezrou"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Str +5, Con +6, Wis +2 Damage Resistances cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks Damage Immunities poison Condition Immunities poisoned Senses darkvision 120 ft., passive Perception 11 Languages Abyssal, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Magic Resistance. The hezrou has advantage on saving throws against spells and other magical effects. Stench. Any creature that starts its turn within 10 feet of the hezrou must succeed on a DC 12 Constitution saving throw or be poisoned until the start of its next turn. On a successful saving throw, the creature is immune to the hezrou’s stench for 24 hours."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The hezrou makes three attacks: one with its bite and two with its claws. Bite. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 15 (2d10 + 4) piercing damage. Claw. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 11 (2d6 + 4) slashing damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Magic Resistance",
-              "Stench · DC 12 Constitution save · 24 hours · within 10 feet · start of its next turn · Poisoned"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +5 to hit · 2d10 + 4 piercing damage · reach 5 ft.",
-              "Claws · Melee attack · +5 to hit · 2d6 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Hezrou"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20hezrou_tftyp",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Hezrou (creature) · https://5e.tools/bestiary.html#hezrou_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20hezrou_tftyp"
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -7670,105 +5954,17 @@
       {
         "id": "printing-8f6a44945e8219c1bb9e3711",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 37",
-              "Hit dice · floor((10d10 + 20) ÷ 2)",
-              "Challenge · 3",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 13",
-              "Initiative · 0",
-              "XP · 350",
-              "Strength · 18",
-              "Dexterity · 10",
-              "Constitution · 15",
-              "Intelligence · 6",
-              "Wisdom · 12",
-              "Charisma · 7",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20hook%20horror_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_hook_horror"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 3. Named abilities include Reduced Threat, Echolocation, Keen Hearing."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": [
-              "blindsight 60 ft.",
-              "darkvision 120 ft.",
-              "blindsight 60 ft., darkvision 120 ft."
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Hook Horror"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +1"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Hook Horror"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Reduced Threat", "Echolocation · deafened", "Keen Hearing"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack",
-              "Hook · melee · +4 to hit · reach 10 ft. · 2d6 + 4 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Echolocation · Deafened", "Keen Hearing · Perception"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Hook · Melee attack · +4 to hit · 2d6 + 4 piercing damage · reach 10 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Hook Horror"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20hook%20horror_tftyp",
-              "Deafened (condition) · https://5e.tools/conditionsdiseases.html#deafened_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Hook Horror (creature) · https://5e.tools/bestiary.html#hook%20horror_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20hook%20horror_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -7783,132 +5979,17 @@
       {
         "id": "printing-cd2da45df4828f21fe7366be",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 8",
-              "Hit points · 22",
-              "Hit dice · floor((6d10 + 12) ÷ 2)",
-              "Challenge · 2",
-              "Size · Large",
-              "Type · Ooze",
-              "Speed · 10 ft., climb 10 ft.",
-              "Passive Perception · 8",
-              "Initiative · -2",
-              "XP · 225",
-              "Strength · 15",
-              "Dexterity · 6",
-              "Constitution · 14",
-              "Intelligence · 2",
-              "Wisdom · 6",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20ochre%20jelly_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_ochre_jelly"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large ooze with challenge rating 2. Named abilities include Reduced Threat, Amorphous, Spider Climb."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["acid"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["lightning", "slashing", "lightning, slashing"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded",
-              "charmed",
-              "deafened",
-              "exhaustion",
-              "frightened",
-              "prone",
-              "blinded, charmed, deafened, exhaustion, frightened, prone"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Ochre Jelly"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large ooze, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Damage Resistances acid Damage Immunities lightning, slashing Condition Immunities blinded, charmed, deafened, exhaustion, frightened, prone Senses blindsight 60 ft. (blind beyond this radius), passive Perception 8 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amorphous. The jelly can move through a space as narrow as 1 inch wide without squeezing. Spider Climb. The jelly can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Pseudopod. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) bludgeoning damage plus 3 (1d6) acid damage."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Split. When a jelly that is Medium or larger is subjected to lightning or slashing damage, it splits into two new jellies if it has at least 10 hit points. Each new jelly has hit points equal to half the original jelly’s, rounded down. New jellies are one size smaller than the original jelly."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Amorphous", "Spider Climb"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Pseudopod · Melee attack · +2 to hit · 2d6 + 2 bludgeoning damage · 1d6 acid damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Split · 10 hit points"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Ochre Jelly"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20ochre%20jelly_tftyp",
-              "Ochre Jelly (creature) · https://5e.tools/bestiary.html#ochre%20jelly_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20ochre%20jelly_tftyp"
+        }
       }
     ],
     "groups": ["Ooze"]
@@ -7923,113 +6004,17 @@
       {
         "id": "printing-b2600639ae809e87f5ff7498",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 57",
-              "Hit dice · floor((12d10 + 48) ÷ 2)",
-              "Challenge · 5",
-              "Size · Large",
-              "Type · Aberration",
-              "Speed · 30 ft.",
-              "Passive Perception · 11",
-              "Initiative · 0",
-              "XP · 900",
-              "Strength · 16",
-              "Dexterity · 11",
-              "Constitution · 19",
-              "Intelligence · 6",
-              "Wisdom · 13",
-              "Charisma · 6",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20otyugh_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_otyugh"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large aberration with challenge rating 5. Named abilities include Reduced Threat, Limited Telepathy, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +5", "Constitution +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Otyugh"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Otyugh"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large aberration, neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Con +5 Senses darkvision 120 ft., passive Perception 11 Languages Otyugh"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Limited Telepathy. The otyugh can magically transmit simple messages and images to any creature within 120 feet of it that can understand a language. This form of telepathy doesn’t allow the receiving creature to telepathically respond."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The otyugh makes three attacks: one with its bite and two with its tentacles. Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 12 (2d8 + 3) piercing damage. If the target is a creature, it must succeed on a DC 13 Constitution saving throw against disease or become poisoned until the disease is cured. Every 24 hours that elapse, the target must repeat the saving throw, reducing its hit point maximum by 5 (1d10) on a failure. The disease is cured on a success. The target dies if the disease reduces its hit point maximum to 0. This reduction to the target’s hit point maximum lasts until the disease is cured. Tentacle. Melee Weapon Attack: +4 to hit, reach 10 ft., one target. Hit: 7 (1d8 + 3) bludgeoning damage plus 4 (1d8) piercing damage. If the target is Medium or smaller, it is grappled (escape DC 11) and restrained until the grapple ends. The otyugh has two tentacles, each of which can grapple one target. Tentacle Slam. The otyugh slams creatures grappled by it into each other or a solid surface. Each creature must succeed on a DC 12 Constitution saving throw or take 10 (2d6 + 3) bludgeoning damage and be stunned until the end of the otyugh’s next turn. On a successful save, the target takes half the bludgeoning damage and isn’t stunned."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Limited Telepathy · within 120 feet"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +4 to hit · 2d8 + 3 piercing damage · DC 13 Constitution save · 1d10 · reach 5 ft. · 24 hours · Poisoned",
-              "Tentacle · Melee attack · +4 to hit · 1d8 + 3 bludgeoning damage · 1d8 piercing damage · reach 10 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Otyugh"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20otyugh_tftyp",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Otyugh (creature) · https://5e.tools/bestiary.html#otyugh_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20otyugh_tftyp"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -8044,109 +6029,17 @@
       {
         "id": "printing-387fb71c0adc2126aed81274",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 29",
-              "Hit dice · floor((7d10 + 21) ÷ 2)",
-              "Challenge · 3",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · 40 ft.",
-              "Passive Perception · 13",
-              "Initiative · 1",
-              "XP · 350",
-              "Strength · 20",
-              "Dexterity · 12",
-              "Constitution · 17",
-              "Intelligence · 3",
-              "Wisdom · 12",
-              "Charisma · 7",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20owlbear_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_owlbear"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 3. Named abilities include Reduced Threat, Keen Sight and Smell, Beak."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +1"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Owlbear"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +1 Senses darkvision 60 ft., passive Perception 13 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Sight and Smell. The owlbear has advantage on Wisdom (Perception) checks that rely on sight or smell."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The owlbear makes two attacks: one with its beak and one with its claws. Beak. Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 10 (1d10 + 5) piercing damage. Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 14 (2d8 + 5) slashing damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Keen Sight and Smell · Perception"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Beak · Melee attack · +5 to hit · 1d10 + 5 piercing damage · reach 5 ft.",
-              "Claws · Melee attack · +5 to hit · 2d8 + 5 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Owlbear"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20owlbear_tftyp",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Owlbear (creature) · https://5e.tools/bestiary.html#owlbear_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20owlbear_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -8161,110 +6054,17 @@
       {
         "id": "printing-f8bcd8046dc0bd24f124828a",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 16",
-              "Hit dice · floor((6d8 + 6) ÷ 2)",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · walk 20 ft., fly 60 ft.",
-              "Passive Perception · 15",
-              "Initiative · 1",
-              "XP · 225",
-              "Strength · 16",
-              "Dexterity · 12",
-              "Constitution · 13",
-              "Intelligence · 9",
-              "Wisdom · 12",
-              "Charisma · 10",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20peryton_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_peryton"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium monstrosity with challenge rating 2. Named abilities include Reduced Threat, Dive Attack, Flyby."
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands Common and Elvish but can't speak"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "bludgeoning, piercing, slashing (from nonmagical attacks)",
-              "bludgeoning, piercing, slashing from nonmagical attacks"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Peryton"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Reduced Threat", "Dive Attack · 2d8 damage", "Flyby", "Keen Sight and Smell"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack",
-              "Gore · melee · +3 to hit · reach 5 ft. · 1d8 + 3 piercing (hit)",
-              "Talons · melee · +3 to hit · reach 5 ft. · 2d4 + 3 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Reduced Threat",
-              "Dive Attack · 2d8",
-              "Flyby",
-              "Keen Sight and Smell · Perception"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Gore · Melee attack · +3 to hit · 1d8 + 3 piercing damage · reach 5 ft.",
-              "Talons · Melee attack · +3 to hit · 2d4 + 3 piercing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Peryton"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20peryton_tftyp",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Peryton (creature) · https://5e.tools/bestiary.html#peryton_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20peryton_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -8279,115 +6079,17 @@
       {
         "id": "printing-9faed2bc59652df1c6d9360e",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 97",
-              "Hit dice · floor((17d12 + 85) ÷ 2)",
-              "Challenge · 11",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · 30 ft., burrow 20 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "XP · 3600",
-              "Strength · 24",
-              "Dexterity · 13",
-              "Constitution · 21",
-              "Intelligence · 4",
-              "Wisdom · 10",
-              "Charisma · 5",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20remorhaz_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_remorhaz"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 11. Named abilities include Reduced Threat, Heated Body, Bite."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": [
-              "darkvision 60 ft.",
-              "tremorsense 60 ft.",
-              "darkvision 60 ft., tremorsense 60 ft."
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["cold", "fire", "cold, fire"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Remorhaz"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Damage Immunities cold, fire Senses darkvision 60 ft., tremorsense 60 ft., passive Perception 10 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Heated Body. A creature that touches the remorhaz or hits it with a melee attack while within 5 feet of it takes 10 (3d6) fire damage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee Weapon Attack: +9 to hit, reach 10 ft., one target. Hit: 40 (6d10 + 7) piercing damage plus 10 (3d6) fire damage. If the target is a creature, it is grappled (escape DC 15). Until this grapple ends, the target is restrained, and the remorhaz can’t bite another target. Swallow. The remorhaz makes one bite attack against a Medium or smaller creature it is grappling. If the attack hits, that creature takes the bite’s damage and is swallowed, and the grapple ends. While swallowed, the creature is blinded and restrained, it has total cover against attacks and other effects outside the remorhaz, and it takes 21 (6d6) acid damage at the start of each of the remorhaz’s turns. If the remorhaz takes 30 damage or more on a single turn from a creature inside it, the remorhaz must succeed on a DC 13 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the remorhaz. If the remorhaz dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 15 feet of movement, exiting prone."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Heated Body · 3d6 fire damage · within 5 feet"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bite · Melee attack · +9 to hit · 6d10 + 7 piercing damage · 3d6 fire damage · Escape DC 15 · reach 10 ft. · Grappled · Restrained",
-              "Swallow · 6d6 acid damage · DC 13 Constitution save · within 10 feet · Blinded · Restrained · Prone"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Remorhaz"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20remorhaz_tftyp",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Blinded (condition) · https://5e.tools/conditionsdiseases.html#blinded_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Remorhaz (creature) · https://5e.tools/bestiary.html#remorhaz_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20remorhaz_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -8402,129 +6104,17 @@
       {
         "id": "printing-1e4dbcae164ae99f7e104349",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 89",
-              "Hit dice · floor((17d10 + 85) ÷ 2)",
-              "Challenge · 10",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · -1",
-              "XP · 2950",
-              "Strength · 22",
-              "Dexterity · 9",
-              "Constitution · 20",
-              "Intelligence · 3",
-              "Wisdom · 11",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20stone%20golem_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_stone_golem"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large construct with challenge rating 10. Named abilities include Reduced Threat, Immutable Form, Magic Resistance."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands the languages of its creator but can't speak"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "poison",
-              "psychic",
-              "bludgeoning, piercing, slashing (from nonmagical attacks that aren't adamantine)",
-              "poison, psychic, bludgeoning, piercing, slashing from nonmagical attacks that aren't adamantine"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "charmed",
-              "exhaustion",
-              "frightened",
-              "paralyzed",
-              "petrified",
-              "poisoned",
-              "charmed, exhaustion, frightened, paralyzed, petrified, poisoned"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Stone Golem"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large construct, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Damage Immunities poison, psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren’t adamantine Condition Immunities charmed, exhaustion, frightened, paralyzed, petrified, poisoned Senses darkvision 120 ft., passive Perception 10 Languages understands the languages of its creator but can’t speak"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Immutable Form. The golem is immune to any spell or effect that would alter its form. Magic Resistance. The golem has advantage on saving throws against spells and other magical effects. Magic Weapons. The golem’s weapon attacks are magical."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The golem makes two slam attacks. Slam. Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 19 (3d8 + 6) bludgeoning damage. Slow (Recharge 5–6). The golem targets one or more creatures it can see within 10 feet of it. Each target must make a DC 15 Wisdom saving throw against this magic. On a failed save, a target can’t use reactions, its speed is halved, and it can’t make more than one attack on its turn. In addition, the target can take either an action or a bonus action on its turn, not both. These effects last for 1 minute. A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Immutable Form", "Magic Resistance", "Magic Weapons"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Slam · Melee attack · +8 to hit · 3d8 + 6 bludgeoning damage · reach 5 ft.",
-              "Slow (Recharge 5–6) · DC 15 Wisdom save · 1 minute · within 10 feet · Repeat the save at the end of each turn · Half speed"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Stone Golem"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20stone%20golem_tftyp",
-              "Stone Golem (creature) · https://5e.tools/bestiary.html#stone%20golem_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20stone%20golem_tftyp"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -8539,136 +6129,17 @@
       {
         "id": "printing-fc93f29d5120d9f1c90a5e69",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 52",
-              "Hit dice · floor((11d10 + 44) ÷ 2)",
-              "Challenge · 6",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · 40 ft., fly 60 ft.",
-              "Passive Perception · 11",
-              "Initiative · 2",
-              "XP · 1150",
-              "Strength · 17",
-              "Dexterity · 15",
-              "Constitution · 18",
-              "Intelligence · 8",
-              "Wisdom · 13",
-              "Charisma · 8",
-              "Creature tags · demon",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20vrock_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_vrock"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large fiend with challenge rating 6. Named abilities include Reduced Threat, Magic Resistance, Beak."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +3", "Wis +2", "Cha +0", "Dexterity +3, Wisdom +2, Charisma +0"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal", "telepathy 120 ft.", "Abyssal, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "cold",
-              "fire",
-              "lightning",
-              "bludgeoning, piercing, slashing (from nonmagical attacks)",
-              "cold, fire, lightning, bludgeoning, piercing, slashing from nonmagical attacks"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["poisoned"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Vrock"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Dex +3, Wis +2, Cha +0 Damage Resistances cold, fire, lightning; bludgeoning, piercing, and slashing from nonmagical attacks Damage Immunities poison Condition Immunities poisoned Senses darkvision 120 ft., passive Perception 11 Languages Abyssal, telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Magic Resistance. The vrock has advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The vrock makes two attacks: one with its beak and one with its talons. Beak. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 10 (2d6 + 3) piercing damage. Talons. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 14 (2d10 + 3) slashing damage. Spores (Recharge 6). A 15-foot-radius cloud of toxic spores extends out from the vrock. The spores spread around corners. Each creature in that area must succeed on a DC 12 Constitution saving throw or become poisoned. While poisoned in this way, a target takes 5 (1d10) poison damage at the start of each of its turns. A target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Emptying a vial of holy water on the target also ends the effect on it. Stunning Screech (1/Day). The vrock emits a horrific screech. Each creature within 20 feet of it that can hear it and that isn’t a demon must succeed on a DC 12 Constitution saving throw or be stunned until the end of the vrock’s next turn."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Beak · Melee attack · +4 to hit · 2d6 + 3 piercing damage · reach 5 ft.",
-              "Talons · Melee attack · +4 to hit · 2d10 + 3 slashing damage · reach 5 ft.",
-              "Spores (Recharge 6) · DC 12 Constitution save · 1d10 poison damage · Repeat the save at the end of each turn · Poisoned · Holy Water (Flask)",
-              "Stunning Screech (1/Day) · DC 12 Constitution save · within 20 feet · Stunned"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Vrock"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20vrock_tftyp",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Stunned (condition) · https://5e.tools/conditionsdiseases.html#stunned_phb",
-              "Vrock (creature) · https://5e.tools/bestiary.html#vrock_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20vrock_tftyp"
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -8683,132 +6154,17 @@
       {
         "id": "printing-ec4a25a315a9c3b321623cba",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 22",
-              "Hit dice · floor((6d8 + 18) ÷ 2)",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · 30 ft.",
-              "Passive Perception · 13",
-              "Initiative · 2",
-              "XP · 350",
-              "Strength · 15",
-              "Dexterity · 14",
-              "Constitution · 16",
-              "Intelligence · 10",
-              "Wisdom · 13",
-              "Charisma · 15",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20wight_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_wight"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 3. Named abilities include Reduced Threat, Sunlight Sensitivity, Life Drain."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["the languages it knew in life"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +1", "Stealth +2", "Perception +1, Stealth +2"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic",
-              "bludgeoning, piercing, slashing (from nonmagical attacks that aren't silvered)",
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks that aren't silvered"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["exhaustion", "poisoned", "exhaustion, poisoned"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Wight"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium undead, neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +1, Stealth +2 Damage Resistances necrotic; bludgeoning, piercing, and slashing from nonmagical attacks that aren’t silvered Damage Immunities poison Condition Immunities exhaustion, poisoned Senses darkvision 60 ft., passive Perception 13 Languages the languages it knew in life"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Sunlight Sensitivity. While in sunlight, the wight has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The wight makes two longsword attacks or two longbow attacks. It can use its Life Drain in place of one longsword attack. Life Drain. Melee Weapon Attack: +2 to hit, reach 5 ft., one creature. Hit: 5 (1d6 + 2) necrotic damage. The target must succeed on a DC 11 Constitution saving throw or its hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the target finishes a long rest. The target dies if this effect reduces its hit point maximum to 0. A humanoid slain by this attack rises 24 hours later as a zombie under the wight’s control, unless the humanoid is restored to life or its body is destroyed. The wight can have no more than twelve zombies under its control at one time. Longsword. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) slashing damage, or 7 (1d10 + 2) slashing damage if used with two hands. Longbow. Ranged Weapon Attack: +2 to hit, range 150/600 ft., one target. Hit: 6 (1d8 + 2) piercing damage."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat", "Sunlight Sensitivity · Perception"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Life Drain · Melee attack · +2 to hit · 1d6 + 2 necrotic damage · DC 11 Constitution save · reach 5 ft. · 24 hours · Zombie",
-              "Longsword · Melee attack · +2 to hit · 1d8 + 2 slashing damage · 1d10 + 2 slashing damage · reach 5 ft.",
-              "Longbow · Ranged attack · +2 to hit · 1d8 + 2 piercing damage · range 150/600 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Wight"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20wight_tftyp",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Zombie (creature) · https://5e.tools/bestiary.html#zombie_mm",
-              "Wight (creature) · https://5e.tools/bestiary.html#wight_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20wight_tftyp"
+        }
       }
     ],
     "groups": ["Undead"]
@@ -8823,103 +6179,17 @@
       {
         "id": "printing-d2fbf12a4056ebc144889b24",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 55",
-              "Hit dice · floor((13d10 + 39) ÷ 2)",
-              "Challenge · 6",
-              "Size · Large",
-              "Type · Dragon",
-              "Speed · 20 ft., fly 80 ft.",
-              "Passive Perception · 14",
-              "Initiative · 0",
-              "XP · 1150",
-              "Strength · 19",
-              "Dexterity · 10",
-              "Constitution · 16",
-              "Intelligence · 5",
-              "Wisdom · 12",
-              "Charisma · 6",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20wyvern_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_wyvern"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large dragon with challenge rating 6. Named abilities include Reduced Threat, Bite, Claws."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Wyvern"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large dragon, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +2 Senses darkvision 60 ft., passive Perception 14 Languages —"
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The wyvern makes two attacks: one with its bite and one with its stinger. While flying, it can use its claws in place of one other attack. Bite. Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. Claws. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage. Stinger. Melee Weapon Attack: +5 to hit, reach 10 ft., one creature. Hit: 11 (2d6 + 4) piercing damage. The target must make a DC 13 Constitution saving throw, taking 24 (7d6) poison damage on a failed save, or half as much damage on a successful one."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "Reduced threat. Subtract 2 from ability checks and unlisted saves. Listed attacks, saves, and save DCs already include the reduction. Use the listed XP.",
-              "Subtract 2 from ability checks and saves that have no listed modifier. Listed skill and save bonuses, initiative, attack bonuses, and DCs already include their adjustments. Use the shown XP."
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reduced Threat"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +5 to hit · 2d6 + 4 piercing damage · reach 10 ft.",
-              "Claws · Melee attack · +5 to hit · 2d8 + 4 slashing damage · reach 5 ft.",
-              "Stinger · Melee attack · +5 to hit · 2d6 + 4 piercing damage · DC 13 Constitution save · 7d6 poison damage · reach 10 ft. · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Wyvern"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 113 · https://5e.tools/bestiary.html#reduced-threat%20wyvern_tftyp",
-              "Wyvern (creature) · https://5e.tools/bestiary.html#wyvern_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#reduced-threat%20wyvern_tftyp"
+        }
       }
     ],
     "groups": ["Dragon"]
