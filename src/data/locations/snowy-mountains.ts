@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'lucide/MountainSnow',
   type: 'wilderness',
   parent: refs.locations.drakemoor,
-  at: [1914, 492],
+  at: [1934, 402],
   notes: [
     [
       'A mountain range on the route from ',

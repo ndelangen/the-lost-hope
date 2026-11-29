@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-crater-bridge-illustration.png',
   type: 'landmark',
   parent: refs.locations.drakemoor,
-  at: [1332, 582],
+  at: [1773, 500],
   notes: [
     [
       'A wooden bridge on the forest road beyond ',
