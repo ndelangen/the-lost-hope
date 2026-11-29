@@ -10,13 +10,12 @@ import { copyFile, mkdir, readFile, rename, stat, writeFile } from 'node:fs/prom
 import { availableParallelism, homedir } from 'node:os'
 import { dirname, extname, join } from 'node:path'
 
-import { ORIGINAL_IMAGE_SOURCES, RESPONSIVE_IMAGE_SOURCES } from '../image-sources.ts'
+import { ORIGINAL_IMAGE_SOURCES } from '../image-sources.ts'
 
 export const ROOT = process.cwd()
 export const LOCK_PATH = 'assets/images.lock.json'
 export const MEDIA_BUCKET = 'thelosthope-media-src'
-export const MEDIA_ORIGIN =
-  process.env.MEDIA_ORIGIN ?? 'https://pub-47d3ac413b184802801be1b2ae9de92d.r2.dev'
+export const MEDIA_ORIGIN = process.env.MEDIA_ORIGIN ?? 'https://lost-hope-media.dune.zone'
 
 export type LockEntry = { sha256: string; bytes: number }
 export type Lock = Record<string, LockEntry>
@@ -222,7 +221,12 @@ export async function hashFile(path: string): Promise<LockEntry> {
   return { sha256: sha256(bytes), bytes: bytes.byteLength }
 }
 
-export async function eachLimited<T>(items: readonly T[], work: (item: T) => Promise<void>) {
+/** Runs `work` over the items with at most `limit` in flight: 8 by default, more for small requests. */
+export async function eachLimited<T>(
+  items: readonly T[],
+  work: (item: T) => Promise<void>,
+  limit = Math.min(8, availableParallelism()),
+) {
   let next = 0
   const worker = async (): Promise<void> => {
     while (next < items.length) {
@@ -231,7 +235,7 @@ export async function eachLimited<T>(items: readonly T[], work: (item: T) => Pro
       await work(item)
     }
   }
-  await Promise.all(Array.from({ length: Math.min(8, availableParallelism()) }, worker))
+  await Promise.all(Array.from({ length: limit }, worker))
 }
 
 export type PullResult = { restored: string[]; edited: string[]; failed: string[] }
@@ -280,6 +284,28 @@ export async function pullOriginals(
 }
 
 /**
+ * Registered originals edited in this checkout since it last synced: on disk, but neither the
+ * locked version nor the version this checkout last pulled. Builds show these from the local
+ * file, so a revision can be previewed before it is uploaded.
+ */
+export async function locallyEdited(paths: readonly string[]): Promise<Set<string>> {
+  const lock = await readLock()
+  const synced = await readSynced()
+  const edited = new Set<string>()
+  await eachLimited(
+    paths.filter((path) => lock[path]),
+    async (path) => {
+      const current = await fileState(path, synced)
+      if (!current) return
+      if (current.sha256 === lock[path].sha256) synced[path] = current
+      else if (synced[path]?.sha256 !== current.sha256) edited.add(path)
+    },
+  )
+  await writeSynced(synced)
+  return edited
+}
+
+/**
  * Records the versions this checkout just uploaded, so a later pull treats them as synced. A file
  * edited again since its upload is left unrecorded, so the next sync uploads that edit instead of
  * a pull replacing it.
@@ -293,35 +319,4 @@ export async function recordSynced(uploaded: Lock): Promise<void> {
       synced[path] = { sha256: hash, bytes, mtimeMs: info.mtimeMs }
   })
   await writeSynced(synced)
-}
-
-/**
- * The automatic half, run before images are generated: fetches what is missing and refuses to
- * continue while any registered original is absent or differs from the lock, so stale art can
- * never be built or shipped.
- */
-export async function requireOriginals(): Promise<void> {
-  const lock = await readLock()
-  const paths = RESPONSIVE_IMAGE_SOURCES.map((source) => source.repositoryPath)
-  const { restored, edited, failed } = await pullOriginals(paths)
-  if (restored.length > 0) console.log(`Fetched ${restored.length} originals into this checkout`)
-
-  const unlocked = paths.filter((path) => !lock[path])
-  const problems = [
-    ...failed.map((line) => `  could not fetch ${line}`),
-    ...edited.map((path) => `  ${path} differs from ${LOCK_PATH}`),
-    ...unlocked
-      .filter((path) => !existsSync(join(ROOT, path)))
-      .map((path) => `  ${path} is registered but has no file and no lock entry`),
-  ]
-  if (problems.length > 0) {
-    throw new Error(
-      `Original artwork is not in step with ${LOCK_PATH}:\n${problems.join('\n')}\nOn the Mac, \`bun run media:sync\` uploads new or edited art. To take the locked version instead, delete the local file.`,
-    )
-  }
-  if (unlocked.length > 0) {
-    console.warn(
-      `${unlocked.length} registered originals are not uploaded yet; run \`bun run media:sync\` on the Mac:\n${unlocked.map((path) => `  ${path}`).join('\n')}`,
-    )
-  }
 }

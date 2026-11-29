@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 
 import { Resvg } from '@resvg/resvg-js'
 import {
@@ -29,6 +29,7 @@ import {
   validatePublicPageDescriptors,
   type PublicPageDescriptor,
 } from '../src/lib/public-page-descriptors'
+import { pullOriginals, readLock, sha256 } from './media/originals.ts'
 import { PUBLIC_PAGE_PATHS_FILE } from './public-page-paths'
 import { localSocialImagePath } from './social-image-assets'
 
@@ -450,10 +451,30 @@ async function generate(): Promise<void> {
   }
   await mkdir(dirname(GENERATED_MODULE), { recursive: true })
 
+  // A locked original is named by its content hash, so paths need no artwork on disk. Rendering
+  // does, and fetches just the originals these cards use.
+  const lock = await readLock()
+  const images = new Map(
+    PUBLIC_PAGE_DESCRIPTORS.flatMap((page) => {
+      const path = localSocialImagePath(ROOT, page)
+      return path ? [[page.path, path] as const] : []
+    }),
+  )
+  const lockedPath = (path: string) => relative(ROOT, path)
+  if (!pathsOnly) {
+    const pulled = await pullOriginals(
+      [...new Set(images.values())].map(lockedPath).filter((path) => lock[path]),
+    )
+    if (pulled.failed.length > 0) throw new Error(`Could not fetch:\n${pulled.failed.join('\n')}`)
+  }
+
   const paths: Record<string, string> = {}
   for (const page of PUBLIC_PAGE_DESCRIPTORS) {
-    const imagePath = localSocialImagePath(ROOT, page)
-    const imageBytes = imagePath ? await readFile(imagePath) : undefined
+    const imagePath = images.get(page.path)
+    const imageBytes = imagePath && !pathsOnly ? await readFile(imagePath) : undefined
+    const imageIdentity = imagePath
+      ? (lock[lockedPath(imagePath)]?.sha256 ?? sha256(imageBytes ?? (await readFile(imagePath))))
+      : ''
     const digest = createHash('sha256')
       .update(JSON.stringify(page))
       .update(SOCIAL_PREVIEW_VERSION)
@@ -461,7 +482,7 @@ async function generate(): Promise<void> {
       .update(fontBytes[0])
       .update(fontBytes[1])
       .update(fontBytes[2])
-      .update(imageBytes ?? '')
+      .update(imageIdentity)
       .digest('hex')
       .slice(0, 16)
     const fileName = `${safeFileStem(page.path)}.${digest}.jpg`

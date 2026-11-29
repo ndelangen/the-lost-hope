@@ -54,19 +54,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # The generator reuses derivatives whose source digest is unchanged, so a partial
-      # restore (restore-keys) still skips every image the change did not touch.
-      - name: Restore responsive images
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            public/assets/generated-images
-            node_modules/.cache/responsive-images.json
-          key: responsive-images-${{ hashFiles('assets/images.lock.json', 'scripts/image-sources.ts', 'scripts/generate-responsive-images.ts') }}
-          restore-keys: responsive-images-
-
       # Same checks as `bun run verify`, split into steps so a failure is easy to spot.
-      # Responsive images are generated once (by typecheck) and reused by the steps after it.
       - name: Generated refs are current
         run: bun run generate:refs:check
 
@@ -205,16 +193,6 @@ jobs:
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
-
-      # Verify saved these derivatives just before; without them the build regenerates every image.
-      - name: Restore responsive images
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            public/assets/generated-images
-            node_modules/.cache/responsive-images.json
-          key: responsive-images-${{ hashFiles('assets/images.lock.json', 'scripts/image-sources.ts', 'scripts/generate-responsive-images.ts') }}
-          restore-keys: responsive-images-
 
       - name: Install Netlify CLI
         run: npm install --prefix "$RUNNER_TEMP/netlify-cli" --no-audit --no-fund netlify-cli@27.20.1
