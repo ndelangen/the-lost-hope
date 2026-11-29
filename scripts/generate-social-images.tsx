@@ -445,14 +445,10 @@ async function generate(): Promise<void> {
     ),
   )
 
-  if (!pathsOnly) {
-    await rm(OUTPUT_DIRECTORY, { recursive: true, force: true })
-    await mkdir(OUTPUT_DIRECTORY, { recursive: true })
-  }
+  if (!pathsOnly) await mkdir(OUTPUT_DIRECTORY, { recursive: true })
   await mkdir(dirname(GENERATED_MODULE), { recursive: true })
 
-  // A locked original is named by its content hash, so paths need no artwork on disk. Rendering
-  // does, and fetches just the originals these cards use.
+  // A locked original is named by its content hash, so paths need no artwork on disk.
   const lock = await readLock()
   const images = new Map(
     PUBLIC_PAGE_DESCRIPTORS.flatMap((page) => {
@@ -461,19 +457,13 @@ async function generate(): Promise<void> {
     }),
   )
   const lockedPath = (path: string) => relative(ROOT, path)
-  if (!pathsOnly) {
-    const pulled = await pullOriginals(
-      [...new Set(images.values())].map(lockedPath).filter((path) => lock[path]),
-    )
-    if (pulled.failed.length > 0) throw new Error(`Could not fetch:\n${pulled.failed.join('\n')}`)
-  }
 
   const paths: Record<string, string> = {}
+  const fileNames = new Map<string, string>()
   for (const page of PUBLIC_PAGE_DESCRIPTORS) {
     const imagePath = images.get(page.path)
-    const imageBytes = imagePath && !pathsOnly ? await readFile(imagePath) : undefined
     const imageIdentity = imagePath
-      ? (lock[lockedPath(imagePath)]?.sha256 ?? sha256(imageBytes ?? (await readFile(imagePath))))
+      ? (lock[lockedPath(imagePath)]?.sha256 ?? sha256(await readFile(imagePath)))
       : ''
     const digest = createHash('sha256')
       .update(JSON.stringify(page))
@@ -486,8 +476,41 @@ async function generate(): Promise<void> {
       .digest('hex')
       .slice(0, 16)
     const fileName = `${safeFileStem(page.path)}.${digest}.jpg`
-    const publicPath = `/social-previews/${fileName}`
-    if (!pathsOnly) {
+    fileNames.set(page.path, fileName)
+    paths[page.path] = `/social-previews/${fileName}`
+  }
+
+  let rendered = 0
+  if (!pathsOnly) {
+    // Each card is named by everything that decides its pixels, so a card left from an earlier
+    // deploy (CI restores the folder from its cache) is reused as it is. Only new cards are drawn.
+    const wanted = new Set(fileNames.values())
+    const present = new Set(await readdir(OUTPUT_DIRECTORY))
+    await Promise.all(
+      [...present]
+        .filter((file) => !wanted.has(file))
+        .map((file) => rm(join(OUTPUT_DIRECTORY, file), { force: true })),
+    )
+    const toRender = PUBLIC_PAGE_DESCRIPTORS.filter(
+      (page) => !present.has(fileNames.get(page.path) ?? ''),
+    )
+
+    // Rendering needs the artwork, so fetch just the originals the new cards use.
+    const pulled = await pullOriginals(
+      [
+        ...new Set(
+          toRender.flatMap((page) => {
+            const path = images.get(page.path)
+            return path ? [lockedPath(path)] : []
+          }),
+        ),
+      ].filter((path) => lock[path]),
+    )
+    if (pulled.failed.length > 0) throw new Error(`Could not fetch:\n${pulled.failed.join('\n')}`)
+
+    for (const page of toRender) {
+      const imagePath = images.get(page.path)
+      const imageBytes = imagePath ? await readFile(imagePath) : undefined
       const imageDataUrl = imageBytes
         ? prepareBackgroundImage(imageBytes, page.pageKind === 'novel' ? 2 : 1)
         : undefined
@@ -502,9 +525,9 @@ async function generate(): Promise<void> {
       if (jpeg.byteLength > 1_000_000) {
         throw new Error(`${page.path} social image is ${jpeg.byteLength} bytes (limit: 1 MB)`)
       }
-      await writeFile(join(OUTPUT_DIRECTORY, fileName), jpeg)
+      await writeFile(join(OUTPUT_DIRECTORY, fileNames.get(page.path) as string), jpeg)
+      rendered += 1
     }
-    paths[page.path] = publicPath
   }
 
   if (!pathsOnly) {
@@ -552,7 +575,7 @@ async function generate(): Promise<void> {
     )
   }
   console.log(
-    `${pathsOnly ? 'Generated social image paths for' : 'Generated'} ${PUBLIC_PAGE_DESCRIPTORS.length}${pathsOnly ? ' pages' : ' social images'} in ${Math.round(performance.now() - startedAt)} ms`,
+    `${pathsOnly ? 'Generated social image paths for' : 'Generated'} ${PUBLIC_PAGE_DESCRIPTORS.length}${pathsOnly ? ' pages' : ` social images (${rendered} drawn, ${PUBLIC_PAGE_DESCRIPTORS.length - rendered} reused)`} in ${Math.round(performance.now() - startedAt)} ms`,
   )
 }
 
