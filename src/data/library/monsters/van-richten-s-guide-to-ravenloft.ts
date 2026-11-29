@@ -2449,6 +2449,124 @@ export default createPublicationMonsters({
         saves: { int: 'proficient', wis: 'proficient', cha: 'proficient' },
         senses: { darkvision: 120 },
         conditionImmunities: [rules.frightened],
+        options: [
+          {
+            key: 'blazing-boon',
+            name: 'Blazing Boon',
+            type: 'undead',
+            abilities: [
+              {
+                key: 'blazing-boon',
+                name: 'Blazing Boon',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  "The priest sloughs off its flesh, and its skeleton crumbles away, leaving only its skull. Its stat block is replaced by that of a flameskull, but it retains its Tattoo of Osybus trait, and all fire damage it deals becomes necrotic damage. The Tattoo of Osybus now appears carved into the skull's forehead.",
+                ],
+              },
+            ],
+          },
+          {
+            key: 'deathly-boon',
+            name: 'Deathly Boon',
+            type: 'undead',
+            abilities: [
+              {
+                key: 'deathly-boon',
+                name: 'Deathly Boon',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                intent: 'damage',
+                save: {
+                  ability: 'con',
+                  dc: 'int',
+                  target: { area: { shape: rules.sphere, size: 60 } },
+                  onFail: {
+                    damage: [{ dice: '8d6', type: rules.necrotic }],
+                  },
+                  onSuccess: 'half',
+                },
+                text: [
+                  "The priest's visage becomes bone white, and its challenge rating increases by 1. It can cast ",
+                  refs.spells.animate_dead_srd_5_1,
+                  ' and create undead once per day each, using Intelligence as the spellcasting ability, and it gains the following action: ',
+                  refs.spells.circle_of_death_srd_5_1,
+                  ' (Spell; (Recharge 5|m–6)).',
+                ],
+              },
+            ],
+          },
+          {
+            key: 'dread-boon',
+            name: 'Dread Boon',
+            type: 'undead',
+            abilities: [
+              {
+                key: 'dread-boon',
+                name: 'Dread Boon',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  'Eerie whispers can now be heard around the priest. Any non-Undead creature that starts its turn within 30 feet of the priest must succeed on a ',
+                  { dc: 'int', save: 'wis' },
+                  ' Wisdom saving throw or be ',
+                  rules.frightened,
+                  " of the priest until the start of the creature's next turn.",
+                ],
+              },
+            ],
+          },
+          {
+            key: 'ectoplasmic-boon',
+            name: 'Ectoplasmic Boon',
+            type: 'undead',
+            abilities: [
+              {
+                key: 'ectoplasmic-boon',
+                name: 'Ectoplasmic Boon',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  "An otherworldly slime drips off the priest and fades away moments later, leaving a greenish stain. When any creature starts its turn within 10 feet of the priest, the priest can reduce that creature's speed by 10 feet until the start of the creature's next turn, until which the creature is covered by ectoplasm. In addition, as an action, the priest can use the slime to make itself look and feel like any creature that is Medium or Small, while retaining its game statistics. This transformation lasts for 8 hours or until the priest drops to 0 hit points.",
+                ],
+              },
+            ],
+          },
+          {
+            key: 'spectral-boon',
+            name: 'Spectral Boon',
+            type: 'undead',
+            abilities: [
+              {
+                key: 'spectral-boon',
+                name: 'Spectral Boon',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  'The priest now appears wraithlike, and its challenge rating increases by 1. It gains resistance to all damage but force, radiant, and psychic, and it is vulnerable to radiant damage. It can also move through creatures and objects as if they were difficult terrain, but it takes ',
+                  { roll: '1d10' },
+                  ' force damage if it ends its turn inside a creature or an object.',
+                ],
+              },
+            ],
+          },
+          {
+            key: 'vampiric-boon',
+            name: 'Vampiric Boon',
+            type: 'undead',
+            abilities: [
+              {
+                key: 'vampiric-boon',
+                name: 'Vampiric Boon',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  "When the priest deals necrotic damage to any creature, the priest gains a number of temporary hit points equal to half that necrotic damage. The priest's speed also increases by 10 feet.",
+                ],
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'tattoo-of-osybus',

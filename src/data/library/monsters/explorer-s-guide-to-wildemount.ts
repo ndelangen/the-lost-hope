@@ -4212,6 +4212,29 @@ export default createPublicationMonsters({
         scores: { str: 14, dex: 10, con: 11, int: 8, wis: 8, cha: 16 },
         skills: { arcana: 'proficient', persuasion: 'proficient' },
         senses: { darkvision: 120 },
+        options: [
+          {
+            key: 'rod-of-retribution',
+            name: 'Rod of Retribution',
+            abilities: [
+              {
+                key: 'retribution',
+                name: 'Retribution',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  'When a creature the warlock can see within 60 feet of it damages the warlock, the creature must make a ',
+                  { dc: 'cha', save: 'dex' },
+                  ' Dexterity saving throw, taking ',
+                  { roll: '2d10' },
+                  ' lightning damage on a failed save, or half as much damage on a successful one.',
+                ],
+                uses: 3,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'innate-spellcasting',

@@ -33,6 +33,11 @@ def variant_abilities(v):
   if 'addHeadersAs' in ver:
     return [(ver['addHeadersAs'], b5.text(e['name'], False), e.get('entries', [])) for e in v.get('entries', [])
             if isinstance(e, dict) and e.get('name')]
+  # A sidebar such as Hag Covens: its named rules (shared spellcasting, the hag eye) are traits.
+  named = [e for e in v.get('entries', []) if isinstance(e, dict) and e.get('name')]
+  if named and all(e.get('type') in ('spellcasting', 'entries') for e in named):
+    return [('trait', b5.text(e['name'], False), [b5.spellcasting(e, False).split('. ', 1)[1]] if e.get('type') == 'spellcasting' else e.get('entries', []))
+            for e in named]
   return None
 
 
@@ -78,7 +83,15 @@ def main():
           report.append(f"{p['label']} | {rec['name']} · {p['variantName']}: base not in the data"); continue
         base, probs = b5.resolve(base, index, tps)
         v = next((x for x in base.get('variant') or [] if (x.get('_version') or {}).get('name', '').lower() == name.lower()), None)
+        # A sidebar variant has no version name: match it by the word in the link ("green hag (coven)").
+        v = v or next((x for x in base.get('variant') or [] if not x.get('_version') and vm.group(2).lower().rstrip('s') in b5.text(x.get('name', ''), False).lower()), None)
         abl = variant_abilities(v) if v else None
+        # A table of boons (the priest of Osybus): the row named like the variant is its trait.
+        if not abl:
+          word = vm.group(2).lower().replace(' boon', '').strip()
+          rows = [c for x in base.get('variant') or [] for e in x.get('entries', []) if isinstance(e, dict) and e.get('type') == 'table'
+                  for r in e.get('rows', []) for c in r if isinstance(c, dict) and c.get('name', '').lower() == word]
+          if len(rows) == 1: abl = [('trait', b5.text(rows[0]['name'], False) + ' Boon', rows[0].get('entries', []))]
         if not abl:
           report.append(f"{p['label']} | {rec['name']} · {p['variantName']}: variant isn't a list of abilities"); continue
         same = [t for t in typed if t['label'].replace('’', "'") == p['label'].replace('’', "'")] or typed
@@ -88,7 +101,7 @@ def main():
         abilities, issues = convert(base, abl, p['label'])
         if issues:
           report.append(f"{p['label']} | {rec['name']} · {p['variantName']}: {'; '.join(issues)}"); continue
-        opt = p['variantName'].split(';')[-1].strip()
+        opt = re.sub(r'(?i) variant$', '', p['variantName'].split(';')[-1].strip())
         plans.append((tk['publication']['key'], tk['monster']['key'], opt, abilities, p['id']))
   done = set()
   for pk, key, opt, abilities, pid in plans:
@@ -106,6 +119,8 @@ def main():
     base_keys = set(re.findall(r"^            key: ['\"]([a-z0-9-]+)['\"],", '\n'.join(rows[j:next(k for k in range(j + 1, len(rows)) if rows[k] == '      },')]), re.M))
     replaces = [a['key'] for a in abilities if a['key'] in base_keys]
     L = ['          {', f'            key: {emit.js(okey)},', f'            name: {emit.js(opt)},']
+    # Boons of Undeath make the priest Undead rather than Humanoid.
+    if opt.endswith(' Boon') and key == 'priest_of_osybus': L.append("            type: 'undead',")
     if replaces: L.append('            replaces: [' + ', '.join(emit.js(k) for k in replaces) + '],')
     L.append('            abilities: [')
     keys = set()
