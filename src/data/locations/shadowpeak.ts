@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiVillage',
   type: 'settlement',
   parent: refs.locations.drakemoor,
-  at: [926, 344],
+  at: [1852, 688],
   notes: [['A town ruled by ', refs.npcs.lord_malachar, '. Its residents fear their lord.']],
 })

@@ -8,7 +8,7 @@ export default createLocation({
   type: 'region',
   parent: refs.locations.vharza,
   at: [1045, 619],
-  map: { url: '/assets/maps/drakemoor.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/drakemoor.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [
     [
