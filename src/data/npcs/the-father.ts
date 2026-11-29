@@ -59,11 +59,15 @@ export default createNPC({
       ' was his ghostwriter: the storyteller who knew how to wrap a change in a dream or memory that a mind accepts as its own. That is why the order was to bring him back alive. Being raised from the dead is traumatic and might have altered Jim, and with him the gift.',
     ],
     [
-      'He keeps ',
+      'What becomes of ',
       refs.pcs.jim,
-      ' alive only for that unique skill. The moment ',
+      ' depends on ',
       refs.pcs.jim,
-      ' can be replaced, he has him killed.',
+      '. The Father has prepared a place for him: heir and equal, someone to run it all with him. That is what he wants most, and it only works if ',
+      refs.pcs.jim,
+      ' joins willingly. If ',
+      refs.pcs.jim,
+      ' accepts that place, he gets it. If he keeps resisting, he is treated as a tool, kept alive only for his skill, and the moment he can be replaced he is killed.',
     ],
     ['Everything below is working ideas from brainstorming. Not settled.'],
     [
@@ -76,11 +80,7 @@ export default createNPC({
       refs.organizations.the_eyeless_hand,
       ' first dealt in the drug for money. Now the drug empire exists to feed a network of information.',
     ],
-    [
-      'He is out to control the whole world. ',
-      refs.pcs.jim,
-      ' was meant to be his protégé and replacement.',
-    ],
+    ['He is out to control the whole world.'],
     [
       'Exactly how the rewriting works is not worked out yet. Still open: how far the Hand reaches into the ',
       refs.organizations.marshals_court,
