@@ -43811,15 +43811,18 @@
       {
         "id": "printing-db0a0f654982855a2d97a56a",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 18", "Type · Construct"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525046-kingkiller-hydra",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/589/1000/1000/638844714078967029.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/589/1000/1000/638844714078967029.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kingkiller_hydra"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Construct"]
@@ -46744,169 +46747,34 @@
       {
         "id": "printing-6df3bfd625edfd104bbdcb6b",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 90",
-              "Hit dice · 12d8 + 36",
-              "Challenge · 5",
-              "Type · Undead",
-              "Speed · 30 ft. (see Wings of Breath)",
-              "XP · 1800",
-              "Str · 9",
-              "Dex · 16",
-              "Con · 16",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "An undead cave hunter that steals breath. Ghouls sometimes follow it to feed on the bodies it leaves behind."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saves Dex +6, Con +6. Perception +4. Resists necrotic and poison damage and bludgeoning, piercing, and slashing damage from mundane attacks. Immune to Charmed, Dazed, Exhaustion, Frightened, Paralyzed, Petrified, and Poisoned. Blindsight 120 ft., passive Perception 14. Understands its languages from life and cannot speak."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Controller"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Breathless Aura. Enemies within 30 ft. cannot speak. Enemies in this area that need to breathe also have disadvantage on Constitution saves.\nWings of Breath. With at least one enemy within 30 ft., the koptourok has a flying speed equal to its walking speed. It falls if it starts its turn in the air without a flying speed."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Choking Grasp attacks.\nChoking Grasp. Melee spell attack, +6 to hit, reach 30 ft., one creature. Hit 14 (4d6) bludgeoning damage. Pull the target to an unoccupied space within 5 ft. of the koptourok and Grapple it (escape DC 14). It stays Restrained while grappled, and this grapple does not halve the koptourok's speed.\nLast Gasp. Each creature the koptourok is grappling must make a DC 14 Constitution save, taking 14 (4d6) bludgeoning damage on a failure or half as much on a success. The koptourok gains 5 temporary HP for each creature that failed."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Thunderous Deflation. When the koptourok drops to 30 HP or fewer, every creature within 30 ft. makes a DC 14 Constitution save. On a failure it takes 16 (3d10) thunder damage and is Deafened until the end of its next turn. On a success it takes half damage and avoids the condition. The koptourok then releases every creature it is grappling and flies up to its speed."
-            ]
-          },
-          {
-            "title": "Mundane Attacks (MCDM)",
-            "lines": ["For these resistances, a mundane attack uses neither magic nor psionics."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["p. 295"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Ghoul (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485851-ghoul-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485917-koptourok",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/490/1000/1000/638512254024846401.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/490/1000/1000/638512254024846401.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "koptourok"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-bac5b4d70197c4ad0e2c324d",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 90",
-              "Hit dice · 12d8 + 36",
-              "Challenge · 5",
-              "Type · Undead",
-              "Speed · 30 ft. (see Wings of Breath)",
-              "XP · 1800",
-              "Str · 9",
-              "Dex · 16",
-              "Con · 16",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "An undead cave hunter that steals breath. Ghouls sometimes follow it to feed on the bodies it leaves behind."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saves Dex +6, Con +6. Perception +4. Resists necrotic and poison damage and bludgeoning, piercing, and slashing damage from mundane attacks. Immune to Charmed, Dazed, Exhaustion, Frightened, Paralyzed, Petrified, and Poisoned. Blindsight 120 ft., passive Perception 14. Understands its languages from life and cannot speak."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Controller"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Breathless Aura. Enemies within 30 ft. cannot speak. Enemies in this area that need to breathe also have disadvantage on Constitution saves.\nWings of Breath. With at least one enemy within 30 ft., the koptourok has a flying speed equal to its walking speed. It falls if it starts its turn in the air without a flying speed."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Choking Grasp attacks.\nChoking Grasp. Melee spell attack, +6 to hit, reach 30 ft., one creature. Hit 14 (4d6) bludgeoning damage. Pull the target to an unoccupied space within 5 ft. of the koptourok and Grapple it (escape DC 14). It stays Restrained while grappled, and this grapple does not halve the koptourok's speed.\nLast Gasp. Each creature the koptourok is grappling must make a DC 14 Constitution save, taking 14 (4d6) bludgeoning damage on a failure or half as much on a success. The koptourok gains 5 temporary HP for each creature that failed."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Thunderous Deflation. When the koptourok drops to 30 HP or fewer, every creature within 30 ft. makes a DC 14 Constitution save. On a failure it takes 16 (3d10) thunder damage and is Deafened until the end of its next turn. On a success it takes half damage and avoids the condition. The koptourok then releases every creature it is grappling and flies up to its speed."
-            ]
-          },
-          {
-            "title": "Mundane Attacks (MCDM)",
-            "lines": ["For these resistances, a mundane attack uses neither magic nor psionics."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Tomb of the Keeper, p. 174. Shadowkeep, p. 218."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Tomb of the Keeper, p. 169, area M3. Four koptouroks hide on the pillars if combat hasn't drawn them to the workshop. A character who can see in the dark spots them with a DC 16 Wisdom (Perception) check. They attack when discovered or once at least half the party enters."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Ghoul (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485851-ghoul-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485917-koptourok",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/490/1000/1000/638512254024846401.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/490/1000/1000/638512254024846401.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "koptourok"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "groups": ["Undead"]
@@ -56377,15 +56245,18 @@
       {
         "id": "printing-44cee0de86c293eb663961f4",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525061-lucretia-mathias",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/619/1000/1000/638844714117187737.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/619/1000/1000/638844714117187737.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lucretia_mathias"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -58715,15 +58586,18 @@
       {
         "id": "printing-b2b6ff1b87195bf350d2cc2b",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 7", "Type · Giant"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525064-magma-troll",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/625/1000/1000/638844714124831897.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/625/1000/1000/638844714124831897.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "magma_troll"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Giant"]
@@ -73086,15 +72960,18 @@
       {
         "id": "printing-72298e7682c4540c7a1857e0",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 6", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525071-nathaniel-flint-pilgrimage-leader",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/637/1000/1000/638844714139654523.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/637/1000/1000/638844714139654523.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "nathaniel_flint_pilgrimage_leader"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]

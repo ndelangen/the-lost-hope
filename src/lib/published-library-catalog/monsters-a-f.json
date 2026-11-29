@@ -61526,15 +61526,18 @@
       {
         "id": "printing-f6de092bf82478cc75379ece",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 13", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524983-dr-everett-freed-reanimator",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/463/1000/1000/638844713923275804.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/463/1000/1000/638844713923275804.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dr_everett_freed_reanimator"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -79163,133 +79166,34 @@
       {
         "id": "printing-40e71979949d4830aab6f617",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 78",
-              "Hit dice · 12d8 + 24",
-              "Challenge · 5",
-              "Type · Elemental",
-              "Speed · 20 ft., fly 60 ft. (hover)",
-              "XP · 1800",
-              "Str · 12",
-              "Dex · 17",
-              "Con · 14",
-              "Int · 9",
-              "Wis · 11",
-              "Cha · 13"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Elemental (Air), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Acrobatics +6, Perception +6. Resists lightning, poison, and thunder damage. Immune to Dazed, Grappled, Paralyzed, Poisoned, and Restrained. Darkvision 60 ft., passive Perception 16. Speaks Auran and Common."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Controller"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Wind Talons attacks. One can be replaced by Bluster or an available Lightning Squall.\nWind Talons. Melee weapon attack, +6 to hit, 5-ft. reach, one target. Hit 10 (2d6 + 3) piercing.\nBluster. Each creature in a 30-ft. cone makes a DC 14 Strength save. The essence moves each creature that fails up to 10 ft. in any direction.\nLightning Squall (3/day). Choose a visible creature within 30 ft. It makes a DC 14 Constitution save. Failure deals 28 (8d6) lightning damage and leaves the creature Dazed for 1 minute, with a repeat save at the end of each of its turns to end the condition. Success deals half damage and avoids the condition."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Convocation of Air (1/day). Choose the essence or another Elemental the essence sees within 30 ft. That Elemental chooses one effect below.\nRising Whirlwind. Each creature the Elemental chooses within 30 ft. makes a DC 14 Strength save. Failure lifts it 10 ft. and leaves it Restrained for 1 minute. It rises another 10 ft. at the start of each turn while restrained and repeats the save at the end of each turn to end the condition. A different creature that can reach the target can use an action to pull it free and end the condition. The whirlwind ends if the Elemental dies or dismisses it without an action.\nVortex Terrain. For 1 minute, the area within 20 ft. of the Elemental counts as difficult terrain for enemies."
-            ]
-          },
-          {
-            "title": "Dazed (MCDM)",
-            "lines": [
-              "On its turn, a Dazed creature chooses just one of moving, taking an action, or taking a bonus action. If the creature becomes Dazed during its turn, the turn ends. It still receives any extra actions granted by effects such as Haste or Action Surge. Cure Ailment, Lesser Restoration, or Greater Restoration can clear the condition."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485833-essence-of-storms",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/368/1000/1000/638512253816900050.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/368/1000/1000/638512253816900050.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "essence_of_storms"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       },
       {
         "id": "printing-974402e95d3f522a60f9e133",
         "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 78",
-              "Hit dice · 12d8 + 24",
-              "Challenge · 5",
-              "Type · Elemental",
-              "Speed · 20 ft., fly 60 ft. (hover)",
-              "XP · 1800",
-              "Str · 12",
-              "Dex · 17",
-              "Con · 14",
-              "Int · 9",
-              "Wis · 11",
-              "Cha · 13"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Elemental (Air), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Acrobatics +6, Perception +6. Resists lightning, poison, and thunder damage. Immune to Dazed, Grappled, Paralyzed, Poisoned, and Restrained. Darkvision 60 ft., passive Perception 16. Speaks Auran and Common."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Controller"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Wind Talons attacks. One can be replaced by Bluster or an available Lightning Squall.\nWind Talons. Melee weapon attack, +6 to hit, 5-ft. reach, one target. Hit 10 (2d6 + 3) piercing.\nBluster. Each creature in a 30-ft. cone makes a DC 14 Strength save. The essence moves each creature that fails up to 10 ft. in any direction.\nLightning Squall (3/day). Choose a visible creature within 30 ft. It makes a DC 14 Constitution save. Failure deals 28 (8d6) lightning damage and leaves the creature Dazed for 1 minute, with a repeat save at the end of each of its turns to end the condition. Success deals half damage and avoids the condition."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Convocation of Air (1/day). Choose the essence or another Elemental the essence sees within 30 ft. That Elemental chooses one effect below.\nRising Whirlwind. Each creature the Elemental chooses within 30 ft. makes a DC 14 Strength save. Failure lifts it 10 ft. and leaves it Restrained for 1 minute. It rises another 10 ft. at the start of each turn while restrained and repeats the save at the end of each turn to end the condition. A different creature that can reach the target can use an action to pull it free and end the condition. The whirlwind ends if the Elemental dies or dismisses it without an action.\nVortex Terrain. For 1 minute, the area within 20 ft. of the Elemental counts as difficult terrain for enemies."
-            ]
-          },
-          {
-            "title": "Dazed (MCDM)",
-            "lines": [
-              "On its turn, a Dazed creature chooses just one of moving, taking an action, or taking a bonus action. If the creature becomes Dazed during its turn, the turn ends. It still receives any extra actions granted by effects such as Haste or Action Surge. Cure Ailment, Lesser Restoration, or Greater Restoration can clear the condition."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Ash Queen’s Reliquary, p. 297"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Ash Queen’s Reliquary, area A3. An Elemental can activate the three champion statues as an action or bonus action once per 24 hours. They summon an essence of storms, an essence of tides and a force of earth. Each statue has AC 17, 27 HP and immunity to poison and psychic damage. Destroying a statue dismisses its elemental."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485833-essence-of-storms",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/368/1000/1000/638512253816900050.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/368/1000/1000/638512253816900050.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "essence_of_storms"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "groups": ["Elemental"]
