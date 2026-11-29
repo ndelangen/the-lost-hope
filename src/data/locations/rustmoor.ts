@@ -8,7 +8,7 @@ export default createLocation({
   illustration: '/assets/locations/rustmoor-illustration.png',
   type: 'settlement',
   parent: refs.locations.the_old_battlefield,
-  at: [476, 514],
+  at: [1960, 1000],
   notes: [
     [
       'A city of scavengers at the edge of ',

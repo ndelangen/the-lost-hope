@@ -10,7 +10,7 @@ export default createLocation({
   type: 'wilderness',
   parent: refs.locations.vharza,
   at: [130, 163],
-  map: { url: '/assets/maps/the-old-battlefield.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/the-old-battlefield.jpg', width: 3072, height: 2048 },
   notes: [
     [
       'A giant old battlefield, strewn with giant machines, mines and crashed flying ships, in layers on top of layers of destruction. ',
