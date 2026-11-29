@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -535,7 +535,10 @@ async function generate(): Promise<void> {
       if (jpeg.byteLength > 1_000_000) {
         throw new Error(`${page.path} social image is ${jpeg.byteLength} bytes (limit: 1 MB)`)
       }
-      await writeFile(join(OUTPUT_DIRECTORY, fileNames.get(page.path) as string), jpeg)
+      // Write then rename, so an interrupted run never leaves a truncated card to be reused.
+      const target = join(OUTPUT_DIRECTORY, fileNames.get(page.path) as string)
+      await writeFile(`${target}.partial`, jpeg)
+      await rename(`${target}.partial`, target)
       rendered += 1
     }
   }
