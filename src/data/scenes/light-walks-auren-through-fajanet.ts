@@ -619,21 +619,43 @@ export default createScene({
           ],
         },
         {
+          do: [
+            [
+              'If ',
+              refs.pcs.auren,
+              ' accepts the price, he makes a DC 15 ',
+              refs.rules.wis,
+              ' ',
+              refs.rules.saving_throw,
+              '. On a success he disables the perfect memory himself: he reaches into his own core and chooses what goes and how, the way ',
+              refs.npcs.aeliana,
+              ' once broke his runes. ',
+              refs.npcs.light_13th_marshal,
+              ' only watches, and makes a note of it.',
+            ],
+            [
+              'On a fail, or if he refused the price, ',
+              refs.npcs.light_13th_marshal,
+              ' does it to him.',
+            ],
+          ],
+        },
+        {
           speaker: refs.npcs.light_13th_marshal,
           say: [['Everything I tell you is a lie.']],
         },
         {
           do: [
             [
-              'If ',
+              'The statement catches ',
               refs.pcs.auren,
-              ' accepted the price, there is no roll: he lets the statement in, it catches his mind in a loop and holds him for a moment. If he refused, he makes a DC 18 ',
+              '’s mind in a loop and holds him for a moment. If he refused the price, he first makes a DC 18 ',
               refs.rules.cha,
               ' ',
               refs.rules.saving_throw,
-              ', and on a fail the same happens. ',
+              ' to keep it out. ',
               refs.npcs.light_13th_marshal,
-              ' uses it to reach into his mind and bring in just enough chaos that the perfect memory starts to degrade, until it is of no use to ',
+              ' uses the moment to reach into his mind and bring in just enough chaos that the perfect memory starts to degrade, until it is of no use to ',
               refs.npcs.the_father,
               ', nor to himself.',
             ],
@@ -647,9 +669,9 @@ export default createScene({
               ' has been accused of not telling the whole truth.',
             ],
             [
-              'This is how he disables the memory, every time, whether ',
+              'Either way the memory goes. What the saves decide is who does it: ',
               refs.pcs.auren,
-              ' agreed to the price or refused it. Even a yes gets the paradox: he does it this way for the drama of it.',
+              ' choosing for himself is the first step toward becoming human by his own hand. The DC 15 is a proposal.',
             ],
             [
               'Not worked out yet: what a successful save gives a refusing ',
