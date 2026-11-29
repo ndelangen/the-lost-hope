@@ -43,6 +43,9 @@ export default createScene({
               refs.beasts.otyugh,
               ', and it would rather bargain than fight. It wants garbage, lots of it.',
             ],
+            [
+              'What it wants, in order of delight: rotten meat and offal, spoiled food and slops, then anything that stinks. Clean food bores it. Metal and stone it spits out. It is not clever and not cruel, just hungry, and it found the dam because the town’s waste washes into it.',
+            ],
           ],
         },
       ],
@@ -56,11 +59,29 @@ export default createScene({
       },
       outcomes: [
         {
-          icon: 'gi/GiShakingHands',
-          when: [['They bargain: garbage somewhere else.']],
+          icon: 'gi/GiPointing',
+          when: [['They point it to a better dump.']],
           response: [
             [
-              'Point it to a better dump (Rustmoor has plenty) and it heaves itself out and goes. The wheel turns again.',
+              'Rustmoor has plenty. It wants to be sure first: someone has to lead it there or describe it well (Persuasion, easy). Then it heaves itself out and goes. The wheel turns again.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiWoodenCrate',
+          when: [['They bring it food.']],
+          response: [
+            [
+              'A barrel of slops from a tavern kitchen, or offal from a butcher, lured downstream. It follows the smell happily, out of the wheel.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShakingHands',
+          when: [['They give it a job.']],
+          response: [
+            [
+              'The best ending: talk the miller (or the guild) into letting it live in a waste pit and eat the town’s rubbish. Rustmoor gets a garbage disposal, and the otyugh gets dinner forever. It will remember them fondly, and loudly, in their heads.',
             ],
           ],
         },
