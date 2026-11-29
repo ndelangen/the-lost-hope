@@ -13190,6 +13190,84 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   redtooth_werefox: {
     monstrous_compendium_vol_4_eldraine_creatures: [],
   },
+  reduced_threat_aboleth: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_basilisk: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_behir: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_beholder: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_black_pudding: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_carrion_crawler: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_clay_golem: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_darkmantle: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_displacer_beast: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_dragon_turtle: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_ettercap: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_flesh_golem: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_glabrezu: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_gray_ooze: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_helmed_horror: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_hezrou: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_hook_horror: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_ochre_jelly: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_otyugh: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_owlbear: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_peryton: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_remorhaz: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_stone_golem: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_vrock: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_wight: {
+    tales_from_the_yawning_portal: [],
+  },
+  reduced_threat_wyvern: {
+    tales_from_the_yawning_portal: [],
+  },
   reef_shark: {
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
     srd_5_2_1: ['monster_manual_2024'],

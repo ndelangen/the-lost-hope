@@ -136,6 +136,39 @@ def apply_mod(m, prop, mod):
     return True
   if mode == 'setProp':
     m[mod['prop']] = mod['value']; return True
+  # Templates that shift numbers (Tales from the Yawning Portal's reduced threat).
+  if mode in ('scalarAddHit', 'scalarAddDc'):
+    tagname = 'hit' if mode == 'scalarAddHit' else 'dc'
+    rx = re.compile(r'\{@' + tagname + r' (-?\d+)\}')
+    def walk(v):
+      if isinstance(v, str): return rx.sub(lambda mm: '{@' + tagname + ' ' + str(int(mm.group(1)) + mod['scalar']) + '}', v)
+      if isinstance(v, list): return [walk(y) for y in v]
+      if isinstance(v, dict): return {k: walk(w) for k, w in v.items()}
+      return v
+    if arr is not None: m[prop] = walk(arr)
+    return True
+  if mode == 'scalarAddProp':
+    if not m.get(prop): return True
+    for k in list(m[prop]):
+      if mod['prop'] in ('*', k) and isinstance(m[prop][k], str) and re.fullmatch(r'[+-]?\d+', m[prop][k]):
+        m[prop][k] = f"{int(m[prop][k]) + mod['scalar']:+d}"
+    return True
+  if mode == 'scalarMultProp':
+    v = m[prop][mod['prop']] * mod['scalar']
+    m[prop][mod['prop']] = int(v) if mod.get('floor') else round(v)
+    return True
+  if mode == 'prefixSuffixStringProp':
+    if prop == 'hp' and mod['prop'] == 'formula':
+      # Halved hit points have no dice of their own: the book's number stands.
+      m['hp']['formula'] = 'none'
+      return True
+    return False
+  if mode == 'maxSize':
+    order = 'TSMLHG'
+    m['size'] = [x if order.index(x) <= order.index(mod['max']) else mod['max'] for x in m['size']]
+    return True
+  if mode == 'scalarMultXp':
+    return True
   return False
 
 
@@ -366,6 +399,15 @@ def main():
   os.makedirs(odir, exist_ok=True)
   report = []
   used = 0
+  # A printing whose references carry no bestiary link is matched by name, in the book its other
+  # printings' links name.
+  books = {}
+  for fn in ['entries', 'monsters-a-f', 'monsters-g-p', 'monsters-q-z']:
+    for rec in json.load(open(os.path.join(cdir, fn + '.json'))):
+      for p in rec['printings']:
+        for l in [p.get('source') or ''] + [l for s in p.get('gm', []) if s['title'] in ('References', 'Printed source') for l in s['lines']]:
+          mm = re.search(r'bestiary\.html#[^&\s]*_([a-z0-9-]+)\b', l, re.I)
+          if mm and (p['label'].split(',')[0] in l or l.startswith(p['label'])): books.setdefault(p['label'], set()).add(mm.group(1).lower())
   for fn in ['entries', 'monsters-a-f', 'monsters-g-p', 'monsters-q-z']:
     data = json.load(open(os.path.join(cdir, fn + '.json')))
     for rec in data:
@@ -374,9 +416,13 @@ def main():
         if 'gm' not in p or p.get('edition') not in FIVE_E: continue
         refs = [p.get('source') or ''] + [l for s in p['gm'] if s['title'] == 'References' for l in s['lines']]
         h = next((mm.group(1) for r in refs for mm in [re.search(r'bestiary\.html#([^&\s]+)', r)] if mm), None)
-        if not h: continue
-        name, _, src = urllib.parse.unquote(h).rpartition('_')
-        m = index.get((name.lower(), src.lower()))
+        if h:
+          name, _, src = urllib.parse.unquote(h).rpartition('_')
+          m = index.get((name.lower(), src.lower()))
+        else:
+          src_ = books.get(p['label'], set())
+          m = next((index[(rec['name'].lower(), x)] for x in sorted(src_) if (rec['name'].lower(), x) in index), None)
+          if not m: continue
         if not m:
           report.append(f"{p['label']} | {rec['name']}: not in the bestiary data"); continue
         m, probs = resolve(m, index, tps)
