@@ -28,7 +28,7 @@ export default createArc({
       '.',
     ],
     [
-      'In the morning the shadow condenses into tiny droplets, which solidify into the silvery Dust. It likes to collect on living things with a lot of surface area. Grass is superbly good at collecting it, which is why the grass is an important part of ',
+      'In the morning the shadow condenses into tiny droplets, which solidify into the silvery Dust. Once it has condensed, it no longer takes anyone. It likes to collect on living things with a lot of surface area. Grass is superbly good at collecting it, which is why the grass is an important part of ',
       refs.locations.fajanet,
       '.',
     ],
