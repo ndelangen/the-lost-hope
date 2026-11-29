@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiMountains',
   type: 'region',
   parent: refs.locations.the_sundered_march,
-  at: [741, 220],
+  at: [1628, 553],
   notes: [['A region of ', refs.locations.ethium, '. Its name is not a hidden clue.']],
 })

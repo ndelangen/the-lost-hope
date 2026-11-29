@@ -8,7 +8,7 @@ export default createLocation({
   type: 'region',
   parent: refs.locations.ethium,
   at: [632, 230],
-  map: { url: '/assets/maps/the-sundered-march.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/the-sundered-march.jpg', width: 3072, height: 2048 },
   notes: [['Neutral land between the marshals’ realms. No marshal holds it.']],
   background: [
     [

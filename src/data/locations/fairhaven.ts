@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/fairhaven-illustration.png',
   type: 'settlement',
   parent: refs.locations.the_sundered_march,
-  at: [518, 552],
+  at: [1036, 1104],
   notes: [
     [
       'A harbor city gated against outsiders. Entry requires standard traveler paperwork, although membership tattoos from the regionally recognized ',
