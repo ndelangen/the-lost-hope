@@ -20539,7 +20539,13 @@
         "edition": "AD&D 2nd edition"
       }
     ],
-    "groups": ["Unclassified", "Undead"]
+    "groups": ["Unclassified", "Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shade.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35148,7 +35154,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/spined-dreg.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
