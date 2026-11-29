@@ -66,6 +66,7 @@ export default createArc({
         ],
       ],
       npcs: [refs.npcs.giggles],
+      scene: refs.scenes.taking_back_a_battle_cruiser,
       notes: [
         [
           'Who led the attack, and on what order, is in the background of ',
