@@ -66,6 +66,32 @@ export default createScene({
           when: [['They take the hold clearance job.']],
           response: [['Run ', refs.scenes.the_crew_that_never_left, '.']],
         },
+        {
+          icon: 'gi/GiConversation',
+          when: [
+            [
+              'They ignore the board and are determined to go and see ',
+              refs.npcs.light_13th_marshal,
+              '.',
+            ],
+          ],
+          response: [
+            [
+              'The booth opens just for them. Skip ',
+              refs.scenes.hex_loses_patience,
+              ' and run ',
+              refs.scenes.questions_for_light,
+              '.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShrug',
+          when: [
+            ['They take no job and do not ask for ', refs.npcs.light_13th_marshal, ' either.'],
+          ],
+          response: [['Run ', refs.scenes.hex_loses_patience, ' now.']],
+        },
       ],
     },
     {
