@@ -84,11 +84,11 @@ export default createArc({
       scene: refs.scenes.hex_loses_patience,
     },
     {
-      name: 'The first part of the test',
+      name: 'Light’s test',
       hook: [
         [
           refs.npcs.light_13th_marshal,
-          ' explains nothing until he is asked. What does the party ask him, and what do they do with the answers?',
+          ' explains nothing until he is asked, and gives them about ten questions a day. What does the party ask him, and what do they do with the answers?',
         ],
       ],
       scene: refs.scenes.questions_for_light,

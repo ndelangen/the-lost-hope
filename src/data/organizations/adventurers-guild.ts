@@ -23,7 +23,7 @@ export default createOrganization({
       'Through the guild Light looks for people who can align with him: people willing to do a temporary evil, working against peace, so that he can then do a very great evil and end Arcane Dust for good. He needs them in the right places, to help keep the world balanced at the moment he stops writing and to make sure no united front forms against him.',
     ],
     [
-      'The first part of the test is whether a recruited party starts asking questions. Light explains nothing on his own. He waits for each party to find enough clues to doubt the front and to come to him, and what he tells them depends on what they ask.',
+      'The test is whether a recruited party starts asking questions, and asks good ones. Light explains nothing on his own. He waits for each party to find enough clues to doubt the front and to come to him, and what he tells them depends on what they ask. There is no second part: a party gets a set amount of his time each day, about ten questions. If they joke around or ask bad questions, he sends them away to try again the next day.',
     ],
     [
       'The guild tattoo helps ',
