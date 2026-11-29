@@ -48619,7 +48619,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/thunderbeast-skeleton.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79523,7 +79529,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-fire-giant.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79548,7 +79560,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-frost-giant.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79802,7 +79820,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-griffon-medium.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79828,7 +79852,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-griffon-small.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79854,7 +79884,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-griffon-tiny.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79879,7 +79915,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-hill-giant.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79904,7 +79946,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-hook-horror.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -79929,7 +79977,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-kraken.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80040,7 +80094,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-magma-landshark.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80097,7 +80157,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-ogre-servant.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80136,7 +80202,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-purple-worm.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80594,7 +80666,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-spirit-dragon.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80722,7 +80800,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-wereraven.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80894,7 +80978,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/young-gi.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80919,7 +81009,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/yrlakka.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -81010,7 +81106,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/yserthrax.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83228,7 +83330,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/yuk-yuk.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83253,7 +83361,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/yusdrayl.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83278,7 +83392,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zagum.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83304,7 +83424,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zakya-rakshasa.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83329,7 +83455,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zala-morphus.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83385,7 +83517,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zaltember.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83410,7 +83548,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zalthar-shadowdusk.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83767,7 +83911,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zargon-the-returner.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83892,7 +84042,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zastra.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83917,7 +84073,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zaythir.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83943,7 +84105,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zealot.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83969,7 +84137,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zealot-of-morrigan.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84025,7 +84199,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zegdar.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84095,7 +84275,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zendikar-dragon.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84120,7 +84306,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zendikar-golem.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84162,7 +84354,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zenith-aastrika.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84187,7 +84385,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zeond.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84320,7 +84524,13 @@
         "source": "https://5e.tools/bestiary.html#zephyros_skt"
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zephyros.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84376,7 +84586,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zhent-martial-arts-adept.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84401,7 +84617,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zhentarim-thug.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84426,7 +84648,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zhentilar-paladin-of-bane.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84451,7 +84679,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zhentilar-soldier.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84530,7 +84764,13 @@
         "source": "https://5e.tools/bestiary.html#zi%20liang_skt"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zi-liang.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84556,7 +84796,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zifa-freewind.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84821,7 +85067,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zikzokrishka.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84846,7 +85098,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zilchyn-qleptin.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84904,7 +85162,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ziraj-the-hunter.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84929,7 +85193,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zisatta.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -84954,7 +85224,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zlan.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85293,7 +85569,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-mcdm.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85318,7 +85600,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-cat.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85358,7 +85646,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-clot.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85570,7 +85864,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-horse.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85736,7 +86036,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-plague-spreader.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85761,7 +86067,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-rat.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -85830,7 +86142,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zombie-snake.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86020,7 +86338,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zorhanna-adulare.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86045,7 +86369,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zorhannas-simulacrum.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86218,7 +86548,13 @@
         "source": "https://5e.tools/bestiary.html#zox%20clammersham_wdmm"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zox-clammersham.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86243,7 +86579,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zress-orlezziir.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86322,7 +86664,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zuleika-toranescu.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86375,7 +86723,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zygfrek-belview.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86400,7 +86754,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/zythan.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -86422,6 +86782,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/quiet-soul.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86446,6 +86812,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ratatosk-warlord.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86468,6 +86840,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/rimewing.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86492,6 +86870,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/roachling-scout.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86514,6 +86898,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/serpentfolk-of-yig.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86538,6 +86928,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/serpentine-lamia.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86560,6 +86956,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shadow-fey-ambassador.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86584,6 +86986,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shadow-goblin.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86607,6 +87015,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shantak.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86629,6 +87043,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shoreline-scrapper.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86682,6 +87102,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/spawn-of-chernobog.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86704,6 +87130,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/speaker-to-the-darkness.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86728,6 +87160,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/terror-bird.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86750,6 +87188,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/thread-bound-constrictor-snake.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86774,6 +87218,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/three-headed-cobra.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86796,6 +87246,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/trollking-grunt.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86820,6 +87276,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/two-headed-eagle.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86842,6 +87304,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/undead-phoenix.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86866,6 +87334,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/vellso.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86888,6 +87362,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/venom-elemental.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86912,6 +87392,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/warlocks-trumpetbloom.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86934,6 +87420,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/water-horse.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -86958,6 +87450,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/wyvern-knight.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -86981,6 +87479,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/xenabsorber.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -87003,6 +87507,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/yakirian.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -87099,6 +87609,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ramag.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -87121,6 +87637,12 @@
             "key": "tome_of_beasts_2023"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ratfolk.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -87188,6 +87710,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/roachling-skirmisher.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -87224,6 +87752,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/shadow-fey.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -87276,6 +87810,12 @@
             "key": "tome_of_beasts_2023"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/skin-bat.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -87457,6 +87997,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/quickserpent.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
