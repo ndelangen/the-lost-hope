@@ -186471,7 +186471,7 @@
     "type": "items",
     "slug": "ammunition-1",
     "name": "Ammunition (+1)",
-    "summary": "Loose arrows or bolts with a small bonus to hit and damage, once.",
+    "summary": "A piece of ammunition with +1 to attack and damage rolls; it stops being magical once it hits.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -186509,7 +186509,7 @@
     "type": "items",
     "slug": "ammunition-3",
     "name": "Ammunition (+3)",
-    "summary": "Loose ammunition with a large bonus to hit and damage, once.",
+    "summary": "A piece of ammunition with +3 to attack and damage rolls; it stops being magical once it hits.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -186547,7 +186547,7 @@
     "type": "items",
     "slug": "ammunition-2",
     "name": "Ammunition (+2)",
-    "summary": "Loose ammunition with a solid bonus to hit and damage, once.",
+    "summary": "A piece of ammunition with +2 to attack and damage rolls; it stops being magical once it hits.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -197825,7 +197825,7 @@
     "type": "items",
     "slug": "cubic-gate",
     "name": "Cubic Gate",
-    "summary": "Open portals to other planes by pressing the cube's faces.",
+    "summary": "A cube with 3 charges whose six faces are keyed to planes: press one to cast Gate or Plane Shift there.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -200221,7 +200221,7 @@
     "type": "items",
     "slug": "dragon-orb",
     "name": "Dragon Orb",
-    "summary": "An artifact orb that lets you scry through dragon eyes, with a risk of domination.",
+    "summary": "An artifact orb that can charm its user, casts spells from 7 charges, calls dragons to it, and has a dragon's essence inside.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -208953,7 +208953,7 @@
     "type": "items",
     "slug": "mysterious-deck",
     "name": "Mysterious Deck",
-    "summary": "Draw random cards that each bring a powerful boon or a serious penalty.",
+    "summary": "Declare how many cards you draw from this 13- or 22-card deck; each takes effect at once, for great good or great harm.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -212999,7 +212999,7 @@
     "type": "items",
     "slug": "shield-1",
     "name": "Shield (+1)",
-    "summary": "Hold a shield that adds +1 to Armor Class beyond a normal shield.",
+    "summary": "A shield that adds +1 to Armor Class on top of its normal bonus.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -213037,7 +213037,7 @@
     "type": "items",
     "slug": "shield-2",
     "name": "Shield (+2)",
-    "summary": "Hold a shield that adds +2 to Armor Class beyond a normal shield.",
+    "summary": "A shield that adds +2 to Armor Class on top of its normal bonus.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -213075,7 +213075,7 @@
     "type": "items",
     "slug": "shield-3",
     "name": "Shield (+3)",
-    "summary": "Hold a shield that adds +3 to Armor Class beyond a normal shield.",
+    "summary": "A shield that adds +3 to Armor Class on top of its normal bonus.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -219661,7 +219661,7 @@
     "type": "items",
     "slug": "deck-of-many-things",
     "name": "Deck of Many Things",
-    "summary": "Draw cards that grant wishes or bring ruin; powerful and dangerous.",
+    "summary": "Declare how many cards you draw from this 13- or 22-card deck; each card's magic, from a wish to ruin, takes effect at once.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -221057,7 +221057,7 @@
     "type": "items",
     "slug": "oathbow",
     "name": "Oathbow",
-    "summary": "Mark a sworn enemy and deal heavy extra damage to it with arrows.",
+    "summary": "Name a sworn enemy when you shoot: advantage and 3d6 extra piercing against it, but disadvantage with other weapons while it lives.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -221095,7 +221095,7 @@
     "type": "items",
     "slug": "orb-of-dragonkind",
     "name": "Orb of Dragonkind",
-    "summary": "Artifact that lets you charm dragons and call up draconic powers, but carries a curse.",
+    "summary": "An artifact orb that can charm its user, casts spells from 7 charges, and calls dragons to it, holding an evil dragon's essence.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -224325,7 +224325,7 @@
     "type": "items",
     "slug": "akaasit-blade",
     "name": "Akaasit Blade",
-    "summary": "Add a small bonus and a brief burst of prescience to a dagger.",
+    "summary": "A +1 dagger; activate its prescience to strike back with a reaction at the next creature that attacks you, once per dawn.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -224363,7 +224363,7 @@
     "type": "items",
     "slug": "alabaster-salt-shaker",
     "name": "Alabaster Salt Shaker",
-    "summary": "Salt meals so those who eat them gain a small benefit.",
+    "summary": "Salt for 25 meals: a salted meal means no need to eat for 48 hours, then exhaustion builds each hour you don't.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -224439,7 +224439,7 @@
     "type": "items",
     "slug": "alembic-of-unmaking",
     "name": "Alembic of Unmaking",
-    "summary": "Break down magical objects or potions into their raw parts.",
+    "summary": "Dissolve a smaller magic item over a fire for an hour to distill arcanoplasm, which makes new magic items cheaper to craft.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -224629,7 +224629,7 @@
     "type": "items",
     "slug": "amulet-of-whirlwinds",
     "name": "Amulet of Whirlwinds",
-    "summary": "Spend charges to create a whirlwind that tosses creatures around.",
+    "summary": "Spend 1 of 9 charges to make a 30-foot whirlwind that restrains creatures who fail a DC 15 Strength save.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -225161,7 +225161,7 @@
     "type": "items",
     "slug": "ash-of-the-ebon-birch",
     "name": "Ash of the Ebon Birch",
-    "summary": "Paint a creature with a protective mark against spells and creature types.",
+    "summary": "Paint sigils or smear this pigment on a creature for protections such as seeing invisibility or immunity to being charmed.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -225199,7 +225199,7 @@
     "type": "items",
     "slug": "ashes-of-the-fallen",
     "name": "Ashes of the Fallen",
-    "summary": "Throw celestial ash to hinder spellcasters in a cone.",
+    "summary": "Throw in a 15-foot cone: spellcasters who fail a DC 15 Wisdom save are cursed to sometimes cast a random spell for 1 hour.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -225351,7 +225351,7 @@
     "type": "items",
     "slug": "baba-yagas-cinderskull",
     "name": "Baba Yaga's Cinderskull",
-    "summary": "Glow with orange light, eat and drink less, and call on witch magic.",
+    "summary": "Halves your need for food and water, shields you from extreme temperatures, and casts scorching ray once per dawn.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -225427,7 +225427,7 @@
     "type": "items",
     "slug": "bag-of-bramble-beasts",
     "name": "Bag of Bramble Beasts",
-    "summary": "Pull out a spiky object and throw it to grow bramble beasts.",
+    "summary": "Throw up to three spiky objects a day that become friendly bramble beasts, or soak a companion in it for a week to toughen it.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -225579,7 +225579,7 @@
     "type": "items",
     "slug": "band-of-iron-thorns",
     "name": "Band of Iron Thorns",
-    "summary": "Feed on your blood to gain defensive thorns and a damaging reaction.",
+    "summary": "As a reaction after a saving throw, spend a Hit Die and add the roll to the save.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -225769,7 +225769,7 @@
     "type": "items",
     "slug": "battle-standard-of-passage",
     "name": "Battle Standard of Passage",
-    "summary": "Plant it to let chosen creatures pass through nearby barriers.",
+    "summary": "Plant it to let up to six creatures within 30 feet ignore nonmagical difficult terrain and plants for 10 minutes, once per dawn.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -226111,7 +226111,7 @@
     "type": "items",
     "slug": "binding-oath",
     "name": "Binding Oath",
-    "summary": "Throw the scroll to bind a creature to an oath.",
+    "summary": "Throw the scroll as a ranged attack to restrain a Huge or smaller creature, and burn it with 2d6 radiant if its alignment opposes yours.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -226187,7 +226187,7 @@
     "type": "items",
     "slug": "black-and-white-daggers",
     "name": "Black and White Daggers",
-    "summary": "Pair of daggers with big bonuses against monstrosities and undead.",
+    "summary": "A pair of +1 daggers that become +3 against monstrosities (white) or undead (black), with extra damage when both hit.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -229607,7 +229607,7 @@
     "type": "items",
     "slug": "bloodwhisper-cauldron",
     "name": "Bloodwhisper Cauldron",
-    "summary": "Filled with blood, it whispers out powers of ancient magic once per dawn.",
+    "summary": "Fill it with blood once per dawn to spew a damaging, poisoning miasma or draw on its other blood-fuelled powers.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -229873,7 +229873,7 @@
     "type": "items",
     "slug": "silver-skeleton-key",
     "name": "Silver Skeleton Key",
-    "summary": "Gives advantage on lock and trap checks, with a further power the text cuts off.",
+    "summary": "Advantage on checks to open locks and disarm traps; rarer keys hold charges for spells such as knock and arcane lock.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -229987,7 +229987,7 @@
     "type": "items",
     "slug": "book-of-ebon-tides",
     "name": "Book of Ebon Tides",
-    "summary": "Cast shadow spells and reshape terrain with a charged tome of the Shadow Plane.",
+    "summary": "A tome of shadow with 15 charges for spells, rituals that reshape terrain on the Plane of Shadow, and lore of that plane.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -232495,7 +232495,7 @@
     "type": "items",
     "slug": "buckle-of-blasting",
     "name": "Buckle of Blasting",
-    "summary": "Resist force damage and spend charges on blasting powers.",
+    "summary": "Resistance to force damage, and 5 charges to release a 30-foot cone of force or to shed light.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -232609,7 +232609,7 @@
     "type": "items",
     "slug": "burning-skull",
     "name": "Burning Skull",
-    "summary": "Wear a spectral skull helm that sheds eerie light and unnerves viewers.",
+    "summary": "A skull helm with 3 charges: gaze at a creature within 30 feet to weaken, frighten or otherwise afflict it on a failed DC 17 save.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -233407,7 +233407,7 @@
     "type": "items",
     "slug": "celestial-charter",
     "name": "Celestial Charter",
-    "summary": "Compel a celestial to parley and bargain for a service.",
+    "summary": "Compel a celestial of your level or lower to parley, and bind both of you to any bargain you sign.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -235573,7 +235573,7 @@
     "type": "items",
     "slug": "commanders-visage",
     "name": "Commander's Visage",
-    "summary": "Resist fear and spend charges on commanding powers.",
+    "summary": "Advantage against being frightened, and 7 charges to rally an ally's attack, dominate a humanoid briefly, or glower foes into fear.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -236523,7 +236523,7 @@
     "type": "items",
     "slug": "crook-of-the-flock",
     "name": "Crook of the Flock",
-    "summary": "A very rare rod whose printed text gives no powers.",
+    "summary": "Advantage against being charmed, casts animal messenger, beast sense or speak with animals, and charms a creature as your leader.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -236751,7 +236751,7 @@
     "type": "items",
     "slug": "dancing-floret",
     "name": "Dancing Floret",
-    "summary": "Gain Performance proficiency and use charged powers from a clinging dancing plant.",
+    "summary": "Proficiency in Performance, and 3 charges for powers such as petals that charm and incapacitate up to three creatures.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -237739,7 +237739,7 @@
     "type": "items",
     "slug": "earrings-of-the-agent",
     "name": "Earrings of the Agent",
-    "summary": "Use one-charge magical effects from a paired set of golden hoops.",
+    "summary": "Wear both hoops: the small one lets you listen at a distant spot for 10 minutes, the large one hides you from nearby senses.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -239411,7 +239411,7 @@
     "type": "items",
     "slug": "fellforged-armor",
     "name": "Fellforged Armor",
-    "summary": "Steam-powered armor that raises Strength and casts speak with dead, with a lingering curse aura.",
+    "summary": "+1 armor that raises Strength by 2 and casts speak with dead once per dawn, but curses you with an aura that panics animals.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -239563,7 +239563,7 @@
     "type": "items",
     "slug": "figurehead-of-prowess",
     "name": "Figurehead of Prowess",
-    "summary": "Mount it on a ship to give the ship and its crew a lasting benefit.",
+    "summary": "Mount it on a ship's bow: each kind of figurehead gives the ship and everyone aboard its own benefit.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -239753,7 +239753,7 @@
     "type": "items",
     "slug": "figurine-of-wondrous-power-lapis-camel",
     "name": "Figurine of Wondrous Power (Lapis Camel)",
-    "summary": "Turn a statuette into a camel mount, paid for in charges per hour.",
+    "summary": "Becomes a camel that can spit acid at attackers, spending 1 of 24 charges per hour; 7 days to recharge.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -239791,7 +239791,7 @@
     "type": "items",
     "slug": "figurine-of-wondrous-power-marble-mistwolf",
     "name": "Figurine of Wondrous Power (Marble Mistwolf)",
-    "summary": "Turn a marble statuette into a mist-wolf companion for a limited time.",
+    "summary": "Becomes a dire wolf for up to 6 hours that can cast fog cloud at the cost of an hour each; 5 days to recharge.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -239829,7 +239829,7 @@
     "type": "items",
     "slug": "figurine-of-wondrous-power-tin-dog",
     "name": "Figurine of Wondrous Power (Tin Dog)",
-    "summary": "Turn a tin statuette into a loyal dog for a limited time.",
+    "summary": "Becomes a loyal dog (a jackal with Strength 10) for up to 8 hours; 2 days to recharge.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -239867,7 +239867,7 @@
     "type": "items",
     "slug": "figurine-of-wondrous-power-violet-octopoid",
     "name": "Figurine of Wondrous Power (Violet Octopoid)",
-    "summary": "Turn a violet statuette into an octopus-like creature for a limited time.",
+    "summary": "Becomes an amphibious giant octopus with 100 hit points for up to 6 hours, smarter if commanded in Void Speech; 3 days to recharge.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -241843,7 +241843,7 @@
     "type": "items",
     "slug": "gloomflower-corsage",
     "name": "Gloomflower Corsage",
-    "summary": "Invoke one of three powers, including blindsight and a psychic ranged attack.",
+    "summary": "Advantage against being blinded, deafened or frightened, and three command words for blindsight, a psychic attack, or a blurred form.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -242299,7 +242299,7 @@
     "type": "items",
     "slug": "grasping-shield",
     "name": "Grasping Shield",
-    "summary": "Gain a +1 bonus to AC on top of the shield's normal bonus.",
+    "summary": "A +1 shield whose metal hand, as a reaction, strikes a melee attacker and can grapple it.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -243477,7 +243477,7 @@
     "type": "items",
     "slug": "hallowed-effigy",
     "name": "Hallowed Effigy",
-    "summary": "Plant the totem to bless allies and sting threats each round, using charges.",
+    "summary": "Plant the totem to pulse each round, healing allies within 15 feet and dealing necrotic damage to foes, 1 charge per pulse.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -243743,7 +243743,7 @@
     "type": "items",
     "slug": "harmonizing-instrument",
     "name": "Harmonizing Instrument",
-    "summary": "Stringed instrument with three charges for bardic special powers.",
+    "summary": "A stringed instrument with 3 charges to raise or lower a nearby caster's spell attack or save DC as a reaction.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -243857,7 +243857,7 @@
     "type": "items",
     "slug": "headdress-of-majesty",
     "name": "Headdress of Majesty",
-    "summary": "Gain advantage on Intimidation and Persuasion, plus charge-powered abilities.",
+    "summary": "Advantage on Intimidation and Persuasion, and 5 charges to cast command or strengthen your enchantment spells.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -244579,7 +244579,7 @@
     "type": "items",
     "slug": "howling-rod",
     "name": "Howling Rod",
-    "summary": "Wolf-headed rod with five charges for its listed properties.",
+    "summary": "Spend its 5 charges on a spectral howl that frightens creatures within 20 feet and on its other wolf powers.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -245529,7 +245529,7 @@
     "type": "items",
     "slug": "kobold-firework",
     "name": "Kobold Firework",
-    "summary": "Light and throw a firework for a tricky effect such as a blinding flash.",
+    "summary": "Light and throw one of several fireworks, each with its own burst, such as a blinding flash.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -246479,7 +246479,7 @@
     "type": "items",
     "slug": "locket-of-remembrance",
     "name": "Locket of Remembrance",
-    "summary": "Keep a keepsake of someone connected to you inside this locket.",
+    "summary": "Holding a keepsake of someone, cast sending and locate creature on them, or speak with them if they have died.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -247353,7 +247353,7 @@
     "type": "items",
     "slug": "marvelous-clockwork-mallard",
     "name": "Marvelous Clockwork Mallard",
-    "summary": "Wind up a clockwork duck that follows commands, flies, and swims.",
+    "summary": "Wind up a clockwork duck that can grow to carry passengers or use one of its other powers.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -247467,7 +247467,7 @@
     "type": "items",
     "slug": "mask-of-the-war-chief",
     "name": "Mask of the War Chief",
-    "summary": "Wear a creature-themed mask for an Intimidation edge and a summoning or breath power.",
+    "summary": "Advantage on Intimidation, and summon the creature the mask depicts, such as a cave bear, to fight for you.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -247543,7 +247543,7 @@
     "type": "items",
     "slug": "matryoshka-dolls",
     "name": "Matryoshka Dolls",
-    "summary": "Named nesting dolls that share charges for hidden powers.",
+    "summary": "Four named nesting dolls sharing 5 charges: recall the dolls to you, befuddle humanoids, and other tricks; the largest hides items from detection.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -247657,7 +247657,7 @@
     "type": "items",
     "slug": "memory-philter",
     "name": "Memory Philter",
-    "summary": "Pour out a fey-stored memory to affect you or a creature in view.",
+    "summary": "Pour out a stored memory on yourself or a creature within 30 feet; each memory has its own effect.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -247847,7 +247847,7 @@
     "type": "items",
     "slug": "sloughide-bombard",
     "name": "Sloughide Bombard",
-    "summary": "Blast a 30-foot line with a one-use canister whose contents hit everything in it.",
+    "summary": "Spray a 30-foot line of gel: DC 17 Constitution save or 6d6 acid and paralysis, taking more acid each turn.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -248569,7 +248569,7 @@
     "type": "items",
     "slug": "moonfield-lens",
     "name": "Moonfield Lens",
-    "summary": "Spend charges for effects like locating a loved one or navigating the wild.",
+    "summary": "Spend 2 of 4 charges to learn where a loved one is, or to never fail navigating the wild for 1 hour.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -251723,7 +251723,7 @@
     "type": "items",
     "slug": "primal-doom-of-rage",
     "name": "Primal Doom of Rage",
-    "summary": "Throw it to deal massive psychic damage and summon a powerful fiend ally.",
+    "summary": "Throw it: 6d6 psychic damage on a failed save, and a bone devil or glabrezu appears to fight on your side for 1 minute.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -253357,7 +253357,7 @@
     "type": "items",
     "slug": "river-token",
     "name": "River Token",
-    "summary": "Crush the token to call up a river-themed effect.",
+    "summary": "Crush it into a river to calm the water and soothe the creatures in it for 1 hour.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -254459,7 +254459,7 @@
     "type": "items",
     "slug": "rowdys-ring",
     "name": "Rowdy's Ring",
-    "summary": "A knuckle ring that makes your punches hit harder.",
+    "summary": "Your unarmed strikes deal 1d4 damage and count as magical.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -254497,7 +254497,7 @@
     "type": "items",
     "slug": "royal-jelly",
     "name": "Royal Jelly",
-    "summary": "Coat a creature in oil that gives it a bee-like advantage for a time.",
+    "summary": "Coat a creature in this oil to give it advantage on Persuasion checks for 1 hour.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -255599,7 +255599,7 @@
     "type": "items",
     "slug": "sea-witchs-blade",
     "name": "Sea Witch's Blade",
-    "summary": "A sword that glows on command and plays on memories.",
+    "summary": "A sword that glows on command for 2d6 extra psychic damage, and can stun a creature at a growing cost to you.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -255789,7 +255789,7 @@
     "type": "items",
     "slug": "seneschals-gloves",
     "name": "Seneschal's Gloves",
-    "summary": "Bind the gloves to a building to gain a steward's control over it.",
+    "summary": "Attune them to a building: open its locks with a touch, open doors silently, and snap to close and lock every door nearby.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -257461,7 +257461,7 @@
     "type": "items",
     "slug": "soldras-staff",
     "name": "Soldra's Staff",
-    "summary": "A wizard's last-defense staff with powers triggered when you attack.",
+    "summary": "A +1 quarterstaff with 3 charges to cast faerie fire or gust of wind.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -258037,7 +258037,7 @@
     "type": "items",
     "slug": "spyglass-of-summoning",
     "name": "Spyglass of Summoning",
-    "summary": "View distant things magnified, with a further summoning power.",
+    "summary": "Magnify sight to 600 feet, and once per dawn teleport a Large or smaller creature or object you see to your side.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -258933,7 +258933,7 @@
     "type": "items",
     "slug": "staff-of-the-scion",
     "name": "Staff of the Scion",
-    "summary": "A +1 staff that can release a cloud of burning embers and other grim powers.",
+    "summary": "A +1 quarterstaff with 10 charges for an ember cloud that burns everyone near you, and other grim powers.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -259959,7 +259959,7 @@
     "type": "items",
     "slug": "talisman-of-the-snow-queen",
     "name": "Talisman of the Snow Queen",
-    "summary": "A wintry charm tying its bearer to the Snow Queen and her power.",
+    "summary": "Cold resistance, social advantage with cold-dwelling creatures, ray of frost at will, and a blinding swirl of snow.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -260187,7 +260187,7 @@
     "type": "items",
     "slug": "tenebrous-flail-of-screams",
     "name": "Tenebrous Flail of Screams",
-    "summary": "A grisly flail that lashes foes with screams of the dead.",
+    "summary": "A +1 flail dealing 1d6 extra psychic damage that can incapacitate a creature on a 20.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -261235,7 +261235,7 @@
     "type": "items",
     "slug": "umbral-chopper",
     "name": "Umbral Chopper",
-    "summary": "An axe drawn from the dark that gains strange power in shadow.",
+    "summary": "A +1 axe that deals necrotic damage and blasts plant creatures with 4d6 more, slowing them.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -261425,7 +261425,7 @@
     "type": "items",
     "slug": "unquiet-dagger",
     "name": "Unquiet Dagger",
-    "summary": "A +1 dagger forged by star-dwelling beings with an unsettling bonus on hits.",
+    "summary": "A +1 dagger dealing 2d6 extra psychic damage that can ripple to frighten those it wounds, once per dawn.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -261957,7 +261957,7 @@
     "type": "items",
     "slug": "void-touched-buckler",
     "name": "Void-Touched Buckler",
-    "summary": "A +1 buckler tainted by the Void with strange defensive powers.",
+    "summary": "A +1 shield whose void aura frightens those who miss you, but gives those who hit you advantage.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -263287,7 +263287,7 @@
     "type": "items",
     "slug": "white-ape-hide",
     "name": "White Ape Hide",
-    "summary": "Wear armor made from a white ape that grants a bonus to AC.",
+    "summary": "Hide armor of a white ape that gives +2 AC; the book's list of its further properties is missing here.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -263325,7 +263325,7 @@
     "type": "items",
     "slug": "white-ape-leather",
     "name": "White Ape Leather",
-    "summary": "Wear lighter armor made from a white ape that grants a bonus to AC.",
+    "summary": "Leather armor of a white ape that gives +2 AC; the book's list of its further properties is missing here.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -270995,7 +270995,7 @@
     "type": "items",
     "slug": "baba-yagas-mortar-and-pestle",
     "name": "Baba Yaga's Mortar and Pestle",
-    "summary": "Ride Baba Yaga's planar-travelling mortar and wield her expanding pestle.",
+    "summary": "Baba Yaga's artifact pair: the mortar carries you across the planes and the pestle grows into a weapon, with random properties.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -271321,7 +271321,7 @@
     "type": "items",
     "slug": "crook-of-rao",
     "name": "Crook of Rao",
-    "summary": "Wield a cursed, damaged crook of Rao, a once-great shield against the Lower Planes.",
+    "summary": "Rao's damaged artifact crook that can banish fiends from a plane, with random properties and a lingering curse.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -272141,7 +272141,7 @@
     "type": "items",
     "slug": "lubas-tarokka-of-souls",
     "name": "Luba's Tarokka of Souls",
-    "summary": "Tarokka deck holding imprisoned evil spirits and granting fate-reading powers.",
+    "summary": "A Vistani artifact deck: cast divination spells, and twist a creature's fate for an hour, at the risk of freeing the evil souls inside.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -272217,7 +272217,7 @@
     "type": "items",
     "slug": "mighty-servant-of-leuk-o",
     "name": "Mighty Servant of Leuk-o",
-    "summary": "Pilot a huge machine that comes alive and wrecks everything in its way.",
+    "summary": "A 10-foot artifact war machine that two creatures inside can pilot as an animated construct.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -273075,7 +273075,7 @@
     "type": "items",
     "slug": "teeth-of-dahlver-nar",
     "name": "Teeth of Dahlver-Nar",
-    "summary": "Draw legendary teeth to sow living stories or implant their gifts in yourself.",
+    "summary": "Draw a tooth from the pouch, then sow it to call up creatures from legend or implant it in your mouth for its gift.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -274633,7 +274633,7 @@
     "type": "items",
     "slug": "deck-of-many-more-things",
     "name": "Deck of Many More Things",
-    "summary": "Draw from forty-four more fate-shifting cards, for good or ill.",
+    "summary": "Forty-four more cards to add to a Deck of Many Things, each taking effect the moment it is drawn.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -274671,7 +274671,7 @@
     "type": "items",
     "slug": "deck-of-miscellany",
     "name": "Deck of Miscellany",
-    "summary": "Draw cards that each produce a mundane object from a random list.",
+    "summary": "Draw a card from this 32-card deck to make a mundane object appear, from rations to a window.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -274785,7 +274785,7 @@
     "type": "items",
     "slug": "deck-of-wonder",
     "name": "Deck of Wonder",
-    "summary": "Draw cards for assorted minor boons and penalties.",
+    "summary": "Declare how many cards you draw; each gives a minor boon or penalty, in the image of the Deck of Many Things.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -276903,7 +276903,7 @@
     "type": "items",
     "slug": "axe-of-the-dwarvish-lords",
     "name": "Axe of the Dwarvish Lords",
-    "summary": "Wield the dwarf-king's artifact axe that unites dwarf clans.",
+    "summary": "The First King's artifact axe: a +3 greataxe with powers for dwarves, random properties, and a curse for others.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -277023,7 +277023,7 @@
     "type": "items",
     "slug": "book-of-exalted-deeds",
     "name": "Book of Exalted Deeds",
-    "summary": "Study an artifact tome of goodness that blesses the truly virtuous.",
+    "summary": "An artifact tome only a good creature can study: it raises Wisdom by 2 and strengthens cleric and paladin magic while you keep doing good.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -277083,7 +277083,7 @@
     "type": "items",
     "slug": "book-of-vile-darkness",
     "name": "Book of Vile Darkness",
-    "summary": "Read an artifact tome of evil that corrupts those who study it.",
+    "summary": "An artifact tome of evil lore that can raise an ability score and teach dark secrets while it corrupts its reader.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -277219,7 +277219,7 @@
     "type": "items",
     "slug": "eye-of-vecna",
     "name": "Eye of Vecna",
-    "summary": "Use Vecna's artifact eye to gain sight others lack, at a terrible price.",
+    "summary": "Replace your eye with Vecna's for truesight and spells cast from it, with random properties and a price.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -277317,7 +277317,7 @@
     "type": "items",
     "slug": "hand-of-vecna",
     "name": "Hand of Vecna",
-    "summary": "Graft on Vecna's artifact hand for dark power and a corrupting cost.",
+    "summary": "Graft Vecna's hand in place of your own for great Strength, a cold touch and spells, with random properties and a price.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -281255,7 +281255,7 @@
     "type": "items",
     "slug": "spirit-board",
     "name": "Spirit Board",
-    "summary": "Use charges to cast a spell from a table by consulting the planchette.",
+    "summary": "Spend its 3 charges to cast augury or commune while the spirits guide the planchette to your answer.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -282065,7 +282065,7 @@
     "type": "items",
     "slug": "orc-stone",
     "name": "Orc Stone",
-    "summary": "Summon an orc warrior spirit to fight for you.",
+    "summary": "A gift from a Many-Arrows orc: three times, summon an orc war chief's spirit to obey you for 10 minutes.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -282331,7 +282331,7 @@
     "type": "items",
     "slug": "ythryn-mythallar",
     "name": "Ythryn Mythallar",
-    "summary": "Draw on a huge Netherese crystal that sheds light and powers magic.",
+    "summary": "A 50-foot Netherese crystal that lights the city around it and powers magic for the up to eight creatures attuned to it.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -282369,7 +282369,7 @@
     "type": "items",
     "slug": "accounting-and-valuation-of-all-things",
     "name": "Accounting and Valuation of All Things",
-    "summary": "Use a spellbook and focus that boosts spell attacks and save DCs, with random quirks.",
+    "summary": "A spellbook and focus with +3 to spell attacks and save DCs that can read a creature's price for its soul.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -283281,7 +283281,7 @@
     "type": "items",
     "slug": "adze-of-annam",
     "name": "Adze of Annam",
-    "summary": "Carry the All-Father's world-shaping tool, a weapon with random magical properties.",
+    "summary": "Annam's world-shaping tool: a +3 greataxe dealing 3d12 extra force damage that casts move earth or fabricate.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -283319,7 +283319,7 @@
     "type": "items",
     "slug": "bigbys-beneficent-bracelet",
     "name": "Bigby's Beneficent Bracelet",
-    "summary": "Wear Bigby's jeweled bracelet, an artifact with random beneficial and harmful properties.",
+    "summary": "Bigby's artifact bracelet: cast mage hand, sculpt force copies of objects, and call on his hands, with random properties.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -283547,7 +283547,7 @@
     "type": "items",
     "slug": "helm-of-perfect-potential",
     "name": "Helm of Perfect Potential",
-    "summary": "Wear Annam's helm, an artifact with random properties and a chaos shard.",
+    "summary": "Annam's artifact helm: advantage on Deception and Insight and a bolt of elemental energy, with random properties.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -283585,7 +283585,7 @@
     "type": "items",
     "slug": "horizon-puzzle-cube",
     "name": "Horizon Puzzle Cube",
-    "summary": "Solve a magical puzzle cube to open a gateway.",
+    "summary": "Solve the cube (DC 25 Investigation) to open a 10-minute two-way portal to Horizon's Edge.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -285029,7 +285029,7 @@
     "type": "items",
     "slug": "orcus-figurine",
     "name": "Orcus Figurine",
-    "summary": "Carry a grisly figurine of Orcus that smells of rot; its powers need a closer look.",
+    "summary": "A desecrated figurine of Orcus: undead near it can't be turned, the dead can't be raised, and prayer can summon his avatar.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -285257,7 +285257,7 @@
     "type": "items",
     "slug": "amulet-of-harmony",
     "name": "Amulet of Harmony",
-    "summary": "Feel the pull of the Prismatic Well and channel six Gems of Power.",
+    "summary": "Holds the six Gems of Power and lets you restore or turn off the Prismatic Well that colors Harmony.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -285295,7 +285295,7 @@
     "type": "items",
     "slug": "prismatic-well",
     "name": "Prismatic Well",
-    "summary": "Spread happiness and Charisma advantage to good creatures who see its colors.",
+    "summary": "At full power, good creatures who see the city's colors feel happy and have advantage on Charisma checks.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -290159,7 +290159,7 @@
     "type": "items",
     "slug": "wand-of-slumber",
     "name": "Wand of Slumber",
-    "summary": "Cast sleep-related spells from a wand by spending charges.",
+    "summary": "A wand with 7 charges to cast sleep or catnap.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -302293,7 +302293,7 @@
     "type": "items",
     "slug": "constantoris-portrait",
     "name": "Constantori's Portrait",
-    "summary": "Sentient lawful evil painting that talks and sees only forward; its powers are thin in the text.",
+    "summary": "A sentient lawful evil painting that remembers every conversation it hears, talks telepathically with its attuned owner, and guards its room with magic missile.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -304193,7 +304193,7 @@
     "type": "items",
     "slug": "jewel-of-three-prayers-dormant",
     "name": "Jewel of Three Prayers (Dormant)",
-    "summary": "A vestige amulet holding only Sehanine's power until heroes awaken the other two.",
+    "summary": "A dormant vestige amulet giving +1 AC and Sehanine's light, waiting to be awakened to the powers of two more gods.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [
@@ -304937,7 +304937,7 @@
     "type": "items",
     "slug": "mirror-of-reflected-pasts",
     "name": "Mirror of Reflected Pasts",
-    "summary": "Activate it to dwell on positive memories; the text is thin on its effect.",
+    "summary": "Activated, it hovers and paralyzes creatures that see their reflection (DC 15 Wisdom) in idealized memories of their past.",
     "group": "Magic items",
     "groups": ["Magic items"],
     "printings": [

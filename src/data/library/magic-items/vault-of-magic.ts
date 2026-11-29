@@ -265,6 +265,12 @@ export default createMagicItems({
       [
         'When you finish a long rest while wearing this amulet, you can choose one cantrip from the cleric spell list. You can cast that cantrip from the amulet at will, using Wisdom as your spellcasting ability for it.',
       ],
+      [
+        "Change Fate. When you fail an attack roll, an ability check, or a saving throw while wearing the amulet, you can reroll the die and must use the new roll. Once used, this property can't be used again until the next dawn.",
+      ],
+      [
+        "Eternal Gift. The amulet can't be taken from you against your will. If you want to part with the amulet, you must donate it willingly. If you exchange the amulet for money or some other good or service, you have disadvantage on Wisdom checks and Wisdom saving throws until the next dawn, at which time the amulet reappears on your person. At the GM's discretion, the amulet can be exchanged in return for a service such as saving a life, rebuilding a burned home, or other selfless service.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -341,10 +347,13 @@ export default createMagicItems({
     category: 'Armor',
     rarity: 'rare',
     text: [
-      ['Armor Class · 16'],
-      ['Weight · 55 lb'],
       [
         'While wearing this armor, you gain a +1 bonus to AC, and you can use an action to cause parts of the armor to unravel into long, animated chains. While the chains are active, you have a climbing speed equal to your walking speed, and your AC is reduced by 2. You can use a bonus action to deactivate the chains, returning the armor to normal.',
+      ],
+      [
+        'Grasping Chains. While wearing this armor with the chains active, you can use an action to attack twice with the chains. You are proficient with the chains. Each chain has a reach of 10 feet and deals bludgeoning damage equal to 1d6 + your Strength modifier on a hit. If you hit a creature of your size or smaller using a chain, you automatically grapple the creature with the chain. You can have no more than two creatures ',
+        rules.grappled,
+        " in this way at a time. While grappling a target with a chain, you can't attack other creatures with that chain. You can't attack a creature with either chain if you are climbing.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -399,7 +408,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "Similar to the rocks found in a bird's gizzard, this smooth stone helps an Arcanaphage (see Creature Codex) digest magic. While you hold or wear the stone, you have advantage on saving throws against spells.",
+        "Similar to the rocks found in a bird's gizzard, this smooth stone helps an arcanaphage digest magic. While you hold or wear the stone, you have advantage on saving throws against spells.",
+      ],
+      [
+        "Magic Absorption. When a spellcaster casts a spell within 30 feet of you while you are holding or wearing this stone, you can use a reaction to activate the stone and interrupt the spell. This works like the counterspell spell, except the stone must always make a check, regardless of the spell's level. The stone makes the check with a +5 bonus. If the check is successful, the stone increases its Absorption score by 1. Its Absorption score can't exceed 8, and if the stone has Absorption 8, it can no longer be used to interrupt spells. Once used, this property of the stone can't be used again until the next dawn.",
+      ],
+      [
+        'Magic Expulsion. You can use an action to throw the stone up to 60 feet. The stone explodes on impact and is destroyed. Each creature within 5 feet per Absorption score of where the stone landed must make a DC 15 Dexterity saving throw, taking 1d6 force damage per Absorption score on a failed save, or half as much damage on a successful one.',
       ],
     ],
     effects: [],
@@ -424,10 +439,13 @@ export default createMagicItems({
     rarity: 'rare',
     attunement: true,
     text: [
-      ['Armor Class · 12 + Dex modifier (max 2)'],
-      ['Weight · 12 lb'],
       [
-        'This thick and rough armor is made from the hide of a Ngobou (see Tome of Beasts), an aggressive, ox-sized dinosaur known to threaten elephants of the plains. The horns and tusks of the dinosaur are worked into the armor as spiked shoulder pads. While wearing this armor, you gain a +1 bonus to AC, and you have a magical sense for elephants. You automatically detect if an elephant has passed within 90 feet of your location within the last 24 hours, and you have advantage on any Wisdom (Perception) or Wisdom (Survival) checks you make to find elephants.',
+        'This thick and rough armor is made from the hide of a ngobou, an aggressive, ox-sized dinosaur known to threaten elephants of the plains. The horns and tusks of the dinosaur are worked into the armor as spiked shoulder pads. While wearing this armor, you gain a +1 bonus to AC, and you have a magical sense for elephants. You automatically detect if an elephant has passed within 90 feet of your location within the last 24 hours, and you have advantage on any Wisdom (Perception) or Wisdom (Survival) checks you make to find elephants.',
+      ],
+      [
+        'Ngobou Charge. If you move at least 20 feet straight toward a creature and then hit it with a melee weapon attack on the same turn, the target must succeed on a DC 15 Strength saving throw or be knocked ',
+        rules.prone,
+        ". Elephants have disadvantage on this saving throw. Once used, this property can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -482,6 +500,27 @@ export default createMagicItems({
       [
         "This salve is created by burning bark from a rare ebon birch tree then mixing that ash with oil and animal blood to create a cerise pigment used to paint yourself or another creature with profane protections. Painting the pigment on a creature takes 1 minute, and you can choose to paint a specific sigil or smear the pigment on a specific part of the creature's body.",
       ],
+      ['Sigils. You can paint one of the following sigils on a creature for a specific effect.'],
+      ['Antlers. The creature gains the effect of the see invisibility spell for 1 hour.'],
+      [
+        'Beak. The creature is immune to being ',
+        rules.charmed,
+        " and can't be scried upon for 1 hour.",
+      ],
+      ["Claw. The creature can't be surprised for 1 hour."],
+      [
+        "Hoof. The creature's remains are prevented from or being animated as an undead for 24 hours.",
+      ],
+      [
+        "Smear. You can smear the pigment across specific parts of a creature's body, and the creature gains an effect based on the body part.",
+      ],
+      ["Arms or Shoulders. The creature's Strength score by 2 for 1 hour."],
+      [
+        'Chest or Back. The creature has advantage on one of saving throw (your choice) for 10 minutes',
+      ],
+      ['Eyes. The creature gains truesight out to 30 feet for 10 minutes.'],
+      ["Legs or Limbs. The creature's speed increases by 10 feet for 1 hour."],
+      ["Stomach. The creature's maximum hit points by 10 for 1 hour."],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -563,6 +602,9 @@ export default createMagicItems({
       [
         'Warm to the touch, this white, dry skull radiates dim, orange light from its eye sockets in a 30-foot radius. While attuned to the skull, you only require half of the daily food and water a creature of your size and type normally requires. In addition, you can withstand extreme temperatures indefinitely, and you automatically succeed on saving throws against extreme temperatures.',
       ],
+      [
+        "Scorching Skull. While holding the skull, you can use an action to cast a 3rd-level scorching ray from it. When you make the spell's attacks, you do so with an attack bonus of +7. The skull can't be used in this way again until the next dawn.",
+      ],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -586,7 +628,38 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        "This ordinary bag, made from green cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, spiky object. The bag weighs 1/2 pound. You can use an action to pull the spiky object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a 1d8 and consulting the below table. The creature is a bramble version (see sidebar) of the beast listed in the table. The creature vanishes at the next dawn or when it is reduced to 0 hit points. The creature is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or give it general orders, such as to attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its nature. Once three spiky objects have been pulled from the bag, the bag can't be used again until the next dawn. Alternatively, one willing animal companion or familiar can be placed in the bag for 1 week. A non-beast animal companion or familiar that is placed in the bag is treated as if it had been placed into a bag of holding and can be removed from the bag at any time. A beast animal companion or familiar disappears once placed in the bag, and the bag's magic is dormant until the week is up. At the end of the week, the animal companion or familiar exits the bag as a bramble creature (see the template in the sidebar) and can be returned to its original form only with a wish. The creature retains its status as an animal companion or familiar after its transformation and can choose to activate or deactivate its Thorn Body trait as a bonus action. A transformed familiar can be re-summoned with the find familiar spell. Once the bag has been used to change an animal companion or familiar into a bramble creature, it becomes an ordinary, nonmagical bag. | 1d8 | Creature | | --- | ------------ | | 1 | Weasel | | 2 | Giant rat | | 3 | Badger | | 4 | Boar | | 5 | Panther | | 6 | Giant badger | Only a beast can become a bramble creature. It retains all its statistics except as noted below.",
+        'This ordinary bag, made from green cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, spiky object. The bag weighs 1/2 pound.',
+      ],
+      [
+        'You can use an action to pull the spiky object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a d6 and consulting the below table. The creature is a bramble version (see inset) of the beast listed in the table. The creature vanishes at the next dawn or when it is reduced to 0 hit points.',
+      ],
+      ['d6 · Creature'],
+      ['1 · Weasel'],
+      ['2 · Giant Rat'],
+      ['3 · Badger'],
+      ['4 · Boar'],
+      ['5 · Panther'],
+      ['6 · Giant Badger'],
+      [
+        'Bramble Creature Template. Only a beast can become a bramble creature. It retains all its statistics except as noted below.',
+      ],
+      ["Type. The creature's type changes from beast to plant."],
+      ['Vulnerabilities. The creature is vulnerable to fire damage.'],
+      ['Resistances. The creature has resistance to piercing damage from nonmagical attacks.'],
+      ['Immunities. The creature has immunity to poison.'],
+      ["Condition Immunities. The creature can't be ", rules.poisoned, '.'],
+      ['Senses. The creature has tremorsense with a radius of 10 feet.'],
+      [
+        'New Trait: Thorn Body. A creature that touches the bramble creature or hits it with a melee attack while within 5 feet of it takes 4 (1d8) piercing damage.',
+      ],
+      [
+        'The creature is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or give it general orders, such as to attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its nature.',
+      ],
+      [
+        "Once three spiky objects have been pulled from the bag, the bag can't be used again until the next dawn.",
+      ],
+      [
+        "Alternatively, one willing animal companion or familiar can be placed in the bag for 1 week. A non- beast animal companion or familiar that is placed in the bag is treated as if it had been placed into a bag of holding and can be removed from the bag at any time. A beast animal companion or familiar disappears once placed in the bag, and the bag's magic is dormant until the week is up. At the end of the week, the animal companion or familiar exits the bag as a bramble creature (see the template in the inset) and can be returned to its original form only with a wish. The creature retains its status as an animal companion or familiar after its transformation and can choose to activate or deactivate its Thorn Body trait as a bonus action. A transformed familiar can be re-summoned with the find familiar spell. Once the bag has been used to change an animal companion or familiar into a bramble creature, it becomes an ordinary, nonmagical bag.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -784,6 +857,9 @@ export default createMagicItems({
       [
         "This thin cord is made from animal sinew. While wearing the cord, you have advantage on Wisdom (Survival) checks to follow tracks left by beasts, giants, and humanoids. While wearing the belt, you can use a bonus action to speak the belt's command word. If you do, you leave tracks of the animal of your choice instead of your regular tracks. These tracks can be those of a Large or smaller beast with a CR of 1 or lower, such as a pony, rabbit, or lion. If you repeat the command word, you end the effect.",
       ],
+      [
+        "Beast Disguise. While wearing the belt and leaving beast tracks, you can speak a command word to make your physical appearance match the tracks you leave. This illusion covers you and moves with you, walking, standing, or otherwise moving as you desire. It lasts as long as you concentrate (as if concentrating on a spell), up to 10 minutes. The changes wrought by this illusion don't hold up to physical inspection. For example, if you use this illusion to appear like a lion, the hand of someone who reaches out to touch the lion would pass through the larger creature's body, feeling nothing. To discern you are disguised, a creature can use its action to inspect your appearance and must succeed on a DC 13 Intelligence (Investigation) check. Once used, this property can't be used again until the next dawn.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -831,6 +907,12 @@ export default createMagicItems({
     text: [
       [
         "This wooden rod is topped with a ridged ball. The rod has 7 charges for the following properties. It regains 1d6 + 1 expended charges daily at dawn. If you expend the rod's last charge, roll a d20. On a 1, the rod melts into a pool of nonmagical honey and is destroyed. Anytime you expend 1 or more charges for this rod's properties, the ridged ball flows with delicious, nonmagical honey for 1 minute.",
+      ],
+      [
+        'Spells. While holding the rod, you can use an action to expend 1 or more of its charges to cast one of the following spells from it (save DC 17): hold monster (5 charges) or hold person (2 charges).',
+      ],
+      [
+        'Sticky Stick. While holding the rod, you can use your reaction to expend 1 charge and magically stick it to any surface. Until you use an action to end the effect, the rod remains stuck. The rod can hold up to 8,000 pounds of weight. More weight causes the rod to deactivate and fall.',
       ],
     ],
     effects: [],
@@ -992,6 +1074,11 @@ export default createMagicItems({
       [
         'This black ivory, rune-carved wand has 7 charges. It regains 1d6 + 1 expended charges daily at dawn. While holding it, you can use an action to expend 1 or more of its charges to cast the guiding bolt spell from it, using an attack bonus of +7. For 1 charge, you cast the 1st-level version of the spell. You can increase the spell slot level by one for each additional charge you expend.',
       ],
+      [
+        'Beguiler of Darkness (Requires Attunement). You must be a fiend or undead spellcaster or a spellcaster with fiendish or undead heritage to attune to this wand. While you are attuned to this wand, it can hold up to 10 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: calm emotions (2 charges), command (1 charge), dominate monster (8 charges), hold monster (5 charges), or suggestion (2 charges). These spells can target and affect only fiends and undead creatures, but they otherwise work like the indicated spells. A target that is immune to the ',
+        rules.charmed,
+        ' condition can be affected by a spell cast from this wand, however that target has advantage on its saving throw against the spell.',
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -1111,11 +1198,16 @@ export default createMagicItems({
     category: 'Armor',
     rarity: 'very rare',
     text: [
-      ['Armor Class · 12 + Dex modifier (max 2)'],
-      ['Weight · 12 lb'],
       [
-        "A creature that starts its turn in your space must succeed on a DC 15 Constitution saving throw or lose 3d6 hit points due to blood loss, and you regain a number of hit points equal to half the number of hit points the creature lost. Constructs and undead who aren't vampires are immune to this effect. Once used, you can't use this property of the armor again until the next dawn.",
+        "Blood-soaked hide armor is crafted from the tanned skins of humanoids, carefully preserved and layered. The armor is always smeared in tacky, semi-dried blood, no matter how carefully it's cleaned. While wearing this armor, you gain a +1 bonus to AC, and you are immune to any effect that would cause you to lose hit points due to blood loss or ongoing wounds, such as the infernal wounds caused by a horned devil's tail or the necrotic damage caused by a sword of wounding.",
       ],
+      [
+        "Blood Form. As an action, you can transform into a flowing pool of thick blood for 1 minute, or until you use a bonus action to revert back to your true form. Any equipment you are wearing or carrying melds into your form or falls to the ground (your choice). Your statistics remain the same, but any magic items other than the blood-soaked hide cease to function. While in blood form, you can't speak, you are resistant to bludgeoning, piercing, and slashing damage, you can move through any opening as small as 1 inch wide without squeezing, and you can enter the space of other creatures and end your turn there.",
+      ],
+      [
+        "A creature that starts its turn in your space must succeed on a DC 15 Constitution saving throw or lose 3d6 hit points due to blood loss, and you regain a number of hit points equal to half the number of hit points the creature lost. Constructs and undead who aren't vampires are immune to this effect.",
+      ],
+      ["Once used, you can't use this property of the armor again until the next dawn."],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -1127,7 +1219,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This longbow is carved of a light, sturdy wood such as hickory or yew, and it is almost always stained a deep maroon hue, lacquered and aged under layers of sundried blood. The bow is sometimes decorated with reptilian teeth, centaur tails, or other battle trophies. The bow is designed to harm the particular type of creature whose blood most recently soaked the weapon. When you make a ranged attack roll with this magic weapon against a creature of that type, you have a +1 bonus to the attack and damage rolls. If the attack hits, the target must succeed on a DC 15 Wisdom saving throw or become enraged until the end of your next turn. While enraged, the target suffers a random short-term madness.',
+        'This longbow is carved of a light, sturdy wood such as hickory or yew, and it is almost always stained a deep maroon hue, lacquered and aged under layers of sundried blood. The bow is sometimes decorated with reptilian teeth, centaur tails, or other battle trophies.',
+      ],
+      [
+        'The bow is designed to harm the particular type of creature whose blood most recently soaked the weapon. When you make a ranged attack roll with this magic weapon against a creature of that type, you have a +1 bonus to the attack and damage rolls. If the attack hits, the target must succeed on a DC 15 Wisdom saving throw or become enraged until the end of your next turn. While enraged, the target suffers a random short-term madness.',
+      ],
+      [
+        'Bloodbows are most commonly soaked in the blood of bandits, thieves, or other humanoids. If you soak this weapon in the blood of a different type of creature for at least 1 hour, it ceases to affect the previous type of creature. The bow affects the new type of creature after you finish a long rest.',
       ],
     ],
     effects: [
@@ -2021,6 +2119,21 @@ export default createMagicItems({
       [
         "This ancient, oxidized cauldron sits on three stubby legs and has images of sacrifice and ritual cast into its iron sides. When filled with concoctions that contain blood, the bubbling cauldron seems to whisper secrets of ancient power to those bold enough to listen. While filled with blood, the cauldron has the following properties. Once filled, the cauldron can't be refilled again until the next dawn.",
       ],
+      [
+        'Destruction. As an action, you can force the cauldron to spew a miasma of vaporous blood in a 30-foot cone. Each creature in the area must make a DC 15 Constitution saving throw. On a failure, a creature takes 4d4 necrotic damage and is ',
+        rules.poisoned,
+        " for 1 minute. On a success, a creature takes half the damage and isn't ",
+        rules.poisoned,
+        '. A ',
+        rules.poisoned,
+        ' creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. The cauldron contains enough liquid to use this property up to 3 times before it needs to be refilled with blood.',
+      ],
+      [
+        "Restoration. As an action, you can drink from the cauldron. If you do, you regain 20 hit points, are cured of any diseases and levels of exhaustion, and you regain all expended spell slots and class features as if you had completed a long rest. Once used, this property can't be used again for 3 days.",
+      ],
+      [
+        "Visions. If you spend at least 1 minute gazing into the bubbling liquid within the cauldron, you gain insight into your immediate future. You have advantage on the next 3 ability checks or saving throws you make within 1 hour of receiving these visions. Afterwards, the cauldron's liquid disappears, and the cauldron must be refilled before you can use this property again.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -2043,19 +2156,36 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        'The petals of this cerulean flower can be prepared into a compote and consumed. A single flower can make 3 doses. When you consume a dose, your Intelligence, Wisdom, and Charisma scores are reduced by 1 each. This reduction lasts until you finish a long rest. You can consume up to three doses as part of casting a spell, and you can choose to affect your spell with one of the following options for each dose you consumed: - If the spell is of the abjuration school, increase the save DC by 2.',
+        'The petals of this cerulean flower can be prepared into a compote and consumed. A single flower can make 3 doses. When you consume a dose, your Intelligence, Wisdom, and Charisma scores are reduced by 1 each. This reduction lasts until you finish a long rest. You can consume up to three doses as part of casting a spell, and you can choose to affect your spell with one of the following options for each dose you consumed:',
+      ],
+      ['If the spell is of the abjuration school, increase the save DC by 2.'],
+      [
+        "If the spell has more powerful effects when cast at a higher level, treat the spell's effects as if you had cast the spell at one slot level higher than the spell slot you used.",
       ],
       [
-        "• If the spell has more powerful effects when cast at a higher level, treat the spell's effects as if you had cast the spell at one slot level higher than the spell slot you used.",
+        "The spell is affected by one of the following metamagic options, even if you aren't a sorcerer: heightened, quickened, or subtle",
       ],
       [
-        "• The spell is affected by one of the following metamagic options, even if you aren't a sorcerer: heightened, quickened, or subtle. A spell can't be affected by the same option more than once, though you can affect one spell with up to three different options. If you consume one or more doses without casting a spell, you can choose to instead affect a spell you cast before you finish a long rest. In addition, consuming blue rose gives you some protection against spells. When a spellcaster you can see casts a spell, you can use your reaction to cause one of the following:",
+        "A spell can't be affected by the same option more than once, though you can affect one spell with up to three different options. If you consume one or more doses without casting a spell, you can choose to instead affect a spell you cast before you finish a long rest.",
       ],
       [
-        '• You have advantage on the saving throw against the spell if it is a spell of the abjuration school.',
+        'In addition, consuming blue rose gives you some protection against spells. When a spellcaster you can see casts a spell, you can use your reaction to cause one of the following:',
       ],
       [
-        "• If the spell is counterspell or dispel magic, the DC increases by 2 to interrupt your spellcasting or to end a magic effect on you. You can use this reaction a number of times equal to the number of doses you consumed. At the end of each long rest, you must make a DC 13 Constitution saving throw. On a failed save, your Hit Dice maximum is reduced by 25 percent. This reduction affects only the number of Hit Dice you can use to regain hit points during a short rest; it doesn't reduce your hit point maximum. This reduction lasts until you recover from the addiction. If you have no remaining Hit Dice to lose, you suffer one level of exhaustion, and your Hit Dice are returned to 75 percent of your maximum Hit Dice. The process then repeats until you die from exhaustion or you recover from the addiction. On a successful save, your exhaustion level decreases by one level. If a successful saving throw reduces your level of exhaustion below 1, you recover from the addiction. A greater restoration spell or similar magic ends the addiction and its effects. Consuming at least one dose of blue rose again halts the effects of the addiction for 2 days, at which point you can consume another dose of blue rose to halt it again or the effects of the addiction continue as normal.",
+        'You have advantage on the saving throw against the spell if it is a spell of the abjuration school.',
+      ],
+      [
+        'If the spell is counterspell or dispel magic, the DC increases by 2 to interrupt your spellcasting or to end a magic effect on you.',
+      ],
+      ['You can use this reaction a number of times equal to the number of doses you consumed.'],
+      [
+        "Blue Rose Addiction. Blue rose is a highly addictive substance. You must succeed on a DC 13 Constitution saving throw each time you consume a dose of it or become addicted. It takes 1d4 days for blue rose addiction's symptoms to manifest in a creature. Symptoms include fatigue and nausea. You suffer one level of exhaustion, and you regain only half the normal number of hit points from spending Hit Dice and no hit points from finishing a long rest.",
+      ],
+      [
+        "At the end of each long rest, you must make a DC 13 Constitution saving throw. On a failed save, your Hit Dice maximum is reduced by 25 percent. This reduction affects only the number of Hit Dice you can use to regain hit points during a short rest; it doesn't reduce your hit point maximum. This reduction lasts until you recover from the addiction. If you have no remaining Hit Dice to lose, you suffer one level of exhaustion, and your Hit Dice are returned to 75 percent of your maximum Hit Dice. The process then repeats until you die from exhaustion or you recover from the addiction. On a successful save, your exhaustion level decreases by one level.",
+      ],
+      [
+        'If a successful saving throw reduces your level of exhaustion below 1, you recover from the addiction. A greater restoration spell or similar magic ends the addiction and its effects. Consuming at least one dose of blue rose again halts the effects of the addiction for 2 days, at which point you can consume another dose of blue rose to halt it again or the effects of the addiction continue as normal.',
       ],
     ],
     effects: [
@@ -2140,7 +2270,50 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This strange, twilight-hued tome was written on pages of pure shadow weave, bound in traditional birch board covers wrapped with shadow goblin hide, and imbued with the memories of forests on the Plane of Shadow. Its covers often reflect light as if it were resting in a forest grove, and some owners swear that a goblin face appears on them now and again. The sturdy lock on one side opens only for wizards, elves, and Shadow Fey (see Tome of Beasts). The book has 15 charges, and it regains 2d6 + 3 expended charges daily in the twilight before dawn. If you expend the last charge, roll a 1d20. On a 1, the book retains its Ebon Tides and Shadow Lore properties but loses its Spells property. When the magic ritual completes, make an Intelligence (Arcana) check and consult the Terrain Changes table for the appropriate DCs. You can change the terrain in any one way listed at your result or lower. For example, if your result was 17, you could turn a small forest up to 30 feet across into a grassland, create a grove of trees up to 240 feet across, create a 6-foot-wide flowing stream, overgrow 1,500 feet of an existing road, or other similar option. Only natural terrain you can see can be affected; built structures, such as homes or castles, remain untouched, though roads and trails can be overgrown or hidden. On a failure, the terrain is unchanged. On a 1, an Overshadow (see Tome of Beasts 2) also appears and attacks you. On a 20, you can choose two options. Deities, Fey Lords and Ladies (see Tome of Beasts), archdevils, demon lords, and other powerful rulers in the Plane of Shadow can prevent these terrain modifications from happening in their presence or anywhere within their respective domains. Spells marked with an asterisk (*) can be found in Deep Magic for 5th Edition. At the GM's discretion, spells from Deep Magic for 5th Edition can be replaced with other spells of similar levels and similarly related to darkness, illusion, or shadows, such as invisibility or major image. | DC | Effect | | --- | --------------------------------------------------------------------------------------------------- | | 8 | Obscuring a path and removing all signs of passage (30 feet per point over 7) | | 10 | Creating a grove of trees (30 feet across per point over 9) | | 11 | Creating or drying up a lake or pond (up to 10 feet across per point over 10) | | 12 | Creating a flowing stream (1 foot wide per point over 11) | | 13 | Overgrowing an existing road with brush or trees (300 feet per point over 12) | | 14 | Shifting a river to a new course (300 feet per point over 13) | | 15 | Moving a forest (300 feet per point over 14) | | 16 | Creating a small hill, riverbank, or cliff (10 feet tall per point over 15) | | 17 | Turning a small forest into grassland or clearing, or vice versa (30 feet across per point over 16) | | 18 | Creating a new river (10 feet wide per point over 17) | | 19 | Turning a large forest into grassland, or vice versa (300 feet across per point over 19) | | 20 | Creating a new mountain (1,000 feet high per point over 19) | | 21 | Drying up an existing river (reducing width by 10 feet per point over 20) | | 22 | Shrinking an existing hill or mountain (reducing 1,000 feet per point over 21) | Written by an elvish princess at the Court of Silver Words, this volume encodes her understanding and mastery of shadow. Whimsical illusions suffuse every page, animating its illuminated capital letters and ornamental figures. The book is a famous work among the sable elves of that plane, and it opens to the touch of any elfmarked or sable elf character.",
+        'This strange, twilight-hued tome was written on pages of pure shadow weave, bound in traditional birch board covers wrapped with shadow goblin hide, and imbued with the memories of forests on the Plane of Shadow. Its covers often reflect light as if it were resting in a forest grove, and some owners swear that a goblin face appears on them now and again. The sturdy lock on one side opens only for wizards, elves, and shadow fey (see Tome of Beasts).',
+      ],
+      [
+        'The book has 15 charges, and it regains 2d6 + 3 expended charges daily in the twilight before dawn. If you expend the last charge, roll a d20. On a 1, the book retains its Ebon Tides and Shadow Lore properties but loses its Spells property.',
+      ],
+      [
+        "Ebon Tides. If you spend 100 hours over the period of 30 days or more studying the volume, you can perform a magical ritual to shift the structure of the Plane of Shadow in particular ways. At any point after your study completes, you can expend 5 of the book's charges while spending 1 minute concentrating and performing invocations to transform the terrain near you. You don't need to repeat the study to use this property again.",
+      ],
+      [
+        'When the magic ritual completes, make an Intelligence (Arcana) check and consult the Terrain Changes table for the appropriate DCs. You can change the terrain in any one way listed at your result or lower. For example, if your result was 17, you could turn a small forest up to 30 feet across into a grassland, create a grove of trees up to 240 feet across, create a 6-foot-wide flowing stream, overgrow 1,500 feet of an existing road, or other similar option. Only natural terrain you can see can be affected; built structures, such as homes or castles, remain untouched, though roads and trails can be overgrown or hidden. On a failure, the terrain is unchanged. On a 1, an overshadow(see Tome of Beasts 2) also appears and attacks you. On a 20, you can choose two options.',
+      ],
+      [
+        'Deities, fey lords and ladies, archdevils, demon lords, and other powerful rulers in the Plane of Shadow can prevent these terrain modifications from happening in their presence or anywhere within their respective domains.',
+      ],
+      ['DC · Effect'],
+      ['8 · Obscuring a path and removing all signs of passage (30 feet per point over 7)'],
+      ['10 · Creating a grove of trees (30 feet across per point over 9)'],
+      ['11 · Creating or drying up a lake or pond (up to 10 feet across per point over 10)'],
+      ['12 · Creating a flowing stream (1 foot wide per point over 11)'],
+      ['13 · Overgrowing an existing road with brush or trees (300 feet per point over 12)'],
+      ['14 · Shifting a river to a new course (300 feet per point over 13)'],
+      ['15 · Moving a forest (300 feet per point over 14)'],
+      ['16 · Creating a small hill, riverbank, or cliff (10 feet tall per point over 15)'],
+      [
+        '17 · Turning a small forest into grassland or clearing, or vice versa (30 feet across per point over 16)',
+      ],
+      ['18 · Creating a new river (10 feet wide per point over 17)'],
+      [
+        '19 · Turning a large forest into grassland, or vice versa (300 feet across per point over 19)',
+      ],
+      ['20 · Creating a new mountain (1,000 feet high per point over 19)'],
+      ['21 · Drying up an existing river (reducing width by 10 feet per point over 20)'],
+      ['22 · Shrinking an existing hill or mountain (reducing 1,000 feet per point over 21)'],
+      [
+        "Shadow Lore. If you spend 10 minutes referencing this book while researching the Plane of Shadow or its creatures, you double your proficiency bonus on Arcana, History, and Religion checks to recall lore about such subjects for the next 24 hours. If you don't have proficiency in these skills, you instead gain proficiency in them for the next 24 hours, but you are only proficient when recalling information about the subjects of your research. This research can be done during a short rest.",
+      ],
+      [
+        'Spells. While holding the book, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability: cloak of shadow* (1 charge), darkness (2 charges), mirror image (2 charges), phantasmal killer (4 charges), see invisibility (2 charges), seeming (5 charges), shadow gateway* (5 charges), shadow step* (4 charges), or slither* (2 charges). You can also use an action to cast the douse light* or minor illusion spell from the book without using any charges.',
+      ],
+      [
+        "Spells marked with an asterisk (*) can be found in Deep Magic for 5th Edition. At the GM's discretion, spells from Deep Magic for 5th Edition can be replaced with other spells of similar levels and similarly related to darkness, illusion, or shadows, such as invisibility or major image.",
+      ],
+      [
+        "Retributive Shadows. You can use an action to speak a special command word and rip the book in half. The book is destroyed and releases its remaining magic in a wave of shadow magic. Four 10-foot cubes of shadow move outward from the book in the cardinal directions, and each cube moves up to 20 feet away from the point where the book was destroyed each round. This effect works like the creeping darkness* spell, except it creates four cubes instead of three, and the necrotic damage dealt by the spell increases by 1d6 for each charge remaining in the book. At the GM's discretion, this effect can work like the incendiary cloud spell instead of the creeping darkness* spell, except the cloud is a cloud of shadow that deals necrotic damage instead of fire damage, is centered on you, and the damage dealt by the spell increases by 1d4 for each charge remaining in the book.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -2411,6 +2584,9 @@ export default createMagicItems({
       [
         "This rectangular shield is plated with polished brass and resembles a crenelated tower. While wielding this shield, you gain a +1 bonus to AC. This bonus is in addition to the shield's normal bonus to AC.",
       ],
+      [
+        "Brazen Wall. As an action, you can plant the shield in the ground in front of you, transforming it into a steel wall 10 feet high, 3 inches thick, and up to 20 feet wide. The wall has arrow slits set at 5-foot intervals and provides half or three-quarters cover to creatures behind it. The wall remains in place for 1 hour or until you use an action while within 5 feet of the wall to don the shield. Each 10-foot-by-10-foot section of the wall has AC 17 and 30 hit points. If both sections of the wall are reduced to 0 hit points, the shield reverts to its normal form, and its magic ceases to function until the next dawn. Once used, this property can't be used again until the next dawn.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -2421,7 +2597,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "You gain a +1 bonus to attack and damage rolls with this magic weapon. When you attack an object or structure with this magic lance and hit, maximize your weapon damage dice against the target. The lance has 3 charges. As part of an attack action with the lance, you can expend a charge while striking a barrier created by a spell, such as a wall of fire or wall of force, or an entryway protected by the arcane lock spell. You must make a Strength check against a DC equal to 10 + the spell's level. On a successful check, the spell ends. The lance regains 1d3 expended charges daily at dawn.",
+        "Special. You have disadvantage when you use a lance to attack a target within 5 feet of you. Also, a lance requires two hands to wield when you aren't mounted.",
+      ],
+      [
+        'You gain a +1 bonus to attack and damage rolls with this magic weapon. When you attack an object or structure with this magic lance and hit, maximize your weapon damage dice against the target.',
+      ],
+      [
+        "The lance has 3 charges. As part of an attack action with the lance, you can expend a charge while striking a barrier created by a spell, such as a wall of fire or wall of force, or an entryway protected by the arcane lock spell. You must make a Strength check against a DC equal to 10 + the spell's level. On a successful check, the spell ends. The lance regains 1d3 expended charges daily at dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -2566,6 +2748,12 @@ export default createMagicItems({
       [
         'This soot-colored steel buckle has an exploding flame etched into its surface. It can be affixed to any common belt. While wearing this buckle, you have resistance to force damage. In addition, the buckle has 5 charges, and it regains 1d4 + 1 charges daily at dawn. It has the following properties.',
       ],
+      [
+        "Blast. As an action, you can expend 2 charges to release a blast of magical energy in a 30-foot cone. Each creature in the area must make a DC 17 Dexterity saving throw. On a failed save, a creature takes 4d6 force damage and is pushed up to 10 feet away from you. On a success, a creature takes half the damage and isn't pushed. This blast deals triple damage to objects and structures, and it ignores damage thresholds of 10 or lower.",
+      ],
+      [
+        "Illuminate. As an action, you can expend 1 or more of the buckle's charges to cause the buckle to shed light. It sheds warm, bright light in a 10-foot radius for each charge expended and dim light for an additional 10 feet for each charge expended. The light lasts for 1 hour or until you extinguish it (no action required).",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -2612,6 +2800,20 @@ export default createMagicItems({
     text: [
       [
         'This appallingly misshapen skull—though alien and monstrous in aspect—is undeniably human, and it is large and hollow enough to be worn as a helm by any Medium humanoid. The skull helm radiates an unholy spectral aura, which sheds dim light in a 10-foot radius. According to legends, gazing upon a burning skull freezes the blood and withers the brain of one who understands not its mystery.',
+      ],
+      [
+        "Gaze. The helm has 3 charges, and it regains 1d3 expended charges daily at dawn. While wearing it, you can use an action and expend 1 charge to gaze at a creature you can see within 30 feet of you. The target must succeed on a DC 17 Wisdom saving throw or be affected by one of the helm's gazes. Choose one of the following effects:",
+      ],
+      [
+        'Enervating Gaze. The target deals only half damage with weapon attacks that use Strength for 1 minute. It can make a DC 17 Constitution saving throw at the end of each of its turns, ending the effect on itself on a success.',
+      ],
+      [
+        'Paralyzing Gaze. The target is ',
+        rules.paralyzed,
+        ' for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
+      ],
+      [
+        'Phantasmal Gaze. The target takes 4d6 psychic damage at the start of each of its turns. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -2730,7 +2932,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This battleaxe bears a golden head spun from crystalized honey. Its wooden handle is carved with reliefs of bees. You gain a +2 bonus to attack and damage rolls made with this magic weapon.',
+        'This battleaxe bears a golden head spun from crystallized honey. Its wooden handle is carved with reliefs of bees. You gain a +2 bonus to attack and damage rolls made with this magic weapon.',
+      ],
+      [
+        'Blessing of the Bee. While you are attuned to the axe, you have immunity to poison damage, and you have advantage on any Charisma check to interact with beasts.',
+      ],
+      [
+        "Honey Drip. While you are holding the battleaxe, you can use an action to cast the slow spell (save DC 15) from the weapon. Once used, this property can't be used again until the next dawn.",
+      ],
+      [
+        "Curse. The axe bears a curse that affects any non-bearfolk that attunes to it. Even if the attunement ends, the curse remains. With each passing day, the creature's physical appearance and stature become more bearlike. After 7 days, the creature looks like a typical bearfolk, but the creature neither loses its racial traits nor gains the racial traits of a bearfolk. The physical changes wrought by the axe can't be dispelled, but they can be undone by any effect that removes a curse, such as the remove curse spell.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -2839,7 +3050,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This nondescript book contains statistics and details on various objects. Libraries often use these tomes to assist visitors in finding the knowledge contained within their stacks. You can use an action to touch the book to an object you wish to catalogue. The book inscribes the object's name, provided by you, on one of its pages and sketches a rough illustration to accompany the object's name. If the object is a magic item or otherwise magic-imbued, the book also inscribes the object's properties. The book becomes magically connected to the object, and its pages denote the object's current location, provided the object is not protected by nondetection or other magic that thwarts divination magic. When you attune to this book, its previously catalogued contents disappear.",
+        'This nondescript book contains statistics and details on various objects. Libraries often use these tomes to assist visitors in finding the knowledge contained within their stacks.',
+      ],
+      [
+        "You can use an action to touch the book to an object you wish to catalogue. The book inscribes the object's name, provided by you, on one of its pages and sketches a rough illustration to accompany the object's name. If the object is a magic item or otherwise magic-imbued, the book also inscribes the object's properties. The book becomes magically connected to the object, and its pages denote the object's current location, provided the object is not protected by nondetection or other magic that thwarts divination magic. When you attune to this book, its previously catalogued contents disappear.",
+      ],
+      [
+        "Encrypt Book. You can use an action to speak a command word to encrypt the book's contents, which you and up to ten creatures of your choice can understand. A second command word removes the encryption, returning the text to a language of your choice (typically Common).",
+      ],
+      [
+        "Seek Object. If you and a catalogued object are on the same plane of existence, you can teleport to the object's location. This property works like the teleport spell, except you teleport only yourself and you treat the object's location as \"very familiar.\" Once used, you can't use this property again until 7 days have passed.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -3117,6 +3337,12 @@ export default createMagicItems({
     text: [
       [
         'Furs conceal the worn runes lining the haft of this oversized, silver-headed battleaxe. You gain a +2 bonus to attack and damage rolls made with this silvered, magic weapon.',
+      ],
+      [
+        "Chieftain's Rally. You can use an action to raise the axe while shouting a rallying cry. All allies who can hear and see you can use a reaction to make a melee attack. Once used, this property can't be used again until the next dawn",
+      ],
+      [
+        "Bearfolk Belonging. If you aren't a bearfolk, bearfolk who see you carrying the chieftain's axe are immediately hostile. In addition, you have disadvantage on Charisma checks to influence bearfolk. However, if you turn the axe over to bearfolk, provided you haven't used the axe against bearfolk to their knowledge, they become friendly and, at the GM's discretion, might provide aid to you and your allies.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -3447,6 +3673,9 @@ export default createMagicItems({
       [
         "The interior of this simple, black cloak looks like white sailcloth. While wearing this cloak, you gain a +1 bonus to AC and saving throws. You lose this bonus while using the cloak's Sailcloth property.",
       ],
+      [
+        'Sailcloth. While on the deck or roof of a vehicle powered by wind, you can use an action to spread this cloak out behind you to catch the wind as if it were an actual sail, increasing the movement speed of the vehicle by 30 feet. The cloak continues to function as a sail as long as you maintain concentration. If you leave the vehicle, this effect ends immediately.',
+      ],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -3533,6 +3762,12 @@ export default createMagicItems({
     text: [
       [
         'While wearing this gray garment, you have a +5 bonus to your passive Wisdom (Perception) score.',
+      ],
+      [
+        "Rat Form. While wearing this cloak, you can use an action to cast polymorph on yourself, transforming into a rat. While you are in the form of the rat, you retain your Intelligence, Wisdom, and Charisma scores. In addition, you don't need to maintain concentration on the spell, and the transformation lasts for 1 hour, until you use a bonus action to revert to your normal form, or until you drop to 0 hit points or die. Once used, this property of the cloak can't be used again until the next dawn.",
+      ],
+      [
+        'Shrink. While wearing this cloak, you can use a bonus action to shrink in size as if you gained the "reduce" effect of the enlarge/reduce spell until the end of your next turn. Once used, this property of the cloak can\'t be used again until the next dawn.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -3751,7 +3986,18 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This golden mask resembles a stern face, glowering at the world. While wearing this mask, you have advantage on saving throws against being frightened. The mask has 7 charges for the following properties, and it regains 1d6 + 1 expended charges daily at midnight.',
+        'This golden mask resembles a stern face, glowering at the world. While wearing this mask, you have advantage on saving throws against being ',
+        rules.frightened,
+        '. The mask has 7 charges for the following properties, and it regains 1d6 + 1 expended charges daily at midnight.',
+      ],
+      [
+        "Commander's Call. You can use a bonus action to expend 1 of its charges to bark a command at one ally you can see within 30 feet of you. The target can use its reaction to move up to half its speed and make one attack.",
+      ],
+      [
+        'Conscription. You can use an action to expend 2 of its charges to conscript one humanoid within 60 feet of you that can see the mask. This conscription works like the dominate person spell, except it lasts 1 minute, requiring no concentration. You can have only one humanoid conscripted at a time. If you conscript another, the effect on the previous target ends.',
+      ],
+      [
+        'Unsettling Glower. When a creature that can see the mask makes a melee attack against you, you can use your reaction to spend 1 charge to force the target to make a DC 15 Wisdom saving throw. On a failure, the creature must choose a new target or lose the attack.',
       ],
     ],
     effects: [],
@@ -3871,6 +4117,24 @@ export default createMagicItems({
     text: [
       [
         "This piece of dead, white brain coral glistens with a myriad of colors when placed underwater. While holding this coral underwater, you can use an action to cause a beam of colored light to streak from the coral toward a creature you can see within 60 feet of you. The target must make a DC 17 Constitution saving throw. The beam's color determines its effects, as described below. Each color can be used only once. The coral regains the use of all of its colors at the next dawn if it is immersed in water for at least 1 hour.",
+      ],
+      [
+        "Green. On a failed save, the target is transformed into a Tiny fish, such as a herring or salmon, for 1 hour. This effect works like the polymorph spell, except you don't need to maintain concentration on the effect. The target can repeat the saving throw at the end of each minute, ending the effect on itself on a success.",
+      ],
+      [
+        "Yellow. On a failed save, the target takes 10d6 radiant damage and suffers two levels of exhaustion as its body is rapidly drained of moisture. On a successful save, the target takes half the damage and doesn't suffer exhaustion.",
+      ],
+      [
+        'Blue. On a failed save, the target takes 10d6 cold damage and is ',
+        rules.paralyzed,
+        " for 1 minute. On a successful save, the target takes half the damage and isn't ",
+        rules.paralyzed,
+        '. The ',
+        rules.paralyzed,
+        ' creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
+      ],
+      [
+        "Pink. On a failed save, the target takes 10d6 acid damage and is wracked with pain for 1 minute. On a successful save, the target takes half the damage and isn't wracked with pain. While wracked with pain, the creature has disadvantage on ability checks, attack rolls, and saving throws. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
       ],
     ],
     effects: [],
@@ -4059,7 +4323,28 @@ export default createMagicItems({
     category: 'Rod',
     rarity: 'very rare',
     attunement: true,
-    text: [['This plain crook is made of smooth, worn lotus wood and is warm to the touch.']],
+    text: [
+      ['This plain crook is made of smooth, worn lotus wood and is warm to the touch.'],
+      [
+        'Resolute. While holding the rod, you have advantage on saving throws against being ',
+        rules.charmed,
+        '.',
+      ],
+      [
+        'Spells. While holding the rod, you can use an action to cast one of the following spells from it:animal messenger, beast sense, or speak with animals.',
+      ],
+      [
+        'Leader. You can use an action to present the rod and command obedience from one creature that you can see within 60 feet of you. The target must succeed on a DC 17 Charisma saving throw or be ',
+        rules.charmed,
+        ' by you for 8 hours. While ',
+        rules.charmed,
+        ' in this way, the creature regards you as its trusted leader. If harmed by your companions, or commanded to do something contrary to its nature, the target ceases to be ',
+        rules.charmed,
+        ' in this way. If harmed by you, the target ceases to be ',
+        rules.charmed,
+        ", and you must roll a d20. On a 1, the staff disappears in a burst of golden light and reappears in a random location on the Material Plane. Once used, this property of the rod can't be used again until the next dawn.",
+      ],
+    ],
     publication: refs.publications.vault_of_magic,
   },
   crown_of_the_pharaoh: {
@@ -4081,6 +4366,9 @@ export default createMagicItems({
     text: [
       [
         'A bronze boss is set in the center of this round shield. When you attune to the shield, the boss changes shape, becoming a symbol of your divine connection: a holy symbol for a cleric or paladin or an engraving of mistletoe or other sacred plant for a druid. You can use the shield as a spellcasting focus for your spells.',
+      ],
+      [
+        "Versatile Cantrip. While holding the shield, you can try to cast a cantrip that you don't know. The cantrip must be on your spell list, and you must make a DC 10 Intelligence (Religion) check. If the check succeeds, you cast the spell. If the check fails, so does the spell, and the action used to cast the spell is wasted. In either case, you can't use this property again until you finish a long rest.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -4128,6 +4416,9 @@ export default createMagicItems({
       [
         'After you pour these magic caltrops out of the bag into an area, you can use a bonus action to animate them and command them to move up to 10 feet to occupy a different square area that is 5 feet on a side.',
       ],
+      [
+        "Tripping Hazard. You can use a reaction when a creature enters the area containing the caltrops to make the caltrops skitter into the creature's path. If the creature isn't moving at half speed, it has disadvantage on the saving throw. If the creature is moving at half speed, it must make the saving throw, but it doesn't have disadvantage. Once used, this feature of the caltrops can't be used again until the next dawn.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -4138,7 +4429,22 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This 2-inch-long plant has a humanoid shape, and a large purple flower sits at the top of the plant on a short, neck-like stalk. Small, serrated thorns on its arms and legs allow it to cling to your clothing, and it most often dances along your arm or across your shoulders. While attuned to the floret, you have proficiency in the Performance skill, and you double your proficiency bonus on Charisma (Performance) checks made while dancing. The floret has 3 charges for the following other properties. The floret regains 1d3 expended charges daily at dawn.',
+        'This 2-inch-long plant has a humanoid shape, and a large purple flower sits at the top of the plant on a short, neck-like stalk. Small, serrated thorns on its arms and legs allow it to cling to your clothing, and it most often dances along your arm or across your shoulders. While attuned to the floret, you have proficiency in the Performance skill, and you double your proficiency bonus on Charisma (Performance) checks made while dancing.',
+      ],
+      [
+        'The floret has 3 charges for the following other properties. The floret regains 1d3 expended charges daily at dawn.',
+      ],
+      [
+        'Scintillating Petals. You can use an action and expend 1 charge to cause the floret to release scintillating petals. Choose up to three creatures within 20 feet of you. If a target can see the petals, it must succeed on a DC 15 Wisdom saving throw or be ',
+        rules.charmed,
+        ' for 1 minute. While ',
+        rules.charmed,
+        ', the target is ',
+        rules.incapacitated,
+        ' and has a speed of 0 as it watches the petals. The effect ends for a target if the target takes damage or another creature uses an action to shake it out of its stupor.',
+      ],
+      [
+        'Serrated Twirl. You can use an action and expend 1 charge to command the floret to fling an arcing swirl of serrated leaves. Each creature within 10 feet of you must make a DC 15 Dexterity saving throw, taking 4d6 slashing damage on a failed save, or half as much damage on a successful one.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -4253,6 +4559,9 @@ export default createMagicItems({
       [
         'While you wear these boots, your walking speed increases by 10 feet, and you gain a +1 bonus to Dexterity saving throws.',
       ],
+      [
+        'Curse. These boots are cursed. Attuning to them extends the curse to you until you are targeted by the remove curse spell or similar magic. Removing the boots fails to end the curse on you. If an ally you can see is within 5 feet of a creature hostile to your ally, your speed is halved when you move away from that ally. If more than one ally is within 5 feet of a creature hostile to it, you suffer this penalty only when you move away from all of those allies.',
+      ],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -4265,6 +4574,9 @@ export default createMagicItems({
     text: [
       [
         'When you wear this burgundy face covering, it transforms your face into a shark-like visage, and the mask sprouts wicked horns. While wearing this mask, your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d8 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. You gain a +1 bonus to attack and damage rolls with this magic bite. In addition, you have advantage on Charisma (Intimidation) checks while wearing this mask.',
+      ],
+      [
+        "Curse. The mask is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the mask, wearing it at all times. If you haven't used the mask's bite to damage a creature in the past 24 hours, the mask compels you to bite out a chunk of your flesh. You take 2d6 necrotic damage, and your hit point maximum is reduced by an amount equal to the damage taken. This reduction lasts until the curse is removed. If your hit point maximum is reduced to 0 as a result of this curse, you die, transform into a devil shark (see Creature Codex), and teleport to the nearest open body of water.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -4311,7 +4623,15 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'Woven from the hair of celestials and fiends, this shimmering iridescent net can subdue and capture otherworldly creatures. You have a +1 bonus to attack rolls with this magic weapon. In addition to the normal effects of a net, this net prevents any Large or smaller aberration, celestial, or fiend hit by it from using any method of extradimensional movement, including teleportation or travel to a different plane of existence. When such a creature is bound in this way, a creature must succeed on a DC 30 Strength (Athletics) check to free the bound creature. The net has immunity to damage dealt by the bound creature, but another creature can deal 20 slashing damage to the net and free the bound creature, ending the effect. The net has AC 15 and 30 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the net drops to 0 hit points, it is destroyed.',
+        'Woven from the hair of celestials and fiends, this shimmering iridescent net can subdue and capture otherworldly creatures. You have a +1 bonus to attack rolls with this magic weapon. In addition to the normal effects of a net, this net prevents any Large or smaller aberration, celestial, or fiend hit by it from using any method of extradimensional movement, including teleportation or travel to a different plane of existence. When such a creature is bound in this way, a creature must succeed on a DC 30 Strength (Athletics) check to free the bound creature.',
+      ],
+      [
+        'The net has immunity to damage dealt by the bound creature, but another creature can deal 20 slashing damage to the net and free the bound creature, ending the effect. The net has AC 15 and 30 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the net drops to 0 hit points, it is destroyed.',
+      ],
+      [
+        'Special. A Large or smaller creature hit by a net is ',
+        rules.restrained,
+        ' until it is freed. A net has no effect on creatures that are formless, or creatures that are Huge or larger. A creature can use its action to make a DC 10 Strength check, freeing itself or another creature within its reach on a success. Dealing 5 slashing damage to the net (AC 10) also frees the creature without harming it, ending the effect and destroying the net. When you use an action, bonus action, or reaction to attack with a net, you can make only one attack regardless of the number of attacks you can normally make.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -4460,11 +4780,14 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'The abdomen of this beetleshaped brooch is decorated with the grim semblance of a human skull. If you hold it in your hand for 1 round, an Abyssal inscription appears on its surface, revealing its magical nature. While wearing this brooch, you gain the following benefits:',
+        'The abdomen of this beetle-shaped brooch is decorated with the grim semblance of a human skull. If you hold it in your hand for 1 round, an Abyssal inscription appears on its surface, revealing its magical nature. While wearing this brooch, you gain the following benefits:',
       ],
-      ['• You have advantage on saving throws against spells.'],
+      ['You have advantage on saving throws against spells.'],
       [
-        '• The scarab has 9 charges. If you fail a saving throw against a conjuration spell or a harmful effect originating from a celestial creature, you can use your reaction to expend 1 charge and turn the failed save into a successful one. The scarab crumbles into dust and is destroyed when its last charge is expended.',
+        'The scarab has 9 charges. If you fail a saving throw against a conjuration spell or a harmful effect originating from a celestial creature, you can use your reaction to expend 1 charge and turn the failed save into a successful one. The scarab crumbles into dust and is destroyed when its last charge is expended.',
+      ],
+      [
+        'Curse. This scarab is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the scarab, keeping it within reach at all times. While cursed by this brooch, you are sensitive to sunlight and celestial creatures within 1 mile of you are aware of the scarab and seek to destroy it. While in sunlight, you have disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.',
       ],
     ],
     effects: [],
@@ -4555,6 +4878,12 @@ export default createMagicItems({
     text: [
       [
         'Aside from a minor difference in size, these simple golden hoops are identical to one another. Each hoop has 1 charge and provides a different magical effect. Each hoop regains its expended charge daily at dawn. You must be wearing both hoops to use the magic of either hoop.',
+      ],
+      [
+        "Small Hoop. You can use an action to expend this hoop's charge and choose a 10-foot by 10-foot area you can see. For 10 minutes, you can hear all sounds as though you were standing within that area. You can end this effect at any time.",
+      ],
+      [
+        "Large Hoop. While you are hidden, you can use an action to expend this hoop's charge to conceal your presence from nearby creatures. Choose a point you can see within 120 feet of you. Each creature within 10 feet of that point has disadvantage on Wisdom (Perception) checks to see, hear, and smell you for 1 minute. This effect ends early if you are no longer hidden.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -5300,10 +5629,13 @@ export default createMagicItems({
     category: 'Armor',
     rarity: 'very rare',
     text: [
-      ['Armor Class · 18'],
-      ['Weight · 65 lb'],
       [
-        "While wearing this steam-powered magic armor, you gain a +1 bonus to AC, your Strength score increases by 2, and you gain the ability to cast speak with dead as an action. As long as you remain cursed, you exude an unnatural aura, causing beasts with Intelligence 3 or less within 30 feet of you to be frightened. Once you have used the armor to cast speak with dead, you can't cast it again until the next dawn.",
+        'While wearing this steam-powered magic armor, you gain a +1 bonus to AC, your Strength score increases by 2, and you gain the ability to cast speak with dead as an action. As long as you remain cursed, you exude an unnatural aura, causing beasts with Intelligence 3 or less within 30 feet of you to be ',
+        rules.frightened,
+        ". Once you have used the armor to cast speak with dead, you can't cast it again until the next dawn.",
+      ],
+      [
+        "Curse. Once attuned to this armor, you can't remove it unless you are the subject of a remove curse spell or similar magic. As long as you remain cursed, while wearing the armor, you gain an unnatural aura, causing all animals to panic when you are within 30 feet of them. You also gain disadvantage on attack rolls against incorporeal undead and on saving throws made against their spells and abilities.",
       ],
     ],
     effects: [],
@@ -5529,7 +5861,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This mask features inhumanly sized teeth similar in appearance to the toothy ghost known as a Fleshspurned (see Tome of Beasts 2). It has a strap fashioned from entwined strands of sinew, and it fits easily over your face with no need to manually adjust the strap. While wearing this mask, you can use its teeth to make unarmed strikes. When you hit with it, the teeth deal necrotic damage equal to 1d6 + your Strength modifier, instead of bludgeoning damage normal for an unarmed strike. In addition, if the target has the Incorporeal Movement trait, you deal necrotic damage equal to 2d6 + your Strength modifier instead. Such targets don't have resistance or immunity to the necrotic damage you deal with this attack. If you kill a creature with your teeth, you gain temporary hit points equal to double the creature's challenge rating (minimum of 1).",
+        'This mask features inhumanly sized teeth similar in appearance to the toothy ghost known as a fleshspurned. It has a strap fashioned from entwined strands of sinew, and it fits easily over your face with no need to manually adjust the strap.',
+      ],
+      [
+        "While wearing this mask, you can use its teeth to make unarmed strikes. When you hit with it, the teeth deal necrotic damage equal to 1d6 + your Strength modifier, instead of bludgeoning damage normal for an unarmed strike. In addition, if the target has the Incorporeal Movement trait, you deal necrotic damage equal to 2d6 + your Strength modifier instead. Such targets don't have resistance or immunity to the necrotic damage you deal with this attack. If you kill a creature with your teeth, you gain temporary hit points equal to double the creature's challenge rating (minimum of 1).",
+      ],
+      [
+        "Curse. This mask is cursed. Becoming attuned to it and wearing it extends the curse to you. While cursed, you can't remove the mask unless you are targeted by the remove curse spell. In addition, you have disadvantage on attack rolls with weapons other than the mask's teeth. If you finish a long rest and haven't used the mask's teeth to deal damage to a creature since your previous long rest, you gain the Incorporeal Movement trait until you damage a creature with the mask's teeth. The Incorporeal Movement trait allows you to move through creatures and solid objects as if they were difficult terrain, but you take 1d10 force damage if you end your turn inside an object. Each hour you have the Incorporeal Movement trait, you have a 10 percent chance of encountering a hungry fleshspurned attracted to your plight.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -5655,7 +5993,23 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'Tightly intertwined lengths of grass, bound by additional stiff, knotted blades of grass, form this rod, which is favored by plains-dwelling druids and rangers. While holding it and in grasslands, you leave behind no tracks or other traces of your passing, and you can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, beasts with an Intelligence of 3 or lower that are native to grasslands must succeed on a DC 15 Charisma saving throw to attack you. The rod has 10 charges, and it regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the rod collapses into a pile of grass seeds and is destroyed. Among the grass seeds are 1d10 berries, consumable as if created by the goodberry spell.',
+        'Tightly intertwined lengths of grass, bound by additional stiff, knotted blades of grass, form this rod, which is favored by plains-dwelling druids and rangers. While holding it and in grasslands, you leave behind no tracks or other traces of your passing, and you can pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard. In addition, beasts with an Intelligence of 3 or lower that are native to grasslands must succeed on a DC 15 Charisma saving throw to attack you.',
+      ],
+      [
+        'The rod has 10 charges, and it regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the rod collapses into a pile of grass seeds and is destroyed. Among the grass seeds are 1d10 berries, consumable as if created by the goodberry spell.',
+      ],
+      [
+        'Plainsrunner. You can use a bonus action to expend 1 charge to increase your walking speed by 10 feet for 1 minute. If you are in grasslands, your speed increases by 20 feet instead.',
+      ],
+      [
+        'Freedom. You can use a reaction to expend 2 charges when you become ',
+        rules.paralyzed,
+        ' or ',
+        rules.restrained,
+        ', ending that effect.',
+      ],
+      [
+        "Forbidden Actions. If you burn or inflict fire damage to grasslands or if you kill a grasslands beast without you and your allies eating at least half of its flesh, the rod's magic ceases to work for you, and you can never attune to this rod again.",
       ],
     ],
     effects: [],
@@ -5688,7 +6042,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "While lit, the flame in this ornate mithril lantern turns blue and sheds a cold, blue dim light in a 30-foot radius. After the lantern's flame has burned for 1 hour, it can't be lit again until the next dawn. You can extinguish the lantern's flame early for use at a later time. Deduct the time it burned in increments of 1 minute from the lantern's total burn time. When a creature enters the lantern's light for the first time on a turn or starts its turn there, the creature must succeed on a DC 17 Constitution saving throw or be vulnerable to cold damage until the start of its next turn. When you light the lantern, choose up to four creatures you can see within 30 feet of you, which can include yourself. The chosen creatures are immune to this effect of the lantern's light.",
+        "While lit, the flame in this ornate mithril lantern turns blue and sheds a cold, blue dim light in a 30-foot radius. After the lantern's flame has burned for 1 hour, it can't be lit again until the next dawn. You can extinguish the lantern's flame early for use at a later time. Deduct the time it burned in increments of 1 minute from the lantern's total burn time.",
+      ],
+      [
+        "When a creature enters the lantern's light for the first time on a turn or starts its turn there, the creature must succeed on a DC 17 Constitution saving throw or be vulnerable to cold damage until the start of its next turn. When you light the lantern, choose up to four creatures you can see within 30 feet of you, which can include yourself. The chosen creatures are immune to this effect of the lantern's light.",
+      ],
+      [
+        "Freezing Light. While holding this lit lantern, you can use an action to force the lantern's flame to emit a freezing chill. Each creature in the lantern's light must make a DC 17 Constitution saving throw, taking 5d6 cold damage on a failed save, or half as much damage on a successful one. For 1 minute, the lantern's flame continues emitting wisps of cold air, making the area in the light difficult terrain as surfaces become slick with frost. Each creature you chose when you lit the lantern is also immune to this freezing light, and the difficult terrain caused by this freezing light doesn't cost it extra movement. Once used, this property of the lantern can't be used again until the next dawn.",
       ],
     ],
     effects: [
@@ -5764,14 +6124,18 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This white-and-blue outfit is designed in the style of fey nobility and maximized for both movement and protection. The multiple layers and snow-themed details of this garb leave no doubt that whoever wears these clothes is associated with the winter queen of faerie. You gain the following benefits while wearing the outfit: - If you aren't wearing armor, your base Armor Class is 15 + your Dexterity modifier.",
+        'This white-and-blue outfit is designed in the style of fey nobility and maximized for both movement and protection. The multiple layers and snow-themed details of this garb leave no doubt that whoever wears these clothes is associated with the winter queen of faerie. You gain the following benefits while wearing the outfit:',
+      ],
+      ["If you aren't wearing armor, your base Armor Class is 15 + your Dexterity modifier."],
+      [
+        'Whenever a creature within 5 feet of you hits you with a melee attack, the cloth steals heat from the surrounding air, and the attacker takes 2d8 cold damage.',
+      ],
+      ["You can't be ", rules.charmed, ', and you are immune to cold damage.'],
+      [
+        'You can use a bonus action to extend your senses outward to detect the presence of fey. Until the start of your next turn, you know the location of any fey within 60 feet of you.',
       ],
       [
-        '• Whenever a creature within 5 feet of you hits you with a melee attack, the cloth steals heat from the surrounding air, and the attacker takes 2d8 cold damage.',
-      ],
-      ["• You can't be charmed, and you are immune to cold damage."],
-      [
-        '• You can use a bonus action to extend your senses outward to detect the presence of fey. Until the start of your next turn, you know the location of any fey within 60 feet of you.',
+        'Curse. This item is cursed, and becoming attuned to it extends the curse to you until you are targeted by the remove curse spell or similar magic; removing the outfit fails to end the curse. As long as you remain cursed, you are unwilling to part with the outfit. While cursed, all fey creatures not in service to the faerie queen of winter are hostile toward you.',
       ],
     ],
     effects: [],
@@ -6009,6 +6373,9 @@ export default createMagicItems({
     text: [
       [
         "This bullseye lantern sheds light as normal when a lit candle is placed inside of it. If the light shines on meat, no matter how toxic or rotten, for at least 10 minutes, the meat is rendered safe to eat. The lantern's magic doesn't improve the meat's flavor, but the light does restore the meat's nutritional value and purify it, rendering it free of poison and disease. In addition, when an undead creature ends its turn in the light, it takes 1 radiant damage.",
+      ],
+      [
+        "Curse. When a creature eats meat that has been rendered edible by this lantern's light, the creature must succeed on a DC 15 Constitution saving throw or become cursed until it is targeted by the remove curse spell or similar magic. While cursed, the creature has a craving for the flesh of humanoid corpses. If the cursed creature goes longer than 7 days without consuming at least 1 ounce of flesh from a dead humanoid, it can't regain hit points by any means until it consumes such flesh.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -6403,6 +6770,11 @@ export default createMagicItems({
       [
         "The boss at the center of this shield is a hand fashioned of metal. While wielding this shield, you gain a +1 bonus to AC. This bonus is in addition to the shield's normal bonus to AC.",
       ],
+      [
+        'Grasping Defense. When a creature you can see within 5 feet of you hits you with a melee weapon attack, you can use a reaction to animate the hand on the shield. Make a melee weapon attack with the shield. You have proficiency with this attack if you are proficient with shields, and you gain a +1 bonus to the attack roll. On a hit, the attacker is ',
+        rules.grappled,
+        ' (escape DC 13) by the hand. While the shield is grappling a creature, you gain no bonuses to AC from the shield. The grapple ends when you can command the shield to release the target (no action required), when the creature escapes, or when you drop the shield.',
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -6780,14 +7152,22 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This garment is made of living plants—mosses, vines, and grasses—interwoven into a light, comfortable piece of clothing. When you attune to this mantle, it forms a symbiotic relationship with you, sinking roots beneath your skin. While wearing the mantle, your hit point maximum is reduced by 5, and you gain the following benefits: - If you aren't wearing armor, your base Armor Class is 13 + your Dexterity modifier.",
+        'This garment is made of living plants — mosses, vines, and grasses — interwoven into a light, comfortable piece of clothing. When you attune to this mantle, it forms a symbiotic relationship with you, sinking roots beneath your skin. While wearing the mantle, your hit point maximum is reduced by 5, and you gain the following benefits:',
       ],
-      ['• You have resistance to radiant damage.'],
+      ["If you aren't wearing armor, your base Armor Class is 13 + your Dexterity modifier."],
+      ['You have resistance to radiant damage.'],
       [
-        '• You have immunity to the poisoned condition and poison damage that originates from a plant, moss, fungus, or plant creature.',
+        'You have immunity to the ',
+        rules.poisoned,
+        ' condition and poison damage that originates from a plant, moss, fungus, or plant creature.',
       ],
       [
-        "• As an action, you cause the mantle to produce 6 berries. It can have no more than 12 berries on it at one time. The berries have the same effect as berries produced by the goodberry spell. Unlike the goodberry spell, the berries retain their potency as long as they are not picked from the mantle. Once used, this property can't be used again until the next dawn.",
+        "As an action, you cause the mantle to produce 6 berries. It can have no more than 12 berries on it at one time. The berries have the same effect as berries produced by the goodberry spell. Unlike the goodberry spell, the berries retain their potency as long as they are not picked from the mantle. Once used, this property can't be used again until the next dawn.",
+      ],
+      [
+        "Curse. Once you don and attune to this cursed mantle, you are cursed and can't remove it unless you are targeted by the remove curse spell or similar magic. The mantle requires at least 1 pint of water each day. If you fail to provide water to it, it draws the moisture it needs from your body, dealing 3d6 necrotic damage to you. If it is unable to gain moisture, due to its host's immunities or magical protections or being in a dry environment on a dead host, the mantle begins to wither. After the first 24 hours it is unable to gain moisture, the Armor Class it provides is reduced by 1, and you lose resistance to radiant damage. After 48 hours without moisture, it no longer provides an Armor Class, and you lose immunity to the ",
+        rules.poisoned,
+        ' condition and plant-based poison damage. After 72 hours without moisture, it dies, becoming nonmagical, and you are able to remove it.',
       ],
     ],
     effects: [],
@@ -7009,6 +7389,12 @@ export default createMagicItems({
       [
         'Any stringed instrument can be a harmonizing instrument, and you must be proficient with stringed instruments to use a harmonizing instrument. This instrument has 3 charges for the following properties. The instrument regains 1d3 expended charges daily at dawn.',
       ],
+      [
+        "Consonance. When a spellcaster you can see within 30 feet of you casts a spell with a verbal component, you can use a reaction to expend 1 charge to create a consonant harmony. The spellcaster has advantage on the spell attack roll, or the spell's save DC is increased by 1, whichever is most appropriate.",
+      ],
+      [
+        "Dissonance. When a spellcaster you can see within 30 feet of you casts a spell with a verbal component, you can use a reaction to expend 1 charge to create a dissonant harmony. The spellcaster must succeed on a DC 15 Constitution saving throw or have disadvantage on the spell attack roll, or the spell's save DC is reduced by 1, whichever is most appropriate.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -7043,7 +7429,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This elaborate headpiece is adorned with small gemstones and thin strips of gold that frame your head like a radiant halo. While you wear this headdress, you have advantage on Charisma (Intimidation) and Charisma (Persuasion) checks. The headdress has 5 charges for the following properties. It regains all expended charges daily at dawn. If you expend the last charge, roll a 1d20. On a 1, the headdress becomes a nonmagical, tawdry ornament of cheap metals and paste gems.',
+        'This elaborate headpiece is adorned with small gemstones and thin strips of gold that frame your head like a radiant halo. While you wear this headdress, you have advantage on Charisma (Intimidation) and Charisma (Persuasion) checks. The headdress has 5 charges for the following properties. It regains all expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the headdress becomes a nonmagical, tawdry ornament of cheap metals and paste gems.',
+      ],
+      [
+        'Command. While wearing the headdress, you can use an action to expend 1 or more charges to cast the command spell (save DC 15) from it. For 1 charge, you cast the 1st-level version of the spell. You can increase the spell slot level by one for each additional charge you expend.',
+      ],
+      [
+        'Enchanting Sovereign. When you cast an enchantment spell while wearing the headdress, you can use a bonus action to expend 1 of its charges to strengthen the spell. While the spell is strengthened, each target has disadvantage on the saving throw. If you are also attuned to and holding a scepter of majesty, the save DC of the strengthened spell increases by 1.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -7090,6 +7482,11 @@ export default createMagicItems({
       [
         "This clay honeypot weighs 10 pounds. A sweet aroma wafts constantly from it, and it produces enough honey to feed up to 12 humanoids. Eating the honey restores 1d8 hit points, and the honey provides enough nourishment to sustain a humanoid for one day. Once 12 doses of the honey have been consumed, the honeypot can't produce more honey until the next dawn.",
       ],
+      [
+        "Bear's Banquet. While holding the honeypot, you can use an action to create a resplendent honey-based banquet, which includes an exquisite mead. The banquet takes 1 hour to consume and disappears at the end of that time, and the beneficial effects don't set in until this hour is over. Up to 12 creatures can feast on this banquet. A creature that feasts on the banquet gains several benefits. The creature is cured of all diseases and poison, becomes immune to poison and being ",
+        rules.frightened,
+        ", and makes all Wisdom saving throws with advantage. These benefits last for 24 hours. If the honeypot is used in this way, it can't produce any honey again, for this banquet or for its other property, until 7 days have passed.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -7111,7 +7508,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This polished orb of dark-green stone is latticed with pulsing crimson inclusions that resemble slowly dilating spatters of blood. While attuned to this orb, your hit point maximum can't be reduced by the bite of a vampire, vampire spawn, or other vampiric creature. In addition, while holding this orb, you can use an action to speak its command word and cast the 2nd-level version of the false life spell. Once used, this property can't be used again until the next dusk.",
+        "This polished orb of dark-green stone is latticed with pulsing crimson inclusions that resemble slowly dilating spatters of blood. While attuned to this orb, your hit point maximum can't be reduced by the bite of a vampire, vampire spawn, or other vampiric creature.",
+      ],
+      [
+        "In addition, while holding this orb, you can use an action to speak its command word and cast the 2nd-level version of the false life spell. Once used, this property can't be used again until the next dusk.",
+      ],
+      [
+        'Curse. This orb is cursed, a fact that is revealed only when an identify spell is cast on the orb or you attune to it. Attuning to the orb curses you until you are targeted by the remove curse spell or similar magic. As long as you remain cursed, you are unwilling to part with the orb, keeping it on your person at all times. While cursed, your shadow seems abnormally gaunt and sometimes moves of its own volition as though alive. As a result, you have disadvantage on Charisma (Performance) and Charisma (Persuasion) checks.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -7124,6 +7527,9 @@ export default createMagicItems({
     text: [
       [
         'While wearing this helm, you can use an action to speak its command word to gain the ability to breathe underwater, but you lose the ability to breathe air. You can speak its command word again or remove the helm as an action to end this effect.',
+      ],
+      [
+        "Fin Slash. The helm has 3 charges, and it regains 1d3 expended charges daily at dawn. You can use an action to expend 1 of its charges to swing your head in the direction of a target you can see within 10 feet of you. The helm's fin extends and makes an attack roll with a +5 bonus. On a hit, the target takes 2d6 slashing damage. If you move at least 20 feet straight toward the target and the fin hits on the same turn, the hit is a critical hit.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -7308,6 +7714,20 @@ export default createMagicItems({
     text: [
       [
         'This sturdy, iron rod is topped with the head of a howling wolf with red carnelians for eyes. The rod has 5 charges for the following properties, and it regains 1d4 + 1 expended charges daily at dawn.',
+      ],
+      [
+        'Spectral Howl. While holding the rod, you can expend 1 of its charges to cause a spectral wolf head to appear above you and unleash a terrifying howl. Each creature within 20 feet of you must succeed on a DC 15 Wisdom saving throw or become ',
+        rules.frightened,
+        " of you for 1 minute. If you wish, all creatures in the area that aren't hostile toward you automatically succeed on the saving throw. While ",
+        rules.frightened,
+        ' of you, a creature must take the Dash action and move away from you by the safest available route on each of its turns, unless there is nowhere to move. A ',
+        rules.frightened,
+        ' creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. A creature that succeeds on its saving throw is immune to the howl of this rod for 24 hours.',
+      ],
+      [
+        'Wolf Bite. While holding the rod, you can use a bonus action to expend 2 of its charges to attack one ',
+        rules.frightened,
+        ' creature you can see within 20 feet of you. A spectral wolf head leaps out of the rod and makes its attack roll with a +7 bonus. On a hit, the target takes 2d6 force damage.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -7850,6 +8270,12 @@ export default createMagicItems({
       [
         "This elaborate lantern is covered in simple glyphs, and its glass panels are intricately etched. Two of the panels depict a robed woman holding out a single hand, while the other two panels depict the same woman with her face partially obscured by a hand of cards. The lantern's magic is activated when it is lit, which requires an action. Once lit, the lantern sheds bright light in a 30-foot radius and dim light for an additional 30 feet for 1 hour. You can use an action to open or close one of the glass panels on the lantern. If you open a panel, a vision of a random event that happened or that might happen plays out in the light's area. Closing a panel stops the vision. The visions are shown as nondescript smoky apparitions that play out silently in the lantern's light. At the GM's discretion, the vision might change to a different event each 1 minute that the panel remains open and the lantern lit. Once used, the lantern can't be used in this way again until 7 days have passed.",
       ],
+      [
+        'Hand Out Panel. If you open one panel depicting the woman with her hand out, the vision is of an event that happened within the past 1 year. If you open both, the vision is of an event that happened within the past 10 years.',
+      ],
+      [
+        'Cards Panel. If you open one panel depicting the woman with cards, the vision is of an event that might happen within the next 1 year. If you open both, the vision is of an event that might happen within the next 10 years.',
+      ],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -8130,7 +8556,22 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This rod is made from the blackened wood of a lightning-struck tree and topped with a spike of twisted iron. It functions as a magic javelin that grants a +1 bonus to attack and damage rolls made with it. While holding it, you are immune to lightning damage, and each creature within 5 feet of you has resistance to lightning damage. The rod can hold up to 6 charges, but it has 0 charges when you first attune to it. Whenever you are subjected to lightning damage, the rod gains 1 charge. While the rod has 6 charges, you have resistance to lightning damage instead of immunity. The rod loses 1d6 charges daily at dawn.',
+        'This rod is made from the blackened wood of a lightning-struck tree and topped with a spike of twisted iron. It functions as a magic javelin that grants a +1 bonus to attack and damage rolls made with it. While holding it, you are immune to lightning damage, and each creature within 5 feet of you has resistance to lightning damage.',
+      ],
+      [
+        'The rod can hold up to 6 charges, but it has 0 charges when you first attune to it. Whenever you are subjected to lightning damage, the rod gains 1 charge. While the rod has 6 charges, you have resistance to lightning damage instead of immunity. The rod loses 1d6 charges daily at dawn.',
+      ],
+      [
+        "Ground. You can use an action to drive the rod's spiked tip into the ground, harmlessly emptying it of all its current charges.",
+      ],
+      [
+        "Lightning Bolt. While holding the rod, you can use an action to expend 3 charges to cause a bolt of lightning to crackle out from the rod's tip in a 60-foot line that is 5 feet wide. Each creature in that line must make a DC 17 Dexterity saving throw, taking 6d8 lightning damage on a failed save, or half as much damage on a successful one.",
+      ],
+      [
+        'Lightning Shield. When you are attacked while holding the rod, you can use a reaction to expend 2 charges to cover yourself in a shield of arcing electrical sparks. Until the start of your next turn, when a creature hits you with a melee attack while within 5 feet of you, it takes 2d8 lightning damage.',
+      ],
+      [
+        'Shocking Strike. When you hit with a melee attack using the rod, you can expend 1 charge to deal an extra 3d8 lightning damage to the target. You have advantage on the attack roll if the target is wearing armor made of metal.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -8194,10 +8635,11 @@ export default createMagicItems({
     category: 'Armor',
     rarity: 'rare',
     text: [
-      ['Armor Class · 18'],
-      ['Weight · 65 lb'],
       [
         "This broad, bulky suit of plate is adorned with large, blunt spikes and has curving bull horns affixed to its helm. While wearing this armor, you gain a +1 bonus to AC, and difficult terrain doesn't cost you extra movement.",
+      ],
+      [
+        "Juggernaut Rush. While wearing this armor, you can use the Dash action to move into and through the spaces of any creatures no more than one size larger than you, physically ramming into them as you pass. You can't ram into a creature more than once during the same movement. Each creature you ram must make a DC 15 Dexterity saving throw. On a successful save, the creature can choose to be pushed 5 feet away from your path. A creature that chooses not to be pushed or that chooses to make an opportunity attack against you suffers the consequences of a failed saving throw. On a failed save, the creature takes bludgeoning damage equal to 2d6 + your Strength modifier, and it is pushed 5 feet in a direction of your choice. Once used, this property of the armor can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -8231,7 +8673,19 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "Legends tell of a dragon whose hide was impenetrable and so tenacious that only a blow to the heart would kill it. An unnamed hero finally defeated it and tore its heart into two. The dragon's name was lost, but its legacy remains. This magic amulet is one of two items that were crafted to hold its heart. An intricate engraving of a warrior's sword piercing a dragon's chest is detailed along the front of this untarnished silver locket. Within the locket is a clear crystal vial with a pulsing piece of a dragon's heart. The pulses become more frequent when you are close to death. Attuning to the locket requires you to mix your blood with the blood within the vial. The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds. The locket regains 1 expended charge for each vial of dragon blood you place in the vial inside the locket up to a maximum of 3 charges. For the purpose of this locket, “dragon” refers to any creature with the dragon type, including drakes and wyverns. While wearing or carrying the locket, you gain the following effects: - When you reach 0 hit points, but do not die outright, the vial breaks and the dragon heart stops pulsing, rendering the item broken and irreparable. You immediately gain temporary hit points equal to your level + your Constitution modifier. If the locket has at least 1 charge of dragon blood, it does not break, but this effect can't be activated again until 3 days have passed. - When you are reduced to half of your maximum hit points, the locket expends 1 charge of dragon blood, and you become immune to any type of blood loss effect, such as the blood loss from a stirge's Blood Drain, for 1d4 + 1 hours. Any existing blood loss effects end immediately when this activates.",
+        "Legends tell of a dragon whose hide was impenetrable and so tenacious that only a blow to the heart would kill it. An unnamed hero finally defeated it and tore its heart into two. The dragon's name was lost, but its legacy remains. This magic amulet is one of two items that were crafted to hold its heart. An intricate engraving of a warrior's sword piercing a dragon's chest is detailed along the front of this untarnished silver locket. Within the locket is a clear crystal vial with a pulsing piece of a dragon's heart. The pulses become more frequent when you are close to death.",
+      ],
+      [
+        'Attuning to the locket requires you to mix your blood with the blood within the vial. The vial holds 3 charges of dragon blood that are automatically expended when you reach certain health thresholds. The locket regains 1 expended charge for each vial of dragon blood you place in the vial inside the locket up to a maximum of 3 charges. For the purpose of this locket, "dragon" refers to any creature with the dragon type, including drakes and wyverns. While wearing or carrying the locket, you gain the following effects:',
+      ],
+      [
+        "When you reach 0 hit points, but do not die outright, the vial breaks and the dragon heart stops pulsing, rendering the item broken and irreparable. You immediately gain temporary hit points equal to your level + your Constitution modifier. If the locket has at least 1 charge of dragon blood, it does not break, but this effect can't be activated again until 3 days have passed.",
+      ],
+      [
+        "When you are reduced to half of your maximum hit points, the locket expends 1 charge of dragon blood, and you become immune to any type of blood loss effect, such as the blood loss from a stirge's Blood Drain, for 1d4 + 1 hours. Any existing blood loss effects end immediately when this activates.",
+      ],
+      [
+        'Dragon Heart Ritual. If you are also attuned to the sword of volsung, you can drain 3 charges of the locket into the sword of volsung, rendering this item broken and irreparable, but you passively gain its effects while attuned to the sword. Doing this requires a long rest where you also re-attune with the newly charged sword of volsung.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -8244,6 +8698,15 @@ export default createMagicItems({
     text: [
       [
         'You can place a small keepsake of a creature, such as a miniature portrait, a lock of hair, or similar item, within the locket. The keepsake must be willingly given to you or must be from a creature personally connected to you, such as a relative or lover.',
+      ],
+      [
+        "Communication. While holding or wearing the locket, you can use an action to cast the sending spell from it. The target must be the creature whose keepsake is in the locket. Once used, this property can't be used again until you have completed a long rest.",
+      ],
+      [
+        'Location. While holding or wearing the locket, you can use an action to cast the locate creature spell from it at will. The target must be the creature whose keepsake is in the locket.',
+      ],
+      [
+        "Reminiscence. If the locket contains a keepsake from a dead creature, you can use it to manifest their spirit and speak with them while holding or wearing the locket. This works like the speak with dead spell, but the spirit's answers are typically less cryptic and more helpful. Once used, this property can't be used again until 7 days have passed.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -8502,6 +8965,11 @@ export default createMagicItems({
       [
         "While wearing this midnight-blue mantle covered in writhing runes, you gain a +1 bonus to saving throws, and if you succeed on a saving throw against a spell that allows you to make a saving throw to take only half the damage or suffer partial effects, you instead take no damage and suffer none of the spell's effects.",
       ],
+      [
+        'Void-Powered Strike. You can use a bonus action to infuse your next spell or attack with power from the Void. Choose one creature that failed its saving throw against your spell or that was hit by your attack. That creature is ',
+        rules.stunned,
+        " until the end of its next turn. Once used, you can't use this property again until the next dawn.",
+      ],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -8559,6 +9027,18 @@ export default createMagicItems({
     text: [
       [
         "This intricate clockwork recreation of a Tiny duck is fashioned of brass and tin. Its head is painted with green lacquer, the bill is plated in gold, and its eyes are small chips of black onyx. You can use an action to wind the mallard's key, and it springs to life, ready to follow your commands. While active, it has AC 13, 18 hit points, speed 25 ft., fly 40 ft., and swim 30 ft. If reduced to 0 hit points, it becomes nonfunctional and can't be activated again until 24 hours have passed, during which time it magically repairs itself. If damaged but not disabled, it regains any lost hit points at the next dawn. It has the following additional properties, and you choose which property to activate when you wind the mallard's key.",
+      ],
+      [
+        "Carry. The mallard grows to Large size, and it can carry one Medium or two Small passengers. The mallard can maintain this form for up to 8 hours. Once used, this property can't be used again until 16 hours have passed.",
+      ],
+      [
+        "Deliver Message. The mallard records your spoken message of up to 25 words, then flies to a destination of your choice and plays the recorded message for a designated recipient. This works like the animal messenger spell, except the tireless clockwork mechanism can fly up to 100 miles in a day for up to 5 days before it winds down and ceases to function. When the mallard delivers the message, the recipient can record a response, and the mallard returns to you and plays that message, if the round trip isn't more than 500 miles of travel.",
+      ],
+      [
+        "Distract. The mallard flies to and pesters a target you can see for up to 1 minute. The mallard does no damage to the target, but its angry quacking, pecking, and flapping wings are distracting. For the duration, the target has disadvantage on attack rolls against any target except the mallard, and it must make a DC 13 Constitution saving throw at the end of each of its turns to maintain concentration on any active spell. At the end of the duration or if the target dies, the mallard returns to you then deactivates. Once used, this property can't be used again until the next dawn.",
+      ],
+      [
+        'Quack. The mallard quacks loudly and constantly for up to 10 minutes or until you command it to stop as a bonus action. This quack is audible up to 600 feet away. This property can be used no more than once per hour.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -8627,6 +9107,22 @@ export default createMagicItems({
       [
         'This antique set of four nesting dolls is colorfully painted though a bit worn from the years. When attuning to this item, you must give each doll a name, which acts as a command word to activate its properties. You must be within 30 feet of a doll to activate it. The dolls have a combined total of 5 charges, and the dolls regain all expended charges daily at dawn. The largest doll is lined with a thin sheet of lead. A spell or other effect that can sense the presence of magic, such as detect magic, reveals only the transmutation magic of the largest doll, and not any of the dolls or other small items that may be contained within it.',
       ],
+      [
+        "The Mischievous Dol. The first and largest doll has a mischievous, winking face. As an action, you can speak the doll's name and expend 1 charge. The three smaller dolls fly back and nestle into the largest, as long as they are untethered and within 30 feet of it. A creature attempting to grab one of the smaller dolls as it is called must succeed on a DC 15 Dexterity (Sleight of Hand) check.",
+      ],
+      [
+        "The Jolly Doll. The second doll has a jolly upsidedown face. As an action, you can speak the doll's name and expend 1 charge to befuddle nearby humanoids. Each humanoid within 15 feet of the doll and that can see it must succeed on a DC 15 Wisdom saving throw or the world seems off-kilter to it for 1 minute or until it can no longer see the doll. When a befuddled creature makes an attack, it has a 50 percent chance of targeting a nearby space instead of its target. After the attack roll is made, roll d100 to determine where the hit occurred.",
+      ],
+      ['d100 · Befuddled Behaviour'],
+      ['51-100 · The creature hits the intended target.'],
+      ['26-50 · The creature hits the space 5 feet to the right of the intended target.'],
+      ['1-25 · The creature hits the space 5 feet to the left of the intended target.'],
+      [
+        "The Growling Doll. The third doll has a growling face with tiny, engraved teeth. As an action, you can speak the doll's name and expend 1 charge to command it to bite a creature that is holding or carrying it. The doll makes its attack roll with a ++8 bonus. On a hit, the target takes 2d4 piercing damage, and the doll attaches to the target for 1 minute, until detached, or until you command it to detach. While the doll is attached, you can use a bonus action on each of your turns to command the doll to chomp down on the target, dealing 1d4 piercing damage to the target. Commanding the attached doll in this way doesn't expend extra charges. A creature, including the target, can use its action to detach the doll.",
+      ],
+      [
+        "The Cutest Doll. The smallest doll has the cutest, little, smiling face. As an action, you can speak the doll's name and expend 1 charge to captivate nearby humanoids. Each humanoid within 15 feet of the doll and that can see it must succeed on a DC 15 Wisdom saving throw or have disadvantage on Wisdom (Perception) checks made to perceive any creature or object other than the doll for 1 minute. The spell ends early if a target can no longer see the doll. If a target takes damage, it can repeat the saving throw, ending the effect on itself on a success.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -8669,7 +9165,42 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "This swirling liquid is the collected memory of a mortal who willingly traded that memory away to the fey. When you touch the philter, you feel a flash of the emotion contained within. You can unstopper and pour out the philter as an action, unless otherwise specified. The philter's effects take place immediately, either on you or on a creature you can see within 30 feet (your choice). If the target is unwilling, it can make a DC 15 Wisdom saving throw to resist the effect of the philter. A creature affected by a philter experiences the memory contained in the vial. A memory philter can be used only once, but the vial can be reused to store a new memory. Storing a new memory requires a few herbs, a 10-minute ritual, and the sacrifice of a memory. The required sacrifice is detailed in each entry below.",
+        "This swirling liquid is the collected memory of a mortal who willingly traded that memory away to the fey. When you touch the philter, you feel a flash of the emotion contained within. You can unstopper and pour out the philter as an action, unless otherwise specified. The philter's effects take place immediately, either on you or on a creature you can see within 30 feet (your choice). If the target is unwilling, it can make a DC 15 Wisdom saving throw to resist the effect of the philter. A creature affected by a philter experiences the memory contained in the vial.",
+      ],
+      [
+        'A memory philter can be used only once, but the vial can be reused to store a new memory. Storing a new memory requires a few herbs, a 10-minute ritual, and the sacrifice of a memory. The required sacrifice is detailed in each entry below.',
+      ],
+      [
+        "Bonds of Friendship. When a creature you can see within 30 feet targets you with an attack or a spell, you can use a reaction to pour out this philter. The creature must choose a new target or the attack or spell is wasted. A creature that can't be ",
+        rules.charmed,
+        ' is immune to this effect. To create this philter, a humanoid must sacrifice a happy memory of a time with a friend.',
+      ],
+      [
+        "Coward's Shame. The target becomes ",
+        rules.frightened,
+        '. While ',
+        rules.frightened,
+        " in this way it flees from you by the most direct route it can, and it can only take actions that facilitate its escape. If the creature ends its turn more than 30 feet away from you and can't see you, it can repeat the saving throw, ending the effect on a success. To create this philter, a humanoid must sacrifice a memory of a failure or embarrassment.",
+      ],
+      [
+        'Raging Lust. The target is ',
+        rules.charmed,
+        ' by you until you or one of your allies does something to harm the target. If you are the sort of creature the target normally finds attractive, it treats you as the object of its desire while ',
+        rules.charmed,
+        '. You can make one suggestion (as the spell) of the target. The target can repeat the saving throw when it finishes a long rest. On a failed save, it remains ',
+        rules.charmed,
+        ' and you can make another suggestion. On a success, the effect ends. To create this philter, a humanoid must sacrifice all memory of a romantic partner.',
+      ],
+      [
+        'Righteous Wrath. When you activate this philter, each creature other than you within 30 feet must succeed on a DC 15 Wisdom saving throw or be overcome by burning ferocity until the start of your next turn. On its turn, an affected creature must attack a foe if it is able, and every attack made by an affected creature that hits is automatically a critical hit. To create this philter, a humanoid must sacrifice all memory of a great victory in battle.',
+      ],
+      [
+        "Widow's Tears. A creature you can see within 30 feet is overcome by devastating grief. The target is ",
+        rules.stunned,
+        ' for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. To creature this philter, a humanoid must sacrifice all memory of a deceased loved one.',
+      ],
+      [
+        'Youthful Joy. The target regains 3d8 + 6 hit points and reduces its exhaustion level by one. To create this philter, a humanoid must sacrifice a favored childhood memory.',
       ],
     ],
     effects: [],
@@ -9470,6 +10001,12 @@ export default createMagicItems({
       [
         "This book has a black leather cover with silver bindings and a silver front plate. Void Speech glyphs adorn the front plate, which is pitted and tarnished. The pages are thin sheets of corrupted brass and are inscribed with more blasphemous glyphs. While you are attuned to the lexicon, you can speak, read, and write Void Speech, and you know the crushing curse* cantrip. At the GM's discretion, you know the chill touch cantrip instead.",
       ],
+      [
+        'Spells. By intoning certain passages from this book while holding it, you can use an action to cast one of the following spells, using your spell slots, spell save DC, and spellcasting ability: conjure voidborn*, dominate monster, life drain*, shatter, or thunderwave. Spells marked with an asterisk (*) are found in Deep Magic for 5th Edition. You can cast one of these spells once without difficulty. For each successive casting of one of these spells, you take a cumulative 1d6 necrotic damage. This effect resets when you finish a long rest.',
+      ],
+      [
+        'Void Rearrangement. You can spend 1 minute reading a complicated passage in Void Speech from this book to rearrange reality to your will. State your general intention when you make the pronouncement ("strike down my enemies," "repair the damage the dragon did to me," etc.). The GM decides the form this alteration of reality takes, but the effect of any wizard, cleric, or Void magic spell is appropriate. When the effect occurs, you suffer 5d10 necrotic damage, and you can\'t use this ability again for 7 days.',
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -9960,7 +10497,22 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This egg-shaped red and black stone is hot to the touch. An ancient, fossilized phoenix egg, the stone holds the burning essence of life and rebirth. While you are carrying the stone, you have resistance to fire damage. Fiery Rebirth. If you drop to 0 hit points while carrying the stone, you can drop to 1 hit point instead. If you do, a wave of flame bursts out from you, filling the area within 20 feet of you. Each of your enemies in the area must make a DC 17 Dexterity saving throw, taking 8d6 fire damage on a failed save, or half as much damage on a successful one. Once used, this property can’t be used again until the next dawn, and a small, burning crack appears in the egg’s surface. Spells. The stone has 3 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it: revivify (1 charge), raise dead (2 charges), or resurrection (3 charges, the spell functions as long as some bit of the target’s body remains, even just ashes or dust). If you expend the last charge, roll a d20. On a 1, the stone shatters into searing fragments, and a firebird (see Tome of Beasts) arises from the ashes. On any other roll, the stone regains 1d3 charges.',
+        'This egg-shaped red and black stone is hot to the touch. An ancient, fossilized phoenix egg, the stone holds the burning essence of life and rebirth. While you are carrying the stone, you have resistance to fire damage.',
+      ],
+      [
+        "Fiery Rebirth. If you drop to 0 hit points while carrying the stone, you can drop to 1 hit point instead. If you do, a wave of flame bursts out from you, filling the area within 20 feet of you. Each of your enemies in the area must make a DC 17 Dexterity saving throw, taking 8d6 fire damage on a failed save, or half as much damage on a successful one. Once used, this property can't be used again until the next dawn, and a small, burning crack appears in the egg's surface.",
+      ],
+      [
+        "Spells. The stone has 3 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it: revivify (1 charge), raise dead (2 charges), or resurrection (3 charges, the spell functions as long as some bit of the target's body remains, even just ashes or dust). If you expend the last charge, roll a d20. On a 1, the stone shatters into searing fragments, and a firebird (see Tome of Beasts) arises from the ashes. On any other roll, the stone regains 1d3 charges.",
+      ],
+      [
+        'Sparks of Inspiration. The phoenix ember originated in the livestream campaign, The World Tree Burns. The story followed the exploits of adventurers in the Midgard Campaign Setting who hailed from the Blood Kingdom, the Sable Court of the shadow fey, the magical metropolis Bemmea, the gnomish kingdom of Niemheim, the Free City of Zobeck, and the lands of the reavers in the Northlands.',
+      ],
+      [
+        "Through happenstance or fate, the heroes found themselves caught in the scheme of a mysterious figure unearthing secrets from the dark past of the infamous Stross family of Zobeck. Forbidden magic, wondrous discovery, and deadly intrigue surrounded a vision of calamity that propelled the heroes through the Free City's streets and catacombs and into the Crossroads region beyond.",
+      ],
+      [
+        'In an ancient dwarven hold lost to the primordial Margreve Forest, the heroes discovered the phoenix ember resting in the ashes where a portal to the Plane of Fire once blazed. They claimed it as their own, but now it finds itself in the hands of other heroes.',
       ],
     ],
     effects: [],
@@ -10578,7 +11130,27 @@ export default createMagicItems({
     rarity: 'legendary',
     text: [
       [
-        "The gilded pages of this holy tome are bound between thin plates of moonstone crystal that emit a gentle incandescence. Aureate celestial runes adorn nearly every inch of its blessed surface. In addition, while you are attuned to the book, the spells written in it count as prepared spells and don't count against the number of spells you can prepare each day. You don't gain additional spell slots from this feature. The following spells are written in the book: beacon of hope, bless, calm emotions, commune, cure wounds, daylight, detect evil and good, divine favor, flame strike, gentle repose, guidance, guiding bolt, heroism, lesser restoration, light, produce flame, protection from evil and good, sacred flame, sanctuary, and spare the dying. A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action. Once used, this property of the book can't be used again until the next dawn.",
+        'The gilded pages of this holy tome are bound between thin plates of moonstone crystal that emit a gentle incandescence. Aureate celestial runes adorn nearly every inch of its blessed surface.',
+      ],
+      [
+        'Brave. While holding this book, you have advantage on saving throws against being ',
+        rules.frightened,
+        '.',
+      ],
+      [
+        "Brilliant. The book sheds dim light in a 5-foot radius. As an action, you can make the book shed bright light in a 20-foot radius and dim light for an additional 20 feet for 1 minute. This light is sunlight. Once used, this property of the book can't be used again until the next dawn.",
+      ],
+      [
+        'Radiant Spellbook. In addition to the sacred rites of holy communion it contains, the radiant libram is a repository of powerful anti-undead magics and potent divinations. If you attune to this item, you can use it as a spellbook and as an arcane or divine spellcasting focus.',
+      ],
+      [
+        "In addition, while you are attuned to the book, the spells written in it count as prepared spells and don't count against the number of spells you can prepare each day. You don't gain additional spell slots from this feature. The following spells are written in the book: beacon of hope, bless, calm emotions, commune, cure wounds, daylight, detect evil and good, divine favor, flame strike, gentle repose, guidance, guiding bolt, heroism, lesser restoration, light, produce flame, protection from evil and good, sacred flame, sanctuary, and spare the dying.",
+      ],
+      [
+        'Turn Undead. You can use an action to present this book and speak its command word. Each undead that can see or hear you within 30 feet of you must succeed on a Wisdom saving throw, using your spell save DC. If the creature fails its saving throw, it is turned for 1 minute or until it takes any damage. The creature is instantly destroyed if its challenge rating is 3 or lower.',
+      ],
+      [
+        "A turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action. Once used, this property of the book can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -11010,6 +11582,9 @@ export default createMagicItems({
     text: [
       [
         "A pale chrysoprase cut into the shape of a frog is the centerpiece of this tarnished copper ring. While wearing this ring, you have a swimming speed of 20 feet, and you can jump three times the normal distance, though you can't jump farther than your remaining movement would allow.",
+      ],
+      [
+        "Frog Tongue. You can use an action transform your tongue into one resembling that of a frog or toad for 1 minute or until you dismiss it (no action required). You can elongate your tongue out to a distance of 20 feet, and your tongue can pick up or hold an object weighing no more than 10 pounds. To grab an item that is being worn or carried, you must still succeed on a Dexterity (Sleight of Hand) check, ranged attack, or similar check, as determined by your GM. The tongue retracts into your mouth when not in use and has no impact on your ability to speak or cast spells with verbal components. Once used, this property can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -11477,7 +12052,19 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        'These four, colorful parchment cards have long bailed the daring out of hazardous situations. You can use an action to flip a card face-up, activating it. A card is destroyed after it activates. Ace of Pentacles. The pentacles suit represents wealth and treasure. When you activate this card, you cast the knock spell from it on an object you can see within 60 feet of you. In addition, you have advantage on Dexterity checks to pick locks using thieves’ tools for the next 24 hours. Ace of Cups. The cups suit represents water and its calming, soothing, and cleansing properties. When you activate this card, you cast the calm emotions spell (save DC 15) from it. In addition, you have advantage on Charisma (Deception) checks for the next 24 hours.',
+        'These four, colorful parchment cards have long bailed the daring out of hazardous situations. You can use an action to flip a card face-up, activating it. A card is destroyed after it activates.',
+      ],
+      [
+        "Ace of Pentacles. The pentacles suit represents wealth and treasure. When you activate this card, you cast the knock spell from it on an object you can see within 60 feet of you. In addition, you have advantage on Dexterity checks to pick locks using thieves' tools for the next 24 hours.",
+      ],
+      [
+        'Ace of Cups. The cups suit represents water and its calming, soothing, and cleansing properties. When you activate this card, you cast the calm emotions spell (save DC 15) from it. In addition, you have advantage on Charisma (Deception) checks for the next 24 hours.',
+      ],
+      [
+        'Ace of Staves. The staves suit represents prophecy and divination. When you activate this card, you cast the detect thoughts spell (save DC 15) from it. In addition, you have advantage on Wisdom (Insight) checks for the next 24 hours.',
+      ],
+      [
+        'Ace of Swords. The swords suit represents war and power. When you activate this card, you cast the enlarge/reduce spell (save DC 15) from it. In addition, you have advantage on Charisma (Intimidation) checks for the next 24 hours.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -11488,7 +12075,13 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        'Crafted from the root burl of a sacred tree, this rod is 2 feet long with a spiked, knobby end. Runes inlaid with gold decorate the full length of the rod. This rod functions as a magic mace. Blood Anointment. You can perform a 1-minute ritual to anoint the rod in your blood. If you do, your hit point maximum is reduced by 2d4 until you finish a long rest. While your hit point maximum is reduced in this way, you gain a +1 bonus to attack and damage rolls made with this magic weapon, and, when you hit a fey or giant with this weapon, that creature takes an extra 2d6 necrotic damage. Holy Anointment. If you spend 1 minute anointing the rod with a flask of holy water, you can cast the augury spell from it. The runes carved into the rod glow and move, forming an answer to your query.',
+        "This plain, wooden rod is topped with an orb of clear, polished crystal. You can use an action activate it with a command word while designating a particular kind of creature (orcs, wolves, etc.). When such a creature comes within 120 feet of the rod, the crystal glows, shedding bright light in a 10-foot radius and dim light for an additional 10 feet. You can use an action to deactivate the rod's light or change the kind of creature it detects. The rod doesn't need to be in your possession to function, but you must have it in hand to activate it, deactivate it, or change the kind of creature it detects.",
+      ],
+      [
+        'Blood Anointment. You can perform a 1-minute ritual to anoint the rod in your blood. If you do, your hit point maximum is reduced by 2d4 until you finish a long rest. While your hit point maximum is reduced in this way, you gain a +1 bonus to attack and damage rolls made with this magic weapon, and, when you hit a fey or giant with this weapon, that creature takes an extra 2d6 necrotic damage.',
+      ],
+      [
+        "Holy Anointment. If you spend 1 minute anointing the rod with a flask of holy water, you can cast the augury spell from it. The runes carved into the rod glow and move, forming an answer to your query. Alternatively, if you spend 10 minutes anointing the rod with a flask of holy water, you can cast the divination spell from it. If you cast divination in this way, this property can't be used again until 7 days have passed.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -11714,7 +12307,13 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This fiendish lance runs red with blood. You gain a +1 bonus to attack and damage rolls made with this magic weapon. When you hit a creature that has blood with this lance, the target takes an extra 1d6 necrotic damage, and you regain hit points equal to half the amount of necrotic damage dealt.',
+        'This fiendish lance runs red with blood. You gain a +1 bonus to attack and damage rolls made with this magic weapon.',
+      ],
+      [
+        'When you hit a creature that has blood with this lance, the target takes an extra 1d6 necrotic damage, and you regain hit points equal to half the amount of necrotic damage dealt.',
+      ],
+      [
+        'Curse. This lance is cursed, and becoming attuned to it extends the curse to you. Each day, as long as you remain cursed, you have disadvantage on Constitution saving throws until you draw blood from another creature with the lance. Once the lance has done damage to another creature or its surface has been in contact with the blood of another creature, this effect of the curse is suppressed until the next dawn.',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -11864,6 +12463,11 @@ export default createMagicItems({
     text: [
       [
         'You gain a +1 bonus to attack and damage rolls made with this magic weapon. While holding or carrying this scimitar, you can tolerate temperatures as low as –50 degrees Fahrenheit or as high as 150 degrees Fahrenheit without any additional protection.',
+      ],
+      [
+        'Wind Strike. When you hit a creature with the scimitar, you can use a bonus action to call upon the power of the desert winds. The target must succeed on a DC 15 Strength saving throw or be pushed up to 15 feet away from you in the direction of your choice and knocked ',
+        rules.prone,
+        ". The scimitar can't be used this way again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -12308,7 +12912,10 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "The wooden rim of this battered oak shield is covered in bite marks. While holding this shield, you gain a +1 bonus to AC. This bonus is in addition to the shield's normal bonus to AC. In addition, you can use the Shove action as a bonus action while raging.",
+        "The wooden rim of this battered oak shield is covered in bite marks. While holding this shield, you gain a +1 bonus to AC. This bonus is in addition to the shield's normal bonus to AC. In addition, you can use the Shove action as a bonus action while Rage.",
+      ],
+      [
+        "Gnawing Attack. If you bite down on the shield while moving at least 20 feet straight toward a creature and then hit it with a melee weapon attack on the same turn, the target takes an extra 4d6 necrotic damage. You gain temporary hit points equal to the necrotic damage dealt. Once used, this property can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -12962,7 +13569,15 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'This rowan wood spear has a thick knot in the center of the haft that uncannily resembles a petrified human heart. When you hit with an attack using this magic spear, the target takes an extra 1d6 necrotic damage. The spear has 3 charges, and it regains all expended charges daily at dusk. When you hit a creature with an attack using it, you can expend 1 charge to deal an extra 3d6 necrotic damage to the target. You regain hit points equal to the necrotic damage dealt.',
+        'This rowan wood spear has a thick knot in the center of the haft that uncannily resembles a ',
+        rules.petrified,
+        ' human heart. When you hit with an attack using this magic spear, the target takes an extra 1d6 necrotic damage.',
+      ],
+      [
+        'The spear has 3 charges, and it regains all expended charges daily at dusk. When you hit a creature with an attack using it, you can expend 1 charge to deal an extra 3d6 necrotic damage to the target. You regain hit points equal to the necrotic damage dealt.',
+      ],
+      [
+        'Curse. This spear is cursed, and becoming attuned to it extends the curse to you until you are targeted by the remove curse spell or similar magic. As long as you remain cursed, you are unwilling to part with the spear, keeping it within reach at all times. When you expend a charge from the spear, you must succeed on a DC 12 Constitution saving throw or become sensitive to bright light and distracted by a thirst for blood for 1d4 hours. If you are already suffering from this effect when you fail the saving throw, increase the duration by 1d4 hours. For the duration, you have disadvantage on Wisdom and Intelligence checks.',
       ],
     ],
     effects: [],
@@ -13030,8 +13645,28 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        'This small, square wooden box is carved with scenes of life in a busy city. Inside, the box is divided into six compartments, each holding a different magical spice. A small wooden spoon is also stored inside the box for measuring. A spice box of zest contains six spoonfuls of each spice when full. You can add one spoonful of a single spice per person to a meal that you or someone else is cooking. The magic of the spices is nullified if you add two or more spices together. If a creature consumes a meal cooked with a spice, it gains a benefit based on the spice used in the meal. The effects last for 1 hour unless otherwise noted.',
+        'This small, square wooden box is carved with scenes of life in a busy city. Inside, the box is divided into six compartments, each holding a different magical spice. A small wooden spoon is also stored inside the box for measuring. A spice box of zest contains six spoonfuls of each spice when full.',
       ],
+      [
+        'You can add one spoonful of a single spice per person to a meal that you or someone else is cooking. The magic of the spices is nullified if you add two or more spices together.',
+      ],
+      [
+        'If a creature consumes a meal cooked with a spice, it gains a benefit based on the spice used in the meal. The effects last for 1 hour unless otherwise noted.',
+      ],
+      ["Baharat. The feaster's Strength score increases to 21."],
+      ['Cassia. The feaster is cured of all levels of exhaustion.'],
+      ['Cloves. The feaster has immunity to the ', rules.frightened, ' condition.'],
+      [
+        'Fiery Chilies. The feaster can use a bonus action to exhale fire in a 15-foot cone. Each creature in the area must make a DC 15 Dexterity saving throw, taking 6d6 fire damage on a failed save, or half as much damage on a successful one. The effect ends after the feaster exhales fire or after 1 hour, whichever comes first.',
+      ],
+      [
+        'Saffron. The feaster becomes ',
+        rules.charmed,
+        ' by the next creature it sees within 10 minutes of consuming the meal. If the creature it sees is of a species and gender the feaster normally finds attractive, the feaster regards the creature it sees as its true love while ',
+        rules.charmed,
+        ' in this way.',
+      ],
+      ['Turmeric. The feaster has advantage on saving throws against spells.'],
     ],
     effects: [],
     publication: refs.publications.vault_of_magic,
@@ -13145,6 +13780,9 @@ export default createMagicItems({
     text: [
       [
         'Arcane runes encircle this polished brass spyglass. You can view creatures and objects as far as 600 feet away through the spyglass, and they are magnified to twice their size. You can magnify your view of a creature or object to up to four times its size by twisting the end of the spyglass.',
+      ],
+      [
+        "Summoning. While looking through the spyglass, you can use an action to teleport one Large or smaller creature or object you can see through the spyglass to an unoccupied space within 10 feet of you. An unwilling creature that succeeds on a DC 13 Wisdom saving throw is unaffected. If the object is being worn or carried, the creature wearing or carrying it must succeed on the saving throw to prevent the object from being teleported. Once used, this property of the spyglass can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -13263,6 +13901,12 @@ export default createMagicItems({
     text: [
       [
         'This stout, oaken staff is 7 feet long, bound in iron, and topped with a carving of a broad, thick-fingered hand. While holding this magic quarterstaff, your Strength score is 20. This has no effect on you if your Strength is already 20 or higher. The staff has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the hand slowly clenches into a fist, and the staff becomes a nonmagical quarterstaff.',
+      ],
+      [
+        "Spells. While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: enhance ability (bear's endurance or bull's strength only, 2 charges), enlarge/reduce (enlarge only, 2 charges), or longstrider (1 charge).",
+      ],
+      [
+        "Throw Boulder. You can use an action to expend up to 3 of the staff 's charges to force the staff's hand to grasp an object within 5 feet of you that is no larger than a Small boulder and hurl it at a point you can see within 100 feet of you. Each creature within 5 feet of that point must make a Dexterity saving throw, using your spell save DC. For each charge you expend, a creature takes 1d10 bludgeoning damage on a failed save, or half as much damage on a successful one.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -13595,7 +14239,22 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This bodhrán drum is crafted of wood from an ash tree struck by lightning, and its head is made from stretched mammoth skin, painted with a stylized thunderhead. While attuned to this drum, you can use it as an arcane focus. While holding the drum, you are immune to thunder damage. While this drum is on your person but not held, you have resistance to thunder damage. The drum has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. In addition, the drum regains 1 expended charge for every 10 thunder damage you ignore due to the resistance or immunity the drum gives you. If you expend the drum's last charge, roll a 1d20. On a 1, it becomes a nonmagical drum. However, if you make a Charisma (Performance) check while playing the nonmagical drum, and you roll a 20, the passion of your performance rekindles the item's power, restoring its properties and giving it 1 charge. If you are hit by a melee attack while using the drum as a shield, you can use a reaction to expend 1 charge to cause a thunderous rebuke. The attacker must make a DC 17 Constitution saving throw. On a failure, the attacker takes 2d8 thunder damage and is pushed up to 10 feet away from you. On a success, the attacker takes half the damage and isn't pushed. The drum emits a thunderous boom audible out to 300 feet.",
+        'This bodhrán drum is crafted of wood from an ash tree struck by lightning, and its head is made from stretched mammoth skin, painted with a stylized thunderhead. While attuned to this drum, you can use it as an arcane focus. While holding the drum, you are immune to thunder damage. While this drum is on your person but not held, you have resistance to thunder damage.',
+      ],
+      [
+        "The drum has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. In addition, the drum regains 1 expended charge for every 10 thunder damage you ignore due to the resistance or immunity the drum gives you. If you expend the drum's last charge, roll a d20. On a 1, it becomes a nonmagical drum. However, if you make a Charisma (Performance) check while playing the nonmagical drum, and you roll a 20, the passion of your performance rekindles the item's power, restoring its properties and giving it 1 charge.",
+      ],
+      [
+        'Deafness. You can expend 2 or more of its charges as an action to cast the blindness/deafness spell, using your spell save DC. You can only deafen a creature with this spell. For each additional charge you spend, you can affect one additional creature.',
+      ],
+      [
+        'Thundering Shield. If the drum has at least 1 charge, you can grip it by the crosspiece and use it as a shield. You are considered proficient with this drumshield even if you lack proficiency with shields. If the drum has 2 or more charges, you can use a bonus action to enlarge the beater used to play the drum. If you do so, you can wield the beater as a magic club that deals an extra 2d6 thunder damage when you hit with it.',
+      ],
+      [
+        "If you are hit by a melee attack while using the drum as a shield, you can use a reaction to expend 1 charge to cause a thunderous rebuke. The attacker must make a DC 17 Constitution saving throw. On a failure, the attacker takes 2d8 thunder damage and is pushed up to 10 feet away from you. On a success, the attacker takes half the damage and isn't pushed. The drum emits a thunderous boom audible out to 300 feet.",
+      ],
+      [
+        'Thunderwave. You can expend 1 or more of its charges as an action to cast the thunderwave spell from it, using your spell save DC. For 1 charge, you cast the 1st-level version of the spell. You can increase the spell slot level by one for each additional charge you expend.',
       ],
     ],
     effects: [],
@@ -13622,6 +14281,9 @@ export default createMagicItems({
       [
         "These impractically spiked gauntlets are made from adamantine, are charged with raw elemental earth magic, and limit the range of motion in your fingers. While wearing these gauntlets, you can't carry a weapon or object, and you can't climb or otherwise perform precise actions requiring the use of your hands. When you hit a creature with an unarmed strike while wearing these gauntlets, the unarmed strike deals an extra 1d4 piercing damage.",
       ],
+      [
+        "Stone Burrow. You can use an action to speak the command word to gain a burrowing speed of 10 feet for 10 minutes. You can burrow through earth and stone, leaving a tunnel in your wake large enough for a Medium creature to pass through (Large creatures have their speed halved from stooping). The tunnel collapses when you lose the burrowing speed. Once used, this property can't be used again until the next dawn.",
+      ],
     ],
     publication: refs.publications.vault_of_magic,
   },
@@ -13645,6 +14307,9 @@ export default createMagicItems({
     text: [
       [
         'This long-shanked wooden smoking pipe is etched with leaves along the bowl. Although it is serviceable as a typical pipe, you can use an action to blow out smoke and shape the smoke into wispy images for 10 minutes. This effect works like the silent image spell, except its range is limited to a 10-foot cone in front of you, and the images can be no larger than a 5-foot cube. The smoky images last for 3 rounds before fading, but you can continue blowing smoke to create more images for the duration or until the pipe burns through the smoking material in it, whichever happens first.',
+      ],
+      [
+        "Choking Smoke. You can use an action to speak the pipe's command word then blow on the pipe, which emits choking smoke in a 30-foot cone. The smoke spreads around corners, and its area is heavily obscured. A wind of at least 20 miles per hour disperses the smoke, otherwise it lasts for 1 minute. Each creature that enters the smoke or that starts its turn in the area must succeed on a DC 15 Constitution saving throw or be unable to breathe or speak as it coughs uncontrollably for 1 minute. A creature affected in this way can't cast spells with verbal components. A creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. If a creature spends 3 rounds coughing from the smoke, it suffers one level of exhaustion. A creature can't suffer more than one level of exhaustion from exposure to this smoke. Once used, this property can't be used again until the next dawn.",
       ],
     ],
     effects: [],
@@ -13826,6 +14491,9 @@ export default createMagicItems({
     text: [
       [
         'This plumage, a colorful bouquet of tropical hat feathers, has a small pin at its base and can be affixed to any hat or headband. Due to its distracting, ostentatious appearance, creatures hostile to you have disadvantage on opportunity attacks against you.',
+      ],
+      [
+        "Swash. As a bonus action, you can flick the plumage with your hand or a toss of your head and choose a creature within 30 feet of you that can see the plumage. The target must make a DC 13 Charisma saving throw. If the target fails, you have advantage on your next attack roll against the target. Once used, this property can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -14061,7 +14729,19 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "You gain a +1 bonus to attack and damage rolls with this magic weapon, which deals slashing damage instead of piercing damage. When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 2d6 slashing damage. If the target is a creature other than an undead or construct, it must succeed on a DC 13 Constitution saving throw or lose 2d6 hit points at the start of each of its turns from a bleeding wound. Any creature can take an action to stanch the wound with a successful DC 11 Wisdom (Medicine) check. The wound also closes if the target receives magical healing. In addition, once every 7 days while the scalpel is on your person, you must succeed on a DC 15 Charisma saving throw or become driven to feed blood to the scalpel. You have advantage on attack rolls with the scalpel until it is sated. The dagger is sated when you roll a 20 on an attack roll with it, after you deal 14 slashing damage with it, or after 1 hour elapses. If the hour elapses and you haven't sated its thirst for blood, the dagger deals 14 slashing damage to you. If the dagger deals damage to you as a result of the curse, you can't heal the damage for 24 hours. The remove curse spell removes your attunement to the item and frees you from the curse. Alternatively, casting the banishment spell on the dagger forces the bearded devil's essence to leave it. The scalpel then becomes a +1 dagger with no other properties.",
+        'You gain a +1 bonus to attack and damage rolls with this magic weapon, which deals slashing damage instead of piercing damage.',
+      ],
+      [
+        'When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 2d6 slashing damage. If the target is a creature other than an undead or construct, it must succeed on a DC 13 Constitution saving throw or lose 2d6 hit points at the start of each of its turns from a bleeding wound. Any creature can take an action to stanch the wound with a successful DC 11 Wisdom (Medicine) check. The wound also closes if the target receives magical healing.',
+      ],
+      [
+        "Curse. This scalpel is cursed and contains a bearded devil's essence. Becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the scalpel, keeping it on your person at all times. While attuned to this weapon, you have disadvantage on attack rolls made with weapons other than this one.",
+      ],
+      [
+        "In addition, once every 7 days while the scalpel is on your person, you must succeed on a DC 15 Charisma saving throw or become driven to feed blood to the scalpel. You have advantage on attack rolls with the scalpel until it is sated. The dagger is sated when you roll a 20 on an attack roll with it, after you deal 14 slashing damage with it, or after 1 hour elapses. If the hour elapses and you haven't sated its thirst for blood, the dagger deals 14 slashing damage to you. If the dagger deals damage to you as a result of the curse, you can't heal the damage for 24 hours.",
+      ],
+      [
+        "The remove curse spell removes your attunement to the item and frees you from the curse. Alternatively, casting the banishment spell on the dagger forces the bearded devil's essence to leave it. The scalpel then becomes a +1 dagger with no other properties.",
       ],
     ],
     effects: [
@@ -14087,7 +14767,18 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'You gain a +1 bonus to attack and damage rolls made with this weapon. In addition, while carrying the sword, you have resistance to necrotic damage. Each time you reduce a creature to 0 hit points with this weapon, you can regain 2d8+2 hit points. Each time you regain hit points this way, you must succeed a DC 12 Wisdom saving throw or be incapacitated by terrible visions until the end of your next turn. If you reach your maximum hit points using this effect, you automatically fail the saving throw. As long as you remain cursed, you are unwilling to part with the sword, keeping it within reach at all times. If you have not damaged a creature with this sword within the past 24 hours, you have disadvantage on attack rolls with weapons other than this one as its hunger for blood drives you to slake its thirst.',
+        'You gain a +1 bonus to attack and damage rolls made with this weapon. In addition, while carrying the sword, you have resistance to necrotic damage.',
+      ],
+      [
+        'Curse. Made from the twisted wood of a corrupted treant, this living shortsword must be pruned regularly, as small branches grow from it whenever it draws blood. Made from one continuous piece of dark-colored wood, this single-edged blade occasionally haunts you with disturbing images of rotting forests.',
+      ],
+      [
+        'Each time you reduce a creature to 0 hit points with this weapon, you can regain 2d8 + 2 hit points. Each time you regain hit points this way, you must succeed a DC 12 Wisdom saving throw or be ',
+        rules.incapacitated,
+        ' by terrible visions until the end of your next turn. If you reach your maximum hit points using this effect, you automatically fail the saving throw.',
+      ],
+      [
+        'As long as you remain cursed, you are unwilling to part with the sword, keeping it within reach at all times. If you have not damaged a creature with this sword within the past 24 hours, you have disadvantage on attack rolls with weapons other than this one as its hunger for blood drives you to slake its thirst.',
       ],
     ],
     effects: [
@@ -14230,7 +14921,15 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'To the uninitiated, this short ebony baton resembles a heavy-duty truncheon with a cord-wrapped handle and silver-capped tip. The weapon has 5 charges, and it regains 1d4 + 1 expended charges daily at dawn. When you hit a creature with a melee attack with this magic weapon, you can expend 1 charge to force the target to make a DC 15 Constitution saving throw. If the creature took 20 damage or more from this attack, it has disadvantage on the saving throw. On a failure, the target is paralyzed for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
+        'To the uninitiated, this short ebony baton resembles a heavy-duty truncheon with a cord-wrapped handle and silver-capped tip. The weapon has 5 charges, and it regains 1d4 + 1 expended charges daily at dawn.',
+      ],
+      [
+        'When you hit a creature with a melee attack with this magic weapon, you can expend 1 charge to force the target to make a DC 15 Constitution saving throw. If the creature took 20 damage or more from this attack, it has disadvantage on the saving throw. On a failure, the target is ',
+        rules.paralyzed,
+        ' for 1 minute. It can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
+      ],
+      [
+        'Warrant. You can use an action to slip an officially issued warrant under the cords of the grip of this weapon. While it has a warrant in it, the weapon deals an extra 1d6 bludgeoning damage when you hit the creature listed in the warrant with this weapon. The tipstaff can have only one warrant in it at a time, and the warrant can name no more than three creatures.',
       ],
     ],
     effects: [
@@ -14548,10 +15247,11 @@ export default createMagicItems({
     category: 'Armor',
     rarity: 'rare',
     text: [
-      ['Armor Class · 18'],
-      ['Weight · 65 lb'],
       [
         "This bright green plate armor is embossed with images of various marine creatures, such as octopuses and rays. While wearing this armor, you have a swimming speed of 40 feet, and you don't have disadvantage on Dexterity (Stealth) checks while underwater.",
+      ],
+      [
+        "Seawater Shield. While wearing this armor, you can use a bonus action to surround yourself in a sheath of seawater until the start of your next turn. While sheathed in seawater, you have resistance to fire damage, and you are heavily obscured from melee and ranged attacks against you. The seawater doesn't obscure your vision. Once used, this property can't be used again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -14644,7 +15344,15 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "These prosthetic fangs can be positioned over your existing teeth or in place of missing teeth. While wearing these fangs, your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. You gain a +1 bonus to attack and damage rolls made with this magic bite. While you wear the fangs, a successful DC 9 Dexterity (Sleight of Hand) checks conceals them from view. At the GM's discretion, you have disadvantage on Charisma (Deception) or Charisma (Persuasion) checks against creatures that notice the fangs.",
+        'These prosthetic fangs can be positioned over your existing teeth or in place of missing teeth. While wearing these fangs, your bite is a natural melee weapon, which you can use to make unarmed strikes. When you hit with it, your bite deals piercing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike. You gain a +1 bonus to attack and damage rolls made with this magic bite.',
+      ],
+      [
+        "While you wear the fangs, a successful DC 9 Dexterity (Sleight of Hand) checks conceals them from view. At the GM's discretion, you have disadvantage on Charisma (Deception) or Charisma (Persuasion) checks against creatures that notice the fangs.",
+      ],
+      [
+        'Eyes of the Queen. You can use an action to cause the fangs to fill with a green poison. The poison remains active for 1 minute or until an attack using these fangs hits a creature. That creature must succeed on a DC 13 Constitution saving throw or take 2d4 poison damage and become ',
+        rules.poisoned,
+        " until the end of its next turn. The fangs can't be used this way again until the next dawn.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -14688,7 +15396,13 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "This massive, holy tome is bound in brass with a handle on the back cover. A steel chain dangles from the sturdy metal cover, allowing you to hang the tome from your belt or hook it to your armor. A locked clasp holds the tome closed, securing its contents. You gain a +1 bonus to AC while you wield this tome as a shield. This bonus is in addition to the shield's normal bonus to AC. Alternatively, you can make melee weapon attacks with the tome as if it was a club. If you make an attack using use the tome as a weapon, you lose the shield's bonus to your AC until the start of your next turn.",
+        'This massive, holy tome is bound in brass with a handle on the back cover. A steel chain dangles from the sturdy metal cover, allowing you to hang the tome from your belt or hook it to your armor. A locked clasp holds the tome closed, securing its contents.',
+      ],
+      [
+        "You gain a +1 bonus to AC while you wield this tome as a shield. This bonus is in addition to the shield's normal bonus to AC. Alternatively, you can make melee weapon attacks with the tome as if it was a club. If you make an attack using use the tome as a weapon, you lose the shield's bonus to your AC until the start of your next turn.",
+      ],
+      [
+        'Verse of Vengeance. As a reaction when a creature hits you with a melee attack or when you hit a creature with the tome, you can shout a verse of vengeance, and the target takes 1d4 radiant damage. Such verses include, "Surrender and know divine mercy!", "Repent! The hour of judgment is upon you!", "Confess and be purged from your unrighteousness!", or similar verse appropriate to your deity.',
       ],
     ],
     effects: [],
@@ -14747,7 +15461,15 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'The strings of this bowed instrument never break. You must be proficient in stringed instruments to use this vielle. A creature that attempts to play the instrument without being attuned to it must succeed on a DC 15 Wisdom saving throw or take 2d8 psychic damage. If you play the vielle as the somatic component for a spell that causes a target to become charmed on a failed saving throw, the target has disadvantage on the saving throw.',
+        'The strings of this bowed instrument never break. You must be proficient in stringed instruments to use this vielle. A creature that attempts to play the instrument without being attuned to it must succeed on a DC 15 Wisdom saving throw or take 2d8 psychic damage.',
+      ],
+      [
+        'If you play the vielle as the somatic component for a spell that causes a target to become ',
+        rules.charmed,
+        ' on a failed saving throw, the target has disadvantage on the saving throw.',
+      ],
+      [
+        'Spell. The vielle has 5 charges and regains 1d4 + 1 expended charges daily at dusk. While playing it, you can use an action to expend 1 or more of its charges to cast one of the following spells (save DC 15) from it: banishment (4 charges), contact other plane (5 charges), magic circle (3 charges), or protection from evil and good (1 charge).',
       ],
     ],
     effects: [],
@@ -14834,7 +15556,31 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This band of tarnished silver bears no ornament or inscription, but it is icy cold to the touch. The patches of dark corrosion on the ring constantly, but subtly, move and change; though, this never occurs while anyone observes the ring. While wearing Voidwalker, you gain the benefits of a ring of free action and a ring of resistance (cold). It has the following additional properties. The ring is clever and knows that most mortals want nothing to do with the Void directly. It also knows that most of the creatures with strength enough to claim it will end up in dire straits sooner or later. It doesn't overplay its hand trying to push a master to take a plunge into the depths of the Void, but instead makes itself as indispensable as possible. It provides counsel and protection, all the while subtly pushing its master to take greater and greater risks. Once it's maneuvered its wearer into a position of desperation, generally on the brink of death, Voidwalker offers a way out. If the master accepts, it opens a gate into the Void, most likely sealing the creature's doom.",
+        'This band of tarnished silver bears no ornament or inscription, but it is icy cold to the touch. The patches of dark corrosion on the ring constantly, but subtly, move and change; though, this never occurs while anyone observes the ring.',
+      ],
+      [
+        'While wearing Voidwalker, you gain the benefits of a ring of free action and a ring of resistance (cold). It has the following additional properties.',
+      ],
+      [
+        'Forbidden Lore. Voidwalker knows a great deal about esoteric and dark topics, and grants you the following skill modifiers: Arcana +8, History +8, Religion +8.',
+      ],
+      [
+        'Necrotic Absorption. When you would take necrotic damage, you can use your reaction to absorb the damage instead. You regain hit points equal to the necrotic damage you would have otherwise taken.',
+      ],
+      [
+        'Void Step. You can use the ring to cast misty step at will. Instead of a puff of mist, you fade and reappear in a black smear in the air.',
+      ],
+      [
+        'Sentience. Voidwalker is a sentient neutral evil ring with an Intelligence of 14, a Wisdom of 12, and a Charisma of 16. It has hearing and darkvision out to a range of 120 feet. The ring communicates telepathically with its wearer and can also speak Abyssal, Common, Infernal, and Void Speech. It constantly whispers suggestions for its wearer to find new pathways to the Void, often as a means to solve any problem or dilemma the wearer faces.',
+      ],
+      [
+        'Personality. Voidwalker is an obsequious thing that takes great pains to cater to the desires of its wearer. It comports itself as an advisor, majordomo, or other high-ranking servant. In truth, its purpose is to return to the Void and to take a mortal "master" with it. Conflict arises if its wearer tries to seal a breach or gateway into the Void or to discard the ring.',
+      ],
+      [
+        "The ring is clever and knows that most mortals want nothing to do with the Void directly. It also knows that most of the creatures with strength enough to claim it will end up in dire straits sooner or later. It doesn't overplay its hand trying to push a master to take a plunge into the depths of the Void, but instead makes itself as indispensable as possible. It provides counsel and protection, all the while subtly pushing its master to take greater and greater risks.",
+      ],
+      [
+        "Once it's maneuvered its wearer into a position of desperation, generally on the brink of death, Voidwalker offers a way out. If the master accepts, it opens a gate into the Void, most likely sealing the creature's doom.",
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -15290,7 +16036,17 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "This staff is carved of ebony and wrapped in a net of silver wire. While holding it, you can't be caught in webs of any sort and can move through webs as if they were difficult terrain. This staff has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a 1d20. On a 1, spidersilk surrounds the staff in a cocoon then quickly unravels itself and the staff, destroying the staff.",
+        "This staff is carved of ebony and wrapped in a net of silver wire. While holding it, you can't be caught in webs of any sort and can move through webs as if they were difficult terrain. This staff has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, spidersilk surrounds the staff in a cocoon then quickly unravels itself and the staff, destroying the staff.",
+      ],
+      [
+        "Spells. While holding the staff, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC: Evard's black tentacles (the tentacles appear as large strands of gray webbing, 4 charges), spider climb (2 charges), or web (2 charges).",
+      ],
+      [
+        'Web Shot. While holding the staff, you can use an action to expend 1 of its charges to shoot a wad of webbing at a target you can see within 60 feet of you. Make a ranged spell attack, using your spellcasting ability. On a hit, the target is ',
+        rules.restrained,
+        ' by webbing. As an action, the ',
+        rules.restrained,
+        ' target can make a Strength check against your spell save DC, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage).',
       ],
     ],
     publication: refs.publications.vault_of_magic,
@@ -15550,7 +16306,25 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "This stone is carved from petrified roots to reflect the shape and visage of a beast. The stone holds the spirit of a sacrificed beast of the type the stone depicts. A wraithstone is often created to grant immortal life to a beloved animal companion or to banish a troublesome predator. The creature's essence stays within until the stone is broken, upon which point the soul is released and the creature can't be resurrected or reincarnated by any means short of a wish spell. While attuned to and carrying this item, a spectral representation of the beast walks beside you, resembling the sacrificed creature's likeness in its prime. The specter follows you at all times and can be seen by all. You can use a bonus action to dismiss or summon the specter. So long as you carry this stone, you can interact with the creature as if it were still alive, even speaking to it if it is able to speak, though it can't physically interact with the material world. It can gesture to indicate directions and communicate very basic single-word ideas to you telepathically. The stone has a number of charges, depending on the size of the creature stored within it. The stone has 6 charges if the creature is Large or smaller, 10 charges if the creature is Huge, and 12 charges if the creature is Gargantuan. After all of the stone's charges have been used, the beast's spirit is completely drained, and the stone becomes a nonmagical bauble. As a bonus action, you can expend 1 charge to cause one of the following effects:",
+        'This stone is carved from ',
+        rules.petrified,
+        " roots to reflect the shape and visage of a beast. The stone holds the spirit of a sacrificed beast of the type the stone depicts. A wraithstone is often created to grant immortal life to a beloved animal companion or to banish a troublesome predator. The creature's essence stays within until the stone is broken, upon which point the soul is released and the creature can't be resurrected or reincarnated by any means short of a wish spell.",
+      ],
+      [
+        "While attuned to and carrying this item, a spectral representation of the beast walks beside you, resembling the sacrificed creature's likeness in its prime. The specter follows you at all times and can be seen by all. You can use a bonus action to dismiss or summon the specter. So long as you carry this stone, you can interact with the creature as if it were still alive, even speaking to it if it is able to speak, though it can't physically interact with the material world. It can gesture to indicate directions and communicate very basic single-word ideas to you telepathically.",
+      ],
+      [
+        "The stone has a number of charges, depending on the size of the creature stored within it. The stone has 6 charges if the creature is Large or smaller, 10 charges if the creature is Huge, and 12 charges if the creature is Gargantuan. After all of the stone's charges have been used, the beast's spirit is completely drained, and the stone becomes a nonmagical bauble.",
+      ],
+      ['As a bonus action, you can expend 1 charge to cause one of the following effects:'],
+      [
+        "Bestial Vigor. The next time you hit a creature with a melee weapon attack, the target takes an extra 1d6 damage of the weapon's type.",
+      ],
+      [
+        'Natural Selection. Until the end of your next turn, you have advantage on Wisdom (Perception) checks, and your speed increases by 5 feet.',
+      ],
+      [
+        'Wisdom of the Wilds. You have advantage on Wisdom (Animal Handling) and Wisdom (Survival) checks for 1 minute.',
       ],
     ],
     effects: [],

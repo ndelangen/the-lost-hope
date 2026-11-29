@@ -56,6 +56,10 @@ def tag(m, v2024):
     return re.sub(r'\s+', ' ', t).strip()
   if name == 'note': return rest
   if name in ('i', 'b', 'u', 'italic', 'bold'): return rest
+  # Tags whose shown text sits further along: {@quickref name|book|chapter|entry|shown}, …
+  shown_at = {'quickref': 4, 'classFeature': 5, 'subclassFeature': 7, 'optfeature': 2}
+  if name in shown_at: return args[shown_at[name]] if len(args) > shown_at[name] and args[shown_at[name]] else args[0]
+  if name == 'filter': return args[0]
   # {@spell name|source|display}, {@condition prone}, {@item …}, {@creature …}, …
   if len(args) >= 3 and args[2]: return args[2]
   return args[0]
