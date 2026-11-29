@@ -3230,6 +3230,7 @@ export default createPublicationMonsters({
       name: 'Pixie',
       reprintedIn: [refs.publications.the_wild_beyond_the_witchlight],
       alignment: 'neutral good',
+      languages: ['Sylvan'],
       habitats: ['Forests'],
       appearance: [['A tiny woodland faerie with bright, translucent wings and pointed ears.']],
       tableNotes: [

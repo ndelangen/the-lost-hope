@@ -34310,6 +34310,7 @@ export default createPublicationMonsters({
       name: 'Zaratan',
       page: 278,
       alignment: 'typically neutral',
+      languages: [],
       habitats: ['desert', 'forest', 'grassland', 'hill', 'mountain', 'underdark'],
       tableNotes: [
         ['Spit Rock lists 31 fixed force damage or 6d8 + 10 when rolled. The dice average 37.'],

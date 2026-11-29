@@ -323,6 +323,7 @@ export default createPublicationMonsters({
       ],
       page: 306,
       alignment: 'chaotic evil',
+      languages: ['Yeti'],
       stats: {
         size: 'huge',
         type: 'monstrosity',
@@ -2885,6 +2886,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.out_of_the_abyss],
       page: 98,
       alignment: 'chaotic evil',
+      languages: ['Common', 'Draconic'],
       tableNotes: [
         [
           'Regional effects: Small earthquakes are common within 6 miles of the lair. Water sources within 1 mile are unnaturally warm and sulfurous. Rocky fissures within 1 mile form portals to the Elemental Plane of Fire and admit creatures from that plane. These effects fade over 1d10 days after the dragon dies.',
@@ -8441,6 +8443,7 @@ export default createPublicationMonsters({
       ],
       page: 26,
       alignment: 'lawful evil',
+      languages: ['Deep Speech', 'Undercommon'],
       habitats: ['Underdark'],
       appearance: [
         [
@@ -11861,6 +11864,7 @@ export default createPublicationMonsters({
       ],
       page: 42,
       alignment: 'unaligned',
+      languages: [],
       stats: {
         size: 'small',
         type: 'monstrosity',
@@ -12787,6 +12791,7 @@ export default createPublicationMonsters({
       ],
       page: 46,
       alignment: 'unaligned',
+      languages: [],
       tableNotes: [
         [
           'A hit attaches it. It can attach to a Medium or smaller head, blinding the victim and blocking breathing. The victim or another creature can remove it with a DC 13 Strength check. Its darkness aura is available once per day and requires concentration.',
@@ -13272,6 +13277,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.waterdeep_dungeon_of_the_mad_mage],
       page: 27,
       alignment: 'lawful evil',
+      languages: ['Deep Speech', 'Undercommon'],
       tableNotes: [
         [
           'In Charm Ray, the book says “beholder” once in the death tyrant’s rules. Treat that reference as the death tyrant.',
@@ -13601,6 +13607,7 @@ export default createPublicationMonsters({
       tags: ['gnome'],
       page: 164,
       alignment: 'neutral good',
+      languages: ['Gnomish', 'Terran', 'Undercommon'],
       appearance: [
         [
           'A small, stocky, grey-skinned gnome, three feet tall and heavy for its size, with stone-coloured skin that blends into rock.',
@@ -14799,6 +14806,7 @@ export default createPublicationMonsters({
       name: 'Drider Spellcaster',
       page: 120,
       alignment: 'chaotic evil',
+      languages: ['Elvish', 'Undercommon'],
       habitats: ['underdark'],
       tableNotes: [
         ['Source variant of Drider. Check the variant rules for changes to actions and traits.'],
@@ -14979,6 +14987,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.waterdeep_dungeon_of_the_mad_mage],
       page: 120,
       alignment: 'chaotic evil',
+      languages: ['Elvish', 'Undercommon'],
       habitats: ['Underdark'],
       appearance: [['A drow spellcaster’s upper body joined to the body of a giant spider.']],
       tableNotes: [
@@ -15432,6 +15441,7 @@ export default createPublicationMonsters({
       tags: ['elf'],
       page: 129,
       alignment: 'neutral evil',
+      languages: ['Elvish', 'Undercommon'],
       tableNotes: [
         [
           'Optional magic equipment: With the +3 scale mail from the p. 126 sidebar, AC is 19. The armor permanently loses its enhancement bonus after at least 1 hour of sunlight exposure.',
@@ -18230,6 +18240,7 @@ export default createPublicationMonsters({
       ],
       page: 133,
       alignment: 'chaotic good',
+      languages: ['Draconic', 'Sylvan'],
       habitats: ['Forest'],
       appearance: [
         [
@@ -18963,6 +18974,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.the_wild_beyond_the_witchlight],
       page: 133,
       alignment: 'chaotic good',
+      languages: ['Draconic', 'Sylvan'],
       habitats: ['Forests'],
       appearance: [
         [
@@ -22606,6 +22618,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.ddal04_04_the_marionette, refs.publications.srd_5_1],
       page: 157,
       alignment: 'neutral',
+      languages: [],
       stats: {
         size: 'medium',
         type: 'aberration',
@@ -22745,6 +22758,7 @@ export default createPublicationMonsters({
       tags: ['gith'],
       page: 158,
       alignment: 'lawful evil',
+      languages: ['Gith'],
       habitats: ['Astral Plane'],
       appearance: [['A lean, yellow-skinned humanoid with pointed ears and a silver greatsword.']],
       stats: {
@@ -22822,6 +22836,7 @@ export default createPublicationMonsters({
       tags: ['gith'],
       page: 160,
       alignment: 'lawful evil',
+      languages: ['Gith'],
       habitats: ['Astral Plane'],
       appearance: [['A lean, yellow-skinned humanoid in half plate, armed with a greatsword.']],
       stats: {
@@ -22965,6 +22980,7 @@ export default createPublicationMonsters({
       tags: ['gith'],
       page: 161,
       alignment: 'lawful neutral',
+      languages: ['Gith'],
       habitats: ['Limbo'],
       appearance: [
         [
@@ -23362,6 +23378,7 @@ export default createPublicationMonsters({
       tags: ['gnoll'],
       page: 163,
       alignment: 'chaotic evil',
+      languages: ['Abyssal', 'Gnoll'],
       habitats: ['Grassland', 'Forest', 'Hill', 'Desert'],
       appearance: [['A demonic, upright hyena with a snapping jaw and long claws.']],
       tableNotes: [
@@ -23447,6 +23464,7 @@ export default createPublicationMonsters({
       tags: ['gnoll'],
       page: 163,
       alignment: 'chaotic evil',
+      languages: ['Gnoll'],
       habitats: ['Grassland', 'Forest', 'Hill', 'Desert'],
       appearance: [['An upright hyena with a powerful build, a long muzzle and a leader’s gear.']],
       tableNotes: [
@@ -23705,6 +23723,7 @@ export default createPublicationMonsters({
       tags: ['goblinoid'],
       page: 166,
       alignment: 'neutral evil',
+      languages: ['Common', 'Goblin'],
       habitats: ['Underdark', 'Grassland', 'Forest', 'Hill'],
       appearance: [['A short, pointed-eared goblin armed with a scimitar and javelins.']],
       tableNotes: [
@@ -23779,6 +23798,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.rise_of_tiamat_online_supplement, refs.publications.srd_5_1],
       page: 171,
       alignment: 'unaligned',
+      languages: [],
       appearance: [
         [
           'A large bull-like monster charges in, hooves pounding, ready to exhale a cloud of petrifying gas.',
@@ -26183,6 +26203,7 @@ export default createPublicationMonsters({
       ],
       page: 184,
       alignment: 'unaligned',
+      languages: [],
       stats: {
         size: 'large',
         type: 'monstrosity',
@@ -29580,6 +29601,7 @@ export default createPublicationMonsters({
       ],
       page: 202,
       alignment: 'any evil alignment',
+      languages: ['Common plus up to five other languages'],
       tableNotes: [
         [
           'Phylactery: Feed the Phylactery. If the lich casts Imprisonment for this purpose, it can trap the body and soul of one target in its phylactery in place of the usual imprisonment options. The lich and phylactery must be on the same plane, and the phylactery holds only one creature at a time.\nDispel Magic cast on the phylactery with a 9th-level slot releases its prisoner. After 24 hours inside, the prisoner is consumed and only divine intervention can restore them to life.\nThe phylactery may require a particular ritual, item, or weapon to destroy. The print leaves that requirement to the DM. Imprisonment is part of the printed phylactery procedure and does not appear in this stat block’s prepared spell list.',
@@ -34621,6 +34643,7 @@ export default createPublicationMonsters({
       tags: ['orc'],
       page: 247,
       alignment: 'chaotic evil',
+      languages: ['Common', 'Orc'],
       habitats: ['Underdark', 'Mountain', 'Grassland', 'Forest', 'Hill', 'Arctic'],
       appearance: [['A heavily built orc in plate armor, armed with a greataxe and javelins.']],
       stats: {
@@ -35365,6 +35388,7 @@ export default createPublicationMonsters({
       reprintedIn: [refs.publications.basic_rules_2018],
       page: 334,
       alignment: 'unaligned',
+      languages: [],
       stats: {
         size: 'large',
         type: 'monstrosity',

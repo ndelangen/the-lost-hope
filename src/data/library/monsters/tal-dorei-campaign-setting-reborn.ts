@@ -134,6 +134,7 @@ export default createPublicationMonsters({
     ashari_firetamer: {
       name: 'Ashari Firetamer',
       tags: ['any'],
+      languages: ['Common', 'Druidic', 'Ignan'],
       tableNotes: [
         ['Tal’Dorei Campaign Setting Reborn, p. 226.'],
         ['The hit points and Hit Dice are given as printed.'],
@@ -599,6 +600,7 @@ export default createPublicationMonsters({
     },
     champion_of_ravens: {
       name: 'Champion of Ravens',
+      languages: ['Abyssal', 'Celestial', 'Common', 'Druidic', 'Elvish', "Thieves' cant"],
       tableNotes: [['Tal’Dorei Campaign Setting Reborn, p. 275.']],
       stats: {
         size: 'medium',
@@ -2571,6 +2573,7 @@ export default createPublicationMonsters({
     keyleth_voice_of_the_tempest: {
       name: 'Keyleth, Voice of the Tempest',
       tags: ['half-elf'],
+      languages: ['Auran', 'Common', 'Druidic', 'Elvish'],
       tableNotes: [['Tal’Dorei Campaign Setting Reborn, p. 263.']],
       stats: {
         size: 'medium',
@@ -3324,6 +3327,7 @@ export default createPublicationMonsters({
     percival_de_rolo: {
       name: 'Percival de Rolo',
       tags: ['human'],
+      languages: ['Celestial', 'Common', 'Elvish'],
       tableNotes: [['Tal’Dorei Campaign Setting Reborn, p. 266.']],
       stats: {
         size: 'medium',
@@ -4159,6 +4163,7 @@ export default createPublicationMonsters({
     remnant_chosen: {
       name: 'Remnant Chosen',
       tags: ['any'],
+      languages: ['Abyssal', 'Common', 'Infernal'],
       tableNotes: [
         ['Tal’Dorei Campaign Setting Reborn, p. 251.'],
         [
@@ -4614,6 +4619,7 @@ export default createPublicationMonsters({
     scanlan_shorthalt: {
       name: 'Scanlan Shorthalt',
       tags: ['gnome'],
+      languages: ['Common', 'Gnomish', 'Marquesian'],
       tableNotes: [['Tal’Dorei Campaign Setting Reborn, p. 271.']],
       stats: {
         size: 'small',
@@ -4748,6 +4754,7 @@ export default createPublicationMonsters({
     taryon_darrington: {
       name: 'Taryon Darrington',
       tags: ['human'],
+      languages: ['Common', 'Draconic', 'Gnomish', 'Sylvan', 'Undercommon'],
       tableNotes: [['Tal’Dorei Campaign Setting Reborn, p. 273.']],
       stats: {
         size: 'medium',
@@ -4864,6 +4871,7 @@ export default createPublicationMonsters({
     vexahlia: {
       name: 'Vex’ahlia',
       tags: ['Half-Elf'],
+      languages: ['Abyssal', 'Common', 'Draconic', 'Elvish', "Thieves' Cant", 'Undercommon'],
       tableNotes: [['Tal’Dorei Campaign Setting Reborn, p. 267.']],
       stats: {
         size: 'medium',
