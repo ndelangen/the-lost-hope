@@ -469,12 +469,35 @@ export default createScene({
           ],
         },
         {
+          speaker: refs.npcs.auntie_sloo,
+          say: [
+            [
+              'And remember, dears: the whole cave votes! Whoever tells the story we love best wins the special prize.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Say this before the first story, so the players know it is a popularity contest and play to the crowd.',
+            ],
+            [
+              'To run the vote, score each story from 1 to 10 as it is told: how much it moved the table, how much it showed the character. When everyone has told theirs, the cave cheers for each storyteller in turn, loudest for the highest score. On a tie, each tied player rolls a d20 and the highest roll gets the loudest cheer.',
+            ],
+          ],
+        },
+        {
           do: [
             [
               refs.npcs.auntie_sloo,
               ' writes every story into her big book as it is told. Then each party member gets a sack of pearls from her, as thanks for their wonderful story. The better the story, the more pearls: up to 20 for a perfect one. Each is a ',
               libraryRefs.equipment.pearl,
               '.',
+            ],
+            [
+              'Then the cave cheers for its favourite storyteller, and the winner gets the special prize from ',
+              refs.npcs.auntie_sloo,
+              ': 10 extra pearls on top of their sack.',
             ],
           ],
         },
