@@ -6,8 +6,8 @@ export default createLocation({
   icon: 'gi/GiBridge',
   illustration: '/assets/locations/the-crater-bridge-illustration.png',
   type: 'landmark',
-  parent: refs.locations.ethium,
-  at: [246, 1352],
+  parent: refs.locations.drakemoor,
+  at: [666, 291],
   notes: [
     [
       'A wooden bridge on the forest road beyond ',

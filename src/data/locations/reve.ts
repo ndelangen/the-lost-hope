@@ -5,7 +5,7 @@ export default createLocation({
   name: 'Reve',
   icon: 'gi/GiMountains',
   type: 'region',
-  parent: refs.locations.ethium,
-  at: [2304, 410],
+  parent: refs.locations.the_sundered_march,
+  at: [741, 220],
   notes: [['A region of ', refs.locations.ethium, '. Its name is not a hidden clue.']],
 })

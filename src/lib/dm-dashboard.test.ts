@@ -67,7 +67,7 @@ describe('DM dashboard', () => {
           ['nimbus', []],
         ],
       ],
-      ['ethium', [['reve', [['fajanet', []]]]]],
+      ['ethium', [['the_sundered_march', [['reve', [['fajanet', []]]]]]]],
     ])
     const [skynet, nimbus] = tree[0]!.children
     expect(skynet!.party).toEqual([refs.pcs.devan])

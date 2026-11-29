@@ -8,6 +8,7 @@ import { Shop } from './shop'
 import { deriveSlug } from './slug'
 
 export const LOCATION_TYPES = [
+  'continent',
   'settlement',
   'region',
   'district',
@@ -22,6 +23,7 @@ export const LOCATION_TYPES = [
 export type LocationType = (typeof LOCATION_TYPES)[number]
 
 export const LOCATION_TYPE_LABELS: Record<LocationType, string> = {
+  continent: 'Continents',
   settlement: 'Settlements',
   region: 'Regions',
   district: 'Districts',

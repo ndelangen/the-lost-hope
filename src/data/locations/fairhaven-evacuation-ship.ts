@@ -5,6 +5,6 @@ export default createLocation({
   name: 'Fairhaven Evacuation Ship',
   icon: 'lucide/Ship',
   type: 'route',
-  parent: refs.locations.ethium,
+  parent: refs.locations.sea_of_unknown,
   notes: [['An otherwise unnamed civilian transport vessel from ', refs.locations.fairhaven, '.']],
 })

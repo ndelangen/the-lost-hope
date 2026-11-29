@@ -1,0 +1,11 @@
+import { refs } from '#/data/generated/refs.ts'
+import { create as createLocation } from '#/definitions/location.ts'
+
+export default createLocation({
+  name: 'The Southern Ocean',
+  icon: 'lucide/WavesArrowDown',
+  type: 'region',
+  parent: refs.locations.world,
+  at: [1905, 1884],
+  notes: [['The ocean along the south of the world.']],
+})
