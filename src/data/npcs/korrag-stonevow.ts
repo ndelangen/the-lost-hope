@@ -10,7 +10,11 @@ export default createNPC({
   ],
   motivations: [
     [
-      'Take his revenge on the one who killed him. ',
+      'Take his revenge on ',
+      refs.pcs.devan,
+      ', who he remembers fleeing ',
+      refs.locations.fairhaven,
+      ' while the squad died. ',
       refs.npcs.the_father,
       ' promised him that chance if he works for him.',
     ],
@@ -35,7 +39,34 @@ export default createNPC({
       refs.pcs.devan,
       ' and can talk to him.',
     ],
-    ['Open for the DM: who killed him.'],
+    [
+      'The squad was stationed in ',
+      refs.locations.fairhaven,
+      ' and died defending it in ',
+      refs.events.n2_e066,
+      ', him with it. How they died does not matter. ',
+      refs.npcs.the_father,
+      ' revived him to give him a new chance at glory.',
+    ],
+    [
+      'His memory of ',
+      refs.pcs.devan,
+      ' was rewritten after his revival, and only a little, so his mind accepted it. He remembers ',
+      refs.pcs.devan,
+      ' leaving the squad to join a guild, never coming back to help protect ',
+      refs.locations.fairhaven,
+      ', and fleeing like a coward on a ship while his friends died. Every piece is close to the truth: ',
+      refs.pcs.devan,
+      ' did join the ',
+      refs.organizations.adventurers_guild,
+      ' in ',
+      refs.events.n2_e026,
+      ', was in ',
+      refs.locations.fairhaven,
+      ' with the party rather than the squad, and did sail away, loading civilians onto the ship in ',
+      refs.events.n2_e069,
+      '. The edit keeps the ship and cuts the rescue. Who wrote it is deliberately left open.',
+    ],
   ],
   stats: {
     size: 'medium',
@@ -75,6 +106,7 @@ export default createNPC({
           refs.rules.psychic,
           ' damage.',
         ],
+        effects: [],
       },
       {
         key: 'multiattack',
@@ -106,14 +138,21 @@ export default createNPC({
           dc: 'cha',
           target: { area: { shape: refs.rules.emanation, size: 30 }, chosen: true },
           onFail: {
-            conditions: [refs.rules.frightened],
-            also: [
-              'For 1 minute. It repeats the save at the end of each of its turns, ending the effect on a success.',
-            ],
+            also: [{ effect: 'frightened-of-korrag' }],
           },
         },
         uses: 1,
         recharge: 'Short rest',
+        effects: [
+          {
+            key: 'frightened-of-korrag',
+            name: 'Frightened of Korrag',
+            lands: { on: 'failed-save' },
+            conditions: [refs.rules.frightened],
+            lasts: { kind: 'time', amount: '1', unit: 'minute' },
+            ends: { repeatSave: ['end-of-turn'] },
+          },
+        ],
       },
       {
         key: 'command',
@@ -125,15 +164,24 @@ export default createNPC({
           dc: 'cha',
           target: { creatures: 1, range: 60 },
           onFail: {
-            also: [
-              'On its next turn it obeys one word: “Kneel” (it falls ',
-              refs.rules.prone,
-              ' and ends its turn), “Drop” (it drops what it holds), “Halt” (it does nothing) or “Flee” (it moves away from him). He gives it as an order: “Kneel, soldier!”',
-            ],
+            also: [{ effect: 'obeys-one-word' }],
           },
         },
         uses: 2,
         recharge: 'Long rest',
+        effects: [
+          {
+            key: 'obeys-one-word',
+            name: 'Obeys one word',
+            lands: { on: 'failed-save' },
+            text: [
+              'On its next turn it obeys one word: “Kneel” (it falls ',
+              refs.rules.prone,
+              ' and ends its turn), “Drop” (it drops what it holds), “Halt” (it does nothing) or “Flee” (it moves away from him). He gives it as an order: “Kneel, soldier!”',
+            ],
+            lasts: { kind: 'turn', boundary: 'end', whose: 'target' },
+          },
+        ],
       },
       {
         key: 'hold-person',
@@ -145,11 +193,20 @@ export default createNPC({
           dc: 'cha',
           target: { creatures: 1, range: 60, which: 'humanoid' },
           onFail: {
+            also: [{ effect: 'held' }],
+          },
+        },
+        uses: 1,
+        recharge: 'Long rest',
+        effects: [
+          {
+            key: 'held',
+            name: 'Held',
+            lands: { on: 'failed-save' },
             conditions: [refs.rules.paralyzed],
-            also: [
-              'It repeats the save at the end of each of its turns, ending the effect on a success. Lasts up to 1 minute (',
+            text: [
               refs.rules.concentration,
-              '). Melee hits from within 5 ft. on a ',
+              '. Melee hits from within 5 ft. on a ',
               refs.rules.paralyzed,
               ' target are ',
               refs.rules.critical_hit,
@@ -157,10 +214,10 @@ export default createNPC({
               refs.rules.paralyzed,
               ' creature cannot drink a potion.',
             ],
+            lasts: { kind: 'time', amount: '1', unit: 'minute' },
+            ends: { repeatSave: ['end-of-turn'] },
           },
-        },
-        uses: 1,
-        recharge: 'Long rest',
+        ],
       },
       {
         key: 'divine-smite',

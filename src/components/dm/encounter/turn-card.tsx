@@ -17,7 +17,11 @@ import { CONDITION_ICONS } from '#/lib/condition-icons'
 import { EffectIcon } from '#/lib/effect-icons'
 import {
   describeDuration,
+  describeOrigin,
+  saveChoices,
+  type DamageReminder,
   type EffectReminder,
+  type OriginNames,
   type LairPrompt,
   type TurnNote,
   type TurnReminder,
@@ -27,6 +31,8 @@ import { cn } from '#/lib/utils'
 
 import { useDensity } from './density'
 import { ActionButton } from './icon-button'
+
+const unnamedAbility = () => undefined
 
 /**
  * What the DM should do now: reminders for the creature whose turn it is, and what just happened
@@ -42,6 +48,8 @@ export function TurnCard({
   lair = [],
   onLairAction,
   effectReminders = [],
+  abilityName = unnamedAbility,
+  onEffectSave,
 }: {
   name: string
   reminders: readonly TurnReminder[]
@@ -54,6 +62,11 @@ export function TurnCard({
   onLairAction?: (combatant: string, key: string) => void
   /** Campaign effects that ask for a reminder as the encounter starts. */
   effectReminders?: readonly EffectReminder[]
+  /** Names the abilities that applied effects came from. */
+  abilityName?: (combatant: string, key: string) => string | undefined
+  /** End an applied effect, when its save succeeds. */
+  /** The target's repeat save against an applied effect: saved or failed. */
+  onEffectSave?: (combatant: string, effectId: string, result: 'saved' | 'failed') => void
 }) {
   const focus = useDensity() === 'focus'
   if (
@@ -118,7 +131,13 @@ export function TurnCard({
         {notes.map((note, index) => (
           // oxlint-disable-next-line react/no-array-index-key -- notes are positional
           <Item key={`note-${index}`} icon={noteIcon(note)}>
-            {noteText(note, nameOf)}
+            {noteText(note, { nameOf, abilityName })}
+            {note.kind === 'effect-save' && onEffectSave ? (
+              <SaveButtons
+                choices={saveChoices(note.effect)}
+                onSave={(result) => onEffectSave(note.combatant, note.effect.id, result)}
+              />
+            ) : null}
           </Item>
         ))}
         {reminders.map((reminder) => {
@@ -174,14 +193,53 @@ export function TurnCard({
   )
 }
 
+/** Saved and, where a failure counts, Failed: the target's repeat save against an effect. */
+function SaveButtons({
+  choices,
+  onSave,
+}: {
+  choices: { saved: string; failed?: string }
+  onSave: (result: 'saved' | 'failed') => void
+}) {
+  return (
+    <span className="flex flex-wrap gap-2">
+      <ActionButton tone="heal" onClick={() => onSave('saved')}>
+        <Check aria-hidden /> {choices.saved}
+      </ActionButton>
+      {choices.failed ? (
+        <ActionButton tone="danger" onClick={() => onSave('failed')}>
+          <X aria-hidden /> {choices.failed}
+        </ActionButton>
+      ) : null}
+    </span>
+  )
+}
+
 function noteIcon(note: TurnNote) {
   if (note.kind === 'legendary-refilled') return <Crown aria-hidden className="text-amber-600" />
-  if (note.kind === 'save-to-end') return <ShieldQuestion aria-hidden className="text-sky-600" />
+  if (note.kind === 'save-to-end' || note.kind === 'effect-save')
+    return <ShieldQuestion aria-hidden className="text-sky-600" />
   return <Hourglass aria-hidden className="text-muted-foreground" />
 }
 
-function noteText(note: TurnNote, nameOf: (id: string) => string): ReactNode {
+function noteText(note: TurnNote, names: OriginNames): ReactNode {
+  const { nameOf } = names
   switch (note.kind) {
+    case 'effect-expired':
+      return (
+        <span>
+          <strong>{describeOrigin(note.effect.origin, names)}</strong> ends on{' '}
+          {nameOf(note.combatant)}
+          {note.conditions.length ? `: no longer ${note.conditions.join(' or ')}` : ''}.
+        </span>
+      )
+    case 'effect-save':
+      return (
+        <span>
+          <strong>{nameOf(note.combatant)}</strong> rolls a DC {note.dc} {rules[note.ability].name}{' '}
+          save to end <strong>{describeOrigin(note.effect.origin, names)}</strong>.
+        </span>
+      )
     case 'expired':
       return (
         <span>
@@ -264,6 +322,65 @@ export function ConcentrationPrompt({
       <ActionButton tone="danger" onClick={onLost}>
         <X aria-hidden /> Lost
       </ActionButton>
+    </div>
+  )
+}
+
+/**
+ * Damage just landed on a creature with an effect that reacts to damage: the save it repeats, or
+ * an effect that ends. One line each, answered with a click.
+ */
+export function DamagePrompt({
+  name,
+  reminders,
+  describe,
+  onEnd,
+  onKeep,
+}: {
+  name: string
+  reminders: readonly DamageReminder[]
+  /** "Dominate Mind, from the aboleth": where the effect came from. */
+  describe: (reminder: DamageReminder) => string
+  onEnd: (reminder: DamageReminder) => void
+  onKeep: (reminder: DamageReminder) => void
+}) {
+  const focus = useDensity() === 'focus'
+  if (reminders.length === 0) return null
+  return (
+    <div
+      role="alert"
+      className={cn(
+        'grid gap-2 rounded-2xl border-2 border-sky-500/60 bg-sky-500/10',
+        focus ? 'p-4 text-lg' : 'p-3',
+      )}
+    >
+      {reminders.map((reminder) => (
+        <div key={reminder.effect.id} className="flex flex-wrap items-center gap-3">
+          <ShieldQuestion aria-hidden className={cn('text-sky-600', focus ? 'size-7' : 'size-5')} />
+          <span className="flex-1">
+            {reminder.onDamage.kind === 'save' ? (
+              <>
+                <strong>{name}</strong> took damage: a{' '}
+                <strong>
+                  DC {reminder.onDamage.dc} {rules[reminder.onDamage.ability].name} save
+                </strong>{' '}
+                ends <strong>{describe(reminder)}</strong>.
+              </>
+            ) : (
+              <>
+                <strong>{name}</strong> took damage, which ends{' '}
+                <strong>{describe(reminder)}</strong>.
+              </>
+            )}
+          </span>
+          <ActionButton tone="heal" onClick={() => onEnd(reminder)}>
+            <Check aria-hidden /> {reminder.onDamage.kind === 'save' ? 'Saved: end it' : 'End it'}
+          </ActionButton>
+          <ActionButton onClick={() => onKeep(reminder)}>
+            <X aria-hidden /> {reminder.onDamage.kind === 'save' ? 'Failed' : 'Keep it'}
+          </ActionButton>
+        </div>
+      ))}
     </div>
   )
 }

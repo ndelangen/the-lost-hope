@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import { CampaignShell } from '#/components/campaign-shell'
 import { DM_MODE_AVAILABLE } from '#/components/dm-mode'
+import { loadEntityIcons } from '#/components/entity-icons'
 import { parseUiPreferences } from '#/lib/ui-preferences'
 
 import '../styles.css'
@@ -14,15 +15,31 @@ const loadUiPreferences = createIsomorphicFn()
   .server(() => parseUiPreferences(getRequestHeader('cookie') ?? '', DM_MODE_AVAILABLE))
   .client(() => parseUiPreferences(document.cookie, DM_MODE_AVAILABLE))
 
+/**
+ * The server draws every entity icon and library picture in its HTML, so it loads the modules the
+ * browser defers until after hydration before rendering.
+ */
+const loadDeferredModules = createIsomorphicFn()
+  .server(async () => {
+    const { loadLibraryImages } = await import('#/components/library/library-image')
+    await Promise.all([loadEntityIcons(), loadLibraryImages()])
+  })
+  .client(() => undefined)
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      // The campaign archive is private: keep every page out of search engines.
+      { name: 'robots', content: 'noindex, nofollow' },
     ],
     links: [{ rel: 'icon', href: '/favicon.ico' }],
   }),
-  loader: () => loadUiPreferences(),
+  loader: async () => {
+    await loadDeferredModules()
+    return loadUiPreferences()
+  },
   component: RootComponent,
   notFoundComponent: NotFoundPage,
 })

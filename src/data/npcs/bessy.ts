@@ -4,12 +4,13 @@ import { create as createNPC } from '#/definitions/npc.ts'
 export default createNPC({
   name: 'Bessy',
   avatar: '/assets/npcs/bessy-portrait.png',
-  location: refs.locations.flying_bazaar_crafting_area,
+  location: refs.locations.bessy_s_nimbus_stall,
   species: 'Minotaur',
   notes: [
     [
       'A minotaur blacksmith and craftsperson capable of making custom weapons, armour, and permanent protective sheaths for dangerous weapons.',
     ],
+    ['She travels to learn her craft and sets up shop wherever she goes.'],
   ],
   stats: {
     size: 'large',
@@ -78,13 +79,21 @@ export default createNPC({
         timing: 'bonus action',
         icon: 'gi/GiBull',
         text: ['After moving at least 10 ft. straight toward a creature, she shoves it.'],
+        effects: [
+          {
+            key: 'prone',
+            name: 'Prone',
+            lands: { on: 'failed-save' },
+            conditions: [refs.rules.prone],
+            lasts: { kind: 'until-removed' },
+          },
+        ],
         save: {
           ability: 'str',
           dc: 'str',
           target: { creatures: 1, range: 5, which: 'she charged' },
           onFail: {
-            conditions: [refs.rules.prone],
-            also: ['It is pushed 10 ft. away before it falls.'],
+            also: ['It is pushed 10 ft. away before it falls', ': ', { effect: 'prone' }, '.'],
           },
         },
       },

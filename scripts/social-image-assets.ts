@@ -14,8 +14,9 @@ export function localSocialImagePath(
     return undefined
   }
 
+  // A registered image's original may not be on disk yet: the deploy fetches it from R2 to render.
   const responsiveSource = responsiveImageSourcePath(root, candidate)
-  if (responsiveSource && existsSync(responsiveSource)) return responsiveSource
+  if (responsiveSource) return responsiveSource
   if (!candidate.startsWith('/')) return undefined
 
   const path = join(root, 'public', candidate.slice(1))

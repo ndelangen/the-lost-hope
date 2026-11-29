@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { HANDOUTS, type HandoutKey } from '#/lib/handouts'
 import { ABILITY_KEYS } from '#/lib/rules'
 
 import { Content, DmContent } from './content'
@@ -112,26 +113,12 @@ export type SceneGroupSave = z.infer<typeof SceneGroupSave>
 const SceneOpponent = z.strictObject({
   creature: z.union([entityRefOf('npc'), entityRefOf('beast')]),
   count: z.number().int().positive().default(1),
+  plan: DmContent.optional().describe(
+    'Who this group goes for and how, shown next to them where the fight is run',
+  ),
 })
 
 export type SceneOpponent = z.infer<typeof SceneOpponent>
-
-/**
- * Where aboard a vessel a fight takes place: a deck, and on it one slice of the hull or one sector
- * of that slice. The slice is counted from the bow, from 1.
- * Without a slice the fight is anywhere on that deck.
- */
-export const FightPlace = z
-  .strictObject({
-    deck: entityRefOf('location').describe('The deck map of the vessel the scene is fought aboard'),
-    slice: z.number().int().positive().optional().describe('Slice of the hull, from 1 at the bow'),
-    side: z.enum(['port', 'starboard']).optional().describe('One side of that slice only'),
-  })
-  .refine((place) => place.side === undefined || place.slice !== undefined, {
-    message: 'A side needs the slice it is a side of',
-  })
-
-export type FightPlace = z.infer<typeof FightPlace>
 
 /**
  * Who joins the fight when a beat is played: the enemies of a room, or help that turns up for the
@@ -146,12 +133,6 @@ export const SceneBeatFight = z
       .default([])
       .describe('Creatures who join on the side of the party'),
     tactics: DmContent.optional().describe('How to play them, shown where the fight is run'),
-    where: z
-      .array(FightPlace)
-      .default([])
-      .describe(
-        'Aboard a vessel under fire: the rooms the fight is in, so it can be run from the ship. Leave empty for a fight that is not tied to a room',
-      ),
   })
   .refine((fight) => fight.opponents.length + fight.allies.length > 0, {
     message: 'A fight needs someone in it',
@@ -172,11 +153,11 @@ export const SceneBeat = z.strictObject({
   lines: z.array(SceneLine).min(1),
   groupSave: SceneGroupSave.optional().describe('A save everyone listed makes during this beat'),
   fight: SceneBeatFight.optional().describe('Who joins the fight when this beat is played'),
-  cleared: z
-    .array(FightPlace)
+  illustrations: z
+    .array(MediaUrl)
     .default([])
     .describe(
-      'Aboard a vessel: the rooms the party has already fought through in this beat. The ship shows them as cleared',
+      "Which of the scene's illustrations to show at this moment, in order; each is also listed in the scene's `illustrations`",
     ),
   outcomes: z.array(SceneOutcome).default([]),
 })
@@ -184,43 +165,58 @@ export const SceneBeat = z.strictObject({
 export type SceneBeat = z.infer<typeof SceneBeat>
 
 export const Scene = deriveSlug(
-  z.strictObject({
-    name: z.string().trim().min(1),
-    location: entityRefOf('location'),
-    alternateLocations: z.array(entityRefOf('location')).default([]),
-    battleMaps: z.array(entityRefOf('location')).default([]),
-    illustrations: z.array(MediaUrl).default([]),
-    setup: DmContent.describe('The situation the scene opens on, in a paragraph or two'),
-    beats: z
-      .array(SceneBeat)
-      .refine(
-        (beats) => {
-          const titles = beats.filter((beat) => beat.fight).map((beat) => beat.title)
-          return new Set(titles).size === titles.length
-        },
-        {
-          message:
-            'Beats that bring a fight need different titles: the encounter tells them apart by title',
-        },
-      )
-      .default([])
-      .describe('The script: the moments of the scene in the order they are played'),
-    npcs: z.array(entityRefOf('npc')).default([]),
-    outcomes: z
-      .array(SceneOutcome)
-      .default([])
-      .describe('Branches that can happen at any moment of the scene'),
-    opponents: z
-      .array(SceneOpponent)
-      .default([])
-      .describe(
-        'The starting roster of the encounter run from this scene. Whoever joins later belongs to the `fight` of a beat',
-      ),
-    combat: SceneCombatNotes.optional(),
-    aboard: entityRefOf('item')
-      .optional()
-      .describe('The vessel the scene is fought aboard. Its room board places the fights'),
-  }),
+  z
+    .strictObject({
+      name: z.string().trim().min(1),
+      location: entityRefOf('location'),
+      alternateLocations: z.array(entityRefOf('location')).default([]),
+      battleMaps: z.array(entityRefOf('location')).default([]),
+      illustrations: z.array(MediaUrl).default([]),
+      handouts: z
+        .array(z.enum(Object.keys(HANDOUTS) as [HandoutKey, ...HandoutKey[]]))
+        .default([])
+        .describe('Handouts the players are given or shown in this scene'),
+      setup: DmContent.describe('The situation the scene opens on, in a paragraph or two'),
+      beats: z
+        .array(SceneBeat)
+        .refine(
+          (beats) => {
+            const titles = beats.filter((beat) => beat.fight).map((beat) => beat.title)
+            return new Set(titles).size === titles.length
+          },
+          {
+            message:
+              'Beats that bring a fight need different titles: the encounter tells them apart by title',
+          },
+        )
+        .default([])
+        .describe('The script: the moments of the scene in the order they are played'),
+      npcs: z.array(entityRefOf('npc')).default([]),
+      outcomes: z
+        .array(SceneOutcome)
+        .default([])
+        .describe('Branches that can happen at any moment of the scene'),
+      opponents: z
+        .array(SceneOpponent)
+        .default([])
+        .describe(
+          'The starting roster of the encounter run from this scene. Whoever joins later belongs to the `fight` of a beat',
+        ),
+      combat: SceneCombatNotes.optional(),
+      aboard: entityRefOf('item').optional().describe('The vessel the scene is fought aboard'),
+    })
+    .superRefine((scene, context) => {
+      scene.beats.forEach((beat, index) => {
+        beat.illustrations.forEach((src, picture) => {
+          if (!scene.illustrations.includes(src))
+            context.addIssue({
+              code: 'custom',
+              path: ['beats', index, 'illustrations', picture],
+              message: "A beat shows only pictures listed in the scene's illustrations",
+            })
+        })
+      })
+    }),
 )
 
 export const create = makeCreate(Scene)

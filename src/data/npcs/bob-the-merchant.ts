@@ -20,6 +20,7 @@ export default createNPC({
     [
       'Other observers have perceived Bob as a normal, exceptionally handsome human man with black hair. His actual nature and the reason for these conflicting appearances remain unknown.',
     ],
+    ['He travels and rarely turns up in the same place twice.'],
   ],
   motivations: [
     [
@@ -126,9 +127,9 @@ export default createNPC({
           dc: 'int',
           target: { creatures: 1, range: 60 },
           onFail: {
-            conditions: [refs.rules.charmed],
             also: [
-              'It lasts 1 minute. If he prefers, it takes 4d6 ',
+              { effect: 'charmed-trinket' },
+              '. If he prefers, it takes 4d6 ',
               refs.rules.force,
               ' damage instead of being ',
               refs.rules.charmed,
@@ -138,6 +139,15 @@ export default createNPC({
         },
         uses: 1,
         recharge: 'Recharge 5–6',
+        effects: [
+          {
+            key: 'charmed-trinket',
+            name: 'Charmed',
+            lands: { on: 'failed-save' },
+            conditions: [refs.rules.charmed],
+            lasts: { kind: 'time', amount: '1', unit: 'minute' },
+          },
+        ],
       },
       {
         key: 'blink',

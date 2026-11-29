@@ -18,18 +18,41 @@ export default createArc({
       refs.locations.shadow_realm,
       ' into the world at a leak, or barrier, near ',
       refs.locations.fajanet,
-      '. Arcane Dust is the substance that comes of it. The same Dust can be burned as fuel or taken as a drug. Who makes it and who receives it is recorded on ',
+      '. It is the only leak, and the only source of Arcane Dust in the world. Arcane Dust is the substance that comes of it. It looks like silver glitter. The same Dust can be burned as fuel or taken as a drug. As fuel it is like gasoline or propane: it is burned. Crystals are the older way of powering large machinery, and are more like batteries and solar cells. Who makes it and who receives it is recorded on ',
       refs.npcs.light_13th_marshal,
       '.',
     ],
     [
-      'As night falls, minds get lost unless someone writes. Thoughts and dreams that are not recorded are taken. At the leak itself the shadow can come in the night and take a mind, and even a body.',
+      'In the morning the shadow condenses into tiny droplets, which solidify into the silvery Dust. It likes to collect on living things with a lot of surface area. Grass is superbly good at collecting it, which is why the grass is an important part of ',
+      refs.locations.fajanet,
+      '.',
+    ],
+    [
+      'The night at ',
+      refs.locations.fajanet,
+      ' is dangerous because the shadow literally comes out and kills people, taking them into the ',
+      refs.locations.shadow_realm,
+      '. Being lost is something else: it comes from taking Arcane Dust.',
     ],
     [
       'As a drug, Arcane Dust is as strong and as addictive as the worst there are. It makes its users lost: they lose memories, then their sense of self, then control.',
     ],
     [
-      'The dwarves and the elves fought the Second Great War, machine against magic, and it ended within living memory. The elves lost. Nothing records a first great war yet.',
+      'People get lost from taking too much Arcane Dust. Every dose disconnects the user a little more from their emotional network field, and every dose makes them forget more of their past life. It starts as relief from social tension, from the stress of keeping up social pretences. Like many drugs it loosens social connections, but this one goes on until they break completely. ',
+      refs.npcs.light_13th_marshal,
+      ' writes those connections back by writing about the users’ lives, thoughts and emotions.',
+    ],
+    [
+      'Crystals do not come from the leak. They are mined, then charged and recharged with magical devices. They cost nobody their memories.',
+    ],
+    [
+      'Arcane Dust spoils fast. As a drug it is good for a day or two, and as fuel for a week or two. Everyone who runs on it needs a steady supply. Spoiled Dust stops glittering after a while, and later it disappears completely, so no old Dust lies around anywhere.',
+    ],
+    [
+      'The dwarves and the elves fought the Second Great War, machine against magic, and it ended within living memory. The elves lost. It is the same war as the war of the marshals against the elves: the marshals ordered it, and the dwarves built the machines and marched. Nothing records a first great war yet.',
+    ],
+    [
+      'The dwarven war machines ran on Arcane Dust, and the Dust they carried disappeared long ago. A war machine left on a battlefield does nothing unless someone fits it with a crystal or feeds it fresh Dust, and even then it is unlikely to work to any degree: like a car abandoned outside for twenty years, it may not start, may run badly, or may have lost some functions completely, and these machines were also damaged in a warzone.',
     ],
     [
       'Working ideas, not settled: the fuel is part of why the machines won that war. Still open: what ',

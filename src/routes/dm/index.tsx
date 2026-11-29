@@ -31,10 +31,7 @@ import { tokenRows } from '#/lib/pc-tokens'
 
 export const Route = createFileRoute('/dm/')({
   head: () => ({
-    meta: [
-      { title: 'DM dashboard | The Lost Hope' },
-      { name: 'robots', content: 'noindex, nofollow' },
-    ],
+    meta: [{ title: 'DM dashboard | The Lost Hope' }],
   }),
   component: DmDashboard,
 })

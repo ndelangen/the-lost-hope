@@ -36,10 +36,19 @@ export default createNPC({
       ' closed so it stops taking people, and then, finally, rest, and to enjoy the world again.',
     ],
     [
+      'He also wants to break the world out of its stagnation. Since the Second Great War the world has been stuck: the twelve marshals hold it, and everything runs on Arcane Dust, so nobody needs to invent anything new. Freed from the twelve and from the Dust, the world can enter a new era of innovation.',
+    ],
+    [
+      'He does not know what that future will look like, and he does not want to decide it. He only believes variation will help: held still under one rule for so long, a released world will scatter outward and diversify. (The DM’s touchstone is the end of the God Emperor’s rule in Dune.)',
+    ],
+    [
       'He cannot tell adventurers to stay away from the fuel and the drug, because the warning would raise suspicion. He accepts that some of them will be lost too.',
     ],
   ],
   background: [
+    [
+      'Only he can establish portals: the links between guildhall booths, and the portals that drop Arcane Dust to the marshals.',
+    ],
     [
       'Writing is remembering. He records every use of shadow fuel and Arcane Dust. If he remembers, the users remember, and what he has written down is not lost. That is the paperwork, and it is why he never sleeps.',
     ],
@@ -83,6 +92,13 @@ export default createNPC({
       'He made ',
       refs.npcs.the_father,
       '. One of his earlier attempts taught a recruit his secret, and the recruit turned it into a weapon.',
+    ],
+    [
+      'When the party asked him about the tentacles and the compelling voices of their first night in ',
+      refs.locations.fajanet,
+      ' (',
+      refs.events.n2_e025,
+      '), he said he had no idea what they meant. That was a lie.',
     ],
     ['Still open: why the twelve cannot simply kill him.'],
   ],
@@ -145,6 +161,7 @@ export default createNPC({
           refs.rules.disadvantage,
           ' on saves against his abilities.',
         ],
+        effects: [],
       },
       {
         key: 'legendary-resistance',
@@ -200,13 +217,22 @@ export default createNPC({
           target: { area: { shape: refs.rules.emanation, size: 30 }, chosen: true },
           onFail: {
             damage: [{ dice: '6d8', type: refs.rules.radiant }],
-            conditions: [refs.rules.blinded],
-            also: ['The blindness lasts until the end of its next turn.'],
+
+            also: [{ effect: 'blinded-by-light' }],
           },
           onSuccess: 'half',
         },
         uses: 1,
         recharge: 'Recharge 5–6',
+        effects: [
+          {
+            key: 'blinded-by-light',
+            name: 'Blindness',
+            lands: { on: 'failed-save' },
+            conditions: [refs.rules.blinded],
+            lasts: { kind: 'turn', boundary: 'end', whose: 'target' },
+          },
+        ],
       },
       {
         key: 'grant-a-favour',

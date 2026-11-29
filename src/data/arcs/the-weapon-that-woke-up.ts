@@ -4,18 +4,37 @@ import { create as createArc } from '#/definitions/arc.ts'
 export default createArc({
   name: 'The weapon that woke up',
   icon: 'gi/GiMechaHead',
-  direction: [
-    [
-      'Can a machine built to destroy the elves make amends, and what does ',
-      refs.pcs.auren,
-      ' do when he finds the master who built him?',
-    ],
-  ],
+  direction: [['Can a machine built to obey rid the world of its masters?']],
   notes: [
+    [
+      'Not a revenge arc: his own master, ',
+      refs.npcs.magister_orrin_valdrek,
+      ', is already dead. There are other masters: ',
+      refs.npcs.the_11th_marshal,
+      ', whose people call it master, and the twelve marshals who hold the world still. It runs alongside what ',
+      refs.npcs.light_13th_marshal,
+      ' wants.',
+    ],
     [
       'His backstory lives on ',
       refs.pcs.auren,
       '. The war he fought in is the Second Great War between the dwarves and the elves.',
+    ],
+    [
+      refs.pcs.auren,
+      ' cannot consume Arcane Dust, so his own memories are safe. The danger is his perfect memory: he could store an endless amount of other people’s memories and work out what to change in them even better than ',
+      refs.pcs.jim,
+      '. That would make ',
+      refs.pcs.jim,
+      ' replaceable to ',
+      refs.npcs.the_father,
+      ', who would then have him killed. ',
+      refs.npcs.light_13th_marshal,
+      ' is giving ',
+      refs.pcs.jim,
+      ' another chance at escape, and at a life after ',
+      refs.npcs.the_father,
+      ' is defeated, which is why the perfect memory has to go.',
     ],
     [
       'Working idea from brainstorming, not settled: his master and ',
@@ -105,11 +124,24 @@ export default createArc({
       hook: [
         [
           refs.npcs.light_13th_marshal,
-          ' does not know what ',
+          ' knows what ',
           refs.pcs.auren,
-          ' is, and means to find out before dark.',
+          ' once was. He does not know what he is now, and means to find out before dark.',
+        ],
+        [
+          'An avenger, a liberator, an adventurer, or a man again? ',
+          refs.npcs.light_13th_marshal,
+          ' asks, and offers ',
+          refs.pcs.auren,
+          ' a way to reclaim his humanity.',
+        ],
+        [
+          'Becoming more human again is an arc to offer the player, who may refuse it. Refusing brings conflict with ',
+          refs.npcs.light_13th_marshal,
+          '. The first thing that has to go is the perfect memory.',
         ],
       ],
+      npcs: [refs.npcs.magister_orrin_valdrek],
       scene: refs.scenes.light_walks_auren_through_fajanet,
     },
   ],

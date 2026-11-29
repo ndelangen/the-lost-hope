@@ -4,6 +4,7 @@ import { create as createItem } from '#/definitions/item.ts'
 export default createItem({
   name: 'Mimic Cloak',
   icon: 'gi/GiCape',
+  category: 'Wondrous Item',
   currentOwner: refs.pcs.swift_starblade,
   carriedBy: refs.pcs.swift_starblade,
   craftedBy: null,
@@ -20,7 +21,7 @@ export default createItem({
       refs.rules.restrained,
       '. After each ',
       refs.rules.long_rest,
-      ', its wearer must feed it or gain one level of exhaustion.',
+      ', its wearer must feed it raw meat or gain one level of exhaustion.',
     ],
   ],
 })

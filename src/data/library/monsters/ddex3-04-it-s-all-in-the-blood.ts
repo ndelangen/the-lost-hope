@@ -1,0 +1,262 @@
+import { refs } from '#/data/generated/library-refs.ts'
+import { refs as campaignRefs } from '#/data/generated/refs.ts'
+import { createPublicationMonsters } from '#/definitions/library.ts'
+
+const { rules } = campaignRefs
+
+export default createPublicationMonsters({
+  publication: refs.publications.ddex3_04_it_s_all_in_the_blood,
+  monsters: {
+    fire_giant_whelp: {
+      name: 'Fire Giant Whelp',
+      alignment: 'neutral',
+      languages: ['Giant', 'Undercommon'],
+      stats: {
+        size: 'huge',
+        type: 'giant',
+        cr: '7',
+        ac: 17,
+        armor: 'splint',
+        hitDice: '11d12',
+        speed: { walk: 40 },
+        scores: { str: 23, dex: 9, con: 20, int: 10, wis: 12, cha: 9 },
+        saves: { con: 'proficient', wis: 'proficient' },
+        skills: { athletics: 'expert', perception: 'proficient' },
+        senses: { darkvision: 60 },
+        damageImmunities: [rules.fire],
+        abilities: [
+          {
+            key: 'multiattack',
+            name: 'Multiattack',
+            timing: 'action',
+            icon: 'gi/GiPaw',
+            text: ['The giant makes two longsword attacks.'],
+          },
+          {
+            key: 'longsword',
+            name: 'Longsword',
+            timing: 'action',
+            icon: 'gi/GiBroadsword',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 15,
+              twoHanded: [{ dice: '3d10', type: rules.slashing, addModifier: true }],
+              damage: [{ dice: '3d8', type: rules.slashing, addModifier: true }],
+            },
+          },
+          {
+            key: 'rock',
+            name: 'Rock',
+            timing: 'action',
+            icon: 'gi/GiSlingshot',
+            intent: 'damage',
+            attack: {
+              kind: 'ranged',
+              ability: 'str',
+              range: [60, 240],
+              damage: [{ dice: '4d10', type: rules.bludgeoning, addModifier: true }],
+            },
+            text: [
+              'If the target is a creature, it must succeed on a ',
+              { dc: 'str' },
+              ' Strength saving throw or be ',
+              { effect: 'knocked-prone' },
+              '.',
+            ],
+            effects: [
+              {
+                key: 'knocked-prone',
+                name: 'Knocked prone',
+                lands: { on: 'save', save: 'str', dc: 'str' },
+                conditions: [rules.prone],
+                lasts: { kind: 'until-removed' },
+              },
+            ],
+          },
+        ],
+      },
+    },
+    nalfeshnee: {
+      name: 'Nalfeshnee',
+      tags: ['demon'],
+      alignment: 'chaotic evil',
+      languages: ['Abyssal', 'telepathy 120 ft.'],
+      stats: {
+        size: 'large',
+        type: 'fiend',
+        cr: '13',
+        ac: 18,
+        armor: 'natural armor',
+        hitDice: '16d10',
+        speed: { walk: 20, fly: 30 },
+        scores: { str: 21, dex: 10, con: 22, int: 19, wis: 12, cha: 15 },
+        saves: { con: 'proficient', int: 'proficient', wis: 'proficient', cha: 'proficient' },
+        senses: { truesight: 120 },
+        damageResistances: [rules.cold, rules.fire, rules.lightning],
+        damageImmunities: [rules.poison],
+        conditionImmunities: [rules.poisoned],
+        nonmagicalResistances: [rules.bludgeoning, rules.piercing, rules.slashing],
+        abilities: [
+          {
+            key: 'magic-resistance',
+            name: 'Magic Resistance',
+            timing: 'trait',
+            icon: 'gi/GiPaw',
+            text: [
+              'The nalfeshnee has advantage on saving throws against spells and other magical effects.',
+            ],
+          },
+          {
+            key: 'multiattack',
+            name: 'Multiattack',
+            timing: 'action',
+            icon: 'gi/GiPaw',
+            text: [
+              'The nalfeshnee uses ',
+              { ability: 'horror-nimbus' },
+              ' if it can. It then makes three attacks: one with its bite and two with its claws.',
+            ],
+          },
+          {
+            key: 'bite',
+            name: 'Bite',
+            timing: 'action',
+            icon: 'gi/GiFangs',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 5,
+              damage: [{ dice: '5d10', type: rules.piercing, addModifier: true }],
+            },
+          },
+          {
+            key: 'claw',
+            name: 'Claw',
+            timing: 'action',
+            icon: 'gi/GiClaws',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 10,
+              damage: [{ dice: '3d6', type: rules.slashing, addModifier: true }],
+            },
+          },
+          {
+            key: 'horror-nimbus',
+            name: 'Horror Nimbus',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: [
+              'The nalfeshnee magically emits scintillating, multicolored light. Each creature within 15 feet of the nalfeshnee that can see the light must succeed on a ',
+              { dc: 'cha', save: 'wis' },
+              ' Wisdom saving throw or be ',
+              { effect: 'frightened' },
+              '.',
+            ],
+            effects: [
+              {
+                key: 'frightened',
+                name: 'Frightened by the nimbus',
+                lands: { on: 'save', save: 'wis', dc: 'cha' },
+                conditions: [rules.frightened],
+                text: [
+                  'If a creature’s saving throw is successful or the effect ends for it, the creature is immune to the nalfeshnee’s Horror Nimbus for the next 24 hours.',
+                ],
+                lasts: { kind: 'time', amount: '1', unit: 'minute' },
+                ends: { repeatSave: ['end-of-turn'] },
+              },
+            ],
+            uses: 1,
+            recharge: 'Recharge 5–6',
+          },
+          {
+            key: 'teleport',
+            name: 'Teleport',
+            timing: 'action',
+            icon: 'gi/GiTeleport',
+            text: [
+              'The nalfeshnee magically teleports, along with any equipment it is wearing or carrying, up to 120 feet to an unoccupied space it can see. It’s All in the Blood DM Appendix: NPC This section is provided to the Dungeon Master to help keep track of the various NPCs present in the adventure.',
+            ],
+          },
+          {
+            key: 'solom-ned-razak-sole-um-ned-rizz-ack',
+            name: "Solom Ned'razak (SOLE-um NED-rizz-ack)",
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: ['Male drow archwizard and the deposed ruler of Szith Morcane.'],
+          },
+          {
+            key: 'xaven-tanor-this-zay-vin-tuh-nore-this',
+            name: "Xaven Tanor'this (ZAY-vin tuh-NORE-this)",
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: [
+              'Male drow alchemist. Captured resident of Szith Morcane and possessive of knowledge that would purge the demonic taint from the fire giants of Maerimydra.',
+            ],
+          },
+          {
+            key: 'murssvayas-dhuurniv-mer-svey-yas-durr-neef',
+            name: 'Murssvayas Dhuurniv (mer-SVEY-yas DURR-neef)',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: ['Male drow wizard. Very practical and cautious about surface dwellers.'],
+          },
+          {
+            key: 'nymarrath-nye-marr-ath',
+            name: 'Nymarrath (nye-MARR-ath)',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: ['Male elf druid.'],
+          },
+          {
+            key: 'keeper-of-the-silver-cove-cave',
+            name: 'Keeper of the Silver Cove Cave',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: [
+              'Companion to a particularly annoying squirrel. Maram il Vass (MAY-rim ill VAHS).',
+            ],
+          },
+          {
+            key: 'powerful-yugoloth-from-gehenna',
+            name: 'Powerful Yugoloth from Gehenna',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: ['Collector and purveyor of secrets, curiousities, and other exotic things.'],
+          },
+          {
+            key: 'resides-in-den-of-the-whispered-word',
+            name: 'Resides in Den of the Whispered Word',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+          },
+          {
+            key: 'pipyap-pip-yap',
+            name: 'Pipyap (PIP-YAP)',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+          },
+          {
+            key: 'imp',
+            name: 'Imp',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+          },
+          {
+            key: 'devil',
+            name: 'Devil',
+            timing: 'action',
+            icon: 'gi/GiMagicSwirl',
+            text: [
+              "Former familiar to a Red Wizard. Whatever you want to call him, he's now a Faerûn-trotting explorer with a penchant for overeating.",
+            ],
+          },
+        ],
+      },
+    },
+  },
+})
