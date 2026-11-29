@@ -11,10 +11,10 @@ OUT = os.path.join(ROOT, 'src', 'lib', 'sims', 'ride-the-lightning.json')
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
 
 ROUTES = [
-    {'key': 'starboard', 'label': 'Starboard side', 'detail': 'Batteries, then Korrag, then the Helm.', 'opt': {'ROUTE': 'starboard'}},
-    {'key': 'barracks', 'label': 'Through the Barracks', 'detail': 'Batteries, Barracks, Korrag, Helm. The tied-up soldiers stay tied up.', 'opt': {'ROUTE': 'barracks', 'FREE': '0'}},
+    {'key': 'starboard', 'label': 'Starboard side', 'detail': 'Batteries, then Collins, then the Helm.', 'opt': {'ROUTE': 'starboard'}},
+    {'key': 'barracks', 'label': 'Through the Barracks', 'detail': 'Batteries, Barracks, Collins, Helm. The tied-up soldiers stay tied up.', 'opt': {'ROUTE': 'barracks', 'FREE': '0'}},
     {'key': 'barracks-freed', 'label': 'Barracks, soldiers freed', 'detail': 'As through the Barracks, but they pour a potion into each of the 4 soldiers, who then fight with them to the end.', 'opt': {'ROUTE': 'barracks', 'FREE': '4'}},
-    {'key': 'lower', 'label': 'The lower deck', 'detail': 'The lower deck (4 Snatchers) instead of the batteries, then Korrag, then the Helm.', 'opt': {'ROUTE': 'lower'}},
+    {'key': 'lower', 'label': 'The lower deck', 'detail': 'The lower deck (4 Snatchers) instead of the batteries, then Collins, then the Helm.', 'opt': {'ROUTE': 'lower'}},
 ]
 CRYSTAL = [
     {'key': 'never', 'label': 'Never found', 'detail': 'They never rest in the crystal room.'},
@@ -35,7 +35,7 @@ PARTY = [
 ]
 MISTAKES = ['0', '0.1', '0.2']
 ROOM_LABEL = {'Batteries': 'The batteries', 'Barracks': 'The Barracks', 'Lower deck': 'The lower deck',
-              'Korrag': 'Korrag, just before the bridge', 'Helm': 'The Helm'}
+              'Collins': 'Sergeant Collins, just before the bridge', 'Helm': 'The Helm'}
 PCS = {'devan', 'auren', 'cassian-veyl', 'swift-starblade'}
 
 

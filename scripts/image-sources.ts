@@ -538,10 +538,10 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/pcs/fix-portrait.png',
   },
   {
-    id: 'npcs-korrag-stonevow-portrait',
+    id: 'npcs-sergeant-collins-portrait',
     role: 'avatar',
-    logicalSource: '/assets/npcs/korrag-stonevow-portrait.png',
-    repositoryPath: 'assets/images/content/npcs/korrag-stonevow-portrait.png',
+    logicalSource: '/assets/npcs/sergeant-collins-portrait.png',
+    repositoryPath: 'assets/images/content/npcs/sergeant-collins-portrait.png',
   },
   {
     id: 'npcs-ilsa-corrow-portrait',

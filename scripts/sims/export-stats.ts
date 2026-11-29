@@ -17,7 +17,7 @@ import {
 } from '#/lib/stat-block'
 
 const COMBATANTS: (EntityRef<'npc'> | EntityRef<'pc'>)[] = [
-  refs.npcs.korrag_stonevow,
+  refs.npcs.sergeant_collins,
   refs.npcs.durgan_ashfang,
   refs.npcs.hand_breaker,
   refs.npcs.hand_spellbinder,

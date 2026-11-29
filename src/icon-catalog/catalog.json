@@ -155884,7 +155884,7 @@
         "src/data/library/monsters/player-s-handbook-2024.ts",
         "src/data/npcs/captain-garran.ts",
         "src/data/npcs/durgan-ashfang.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/misha.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/npcs/tempest-soldier.ts",
@@ -168138,7 +168138,7 @@
       "usedIn": [
         "src/data/npcs/durgan-ashfang.ts",
         "src/data/npcs/hand-spellbinder.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -168339,7 +168339,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/knight-banner.html",
       "usedIn": [
         "src/data/npcs/captain-garran.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/pcs/jim.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -200181,7 +200181,7 @@
         "src/data/npcs/hex.ts",
         "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/knukkles.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/lord-malachar.ts",
         "src/data/npcs/misha.ts",
@@ -213333,7 +213333,7 @@
         "src/data/locations/serpent-eclipse-shadow-arena.ts",
         "src/data/npcs/durgan-ashfang.ts",
         "src/data/npcs/hand-spellbinder.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/lib/ability-icons.tsx",
@@ -221259,7 +221259,7 @@
         "src/data/creatures/pirate-captain.ts",
         "src/data/npcs/barbara.ts",
         "src/data/npcs/dust-lost-sailor.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/lord-malachar.ts",
         "src/data/npcs/ryan.ts",
         "src/data/npcs/the-mountain.ts",
@@ -223784,7 +223784,7 @@
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "usedIn": [
         "src/components/library/library-ability-card.tsx",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -249801,7 +249801,7 @@
         "src/data/npcs/bessy.ts",
         "src/data/npcs/borris.ts",
         "src/data/npcs/durgan-ashfang.ts",
-        "src/data/npcs/korrag-stonevow.ts",
+        "src/data/npcs/sergeant-collins.ts",
         "src/data/pcs/devan.ts",
         "src/data/rules/damage-types.ts",
         "src/lib/ability-icons.tsx",

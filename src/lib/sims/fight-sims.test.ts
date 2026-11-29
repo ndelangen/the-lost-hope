@@ -94,9 +94,11 @@ describe('Ride the Lightning fight sims', () => {
   })
 
   it('orders losses worst room first and formats shares', () => {
-    const scenario = { lostAt: { 'The Helm': 0.1, 'Korrag, just before the bridge': 0.3 } }
+    const scenario = {
+      lostAt: { 'The Helm': 0.1, 'Sergeant Collins, just before the bridge': 0.3 },
+    }
     expect(lossRooms(scenario).map((l) => l.room)).toEqual([
-      'Korrag, just before the bridge',
+      'Sergeant Collins, just before the bridge',
       'The Helm',
     ])
     expect(percent(0.004)).toBe('<1%')

@@ -12,7 +12,7 @@ export default createScene({
   npcs: [
     refs.npcs.ilsa_corrow,
     refs.npcs.silas_wren,
-    refs.npcs.korrag_stonevow,
+    refs.npcs.sergeant_collins,
     refs.npcs.durgan_ashfang,
     refs.npcs.hand_breaker,
     refs.npcs.hand_spellbinder,
@@ -69,7 +69,7 @@ export default createScene({
               ', ',
               refs.npcs.silas_wren,
               ' and ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               '), so you only track a few turns.',
             ],
             [
@@ -91,7 +91,7 @@ export default createScene({
               'The curve is deliberate. The bow is the easy slaughter: let the players enjoy it, and describe every kill big. After that every room hits hard: the ',
               refs.npcs.hand_breaker,
               's and ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' are there to drop ',
               refs.pcs.devan,
               ' at least once before the bridge, so that he and the party arrive there worn down.',
@@ -288,7 +288,7 @@ export default createScene({
             ],
             [
               'What they know: the way to the bridge, ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               '’s habits, and that ',
               refs.npcs.silas_wren,
               ' keeps a window at the bridge as his way out.',
@@ -310,11 +310,11 @@ export default createScene({
       ],
     },
     {
-      title: 'Korrag, just before the bridge',
+      title: 'Sergeant Collins, just before the bridge',
       fight: {
         opponents: [
           {
-            creature: refs.npcs.korrag_stonevow,
+            creature: refs.npcs.sergeant_collins,
             count: 1,
             plan: [
               [
@@ -372,7 +372,7 @@ export default createScene({
         {
           do: [
             [
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' is not tied to a room. He meets the party wherever they are, just before they enter the bridge. For example, he comes down the stairs as they want to go up.',
             ],
           ],
@@ -381,12 +381,16 @@ export default createScene({
         {
           say: [
             [
-              'The orc coming down the stairs is Korrag, your old commander, the one who taught you to fight. Behind him walks Durgan, your best mate in the old squad. Durgan’s eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger. Korrag’s do not. He knows you.',
+              'The orc coming down the stairs is ',
+              refs.npcs.sergeant_collins,
+              ', your old commander, the one who taught you to fight. Behind him walks ',
+              refs.npcs.durgan_ashfang,
+              ', your best mate in the old squad. Durgan’s eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger. The sergeant’s do not. He knows you.',
             ],
           ],
         },
         {
-          speaker: refs.npcs.korrag_stonevow,
+          speaker: refs.npcs.sergeant_collins,
           say: [['Coward. Come meet my hammer, so I may put you out of your disgraceful misery.']],
         },
         {
@@ -400,7 +404,7 @@ export default createScene({
           do: [
             [
               'If they talk: ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' is sober and can talk. He blames ',
               refs.pcs.devan,
               ' for the squad dying in ',
@@ -416,7 +420,7 @@ export default createScene({
           ],
         },
         {
-          speaker: refs.npcs.korrag_stonevow,
+          speaker: refs.npcs.sergeant_collins,
           say: [['You fled like a coward, took a ship and sailed as your friends died.']],
         },
         {
@@ -436,7 +440,7 @@ export default createScene({
               'Catching him out: the way through is for ',
               refs.pcs.devan,
               ' to spot the twist in the memory and point it out, by asking questions or by putting the real story against his. Answer the questions as ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' and let him trip over the gaps. If they catch an inconsistency and point it out, he is confused: see the outcomes.',
             ],
           ],
@@ -452,7 +456,7 @@ export default createScene({
             ],
             [
               'The strongest gap: ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' himself approved ',
               refs.pcs.devan,
               ' leaving the squad, as his commanding officer, in ',
@@ -501,19 +505,19 @@ export default createScene({
             [
               refs.pcs.devan,
               ' catches ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' on an inconsistency in his memory.',
             ],
           ],
           response: [
             [
               'The two memories collide. ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' hesitates, grabs his head, then breaks into a rage he cannot aim. He reels for the first round and does not act in it.',
             ],
             [
               'The reward: the whole party goes first in this fight, in the order they choose, and has a round to deal with the others before ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' comes for them.',
             ],
           ],
@@ -524,7 +528,7 @@ export default createScene({
           response: [
             [
               'His certainty slips for a moment: ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' takes a −1 on his initiative.',
             ],
           ],
@@ -701,9 +705,9 @@ export default createScene({
               '. This answers who summoned the monsters, and gives ',
               refs.pcs.devan,
               ' an enemy: ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               '’s squad died defending the city. If ',
-              refs.npcs.korrag_stonevow,
+              refs.npcs.sergeant_collins,
               ' hears it, it is a crack in the memory that blames ',
               refs.pcs.devan,
               '. It also breaks the splinter-cell story ',

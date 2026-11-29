@@ -37,7 +37,7 @@ Build one only when the party pushes on it.
 - **What Bob is.** His rule of balance is known, and the fiction already punishes asking.
 - **How the Fiddler knows the party.** What he wants is a separate, real question.
 - **Who Giggles was.**
-- **Who rewrote Korrag's memory of Devan** (see Session 18 below).
+- **Who rewrote Collins's memory of Devan** (see Session 18 below).
 - **Why the twelve cannot kill Light.**
 - **What the Voice Behind the Veil is.** Cassian's patron stays his own. The working idea that it
   may be the shadow is noted on the Cassian's past arc and is not canon.
@@ -472,8 +472,8 @@ Build one only when the party pushes on it.
 
 ## Session 18, The Pulse and the Boarding
 
-- **Who rewrote Korrag's memory of Devan?**
-  - _Context:_ [Korrag Stonevow](/npcs/detail/korrag-stonevow) remembers Devan fleeing Fairhaven on a ship while the squad died: a near-truth edit made after The Father revived him. Jim was The Father's ghostwriter, but he only reached the flying fortress on day 24, too late to have written it.
+- **Who rewrote Collins's memory of Devan?**
+  - _Context:_ [Sergeant Collins](/npcs/detail/sergeant-collins) remembers Devan fleeing Fairhaven on a ship while the squad died: a near-truth edit made after The Father revived him. Jim was The Father's ghostwriter, but he only reached the flying fortress on day 24, too late to have written it.
   - _Why asking:_ The DM is leaving it open on purpose. Do not name an author in the data until it is settled.
   - _Session:_ 18 (prep for Ride the Lightning)
 

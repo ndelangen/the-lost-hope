@@ -47,7 +47,6 @@ import hollin_slowbough from './hollin-slowbough.ts'
 import ilsa_corrow from './ilsa-corrow.ts'
 import jake_kinner from './jake-kinner.ts'
 import knukkles from './knukkles.ts'
-import korrag_stonevow from './korrag-stonevow.ts'
 import light_13th_marshal from './light-13th-marshal.ts'
 import lord_malachar from './lord-malachar.ts'
 import madame_esmeralda from './madame-esmeralda.ts'
@@ -74,6 +73,7 @@ import samantha from './samantha.ts'
 import sarogarth from './sarogarth.ts'
 import selene_tempest from './selene-tempest.ts'
 import sergeant_bruna_kell from './sergeant-bruna-kell.ts'
+import sergeant_collins from './sergeant-collins.ts'
 import sering_ravenwood from './sering-ravenwood.ts'
 import shipyard_ent from './shipyard-ent.ts'
 import silas_wren from './silas-wren.ts'
@@ -105,6 +105,7 @@ export default {
   maren_of_fairhaven,
   old_pell,
   sergeant_bruna_kell,
+  sergeant_collins,
   shipyard_ent,
   hollin_slowbough,
   silas_wren,
@@ -115,7 +116,6 @@ export default {
   charles_tempest,
   cloaked_snatcher,
   ilsa_corrow,
-  korrag_stonevow,
   hagel_boos,
   flyn_etchersen,
   jake_kinner,

@@ -12,7 +12,7 @@ that scripts/sims/export-stats.ts derives from src/data. Tactics follow the scen
 ROUTE=starboard|barracks|lower, FREE=0..4 soldiers woken in the Barracks (they follow the party),
 CRYSTAL=never|early|late|every, FOCUS=scene|devan|soft|spread (who the enemies hit),
 BAIL=early|normal|late|never (when Silas leaves), MISTAKE=0.1 (chance a player misplays a choice),
-CRATE=0 (extra potions each before the Helm), SHORT=0|1 (a short rest before Korrag)."""
+CRATE=0 (extra potions each before the Helm), SHORT=0|1 (a short rest before Collins)."""
 import json, os, random, re, statistics, sys
 from collections import Counter
 
@@ -168,7 +168,7 @@ class Fight:
         # Durgan: Shield the Squad
         if a.side != 'foe' and t.side == 'foe' and t.name != 'Durgan':
             dg = s.get('Durgan')
-            if dg and dg.up and dg.react and not dg.cond & {'held', 'prone'} and t.name in ('Korrag', 'Spellbinder') and not dis:
+            if dg and dg.up and dg.react and not dg.cond & {'held', 'prone'} and t.name in ('Collins', 'Spellbinder') and not dis:
                 dg.react = False; dis = True; note += ' (Durgan shields his squadmate: disadvantage)'
         if a.side == 'foe' and t.res.get('luck', 0) > 0 and t.hp <= t.maxhp * 0.6 and not dis:
             t.res['luck'] -= 1; dis = True; note += f' ({t.name} spends a Luck Point)'
@@ -268,9 +268,9 @@ def foes_near(f, prefer):
     return min(vis, key=lambda x: x.hp) if vis else None
 
 
-MELEE_SLUGS = {'hand-breaker', 'korrag-stonevow', 'durgan-ashfang', 'cloaked-snatcher', 'dust-lost-sailor', 'tempest-soldier', 'devan', 'auren', 'swift-starblade'}
-MELEE_ORDER = ('Spellbinder', 'Breaker', 'Korrag', 'Durgan', 'Silas', 'Ilsa', 'Snatcher', 'Sailor')
-RANGED_ORDER = ('Spellbinder', 'Ilsa', 'Silas', 'Breaker', 'Korrag', 'Durgan', 'Snatcher', 'Sailor')
+MELEE_SLUGS = {'hand-breaker', 'sergeant-collins', 'durgan-ashfang', 'cloaked-snatcher', 'dust-lost-sailor', 'tempest-soldier', 'devan', 'auren', 'swift-starblade'}
+MELEE_ORDER = ('Spellbinder', 'Breaker', 'Collins', 'Durgan', 'Silas', 'Ilsa', 'Snatcher', 'Sailor')
+RANGED_ORDER = ('Spellbinder', 'Ilsa', 'Silas', 'Breaker', 'Collins', 'Durgan', 'Snatcher', 'Sailor')
 
 
 def pc_turn(f, p):
@@ -323,7 +323,7 @@ def pc_turn(f, p):
             t = pick(MELEE_ORDER)
             if not t: break
             r = f.attack(p, t, b, dmg, note=' (Steve, Mace of Returning)')
-            big = t.slug in ('hand-breaker', 'korrag-stonevow', 'durgan-ashfang', 'silas-wren', 'ilsa-corrow', 'hand-spellbinder')
+            big = t.slug in ('hand-breaker', 'sergeant-collins', 'durgan-ashfang', 'silas-wren', 'ilsa-corrow', 'hand-spellbinder')
             if r and big and not bonus_used and t.up:
                 crit = r >= 1000; sd = 0; lvl = 0
                 if p.res['freesmite']: p.res['freesmite'] = 0; lvl = 1
@@ -350,7 +350,7 @@ def pc_turn(f, p):
             p.res['field'] -= 1; p.temp = 3; bonus_used = True; say('    Auren raises his Defensive Field: 3 temporary HP')
         if p.hp <= p.maxhp * 0.35 and p.res.get('slot1', 0) > 1:
             p.res['slot1'] -= 1; f.heal(p, roll('2d8+3'), 'casts Cure Wounds on himself (action)'); return
-        big = [x for x in foes if x.slug in ('hand-breaker', 'korrag-stonevow', 'durgan-ashfang', 'cloaked-snatcher')]
+        big = [x for x in foes if x.slug in ('hand-breaker', 'sergeant-collins', 'durgan-ashfang', 'cloaked-snatcher')]
         if p.res.get('entangle') and len(big) >= 2 and f.rnd <= 2 and not p.conc:
             p.res['entangle'] = 0; p.conc = 'Entangle'; tg = big[:3]
             say('    Auren invokes his rune: Entangle on ' + ', '.join(x.name for x in tg) + f' (Str DC {sdc("auren", "entangle")})')
@@ -365,7 +365,7 @@ def pc_turn(f, p):
             for x in tg:
                 ok = f.save(x, 'con', sdc('auren', 'thunderwave')); f.damage(x, dmg // 2 if ok else dmg, what='Thunderwave', saved=ok); say(f'      {x.tag()}')
             return
-        t = pick(('Korrag', 'Breaker', 'Durgan', 'Silas', 'Ilsa', 'Spellbinder', 'Snatcher', 'Sailor'))
+        t = pick(('Collins', 'Breaker', 'Durgan', 'Silas', 'Ilsa', 'Spellbinder', 'Snatcher', 'Sailor'))
         if t:
             b, dmg = atk('auren', 'thunder-gauntlets')
             f.attack(p, t, b, dmg + '+1d8', note=' (Booming Blade through the Thunder Gauntlets)')
@@ -379,7 +379,7 @@ def pc_turn(f, p):
             f.attack(p, t, b, dmg, melee=False, note=' (Eldritch Blast)')
         return
     if p.name == 'Swift':
-        t = pick(('Spellbinder', 'Ilsa', 'Silas', 'Breaker', 'Korrag', 'Durgan', 'Snatcher', 'Sailor'))
+        t = pick(('Spellbinder', 'Ilsa', 'Silas', 'Breaker', 'Collins', 'Durgan', 'Snatcher', 'Sailor'))
         if not t: return
         ally = any(c.up and c.name in ('Devan', 'Auren') and not c.cond & {'held'} for c in f.pcs) or bool(f.live('pc')[4:])
         adv = p.res.get('vex') == t.name or (not bonus_used)  # Vex, or Steady Aim when he already stands next to it
@@ -394,7 +394,7 @@ OA = {}
 
 
 def setup_oa():
-    for slug, key in (('hand-breaker', 'chain-flail'), ('korrag-stonevow', 'warhammer'), ('durgan-ashfang', 'warhammer'),
+    for slug, key in (('hand-breaker', 'chain-flail'), ('sergeant-collins', 'warhammer'), ('durgan-ashfang', 'warhammer'),
                       ('cloaked-snatcher', 'sap'), ('dust-lost-sailor', 'boarding-axe'), ('silas-wren', 'hooked-blade'),
                       ('tempest-soldier', 'spear')):
         OA[slug] = atk(slug, key)
@@ -500,25 +500,25 @@ def foe_turn(f, e):
         for _ in range(2 if e.res.pop('surge', 0) else 1):
             if t and t.up: f.attack(e, t, b, d, note=' (spear)')
         return
-    if e.slug == 'korrag-stonevow':
+    if e.slug == 'sergeant-collins':
         if e.res['presence'] and f.rnd == 1:
-            e.res['presence'] = 0; dc = sdc('korrag-stonevow', 'conquering-presence')
-            say(f'    Korrag roars: Conquering Presence (Wis DC {dc}, 30 ft)')
+            e.res['presence'] = 0; dc = sdc('sergeant-collins', 'conquering-presence')
+            say(f'    Collins roars: Conquering Presence (Wis DC {dc}, 30 ft)')
             for c in pcs:
                 if not f.save(c, 'wis', dc): c.cond.add('frightened'); ev(k='cond', who=c.name, what='frightened', by=e.name)
             return
         if e.hp <= 40 and e.res['loh']:
             amt = e.res['loh']; e.res['loh'] = 0; f.heal(e, amt, 'Lay on Hands on himself (bonus action)')
         if e.res['hold'] and devan.up and 'held' not in devan.cond and f.rnd <= 3 and not e.conc:
-            e.res['hold'] = 0; say('    Korrag: "Stand down, soldier."'); hold(f, e, devan, 'hold-person', 'korrag-stonevow'); return
+            e.res['hold'] = 0; say('    Collins: "Stand down, soldier."'); hold(f, e, devan, 'hold-person', 'sergeant-collins'); return
         t = aim(f, devan if devan.up else lowest)
-        b, d = atk('korrag-stonevow', 'warhammer')
+        b, d = atk('sergeant-collins', 'warhammer')
         for _ in range(2):
             if not t or not t.up: t = aim(f, None)
             if not t: break
             r = f.attack(e, t, b, d, note=' (Warhammer)')
             if r and e.res['smite'] and t.up:
-                e.res['smite'] -= 1; sd = roll('4d8' if r >= 1000 else '2d8'); say(f'      Korrag smites: +{sd} radiant'); f.damage(t, sd, what='Divine Smite', crit=r >= 1000); say(f'      {t.tag()}')
+                e.res['smite'] -= 1; sd = roll('4d8' if r >= 1000 else '2d8'); say(f'      Collins smites: +{sd} radiant'); f.damage(t, sd, what='Divine Smite', crit=r >= 1000); say(f'      {t.tag()}')
         return
     if e.slug == 'durgan-ashfang':
         if e.hp <= 25 and e.res['loh']:
@@ -631,7 +631,7 @@ def start_of_turn(f, c):
     if c.side == 'pc' and c in f.pcs and sil and sil.up and sil.conc == 'Spirit Guardians' and c.name in ('Devan', 'Auren') and c.up:
         dc = sdc('silas-wren', 'spirit-guardians'); ok = f.save(c, 'wis', dc); d = roll('3d8'); d = d // 2 if ok else d
         say(f'    Spirit Guardians burn {c.name} for {d}'); f.damage(c, d, src=sil, what='Spirit Guardians', saved=ok); say(f'      {c.tag()}')
-    k = f.get('Korrag')
+    k = f.get('Collins')
     if c.side == 'pc' and k and k.up and 'frightened' in c.cond and c.name in ('Devan', 'Auren') and c.up:
         say(f'    Aura of Conquest: {c.name} is frightened, held in place, takes 4 psychic'); f.damage(c, 4, src=k, what='Aura of Conquest'); say(f'      {c.tag()}')
 
@@ -640,7 +640,7 @@ def end_of_turn(f, c):
     if 'held' in c.cond and c.up:
         if f.save(c, 'wis', c.res.get('held_dc', 14)): c.cond.discard('held'); say(f'    {c.name} breaks free of Hold Person')
     if 'frightened' in c.cond and c.up:
-        if f.save(c, 'wis', sdc('korrag-stonevow', 'conquering-presence')): c.cond.discard('frightened'); say(f'    {c.name} shakes off the fear')
+        if f.save(c, 'wis', sdc('sergeant-collins', 'conquering-presence')): c.cond.discard('frightened'); say(f'    {c.name} shakes off the fear')
     if 'restrained' in c.cond and c.up and c.side == 'foe':
         if R.randint(1, 20) + c.saves.get('str', 0) >= sdc('auren', 'entangle'): c.cond.discard('restrained'); say(f'    {c.name} tears free of the Entangle')
 
@@ -751,8 +751,8 @@ def enemies(room):
             [C('tempest-soldier', f'Soldier{i + 1}', 'ally', surge=1) for i in range(free)]
     if room == 'Lower deck':
         return [C('cloaked-snatcher', f'Snatcher{i + 5}') for i in range(4)], []
-    if room == 'Korrag':
-        return [C('korrag-stonevow', 'Korrag', relentless=1, smite=3, presence=1, command=2, hold=1, loh=40),
+    if room == 'Collins':
+        return [C('sergeant-collins', 'Collins', relentless=1, smite=3, presence=1, command=2, hold=1, loh=40),
                 C('durgan-ashfang', 'Durgan', relentless=1, smite=2, loh=1),
                 C('hand-spellbinder', 'Spellbinder', hold=2, command=2, fireball=1, misty=2)], []
     if room == 'Helm':
@@ -762,9 +762,9 @@ def enemies(room):
 
 
 ROUTES = {
-    'starboard': ['Batteries', 'Korrag', 'Helm'],
-    'barracks': ['Batteries', 'Barracks', 'Korrag', 'Helm'],
-    'lower': ['Lower deck', 'Korrag', 'Helm'],
+    'starboard': ['Batteries', 'Collins', 'Helm'],
+    'barracks': ['Batteries', 'Barracks', 'Collins', 'Helm'],
+    'lower': ['Lower deck', 'Collins', 'Helm'],
 }
 
 
@@ -794,7 +794,7 @@ def run_route():
             say('\nBetween rooms:'); between(pcs, total, rooms[i + 1])
             if cry == 'every' or (cry == 'early' and i == 0) or (cry == 'late' and rooms[i + 1] == 'Helm'):
                 crystal(pcs, total, cry)
-            if int(opt('SHORT', '0')) and rooms[i + 1] == 'Korrag': short_rest(pcs, total)
+            if int(opt('SHORT', '0')) and rooms[i + 1] == 'Collins': short_rest(pcs, total)
     return res, total, pcs, fights
 
 
