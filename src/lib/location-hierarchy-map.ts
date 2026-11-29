@@ -20,7 +20,8 @@ export type LocationHierarchyMapModel = {
 }
 
 const LOCATION_MAP_EDGE_INSET_RATIO = 0.08
-export const LOCATION_MAP_MIN_POINT_SEPARATION_RATIO = 0.15
+/** How far apart two pins must sit, as a share of the map: just enough that they never overlap. */
+export const LOCATION_MAP_MIN_POINT_SEPARATION_RATIO = 0.055
 
 export function buildLocationHierarchyMap(
   owner: Location,
