@@ -6,7 +6,11 @@ export default createNPC({
   location: refs.locations.rustmoor,
   species: 'Half-orc',
   notes: [
-    ['A gruff salvage crew boss in ', refs.locations.rustmoor, '. Her crew cuts with hacksaws.'],
+    [
+      'A gruff salvage crew boss in ',
+      refs.locations.rustmoor,
+      '. Her crew are orcs, some of them thin and none of them very rugged, and they cut with hacksaws.',
+    ],
   ],
   motivations: [['The engine crystal her crew found fair and square. She is telling the truth.']],
   stats: refs.creatures.tough,
