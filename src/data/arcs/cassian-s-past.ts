@@ -11,6 +11,11 @@ export default createArc({
       ' leave behind as a false medium, and what is the gift he does not know he has?',
     ],
   ],
+  notes: [
+    [
+      'The Voice Behind the Veil is left unexplained on purpose. Working idea, not canon: it may be the shadow, which takes what nobody writes down and speaks through the same dreams and half-formed thoughts. His Great Old One powers work the same whatever it is, and nothing changes at the table unless it is revealed.',
+    ],
+  ],
   plots: [
     {
       name: 'Comforting words',
