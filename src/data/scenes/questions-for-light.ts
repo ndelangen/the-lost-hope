@@ -405,6 +405,28 @@ export default createScene({
       ],
     },
     {
+      icon: 'gi/GiMagnifyingGlass',
+      when: [
+        [
+          refs.pcs.auren,
+          ' asks why his perfect memory had to be switched off (',
+          refs.scenes.light_walks_auren_through_fajanet,
+          ').',
+        ],
+      ],
+      response: [
+        [
+          'Now he answers. A mind that records everything perfectly could do the work of ',
+          refs.pcs.jim,
+          ' for ',
+          refs.npcs.the_father,
+          ', and a ',
+          refs.pcs.jim,
+          ' who can be replaced is killed.',
+        ],
+      ],
+    },
+    {
       icon: 'gi/GiShadowGrasp',
       when: [
         [
@@ -422,7 +444,11 @@ export default createScene({
         {
           icon: 'gi/GiConversation',
           when: [['They ask why.']],
-          response: [['“I needed to know what he was. Now I do.”']],
+          response: [
+            [
+              '“He would not let me switch off his perfect memory, and I could not let it fall into the wrong hands. Now I know what he was.”',
+            ],
+          ],
         },
         {
           icon: 'gi/GiSecretBook',
