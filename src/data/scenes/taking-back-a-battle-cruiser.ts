@@ -682,7 +682,36 @@ export default createScene({
             ],
           ],
         },
-        { do: [['He waves.']] },
+        { do: [['He waves, then turns back to the party on the sill, pleased with himself.']] },
+        {
+          speaker: refs.npcs.silas_wren,
+          say: [
+            [
+              'If you ever sail past ',
+              refs.locations.fairhaven,
+              ', give it my regards. That was my work. I was asked to make a point, and I made it properly.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'He means it: he led the attack in ',
+              refs.events.n2_e066,
+              '. This answers who summoned the monsters, and gives ',
+              refs.pcs.devan,
+              ' an enemy: ',
+              refs.npcs.korrag_stonevow,
+              '’s squad died defending the city. If ',
+              refs.npcs.korrag_stonevow,
+              ' hears it, it is a crack in the memory that blames ',
+              refs.pcs.devan,
+              '. Silas owns the attack alone; what part ',
+              refs.npcs.giggles,
+              ' played stays open.',
+            ],
+          ],
+        },
         {
           do: [
             [refs.npcs.ilsa_corrow, ' does not bail. She goes down with the ship, and says why:'],
