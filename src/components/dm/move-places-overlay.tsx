@@ -8,6 +8,7 @@ import {
   type MapFraction,
 } from '#/lib/location-hierarchy-map'
 import { LocationIcon } from '#/lib/location-icons'
+import { keepMove, markMoveFailed, moveOnMap, usePendingMoves } from '#/lib/pending-map-moves'
 import { cn } from '#/lib/utils'
 
 type Drag = { slug: string; fraction: MapFraction }
@@ -20,26 +21,37 @@ function fractionAt(event: PointerEvent<HTMLElement>): MapFraction {
 
 /**
  * Lets the DM drag the places on a location's map to new spots, saving each drop to its record.
- * Drawn over the map in the same box as its markers; connections stay where they are.
+ * Each drop is also kept in the browser until the data shows it (see `#/lib/pending-map-moves`),
+ * so a save that fails or that another change writes over is not lost. Drawn over the map in the
+ * same box as its markers; connections stay where they are.
  */
 export function MovePlacesOverlay({
   map,
+  mapKey,
+  mapName,
   onStatus,
 }: {
   map: LocationHierarchyMapModel
+  mapKey: string
+  mapName: string
   onStatus: (message: string | undefined) => void
 }) {
   const [drag, setDrag] = useState<Drag>()
-  const [moved, setMoved] = useState<Record<string, [number, number]>>({})
+  const pending = usePendingMoves()
   const { width, height } = map.asset
   const places = map.points
     .filter((point) => !point.connection)
-    .map((point) => ({
-      slug: point.slug,
-      name: point.name,
-      icon: point.icon,
-      at: moved[point.slug] ?? [(point.left / 100) * width, (point.top / 100) * height],
-    }))
+    .map((point) => {
+      const move = pending.find((candidate) => candidate.slug === point.slug)
+      return {
+        slug: point.slug,
+        name: point.name,
+        icon: point.icon,
+        at: move
+          ? moveOnMap(move, map.asset)
+          : ([(point.left / 100) * width, (point.top / 100) * height] as [number, number]),
+      }
+    })
 
   const others = (slug: string) => places.filter((place) => place.slug !== slug)
 
@@ -53,19 +65,26 @@ export function MovePlacesOverlay({
       return
     }
     const before = (source.record as { at?: [number, number] }).at
-    setMoved((current) => ({ ...current, [slug]: at }))
+    keepMove({
+      key: source.key,
+      slug,
+      name: place.name,
+      mapKey,
+      mapName,
+      mapSize: [width, height],
+      at,
+      ...(before ? { from: before } : {}),
+    })
     onStatus(`Saving ${place.name}…`)
     try {
       await saveRecordEdits('location', source.key, [
-        { op: 'set', path: ['at'], value: at, expected: before },
+        { op: 'set', path: ['at'], value: at, overwrite: true },
       ])
       onStatus(`${place.name} moved.`)
     } catch (failure) {
-      setMoved((current) => {
-        const { [slug]: _dropped, ...rest } = current
-        return rest
-      })
-      onStatus(`Not moved: ${(failure as Error).message}`)
+      const message = (failure as Error).message
+      markMoveFailed(source.key, message)
+      onStatus(`${place.name} is kept here but not saved: ${message}`)
     }
   }
 
