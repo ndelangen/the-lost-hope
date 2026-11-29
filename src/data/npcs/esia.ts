@@ -12,5 +12,14 @@ export default createNPC({
       '. Her name is transcribed inconsistently.',
     ],
   ],
+  motivations: [
+    [
+      'She wants to build the important ships: to work in the ',
+      refs.organizations.tempest_family,
+      '’s war shipyard, or at least build some of their war ships. She is stuck at a small commercial yard. ',
+      refs.npcs.brend_tempest,
+      ' blocks her, on the grounds that someone still has to build the commercial ships, and he is not wrong.',
+    ],
+  ],
   stats: refs.creatures.commoner,
 })
