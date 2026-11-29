@@ -3018,6 +3018,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/the-crew-that-never-left.png',
   },
   {
+    id: 'scenes-salvage-escort',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/salvage-escort.png',
+    repositoryPath: 'assets/images/content/scenes/salvage-escort.png',
+  },
+  {
     id: 'scenes-light-walks-auren-through-fajanet',
     role: 'illustration',
     logicalSource: '/assets/scenes/light-walks-auren-through-fajanet.png',

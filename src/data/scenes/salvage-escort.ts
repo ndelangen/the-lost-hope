@@ -4,6 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'Salvage escort',
   location: refs.locations.the_old_battlefield,
+  illustrations: ['/assets/scenes/salvage-escort.png'],
   npcs: [refs.npcs.rustmoor_scavenger],
   setup: [
     [
