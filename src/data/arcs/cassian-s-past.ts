@@ -13,7 +13,7 @@ export default createArc({
   ],
   notes: [
     [
-      'The Voice Behind the Veil is left unexplained on purpose. Working idea, not canon: it may be the shadow, which takes what nobody writes down and speaks through the same dreams and half-formed thoughts. His Great Old One powers work the same whatever it is, and nothing changes at the table unless it is revealed.',
+      'The Voice Behind the Veil is left unexplained on purpose. Working idea, not canon: it may be the shadow, the presence that comes out of the leak at night and kills and takes everyone outside into the Shadow Realm. His Great Old One powers work the same whatever it is, and nothing changes at the table unless it is revealed.',
     ],
   ],
   plots: [
