@@ -4,7 +4,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 export default createNPC({
   name: 'Vesk',
   location: refs.locations.rustmoor,
-  species: 'Human',
+  species: 'Tiefling',
   notes: [
     [
       'A smooth, neat, friendly salvage crew boss in ',
