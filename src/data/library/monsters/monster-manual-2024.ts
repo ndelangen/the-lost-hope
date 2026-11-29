@@ -3469,6 +3469,7 @@ export default createPublicationMonsters({
     },
     archmage: {
       name: 'Archmage',
+      reprintedIn: [refs.publications.srd_5_2_1],
       tags: ['wizard'],
       page: 199,
       alignment: 'neutral',

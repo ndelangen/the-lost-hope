@@ -580,133 +580,17 @@
       {
         "id": "printing-7f83bd0280c6ba56bc60ce38",
         "label": "Arcana Unleashed",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 198",
-              "Hit dice · 36d8 + 36",
-              "Challenge · 15",
-              "Size · Small / Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 17",
-              "Strength · 10",
-              "Dexterity · 16",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · wizard",
-              "Alignment · neutral",
-              "Initiative · +8"
-            ]
+        "source": "https://5e.tools/bestiary.html#abjurer%20archmage_au",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "abjurer_archmage"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small humanoid with challenge rating 15. Listed habitats: any. Named abilities include Magic Resistance, Arcane Burst, Banishing Blast (Recharge 6)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +6", "Int +10", "Wis +7", "Constitution +6, Intelligence +10, Wisdom +7"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["any"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Arcane Burst · melee or ranged · +10 to hit · reach 5 ft. · range 150 ft. · 4d10 + 5 force"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +15, History +10, Perception +7"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common plus five other languages"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed (with Mind Blank)"]
-          },
-          {
-            "title": "Treasure",
-            "lines": ["arcana, individual"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance · Advantage"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Arcane Burst · Melee or ranged attack · +10 to hit · 4d10 + 5 force damage · reach 5 ft. · range 150 ft.",
-              "Banishing Blast (Recharge 6) · Charisma save · DC 18 · 10d8 force damage · 60-foot Cone · Cone [Area of Effect] · Incapacitated"
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Fortify (Recharge 4–6) · 40 Temporary Hit Points · Temporary Hit Points"]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 18 · Arcane Lock · Detect Magic · Mage Armor · Mage Hand · Prestidigitation · Fireball · Nondetection · Otiluke's Resilient Sphere · Mind Blank · Teleport",
-              "At will · Arcane Lock, Detect Magic, Mage Armor (included in AC), Mage Hand, Prestidigitation",
-              "2/day each · Fireball (level 7 version), Nondetection, Otiluke's Resilient Sphere",
-              "1/day each · Mind Blank (cast before combat), Teleport",
-              "Magic Disruption (2/Day) · Intelligence · Dispel Magic · Globe of Invulnerability",
-              "2/day · Dispel Magic, Globe of Invulnerability",
-              "Counterspell (3/Day) · Intelligence · Counterspell",
-              "3/day · Counterspell"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Arcana Unleashed, p. 135 · https://5e.tools/bestiary.html#abjurer%20archmage_au",
-              "Arcane Lock (spell) · https://5e.tools/spells.html#arcane%20lock_xphb",
-              "Detect Magic (spell) · https://5e.tools/spells.html#detect%20magic_xphb",
-              "Mage Armor (spell) · https://5e.tools/spells.html#mage%20armor_xphb",
-              "Mage Hand (spell) · https://5e.tools/spells.html#mage%20hand_xphb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_xphb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_xphb",
-              "Nondetection (spell) · https://5e.tools/spells.html#nondetection_xphb",
-              "Otiluke's Resilient Sphere (spell) · https://5e.tools/spells.html#otiluke's%20resilient%20sphere_xphb",
-              "Mind Blank (spell) · https://5e.tools/spells.html#mind%20blank_xphb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_xphb",
-              "Dispel Magic (spell) · https://5e.tools/spells.html#dispel%20magic_xphb",
-              "Globe of Invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_xphb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_xphb",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb",
-              "Cone [Area of Effect] (rule) · https://5e.tools/variantrules.html#cone%20%5Barea%20of%20effect%5D_xphb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_xphb",
-              "Temporary Hit Points (rule) · https://5e.tools/variantrules.html#temporary%20hit%20points_xphb",
-              "Conjurer Archmage (creature) · https://5e.tools/bestiary.html#conjurer%20archmage_au",
-              "Abjurer Archmage (creature) · https://5e.tools/bestiary.html#abjurer%20archmage_au",
-              "Necromancer Archmage (creature) · https://5e.tools/bestiary.html#necromancer%20archmage_au",
-              "Illusionist Archmage (creature) · https://5e.tools/bestiary.html#illusionist%20archmage_au",
-              "Diviner Archmage (creature) · https://5e.tools/bestiary.html#diviner%20archmage_au",
-              "Enchanter Archmage (creature) · https://5e.tools/bestiary.html#enchanter%20archmage_au",
-              "Transmuter Archmage (creature) · https://5e.tools/bestiary.html#transmuter%20archmage_au",
-              "Evoker Archmage (creature) · https://5e.tools/bestiary.html#evoker%20archmage_au"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#abjurer%20archmage_au"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -13715,15 +13599,18 @@
       {
         "id": "printing-e1e2f6702f172f3ac576979d",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 8", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524943-anomollusk",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/385/1000/1000/638844713827338412.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/385/1000/1000/638844713827338412.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "anomollusk"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"],
@@ -15456,66 +15343,16 @@
       {
         "id": "srd-5-2-1",
         "label": "SRD 5.2.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 170",
-              "Hit dice · 31d8 + 31",
-              "Challenge · 12",
-              "Type · Humanoid (Wizard)",
-              "Speed · 30 ft.",
-              "XP · 8000",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 20",
-              "Wis · 15",
-              "Cha · 16",
-              "Initiative · +7 (17)",
-              "Proficiency bonus · +4"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "archmage"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium or Small Humanoid (Wizard), Neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Arcana +13, History +9, Perception +6 Immunities Psychic; Charmed (with Mind Blank) Gear Wand Senses Passive Perception 16 Languages Common plus five other languages"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Magic Resistance. The archmage has Advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The archmage makes four Arcane Burst attacks. Arcane Burst. Melee or Ranged Attack Roll: +9, reach 5 ft. or range 150 ft. Hit: 27 (4d10 + 5) Force damage. Spellcasting. The archmage casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 17): At Will: Detect Magic, Detect Thoughts, Disguise Self, Invisibility, Light, Mage Armor (included in AC), Mage Hand, Prestidigitation 2/Day Each: Fly, Lightning Bolt (level 7 version) 1/Day Each: Cone of Cold (level 9 version), Mind Blank (cast before combat), Scrying, Teleport"
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Misty Step (3/Day). The mage casts Misty Step, using the same spellcasting ability as Spellcasting."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Protective Magic (3/Day). The archmage casts Counterspell or Shield in response to the spell’s trigger, using the same spellcasting ability as Spellcasting."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9, Wis +6"]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ]
+        }
       },
       {
         "id": "printing-8cede1a1ae27bfe11d3ed982",
@@ -38553,129 +38390,17 @@
       {
         "id": "printing-c375a0662da550c92950282d",
         "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Aberration",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#cassiok%20shadowdusk_wdmm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "cassiok_shadowdusk"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium aberration with challenge rating 12. Named abilities include Magic Resistance, Special Equipment."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +2",
-              "Dex +4",
-              "Con +3",
-              "Int +11",
-              "Wis +8",
-              "Cha +5",
-              "Strength +2, Dexterity +4, Constitution +3, Intelligence +11, Wisdom +8, Charisma +5"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["17 · with mage armor"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +13, History +13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Deep Speech, Infernal, Undercommon"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance", "Special Equipment · 20 hit points · Staff of power"]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 19 · +11 to hit · Disguise self · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Phantasmal killer · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
-              "Level 4 (3 slots) · phantasmal killer, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 287 · https://5e.tools/bestiary.html#cassiok%20shadowdusk_wdmm",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Phantasmal killer (spell) · https://5e.tools/spells.html#phantasmal%20killer_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Staff of power (item) · https://5e.tools/items.html#staff%20of%20power_dmg",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#cassiok%20shadowdusk_wdmm"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -63881,90 +63606,6 @@
       {
         "id": "printing-480483552bde5b044cc26580",
         "label": "Tomb of Annihilation",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 120",
-              "Hit dice · 16d8 + 48",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 13",
-              "XP · 1800",
-              "Str · 15",
-              "Dex · 13",
-              "Con · 17",
-              "Int · 14",
-              "Wis · 16",
-              "Cha · 18"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A saurial swordsman who helps Artus Cimber search Chult. He communicates his feelings through scents and willingly puts himself in danger to help a friend."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +6", "Cha +7"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Medicine +6"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (saurial), lawful good"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Breastplate and Shield."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "Understands Common but cannot speak it. His native clicks and whistles are above the human hearing range."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Divine Health. Dragonbait is immune to disease.\nMagic Resistance Aura. While Dragonbait holds his Holy Avenger Longsword, he and friendly creatures within 10 feet of him have advantage on saves against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two melee weapon attacks.\nHoly Avenger (+3 Longsword). Melee weapon attack, +8 to hit, reach 5 ft., one target. A hit deals 9 (1d8 + 5) slashing damage when wielded in one hand, or 10 (1d10 + 5) in two hands. Against a fiend or undead, the hit also deals 11 (2d10) radiant damage.\nSense Alignment. Choose a visible creature within 60 feet and learn its alignment. This fails if magic shields that creature from divination."
-            ]
-          },
-          {
-            "title": "Encounter context",
-            "lines": [
-              "Dragonbait met Artus Cimber in Port Nyanzaru and helps him look for his wife, Alisanda. If Artus agrees to destroy the Soulmonger, Dragonbait joins him. He has never been to Omu and cannot guide the party there.\nScent cues. Brimstone signals confusion, roses sadness, lemon joy, bread anger, violets fear or danger, honeysuckle concern, wood smoke devotion, tar triumph, and ham worry."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Tomb of Annihilation, Appendix D, pp. 217–218. The stat block is on p. 218."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tomb of Annihilation, p. 218 · https://5e.tools/bestiary.html#dragonbait_toa",
-              "Breastplate (item) · https://5e.tools/items.html#breastplate_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Holy avenger longsword (item) · https://5e.tools/items.html#holy%20avenger%20longsword_dmg",
-              "Artus Cimber (monster) · https://5e.tools/bestiary.html#artus%20cimber_toa"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#dragonbait_toa",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30/749/1000/1000/636395098125521040.png",
         "art": [
@@ -63972,7 +63613,17 @@
             "file": "/assets/library/worker-art/dragonbait-065ae931b7357557.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dragonbait"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tomb_of_annihilation"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -64561,81 +64212,17 @@
       {
         "id": "printing-4b1655457202e20e30f6e977",
         "label": "Rise of Tiamat",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 78",
-              "Hit dice · 12d8 + 24",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Strength · 11",
-              "Dexterity · 16",
-              "Constitution · 14",
-              "Intelligence · 12",
-              "Wisdom · 12",
-              "Charisma · 14",
-              "Creature tags · human",
-              "Alignment · neutral evil",
-              "Passive Perception · 11"
-            ]
+        "source": "https://5e.tools/bestiary.html#dragonfang_rot",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dragonfang"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 5. Named abilities include Dragon Fanatic, Fanatic Advantage, Limited Flight."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wisdom +4"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +5, Stealth +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Infernal"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["one of the following: acid, cold, fire, lightning, poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Dragon Fanatic · Charmed · Frightened",
-              "Fanatic Advantage · 3d6",
-              "Limited Flight",
-              "Pack Tactics · within 5 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Shortsword · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 · reach 5 ft.",
-              "Orb of Dragon's Breath (2/Day) · Ranged attack · +5 to hit · 5d8 · range 50 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The Rise of Tiamat, p. 89 · https://5e.tools/bestiary.html#dragonfang_rot",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "rise_of_tiamat"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dragonfang_rot"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -64820,81 +64407,17 @@
       {
         "id": "printing-2388cbd6c62816f7be70e185",
         "label": "Rise of Tiamat",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 110",
-              "Hit dice · 17d8 + 34",
-              "Challenge · 7",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Creature tags · human",
-              "Alignment · neutral evil",
-              "Strength · 11",
-              "Dexterity · 18",
-              "Constitution · 14",
-              "Intelligence · 13",
-              "Wisdom · 12",
-              "Charisma · 16",
-              "Passive Perception · 11"
-            ]
+        "source": "https://5e.tools/bestiary.html#dragonsoul_rot",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dragonsoul"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 7. Named abilities include Dragon Fanatic, Fanatic Advantage, Limited Flight."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wisdom +4"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +6, Stealth +7"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Infernal"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["one of the following: acid, cold, fire, lightning, poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Dragon Fanatic · Charmed · Frightened",
-              "Fanatic Advantage · 3d6",
-              "Limited Flight",
-              "Pack Tactics · within 5 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Shortsword · Melee attack · +7 to hit · 1d6 + 3 piercing damage · 3d6 · reach 5 ft.",
-              "Orb of Dragon's Breath (3/Day) · Ranged attack · +7 to hit · 6d8 · range 90 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The Rise of Tiamat, p. 89 · https://5e.tools/bestiary.html#dragonsoul_rot",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "rise_of_tiamat"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dragonsoul_rot"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -64935,84 +64458,17 @@
       {
         "id": "printing-620c310ddc3add26da44657e",
         "label": "Hoard of the Dragon Queen",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 11",
-              "Dexterity · 16",
-              "Constitution · 13",
-              "Intelligence · 11",
-              "Wisdom · 11",
-              "Charisma · 13",
-              "Creature tags · human",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#dragonwing_hotdq",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dragonwing"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 2. Named abilities include Dragon Fanatic, Fanatic Advantage, Limited Flight."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +2", "Wisdom +2"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Scimitar · melee · +5 to hit · reach 5 ft. · 1d6 + 3 slashing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +3, Stealth +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["one of the following: acid, cold, fire, lightning, poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Dragon Fanatic · Charmed · Frightened",
-              "Fanatic Advantage · 2d6",
-              "Limited Flight",
-              "Pack Tactics · within 5 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Scimitar · Melee attack · +5 to hit · 1d6 + 3 slashing damage · 1d6 · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Hoard of the Dragon Queen, p. 90 · https://5e.tools/bestiary.html#dragonwing_hotdq",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "hoard_of_the_dragon_queen"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dragonwing_hotdq"
+        }
       },
       {
         "id": "printing-1c838ec902e46408b0829339",
@@ -74997,15 +74453,18 @@
       {
         "id": "printing-2f2f7acbbb6526bc1c58fa67",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524987-eldrick-runeweaver",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/471/1000/1000/638844713932324028.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/471/1000/1000/638844713932324028.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "eldrick_runeweaver"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -82679,135 +82138,17 @@
       {
         "id": "printing-02d316b4d0d9a13a2643bbab",
         "label": "Baldur's Gate: Descent Into Avernus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · human",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#feonor_bgdia",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "feonor"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +13, History +13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any six languages"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "At will · disguise self, invisibility",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
-              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Baldur's Gate: Descent Into Avernus, p. 130 · https://5e.tools/bestiary.html#feonor_bgdia",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "baldur_s_gate_descent_into_avernus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#feonor_bgdia"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -83540,91 +82881,17 @@
       {
         "id": "printing-520fad007a3ae407ad76e89c",
         "label": "Baldur's Gate: Descent Into Avernus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 210",
-              "Hit dice · 20d10 + 100",
-              "Challenge · 8",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · walk 30 ft., fly 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 20",
-              "Dexterity · 9",
-              "Constitution · 20",
-              "Intelligence · 7",
-              "Wisdom · 10",
-              "Charisma · 5",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#fiendish%20flesh%20golem_bgdia",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "fiendish_flesh_golem"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large construct with challenge rating 8. Named abilities include Berserk, Immutable Form, Lightning Absorption."
-            ]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +8 to hit · reach 5 ft. · 2d10 + 5 bludgeoning"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands the languages of its creator but can't speak"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["cold, fire"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "lightning, poison, bludgeoning, piercing, slashing from nonmagical attacks that aren't adamantine or silvered"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, frightened, paralyzed, petrified, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Berserk · d6 · DC 15 · within 60 feet · 100 hit points · Persuasion",
-              "Immutable Form",
-              "Lightning Absorption",
-              "Magic Resistance",
-              "Magic Weapons"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Slam · Melee attack · +8 to hit · 2d10 + 5 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Baldur's Gate: Descent Into Avernus, p. 236 · https://5e.tools/bestiary.html#fiendish%20flesh%20golem_bgdia",
-              "Persuasion (skill) · https://5e.tools/skills.html#persuasion_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "baldur_s_gate_descent_into_avernus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#fiendish%20flesh%20golem_bgdia"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -88580,142 +87847,6 @@
       {
         "id": "printing-09f2b5cd820255f05095cdd1",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 337",
-              "Hit dice · 27d10 + 189",
-              "Challenge · 23",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · 40 ft., fly 40 ft.",
-              "Passive Perception · 24",
-              "XP · 50000",
-              "Str · 29",
-              "Dex · 12",
-              "Con · 25",
-              "Int · 26",
-              "Wis · 24",
-              "Cha · 26"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "The Prince of Deception recruits mortals under false identities. He sends his servants to find the scattered pieces of the staff taken from him during his imprisonment beneath Castle Greyhawk."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +8", "Con +14", "Int +15", "Wis +14"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +15", "Perception +14", "Stealth +8"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["All languages, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Cold, fire, and lightning."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison. Nonmagical bludgeoning, piercing, and slashing damage."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Charmed, exhaustion, frightened, and poisoned."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Legendary Resistance (3/day). After failing a save, Fraz-Urb’luu can spend one use to succeed instead.\nMagic Resistance. He has advantage on saves against spells and other magical effects.\nUndetectable. Divination magic cannot target him. Magical scrying sensors cannot perceive him, and abilities that sense demons or fiends cannot detect him."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite attack and two Fist attacks, and use Phantasmal Terror.\nBite. Melee weapon attack, +16 to hit, reach 10 ft., one target. A hit deals 19 (3d6 + 9) force damage.\nFist. Melee weapon attack, +16 to hit, reach 10 ft., one target. A hit deals 22 (3d8 + 9) force damage.\nPhantasmal Terror. Choose one visible creature within 120 ft. On a failed DC 23 Wisdom save, it takes 16 (3d10) psychic damage and is frightened of Fraz-Urb’luu until the end of its next turn."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "As an action, cast one listed spell using Charisma (spell save DC 23). No material components are required.\nAt will. Alter Self, Detect Magic, Dispel Magic, and Phantasmal Force. Alter Self can make him Medium when he uses its appearance option.\n3/day each. Mislead, Programmed Illusion, and Seeming.\n1/day each. Modify Memory and Project Image."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "Fraz-Urb’luu has 3 legendary actions and regains spent actions at the start of his turn. He can choose one option immediately after another creature finishes its turn. He loses access to these actions while incapacitated or otherwise unable to act. If surprised, he must finish his first turn before using one.\nTail (1 action). Melee weapon attack, +16 to hit, reach 15 ft., one target. A hit deals 20 (2d10 + 9) force damage. A Large or smaller creature is also grappled (escape DC 24) and remains restrained for the duration of the grapple. His tail can grapple only one creature at a time.\nTerror (2 actions). Use Phantasmal Terror."
-            ]
-          },
-          {
-            "title": "Lair",
-            "lines": [
-              "Fraz-Urb’luu lairs in the fortress city of Zoragmelok in Hollow’s Heart. In his lair he is CR 24 (62,000 XP)."
-            ]
-          },
-          {
-            "title": "Lair actions",
-            "lines": [
-              "On initiative count 20, after anyone tied at 20, choose one action while Fraz-Urb’luu is in his lair. He cannot repeat an option in consecutive rounds. He must be able to act and, if surprised, must finish his first turn before using a lair action.\nConjure Walls and Doors. Turn up to five doors in the lair into walls and open an equal number of new doors in walls that had none.\nPsychic Anguish. Every creature he can see in the lair makes a DC 23 Wisdom save, taking 33 (6d10) psychic damage on a failure.\nSimulacrum. Pick one humanoid in the lair and instantly make a duplicate as with the Simulacrum spell. The duplicate obeys him and is destroyed at the next initiative count 20."
-            ]
-          },
-          {
-            "title": "Regional effects",
-            "lines": [
-              "Choose one or more of these effects for the area surrounding the lair.\nBeguiling Realm. Within 6 miles, Charisma (Persuasion) and Wisdom (Insight) checks have disadvantage. Charisma (Deception) and Charisma (Performance) checks have advantage.\nNostalgic Pangs. Within 1 mile, sapient creatures often catch brief glimpses of long-dead friends or companions.\nTwisted Paths. Within 6 miles, roads and trails bend back on themselves and make navigation difficult.\nIf Fraz-Urb’luu dies, the effects fade over 1d10 days."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 129."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 129 · https://5e.tools/bestiary.html#fraz-urb'luu_mpmm",
-              "Alter self (spell) · https://5e.tools/spells.html#alter%20self_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Phantasmal force (spell) · https://5e.tools/spells.html#phantasmal%20force_phb",
-              "Mislead (spell) · https://5e.tools/spells.html#mislead_phb",
-              "Programmed illusion (spell) · https://5e.tools/spells.html#programmed%20illusion_phb",
-              "Seeming (spell) · https://5e.tools/spells.html#seeming_phb",
-              "Modify memory (spell) · https://5e.tools/spells.html#modify%20memory_phb",
-              "Project image (spell) · https://5e.tools/spells.html#project%20image_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Deception (skill) · https://5e.tools/skills.html#deception_phb",
-              "Staff of power (item) · https://5e.tools/items.html#staff%20of%20power_dmg",
-              "Simulacrum (spell) · https://5e.tools/spells.html#simulacrum_phb",
-              "Persuasion (skill) · https://5e.tools/skills.html#persuasion_phb",
-              "Insight (skill) · https://5e.tools/skills.html#insight_phb",
-              "Performance (skill) · https://5e.tools/skills.html#performance_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#fraz-urb'luu_mpmm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/375/1000/1000/637880557537171374.jpeg",
         "art": [
@@ -88723,153 +87854,21 @@
             "file": "/assets/library/worker-art/fraz-urbluu-45d9135b941c393c.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "fraz_urbluu"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-6799405d3189e2cb42cb505d",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 337",
-              "Hit dice · 27d10 + 189",
-              "Challenge · 23",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · 40 ft., fly 40 ft.",
-              "Passive Perception · 24",
-              "XP · 50000",
-              "Str · 29",
-              "Dex · 12",
-              "Con · 25",
-              "Int · 26",
-              "Wis · 24",
-              "Cha · 26"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "The demon lord of illusions wears false identities even when dealing with his own cultists. He looks like a long-necked, winged gargoyle in his true form."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +8", "Con +14", "Int +15", "Wis +14"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +15", "Perception +14", "Stealth +8"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large fiend (demon), chaotic evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Cold, fire, lightning."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison. Bludgeoning, piercing, and slashing from nonmagical sources."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Charmed, exhaustion, frightened, poisoned."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["All, telepathy 120 ft."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Legendary Resistance (3/day). Fraz-Urb’luu can choose to succeed when he fails a saving throw.\nMagic Resistance. He has advantage on saving throws against spells and other magical effects.\nMagic Weapons. His weapon attacks are magical.\nUndetectable. Divination magic cannot target him, magical scrying sensors cannot reveal him, and abilities that sense demons or fiends cannot detect him."
-            ]
-          },
-          {
-            "title": "Innate Spellcasting",
-            "lines": [
-              "Charisma (spell save DC 23). No material components.\nAt will. Alter Self (can become Medium when changing his appearance), Detect Magic, Dispel Magic, Phantasmal Force.\n3/day each. Confusion, Dream, Mislead, Programmed Illusion, Seeming.\n1/day each. Mirage Arcane, Modify Memory, Project Image."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite and two Fist attacks.\nBite. Melee weapon attack, +16 to hit, reach 10 ft., one target. A hit deals 19 (3d6 + 9) piercing damage.\nFist. Melee weapon attack, +16 to hit, reach 10 ft., one target. A hit deals 22 (3d8 + 9) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Legendary actions",
-            "lines": [
-              "Three legendary actions are available. Use one option at the end of another creature’s turn. Spent actions return at the start of this creature’s turn.\nTail (1 action). Melee weapon attack, +16 to hit, reach 15 ft., one target. A hit deals 20 (2d10 + 9) bludgeoning damage. A Large or smaller creature hit by the tail is grappled (escape DC 24) and restrained while grappled. The tail can hold only one creature at a time.\nPhantasmal Killer (2 actions). Cast Phantasmal Killer without needing concentration."
-            ]
-          },
-          {
-            "title": "Lair",
-            "lines": [
-              "Zoragmelok is a circular fortress of twisted towers and domes in Hollow’s Heart. Fraz-Urb’luu is CR 24 (62,000 XP) when encountered in his lair."
-            ]
-          },
-          {
-            "title": "Lair actions",
-            "lines": [
-              "On initiative count 20, losing ties, choose one option. The same option cannot be used two rounds in a row.\nMove doors. Replace up to five doors within the lair with wall and open the same number of new doors in previously solid walls.\nSimulacrum. Copy one humanoid within the lair as if by Simulacrum. The copy appears instantly, follows Fraz-Urb’luu’s commands, and is destroyed on the next initiative count 20.\nWave of anguish. Each creature he can see within the lair takes 33 (6d10) psychic damage if it fails a DC 23 Wisdom saving throw."
-            ]
-          },
-          {
-            "title": "Regional effects",
-            "lines": [
-              "Intelligent creatures within 1 mile of the lair often glimpse dead friends or comrades that disappear almost immediately.\nWithin 6 miles, warped roads and paths loop back on themselves and make travel difficult.\nA humanoid that spends at least 1 hour within 1 mile must pass a DC 23 Wisdom saving throw or gain a flaw from Madness of Fraz-Urb’luu. A successful save grants immunity to this effect for 24 hours.\nThese effects fade over 1d10 days after Fraz-Urb’luu dies."
-            ]
-          },
-          {
-            "title": "Madness of Fraz-Urb’luu",
-            "lines": [
-              "If a creature goes mad in the lair or within Fraz-Urb’luu’s line of sight, roll d100 for a flaw. It lasts until cured.\n01–20. The creature hides the truth about its intentions and actions even when honesty would help.\n21–40. Hallucinations and episodes of catatonia come and go.\n41–60. The creature drifts into elaborate daydreams and has trouble telling them apart from actual memories.\n61–80. The creature holds on to a belief even in the face of overwhelming evidence.\n81–100. The creature’s perception of reality differs from everyone else’s, leading to violent delusions."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, pp. 146–147."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 146 · https://5e.tools/bestiary.html#fraz-urb'luu_mtf",
-              "Alter self (spell) · https://5e.tools/spells.html#alter%20self_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Phantasmal force (spell) · https://5e.tools/spells.html#phantasmal%20force_phb",
-              "Confusion (spell) · https://5e.tools/spells.html#confusion_phb",
-              "Dream (spell) · https://5e.tools/spells.html#dream_phb",
-              "Mislead (spell) · https://5e.tools/spells.html#mislead_phb",
-              "Programmed illusion (spell) · https://5e.tools/spells.html#programmed%20illusion_phb",
-              "Seeming (spell) · https://5e.tools/spells.html#seeming_phb",
-              "Mirage arcane (spell) · https://5e.tools/spells.html#mirage%20arcane_phb",
-              "Modify memory (spell) · https://5e.tools/spells.html#modify%20memory_phb",
-              "Project image (spell) · https://5e.tools/spells.html#project%20image_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Phantasmal killer (spell) · https://5e.tools/spells.html#phantasmal%20killer_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb",
-              "Simulacrum (spell) · https://5e.tools/spells.html#simulacrum_phb",
-              "Wave (item) · https://5e.tools/items.html#wave_dmg"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#fraz-urb'luu_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/15/11/1000/1000/636369569578057721.png",
         "art": [
@@ -88877,7 +87876,17 @@
             "file": "/assets/library/worker-art/fraz-urbluu-45d9135b941c393c.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "fraz_urbluu"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]

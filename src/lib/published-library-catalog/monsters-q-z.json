@@ -2284,48 +2284,16 @@
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 110",
-              "Hit dice · 13d8 + 52",
-              "Challenge · 13",
-              "Type · Fiend",
-              "Speed · 40 ft.",
-              "XP · 10000",
-              "Str · 14",
-              "Dex · 17",
-              "Con · 18",
-              "Int · 13",
-              "Wis · 16",
-              "Cha · 20"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rakshasa"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium fiend, lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Deception +10, Insight +8 Damage Vulnerabilities piercing from magic weapons wielded by good creatures Damage Immunities bludgeoning, piercing, and slashing from nonmagical attacks Senses darkvision 60 ft., passive Perception 13 Languages Common, Infernal"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Limited Magic Immunity. The rakshasa can’t be affected or detected by spells of 6th level or lower unless it wishes to be. It has advantage on saving throws against all other spells and magical effects. Innate Spellcasting. The rakshasa’s innate spellcasting ability is Charisma (spell save DC 18, +10 to hit with spell attacks). The rakshasa can innately cast the following spells, requiring no material components: At will: detect thoughts, disguise self, mage hand, minor illusion 3/day each: charm person, detect magic, invisibility, major image, suggestion 1/day each: dominate person, fly, plane shift, true seeing"
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The rakshasa makes two claw attacks. Claw. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 9 (2d6 + 2) slashing damage, and the target is cursed if it is a creature. The magical curse takes effect whenever the target takes a short or long rest, filling the target’s thoughts with horrible images and dreams. The cursed target gains no benefit from finishing a short or long rest. The curse lasts until it is lifted by a remove curse spell or similar magic."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "srd-5-2-1",
@@ -24602,99 +24570,17 @@
       {
         "id": "printing-2716555536940d992aa98962",
         "label": "Minsc and Boo's Journal of Villainy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 136",
-              "Hit dice · 16d8 + 64",
-              "Challenge · 9",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 20",
-              "Dexterity · 14",
-              "Constitution · 18",
-              "Intelligence · 18",
-              "Wisdom · 12",
-              "Charisma · 12",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#skeleton%20lord_mabjov",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "skeleton_lord"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 9. Named abilities include Fear Aura, Magic Resistance, Magic Weapons."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Greatsword · melee · +10 to hit · reach 5 ft. · 2d6 + 6 slashing"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all the languages it knew in life"]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["bludgeoning from magical attacks"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["cold, necrotic"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, bludgeoning, piercing, slashing from nonmagical attacks"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, frightened, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Fear Aura · DC 17 Wisdom save · 24 hours · within 20 feet · start of its next turn · Incapacitated · Frightened",
-              "Magic Resistance",
-              "Magic Weapons"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Greatsword · Melee attack · +10 to hit · 2d6 + 6 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "Battle Beyond Death",
-              "Undead Commanders",
-              "Skeleton Lords",
-              "Soul Circlets",
-              "Controlling Skeleton Warriors"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Minsc and Boo's Journal of Villainy, p. 148 · https://5e.tools/bestiary.html#skeleton%20lord_mabjov",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "minsc_and_boo_s_journal_of_villainy"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#skeleton%20lord_mabjov"
+        }
       }
     ],
     "groups": ["Undead"]
@@ -24836,93 +24722,17 @@
       {
         "id": "printing-e23992eab5844b72033ef35b",
         "label": "Minsc and Boo's Journal of Villainy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 90",
-              "Hit dice · 12d8 + 36",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 16",
-              "Dexterity · 14",
-              "Constitution · 16",
-              "Intelligence · 16",
-              "Wisdom · 12",
-              "Charisma · 12",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#skeleton%20warrior_mabjov",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "skeleton_warrior"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Magic Resistance, Magic Weapons, Greatsword."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Greatsword · melee · +7 to hit · reach 5 ft. · 2d6 + 4 slashing"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all the languages it knew in life"]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["bludgeoning from magical attacks"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["cold, necrotic"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, bludgeoning, piercing, slashing from nonmagical attacks"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, frightened, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance", "Magic Weapons"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Greatsword · Melee attack · +7 to hit · 2d6 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "Battle Beyond Death",
-              "Undead Commanders",
-              "Skeleton Lords",
-              "Soul Circlets",
-              "Controlling Skeleton Warriors"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Minsc and Boo's Journal of Villainy, p. 149 · https://5e.tools/bestiary.html#skeleton%20warrior_mabjov",
-              "Plate armor (item) · https://5e.tools/items.html#plate%20armor_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "minsc_and_boo_s_journal_of_villainy"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#skeleton%20warrior_mabjov"
+        }
       }
     ],
     "groups": ["Medium natural animate (undead)", "Undead"]
@@ -33996,102 +33806,23 @@
       {
         "id": "printing-107147fcc8d4463a0d3b8b7d",
         "label": "Tomb of Annihilation",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 157",
-              "Hit dice · 15d10 + 75",
-              "Challenge · 12",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · 50 ft., straight in a direction chosen at the start of its turn",
-              "Passive Perception · 10",
-              "XP · 8400",
-              "Str · 22",
-              "Dex · 1",
-              "Con · 21",
-              "Int · 2",
-              "Wis · 11",
-              "Cha · 3"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A massive rolling statue that crushes anyone caught in its path. Acererak named the one in the Tomb of the Nine Gods after Queen Napaka."
-            ]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["walk · (in one direction chosen at the start of its turn)"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large construct, unaligned"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "Poison. Also bludgeoning, piercing, and slashing from nonmagical attacks unless made with adamantine weapons."
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "Blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned, prone."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Blindsight 120 ft."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Devastating Roll. The juggernaut can pass through the space of a prone creature. The first time per turn it enters a creature’s space, that creature makes a DC 17 Dexterity save. A failed save deals 55 (10d10) bludgeoning damage. A success halves the damage.\nImmutable Form. Spells and other effects cannot change its form.\nRegeneration. The juggernaut returns to full HP at dawn if it still has at least 1 HP. Reaching 0 HP destroys it.\nSiege Monster. It deals double damage to objects and structures."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Slam. Melee weapon attack, +10 to hit, reach 5 ft., one target. A hit deals 25 (3d12 + 6) bludgeoning damage. A Large or smaller creature hit must make a DC 17 Strength save or fall prone."
-            ]
-          },
-          {
-            "title": "Napaka’s tomb (area 62)",
-            "lines": [
-              "The juggernaut waits in area 62D until it takes damage or the door opens. Failing to pick the secret crawlway’s DC 21 lock by 5 or more also releases it. It rolls forward or backward along the hall and needs at least 10 ft. of width. Napaka’s scepter from area 53 destroys it on contact. Touch it with the scepter while it is inert, or hit it with a melee weapon attack using the scepter once it awakens."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Tomb of Annihilation, appendix D, p. 231. Area 62 encounter, pp. 172–173. The six ability scores follow the printed block."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tomb of Annihilation, p. 231 · https://5e.tools/bestiary.html#stone%20juggernaut_toa",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#stone%20juggernaut_toa",
         "art": [
           {
             "file": "/assets/library/worker-art/stone-juggernaut-211c8c2c31b601d6.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stone_juggernaut"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tomb_of_annihilation"
+          }
+        }
       }
     ],
     "groups": ["Construct"]
@@ -35428,116 +35159,17 @@
       {
         "id": "printing-55b6d5f96ca780df151c3a1d",
         "label": "Chains of Asmodeus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 296",
-              "Hit dice · 16d20 + 128",
-              "Challenge · 20",
-              "Size · Gargantuan",
-              "Type · Dragon",
-              "Speed · walk 30 ft., burrow 20 ft., swim 60 ft.",
-              "Passive Perception · 21",
-              "Strength · 27",
-              "Dexterity · 14",
-              "Constitution · 26",
-              "Intelligence · 19",
-              "Wisdom · 20",
-              "Charisma · 19",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#styx%20dragon_coa",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "styx_dragon"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Gargantuan dragon with challenge rating 20. Named abilities include Amphibious, Stygian Wasting, Styx Dweller."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Dex +8",
-              "Con +14",
-              "Wis +11",
-              "Cha +10",
-              "Dexterity +8, Constitution +14, Wisdom +11, Charisma +10"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite · melee · +14 to hit · reach 5 ft. · 2d10 + 8 piercing · 2d6 poison",
-              "Tail · melee · +14 to hit · reach 10 ft. · 2d6 + 8 bludgeoning"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +21, Insight +11, Perception +11, Survival +17"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Draconic, Infernal"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["damage from spells"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["cold, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Amphibious", "Stygian Wasting · 8d8 necrotic damage", "Styx Dweller"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +14 to hit · 2d10 + 8 piercing damage · 2d6 poison damage · DC 19 Constitution save · reach 5 ft.",
-              "Tail · Melee attack · +14 to hit · 2d6 + 8 bludgeoning damage · Escape DC 22 · reach 10 ft. · Grappled",
-              "Constrict · 3d12 + 8 bludgeoning damage · DC 19 Constitution save · Grappled · Restrained",
-              "Frightful Presence · DC 18 Wisdom save · 1 minute · 24 hours · within 120 feet · Repeat the save at the end of each turn · Frightened",
-              "Stygian Breath (Recharge 5–6) · DC 19 Dexterity save · 12d8 poison damage · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Detect · Perception",
-              "Tail Attack · Grappled",
-              "Death Throw (Costs 3 Actions) · 6d6 bludgeoning damage · DC 18 Constitution save · 10 minutes · up to 100 feet · Restrained · Unconscious"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Unusual Dragons"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Chains of Asmodeus, p. 252 · https://5e.tools/bestiary.html#styx%20dragon_coa",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "chains_of_asmodeus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#styx%20dragon_coa"
+        }
       }
     ],
     "groups": ["Dragon"]
@@ -41221,83 +40853,6 @@
       {
         "id": "printing-c77fa68c6cb1b74f1d1132e8",
         "label": "Mordenkainen’s Tome of Foes",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 112",
-              "Hit dice · 15d8 + 45",
-              "Challenge · 9",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "XP · 5000",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 17",
-              "Int · 6",
-              "Wis · 11",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "This sorrowsworn throws out its harpoon-like arms to pull distant creatures into reach."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["coastal", "desert", "mountain", "underdark", "urban"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium monstrosity, neutral evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Natural armor."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Bludgeoning, piercing and slashing while in dim light or darkness."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Psychic Leech. At the start of the Lonely’s turn, each creature within 5 ft. must succeed on a DC 15 Wisdom save or take 10 (3d6) psychic damage.\nThrives on Company. The Lonely has advantage on attack rolls when at least two other creatures are within 30 ft. Otherwise, it has disadvantage on attack rolls."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Harpoon Arm attack and use Sorrowful Embrace.\nHarpoon Arm. Melee weapon attack, +7 to hit, reach 60 ft., one target. A hit deals 21 (4d8 + 3) piercing damage. It also grapples a Large or smaller creature (escape DC 15). The Lonely has two harpoon arms and can grapple up to two creatures at once.\nSorrowful Embrace. Every creature the Lonely has grappled makes a DC 15 Wisdom save. On a failure, it takes 18 (4d8) psychic damage. On a success, it takes half damage. Either way, the Lonely pulls each grappled creature up to 30 ft. directly toward itself."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen’s Tome of Foes, p. 232."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen's Tome of Foes, p. 232 · https://5e.tools/bestiary.html#the%20lonely_mtf",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#the%20lonely_mtf",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/271/445/1000/1000/636598968951394854.png",
         "art": [
@@ -41305,7 +40860,17 @@
             "file": "/assets/library/worker-art/lonely-sorrowsworn-388a9d47e4253c01.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_lonely"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_s_tome_of_foes"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -50639,148 +50204,17 @@
       {
         "id": "printing-26e22aeffedc781e65f60c50",
         "label": "Adventures in the Forgotten Realms: From Cyan Depths",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 156",
-              "Hit dice · 24d8 + 48",
-              "Challenge · 13",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 17",
-              "Strength · 10",
-              "Dexterity · 16",
-              "Constitution · 14",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · human",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#tyreus%2c%20illusionist_aitfr-fcd",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "tyreus_illusionist"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 13. Named abilities include Legendary Resistance (3/Day), Illusory Reality, Displacement (Recharges after Tyreus Casts an Illusion Spell of 1st Level or Higher)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +10", "Wis +7", "Intelligence +10, Wisdom +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +8 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 3 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +12, Deception +8, History +10, Perception +7"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Deep Speech, Draconic, Primordial, Sylvan"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Legendary Resistance (3/Day)",
-              "Illusory Reality · 1 minute",
-              "Displacement (Recharges after Tyreus Casts an Illusion Spell of 1st Level or Higher) · Speed becomes 0 · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +8 to hit · 1d4 + 3 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Modify Illusion · 1 minute"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Scrutinize · Investigation · Perception",
-              "Cast Cantrip",
-              "Cast Spell (Costs 1-3 Actions)"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 18 · +10 to hit · Fire bolt · Light · Mage hand · Minor illusion · Shocking grasp · Mage armor · Magic missile · Shield · Thunderwave · Invisibility · Mirror image · Phantasmal force · Counterspell · Fly · Lightning bolt · Major image · Banishment · Hallucinatory terrain · Phantasmal killer · Stoneskin · Conjure elemental · Mislead · Telekinesis · Disintegrate · Plane shift · Maze",
-              "Cantrips · fire bolt, light, mage hand, minor illusion, shocking grasp",
-              "Level 1 (4 slots) · mage armor, magic missile, shield, thunderwave",
-              "Level 2 (3 slots) · invisibility*, mirror image*, phantasmal force*",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt, major image*",
-              "Level 4 (3 slots) · banishment, hallucinatory terrain*, phantasmal killer*, stoneskin",
-              "Level 5 (2 slots) · conjure elemental, mislead*, telekinesis",
-              "Level 6 (1 slots) · disintegrate",
-              "Level 7 (1 slots) · plane shift",
-              "Level 8 (1 slots) · maze"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "Power Hungry",
-              "Mundane Fury",
-              "Selfish Pursuits",
-              "Lost to Ambition",
-              "Personality Traits",
-              "Ideals",
-              "Bonds",
-              "Flaws"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventures in the Forgotten Realms: From Cyan Depths, p. 11 · https://5e.tools/bestiary.html#tyreus%2C%20illusionist_aitfr-fcd",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Minor illusion (spell) · https://5e.tools/spells.html#minor%20illusion_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Thunderwave (spell) · https://5e.tools/spells.html#thunderwave_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Phantasmal force (spell) · https://5e.tools/spells.html#phantasmal%20force_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Major image (spell) · https://5e.tools/spells.html#major%20image_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Hallucinatory terrain (spell) · https://5e.tools/spells.html#hallucinatory%20terrain_phb",
-              "Phantasmal killer (spell) · https://5e.tools/spells.html#phantasmal%20killer_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Conjure elemental (spell) · https://5e.tools/spells.html#conjure%20elemental_phb",
-              "Mislead (spell) · https://5e.tools/spells.html#mislead_phb",
-              "Telekinesis (spell) · https://5e.tools/spells.html#telekinesis_phb",
-              "Disintegrate (spell) · https://5e.tools/spells.html#disintegrate_phb",
-              "Plane shift (spell) · https://5e.tools/spells.html#plane%20shift_phb",
-              "Maze (spell) · https://5e.tools/spells.html#maze_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Investigation (skill) · https://5e.tools/skills.html#investigation_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "adventures_in_the_forgotten_realms_from_cyan_depths"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#tyreus%2c%20illusionist_aitfr-fcd"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -54655,133 +54089,17 @@
       {
         "id": "printing-3897422f7694e580e152e39a",
         "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#vampire%20neonate_psi",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vampire_neonate"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Claws, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "The Nature of Vampirism",
-              "Vampire Appearance",
-              "Vampiric Glamer",
-              "Vampire Vulnerabilities",
-              "The Unquenchable Thirst",
-              "Vampire Personality",
-              "Vampire Bloodlines"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#vampire%20neonate_psi",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Vampire (creature) · https://5e.tools/bestiary.html#vampire_mm",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Priest (creature) · https://5e.tools/bestiary.html#priest_mm",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Thaumaturgy (spell) · https://5e.tools/spells.html#thaumaturgy_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Guiding bolt (spell) · https://5e.tools/spells.html#guiding%20bolt_phb",
-              "Sanctuary (spell) · https://5e.tools/spells.html#sanctuary_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Spiritual weapon (spell) · https://5e.tools/spells.html#spiritual%20weapon_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Spirit guardians (spell) · https://5e.tools/spells.html#spirit%20guardians_phb",
-              "Mage (creature) · https://5e.tools/bestiary.html#mage_mm",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_innistrad"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#vampire%20neonate_psi"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -65443,103 +64761,17 @@
       {
         "id": "printing-834d7ebc6ab659c0fa6d3684",
         "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 58",
-              "Hit dice · 9d8 + 18",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 14",
-              "Armor class notes · in humanoid form",
-              "Strength · 15",
-              "Dexterity · 13",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 11",
-              "Charisma · 10",
-              "Creature tags · human, shapechanger",
-              "Alignment · chaotic evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 3. Named abilities include Shapechanger, Keen Hearing and Smell, Howlpack: Vildin."
-            ]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["walk · (40 ft. in canid form)"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["12 · in canid form"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite (Canid Form Only) · melee · +4 to hit · reach 5 ft. · 1d8 + 2 piercing",
-              "Claws (Canid Form Only) · melee · +4 to hit · reach 5 ft. · 2d4 + 2 slashing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +4, Stealth +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common (can't speak in canid form)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "bludgeoning, piercing, slashing from nonmagical attacks not made with silvered weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Shapechanger",
-              "Keen Hearing and Smell · Perception",
-              "Howlpack: Vildin · 0 hit points"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack (Canid Form Only)",
-              "Bite (Canid Form Only) · Melee attack · +4 to hit · 1d8 + 2 piercing damage · reach 5 ft.",
-              "Claws (Canid Form Only) · Melee attack · +4 to hit · 2d4 + 2 slashing damage · reach 5 ft.",
-              "Spear (Human Form Only) · Melee or ranged attack · +4 to hit · 1d6 + 2 piercing damage · 1d8 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "The Nature of Lycanthropy",
-              "A Tenuous Hold on Humanity",
-              "A Natural Killing Machine",
-              "Transmitting the Curse",
-              "Werewolf Howlpacks"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 15 · https://5e.tools/bestiary.html#werewolf%20(krallenhorde)_psi",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#werewolf%20(krallenhorde)_psi",
-        "variantName": "Krallenhorde"
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "werewolf"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_innistrad"
+          }
+        }
       },
       {
         "id": "printing-98d60b71a39a0392ab43206e",
@@ -69126,99 +68358,17 @@
       {
         "id": "printing-ca116a471ac5ce210da13d27",
         "label": "Minsc and Boo's Journal of Villainy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 55",
-              "Hit dice · 10d8 + 10",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Armor class notes · while in humanoid form",
-              "Strength · 18",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 10",
-              "Wisdom · 8",
-              "Charisma · 15",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#wolfwere_mabjov",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "wolfwere"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 4. Named abilities include Keen Hearing and Smell, Pack Tactics, Multiattack (Hybrid form only)."
-            ]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["walk · (40 ft. in dire wolf form)"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["13 · while in wolf/hybrid form"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite (Wolf or Hybrid form only) · melee · +7 to hit · reach 5 ft. · 2d6 + 4 piercing",
-              "Claws (Hybrid form only) · melee · +7 to hit · reach 5 ft. · 2d4 + 4 slashing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common (can't speak in wolf form)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "bludgeoning, piercing, slashing damage from nonmagical weapons that aren't iron"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Keen Hearing and Smell · Perception",
-              "Pack Tactics · within 5 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack (Hybrid form only)",
-              "Longsword (Humanoid form only) · Melee attack · +7 to hit · 1d8 + 4 slashing damage · 1d10 + 5 slashing damage · reach 5 ft.",
-              "Bite (Wolf or Hybrid form only) · Melee attack · +7 to hit · 2d6 + 4 piercing damage · DC 14 Strength save · reach 5 ft. · Prone",
-              "Claws (Hybrid form only) · Melee attack · +7 to hit · 2d4 + 4 slashing damage · reach 5 ft.",
-              "Lethargic Song (Humanoid form only) · DC 13 Wisdom save · 10 minutes · 24 hours · within 200 feet · Repeat the save at the end of each turn · Slow",
-              "Change Shape"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Strange Packs", "Myriad Forms", "A Sedating Melody"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Minsc and Boo's Journal of Villainy, p. 155 · https://5e.tools/bestiary.html#wolfwere_mabjov",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Slow (spell) · https://5e.tools/spells.html#slow_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "minsc_and_boo_s_journal_of_villainy"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#wolfwere_mabjov"
+        }
       },
       {
         "id": "printing-365afc0baf55c0de43f29b68",
@@ -69245,99 +68395,17 @@
       {
         "id": "printing-92623d333bf18204d0d0533b",
         "label": "Minsc and Boo's Journal of Villainy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 104",
-              "Hit dice · 16d8 + 32",
-              "Challenge · 6",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 16",
-              "Armor class notes · while in humanoid form",
-              "Strength · 20",
-              "Dexterity · 14",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 8",
-              "Charisma · 16",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#wolfwere%20alpha_mabjov",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "wolfwere_alpha"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 6. Named abilities include Keen Hearing and Smell, Pack Tactics, Multiattack (Hybrid form only)."
-            ]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["walk · (40 ft. in dire wolf form)"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["13 · while in wolf/hybrid form"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite (Wolf or Hybrid form only) · melee · +8 to hit · reach 5 ft. · 2d6 + 5 piercing",
-              "Claws (Hybrid form only) · melee · +8 to hit · reach 5 ft. · 2d4 + 5 slashing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common (can't speak in wolf form)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "bludgeoning, piercing, slashing damage from nonmagical weapons that aren't iron"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Keen Hearing and Smell · Perception",
-              "Pack Tactics · within 5 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack (Hybrid form only)",
-              "Longsword (Humanoid form only) · Melee attack · +8 to hit · 1d8 + 5 slashing damage · 1d10 + 6 slashing damage · reach 5 ft.",
-              "Bite (Wolf or Hybrid form only) · Melee attack · +8 to hit · 2d6 + 5 piercing damage · DC 15 Strength save · reach 5 ft. · Prone",
-              "Claws (Hybrid form only) · Melee attack · +8 to hit · 2d4 + 5 slashing damage · reach 5 ft.",
-              "Lethargic Song (Humanoid form only) · DC 16 Wisdom save · 10 minutes · 24 hours · within 200 feet · Repeat the save at the end of each turn · Slow",
-              "Change Shape"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Strange Packs", "Myriad Forms", "A Sedating Melody"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Minsc and Boo's Journal of Villainy, p. 154 · https://5e.tools/bestiary.html#wolfwere%20alpha_mabjov",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Slow (spell) · https://5e.tools/spells.html#slow_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "minsc_and_boo_s_journal_of_villainy"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#wolfwere%20alpha_mabjov"
+        }
       }
     ],
     "groups": ["Humanoid"],
