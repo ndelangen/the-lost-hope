@@ -3198,6 +3198,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/the-clogged-mill.png',
   },
   {
+    id: 'scenes-two-crews-one-crystal',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/two-crews-one-crystal.png',
+    repositoryPath: 'assets/images/content/scenes/two-crews-one-crystal.png',
+  },
+  {
     id: 'scenes-light-walks-auren-through-fajanet',
     role: 'illustration',
     logicalSource: '/assets/scenes/light-walks-auren-through-fajanet.png',
