@@ -477,11 +477,11 @@ export default createScene({
           when: [['They ask what he was, or what Light knows of him.']],
           response: [
             [
-              'Nothing of ',
+              'His books hold what the guild tracks on anyone it deals with: who ',
               refs.pcs.auren,
-              ' is in his records: the shadow only kills and takes people, and ',
+              ' was, what he did, and the intel and operations he touched. They hold nothing that kept him from getting lost: ',
               refs.pcs.auren,
-              ' never used Arcane Dust. He answers each question truthfully from what he saw on the walk. It costs him nothing to say.',
+              ' never used Arcane Dust, and the shadow only kills and takes people. He answers each question truthfully from those records and from what he saw on the walk. It costs him nothing to say.',
             ],
           ],
         },
