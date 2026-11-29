@@ -50608,106 +50608,17 @@
       {
         "id": "printing-c7ab38f8943871c72a777ac9",
         "label": "Chains of Asmodeus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 207",
-              "Hit dice · 18d12 + 90",
-              "Challenge · 17",
-              "Size · Huge",
-              "Type · Aberration",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 19",
-              "Strength · 22",
-              "Dexterity · 16",
-              "Constitution · 20",
-              "Intelligence · 20",
-              "Wisdom · 16",
-              "Charisma · 20",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#tyrant%20shadow_coa",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "tyrant_shadow"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge aberration with challenge rating 17. Named abilities include Empath, Undying Connection, Claw."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +11", "Wis +9", "Intelligence +11, Wisdom +9"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claw · melee · +12 to hit · reach 5 ft. · 3d6 + 6 necrotic · 2d6 psychic"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +11, Deception +17, Perception +9, Stealth +15"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands all, telepathy 300 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "necrotic, poison, psychic, bludgeoning, piercing, slashing from nonmagical attacks"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, charmed, frightened, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Empath", "Undying Connection · 1d20 · within 1 mile"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claw · Melee attack · +12 to hit · 3d6 + 6 necrotic damage · 2d6 psychic damage · reach 5 ft.",
-              "Cloak of Shadows · 1 minute · Invisible · Daylight",
-              "Empathic Link · DC 19 Intelligence save · 2d12 psychic damage · Repeat the save at the end of each turn",
-              "Shadows of Death (Recharge 6) · DC 19 Wisdom save · 6d8 necrotic damage · 1 minute · Repeat the save at the end of each turn · Frightened"
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Change Shape"]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Shadow Blink · up to 60 feet",
-              "Shapeshift",
-              "Mind Spike (Costs 2 Actions) · Ranged attack · +11 to hit · 2d10 + 5 psychic damage · range 300 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Bred from Denial", "Shifting Stalkers", "Personal Nemeses"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Chains of Asmodeus, p. 255 · https://5e.tools/bestiary.html#tyrant%20shadow_coa",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Daylight (spell) · https://5e.tools/spells.html#daylight_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "chains_of_asmodeus"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#tyrant%20shadow_coa"
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -50953,158 +50864,17 @@
       {
         "id": "printing-9a49e298a89f22855d3de65d",
         "label": "Plane Shift: Zendikar",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 22",
-              "Hit points · 313",
-              "Hit dice · 19d12 + 190",
-              "Challenge · 23",
-              "Size · Huge",
-              "Type · Celestial",
-              "Speed · walk 50 ft., fly 50 ft., swim 50 ft.",
-              "Passive Perception · 16",
-              "Initiative · 5",
-              "Strength · 30",
-              "Dexterity · 21",
-              "Constitution · 30",
-              "Intelligence · 21",
-              "Wisdom · 22",
-              "Charisma · 27",
-              "Creature tags · titan"
-            ]
+        "source": "https://5e.tools/bestiary.html#ulamog_psz",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ulamog"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge celestial with challenge rating 23. Named abilities include Legendary Resistance (3/Day), Magic Resistance, Magic Weapons."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +17",
-              "Int +12",
-              "Wis +13",
-              "Cha +15",
-              "Strength +17, Intelligence +12, Wisdom +13, Charisma +15"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +13", "Persuasion +15", "Insight +13, Persuasion +15"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "bludgeoning, piercing, slashing (from nonmagical attacks)",
-              "psychic",
-              "bludgeoning, piercing, slashing from nonmagical attacks, psychic"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Empyrean"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Eldrazi"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Legendary Resistance (3/Day) · 3/Day", "Magic Resistance", "Magic Weapons"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Maul · melee · +17 to hit · reach 10 ft. · DC 15 Con · 6d6 + 10 bludgeoning (hit) · stunned",
-              "Bolt · ranged · +15 to hit · range 600 ft. · 7d6 damage (hit)"
-            ]
-          },
-          {
-            "title": "Legendary Actions mechanics",
-            "lines": [
-              "Attack",
-              "Bolster · charmed · frightened",
-              "Trembling Strike (Costs 2 Actions) · DC 25 Str · prone"
-            ]
-          },
-          {
-            "title": "Spellcasting mechanics",
-            "lines": ["Innate Spellcasting · +15 to hit"]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Legendary Resistance (3/Day)", "Magic Resistance", "Magic Weapons"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Maul · Melee attack · +17 to hit · 6d6 + 10 bludgeoning damage · DC 15 Constitution save · reach 10 ft. · Stunned",
-              "Bolt · Ranged attack · +15 to hit · 7d6 · range 600 ft."
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Attack",
-              "Bolster · within 120 feet · end of its next turn · Charmed · Frightened",
-              "Trembling Strike (Costs 2 Actions) · DC 25 Strength save · within 60 feet · Prone"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Charisma · DC 23 · +15 to hit · Greater restoration · Pass without trace · Water breathing · Water walk · Commune · Dispel evil and good · Earthquake · Fire storm · Plane shift",
-              "At will · greater restoration, pass without trace, water breathing, water walk",
-              "1/day each · commune, dispel evil and good, earthquake, fire storm, plane shift (self only)"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Empyrean"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Zendikar, p. 38 · https://5e.tools/bestiary.html#ulamog_psz",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Pass without trace (spell) · https://5e.tools/spells.html#pass%20without%20trace_phb",
-              "Water breathing (spell) · https://5e.tools/spells.html#water%20breathing_phb",
-              "Water walk (spell) · https://5e.tools/spells.html#water%20walk_phb",
-              "Commune (spell) · https://5e.tools/spells.html#commune_phb",
-              "Dispel evil and good (spell) · https://5e.tools/spells.html#dispel%20evil%20and%20good_phb",
-              "Earthquake (spell) · https://5e.tools/spells.html#earthquake_phb",
-              "Fire storm (spell) · https://5e.tools/spells.html#fire%20storm_phb",
-              "Plane shift (spell) · https://5e.tools/spells.html#plane%20shift_phb",
-              "Stunned (condition) · https://5e.tools/conditionsdiseases.html#stunned_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Empyrean (creature) · https://5e.tools/bestiary.html#empyrean_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_zendikar"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#ulamog_psz"
+        }
       }
     ],
     "groups": ["Celestial"],

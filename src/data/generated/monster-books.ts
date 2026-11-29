@@ -526,6 +526,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ahuizotl: {
     creature_codex: [],
   },
+  aida_reedmane: {
+    humblewood_tales: [],
+  },
   air_elemental: {
     basic_rules_2018: [],
     monster_manual_2014: [
@@ -1154,6 +1157,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   aphemia: {
     mythic_odysseys_of_theros: [],
+  },
+  apprentice: {
+    the_house_of_lament: [],
   },
   apprentice_wizard: {
     mordenkainen_presents_monsters_of_the_multiverse: ['spelljammer_academy'],
@@ -2072,6 +2078,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   big_momma: {
     spelljammer_adventures_in_space: [],
+  },
+  big_water_slurpent: {
+    adventure_with_muk: [],
   },
   big_xorn: {
     waterdeep_dungeon_of_the_mad_mage: [],
@@ -3753,6 +3762,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   crystal_battleaxe: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
+  crystal_cave_merfolk: {
+    adventure_with_muk: [],
+  },
   crystal_dragon_wyrmling: {
     fizban_s_treasury_of_dragons: [],
   },
@@ -3931,6 +3943,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   dankwood_grung: {
     muk_s_guide_to_everything_he_learned_from_tasha: [],
+  },
+  dankwood_hag: {
+    adventure_with_muk: [],
   },
   dao: {
     monster_manual_2014: [
@@ -4306,6 +4321,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ],
     mordenkainen_presents_monsters_of_the_multiverse: ['mordenkainen_s_tome_of_foes'],
   },
+  derro_apprentice: {
+    quests_from_the_infinite_staircase: [],
+  },
   derro_explorer: {
     tome_of_beasts_2: [],
   },
@@ -4472,6 +4490,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   disembodied_psyche: {
     monsters_of_drakkenheim: [],
   },
+  dispater: {
+    chains_of_asmodeus: [],
+  },
   displaced_dreg: {
     dungeons_of_drakkenheim: [],
   },
@@ -4617,6 +4638,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   dr_everett_freed_reanimator: {
     monsters_of_drakkenheim: [],
+  },
+  dracohydra: {
+    fizban_s_treasury_of_dragons: [],
   },
   dracolich: {
     monster_manual_2024: [],
@@ -5129,6 +5153,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   dvarapala: {
     creature_codex: [],
   },
+  dwarf: {
+    adventure_with_muk: [],
+  },
   dwarf_skeleton: {
     phandelver_and_below_the_shattered_obelisk: [],
   },
@@ -5341,6 +5368,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monsters_of_drakkenheim: [],
   },
   elemental_cataclysm: {
+    monster_manual_2024: [],
+  },
+  elemental_cultist: {
     monster_manual_2024: [],
   },
   elemental_locus: {
@@ -6658,6 +6688,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ghallanda_troubleshooter: {
     eberron_forge_of_the_artificer: [],
   },
+  ghamoo_ra: {
+    d_d_world_of_warcraft: [],
+  },
   ghast: {
     ddep2_mulmaster_undone_v2: [
       'ddal04_03_the_executioner',
@@ -6810,6 +6843,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   giant_coral_snake: {
     ghosts_of_saltmarsh: [],
+  },
+  giant_corrupted_rat: {
+    stranger_things_welcome_to_the_hellfire_club: [],
   },
   giant_crab: {
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
@@ -7617,6 +7653,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ravenloft_the_horrors_within: [],
     van_richten_s_guide_to_ravenloft: [],
   },
+  greater_tyrant_shadow: {
+    chains_of_asmodeus: [],
+  },
   greater_zombie: {
     tales_from_the_yawning_portal: [],
   },
@@ -8217,6 +8256,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   hashutu: {
     phandelver_and_below_the_shattered_obelisk: [],
   },
+  hastain: {
+    spelljammer_adventures_in_space: [],
+  },
   haungharassk: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
@@ -8304,6 +8346,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   hedrun_arnsfirth: {
     tales_from_the_yawning_portal: [],
+  },
+  hedy_crest: {
+    humblewood_tales: [],
   },
   heggarna: {
     tome_of_beasts_2: [],
@@ -8885,6 +8930,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   ice_mephit_summoner: {
     monster_manual_2014: [],
+  },
+  ice_piercer: {
+    icewind_dale_rime_of_the_frostmaiden: [],
   },
   ice_spider: {
     storm_king_s_thunder: [],
@@ -9811,6 +9859,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   kongamato: {
     tome_of_beasts: [],
   },
+  kopoha: {
+    turn_of_fortune_s_wheel: [],
+  },
   koptourok: {
     flee_mortals: [],
     where_evil_lives: [],
@@ -10109,6 +10160,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     tome_of_beasts: [],
   },
   lendarick_rootborn: {
+    humblewood_tales: [],
+  },
+  lenny: {
     humblewood_tales: [],
   },
   lenore_von_kessel: {
@@ -11645,6 +11699,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   nathaniel_flint_pilgrimage_leader: {
     monsters_of_drakkenheim: [],
   },
+  nauk: {
+    minsc_and_boo_s_journal_of_villainy: [],
+  },
   navid: {
     journeys_through_the_radiant_citadel: [],
   },
@@ -12704,6 +12761,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     curse_of_strahd: [],
   },
   piercer: {
+    icewind_dale_rime_of_the_frostmaiden: [],
     monster_manual_2014: [
       'icewind_dale_rime_of_the_frostmaiden',
       'princes_of_the_apocalypse_online_supplement',
@@ -16844,11 +16902,17 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   tyrant: {
     plane_shift_ixalan: [],
   },
+  tyrant_shadow: {
+    chains_of_asmodeus: [],
+  },
   udaak: {
     explorer_s_guide_to_wildemount: [],
   },
   uktarl_krannoc: {
     waterdeep_dungeon_of_the_mad_mage: [],
+  },
+  ulamog: {
+    plane_shift_zendikar: [],
   },
   ulburto_scout: {
     ddex1_03_shadows_over_the_moonsea: [],

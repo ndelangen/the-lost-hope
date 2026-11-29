@@ -121,11 +121,11 @@ test('uses the existing fifth-edition glossary for compatible staged printings',
 })
 
 test('retains incomplete printings with their status, hold notes, and existing art', () => {
-  const dm = getLibraryEntry('monsters', 'ghamoo-ra', true)!
+  const dm = getLibraryEntry('monsters', 'axolotl-giant', true)!
   expect(dm.selected.status).toBe('Incomplete')
   expect(dm.sections.map(({ title }) => title)).toContain('Source hold')
   expect(dm.art.length).toBeGreaterThan(0)
-  const player = getLibraryEntry('monsters', 'ghamoo-ra', false)!
+  const player = getLibraryEntry('monsters', 'axolotl-giant', false)!
   expect(player.selected.status).toBeUndefined()
   expect(player.sections).toEqual([])
 })

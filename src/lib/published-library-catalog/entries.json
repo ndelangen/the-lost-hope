@@ -15984,91 +15984,17 @@
       {
         "id": "printing-18696ef8d6ea9ccc0cf9df65",
         "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 126",
-              "Hit dice · 12d12 + 48",
-              "Challenge · 7",
-              "Size · Huge",
-              "Type · Beast",
-              "Speed · walk 20 ft., swim 80 ft.",
-              "Passive Perception · 8",
-              "Strength · 19",
-              "Dexterity · 16",
-              "Constitution · 18",
-              "Intelligence · 5",
-              "Wisdom · 7",
-              "Charisma · 3",
-              "Alignment · unaligned",
-              "Initiative · +6"
-            ]
+        "source": "https://5e.tools/bestiary.html#ghamoo-ra_wow",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ghamoo_ra"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge beast with challenge rating 7. Named abilities include Amphibious, Legendary Resistance (1/Day), Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +7", "Con +7", "Strength +7, Constitution +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claw · melee · +7 to hit · reach 10 ft. · 1d8 + 4 slashing"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Amphibious", "Legendary Resistance (1/Day)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +7 to hit · 2d10 + 4 piercing damage · Escape DC 14 · reach 10 ft. · Grappled",
-              "Claw · Melee attack · +7 to hit · 1d8 + 4 slashing damage · reach 10 ft.",
-              "Shell Spin (Recharge 5–6) · Dexterity save · DC 14 · 6d6 bludgeoning damage · within 5 feet · end of its next turn · Speed · Grappled · Prone"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Headbutt · Melee attack · +7 to hit · 1d10 + 4 bludgeoning damage · reach 10 ft. · up to 10 feet",
-              "Pursue · Speed"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ghamoo-Ra"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft, p. 175 · https://5e.tools/bestiary.html#ghamoo-ra_wow",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_xphb",
-              "Speed (rule) · https://5e.tools/variantrules.html#speed_xphb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_xphb"
-            ]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "D&D: World of Warcraft, Chapter 6, Blackfathom Deeps, indexed p. 175",
-              "https://www.dndbeyond.com/monsters/6888405-ghamoo-ra"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "d_d_world_of_warcraft"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Incomplete",
-        "source": "https://5e.tools/bestiary.html#ghamoo-ra_wow"
+        }
       }
     ],
     "groups": ["Beast"],
