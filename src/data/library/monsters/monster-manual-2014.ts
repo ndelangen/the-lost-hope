@@ -9566,6 +9566,40 @@ export default createPublicationMonsters({
               },
             ],
           },
+          {
+            key: 'polearm',
+            name: 'Polearm',
+            replaces: ['multiattack'],
+            abilities: [
+              {
+                key: 'multiattack',
+                name: 'Multiattack',
+                timing: 'action',
+                icon: 'gi/GiPaw',
+                text: [
+                  'The devil makes two attacks: one with its hooked polearm and one with its sting.',
+                ],
+              },
+              {
+                key: 'hooked-polearm',
+                name: 'Hooked Polearm',
+                timing: 'action',
+                icon: 'lucide/Target',
+                intent: 'damage',
+                attack: {
+                  kind: 'melee',
+                  ability: 'str',
+                  reach: 10,
+                  damage: [{ dice: '2d12', type: rules.piercing, addModifier: true }],
+                },
+                text: [
+                  'If the target is a Huge or smaller creature, it is ',
+                  rules.grappled,
+                  " (escape DC 14). Until this grapple ends, the devil can't use its polearm on another target.",
+                ],
+              },
+            ],
+          },
         ],
         size: 'large',
         type: 'fiend',
@@ -17558,6 +17592,32 @@ export default createPublicationMonsters({
         scores: { str: 14, dex: 15, con: 13, int: 7, wis: 12, cha: 8 },
         skills: { perception: 'proficient', stealth: 'proficient', survival: 'proficient' },
         senses: { darkvision: 60 },
+        options: [
+          {
+            key: 'web-garrote',
+            name: 'Web Garrote',
+            abilities: [
+              {
+                key: 'web-garrote',
+                name: 'Web Garrote',
+                timing: 'action',
+                icon: 'gi/GiSpiderWeb',
+                intent: 'damage',
+                attack: {
+                  kind: 'melee',
+                  ability: 'str',
+                  reach: 5,
+                  damage: [{ dice: '1d4', type: rules.bludgeoning, addModifier: true }],
+                },
+                text: [
+                  'The target is ',
+                  rules.grappled,
+                  " (escape DC 12). Until this grapple ends, the target can't breathe, and the ettercap has advantage on attack rolls against it.",
+                ],
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'spider-climb',
@@ -23082,6 +23142,25 @@ export default createPublicationMonsters({
         damageResistances: [rules.cold, rules.fire, rules.lightning],
         damageImmunities: [rules.poison],
         conditionImmunities: [rules.poisoned],
+        options: [
+          {
+            key: 'summoner',
+            name: 'Summoner',
+            abilities: [
+              {
+                key: 'summon-demon',
+                name: 'Summon Demon',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  "The demon chooses what to summon and attempts a magical summoning. A glabrezu has a 30 percent chance of summoning 1d3 vrocks, 1d2 hezrous, or one glabrezu. A summoned demon appears in an unoccupied space within 60 feet of its summoner, acts as an ally of its summoner, and can't summon other demons. It remains for 1 minute, until it or its summoner dies, or until its summoner dismisses it as an action.",
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'innate-spellcasting',
@@ -27106,6 +27185,41 @@ export default createPublicationMonsters({
                 ],
                 uses: 1,
                 recharge: 'Long rest',
+              },
+            ],
+          },
+          {
+            key: 'spear',
+            name: 'Spear',
+            replaces: ['multiattack'],
+            abilities: [
+              {
+                key: 'multiattack',
+                name: 'Multiattack',
+                timing: 'action',
+                icon: 'gi/GiPaw',
+                text: ['The devil makes two attacks: one with its spear and one with its tail.'],
+              },
+              {
+                key: 'ice-spear',
+                name: 'Ice Spear',
+                timing: 'action',
+                icon: 'gi/GiThrownDaggers',
+                intent: 'damage',
+                attack: {
+                  kind: 'melee',
+                  ability: 'str',
+                  reach: 10,
+                  damage: [
+                    { dice: '2d8', type: rules.piercing, addModifier: true },
+                    { dice: '3d6', type: rules.cold },
+                  ],
+                },
+                text: [
+                  'If the target is a creature, it must succeed on a ',
+                  { dc: 'dex', save: 'con' },
+                  " Constitution saving throw, or for 1 minute, its speed is reduced by 10 feet; it can take either an action or a bonus action on each of its turns, not both; and it can't take reactions. The target can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+                ],
               },
             ],
           },
