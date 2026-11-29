@@ -29,7 +29,7 @@ export default createScene({
             ['ESCORT WANTED. Salvage crew hauling a cannon barrel out of the field. 60 gp.'],
             ['MILL WHEEL STUCK. Something living in the sludge. Clear it. 80 gp.'],
             [
-              'THIEVES. Building materials going missing from this site at night. Catch them. 40 gp.',
+              'DISPUTE. Two crews claim the same find. One of them is lying. Tell me which. 40 gp. (SCAM)',
             ],
             [
               'HOLD CLEARANCE. Two of my men went into a crashed ship’s hold and did not come out. Clear it. 120 gp and first pick.',
@@ -58,8 +58,8 @@ export default createScene({
         },
         {
           icon: 'gi/GiPathDistance',
-          when: [['They take the thieves job.']],
-          response: [['Run ', refs.scenes.thieves_on_the_building_site, '.']],
+          when: [['They take the dispute job.']],
+          response: [['Run ', refs.scenes.two_crews_one_crystal, '.']],
         },
         {
           icon: 'gi/GiPathDistance',
