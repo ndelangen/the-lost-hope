@@ -87,9 +87,14 @@ export default createScene({
         {
           note: [
             [
-              'Not passing the walk is the death of ',
+              'Warn ',
               refs.pcs.auren,
-              '. Consider briefing his player beforehand that this scene can kill his character, without saying how.',
+              '’s player beforehand: if he takes the wrong actions in this scene, his character risks permanent death. Do not say how.',
+            ],
+            [
+              'A lot has to go wrong for him to die: he has to refuse ',
+              refs.npcs.light_13th_marshal,
+              '’s price and then win the save against him, or never ask to be saved and lose the night.',
             ],
           ],
         },
@@ -664,6 +669,23 @@ export default createScene({
           ],
         },
         {
+          do: [
+            [
+              'If ',
+              refs.pcs.auren,
+              ' refused the price and wins that ',
+              refs.rules.cha,
+              ' ',
+              refs.rules.saving_throw,
+              ', he keeps the perfect recording, and ',
+              refs.npcs.light_13th_marshal,
+              ' lets go of him. He steps back into the dark and leaves him outside. The shadow takes ',
+              refs.pcs.auren,
+              ', and he dies.',
+            ],
+          ],
+        },
+        {
           note: [
             [
               'It is smoke and mirrors too: ',
@@ -676,9 +698,7 @@ export default createScene({
               ' choosing for himself is the first step toward becoming human by his own hand. The DC 15 is a proposal.',
             ],
             [
-              'Not worked out yet: what a successful save gives a refusing ',
-              refs.pcs.auren,
-              ', and whether the guild tattoo lets him reach into a member’s mind at all.',
+              'Not worked out yet: whether the guild tattoo lets him reach into a member’s mind at all.',
             ],
           ],
         },
@@ -701,7 +721,9 @@ export default createScene({
               refs.pcs.auren,
               ' refuses, ',
               refs.npcs.light_13th_marshal,
-              ' still saves him and takes the memory all the same.',
+              ' still tries to save him by force. Only if ',
+              refs.pcs.auren,
+              ' also beats the paradox is he left to the shadow.',
             ],
           ],
         },
@@ -750,6 +772,20 @@ export default createScene({
               'The fear he showed still counts. If it came too early or too big, ',
               refs.npcs.light_13th_marshal,
               ' saves him anyway, but he has noted it.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShadowGrasp',
+          when: [[refs.pcs.auren, ' refused the price and beat the paradox.']],
+          response: [
+            [
+              refs.npcs.light_13th_marshal,
+              ' leaves him outside, and the shadow takes him. ',
+              refs.pcs.auren,
+              ' dies, and what the shadow strips from him ends up in the records of ',
+              refs.npcs.light_13th_marshal,
+              '.',
             ],
           ],
         },
