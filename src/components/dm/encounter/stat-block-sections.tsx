@@ -56,7 +56,7 @@ export function StatBlockHeadline({ stats, block }: { stats: AnyStatBlock; block
         <>
           <RuleTerm rule={refs.rules.challenge_rating} /> {stats.cr} ({block.experience} XP) ·{' '}
         </>
-      ) : // A summoned creature or companion has no challenge rating: it follows its owner.
+      ) : // A summoned creature, a companion, or an NPC the book prints without one has no challenge rating.
       null}
       <RuleTerm rule={refs.rules.proficiency_bonus} /> {signed(block.proficiencyBonus)}
     </p>

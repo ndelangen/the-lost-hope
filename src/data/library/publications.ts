@@ -963,4 +963,12 @@ export default createPublications({
     name: 'Vecna Dossier',
     ruleset: '5e-2014',
   },
+  the_house_of_lament: {
+    name: 'The House of Lament',
+    ruleset: '5e-2014',
+  },
+  essentials_kit: {
+    name: 'Essentials Kit',
+    ruleset: '5e-2014',
+  },
 })

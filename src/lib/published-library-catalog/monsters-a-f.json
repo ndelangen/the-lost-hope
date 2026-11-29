@@ -18587,80 +18587,17 @@
       {
         "id": "printing-5fff3cf5bcb0efa06a771f8e",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 13",
-              "Hit dice · 2d8 + 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 12",
-              "Strength · 14",
-              "Dexterity · 11",
-              "Constitution · 15",
-              "Intelligence · 10",
-              "Wisdom · 11",
-              "Charisma · 11",
-              "Creature tags · tag dwarf, prefix Shield",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#augrek%20brighthelm_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "augrek_brighthelm"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Dwarven Resilience, Roleplaying Information, Warhammer."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +4, Perception +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dwarvish"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Dwarven Resilience", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Warhammer · Melee attack · +4 to hit · 1d8 + 2 bludgeoning damage · 1d10 + 2 bludgeoning damage · reach 5 ft.",
-              "Heavy Crossbow · Ranged attack · +2 to hit · 1d10 piercing damage · range 100/400 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 247 · https://5e.tools/bestiary.html#augrek%20brighthelm_skt",
-              "Chain shirt (item) · https://5e.tools/items.html#chain%20shirt_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#augrek%20brighthelm_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -26634,79 +26571,17 @@
       {
         "id": "printing-92ec74d988f40f490bbdb532",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 18",
-              "Hit dice · 4d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 10",
-              "Intelligence · 16",
-              "Wisdom · 12",
-              "Charisma · 16",
-              "Creature tags · tag human, prefix Illuskan",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#beldora_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "beldora"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Roleplaying Information, Shortsword, Hand Crossbow."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 slashing",
-              "Hand Crossbow · ranged · +4 to hit · range 30/120 ft. · 1d6 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +5, Insight +3, Investigation +5, Perception +5, Persuasion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Dwarvish, Halfling"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Shortsword · Melee attack · +4 to hit · 1d6 + 2 slashing damage · reach 5 ft.",
-              "Hand Crossbow · Ranged attack · +4 to hit · 1d6 + 2 piercing damage · range 30/120 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Duck and Cover · Grappled · Restrained"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 249 · https://5e.tools/bestiary.html#beldora_skt",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#beldora_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -52437,76 +52312,17 @@
       {
         "id": "printing-8e54dac72a90d37cb71438b8",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 52",
-              "Hit dice · 8d8 + 16",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 16",
-              "Dexterity · 11",
-              "Constitution · 14",
-              "Intelligence · 11",
-              "Wisdom · 11",
-              "Charisma · 15",
-              "Creature tags · tag human, prefix Chondathan",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#darathra%20shendrel_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "darathra_shendrel"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Brave, Roleplaying Information, Greatsword."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greatsword · melee · +5 to hit · reach 5 ft. · 2d6 + 3 slashing",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["History +2, Intimidation +4, Investigation +2, Perception +2, Persuasion +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Brave · Frightened", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Greatsword · Melee attack · +5 to hit · 2d6 + 3 slashing damage · reach 5 ft.",
-              "Heavy Crossbow · Ranged attack · +2 to hit · 1d10 piercing damage · range 100/400 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 253 · https://5e.tools/bestiary.html#darathra%20shendrel_skt",
-              "Breastplate (item) · https://5e.tools/items.html#breastplate_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#darathra%20shendrel_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -53130,77 +52946,17 @@
       {
         "id": "printing-2a1c3b4f8187f18a5d6f38da",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 15",
-              "Dexterity · 15",
-              "Constitution · 12",
-              "Intelligence · 10",
-              "Wisdom · 11",
-              "Charisma · 11",
-              "Creature tags · tag human, prefix Illuskan",
-              "Alignment · neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#darz%20helgar_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "darz_helgar"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Sneak Attack (1/Turn), Roleplaying Information, Shortsword."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 piercing",
-              "Sling · ranged · +4 to hit · range 30/120 ft. · 1d4 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Intimidation +2, Sleight Of Hand +4, Stealth +4"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Sneak Attack (1/Turn) · 2d6 · within 5 feet · Incapacitated",
-              "Roleplaying Information"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Shortsword · Melee attack · +4 to hit · 1d6 + 2 piercing damage · reach 5 ft.",
-              "Sling · Ranged attack · +4 to hit · 1d4 + 2 piercing damage · range 30/120 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 253 · https://5e.tools/bestiary.html#darz%20helgar_skt",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#darz%20helgar_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -59855,75 +59611,17 @@
       {
         "id": "printing-7ad7504facee65d148be2796",
         "label": "The House of Lament",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 12",
-              "Dexterity · 9",
-              "Constitution · 10",
-              "Intelligence · 11",
-              "Wisdom · 13",
-              "Charisma · 9",
-              "Proficiency bonus · +2"
-            ]
+        "source": "https://5e.tools/bestiary.html#disciple_hol",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "disciple"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Mace, Sacred Flame (Cantrip)."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +3", "Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Mace · melee · +3 to hit · reach 5 ft. · 1d6 + 1 bludgeoning"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Religion +2"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Mace · Melee attack · +3 to hit · 1d6 + 1 bludgeoning damage · reach 5 ft.",
-              "Sacred Flame (Cantrip) · DC 11 Dexterity save · 1d8 radiant damage · within 60 feet"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Wisdom · DC 11 · Guidance · Sacred Flame · Cure wounds",
-              "At will · guidance, Sacred Flame",
-              "2/day · cure wounds"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The House of Lament, p. 201 · https://5e.tools/bestiary.html#disciple_hol",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_phb",
-              "Sacred Flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_house_of_lament"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#disciple_hol"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -72470,75 +72168,17 @@
       {
         "id": "printing-fe5da317fd57dbe782b54d82",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 11",
-              "Constitution · 10",
-              "Intelligence · 16",
-              "Wisdom · 14",
-              "Charisma · 16",
-              "Creature tags · tag human, prefix Illuskan",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#duvessa%20shane_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "duvessa_shane"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Roleplaying Information, Dagger, Parry."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +2 to hit · reach 5 ft. · range 20/60 ft. · 1d4 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +5, Insight +4, Persuasion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dwarvish, Giant, Orc"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +2 to hit · 1d4 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Parry"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 248 · https://5e.tools/bestiary.html#duvessa%20shane_skt"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#duvessa%20shane_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -81216,306 +80856,62 @@
       {
         "id": "printing-3584e934bc7c3a35a1971064",
         "label": "Divine Contention",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 66",
-              "Hit dice · 12d8 + 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 20",
-              "Constitution · 12",
-              "Intelligence · 14",
-              "Wisdom · 10",
-              "Charisma · 14"
-            ]
+        "source": "https://5e.tools/bestiary.html#expert_dc",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "expert"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Helpful, Evasion, Reliable Talent."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +9", "Dexterity +9"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +9 to hit · reach 5 ft. · 1d6 + 5 piercing",
-              "Dagger · melee or ranged · +9 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 5 piercing",
-              "Shortbow · ranged · +9 to hit · range 80/320 ft. · 1d6 + 5 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +13, Performance +6, Persuasion +6, Sleight Of Hand +9, Stealth +13"
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Helpful · 1d6 · d20",
-              "Evasion · Incapacitated",
-              "Reliable Talent · d20",
-              "Tools · Thieves' tools"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Extra Attack",
-              "Shortsword · Melee attack · +9 to hit · 1d6 + 5 piercing damage · reach 5 ft.",
-              "Dagger · Melee or ranged attack · +9 to hit · 1d4 + 5 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Shortbow · Ranged attack · +9 to hit · 1d6 + 5 piercing damage · range 80/320 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Divine Contention · https://5e.tools/bestiary.html#expert_dc",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Thieves' tools (item) · https://5e.tools/items.html#thieves'%20tools_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "divine_contention"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#expert_dc"
+        }
       },
       {
         "id": "printing-e624de0cbd6fdf1f8f6cc7c7",
         "label": "Essentials Kit",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 11",
-              "Hit dice · 2d8 + 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 15",
-              "Constitution · 12",
-              "Intelligence · 13",
-              "Wisdom · 10",
-              "Charisma · 14"
-            ]
+        "source": "https://5e.tools/bestiary.html#expert_esk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "expert"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Helpful, Tools, Shortsword."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +4", "Dexterity +4"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 piercing",
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing",
-              "Shortbow · ranged · +4 to hit · range 80/320 ft. · 1d6 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +4, Performance +4, Persuasion +4, Sleight Of Hand +4, Stealth +4"
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Helpful", "Tools · Thieves' tools"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Shortsword · Melee attack · +4 to hit · 1d6 + 2 piercing damage · reach 5 ft.",
-              "Dagger · Melee or ranged attack · +4 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Shortbow · Ranged attack · +4 to hit · 1d6 + 2 piercing damage · range 80/320 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Essentials Kit, p. 63 · https://5e.tools/bestiary.html#expert_esk",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Thieves' tools (item) · https://5e.tools/items.html#thieves'%20tools_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "essentials_kit"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#expert_esk"
+        }
       },
       {
         "id": "printing-12657fc97240f03e5c1cd107",
         "label": "Sleeping Dragon's Wake",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 55",
-              "Hit dice · 10d8 + 10",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 18",
-              "Constitution · 12",
-              "Intelligence · 14",
-              "Wisdom · 10",
-              "Charisma · 14"
-            ]
+        "source": "https://5e.tools/bestiary.html#expert_sdw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "expert"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Helpful, Evasion, Tools."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +8", "Dexterity +8"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +8 to hit · reach 5 ft. · 1d6 + 4 piercing",
-              "Dagger · melee or ranged · +8 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 4 piercing",
-              "Shortbow · ranged · +8 to hit · range 80/320 ft. · 1d6 + 4 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +12, Performance +6, Persuasion +6, Sleight Of Hand +8, Stealth +12"
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Helpful · 1d6 · d20", "Evasion · Incapacitated", "Tools"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Extra Attack",
-              "Shortsword · Melee attack · +8 to hit · 1d6 + 4 piercing damage · reach 5 ft.",
-              "Dagger · Melee or ranged attack · +8 to hit · 1d4 + 4 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Shortbow · Ranged attack · +8 to hit · 1d6 + 4 piercing damage · range 80/320 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Sleeping Dragon's Wake · https://5e.tools/bestiary.html#expert_sdw",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "sleeping_dragon_s_wake"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#expert_sdw"
+        }
       },
       {
         "id": "printing-1c1512b078483f8d87ddb457",
         "label": "Storm Lord's Wrath",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 44",
-              "Hit dice · 8d8 + 8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 16",
-              "Constitution · 12",
-              "Intelligence · 14",
-              "Wisdom · 10",
-              "Charisma · 14"
-            ]
+        "source": "https://5e.tools/bestiary.html#expert_slw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "expert"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Helpful, Tools, Extra Attack."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Dexterity +6"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing",
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 3 piercing",
-              "Shortbow · ranged · +6 to hit · range 80/320 ft. · 1d6 + 3 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +9, Performance +5, Persuasion +5, Sleight Of Hand +6, Stealth +9"
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, plus one of your choice"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Helpful · 1d6 · d20", "Tools · Thieves' tools"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Extra Attack · Attack",
-              "Shortsword · Melee attack · +6 to hit · 1d6 + 3 piercing damage · reach 5 ft.",
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 3 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Shortbow · Ranged attack · +6 to hit · 1d6 + 3 piercing damage · range 80/320 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm Lord's Wrath · https://5e.tools/bestiary.html#expert_slw",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Thieves' tools (item) · https://5e.tools/items.html#thieves'%20tools_phb",
-              "Attack (action) · https://5e.tools/actions.html#attack_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_lord_s_wrath"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#expert_slw"
+        }
       }
     ],
     "groups": ["Humanoid"]

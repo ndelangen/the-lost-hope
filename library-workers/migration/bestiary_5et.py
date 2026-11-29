@@ -218,6 +218,26 @@ def pb_of(cr):
 def mod_(s): return (s - 10) // 2
 
 
+SKILL_ABILITY = {'acrobatics': 'dex', 'animal handling': 'wis', 'arcana': 'int', 'athletics': 'str', 'deception': 'cha', 'history': 'int',
+                 'insight': 'wis', 'intimidation': 'cha', 'investigation': 'int', 'medicine': 'wis', 'nature': 'int', 'perception': 'wis',
+                 'performance': 'cha', 'persuasion': 'cha', 'religion': 'int', 'sleight of hand': 'dex', 'stealth': 'dex', 'survival': 'wis'}
+
+
+def given_pb(m):
+  '''The proficiency bonus a block with no challenge rating uses: what its saves and skills add
+  over their ability modifier, when they agree (an expert skill adds it twice).'''
+  seen = []
+  for k, v in (m.get('save') or {}).items():
+    if re.fullmatch(r'[+-]?\d+', str(v)): seen.append(int(v) - mod_(m[k]))
+  for k, v in (m.get('skill') or {}).items():
+    if k in SKILL_ABILITY and re.fullmatch(r'[+-]?\d+', str(v)): seen.append(int(v) - mod_(m[SKILL_ABILITY[k]]))
+  cands = [d for d in seen if 2 <= d <= 9]
+  if not cands: return None
+  pb = min(cands)
+  # Every bonus is the proficiency bonus or twice it (expertise).
+  return pb if all(d in (pb, 2 * pb) for d in cands) else None
+
+
 def defense(x, key, v2024):
   out = []
   for d in x or []:
@@ -303,9 +323,14 @@ def render(m, held, legendary_groups):
     if re.fullmatch(r'\d+', str(hp.get('special', ''))): hp = {'average': int(hp['special']), 'formula': 'none'}
     else: return None, ['hit points have no dice: ' + str(hp)]
   if re.fullmatch(r'\d+d1', hp.get('formula', '')): hp = {'average': hp['average'], 'formula': 'none'}
-  if 'cr' not in m: return None, ['the book prints no challenge rating']
-  cr = crv(m['cr'])
-  pb = pb_of(cr)
+  if 'cr' in m:
+    cr = crv(m['cr'])
+    pb = pb_of(cr)
+  else:
+    # No challenge rating: the proficiency bonus the book's own skills and saves use.
+    pb = given_pb(m)
+    if not pb: return None, ['the book prints no challenge rating, and its numbers show no proficiency bonus']
+    cr = 'none'
   speed = []
   for k in ('walk', 'burrow', 'climb', 'fly', 'swim'):
     v = m['speed'].get(k)
@@ -318,6 +343,7 @@ def render(m, held, legendary_groups):
            f"Hit dice · {re.sub(r' +', ' ', hp['formula'].replace('+', ' + ').replace('-', ' - ')).strip()}",
            f'Challenge · {cr}', f"Speed · {', '.join(speed) or '0 ft.'}"]
   stats += [f'{k.capitalize()} · {m[k]}' for k in ABN]
+  if cr == 'none': stats.append(f'Proficiency bonus · +{pb}')
   if v2024 and 'initiative' in m:
     ini = m['initiative']
     if isinstance(ini, dict):

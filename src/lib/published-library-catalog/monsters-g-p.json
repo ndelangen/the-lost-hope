@@ -3297,76 +3297,17 @@
       {
         "id": "printing-080edad22e32e5aaeadc71d3",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 30",
-              "Hit dice · 4d8 + 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 12",
-              "Strength · 18",
-              "Dexterity · 7",
-              "Constitution · 17",
-              "Intelligence · 10",
-              "Wisdom · 11",
-              "Charisma · 11",
-              "Creature tags · tag dwarf, prefix Shield",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#ghelryn%20foehammer_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ghelryn_foehammer"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Dwarven Resilience, Giant Slayer, Roleplaying Information."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +6, Intimidation +2, Perception +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dwarvish"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Dwarven Resilience", "Giant Slayer · 2d6", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Battleaxe · Melee attack · +6 to hit · 1d8 + 4 slashing damage · 1d10 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 255 · https://5e.tools/bestiary.html#ghelryn%20foehammer_skt",
-              "Breastplate (item) · https://5e.tools/items.html#breastplate_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#ghelryn%20foehammer_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -61120,72 +61061,17 @@
       {
         "id": "printing-67b163530e3772925712788b",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 58",
-              "Hit dice · 9d8 + 18",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 16",
-              "Strength · 15",
-              "Dexterity · 13",
-              "Constitution · 14",
-              "Intelligence · 11",
-              "Wisdom · 16",
-              "Charisma · 14",
-              "Creature tags · tag human, prefix Turami",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#markham%20southwell_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "markham_southwell"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Roleplaying Information, Longsword, Heavy Crossbow."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Heavy Crossbow · ranged · +3 to hit · range 100/400 ft. · 1d10 + 1 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +5, Survival +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Longsword · Melee attack · +4 to hit · 1d8 + 2 slashing damage · 1d10 + 2 slashing damage · reach 5 ft.",
-              "Heavy Crossbow · Ranged attack · +3 to hit · 1d10 + 1 piercing damage · range 100/400 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 248 · https://5e.tools/bestiary.html#markham%20southwell_skt",
-              "Splint armor (item) · https://5e.tools/items.html#splint%20armor_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#markham%20southwell_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -65373,96 +65259,17 @@
       {
         "id": "printing-7324652319a3da5b7ea031c0",
         "label": "Tasha's Cauldron of Everything",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 22",
-              "Hit points · 310",
-              "Hit dice · 27d12 + 135",
-              "Size · Huge",
-              "Type · Construct",
-              "Speed · walk 60 ft.",
-              "Passive Perception · 19",
-              "Strength · 30",
-              "Dexterity · 14",
-              "Constitution · 20",
-              "Intelligence · 1",
-              "Wisdom · 14",
-              "Charisma · 10",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#mighty%20servant%20of%20leuk-o_tce",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mighty_servant_of_leuk_o"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge construct. Named abilities include Immutable Existence, Magic Resistance, Regeneration."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +9", "Cha +7", "Wisdom +9, Charisma +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Destructive Fist · melee · +17 to hit · reach 10 ft. · 4d12 + 10 force"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +9"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands the languages of creatures attuned to it but can't speak"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["piercing, slashing"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": [
-              "acid, bludgeoning, cold, fire, lightning, necrotic, poison, psychic, radiant"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded, charmed, deafened, exhaustion, frightened, grappled, incapacitated, paralyzed, petrified, poisoned, restrained, stunned, unconscious"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Immutable Existence",
-              "Magic Resistance",
-              "Regeneration · 24 hours · 10 hit points · 0 hit points",
-              "Standing Leap · up to 50 feet · up to 25 feet",
-              "Unusual Nature"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Destructive Fist · Melee attack · +17 to hit · 4d12 + 10 force damage · reach 10 ft. · range 120 ft.",
-              "Crushing Leap · DC 25 Dexterity save · 4d12 bludgeoning damage · within 5 feet · Prone"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tasha's Cauldron of Everything, p. 131 · https://5e.tools/bestiary.html#mighty%20servant%20of%20leuk-o_tce",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tasha_s_cauldron_of_everything"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#mighty%20servant%20of%20leuk-o_tce"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -67342,76 +67149,17 @@
       {
         "id": "printing-97385bbe1ec0ef74b3e0c2a4",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 22",
-              "Hit dice · 4d8 + 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 10",
-              "Constitution · 15",
-              "Intelligence · 11",
-              "Wisdom · 12",
-              "Charisma · 14",
-              "Creature tags · tag human, prefix Damaran",
-              "Alignment · neutral good"
-            ]
+        "source": "https://5e.tools/bestiary.html#miros%20xelbrin_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "miros_xelbrin"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Roleplaying Information, Bear Hug, Club."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bear Hug · melee · +5 to hit · reach 5 ft. · 1d4 + 3 bludgeoning · 1d4 + 3 bludgeoning",
-              "Club · melee · +5 to hit · reach 5 ft. · 1d4 + 1 bludgeoning",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Intimidation +4, Perception +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bear Hug · Melee attack · +5 to hit · 1d4 + 3 bludgeoning damage · Escape DC 13 · reach 5 ft. · Grappled",
-              "Club · Melee attack · +5 to hit · 1d4 + 1 bludgeoning damage · reach 5 ft.",
-              "Heavy Crossbow · Ranged attack · +2 to hit · 1d10 piercing damage · range 100/400 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 251 · https://5e.tools/bestiary.html#miros%20xelbrin_skt",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#miros%20xelbrin_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -73266,76 +73014,17 @@
       {
         "id": "printing-37bfdb50f7352c1a9713b5bc",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 18",
-              "Hit dice · 4d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 16",
-              "Strength · 10",
-              "Dexterity · 15",
-              "Constitution · 10",
-              "Intelligence · 12",
-              "Wisdom · 14",
-              "Charisma · 16",
-              "Creature tags · tag human, prefix Tethyrian",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#narth%20tezrin_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "narth_tezrin"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Cunning Action, Roleplaying Information, Shortsword."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 piercing",
-              "Hand Crossbow · ranged · +4 to hit · range 30/120 ft. · 1d6 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +4, Investigation +3, Perception +6, Persuasion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dwarvish"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Cunning Action · Dash · Disengage · Hide", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Shortsword · Melee attack · +4 to hit · 1d6 + 2 piercing damage · reach 5 ft.",
-              "Hand Crossbow · Ranged attack · +4 to hit · 1d6 + 2 piercing damage · range 30/120 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 254 · https://5e.tools/bestiary.html#narth%20tezrin_skt",
-              "Dash (action) · https://5e.tools/actions.html#dash_phb",
-              "Disengage (action) · https://5e.tools/actions.html#disengage_phb",
-              "Hide (action) · https://5e.tools/actions.html#hide_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#narth%20tezrin_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -73687,81 +73376,17 @@
       {
         "id": "printing-a92d56cd5cc1e2581815ad27",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 27",
-              "Hit dice · 6d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 8",
-              "Dexterity · 11",
-              "Constitution · 11",
-              "Intelligence · 17",
-              "Wisdom · 12",
-              "Charisma · 11",
-              "Creature tags · tag human, prefix Turami",
-              "Alignment · neutral good"
-            ]
+        "source": "https://5e.tools/bestiary.html#naxene%20drathkala_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "naxene_drathkala"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Roleplaying Information, Staff."]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["13 · with mage armor"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +5, History +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Dwarvish, Elvish"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Staff · Melee attack · +1 to hit · 1d6 - 1 bludgeoning damage · 1d8 - 1 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 13 · +5 to hit · 1d10 fire damage · Fire bolt · Light · Mage hand · Mage armor · Magic missile · Suggestion",
-              "At will · fire bolt (1d10 fire damage), light, mage hand",
-              "1/day each · mage armor, magic missile, suggestion"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 252 · https://5e.tools/bestiary.html#naxene%20drathkala_skt",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#naxene%20drathkala_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -83226,75 +82851,17 @@
       {
         "id": "printing-ddedb4169df206f616575397",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 9",
-              "Hit dice · 2d6 + 2",
-              "Size · Small",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 12",
-              "Strength · 8",
-              "Dexterity · 13",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 16",
-              "Creature tags · tag halfling, prefix Strongheart",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#oren%20yogilvy_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "oren_yogilvy"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small humanoid. Named abilities include Halfling Nimbleness, Lucky, Stout Resilience."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +3 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 1 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2, Performance +7, Persuasion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Halfling"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Halfling Nimbleness", "Lucky", "Stout Resilience", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +3 to hit · 1d4 + 1 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 252 · https://5e.tools/bestiary.html#oren%20yogilvy_skt"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#oren%20yogilvy_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -84032,88 +83599,17 @@
       {
         "id": "printing-e168393b6a27a81a4bcc0a95",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 16",
-              "Hit dice · 3d8 + 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 11",
-              "Dexterity · 10",
-              "Constitution · 13",
-              "Intelligence · 12",
-              "Wisdom · 14",
-              "Charisma · 16",
-              "Creature tags · tag human, prefix Illuskan",
-              "Alignment · lawful neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#othovir_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "othovir"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid. Named abilities include Roleplaying Information, Rapier, Parry."
-            ]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["13 · with mage armor"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Rapier · melee · +2 to hit · reach 5 ft. · 1d8 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +5, Insight +4, Persuasion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Rapier · Melee attack · +2 to hit · 1d8 piercing damage · reach 5 ft."]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Parry"]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Charisma · DC 13 · +5 to hit · 1d10 fire damage · Fire bolt · Prestidigitation · Mage armor · Thunderwave · Witch bolt",
-              "At will · fire bolt (1d10 fire damage), prestidigitation",
-              "1/day each · mage armor, thunderwave, witch bolt"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 255 · https://5e.tools/bestiary.html#othovir_skt",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Thunderwave (spell) · https://5e.tools/spells.html#thunderwave_phb",
-              "Witch bolt (spell) · https://5e.tools/spells.html#witch%20bolt_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#othovir_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
