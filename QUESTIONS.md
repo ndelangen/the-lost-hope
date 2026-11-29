@@ -39,6 +39,8 @@ Build one only when the party pushes on it.
 - **Who Giggles was.**
 - **Who rewrote Korrag's memory of Devan** (see Session 18 below).
 - **Why the twelve cannot kill Light.**
+- **What the Voice Behind the Veil is.** Cassian's patron stays his own. The working idea that it
+  may be the shadow is noted on the Cassian's past arc and is not canon.
 
 ---
 
