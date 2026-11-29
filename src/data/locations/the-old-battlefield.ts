@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Old Battlefield',
-  aliases: ['The Scrapfields'],
+  aliases: ['The Scrapfields', 'The Graveyard of Giants'],
   icon: 'gi/GiBattleMech',
   illustration: '/assets/locations/the-old-battlefield-illustration.png',
   type: 'wilderness',
@@ -22,6 +22,9 @@ export default createLocation({
       'The place has many names, depending on who you ask. The scavengers of ',
       refs.locations.rustmoor,
       ' and the merchants who buy from them call it the Scrapfields: to them it is a place to work, not a grave.',
+    ],
+    [
+      'Old dwarven veterans of the Second Great War, who built and marched the war machines, call it the Graveyard of Giants, for the machines they left there.',
     ],
   ],
   background: [
