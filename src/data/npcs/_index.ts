@@ -11,6 +11,7 @@ import blackbeard from './blackbeard.ts'
 import bob_the_gate_troll from './bob-the-gate-troll.ts'
 import bob_the_merchant from './bob-the-merchant.ts'
 import borris from './borris.ts'
+import brakka from './brakka.ts'
 import brend_tempest from './brend-tempest.ts'
 import brodus from './brodus.ts'
 import captain_blackthorn from './captain-blackthorn.ts'
@@ -36,6 +37,7 @@ import giggles from './giggles.ts'
 import goblin_grass_keepers from './goblin-grass-keepers.ts'
 import gridswald from './gridswald.ts'
 import grimgor_the_bloody from './grimgor-the-bloody.ts'
+import grisk from './grisk.ts'
 import gruumsh_high_priest from './gruumsh-high-priest.ts'
 import hagel_boos from './hagel-boos.ts'
 import hand_breaker from './hand-breaker.ts'
@@ -70,7 +72,6 @@ import rustmoor_scavenger from './rustmoor-scavenger.ts'
 import ryan from './ryan.ts'
 import samantha from './samantha.ts'
 import sarogarth from './sarogarth.ts'
-import scrap_thief from './scrap-thief.ts'
 import selene_tempest from './selene-tempest.ts'
 import sergeant_bruna_kell from './sergeant-bruna-kell.ts'
 import sering_ravenwood from './sering-ravenwood.ts'
@@ -96,6 +97,7 @@ import the_mountain from './the-mountain.ts'
 import throne_figure_in_jim_s_vision from './throne-figure-in-jim-s-vision.ts'
 import tobin_reedwhistle from './tobin-reedwhistle.ts'
 import verdant_haven_rangers from './verdant-haven-rangers.ts'
+import vesk from './vesk.ts'
 
 export default {
   captain_garran,
@@ -196,5 +198,7 @@ export default {
   dobb,
   nessa,
   old_brack,
-  scrap_thief,
+  grisk,
+  brakka,
+  vesk,
 }

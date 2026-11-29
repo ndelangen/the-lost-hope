@@ -28,7 +28,7 @@ import the_green_pulse_over_the_sky_islands from './the-green-pulse-over-the-sky
 import the_hand_comes_for_jim from './the-hand-comes-for-jim.ts'
 import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.ts'
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
-import thieves_on_the_building_site from './thieves-on-the-building-site.ts'
+import two_crews_one_crystal from './two-crews-one-crystal.ts'
 
 export default {
   borris_shutters_the_casino,
@@ -60,6 +60,6 @@ export default {
   the_rustmoor_job_board,
   salvage_escort,
   the_clogged_mill,
-  thieves_on_the_building_site,
+  two_crews_one_crystal,
   the_crew_that_never_left,
 }

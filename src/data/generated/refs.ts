@@ -356,7 +356,9 @@ export const refs = {
     dobb: ref('npc', 'dobb'),
     nessa: ref('npc', 'nessa'),
     old_brack: ref('npc', 'old_brack'),
-    scrap_thief: ref('npc', 'scrap_thief'),
+    grisk: ref('npc', 'grisk'),
+    brakka: ref('npc', 'brakka'),
+    vesk: ref('npc', 'vesk'),
   },
   pcs: {
     cassian_veyl: ref('pc', 'cassian_veyl'),
@@ -578,6 +580,7 @@ export const refs = {
     marshals_court: ref('organization', 'marshals_court'),
     starblade_family: ref('organization', 'starblade_family'),
     the_eyeless_hand: ref('organization', 'the_eyeless_hand'),
+    scam: ref('organization', 'scam'),
   },
   items: {
     nimbus_casino_vip_card: ref('item', 'nimbus_casino_vip_card'),
@@ -728,8 +731,8 @@ export const refs = {
   arcs: {
     abraham_s_promise: ref('arc', 'abraham_s_promise'),
     bob_s_bargains: ref('arc', 'bob_s_bargains'),
-    fairhaven_in_ruins: ref('arc', 'fairhaven_in_ruins'),
     cassian_s_past: ref('arc', 'cassian_s_past'),
+    fairhaven_in_ruins: ref('arc', 'fairhaven_in_ruins'),
     jim_and_the_eyeless_hand: ref('arc', 'jim_and_the_eyeless_hand'),
     light_and_the_marshals: ref('arc', 'light_and_the_marshals'),
     sarogarth_and_grimgor: ref('arc', 'sarogarth_and_grimgor'),
@@ -779,11 +782,11 @@ export const refs = {
     questions_for_light: ref('scene', 'questions_for_light'),
     a_fleet_on_an_empty_sea: ref('scene', 'a_fleet_on_an_empty_sea'),
     bob_returns_cassian_s_ring: ref('scene', 'bob_returns_cassian_s_ring'),
-    the_rustmoor_job_board: ref('scene', 'the_rustmoor_job_board'),
     boozy_asks_cassian_about_the_dead: ref('scene', 'boozy_asks_cassian_about_the_dead'),
+    the_rustmoor_job_board: ref('scene', 'the_rustmoor_job_board'),
     salvage_escort: ref('scene', 'salvage_escort'),
     the_clogged_mill: ref('scene', 'the_clogged_mill'),
-    thieves_on_the_building_site: ref('scene', 'thieves_on_the_building_site'),
+    two_crews_one_crystal: ref('scene', 'two_crews_one_crystal'),
     the_crew_that_never_left: ref('scene', 'the_crew_that_never_left'),
   },
   creatures: {
