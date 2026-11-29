@@ -80,7 +80,9 @@ def text(x, v2024):
     if t == 'list': return ' '.join(text(i, v2024) for i in x.get('items', []))
     if t in ('item', 'itemSub', 'itemSpell'):
       body = text(x.get('entries') or x.get('entry') or '', v2024)
-      return (text(x['name'], v2024).rstrip('.') + '. ' if x.get('name') else '') + body
+      name = text(x['name'], v2024) if x.get('name') else ''
+      # "Ability:" heads its line as printed; other run-in names end in a full stop.
+      return (name + ' ' if name.endswith(':') else name.rstrip('.') + '. ' if name else '') + body
     if t == 'table':
       rows = ['; '.join(text(c, v2024) for c in r) for r in x.get('rows', [])]
       return ' '.join(r + '.' for r in rows)

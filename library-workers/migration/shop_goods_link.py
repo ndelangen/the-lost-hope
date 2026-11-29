@@ -16,15 +16,16 @@ ASSORT = os.path.join(REPO, 'src/data/library/shop-assortments.ts')
 
 
 def norm(n):
-  n = re.sub(r'\([^)]*\)', '', n.lower().replace('’', "'"))
-  return re.sub(r'\s+', ' ', n).strip()
+  # Words in any order, so "Bullseye lantern" matches the SRD's "Lantern, Bullseye".
+  n = re.sub(r'\([^)]*\)', '', n.lower().replace('’', "'").replace("'", ''))
+  return ' '.join(sorted(re.findall(r'[a-z0-9]+', n)))
 
 
 def variants(n):
-  n = norm(n)
-  out = [n, n + ' armor', re.sub(r' armor$', '', n)]
-  if n.endswith('s'): out.append(n[:-1])
-  return out
+  words = norm(n).split()
+  out = [words, words + ['armor'], [w for w in words if w != 'armor']]
+  out += [[w[:-1] if w.endswith('s') else w for w in v] for v in list(out)]
+  return [' '.join(sorted(v)) for v in out]
 
 
 def main():

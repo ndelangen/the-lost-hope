@@ -75619,7 +75619,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "alchemists_supplies"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-970519f214e6a1f00268",
@@ -76726,17 +76735,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 1 GP",
-              "Weight · 1 lb",
-              "Ammunition for weapons that use arrows. Comes in a pack of 20. Typically stored in a quiver."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "arrows_20"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -77356,7 +77364,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "bagpipes"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-018fce758c8e893d9ad5",
@@ -80934,7 +80951,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lantern_bullseye"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-0e21667849954be4df24",
@@ -81349,7 +81375,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "calligraphers_supplies"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-ef68c3a6b611c90d485d",
@@ -81521,13 +81556,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 50 GP", "A desert-dwelling mount capable of carrying heavy loads."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "camel"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -82316,17 +82354,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 100 GP",
-              "Weight · 600 lb",
-              "A four-wheeled vehicle pulled by horses, designed for passenger transport."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "carriage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -83205,17 +83242,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 250 GP",
-              "Weight · 100 lb",
-              "A two-wheeled vehicle pulled by horses, designed for speed and combat."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chariot"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -85266,7 +85302,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cobblers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-5ddf071887b04fb2e85d",
@@ -86984,7 +87029,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "case_crossbow_bolt"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-858a5f70554939b85469",
@@ -88532,17 +88586,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 25 GP",
-              "Weight · 3 lb",
-              "Ability: Charisma. Utilize: Apply makeup (DC 10). Craft: Costume"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "disguise_kit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -88841,7 +88894,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "draft_horse"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-9bd5e61d5f4a76244e25",
@@ -89025,7 +89087,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "dragonchess_set"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-2f7f29eacd4eb956c76e",
@@ -89759,7 +89830,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "drum"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-38425e0deed576ccb9d6",
@@ -89890,7 +89970,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "dulcimer"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-4be85015798371a00488",
@@ -90721,16 +90810,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 200 GP",
-              "A massive mount capable of carrying extremely heavy loads."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "elephant"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -91500,7 +91589,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "exotic_saddle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-a26fb9a40adbc7546f77",
@@ -92233,7 +92331,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "clothes_fine"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-4845af856ba97600d849",
@@ -92303,7 +92410,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "fine_wine_bottle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-3e32944b69cff3f47e40",
@@ -93142,7 +93258,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "flute"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-606c26179fa540faea30",
@@ -93451,17 +93576,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 15 GP",
-              "Weight · 5 lb",
-              "Ability: Dexterity. Utilize: Mimic 10 or fewer words of someone else's handwriting (DC 15), or duplicate a wax seal (DC 20)"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "forgery_kit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -94119,13 +94243,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 30000 GP", "A large warship propelled by oars and sails."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "galley"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -94743,7 +94870,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "bottle_glass"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-7f328976c833996bae8c",
@@ -94834,7 +94970,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "glassblowers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-7094c7a39f9f4e7ded58",
@@ -97891,17 +98036,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 5 GP",
-              "Weight · 3 lb",
-              "Ability: Intelligence. Utilize: Identify a plant (DC 15). Craft: Antitoxin, Potion of Healing"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "herbalism_kit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -98354,7 +98498,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lantern_hooded"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-5825de8b84d1d2fb08eb",
@@ -99896,7 +100049,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pot_iron"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-68e7ea2e479f43874ece",
@@ -99966,7 +100128,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "spikes_iron"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-4ec947f829a13e85ea7b",
@@ -100246,7 +100417,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "jewelers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-cc53214bc9f3e03d07f6",
@@ -100465,13 +100645,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 3000 GP", "A small riverboat with a keel."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "keelboat"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -101609,7 +101792,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "leatherworkers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-4c00e03166269071cbbc",
@@ -103006,13 +103198,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10000 GP", "A swift ship designed for raiding and exploration."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "longship"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -103392,7 +103587,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lute"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-5f6b54ee2a8f0c46fe5e",
@@ -103483,7 +103687,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lyre"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-7ea6c6a6c1d5d8b9cc08",
@@ -104333,7 +104546,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "masons_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-a1817ef80902315799a1",
@@ -104510,13 +104732,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25 GP", "A large dog trained for combat and carrying small loads."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "mastiff"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -105079,7 +105304,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "military_saddle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-c23400eca188afd0fe09",
@@ -105799,16 +106033,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 8 GP",
-              "A sturdy mount known for its reliability and carrying capacity."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "mule"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -106314,17 +106548,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 25 GP",
-              "Weight · 2 lb",
-              "Ability: Wisdom. Utilize: Plot a course (DC 15), or determine position (DC 15)"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "navigators_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -108272,7 +108505,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "painters_supplies"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-e121d20d2f2d458a7168",
@@ -108456,7 +108698,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pan_flute"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-b63a38709626007165cd",
@@ -110795,7 +111046,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "playing_cards"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-4e85d7efe46123c05b69",
@@ -111061,17 +111321,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 50 GP",
-              "Weight · 2 lb",
-              "Ability: Intelligence. Utilize: Detect a poisoned object (DC 10). Craft: Basic Poison"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "poisoners_kit"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -111401,16 +111660,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 30 GP",
-              "A small horse suitable for smaller riders and lighter loads."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pony"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -111515,7 +111774,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ram_portable"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-8a96eebd7b070f763e59",
@@ -113689,7 +113957,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "potters_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-d45a9674b97cf6e24613",
@@ -115734,7 +116011,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "riding_horse"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-ecc0703b63103ab849db",
@@ -115798,7 +116084,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "riding_saddle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-3d059a6e55a5f00ba99e",
@@ -117383,13 +117678,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 50 GP", "Weight · 100 lb", "A small boat propelled by oars."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rowboat"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -117853,13 +118151,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10000 GP", "A large ship propelled by sails."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sailing_ship"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -119730,7 +120031,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "shawm"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-7cbe8a7f6e37e1755d54",
@@ -121679,17 +121989,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 20 GP",
-              "Weight · 300 lb",
-              "A vehicle designed for travel over snow and ice."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sled"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -121984,7 +122293,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sling_bullets_20"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-a5578bb59e7f2b7619f9",
@@ -122303,7 +122621,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "smiths_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-76f587af16718e1d982f",
@@ -123719,7 +124046,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "stabling_per_day"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-8504eba3e705073f7adc",
@@ -125493,17 +125829,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 25 GP",
-              "Weight · 1 lb",
-              "Ability: Dexterity. Utilize: Pick a lock (DC 15), or disarm a trap (DC 15)"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "thieves_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -125635,7 +125970,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "three_dragon_ante_set"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-1e02777d5eee90c6e1fe",
@@ -126164,7 +126508,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "tinkers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-c676da86865ec11cc094",
@@ -126908,7 +127261,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "clothes_travelers"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-847321ab650ac88f1687",
@@ -128218,7 +128580,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "viol"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-d64b70083872569d5353",
@@ -129088,13 +129459,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 400 GP", "A horse trained for combat and carrying heavy loads."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "warhorse"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -129189,13 +129563,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25000 GP", "A heavily armed ship designed for naval combat."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "warship"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -129569,7 +129946,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "weavers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-78cab121eb59cf3aff4f",
@@ -130586,7 +130972,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "woodcarvers_tools"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-9ed46d8adbda96436075",
