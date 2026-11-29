@@ -65,7 +65,7 @@ export default createScene({
             [
               'In the strongbox: a small, smooth stone with pale lines like a tiny map, the same kind as the one ',
               refs.pcs.cassian_veyl,
-              ' carries. It is the second of six (the stone map plot in Cassian’s past). Nobody is left to explain it.',
+              ' carries. It is the second of five (the stone map plot in Cassian’s past). Nobody is left to explain it.',
             ],
           ],
         },
