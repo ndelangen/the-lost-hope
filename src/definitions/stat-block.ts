@@ -100,7 +100,9 @@ const Damage = z.strictObject({
     .string()
     .regex(/^(\d+d(4|6|8|10|12|20)|[1-9]\d*)$/, 'Use dice like `2d6`, or a fixed amount like `1`')
     .describe('Dice to roll, or a fixed amount for damage that is never rolled, e.g. `1`'),
-  type: RuleRef.describe('A damage type, e.g. `refs.rules.piercing`'),
+  type: RuleRef.optional().describe(
+    'A damage type, e.g. `refs.rules.piercing`; omit when the creature picks it and say how in the text',
+  ),
   addModifier: z
     .boolean()
     .default(false)
