@@ -14,6 +14,7 @@ import {
   coordinatesWithinMapInset,
   LOCATION_MAP_MIN_POINT_SEPARATION_RATIO,
   normalizedMapCoordinateDistance,
+  placeDraggedPoint,
 } from '#/lib/location-hierarchy-map'
 
 describe('buildLocationHierarchyMap', () => {
@@ -200,5 +201,22 @@ describe('location map coordinates', () => {
         }
       }
     }
+  })
+})
+
+describe('placeDraggedPoint', () => {
+  const map = { url: '/assets/maps/test.jpg', width: 1500, height: 1000 }
+
+  it('turns a dragged spot into map pixels', () => {
+    expect(placeDraggedPoint([0.5, 0.25], map, [])).toEqual({ at: [750, 250] })
+  })
+
+  it('keeps a place dropped at the edge inside the map', () => {
+    expect(placeDraggedPoint([0, 1.2], map, [])).toEqual({ at: [120, 920] })
+  })
+
+  it('names the place a drop would overlap', () => {
+    const result = placeDraggedPoint([0.5, 0.5], map, [{ name: 'Badesh', at: [800, 520] }])
+    expect(result.blockedBy).toBe('Badesh')
   })
 })

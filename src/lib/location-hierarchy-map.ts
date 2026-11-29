@@ -98,6 +98,31 @@ export function normalizedMapCoordinateDistance(
   return Math.hypot((first[0] - second[0]) / map.width, (first[1] - second[1]) / map.height)
 }
 
+/** A spot on a map as a fraction of its width and height, from 0 to 1. */
+export type MapFraction = readonly [number, number]
+
+/**
+ * Where a place dragged to `fraction` would sit on `map`: whole map pixels, kept clear of the map
+ * edges. `blockedBy` names the first other place it would overlap, which leaves the move unsaved.
+ */
+export function placeDraggedPoint(
+  fraction: MapFraction,
+  map: Location['map'],
+  others: readonly { name: string; at: readonly [number, number] }[],
+): { at: [number, number]; blockedBy?: string } {
+  const inset = LOCATION_MAP_EDGE_INSET_RATIO
+  const clamp = (value: number) => Math.min(1 - inset, Math.max(inset, value))
+  const at: [number, number] = [
+    Math.round(clamp(fraction[0]) * map.width),
+    Math.round(clamp(fraction[1]) * map.height),
+  ]
+  const blocker = others.find(
+    (other) =>
+      normalizedMapCoordinateDistance(at, other.at, map) < LOCATION_MAP_MIN_POINT_SEPARATION_RATIO,
+  )
+  return blocker ? { at, blockedBy: blocker.name } : { at }
+}
+
 type SourceLocation = Location & { slug: string }
 
 /**

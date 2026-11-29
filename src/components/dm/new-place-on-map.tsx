@@ -1,7 +1,8 @@
-import { MapPin, Plus } from 'lucide-react'
+import { Move, MapPin, Plus } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
 import { useDmMode } from '#/components/dm-mode'
+import { MovePlacesOverlay } from '#/components/dm/move-places-overlay'
 import { LocationMapPlot } from '#/components/location-hierarchy-map'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
@@ -17,7 +18,8 @@ import { LocationTypeIcon, locationTypeLabel } from '#/lib/location-icons'
 
 /**
  * A location's map that, in DM mode under local dev, lets the DM click a spot and create a new
- * place there: a child of this location, optionally a shop. Elsewhere it is the plain map.
+ * place there (a child of this location, optionally a shop) or drag its places to new spots.
+ * Elsewhere it is the plain map.
  */
 export function NewPlaceOnMap({
   parentKey,
@@ -30,7 +32,9 @@ export function NewPlaceOnMap({
 }) {
   const dmMode = useDmMode()
   const [placing, setPlacing] = useState(false)
-  useHoldReloadWhile(placing)
+  const [moving, setMoving] = useState(false)
+  const [moveStatus, setMoveStatus] = useState<string>()
+  useHoldReloadWhile(placing || moving)
   const [at, setAt] = useState<[number, number]>()
   const [name, setName] = useState('')
   const [type, setType] = useState<LocationType>('building')
@@ -108,6 +112,36 @@ export function NewPlaceOnMap({
     </>
   ) : null
 
+  if (moving) {
+    const fixed = { ...shown, points: shown.points.filter((point) => point.connection) }
+    const done = (
+      <div className="border-border flex basis-full items-center justify-between gap-4 px-3 py-2 not-first:border-t">
+        <output className="inline-flex items-center gap-2 text-sm font-medium">
+          <Move className="size-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+          {moveStatus ?? 'Drag a place to its new spot. Each drop is saved.'}
+        </output>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setMoving(false)
+            setMoveStatus(undefined)
+          }}
+        >
+          Done
+        </Button>
+      </div>
+    )
+    return (
+      <LocationMapPlot
+        map={fixed}
+        label={label}
+        overlay={<MovePlacesOverlay map={shown} onStatus={setMoveStatus} />}
+        footer={done}
+      />
+    )
+  }
+
   const unmet = shown.points.filter((point) => point.unmet).length
   const footer = !placing ? (
     <div className="flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-2">
@@ -122,9 +156,16 @@ export function NewPlaceOnMap({
           </>
         ) : null}
       </p>
-      <Button size="sm" onClick={() => setPlacing(true)}>
-        <Plus className="size-3.5" aria-hidden /> New place
-      </Button>
+      <div className="flex gap-2">
+        {shown.points.some((point) => !point.connection) ? (
+          <Button variant="ghost" size="sm" onClick={() => setMoving(true)}>
+            <Move className="size-3.5" aria-hidden /> Move places
+          </Button>
+        ) : null}
+        <Button size="sm" onClick={() => setPlacing(true)}>
+          <Plus className="size-3.5" aria-hidden /> New place
+        </Button>
+      </div>
     </div>
   ) : !at ? (
     <div className="border-border flex basis-full items-center justify-between gap-4 px-3 py-2 not-first:border-t">
