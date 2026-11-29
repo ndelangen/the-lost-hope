@@ -183,7 +183,7 @@ def monster_lines(key,r,src,rp,unrecorded):
   if 'swarmOf' in b: L.append(f'        swarmOf: {js(b["swarmOf"])},')
   for k in ['size','type','cr','ac']: L.append(f'        {k}: {js(b[k])},')
   if 'armor' in b: L.append(f'        armor: {js(b["armor"])},')
-  L.append(f'        hitDice: {js(b["hitDice"])},')
+  if b.get('hitDice'): L.append(f'        hitDice: {js(b["hitDice"])},')
   if b.get('printed'):
     pr=b['printed']; parts=[]
     for k in ['hitPoints','initiative','passivePerception']:

@@ -1,5 +1,6 @@
 import acquisitions_incorporated from './acquisitions-incorporated.ts'
 import adventure_atlas_the_mortuary from './adventure-atlas-the-mortuary.ts'
+import adventure_with_muk from './adventure-with-muk.ts'
 import adventures_in_the_forgotten_realms_deepest_night from './adventures-in-the-forgotten-realms-deepest-night.ts'
 import adventures_in_the_forgotten_realms_from_cyan_depths from './adventures-in-the-forgotten-realms-from-cyan-depths.ts'
 import adventures_in_the_forgotten_realms_in_scarlet_flames from './adventures-in-the-forgotten-realms-in-scarlet-flames.ts'
@@ -7,6 +8,7 @@ import adventures_in_the_forgotten_realms_the_hidden_page from './adventures-in-
 import arcana_unleashed_deadfall from './arcana-unleashed-deadfall.ts'
 import arcana_unleashed from './arcana-unleashed.ts'
 import astarion_s_book_of_hungers from './astarion-s-book-of-hungers.ts'
+import baker_s_doesn_t from './baker-s-doesn-t.ts'
 import baldur_s_gate_descent_into_avernus from './baldur-s-gate-descent-into-avernus.ts'
 import basic_rules_2014 from './basic-rules-2014.ts'
 import basic_rules_2018 from './basic-rules-2018.ts'
@@ -66,6 +68,7 @@ import ddex3_14_death_on_the_wall from './ddex3-14-death-on-the-wall.ts'
 import ddex3_15_szith_morcane_unbound from './ddex3-15-szith-morcane-unbound.ts'
 import ddex3_16_assault_on_maerimydra from './ddex3-16-assault-on-maerimydra.ts'
 import descent_into_the_lost_caverns_of_tsojcanth from './descent-into-the-lost-caverns-of-tsojcanth.ts'
+import divine_contention from './divine-contention.ts'
 import domains_of_delight from './domains-of-delight.ts'
 import dragon_of_icespire_peak from './dragon-of-icespire-peak.ts'
 import dragonlance_shadow_of_the_dragon_queen from './dragonlance-shadow-of-the-dragon-queen.ts'
@@ -120,6 +123,7 @@ import nerds_restoring_harmony_a_sticky_situation from './nerds-restoring-harmon
 import nerds_restoring_harmony_a_voice_in_the_wilderness from './nerds-restoring-harmony-a-voice-in-the-wilderness.ts'
 import nerds_restoring_harmony_a_web_of_lies from './nerds-restoring-harmony-a-web-of-lies.ts'
 import nerds_restoring_harmony_adventure_together from './nerds-restoring-harmony-adventure-together.ts'
+import nerds_restoring_harmony_circus_of_illusions from './nerds-restoring-harmony-circus-of-illusions.ts'
 import nerds_restoring_harmony_the_candy_mountain_caper from './nerds-restoring-harmony-the-candy-mountain-caper.ts'
 import netheril_s_fall from './netheril-s-fall.ts'
 import out_of_the_abyss_d_d_encounters from './out-of-the-abyss-d-d-encounters.ts'
@@ -141,8 +145,10 @@ import quests_from_the_infinite_staircase from './quests-from-the-infinite-stair
 import ravenloft_the_horrors_within from './ravenloft-the-horrors-within.ts'
 import red_dragon_s_tale_a_lego_adventure from './red-dragon-s-tale-a-lego-adventure.ts'
 import red_wizards_gambit from './red-wizards-gambit.ts'
+import return_to_glory from './return-to-glory.ts'
 import rise_of_tiamat_online_supplement from './rise-of-tiamat-online-supplement.ts'
 import rise_of_tiamat from './rise-of-tiamat.ts'
+import sapphire_anniversary_dice_set from './sapphire-anniversary-dice-set.ts'
 import sleeping_dragon_s_wake from './sleeping-dragon-s-wake.ts'
 import spelljammer_adventures_in_space from './spelljammer-adventures-in-space.ts'
 import srd_5_1 from './srd-5-1.ts'
@@ -167,6 +173,7 @@ import tome_of_beasts_2023 from './tome-of-beasts-2023.ts'
 import tome_of_beasts from './tome-of-beasts.ts'
 import turn_of_fortune_s_wheel from './turn-of-fortune-s-wheel.ts'
 import van_richten_s_guide_to_ravenloft from './van-richten-s-guide-to-ravenloft.ts'
+import vecna_dossier from './vecna-dossier.ts'
 import vecna_eve_of_ruin from './vecna-eve-of-ruin.ts'
 import volo_s_guide_to_monsters from './volo-s-guide-to-monsters.ts'
 import waterdeep_dragon_heist from './waterdeep-dragon-heist.ts'
@@ -179,13 +186,15 @@ import xanathar_s_guide_to_everything from './xanathar-s-guide-to-everything.ts'
 export default [
   acquisitions_incorporated,
   adventure_atlas_the_mortuary,
+  adventure_with_muk,
   adventures_in_the_forgotten_realms_deepest_night,
   adventures_in_the_forgotten_realms_from_cyan_depths,
   adventures_in_the_forgotten_realms_in_scarlet_flames,
   adventures_in_the_forgotten_realms_the_hidden_page,
-  arcana_unleashed,
   arcana_unleashed_deadfall,
+  arcana_unleashed,
   astarion_s_book_of_hungers,
+  baker_s_doesn_t,
   baldur_s_gate_descent_into_avernus,
   basic_rules_2014,
   basic_rules_2018,
@@ -245,6 +254,7 @@ export default [
   ddex3_15_szith_morcane_unbound,
   ddex3_16_assault_on_maerimydra,
   descent_into_the_lost_caverns_of_tsojcanth,
+  divine_contention,
   domains_of_delight,
   dragon_of_icespire_peak,
   dragonlance_shadow_of_the_dragon_queen,
@@ -255,16 +265,16 @@ export default [
   eberron_rising_from_the_last_war,
   explorer_s_guide_to_wildemount,
   fizban_s_treasury_of_dragons,
-  flee_mortals,
   flee_mortals_public_preview,
+  flee_mortals,
   forgotten_realms_adventures_in_faer_n,
   ghosts_of_saltmarsh,
   giants_of_the_star_forge,
   guildmasters_guide_to_ravnica,
   heroes_of_the_borderlands,
-  hoard_of_the_dragon_queen,
   hoard_of_the_dragon_queen_d_d_encounters,
   hoard_of_the_dragon_queen_online_supplement,
+  hoard_of_the_dragon_queen,
   honor_among_thieves_thieves_gallery,
   humblewood_campaign_setting,
   humblewood_tales,
@@ -289,8 +299,8 @@ export default [
   monstrous_compendium_vol_3_minecraft_creatures,
   monstrous_compendium_vol_4_eldraine_creatures,
   mordenkainen_presents_monsters_of_the_multiverse,
-  mordenkainen_s_fiendish_folio,
   mordenkainen_s_fiendish_folio_volume_1,
+  mordenkainen_s_fiendish_folio,
   mordenkainen_s_tome_of_foes,
   morte_s_planar_parade,
   muk_s_guide_to_everything_he_learned_from_tasha,
@@ -299,10 +309,11 @@ export default [
   nerds_restoring_harmony_a_voice_in_the_wilderness,
   nerds_restoring_harmony_a_web_of_lies,
   nerds_restoring_harmony_adventure_together,
+  nerds_restoring_harmony_circus_of_illusions,
   nerds_restoring_harmony_the_candy_mountain_caper,
   netheril_s_fall,
-  out_of_the_abyss,
   out_of_the_abyss_d_d_encounters,
+  out_of_the_abyss,
   phandelver_and_below_the_shattered_obelisk,
   plane_shift_amonkhet,
   plane_shift_dominaria,
@@ -310,18 +321,20 @@ export default [
   plane_shift_ixalan,
   plane_shift_kaladesh,
   plane_shift_zendikar,
-  player_s_handbook_2024,
   planescape_adventures_in_the_multiverse,
-  princes_of_the_apocalypse,
+  player_s_handbook_2024,
   princes_of_the_apocalypse_d_d_encounters,
   princes_of_the_apocalypse_online_supplement,
+  princes_of_the_apocalypse,
   project_lamordia,
   quests_from_the_infinite_staircase,
   ravenloft_the_horrors_within,
   red_dragon_s_tale_a_lego_adventure,
   red_wizards_gambit,
-  rise_of_tiamat,
+  return_to_glory,
   rise_of_tiamat_online_supplement,
+  rise_of_tiamat,
+  sapphire_anniversary_dice_set,
   sleeping_dragon_s_wake,
   spelljammer_adventures_in_space,
   srd_5_1,
@@ -340,12 +353,13 @@ export default [
   the_tortle_package,
   the_wild_beyond_the_witchlight,
   tomb_of_annihilation,
-  tome_of_beasts,
   tome_of_beasts_2,
   tome_of_beasts_2023,
   tome_of_beasts_3,
+  tome_of_beasts,
   turn_of_fortune_s_wheel,
   van_richten_s_guide_to_ravenloft,
+  vecna_dossier,
   vecna_eve_of_ruin,
   volo_s_guide_to_monsters,
   waterdeep_dragon_heist,

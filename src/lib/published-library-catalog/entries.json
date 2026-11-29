@@ -3502,73 +3502,23 @@
       {
         "id": "printing-bddc0e313614d1223ac165ae",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 10",
-              "Challenge · 1/4",
-              "Size · Tiny",
-              "Type · Beast",
-              "Speed · 20 ft., fly 30 ft., climb 20 ft.",
-              "Initiative · 2",
-              "Str · 6",
-              "Dex · 14",
-              "Con · 13",
-              "Int · 4",
-              "Wis · 12",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Dankwood", "Gob-Town"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A tiny brown bird with clawed feet and a large, curling squirrel tail."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Initiative -3."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Wizards of the Coast, Adventure with Muk, Monsters, unnumbered sheet 30."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Pack Tactics. The birdsquirrel has advantage on an attack roll against a creature if an ally of the birdsquirrel is within 5 ft. of that creature and the ally is not incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite attack and one Claws attack.\nBite. Attack +4. On a hit, deal 5 (1d6 + 2) piercing damage.\nClaws. Attack +4. On a hit, deal 4 (1d4 + 2) slashing damage."
-            ]
-          },
-          {
-            "title": "Ecology",
-            "lines": [
-              "Birdsquirrel is devoted to Muk. It may be a one-of-a-kind creation of the wizard Doonwaggle."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#birdsquirrel_awm",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/birdsquirrel-15d056f50937.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "birdsquirrel"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -5060,73 +5010,23 @@
       {
         "id": "printing-32182e4e2100b30243a4e2a6",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 3",
-              "Challenge · 0",
-              "Size · Medium",
-              "Type · Beast",
-              "Speed · 20 ft., climb 20 ft.",
-              "Initiative · 2",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 5",
-              "Wis · 12",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Dankwood", "Boontu tree"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A tiny chestnut monkey with pale cheeks, gripping fingers and a curling tail."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Initiative +2."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Wizards of the Coast, Adventure with Muk, Monsters, unnumbered sheet 30."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Pack Tactics. The Boontu monkey has advantage on an attack roll against a creature if an ally of the Boontu monkey is within 5 ft. of that creature and the ally is not incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Bite. Attack +1. On a hit, deal 1 (1d4 - 1) piercing damage."]
-          },
-          {
-            "title": "Ecology",
-            "lines": [
-              "These wary monkeys search constantly for food and leave the sacred golden nuts on their home tree alone. A local story says a dryad transformed thieves into the monkeys after catching them stealing her nuts."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#boontu%20monkey_awm",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/boontu-monkey-ecf4f857363d.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "boontu_monkey"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -13422,95 +13322,23 @@
       {
         "id": "printing-da877a213c59b671c8b57567",
         "label": "Turn of Fortune's Wheel",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 52",
-              "Hit dice · 7d10 + 14",
-              "Challenge · 2",
-              "Size · Large",
-              "Type · Beast",
-              "Speed · 40 ft.",
-              "Passive Perception · 13",
-              "XP · 450",
-              "Str · 18",
-              "Dex · 14",
-              "Con · 15",
-              "Int · 12",
-              "Wis · 12",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["mountain", "arctic"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A powerful saber-toothed cat with a short tail and long upper canines."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Stealth +6"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Beast, lawful neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Proficiency bonus +2. Perception +3. Stealth +6. Passive Perception 13. Languages: Common."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Turn of Fortune's Wheel, Ch. 8, Faunel, Razortooth Rock, p. 50. https://www.dndbeyond.com/sources/paitm/tofw/the-mosaic-mimir#TheThreePacks\nInherited rules from the 2014 Monster Manual, p. 336, Saber-Toothed Tiger. https://www.dndbeyond.com/sources/dnd/mm-2014/miscellaneous-creatures"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Smell. Ebonclaw has advantage on Wisdom (Perception) checks based on smell.\nPounce. A Claw hit after moving at least 20 ft. straight toward the creature that turn forces a DC 14 Strength save. On a failure the target falls prone. Ebonclaw can use Bite once as a bonus action against the prone target."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack, +6, reach 5 ft. A hit on one target deals 10 (1d10 + 5) piercing damage.\nClaw. Melee weapon attack, +6, reach 5 ft. A hit on one target deals 12 (2d6 + 5) slashing damage."
-            ]
-          },
-          {
-            "title": "Encounter ecology",
-            "lines": [
-              "Ebonclaw leads the sapient predators of Razortooth Rock. He is suspicious of strangers and loathes the Vile Hunt."
-            ]
-          },
-          {
-            "title": "Encounter procedure",
-            "lines": [
-              "Ebonclaw agrees to speak after a successful DC 16 Charisma (Intimidation or Persuasion) check or a gift of fresh yak meat."
-            ]
-          },
-          {
-            "title": "Source notes",
-            "lines": [
-              "The adventure changes alignment, Intelligence and Charisma to 12, and speech to Common. The indexed summary instead carries the base tiger’s Intelligence 3 and Charisma 8. The 2014 Monster Manual supplies the other combat numbers."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#ebonclaw_tofw",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/saber-toothed-tiger-77a042eb.webp",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ebonclaw"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "turn_of_fortune_s_wheel"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -14716,87 +14544,23 @@
       {
         "id": "printing-dd6f4f1676e5459fcae45172",
         "label": "The Orrery of the Wanderer",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 60",
-              "Hit dice · 8d12 + 8",
-              "Challenge · 2",
-              "Size · Huge",
-              "Type · Beast",
-              "Speed · 30 ft., swim 30 ft.",
-              "Passive Perception · 12",
-              "XP · 450",
-              "Str · 19",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 1",
-              "Wis · 10",
-              "Cha · 3"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A single long green tentacle that tapers to a curved point."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underwater", "underdark", "forest", "swamp", "desert"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A single long green tentacle that tapers to a curved point."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Proxy blindsight 10 ft. The encounter’s unquantified tremorsense detects arrivals in the room. No languages."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Acquisitions Incorporated, The Orrery of the Wanderer, area 8 Tentacle, pp. 93–94. Uses Giant Constrictor Snake from Monster Manual (2014), p. 324."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Constrict. Melee weapon attack +6 against one creature anywhere in the room. Hit for 13 (2d8 + 4) bludgeoning damage and grapple the creature, escape DC 16. The target is restrained while grappled. The tentacle can hold only one creature with this attack. It loses the Giant Constrictor Snake’s Bite."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "The creature on the far side senses arrivals through tremors in the room. Each character makes a DC 10 Wisdom (Perception) check to notice the water ripple before the tentacle appears. A character who knows the room’s story or detects the local magic gets advantage. Failure leaves the character surprised. On a grapple the tentacle immediately pulls the target into sewage 3 ft. deep. If the grapple persists on the following round, it pulls the target underwater in the 10-ft. section. It then has three-quarters cover, and the target cannot breathe. An unconscious target grappled underwater is pulled through the planar rupture and devoured."
-            ]
-          },
-          {
-            "title": "Source notes",
-            "lines": [
-              "The block uses Beast from the explicit combat proxy. The adventure leaves the creature on the other side unidentified. The snake’s normal movement is inherited data. The encounter depicts the appendage reaching through the rift and attacking within this room."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#enormous%20tentacle_oow",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/enormous-tentacle-5b76fb826348.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "enormous_tentacle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_orrery_of_the_wanderer"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -22743,68 +22507,17 @@
       {
         "id": "printing-04d5a8c82e3ad7edb9fa",
         "label": "Monster Manual (2025)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · beast",
-              "Size · Large",
-              "Alignment · unaligned",
-              "Armor class · 14",
-              "Hit points · 16",
-              "Hit dice · 3d10",
-              "Speed · walk 5 ft., swim 40 ft.",
-              "Challenge · 1/2",
-              "Strength · 15",
-              "Dexterity · 12",
-              "Constitution · 11",
-              "Intelligence · 2",
-              "Wisdom · 12",
-              "Charisma · 5",
-              "Passive Perception · 11"
-            ]
+        "source": "https://5e.tools/bestiary.html#giant%20seahorse_xmm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "giant_seahorse"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large beast with challenge rating 1/2. Listed habitats: underwater. Named abilities include Water Breathing, Ram, Bubble Dash."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underwater"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Water Breathing"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Ram · Melee attack · +4 to hit · 2d6 + 2 bludgeoning damage · 2d8 + 2 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Bubble Dash · Swim Speed · Opportunity Attack"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Animals"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Swim Speed (rule) · https://5e.tools/variantrules.html#swim%20speed_xphb",
-              "Opportunity Attack (action) · https://5e.tools/actions.html#opportunity%20attack_xphb",
-              "Panther (creature) · https://5e.tools/bestiary.html#panther_xmm",
-              "Giant Goat (creature) · https://5e.tools/bestiary.html#giant%20goat_xmm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2025"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#giant%20seahorse_xmm"
+        }
       }
     ],
     "art": [
@@ -25608,78 +25321,23 @@
       {
         "id": "printing-5ebf1271fdf3e1c24b4d18f6",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 16",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Beast",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "XP · 50",
-              "Str · 7",
-              "Dex · 15",
-              "Con · 11",
-              "Int · 2",
-              "Wis · 10",
-              "Cha · 4"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Sunless Citadel", "Underground"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A swollen, six-foot female giant rat with coarse brown fur, pink ears and a bare tail."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Darkvision 60 ft. Languages none."]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Wizards of the Coast, Tales from the Yawning Portal, April 2017 first printing, p. 21, The Sunless Citadel, area 30, Mama Rat. Base rules from Monster Manual (2014), Giant Rat, Diseased Giant Rat variant, p. 327."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Smell. The rat has advantage on Wisdom (Perception) checks that rely on smell.\nPack Tactics. The rat has advantage on an attack roll against a creature if one of its allies is within 5 ft. of that creature and is not incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack +5, reach 5 ft., one target. On a hit, deal 4 (1d4 + 2) piercing damage. A creature hit this way contracts a disease on a failed DC 10 Constitution save. Until cured, the creature can regain HP only by magical means and its HP maximum decreases by 3 (1d6) every 24 hours. It dies if the disease reduces its HP maximum to 0."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Three other giant rats occupy the nest with Guthash. The giant rats of the citadel descend from her. The group attacks intruders."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#guthash_tftyp",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/giant-rat-5b455816adf4.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "guthash"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -27722,80 +27380,23 @@
       {
         "id": "printing-5d604fdeafc78f4c1edb2f54",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 65",
-              "Challenge · 2",
-              "Size · Huge",
-              "Type · Beast",
-              "Speed · 40 ft., swim 30 ft.",
-              "Passive Perception · 13",
-              "XP · 450",
-              "Str · 20",
-              "Dex · 10",
-              "Con · 16",
-              "Int · 2",
-              "Wis · 13",
-              "Cha · 7"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "arctic"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A huge white bear with heavy shoulders, small ears and a black nose."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["AC includes natural armor. Languages none."]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Wizards of the Coast, Tales from the Yawning Portal, April 2017 first printing, p. 187, Against the Giants, Glacial Rift lower level, area 17, Kennel Cave. Base rules from Monster Manual (2014), Polar Bear, p. 334."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Smell. The bear has advantage on Wisdom (Perception) checks that rely on smell."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make one Bite attack and one Claws attack.\nBite. Melee weapon attack +7, reach 5 ft., one target. On a hit, deal 9 (1d8 + 5) piercing damage.\nClaws. Melee weapon attack +7, reach 5 ft., one target. On a hit, deal 12 (2d6 + 5) slashing damage."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Four bears form the jarl's hunting pack. Each wears a jeweled collar worth 200 gp."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#huge%20polar%20bear_tftyp",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/polar-bear-ea58cc6437d6.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "huge_polar_bear"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -44058,67 +43659,17 @@
       {
         "id": "printing-31e0f8b36a3e9188116c",
         "label": "Monster Manual (2025)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · beast",
-              "Size · Tiny",
-              "Alignment · unaligned",
-              "Armor class · 12",
-              "Hit points · 1",
-              "Hit dice · 1d4 - 1",
-              "Speed · walk 5 ft., swim 20 ft.",
-              "Challenge · 0",
-              "XP · 0",
-              "Strength · 1",
-              "Dexterity · 12",
-              "Constitution · 8",
-              "Intelligence · 1",
-              "Wisdom · 10",
-              "Charisma · 2",
-              "Passive Perception · 12"
-            ]
+        "source": "https://5e.tools/bestiary.html#seahorse_xmm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "seahorse"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Tiny beast with challenge rating 0. Listed habitats: underwater. Named abilities include Water Breathing, Bubble Dash."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2, Stealth +5"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underwater"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Water Breathing"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Bubble Dash · Swim Speed · Opportunity Attack"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Animals"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Swim Speed (rule) · https://5e.tools/variantrules.html#swim%20speed_xphb",
-              "Opportunity Attack (action) · https://5e.tools/actions.html#opportunity%20attack_xphb",
-              "Panther (creature) · https://5e.tools/bestiary.html#panther_xmm",
-              "Giant Goat (creature) · https://5e.tools/bestiary.html#giant%20goat_xmm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2025"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#seahorse_xmm"
+        }
       }
     ],
     "art": [
@@ -46705,87 +46256,23 @@
       {
         "id": "printing-9089565c6bf7e2b597a67205",
         "label": "Out of the Abyss",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 44",
-              "Hit dice · 4d10 + 4",
-              "Challenge · 1",
-              "Size · Large",
-              "Type · Beast",
-              "Speed · 30 ft., climb 30 ft.",
-              "Passive Perception · 14",
-              "XP · 200",
-              "Str · 14",
-              "Dex · 16",
-              "Con · 12",
-              "Int · 2",
-              "Wis · 11",
-              "Cha · 4"
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Constitution +3", "Wisdom +2"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "forest", "swamp", "urban", "desert"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A demonic mutation has given this giant spider two heads and raised its front into a vaguely humanoid posture."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +4", "Stealth +7"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Blindsight 10 ft., darkvision 60 ft., passive Perception 14. No languages. The HP is fixed at 44 by the adventure."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Wizards of the Coast, Out of the Abyss, Chapter 4: Gracklstugh, p. 74."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Spider Climb. It can climb difficult surfaces, including ceilings upside down, without an ability check.\nWeb Sense. While touching a web, it knows the exact location of any other creature touching the same web.\nWeb Walker. It ignores movement restrictions caused by webs.\nTwo heads. It has advantage on Wisdom (Perception) checks and on saving throws against being blinded, charmed, deafened, frightened, stunned, or knocked unconscious.\nDire Den awareness. It senses intruders who enter its domain and cannot be surprised by them."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack, +5 to hit, reach 5 ft., one creature. On a hit, deal 7 (1d8 + 3) piercing damage. The target makes a DC 11 Constitution save, taking 9 (2d8) poison damage on a failure or half on a success. If the poison damage reduces it to 0 HP, it is stable and poisoned for 1 hour even after regaining HP. It is paralyzed while poisoned this way.\nWeb (Recharge 5–6). Ranged weapon attack, +5 to hit, range 30/60 ft., one creature. A hit restrains the target in webbing. The target can use its action to make a DC 12 Strength check and break the web on a success. The web can also be attacked to destroy it. It has AC 10 and 5 HP, is vulnerable to fire, and is immune to bludgeoning, poison, and psychic damage."
-            ]
-          },
-          {
-            "title": "Encounter ecology",
-            "lines": [
-              "It waits with two ordinary giant spiders. It blocks the chamber entrance while they approach along the walls or ceiling. They fight to the death and do not follow fleeing prey."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#spider%20king_oota",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/spider-king-648b76539a7e.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "spider_king"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "out_of_the_abyss"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -46972,80 +46459,23 @@
       {
         "id": "printing-e86e8b1cc26a9adb462d960e",
         "label": "Muk's Guide To Everything He Learned From Tasha",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 13",
-              "Hit dice · 2d8 + 4",
-              "Challenge · 1/4",
-              "Size · Small",
-              "Type · Beast",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 10",
-              "Dexterity · 16",
-              "Constitution · 14",
-              "Intelligence · 3",
-              "Wisdom · 12",
-              "Charisma · 4"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small beast with challenge rating 1/4. Named abilities include Amphibious, Spider Climb, Standing Leap."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Bite · melee · +2 to hit · reach 5 ft. · 1d6 + 1 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +7"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 10 ft., darkvision 60 ft."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Amphibious", "Spider Climb", "Standing Leap · up to 20 feet · up to 10 feet"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bite · Melee attack · +2 to hit · 1d6 + 1 piercing damage · Escape DC 11 · reach 5 ft. · Grappled · Restrained"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Muk's Guide To Everything He Learned From Tasha, p. 33 · https://5e.tools/bestiary.html#spiderfrog_mgelft",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb"
-            ]
-          },
-          {
-            "title": "Source hold",
-            "lines": [
-              "Needs exact source access",
-              "Muk's Guide to Everything He Learned From Tasha, indexed p. 33",
-              "https://www.dmsguild.com/product/337964/Muks-Guide-to-Everything-He-Learned-From-Tasha"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Incomplete",
         "source": "https://5e.tools/bestiary.html#spiderfrog_mgelft",
         "art": [
           {
             "file": "/assets/library/worker-art/spiderfrog-2c3e68cd240672c3.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "spiderfrog"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "muk_s_guide_to_everything_he_learned_from_tasha"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -50505,80 +49935,23 @@
       {
         "id": "printing-f70ef78590c2e349f83d8005",
         "label": "The Tortle Package",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 100",
-              "Challenge · 4",
-              "Size · Large",
-              "Type · Beast",
-              "Speed · 20 ft., swim 40 ft.",
-              "Passive Perception · 13",
-              "XP · 1100",
-              "Str · 18",
-              "Dex · 15",
-              "Con · 16",
-              "Int · 2",
-              "Wis · 12",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underwater", "coastal"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A gray-blue marine reptile with two long necks, four broad flippers and a short tail."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Stealth +4"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["AC includes natural armor. Languages none."]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Wizards of the Coast, The Tortle Package, High Horn, pp. 18, 19."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Hold Breath. It can hold its breath for 1 hour.\nTwo heads. It has advantage on Wisdom (Perception) checks and saves against being blinded, charmed, deafened, frightened, stunned or knocked unconscious."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Use its action to make two Bite attacks, one per head.\nBite. Melee weapon attack +6, reach 10 ft., one target. On a hit, deal 14 (3d6 + 4) piercing damage."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "It hunts around the High Horn shipwrecks at high tide and retreats to the northern strait as the tide falls."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#two-headed%20plesiosaurus_ttp",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/two-headed-plesiosaurus-78a611a91b6f.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "two_headed_plesiosaurus"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_tortle_package"
+          }
+        }
       }
     ],
     "groups": ["Beast"]
@@ -159838,52 +159211,18 @@
       {
         "id": "printing-5c59a1360b8e0b7e760b45ef",
         "label": "Spelljammer: Adventures in Space",
-        "gm": [],
-        "edition": "2014 fifth edition",
-        "status": "Traits summary",
         "source": "https://5e.tools/races.html#autognome_aag",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/977/340/340/637961801041012943.png",
-        "player": [
-          {
-            "title": "Statistics",
-            "lines": ["Size · Small", "Speed · 30 ft."]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "autognome"
           },
-          {
-            "title": "Species traits",
-            "lines": [
-              "Small Construct, 30-foot walk. Unarmored AC is 13 plus Dexterity modifier. Choose two tool proficiencies.",
-              "After a d20 roll but before resolution, add 1d4 to an attack, check, or save. Uses equal proficiency bonus per long rest.",
-              "Mending lets you spend one Hit Die to heal. A short list of healing spells also works. You resist poison damage and remain conscious during your motionless long rest."
-            ]
-          },
-          {
-            "title": "Sections",
-            "lines": [
-              "Creature Type",
-              "Armored Casing",
-              "Built for Success",
-              "Healing Machine",
-              "Mechanical Nature",
-              "Sentry's Rest",
-              "Specialized Design"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Astral Adventurer's Guide, p. 11 · https://5e.tools/races.html#autognome_aag",
-              "Mending (spell) · https://5e.tools/spells.html#mending_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Healing word (spell) · https://5e.tools/spells.html#healing%20word_phb",
-              "Mass cure wounds (spell) · https://5e.tools/spells.html#mass%20cure%20wounds_phb",
-              "Mass healing word (spell) · https://5e.tools/spells.html#mass%20healing%20word_phb",
-              "Spare the dying (spell) · https://5e.tools/spells.html#spare%20the%20dying_phb",
-              "Paralyzed (condition) · https://5e.tools/conditionsdiseases.html#paralyzed_phb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Player's Handbook (book) · https://5e.tools/book.html#PHB"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "spelljammer_adventures_in_space"
           }
-        ]
+        }
       }
     ],
     "groups": ["2014 fifth edition"]
@@ -161414,46 +160753,18 @@
       {
         "id": "printing-ff3a97d2437f1309b1251f6b",
         "label": "Eberron: Rising from the Last War",
-        "gm": [],
-        "edition": "2014 fifth edition",
-        "status": "Traits summary",
         "source": "https://5e.tools/races.html#changeling_erlw",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7743/443/340/340/637093220265349425.png",
-        "player": [
-          {
-            "title": "Statistics",
-            "lines": ["Size · Medium", "Speed · 30 ft."]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "changeling"
           },
-          {
-            "title": "Species traits",
-            "lines": [
-              "Size Medium.",
-              "Walking speed 30 feet.",
-              "Source traits include Age, Alignment, Size, Shapechanger, Changeling Instincts, Languages."
-            ]
-          },
-          {
-            "title": "Sections",
-            "lines": [
-              "Age",
-              "Alignment",
-              "Size",
-              "Shapechanger",
-              "Changeling Instincts",
-              "Languages"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Eberron: Rising from the Last War, p. 17 · https://5e.tools/races.html#changeling_erlw",
-              "Deception (skill) · https://5e.tools/skills.html#deception_phb",
-              "Insight (skill) · https://5e.tools/skills.html#insight_phb",
-              "Intimidation (skill) · https://5e.tools/skills.html#intimidation_phb",
-              "Persuasion (skill) · https://5e.tools/skills.html#persuasion_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "eberron_rising_from_the_last_war"
           }
-        ]
+        }
       },
       {
         "id": "printing-a968e39dd0d7f7396b03ec45",
@@ -175335,47 +174646,18 @@
       {
         "id": "printing-338e119de0a731e443360301",
         "label": "Eberron: Rising from the Last War",
-        "gm": [],
-        "edition": "2014 fifth edition",
-        "status": "Traits summary",
         "source": "https://5e.tools/races.html#kalashtar_erlw",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7744/223/340/340/637093376876236043.png",
-        "player": [
-          {
-            "title": "Statistics",
-            "lines": ["Size · Medium", "Speed · 30 ft."]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kalashtar"
           },
-          {
-            "title": "Species traits",
-            "lines": [
-              "Size Medium.",
-              "Walking speed 30 feet.",
-              "Damage resistance includes psychic.",
-              "Source traits include Age, Alignment, Size, Dual Mind, Mental Discipline, Mind Link, Severed from Dreams, Languages."
-            ]
-          },
-          {
-            "title": "Sections",
-            "lines": [
-              "Age",
-              "Alignment",
-              "Size",
-              "Dual Mind",
-              "Mental Discipline",
-              "Mind Link",
-              "Severed from Dreams",
-              "Languages"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Eberron: Rising from the Last War, p. 29 · https://5e.tools/races.html#kalashtar_erlw",
-              "Dream (spell) · https://5e.tools/spells.html#dream_phb",
-              "Sleep (spell) · https://5e.tools/spells.html#sleep_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "eberron_rising_from_the_last_war"
           }
-        ]
+        }
       }
     ],
     "groups": ["2024 fifth edition", "2014 fifth edition", "3.5 edition", "4th edition"]
@@ -181549,36 +180831,18 @@
       {
         "id": "printing-aea374a864669aead2e5f3ce",
         "label": "Eberron: Rising from the Last War",
-        "gm": [],
-        "edition": "2014 fifth edition",
-        "status": "Traits summary",
         "source": "https://5e.tools/races.html#shifter_erlw",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7744/803/340/340/637093441072378104.png",
-        "player": [
-          {
-            "title": "Statistics",
-            "lines": ["Size · Medium", "Speed · 30 ft."]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shifter"
           },
-          {
-            "title": "Species traits",
-            "lines": [
-              "Size Medium.",
-              "Walking speed 30 feet.",
-              "Darkvision 60 feet.",
-              "Source traits include Age, Alignment, Size, Speed, Darkvision, Shifting, Languages."
-            ]
-          },
-          {
-            "title": "Sections",
-            "lines": ["Age", "Alignment", "Size", "Speed", "Darkvision", "Shifting", "Languages"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Eberron: Rising from the Last War, p. 33 · https://5e.tools/races.html#shifter_erlw"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "eberron_rising_from_the_last_war"
           }
-        ]
+        }
       },
       {
         "id": "printing-295b9ad8ee7e2edc0f30f223",

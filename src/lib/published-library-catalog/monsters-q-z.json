@@ -10729,98 +10729,6 @@
       {
         "id": "printing-a01c977139feb79a11164813",
         "label": "The Wild Beyond the Witchlight",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 42",
-              "Hit dice · 12d8 - 12",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 11",
-              "XP · 1800",
-              "Str · 9",
-              "Dex · 10",
-              "Con · 9",
-              "Int · 17",
-              "Wis · 13",
-              "Cha · 11"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "This wizard of Valor’s Call won a Staff of Power from a marid in a sunken tomb. Kelek wants the staff and needs a unicorn horn to release its owner from the palace’s temporal stasis."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +2", "Dex +3", "Con +2", "Int +6", "Wis +4", "Cha +3"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +6", "History +6"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (human, wizard), lawful good"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["AC includes the Staff of Power’s bonus."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Dwarvish, Elvish."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Special Equipment. The Staff of Power holds up to 20 charges and recovers 2d8 + 4 spent charges at dawn. If Ringlerun spends the last charge, roll a d20. On a 1, the staff keeps its +2 bonus to weapon attack and damage rolls but loses its other properties. On a 20, it recovers 1d8 + 2 charges."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three attacks in any mix of Staff of Power and Freezing Ray. One can be replaced with a use of Spellcasting.\nStaff of Power. Melee weapon attack, +4 to hit, reach 5 ft., one target. A hit deals 4 (1d6 + 1) bludgeoning damage, or 5 (1d8 + 1) if used two-handed. Spend 1 charge on a hit for 3 (1d6) extra force damage.\nFreezing Ray. Ranged spell attack, +8 to hit, range 120 ft., one creature. A hit deals 27 (6d8) cold damage.\nStaff Spell. While holding the staff, cast one spell by spending its listed charges. Spell save DC 14, spell attack +8. 1 charge: Magic Missile or Ray of Enfeeblement. 2: Levitate. 5: Cone of Cold (8d8 cold), Fireball (10d6 fire), Hold Monster, Lightning Bolt (10d6 lightning), or Wall of Force. 6: Globe of Invulnerability."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "As an action, cast one listed spell using Intelligence (spell save DC 14).\nAt will: Light, Mage Hand, Prestidigitation.\n3/day each: Charm Person, Detect Magic, Sleep.\n1/day each: Banishment, Dispel Magic, Fly, Knock."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "The Wild Beyond the Witchlight, appendix B, p. 227. Palace context in ch. 5, area P31."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The Wild Beyond the Witchlight, p. 227 · https://5e.tools/bestiary.html#ringlerun_wbtw",
-              "Staff of power (item) · https://5e.tools/items.html#staff%20of%20power_dmg",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Charm person (spell) · https://5e.tools/spells.html#charm%20person_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Sleep (spell) · https://5e.tools/spells.html#sleep_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Knock (spell) · https://5e.tools/spells.html#knock_phb",
-              "Kelek (monster) · https://5e.tools/bestiary.html#kelek_wbtw"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#ringlerun_wbtw",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/20472/529/1000/1000/637677443809519420.jpeg",
         "art": [
@@ -10828,7 +10736,17 @@
             "file": "/assets/library/worker-art/ringlerun-43dfbe1f26b6c618.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ringlerun"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_wild_beyond_the_witchlight"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -11825,96 +11743,30 @@
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 93",
-              "Hit dice · 11d10 + 33",
-              "Challenge · 5",
-              "Type · Monstrosity",
-              "Speed · 10 ft., climb 10 ft.",
-              "XP · 1800",
-              "Str · 18",
-              "Dex · 8",
-              "Con · 17",
-              "Int · 7",
-              "Wis · 16",
-              "Cha · 6"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "roper"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large monstrosity, neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +6, Stealth +5 Senses darkvision 60 ft., passive Perception 16 Languages —"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. While the roper remains motionless, it is indistinguishable from a normal cave formation, such as a stalagmite. Grasping Tendrils. The roper can have up to six tendrils at a time. Each tendril can be attacked (AC 20; 10 hit points; immunity to poison and psychic damage). Destroying a tendril deals no damage to the roper, which can extrude a replacement tendril on its next turn. A tendril can also be broken if a creature takes an action and succeeds on a DC 15 Strength check against it. Spider Climb. The roper can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The roper makes four attacks with its tendrils, uses Reel, and makes one attack with its bite. Bite. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 22 (4d8 + 4) piercing damage. Tendril. Melee Weapon Attack: +7 to hit, reach 50 ft., one creature. Hit: The target is grappled (escape DC 15). Until the grapple ends, the target is restrained and has disadvantage on Strength checks and Strength saving throws, and the roper can’t use the same tendril on another target. Reel. The roper pulls each creature grappled by it up to 25 feet straight toward it."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "srd-5-2-1",
         "label": "SRD 5.2.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 93",
-              "Hit dice · 11d10 + 33",
-              "Challenge · 5",
-              "Type · Aberration",
-              "Speed · 10 ft., Climb 20 ft.",
-              "XP · 1800",
-              "Str · 18",
-              "Dex · 8",
-              "Con · 17",
-              "Int · 7",
-              "Wis · 16",
-              "Cha · 6",
-              "Initiative · +5 (15)",
-              "Proficiency bonus · +3"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "roper"
           },
-          {
-            "title": "Classification",
-            "lines": ["Large Aberration, Neutral Evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Perception +6, Stealth +5 Senses Darkvision 60 ft.; Passive Perception 16 Languages None"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Spider Climb. The roper can climb difficult surfaces, including along ceilings, without needing to make an ability check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. The roper makes two Tentacle attacks, uses Reel, and makes two Bite attacks. Bite. Melee Attack Roll: +7, reach 5 ft. Hit: 17 (3d8 + 4) Piercing damage. Tentacle. Melee Attack Roll: +7, reach 60 ft. Hit: The target has the Grappled condition (escape DC 14) from one of six tentacles, and the target has the Poisoned condition until the grapple ends. The tentacle can be damaged, freeing a creature it has Grappled when destroyed (AC 20, HP 10, Immunity to Poison and Psychic damage). Damaging the tentacle deals no damage to the roper, and a destroyed tentacle regrows at the start of the roper’s next turn. Reel. The roper pulls each creature Grappled by it up to 30 feet straight toward it."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ]
+        }
       },
       {
         "id": "printing-0951f5ebf97f78be1c890de4",
@@ -12446,94 +12298,17 @@
       {
         "id": "printing-af19c109f021211d34af162a",
         "label": "Return to Glory",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 75",
-              "Hit dice · 10d8 + 30",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Construct",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 14",
-              "Strength · 18",
-              "Dexterity · 12",
-              "Constitution · 16",
-              "Intelligence · 10",
-              "Wisdom · 13",
-              "Charisma · 8",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#rotter_rtg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rotter"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium construct with challenge rating 5. Named abilities include Magic Club, Plant Camouflage, Regeneration."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Club · melee · +7 to hit · reach 5 ft. · 4d4 + 4 bludgeoning"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +7, Perception +4, Stealth +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["telepathy 60 ft."]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["bludgeoning, piercing"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, frightened, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Magic Club · 3d4",
-              "Plant Camouflage · Stealth",
-              "Regeneration · 10 hit points · 0 hit points",
-              "Shared Senses",
-              "Tree Stride · within 5 feet · within 60 feet"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Club · Melee attack · +7 to hit · 4d4 + 4 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Return to Glory, p. 34 · https://5e.tools/bestiary.html#rotter_rtg",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Stealth (skill) · https://5e.tools/skills.html#stealth_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "return_to_glory"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#rotter_rtg"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -15245,94 +15020,17 @@
       {
         "id": "printing-69527adb84b01f035e65dd72",
         "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 97",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Celestial",
-              "Speed · walk 30 ft., fly 90 ft.",
-              "Initiative · 5",
-              "Strength · 16",
-              "Dexterity · 20",
-              "Constitution · 17",
-              "Intelligence · 18",
-              "Wisdom · 20",
-              "Charisma · 18",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#saleeth%20the%20couatl_awm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "saleeth_the_couatl"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium celestial with challenge rating 4. Named abilities include Magic Weapons, Shielded Mind, Bite."
-            ]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Magic Weapons", "Shielded Mind · scrying"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Bite · melee · +8 to hit · reach 5 ft. · 1d6 + 5 piercing (hit) · unconscious",
-              "Constrict · melee · +6 to hit · reach 10 ft. · 2d6 + 3 bludgeoning (hit) · grappled",
-              "Change Shape"
-            ]
-          },
-          {
-            "title": "Spellcasting mechanics",
-            "lines": ["Innate Spellcasting"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Weapons", "Shielded Mind · Scrying"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Bite · Melee attack · +8 to hit · 1d6 + 5 piercing damage · DC 13 · reach 5 ft. · Unconscious",
-              "Constrict · Melee attack · +6 to hit · 2d6 + 3 bludgeoning damage · Escape DC 15 · reach 10 ft. · Grappled",
-              "Change Shape"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Charisma · DC 14 · Detect evil and good · Detect magic · Detect thoughts · Bless · Create food and water · Cure wounds · Lesser restoration · Protection from poison · Sanctuary · Shield · Dream · Greater restoration · Scrying",
-              "At will · detect evil and good, detect magic, detect thoughts",
-              "3/day each · bless, create food and water, cure wounds, lesser restoration, protection from poison, sanctuary, shield",
-              "1/day each · dream, greater restoration, scrying"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventure with Muk, p. 34 · https://5e.tools/bestiary.html#saleeth%20the%20couatl_awm",
-              "Detect evil and good (spell) · https://5e.tools/spells.html#detect%20evil%20and%20good_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Bless (spell) · https://5e.tools/spells.html#bless_phb",
-              "Create food and water (spell) · https://5e.tools/spells.html#create%20food%20and%20water_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Protection from poison (spell) · https://5e.tools/spells.html#protection%20from%20poison_phb",
-              "Sanctuary (spell) · https://5e.tools/spells.html#sanctuary_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Dream (spell) · https://5e.tools/spells.html#dream_phb",
-              "Greater restoration (spell) · https://5e.tools/spells.html#greater%20restoration_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "adventure_with_muk"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#saleeth%20the%20couatl_awm"
+        }
       }
     ],
     "groups": ["Celestial"]
@@ -22569,73 +22267,17 @@
       {
         "id": "printing-40d000f80da75e2d4ced61d2",
         "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 16",
-              "Hit dice · 3d8 + 3",
-              "Challenge · 1/2",
-              "Type · Construct",
-              "Speed · 40 ft.",
-              "XP · 100",
-              "Str · 6",
-              "Dex · 14",
-              "Con · 13",
-              "Int · 6",
-              "Wis · 10",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/265953-shadowy-duplicate",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shadowy_duplicate"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Undermountain Dungeon Level", "Hall of Mirrors"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "An inky duplicate of the humanoid reflected in one of the hall’s magical mirrors."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Size matches original Construct, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Stealth +4 (+6 in dim light or Darkness). Senses: darkvision 60 ft. Resists: acid, cold, fire, lightning and thunder, plus bludgeoning, piercing, slashing from nonmagical attacks. Damage immunities: necrotic, poison. Condition immunities: exhaustion, frightened, grappled, paralyzed, petrified, poisoned, prone, restrained. Vulnerable to: radiant. No languages. Passive Perception 10."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Amorphous. Pass through spaces as narrow as 1 inch without squeezing.\nSunlight Weakness. In sunlight, Disadvantage on attacks, checks and saves.\nMirror Origin. A humanoid passing between the west pair of magic mirrors creates two copies of its own size, each with 16 HP. They are hostile to everyone except one another. Each vanishes after 1 minute, at 0 HP, or upon being targeted by Dispel Magic."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Strength Drain. Melee weapon attack +4, reach 5 ft. Hit: 9 (2d6 + 2) necrotic and reduce Strength by 1d4 until a short or long rest. A creature dies if its Strength drops to 0. This attack creates no undead shadows."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": ["Shadow Stealth. Hide as a bonus action in dim light or Darkness."]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Rules source: Waterdeep: Dungeon of the Mad Mage, p. 20."]
-          },
-          {
-            "title": "References",
-            "lines": ["Shadow (monster) · https://5e.tools/bestiary.html#shadow_mm"]
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/265953-shadowy-duplicate"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -24638,78 +24280,18 @@
       {
         "id": "printing-aea374a864669aead2e5f3ce",
         "label": "Eberron: Rising from the Last War",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 19",
-              "Hit dice · 3d8 + 6",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 14",
-              "Strength · 12",
-              "Dexterity · 16",
-              "Constitution · 14",
-              "Intelligence · 11",
-              "Wisdom · 15",
-              "Charisma · 10",
-              "Creature tags · shifter",
-              "Alignment · any alignment"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/2. Named abilities include Shifting (Recharges after a Short or Long Rest), Shortsword, Bite."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +5 to hit · reach 5 ft. · 1d6 + 3 piercing",
-              "Bite · melee · +5 to hit · reach 5 ft. · 1d4 + 3 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Acrobatics +5, Insight +4, Nature +2, Perception +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Shifting (Recharges after a Short or Long Rest) · 1 minute · 5 temporary hit points"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Shortsword · Melee attack · +5 to hit · 1d6 + 3 piercing damage · reach 5 ft.",
-              "Bite · Melee attack · +5 to hit · 1d4 + 3 piercing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Eberron: Rising from the Last War, p. 319 · https://5e.tools/bestiary.html#shifter_erlw",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#shifter_erlw",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7726/686/1000/1000/637091742736803848.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/7726/686/1000/1000/637091742736803848.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shifter"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "eberron_rising_from_the_last_war"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -24965,80 +24547,17 @@
       {
         "id": "printing-bcfd01c296cc64c5faa6d8d0",
         "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 300",
-              "Hit dice · 300d1",
-              "Challenge · 14",
-              "Size · Gargantuan",
-              "Type · Construct",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 5",
-              "Strength · 23",
-              "Dexterity · 10",
-              "Constitution · 20",
-              "Intelligence · 1",
-              "Wisdom · 1",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#shockerstomper_wdmm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shockerstomper"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Gargantuan construct with challenge rating 14. Named abilities include Disable, Electrified Surface, Immutable Form."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Stomp · melee · +8 to hit · reach 10 ft. · 3d10 + 6 bludgeoning"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, deafened, charmed, frightened, paralyzed, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Disable · 0 hit points",
-              "Electrified Surface · DC 15 Constitution save · 4d10 lightning damage · Half damage on a successful save",
-              "Immutable Form",
-              "Control Module · DC 15 · DC 25 · 25 hit points · Investigation · Perception · Athletics",
-              "Lightning Turret · DC 15 · Athletics"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Lightning Turret · DC 15 Dexterity save · 8d10 lightning damage · within 60 feet · Half damage on a successful save",
-              "Stomp · Melee attack · +8 to hit · 3d10 + 6 bludgeoning damage · reach 10 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 174 · https://5e.tools/bestiary.html#shockerstomper_wdmm",
-              "Investigation (skill) · https://5e.tools/skills.html#investigation_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Athletics (skill) · https://5e.tools/skills.html#athletics_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#shockerstomper_wdmm"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -26624,69 +26143,17 @@
       {
         "id": "printing-753a4750598c388a6eac2525",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 19",
-              "Hit dice · 3d8 + 6",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 9",
-              "Constitution · 14",
-              "Intelligence · 10",
-              "Wisdom · 13",
-              "Charisma · 14",
-              "Creature tags · human",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#sir%20braford_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sir_braford"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/2. Named abilities include Barkskin, Special Equipment, Tree Thrall."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5, Perception +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Barkskin", "Special Equipment · Shatterspike", "Tree Thrall · 24 hours"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Longsword · Melee attack · +6 to hit · 1d8 + 4 slashing damage · 1d10 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Protection · within 5 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 243 · https://5e.tools/bestiary.html#sir%20braford_tftyp",
-              "Chain mail (item) · https://5e.tools/items.html#chain%20mail_phb",
-              "Shield (item) · https://5e.tools/items.html#shield_phb",
-              "Shatterspike (item) · https://5e.tools/items.html#shatterspike_tftyp"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#sir%20braford_tftyp"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -32097,106 +31564,17 @@
       {
         "id": "printing-f6f8e8a3cc119bb34598def1",
         "label": "Plane Shift: Amonkhet",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 142",
-              "Hit dice · 15d10 + 60",
-              "Challenge · 9",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · walk 40 ft., fly 40 ft.",
-              "Passive Perception · 12",
-              "Strength · 18",
-              "Dexterity · 16",
-              "Constitution · 18",
-              "Intelligence · 13",
-              "Wisdom · 14",
-              "Charisma · 16",
-              "Creature tags · demon",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#soulstinger%20demon_psa",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "soulstinger_demon"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large fiend with challenge rating 9. Named abilities include Devil's Sight, Magic Resistance, Claw."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +5", "Wis +6", "Cha +7", "Intelligence +5, Wisdom +6, Charisma +7"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claw · melee · +8 to hit · reach 10 ft. · 1d8 + 4 slashing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +7, Insight +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Infernal, telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "cold, bludgeoning, piercing, slashing from nonmagical attacks that aren't silvered"
-            ]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["fire, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Devil's Sight", "Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claw · Melee attack · +8 to hit · 1d8 + 4 slashing damage · reach 10 ft.",
-              "Sting · Melee attack · +8 to hit · 2d8 + 4 piercing damage · 5d6 poison damage · DC 14 Constitution save · reach 10 ft. · 1 minute · Repeat the save at the end of each turn · Poisoned"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Demons"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Bone Devil"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Amonkhet, p. 30 · https://5e.tools/bestiary.html#soulstinger%20demon_psa",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_phb",
-              "Ammit (creature) · https://5e.tools/bestiary.html#ammit_psa",
-              "Soulstinger demon (creature) · https://5e.tools/bestiary.html#soulstinger%20demon_psa",
-              "Nalfeshnee (creature) · https://5e.tools/bestiary.html#nalfeshnee_mm",
-              "Archfiend of Ifnir (creature) · https://5e.tools/bestiary.html#archfiend%20of%20ifnir_psa",
-              "Giant crocodile (creature) · https://5e.tools/bestiary.html#giant%20crocodile_mm",
-              "Bone devil (creature) · https://5e.tools/bestiary.html#bone%20devil_mm",
-              "Bone Devil (creature) · https://5e.tools/bestiary.html#bone%20devil_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_amonkhet"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#soulstinger%20demon_psa"
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -38748,91 +38126,17 @@
       {
         "id": "printing-1ca45e185381b5e8966879d6",
         "label": "Plane Shift: Ixalan",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 142",
-              "Hit dice · 15d10 + 60",
-              "Challenge · 7",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 18",
-              "Dexterity · 8",
-              "Constitution · 18",
-              "Intelligence · 7",
-              "Wisdom · 10",
-              "Charisma · 3",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(shield%20guardian)_psx",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stone_guardian_shield_guardian"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large construct with challenge rating 7. Named abilities include Bound, Regeneration, Spell Storing."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Fist · melee · +7 to hit · reach 5 ft. · 2d6 + 4 bludgeoning"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 10 ft., darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands commands given in any language but can't speak"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, frightened, paralyzed, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Bound · within 60 feet", "Regeneration · 10 hit points", "Spell Storing"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Fist · Melee attack · +7 to hit · 2d6 + 4 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Shield · within 5 feet"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Shield Guardian"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Ixalan, p. 40 · https://5e.tools/bestiary.html#stone%20guardian%20(shield%20guardian)_psx",
-              "Animated armor (creature) · https://5e.tools/bestiary.html#animated%20armor_mm",
-              "Helmed horror (creature) · https://5e.tools/bestiary.html#helmed%20horror_mm",
-              "Shield guardian (creature) · https://5e.tools/bestiary.html#shield%20guardian_mm",
-              "Stone golem (creature) · https://5e.tools/bestiary.html#stone%20golem_mm",
-              "Shield Guardian (creature) · https://5e.tools/bestiary.html#shield%20guardian_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_ixalan"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(shield%20guardian)_psx"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -46251,113 +45555,17 @@
       {
         "id": "printing-433f064979cc3f3332a0beba",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 65",
-              "Hit dice · 10d8 + 20",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 10",
-              "Initiative · 3",
-              "Strength · 15",
-              "Dexterity · 16",
-              "Constitution · 14",
-              "Intelligence · 14",
-              "Wisdom · 11",
-              "Charisma · 14",
-              "Creature tags · tag dwarf, prefix Shield",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#the%20weevil_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_weevil"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 2. Named abilities include Dwarven Resilience, Handaxe +1, Parry."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +4", "Dex +5", "Wis +2", "Strength +4, Dexterity +5, Wisdom +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any two languages", "Dwarvish", "any two languages, Dwarvish"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +4", "Deception +4", "Athletics +4, Deception +4"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Bandit Captain"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Shield Dwarf"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Dwarven Resilience"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack · 3 attacks",
-              "Handaxe +1 · melee · +6 to hit · reach 5 ft. · 1d6 + 4 slashing (hit)"
-            ]
-          },
-          {
-            "title": "Reactions mechanics",
-            "lines": ["Parry"]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Dwarven Resilience"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Handaxe +1 · Melee attack · +6 to hit · 1d6 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Parry"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Bandit Captain"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 114 · https://5e.tools/bestiary.html#the%20weevil_skt",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Bandit Captain (creature) · https://5e.tools/bestiary.html#bandit%20captain_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#the%20weevil_skt"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -49644,107 +48852,17 @@
       {
         "id": "printing-1385799f5017120013aeb6cc",
         "label": "Spelljammer: Adventures in Space",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 40",
-              "Hit dice · 9d8",
-              "Challenge · 6",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 9",
-              "Dexterity · 14",
-              "Constitution · 11",
-              "Intelligence · 17",
-              "Wisdom · 12",
-              "Charisma · 11",
-              "Creature tags · any race",
-              "Alignment · chaotic good"
-            ]
+        "source": "https://5e.tools/bestiary.html#topolah_lox",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "topolah"
           },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid with challenge rating 6. Named abilities include Dagger."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +6", "Wis +4", "Intelligence +6, Wisdom +4"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +5 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +6, History +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any four languages"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +5 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 14 · +6 to hit · Fire bolt · Light · Mage hand · Prestidigitation · Detect magic · Mage armor · Magic missile · Shield · Misty step · Suggestion · Counterspell · Fireball · Fly · Greater invisibility · Ice storm · Cone of cold",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation",
-              "Level 1 (4 slots) · detect magic, mage armor, magic missile, shield",
-              "Level 2 (3 slots) · misty step, suggestion",
-              "Level 3 (3 slots) · counterspell, fireball, fly",
-              "Level 4 (3 slots) · greater invisibility, ice storm",
-              "Level 5 (1 slots) · cone of cold"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Mage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Light of Xaryxis, p. 27 · https://5e.tools/bestiary.html#topolah_lox",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Mage (creature) · https://5e.tools/bestiary.html#mage_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "spelljammer_adventures_in_space"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#topolah_lox"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -60672,148 +59790,17 @@
       {
         "id": "printing-f250478627b97186589eaf83",
         "label": "Vecna Dossier",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 272",
-              "Hit dice · 32d8 + 128",
-              "Challenge · 26",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 25",
-              "Strength · 14",
-              "Dexterity · 16",
-              "Constitution · 18",
-              "Intelligence · 22",
-              "Wisdom · 24",
-              "Charisma · 16",
-              "Creature tags · wizard",
-              "Alignment · lawful evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#vecna%20the%20archlich_vd",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vecna_the_archlich"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 26. Named abilities include Legendary Resistance (5/Day), Special Equipment, Undying."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Con +12",
-              "Int +14",
-              "Wis +15",
-              "Constitution +12, Intelligence +14, Wisdom +15"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Afterthought · melee · +13 to hit · reach 5 ft. · 1d4 + 5 piercing · 2d8 necrotic"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +22, History +14, Insight +15, Perception +15"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Elvish, Infernal"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["cold, lightning, necrotic"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, bludgeoning, piercing, slashing from nonmagical attacks"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, frightened, paralyzed, poisoned, stunned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Legendary Resistance (5/Day)",
-              "Special Equipment · +2 dagger",
-              "Undying · 1d100 · within 100 miles",
-              "Unusual Nature"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Afterthought · Melee attack · +13 to hit · 1d4 + 5 piercing damage · 2d8 necrotic damage · DC 20 Constitution save · reach 5 ft.",
-              "Flight of the Damned (Recharge 5–6) · DC 22 Constitution save · 8d8 necrotic damage · 120-foot cone · 1 minute · Repeat the save at the end of each turn · Frightened",
-              "Rotten Fate · DC 22 Constitution save · 8d8 + 60 necrotic damage · within 120 feet · Half damage on a successful save · Zombie"
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": [
-              "Vile Teleport · 3d6 psychic damage · up to 30 feet · within 15 feet · 80 hit points"
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": [
-              "Dread Counterspell · DC 10 · 3d6 psychic damage",
-              "Fell Rebuke · 3d6 necrotic damage · up to 30 feet"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 22 · Animate dead · Detect magic · Dispel magic · Fly · Lightning bolt · Mage hand · Prestidigitation · Dimension door · Invisibility · Scrying · Dominate monster · Globe of invulnerability · Plane shift",
-              "At will · animate dead (as an action), detect magic, dispel magic, fly, lightning bolt, mage hand, prestidigitation",
-              "2/day each · dimension door, invisibility, scrying (as an action)",
-              "1/day each · dominate monster, globe of invulnerability, plane shift (self only)"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["The Book of Vile Darkness"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Vecna Dossier · https://5e.tools/bestiary.html#vecna%20the%20archlich_vd",
-              "Animate dead (spell) · https://5e.tools/spells.html#animate%20dead_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Dimension door (spell) · https://5e.tools/spells.html#dimension%20door_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Dominate monster (spell) · https://5e.tools/spells.html#dominate%20monster_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Plane shift (spell) · https://5e.tools/spells.html#plane%20shift_phb",
-              "+2 dagger (item) · https://5e.tools/items.html#%2B2%20dagger_dmg",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Zombie (creature) · https://5e.tools/bestiary.html#zombie_mm",
-              "Book of Vile Darkness (item) · https://5e.tools/items.html#book%20of%20vile%20darkness_dmg",
-              "Lich (creature) · https://5e.tools/bestiary.html#lich_mm",
-              "Sword of Kas (item) · https://5e.tools/items.html#sword%20of%20kas_dmg",
-              "Hand of Vecna (item) · https://5e.tools/items.html#hand%20of%20vecna_dmg",
-              "Eye of Vecna (item) · https://5e.tools/items.html#eye%20of%20vecna_dmg"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "vecna_dossier"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#vecna%20the%20archlich_vd"
+        }
       },
       {
         "id": "printing-380becf481ae0752485763ed",
@@ -63729,122 +62716,18 @@
       {
         "id": "printing-2901a5063938c393d9180453",
         "label": "Curse of Strahd",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 192",
-              "Hit dice · 16d8 + 64",
-              "Challenge · 7",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 18",
-              "Dexterity · 14",
-              "Constitution · 18",
-              "Intelligence · 13",
-              "Wisdom · 16",
-              "Charisma · 18",
-              "Alignment · lawful evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 7. Named abilities include Regeneration, Rejuvenation, Special Equipment."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Str +7",
-              "Con +7",
-              "Wis +6",
-              "Cha +7",
-              "Strength +7, Constitution +7, Wisdom +6, Charisma +7"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Fist · melee · +7 to hit · reach 5 ft. · 2d6 + 4 bludgeoning",
-              "Greatsword +2 · melee · +9 to hit · reach 5 ft. · 4d6 + 6 slashing"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["necrotic, psychic"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, frightened, paralyzed, poisoned, stunned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Regeneration · 10 hit points · 0 hit points",
-              "Rejuvenation · 24 hours · Wish",
-              "Special Equipment · +2 greatsword",
-              "Turn Immunity",
-              "Vengeful Tracker"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Fist · Melee attack · +7 to hit · 2d6 + 4 bludgeoning damage · 4d6 bludgeoning damage · Escape DC 14 · reach 5 ft.",
-              "Greatsword +2 · Melee attack · +9 to hit · 4d6 + 6 slashing damage · 4d6 slashing damage · reach 5 ft.",
-              "Vengeful Glare · DC 15 Wisdom save · 1 minute · within 30 feet · Paralyzed · Frightened"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "Enemies of Strahd",
-              "Deadly Vengeance",
-              "Blinded by Hatred",
-              "Statistics",
-              "Revenant",
-              "Hunger for Revenge",
-              "Divine Justice",
-              "Undead Nature",
-              "Vladimir Horngaard's Traits",
-              "Ideal",
-              "Bond",
-              "Flaw"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Curse of Strahd, p. 241 · https://5e.tools/bestiary.html#vladimir%20horngaard_cos",
-              "Half plate armor (item) · https://5e.tools/items.html#half%20plate%20armor_phb",
-              "Wish (spell) · https://5e.tools/spells.html#wish_phb",
-              "+2 greatsword (item) · https://5e.tools/items.html#%2B2%20greatsword_dmg",
-              "Paralyzed (condition) · https://5e.tools/conditionsdiseases.html#paralyzed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#vladimir%20horngaard_cos",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/13140/916/1000/1000/637375867089360335.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/13140/916/1000/1000/637375867089360335.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vladimir_horngaard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "curse_of_strahd"
+          }
+        }
       }
     ],
     "groups": ["Undead"]
@@ -63909,85 +62792,17 @@
       {
         "id": "printing-beba778cfc316334ccbff5b7",
         "label": "Spelljammer: Adventures in Space",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 75",
-              "Hit dice · 10d10 + 20",
-              "Challenge · 5",
-              "Size · Large",
-              "Type · Celestial",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 16",
-              "Strength · 16",
-              "Dexterity · 10",
-              "Constitution · 15",
-              "Intelligence · 18",
-              "Wisdom · 16",
-              "Charisma · 15",
-              "Alignment · lawful neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#vocath_lox",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vocath"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large celestial with challenge rating 5. Named abilities include Mercane Telepathy, Psi-Imbued Blade, Spellcasting (Psionics)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +7", "Wis +6", "Cha +5", "Intelligence +7, Wisdom +6, Charisma +5"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +9, Perception +6, Persuasion +5"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Giant, telepathy 60 ft. (see also Mercane telepathy)"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Mercane Telepathy"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Psi-Imbued Blade · Melee attack · +6 to hit · 2d6 + 3 slashing damage · DC 15 Wisdom save · reach 5 ft. · end of the target's next turn · Frightened"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting (Psionics) · Intelligence · DC 15 · Detect magic · Light · Dimension door · Invisibility · Mage armor",
-              "At will · detect magic, light",
-              "1/day each · dimension door, invisibility, mage armor (self only)"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Mercane"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Light of Xaryxis, p. 42 · https://5e.tools/bestiary.html#vocath_lox",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Dimension door (spell) · https://5e.tools/spells.html#dimension%20door_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Mercane (creature) · https://5e.tools/bestiary.html#mercane_bam"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "spelljammer_adventures_in_space"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#vocath_lox"
+        }
       }
     ],
     "groups": ["Celestial"]
@@ -67948,70 +66763,17 @@
       {
         "id": "printing-bbaf0db796827b78a3111ce6",
         "label": "Spelljammer: Adventures in Space",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 75",
-              "Hit dice · 10d8 + 30",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft., swim 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 18",
-              "Dexterity · 14",
-              "Constitution · 17",
-              "Intelligence · 11",
-              "Wisdom · 12",
-              "Charisma · 12",
-              "Alignment · lawful good"
-            ]
+        "source": "https://5e.tools/bestiary.html#warwyck%20blastimoff_lox",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "warwyck_blastimoff"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 3. Named abilities include Firearms Knowledge, Steady as She Goes, Longsword."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Musket · ranged · +4 to hit · range 40/120 ft. · 1d12 + 2 piercing"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Firearms Knowledge", "Steady as She Goes · Prone"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Longsword · Melee attack · +6 to hit · 1d8 + 4 slashing damage · 1d10 + 4 slashing damage · reach 5 ft.",
-              "Musket · Ranged attack · +4 to hit · 1d12 + 2 piercing damage · range 40/120 ft.",
-              "Force Grenade · DC 15 Dexterity save · 5d6 force damage · d6 · up to 60 feet · Half damage on a successful save"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Giff Shipmate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Light of Xaryxis, p. 39 · https://5e.tools/bestiary.html#warwyck%20blastimoff_lox",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Giff Shipmate (creature) · https://5e.tools/bestiary.html#giff%20shipmate_bam"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "spelljammer_adventures_in_space"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#warwyck%20blastimoff_lox"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -75796,105 +74558,17 @@
       {
         "id": "printing-55e14f72c10f4244802dad2f",
         "label": "Minsc and Boo's Journal of Villainy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 112",
-              "Hit dice · 25d8",
-              "Challenge · 8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 10",
-              "Dexterity · 16",
-              "Constitution · 11",
-              "Intelligence · 17",
-              "Wisdom · 12",
-              "Charisma · 11",
-              "Creature tags · elf",
-              "Alignment · lawful neutral"
-            ]
+        "source": "https://5e.tools/bestiary.html#xan%20moonblade_mabjov",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "xan_moonblade"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 8. Named abilities include Enchanter, Fey Ancestry, Special Equipment."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +6", "Wis +4", "Intelligence +6, Wisdom +4"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["16 · with mage armor"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Acrobatics +9, Arcana +6, History +6, Performance +6"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Enchanter", "Fey Ancestry · Charmed", "Special Equipment · Moonblade"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Moonblade · Melee attack · +9 to hit · 1d8 + 6 slashing damage · 1d10 + 6 slashing damage · 2d6 · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Bladesong (1/Day) · 1 minute · Concentration"]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 14 · Acid splash · Light · Mage armor · Mage hand · Prestidigitation · Detect magic · Tasha's hideous laughter · Misty step · Shield · Suggestion · Counterspell · Fly · Greater invisibility · Hold person",
-              "At will · acid splash, light, mage armor, mage hand, prestidigitation",
-              "2/day each · detect magic, Tasha's hideous laughter, misty step, shield, suggestion",
-              "1/day each · counterspell, fly, greater invisibility, hold person"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Xan as a Contact"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Minsc and Boo's Journal of Villainy, p. 38 · https://5e.tools/bestiary.html#xan%20moonblade_mabjov",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Acid splash (spell) · https://5e.tools/spells.html#acid%20splash_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Tasha's hideous laughter (spell) · https://5e.tools/spells.html#tasha's%20hideous%20laughter_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Hold person (spell) · https://5e.tools/spells.html#hold%20person_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Moonblade (item) · https://5e.tools/items.html#moonblade_dmg",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "minsc_and_boo_s_journal_of_villainy"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#xan%20moonblade_mabjov"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -76197,83 +74871,17 @@
       {
         "id": "printing-fac0a9717be1a9d57d4456ec",
         "label": "Tales from the Yawning Portal",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 93",
-              "Hit dice · 11d10 + 33",
-              "Challenge · 5",
-              "Size · Large",
-              "Type · Monstrosity",
-              "Speed · walk 10 ft., climb 10 ft.",
-              "Passive Perception · 16",
-              "Strength · 18",
-              "Dexterity · 8",
-              "Constitution · 17",
-              "Intelligence · 2",
-              "Wisdom · 16",
-              "Charisma · 6",
-              "Alignment · neutral evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#xilonen_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "xilonen"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large monstrosity with challenge rating 5. Named abilities include False Appearance, Grasping Tendrils, Spider Climb."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Bite · melee · +7 to hit · reach 5 ft. · 4d8 + 4 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +6, Stealth +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "False Appearance",
-              "Grasping Tendrils · DC 15 · 10 hit points",
-              "Spider Climb"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +7 to hit · 4d8 + 4 piercing damage · reach 5 ft.",
-              "Tendril · Melee attack · +7 to hit · Escape DC 15 · reach 50 ft. · Grappled · Restrained",
-              "Reel · up to 25 feet · Grappled"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Roper"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tales from the Yawning Portal, p. 83 · https://5e.tools/bestiary.html#xilonen_tftyp",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Roper (creature) · https://5e.tools/bestiary.html#roper_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#xilonen_tftyp"
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -83629,125 +82237,17 @@
       {
         "id": "printing-beaf15d692518be599f76cfb",
         "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 200",
-              "Hit dice · 16d12 + 96",
-              "Challenge · 13",
-              "Size · Huge",
-              "Type · Giant",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 17",
-              "Strength · 27",
-              "Dexterity · 10",
-              "Constitution · 22",
-              "Intelligence · 18",
-              "Wisdom · 16",
-              "Charisma · 16",
-              "Alignment · neutral good"
-            ]
+        "source": "https://5e.tools/bestiary.html#zephyros_skt",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "zephyros"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge giant with challenge rating 13. Named abilities include Keen Smell, Fling, Wind Aura."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +11", "Wis +8", "Cha +8", "Constitution +11, Wisdom +8, Charisma +8"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Rock · ranged · +12 to hit · range 60/240 ft. · 4d10 + 8 bludgeoning"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +8, Perception +8"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Giant"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Keen Smell · Perception"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Fling · DC 20 Dexterity save · 1d8 bludgeoning damage · within 10 feet · up to 60 feet · Prone",
-              "Wind Aura · Concentration",
-              "Multiattack",
-              "Staff of the Magi · Melee attack · +15 to hit · 3d6 + 10 bludgeoning damage · 3d8 + 10 bludgeoning damage · reach 10 ft.",
-              "Rock · Ranged attack · +12 to hit · 4d10 + 8 bludgeoning damage · range 60/240 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Innate Spellcasting · Charisma · Detect magic · Fog cloud · Light · Feather fall · Fly · Misty step · Telekinesis · Control weather · Gaseous form",
-              "At will · detect magic, fog cloud, light",
-              "3/day each · feather fall, fly, misty step, telekinesis",
-              "1/day each · control weather, gaseous form",
-              "Spellcasting · Intelligence · DC 17 · +11 to hit · Message · Prestidigitation · Ray of frost · Gust of wind · Levitate · Magic missile · Cone of cold · Contact other plane · Greater invisibility · Mass suggestion · Nondetection · Otiluke's resilient sphere · Protection from energy · Tongues",
-              "At will · message, prestidigitation, ray of frost",
-              "2/day each · gust of wind, levitate, magic missile",
-              "1/day each · cone of cold, contact other plane (cast as 1 action), greater invisibility, mass suggestion, nondetection, Otiluke's resilient sphere, protection from energy, tongues"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "High and Mighty",
-              "Affluent Princes",
-              "Children of the Trickster",
-              "Wealth and Power",
-              "Giants",
-              "Old as Legend",
-              "The Ordning",
-              "Giant Gods"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 33 · https://5e.tools/bestiary.html#zephyros_skt",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Fog cloud (spell) · https://5e.tools/spells.html#fog%20cloud_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Feather fall (spell) · https://5e.tools/spells.html#feather%20fall_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Telekinesis (spell) · https://5e.tools/spells.html#telekinesis_phb",
-              "Control weather (spell) · https://5e.tools/spells.html#control%20weather_phb",
-              "Gaseous form (spell) · https://5e.tools/spells.html#gaseous%20form_phb",
-              "Message (spell) · https://5e.tools/spells.html#message_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Ray of frost (spell) · https://5e.tools/spells.html#ray%20of%20frost_phb",
-              "Gust of wind (spell) · https://5e.tools/spells.html#gust%20of%20wind_phb",
-              "Levitate (spell) · https://5e.tools/spells.html#levitate_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Contact other plane (spell) · https://5e.tools/spells.html#contact%20other%20plane_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Mass suggestion (spell) · https://5e.tools/spells.html#mass%20suggestion_phb",
-              "Nondetection (spell) · https://5e.tools/spells.html#nondetection_phb",
-              "Otiluke's resilient sphere (spell) · https://5e.tools/spells.html#otiluke's%20resilient%20sphere_phb",
-              "Protection from energy (spell) · https://5e.tools/spells.html#protection%20from%20energy_phb",
-              "Tongues (spell) · https://5e.tools/spells.html#tongues_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "storm_king_s_thunder"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#zephyros_skt"
+        }
       }
     ],
     "groups": ["Giant"],
