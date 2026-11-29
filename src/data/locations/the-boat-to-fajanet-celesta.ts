@@ -5,7 +5,7 @@ export default createLocation({
   name: 'The boat to Fajanet: Celesta',
   icon: 'gi/GiCaravel',
   type: 'route',
-  parent: refs.locations.ethium,
+  parent: refs.locations.the_sundered_march,
   notes: [
     [
       'The vessel Celesta, which carried ',

@@ -1,3 +1,4 @@
+import aetherion from './aetherion.ts'
 import badesh_forest from './badesh-forest.ts'
 import badesh from './badesh.ts'
 import bessy_s_nimbus_stall from './bessy-s-nimbus-stall.ts'
@@ -7,6 +8,8 @@ import borris_s_gambling_den from './borris-s-gambling-den.ts'
 import continent_of_the_dead from './continent-of-the-dead.ts'
 import dining_room_at_skynet_s_second_best_inn from './dining-room-at-skynet-s-second-best-inn.ts'
 import elven_standard from './elven-standard.ts'
+import drakemoor from './drakemoor.ts'
+import ehoz from './ehoz.ts'
 import ethium from './ethium.ts'
 import fairhaven_city_gate from './fairhaven-city-gate.ts'
 import fairhaven_courthouse from './fairhaven-courthouse.ts'
@@ -39,8 +42,13 @@ import gruumsh_temple_main_hall from './gruumsh-temple-main-hall.ts'
 import gruumsh_temple_ritual_room from './gruumsh-temple-ritual-room.ts'
 import gruumsh_war_temple from './gruumsh-war-temple.ts'
 import holy_site from './holy-site.ts'
+import hekra from './hekra.ts'
+import hekragoth from './hekragoth.ts'
 import jim_s_room_at_skynet_s_second_best_inn from './jim-s-room-at-skynet-s-second-best-inn.ts'
 import little_purple_decks from './little-purple-decks.ts'
+import khardum from './khardum.ts'
+import korga from './korga.ts'
+import korgar from './korgar.ts'
 import living_walls_path from './living-walls-path.ts'
 import lost_map_loop from './lost-map-loop.ts'
 import lower_stables from './lower-stables.ts'
@@ -72,6 +80,7 @@ import rustmoor from './rustmoor.ts'
 import saltmere from './saltmere.ts'
 import sea_of_unknown from './sea-of-unknown.ts'
 import serpent_eclipse_crystal_oasis from './serpent-eclipse-crystal-oasis.ts'
+import selane from './selane.ts'
 import serpent_eclipse_dungeon_entrance from './serpent-eclipse-dungeon-entrance.ts'
 import serpent_eclipse_far_landing from './serpent-eclipse-far-landing.ts'
 import serpent_eclipse_flooded_cavern from './serpent-eclipse-flooded-cavern.ts'
@@ -90,6 +99,7 @@ import shadowpeak_mining_operation from './shadowpeak-mining-operation.ts'
 import shadowpeak_residential_district from './shadowpeak-residential-district.ts'
 import shadowpeak from './shadowpeak.ts'
 import silver_spore_path from './silver-spore-path.ts'
+import silencio from './silencio.ts'
 import sky_bridge_ferry from './sky-bridge-ferry.ts'
 import skynet_airship_shipyard from './skynet-airship-shipyard.ts'
 import skynet_coin_dealer from './skynet-coin-dealer.ts'
@@ -106,6 +116,7 @@ import stefanio_s_magic_shop from './stefanio-s-magic-shop.ts'
 import swallowed_war_machine from './swallowed-war-machine.ts'
 import swift_s_room_at_skynet_s_second_best_inn from './swift-s-room-at-skynet-s-second-best-inn.ts'
 import sylvia_s_quarters from './sylvia-s-quarters.ts'
+import sylvaranth from './sylvaranth.ts'
 import tempest_secret_shipyard from './tempest-secret-shipyard.ts'
 import tempest_sky_bridge_landing from './tempest-sky-bridge-landing.ts'
 import tempest from './tempest.ts'
@@ -121,16 +132,20 @@ import the_caves_of_steel_holding_area from './the-caves-of-steel-holding-area.t
 import the_caves_of_steel from './the-caves-of-steel.ts'
 import the_crater_bridge from './the-crater-bridge.ts'
 import the_flying_whale from './the-flying-whale.ts'
+import the_eastern_gulf from './the-eastern-gulf.ts'
 import the_grand_hall from './the-grand-hall.ts'
 import the_green_light from './the-green-light.ts'
 import the_marshal_s_deep from './the-marshal-s-deep.ts'
 import the_marshal_s_waters from './the-marshal-s-waters.ts'
 import the_nest from './the-nest.ts'
 import the_old_battlefield from './the-old-battlefield.ts'
+import the_northern_sea from './the-northern-sea.ts'
 import the_old_crystal_mine from './the-old-crystal-mine.ts'
 import the_patient_heron from './the-patient-heron.ts'
 import the_sullen_monk from './the-sullen-monk.ts'
+import the_southern_ocean from './the-southern-ocean.ts'
 import thornwall_gap from './thornwall-gap.ts'
+import the_sundered_march from './the-sundered-march.ts'
 import thornwall_maze from './thornwall-maze.ts'
 import three_sky_kingdoms from './three-sky-kingdoms.ts'
 import trapdoor from './trapdoor.ts'
@@ -139,9 +154,30 @@ import verdant_haven_church from './verdant-haven-church.ts'
 import verdant_haven_forest from './verdant-haven-forest.ts'
 import verdant_haven from './verdant-haven.ts'
 import world from './world.ts'
+import vharza from './vharza.ts'
+import vharzakar from './vharzakar.ts'
+import wargol from './wargol.ts'
 
 export default {
   ride_the_lightning_main_deck,
+  hekra,
+  vharza,
+  korga,
+  hekragoth,
+  khardum,
+  vharzakar,
+  wargol,
+  drakemoor,
+  aetherion,
+  the_sundered_march,
+  selane,
+  silencio,
+  ehoz,
+  korgar,
+  the_northern_sea,
+  the_eastern_gulf,
+  the_southern_ocean,
+  sylvaranth,
   master_of_puppets_main_deck,
   ride_the_lightning_gun_deck,
   master_of_puppets_commanders_office,

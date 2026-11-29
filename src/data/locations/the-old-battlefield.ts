@@ -7,8 +7,9 @@ export default createLocation({
   icon: 'gi/GiBattleMech',
   illustration: '/assets/locations/the-old-battlefield-illustration.png',
   type: 'wilderness',
-  parent: refs.locations.world,
-  at: [737, 840],
+  parent: refs.locations.vharza,
+  at: [130, 163],
+  map: { url: '/assets/maps/the-old-battlefield.jpg', width: 1536, height: 1024 },
   notes: [
     [
       'A giant old battlefield, strewn with giant machines, mines and crashed flying ships, in layers on top of layers of destruction. ',

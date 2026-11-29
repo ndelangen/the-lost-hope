@@ -5,9 +5,10 @@ export default createLocation({
   name: 'Continent of the Dead',
   icon: 'gi/GiDeathZone',
   aliases: ['Rotten Continent'],
-  type: 'region',
+  type: 'continent',
   parent: refs.locations.world,
-  at: [1475, 778],
+  at: [1406, 794],
+  map: { url: '/assets/maps/continent-of-the-dead.jpg', width: 1536, height: 1024 },
   notes: [
     [
       'A continent said by ',
