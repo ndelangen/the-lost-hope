@@ -646,7 +646,12 @@ export default createScene({
               ' has been accused of not telling the whole truth.',
             ],
             [
-              'Not worked out yet: whether this is how he disables the memory, what a successful save gives ',
+              'This is how he disables the memory, every time, whether ',
+              refs.pcs.auren,
+              ' agreed to the price or refused it. Even a yes gets the paradox: he does it this way for the drama of it.',
+            ],
+            [
+              'Not worked out yet: what a successful save gives ',
               refs.pcs.auren,
               ', and whether the guild tattoo lets him reach into a member’s mind at all.',
             ],
@@ -666,7 +671,13 @@ export default createScene({
               refs.pcs.jim,
               ' who can be replaced is killed.',
             ],
-            ['Not decided yet: what happens if ', refs.pcs.auren, ' refuses the price.'],
+            [
+              'If ',
+              refs.pcs.auren,
+              ' refuses, ',
+              refs.npcs.light_13th_marshal,
+              ' still saves him and takes the memory all the same.',
+            ],
           ],
         },
       ],
