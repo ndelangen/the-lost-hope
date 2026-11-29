@@ -50,7 +50,7 @@ export default createArc({
       ],
       notes: [
         [
-          'There are five of these stones, all from Gamora Quill. Together they are the whole world map: laid out like the five on a die, the four corner stones are the north-west, north-east, south-west and south-east of the world, and the centre stone is the middle, around the Continent of the Dead. Each corner stone carries a small diamond mark: red on the top left and bottom right, blue on the top right and bottom left. The centre stone has no mark. A line from red to red and a line from blue to blue cross at ',
+          'There are five of these stones, all from Gamora Quill. Together they are the whole world map: laid out like the five on a die, the four corner stones are the north-west, north-east, south-west and south-east of the world, and the centre stone is the middle, around the Continent of the Dead. Each corner stone has a small engraved dot with a coloured gemstone set in it: red on the top left and bottom right, blue on the top right and bottom left. The centre stone has none. A line from red to red and a line from blue to blue cross at ',
           refs.locations.verdant_haven,
           ', the settlement warded from every map: the stones point to what no map shows. Only with all five does it point anywhere. The fronts carry pale coastline outlines only, with nothing to show which way is up. The letters are on the backs: together they are a passcode that opens Gamora’s hidden door in Verdant Haven, the one door there only she uses.',
         ],
@@ -59,7 +59,7 @@ export default createArc({
         ],
         [
           refs.pcs.cassian_veyl,
-          ' has the first: the centre stone, which carries no diamond. The second, the top-left (north-west) stone with a red diamond, is in the strongbox of the ghast captain on the crashed battleship (the ghoul hold job off the Rustmoor job board). No other clue comes with it: two stones and the world map are meant to leave him puzzling, and wanting more stones. The other three have no fixed place: the DM hands them to Cassian when and how the story suits.',
+          ' has the first: the centre stone, which has no gem. The second, the top-left (north-west) stone with a red gem, is in the strongbox of the ghast captain on the crashed battleship (the ghoul hold job off the Rustmoor job board). No other clue comes with it: two stones and the world map are meant to leave him puzzling, and wanting more stones. The other three have no fixed place: the DM hands them to Cassian when and how the story suits.',
         ],
       ],
       npcs: [refs.npcs.hagel_boos],
