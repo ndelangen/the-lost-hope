@@ -6,7 +6,14 @@ export type ResponsiveImageSizes = NonNullable<ReturnType<typeof responsiveImage
 
 /** One field edit for the dev server's record endpoint (see `scripts/dev-records.ts`). */
 export type RecordEdit =
-  | { op: 'set'; path: readonly (string | number)[]; value: unknown; expected?: unknown }
+  | {
+      op: 'set'
+      path: readonly (string | number)[]
+      value: unknown
+      expected?: unknown
+      /** Set the value whatever the file has now: the DM's own placement wins. */
+      overwrite?: boolean
+    }
   | { op: 'remove'; path: readonly (string | number)[]; expected: unknown }
 
 /** Whether this page can save to the checkout: only under `vite dev`. */

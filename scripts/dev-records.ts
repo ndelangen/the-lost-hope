@@ -8,7 +8,7 @@
  * The plugin applies only to `vite dev`, so nothing here reaches the static deployment.
  */
 import { spawn } from 'node:child_process'
-import { readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { readFile, rm, writeFile } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import path from 'node:path'
 
@@ -119,6 +119,22 @@ async function missingRefs(server: ViteDevServer, record: unknown) {
   )
 }
 
+/**
+ * Formats `next` beside `file`, then writes it over `file` in place. A rename over the file would
+ * be atomic, but Vite's server-side render then keeps the old module, and the page hydrates with
+ * the old values after a reload.
+ */
+async function writeFormatted(file: string, next: string) {
+  const temporary = file.replace(/\.ts$/u, `.${process.pid}.tmp.ts`)
+  await writeFile(temporary, next)
+  try {
+    await oxfmt(temporary)
+    await writeFile(file, await readFile(temporary, 'utf8'))
+  } finally {
+    await rm(temporary, { force: true })
+  }
+}
+
 function oxfmt(file: string) {
   return new Promise<void>((resolve, reject) => {
     const child = spawn('bunx', ['oxfmt', file], { cwd: ROOT, stdio: 'ignore' })
@@ -209,10 +225,7 @@ async function handle(server: ViteDevServer, request: IncomingMessage, response:
           },
         }
       }
-      const temporary = file.replace(/\.ts$/u, `.${process.pid}.tmp.ts`)
-      await writeFile(temporary, next)
-      await oxfmt(temporary)
-      await rename(temporary, file)
+      await writeFormatted(file, next)
       return { status: 200, body: { record: readRecord(await readFile(file, 'utf8')) } }
     })
     return send(response, result.status, result.body)
@@ -384,10 +397,7 @@ async function writeLibraryEntry(
   const file = path.join(ROOT, HOMEBREW[kind].file)
   const source = await readFile(file, 'utf8')
   const next = addLibraryEntry(source, key, entry)
-  const temporary = file.replace(/\.ts$/u, `.${process.pid}.tmp.ts`)
-  await writeFile(temporary, next)
-  await oxfmt(temporary)
-  await rename(temporary, file)
+  await writeFormatted(file, next)
   try {
     await generateRefs()
   } catch (error) {
@@ -494,10 +504,7 @@ async function shelve(
     ? { op: 'set', path: ['shop', 'stock', shop.stock.length], value: line }
     : { op: 'set', path: ['shop'], value: { type: shopType, stock: [line] } }
   const next = applyRecordEdits(source, [edit])
-  const temporary = file.replace(/\.ts$/u, `.${process.pid}.tmp.ts`)
-  await writeFile(temporary, next)
-  await oxfmt(temporary)
-  await rename(temporary, file)
+  await writeFormatted(file, next)
 }
 
 /** Where a made-up item's background painting is. An item with no job is treated as failed. */

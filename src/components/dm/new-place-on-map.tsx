@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 
 import { useDmMode } from '#/components/dm-mode'
 import { MovePlacesOverlay } from '#/components/dm/move-places-overlay'
+import { PendingMovesBar } from '#/components/dm/pending-moves-bar'
 import { LocationMapPlot } from '#/components/location-hierarchy-map'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
@@ -15,6 +16,7 @@ import { canSaveRecords, createRecord } from '#/lib/dev-records'
 import { useHoldReloadWhile } from '#/lib/dev-reload-guard'
 import { sourceLocationMap, type LocationHierarchyMapModel } from '#/lib/location-hierarchy-map'
 import { LocationTypeIcon, locationTypeLabel } from '#/lib/location-icons'
+import { appliedMoves, forgetMoves, usePendingMoves } from '#/lib/pending-map-moves'
 
 /**
  * A location's map that, in DM mode under local dev, lets the DM click a spot and create a new
@@ -43,6 +45,18 @@ export function NewPlaceOnMap({
   const [error, setError] = useState<string>()
   const nameField = useRef<HTMLInputElement>(null)
   const hasSpot = at !== undefined
+  const pending = usePendingMoves()
+
+  // A kept move is done once the loaded data shows it; the data reloads as files change.
+  useEffect(() => {
+    const done = appliedMoves(pending, (move) => {
+      const place = SOURCE_REGISTRIES.location[move.key as keyof typeof SOURCE_REGISTRIES.location]
+      const owner =
+        SOURCE_REGISTRIES.location[move.mapKey as keyof typeof SOURCE_REGISTRIES.location]
+      return place && owner ? { at: place.at, asset: owner.map } : undefined
+    })
+    if (done.length > 0) forgetMoves(done.map((move) => move.key))
+  })
 
   // Once the spot is chosen the form appears; typing the name is the next thing to do.
   useEffect(() => {
@@ -54,6 +68,8 @@ export function NewPlaceOnMap({
   const shown = owner ? withUnmetPlaces(map, owner) : map
 
   const { width, height } = shown.asset
+  const pendingHere = pending.filter((move) => move.mapKey === parentKey)
+  const pendingBar = <PendingMovesBar moves={pendingHere} everyMove={pending} asset={shown.asset} />
   const pick = (event: MouseEvent<HTMLButtonElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
     setAt([
@@ -136,8 +152,20 @@ export function NewPlaceOnMap({
       <LocationMapPlot
         map={fixed}
         label={label}
-        overlay={<MovePlacesOverlay map={shown} onStatus={setMoveStatus} />}
-        footer={done}
+        overlay={
+          <MovePlacesOverlay
+            map={shown}
+            mapKey={parentKey}
+            mapName={owner?.name ?? label}
+            onStatus={setMoveStatus}
+          />
+        }
+        footer={
+          <>
+            {done}
+            {pendingBar}
+          </>
+        }
       />
     )
   }
@@ -243,7 +271,19 @@ export function NewPlaceOnMap({
     </form>
   )
 
-  return <LocationMapPlot map={shown} label={label} overlay={overlay} footer={footer} />
+  return (
+    <LocationMapPlot
+      map={shown}
+      label={label}
+      overlay={overlay}
+      footer={
+        <>
+          {footer}
+          {placing ? null : pendingBar}
+        </>
+      }
+    />
+  )
 }
 
 /** The map with the places the party has not met added, so the DM sees everything recorded. */

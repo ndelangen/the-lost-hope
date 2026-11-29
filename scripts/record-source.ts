@@ -9,7 +9,8 @@ export type RecordPath = readonly (string | number)[]
 
 /** `expected` is the value the editor saw; `undefined` means the field was absent. */
 export type RecordEdit =
-  | { op: 'set'; path: RecordPath; value: unknown; expected?: unknown }
+  /** `overwrite` sets the value whatever the file has now, for the DM's own placements. */
+  | { op: 'set'; path: RecordPath; value: unknown; expected?: unknown; overwrite?: boolean }
   | { op: 'remove'; path: RecordPath; expected: unknown }
 
 /** The file computes this value (a spread, a helper call), so it cannot be edited from the page. */
@@ -280,7 +281,8 @@ function applyEdit(source: string, edit: RecordEdit): string {
   if (names.campaign === names.library) names.library = 'libraryRefs'
   const target = locate(recordObject(file), edit.path)
   const current = located(target, imports)
-  if (!equal(current, edit.expected))
+  const overwrite = edit.op === 'set' && edit.overwrite === true
+  if (!overwrite && !equal(current, edit.expected))
     throw new Conflict(`${edit.path.join('.')} changed in the file since the page loaded it`)
 
   const used = new Set<keyof RefImports>()
