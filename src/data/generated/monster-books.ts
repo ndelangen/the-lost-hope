@@ -708,6 +708,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   amalgamation: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   amanisha_manivarshi: {
     journeys_through_the_radiant_citadel: [],
@@ -1326,6 +1327,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   asanbosam: {
     tome_of_beasts: [],
+  },
+  ascendant_vladimir_von_drakken: {
+    monsters_of_drakkenheim: [],
   },
   ash_drake: {
     tome_of_beasts: [],
@@ -2072,6 +2076,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   big_xorn: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
+  bigger_linda: {
+    monsters_of_drakkenheim: [],
+  },
   biha_babir: {
     forgotten_realms_adventures_in_faer_n: [],
   },
@@ -2774,6 +2781,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   cackling_skeleton: {
     tome_of_beasts_2: [],
+  },
+  cacophonous_chimera: {
+    monsters_of_drakkenheim: [],
   },
   cactid: {
     tome_of_beasts: [],
@@ -3675,6 +3685,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   crimson_countess: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   crimson_drake: {
     tome_of_beasts: [],
@@ -3735,6 +3746,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   cryonax: {
     minsc_and_boo_s_journal_of_villainy: [],
+  },
+  crypt_starved_vladimir_von_drakken: {
+    monsters_of_drakkenheim: [],
   },
   crystal_battleaxe: {
     waterdeep_dungeon_of_the_mad_mage: [],
@@ -5502,6 +5516,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: ['dungeons_of_drakkenheim'],
   },
+  entropic_watcher: {
+    monsters_of_drakkenheim: [],
+  },
   envy: {
     the_wild_beyond_the_witchlight: [],
   },
@@ -5618,6 +5635,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   executioner: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   exethanter: {
     curse_of_strahd: [],
@@ -5749,6 +5767,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     tome_of_beasts_2: [],
   },
   far_dweller_abductor: {
+    monsters_of_drakkenheim: [],
+  },
+  far_dweller_mastermind: {
     monsters_of_drakkenheim: [],
   },
   farastu_demodand: {
@@ -7510,6 +7531,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   gravekeeper: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   graveyard_dragon: {
     tome_of_beasts_2: [],
@@ -8215,6 +8237,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: ['dungeons_of_drakkenheim'],
   },
+  haze_regent_lenore_von_kessel: {
+    monsters_of_drakkenheim: [],
+  },
   haze_wight: {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: ['dungeons_of_drakkenheim'],
@@ -8242,6 +8267,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   hazvongel: {
     vecna_eve_of_ruin: [],
+  },
+  he_who_laughs_last: {
+    monsters_of_drakkenheim: [],
   },
   headless_body: {
     keys_from_the_golden_vault: [],
@@ -8726,6 +8754,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   humanoid_mutate: {
     phandelver_and_below_the_shattered_obelisk: [],
+  },
+  humongous_fungus_troll: {
+    monsters_of_drakkenheim: [],
   },
   hundred_handed_one: {
     mythic_odysseys_of_theros: [],
@@ -9658,6 +9689,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   knight_captain_theodore_marshal: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   knight_of_eldraine: {
     monstrous_compendium_vol_4_eldraine_creatures: [],
@@ -10214,6 +10246,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   living_burning_hands: {
     eberron_rising_from_the_last_war: [],
   },
+  living_city: {
+    monsters_of_drakkenheim: [],
+  },
   living_cloudkill: {
     eberron_rising_from_the_last_war: [],
   },
@@ -10360,6 +10395,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lord_commander_elias_drexel: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   lord_erasmus_deseo: {
     flee_mortals: [],
@@ -10372,6 +10408,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lord_of_the_feast: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   lord_soth: {
     dragonlance_shadow_of_the_dragon_queen: [],
@@ -11041,6 +11078,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   minazorond: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   mind_drinker_vampire: {
     guildmasters_guide_to_ravnica: [],
@@ -12432,6 +12470,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   pale_man: {
     dungeons_of_drakkenheim: [],
+    monsters_of_drakkenheim: [],
   },
   pale_screamer: {
     tome_of_beasts_2: [],
@@ -13223,6 +13262,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
     srd_5_2_1: ['monster_manual_2024'],
   },
+  rat_crown_prince: {
+    monsters_of_drakkenheim: [],
+  },
+  rat_god: {
+    monsters_of_drakkenheim: [],
+  },
   rat_king: {
     monsters_of_drakkenheim: [],
     tome_of_beasts: [],
@@ -13279,6 +13324,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   ravenfolk_scout: {
     tome_of_beasts_2023: [],
+  },
+  ravenous_flora: {
+    monsters_of_drakkenheim: [],
   },
   ravenous_ghoul: {
     monsters_of_drakkenheim: [],
@@ -15618,6 +15666,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   strig_tracker: {
     humblewood_campaign_setting: [],
   },
+  striga: {
+    monsters_of_drakkenheim: [],
+  },
   strigoi: {
     ravenloft_the_horrors_within: [],
     van_richten_s_guide_to_ravenloft: [],
@@ -16097,6 +16148,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   the_abbot: {
     curse_of_strahd: [],
   },
+  the_algorithm: {
+    monsters_of_drakkenheim: [],
+  },
   the_angry: {
     mordenkainen_s_tome_of_foes: [],
   },
@@ -16111,6 +16165,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   the_demogorgon: {
     infernal_machine_rebuild: [],
+  },
+  the_duchess: {
+    monsters_of_drakkenheim: [],
   },
   the_flesh: {
     tome_of_beasts_3: [],
@@ -16147,6 +16204,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   the_weevil: {
     storm_king_s_thunder: [],
+  },
+  the_whispered_promise: {
+    monsters_of_drakkenheim: [],
+  },
+  the_world_ender: {
+    monsters_of_drakkenheim: [],
   },
   the_wretched: {
     mordenkainen_s_tome_of_foes: [],

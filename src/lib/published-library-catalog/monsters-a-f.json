@@ -6301,15 +6301,18 @@
       {
         "id": "printing-71a76815c9829be1110aed3a",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 23", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524940-amalgamation",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/379/1000/1000/638844713819223218.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/379/1000/1000/638844713819223218.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "amalgamation"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -16645,15 +16648,18 @@
       {
         "id": "printing-09ba1edc6112707eb25d4642",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 21", "Type · Undead"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524946-ascendant-vladimir-von-drakken",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/391/1000/1000/638844713834041959.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/391/1000/1000/638844713834041959.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ascendant_vladimir_von_drakken"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Undead"]
@@ -28010,15 +28016,18 @@
       {
         "id": "printing-ed82ed7e6c8d16b609dcf7fd",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 20", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524950-bigger-linda",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/399/1000/1000/638844713844029512.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/399/1000/1000/638844713844029512.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bigger_linda"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -37409,15 +37418,18 @@
       {
         "id": "printing-cab9b192243316f3a10d93d1",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 13", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524957-cacophonous-chimera",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/413/1000/1000/638844713861966456.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/413/1000/1000/638844713861966456.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "cacophonous_chimera"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -49328,15 +49340,18 @@
       {
         "id": "printing-5a78e3615d83460165977aab",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 8", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524967-crimson-countess",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/431/1000/1000/638844713883806939.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/431/1000/1000/638844713883806939.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "crimson_countess"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -50027,15 +50042,18 @@
       {
         "id": "printing-1a91398c7be70942bfbf6158",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 13", "Type · Undead"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524969-crypt-starved-vladimir-von-drakken",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/435/1000/1000/638844713888336180.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/435/1000/1000/638844713888336180.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "crypt_starved_vladimir_von_drakken"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Undead"]
@@ -78682,15 +78700,18 @@
       {
         "id": "printing-4fb5a6ba7a6bda4fadd704c1",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524994-entropic-watcher",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/485/1000/1000/638844713949486212.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/485/1000/1000/638844713949486212.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "entropic_watcher"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -80723,15 +80744,18 @@
       {
         "id": "printing-967ae5939be080feef2d5093",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 25", "Type · Construct"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524995-executioner",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/487/1000/1000/638844713952295375.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/487/1000/1000/638844713952295375.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "executioner"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Construct"]
@@ -82089,15 +82113,18 @@
       {
         "id": "printing-cc70e0d13489f2b5ced52e1d",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525000-far-dweller-mastermind",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/497/1000/1000/638844713965708610.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/497/1000/1000/638844713965708610.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "far_dweller_mastermind"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]

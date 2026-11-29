@@ -15605,15 +15605,18 @@
       {
         "id": "printing-805051bc084e3640102035f7",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525016-gravekeeper",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/528/1000/1000/638844714002837366.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/528/1000/1000/638844714002837366.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "gravekeeper"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -26062,15 +26065,18 @@
       {
         "id": "printing-6726744856ab36be469f0203",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 16", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525023-haze-regent-lenore-von-kessel",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/543/1000/1000/638844714020621743.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/543/1000/1000/638844714020621743.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "haze_regent_lenore_von_kessel"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -26488,15 +26494,18 @@
       {
         "id": "printing-09364e810e484be8052167c3",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 27", "Type · Fiend"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525032-he-who-laughs-last",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/561/1000/1000/638844714041060601.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/561/1000/1000/638844714041060601.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "he_who_laughs_last"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Fiend"]
@@ -33582,15 +33591,18 @@
       {
         "id": "printing-e4a6f476452db713414cd3a4",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 10", "Type · Giant"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525039-humongous-fungus-troll",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/575/1000/1000/638844714058998497.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/575/1000/1000/638844714058998497.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "humongous_fungus_troll"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Giant"]
@@ -44684,15 +44696,18 @@
       {
         "id": "printing-c9a60b8d4dda2b58636d7aac",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525047-knight-captain-theodore-marshal",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/591/1000/1000/638844714081775016.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/591/1000/1000/638844714081775016.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "knight_captain_theodore_marshal"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -53416,15 +53431,18 @@
       {
         "id": "printing-3d9907e559619104b7238ce6",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 13", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525055-living-city",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/607/1000/1000/638844714102835323.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/607/1000/1000/638844714102835323.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "living_city"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -55427,15 +55445,18 @@
       {
         "id": "printing-a5f7138e99027b9e09f2df50",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525059-lord-commander-elias-drexel",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/615/1000/1000/638844714112351537.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/615/1000/1000/638844714112351537.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lord_commander_elias_drexel"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -55542,15 +55563,18 @@
       {
         "id": "printing-9738405a07b0fa1dc1f46bfe",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 13", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525060-lord-of-the-feast",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/617/1000/1000/638844714115003721.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/617/1000/1000/638844714115003721.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lord_of_the_feast"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -65786,15 +65810,18 @@
       {
         "id": "printing-244bdf8b6f6f2f162ae386c1",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 18", "Type · Dragon"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525067-minazorond",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/631/1000/1000/638844714132632057.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/631/1000/1000/638844714132632057.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "minazorond"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Dragon"]
@@ -84730,15 +84757,18 @@
       {
         "id": "printing-df51cf75248883790f61f999",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 15", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525076-pale-man",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/647/1000/1000/638844714151664364.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/647/1000/1000/638844714151664364.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "pale_man"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
