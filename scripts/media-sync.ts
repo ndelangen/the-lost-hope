@@ -155,7 +155,13 @@ let encoded = 0
 await eachLimited(toEncode, async (source) => {
   const digest = derivedDigest(source, lock[source.repositoryPath].sha256)
   try {
-    const set = await encodeDerivatives(source, await readFile(join(ROOT, source.repositoryPath)))
+    // Encode the stored copy, which matches the locked hash, never the editable file: a file
+    // replaced during the sync must not land under the old image's permanent URL.
+    const { sha256: hash } = lock[source.repositoryPath]
+    const set = await encodeDerivatives(
+      source,
+      await readFile(await storeFile(source.repositoryPath, hash)),
+    )
     await Promise.all(
       set.files.map((file) =>
         withRetries(() =>
