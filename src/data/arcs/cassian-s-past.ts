@@ -49,7 +49,7 @@ export default createArc({
         ],
         [
           refs.pcs.cassian_veyl,
-          ' has the first. The second is in the strongbox of the ghast captain on the crashed battleship (the ghoul hold job off the Rustmoor job board).',
+          ' has the first. The second is in the strongbox of the ghast captain on the crashed battleship (the ghoul hold job off the Rustmoor job board). No other clue comes with it: two stones and the world map are meant to leave him puzzling, and wanting more stones.',
         ],
       ],
       npcs: [refs.npcs.hagel_boos],
