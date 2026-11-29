@@ -9,7 +9,7 @@ export default createNPC({
     [
       'A smooth, neat, friendly salvage crew boss in ',
       refs.locations.rustmoor,
-      '. His crew works with crowbars.',
+      '. His crew are tieflings like him, and they work with crowbars.',
     ],
   ],
   motivations: [
