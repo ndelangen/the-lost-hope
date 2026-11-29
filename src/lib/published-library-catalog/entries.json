@@ -75263,7 +75263,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "acid"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-09a606686170bb6787eb",
@@ -75532,7 +75541,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "alchemists_fire"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-1cd75e1071dbe045e1c4",
@@ -77496,7 +77514,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ball_bearings"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-132bfbd385c2cddd3351",
@@ -78183,13 +78210,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 4 lb", "A battleaxe."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "battleaxe"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -79392,13 +79422,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 1 lb", "A blowgun."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "blowgun"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -80161,18 +80194,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 400 GP",
-              "Armor Class · 14 + Dex modifier (max 2)",
-              "Weight · 20 lb",
-              "A breastplate."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "breastplate"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -81401,7 +81432,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "caltrops"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-6e43201ee17f283dc6b7",
@@ -82618,7 +82658,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chain"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-f6880a89ba68a6a00551",
@@ -82705,13 +82754,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 75 GP", "Armor Class · 16", "Weight · 55 lb", "A chain mail."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chain_mail"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -82816,18 +82868,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 50 GP",
-              "Armor Class · 13 + Dex modifier (max 2)",
-              "Weight · 20 lb",
-              "A chain shirt."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "chain_shirt"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -85012,13 +85062,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 SP", "Weight · 2 lb", "A club."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "club"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -87364,13 +87417,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 GP", "Weight · 1 lb", "A dagger."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "dagger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -92722,13 +92778,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 2 lb", "A flail."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "flail"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -94581,13 +94640,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 20 GP", "Weight · 6 lb", "A glaive."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "glaive"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -95655,13 +95717,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 30 GP", "Weight · 7 lb", "A greataxe."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "greataxe"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -95761,13 +95826,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 SP", "Weight · 10 lb", "A greatclub."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "greatclub"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -95867,13 +95935,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 50 GP", "Weight · 6 lb", "A greatsword."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "greatsword"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -96093,13 +96164,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 20 GP", "Weight · 6 lb", "A halberd."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "halberd"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -96215,7 +96289,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "half_plate_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-549692a33e7211ed0916",
@@ -96358,13 +96441,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 75 GP", "Weight · 3 lb", "A hand crossbow."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "hand_crossbow"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -96527,13 +96613,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 GP", "Weight · 2 lb", "A handaxe."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "handaxe"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -97490,13 +97579,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 50 GP", "Weight · 18 lb", "A heavy crossbow."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "heavy_crossbow"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -97956,18 +98048,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 10 GP",
-              "Armor Class · 12 + Dex modifier (max 2)",
-              "Weight · 12 lb",
-              "A hide armor."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "hide_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -98127,7 +98217,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "holy_water"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-c848ba106cb0e39487a1",
@@ -100680,7 +100779,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ladder"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-b22d0f19e5d0dc69d317",
@@ -100876,13 +100984,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 6 lb", "A lance."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "lance"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -101289,18 +101400,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 10 GP",
-              "Armor Class · 11 + Dex modifier",
-              "Weight · 10 lb",
-              "A leather armor."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "leather_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -101879,13 +101988,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25 GP", "Weight · 5 lb", "A light crossbow."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "light_crossbow"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -101968,13 +102080,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 GP", "Weight · 2 lb", "A light hammer."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "light_hammer"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -102782,13 +102897,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 50 GP", "Weight · 2 lb", "A longbow."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "longbow"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -102982,13 +103100,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 15 GP", "Weight · 3 lb", "A longsword."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "longsword"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -103438,13 +103559,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 GP", "Weight · 4 lb", "A mace."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "mace"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -104463,13 +104587,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 10 lb", "A maul."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "maul"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -105523,13 +105650,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 15 GP", "Weight · 4 lb", "A morningstar."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "morningstar"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -107852,18 +107982,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 5 GP",
-              "Armor Class · 11 + Dex modifier",
-              "Weight · 8 lb",
-              "A padded armor."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "padded_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -108455,7 +108583,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "paper"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-0092b3e67b8e9c4497f7",
@@ -109976,13 +110113,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 GP", "Weight · 18 lb", "A pike."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pike"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -110507,13 +110647,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1500 GP", "Armor Class · 18", "Weight · 65 lb", "A plate armor."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "plate_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -111025,7 +111168,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pole"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-030e6928ae06f0ff9f51",
@@ -114184,13 +114336,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 SP", "Weight · 4 lb", "A quarterstaff."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "quarterstaff"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -114681,13 +114836,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25 GP", "Weight · 2 lb", "A rapier."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rapier"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -115716,13 +115874,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 30 GP", "Armor Class · 14", "Weight · 40 lb", "A ring mail."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ring_mail"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -116825,7 +116986,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rope"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-395ca4b67e689a9e1434",
@@ -117997,18 +118167,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 50 GP",
-              "Armor Class · 14 + Dex modifier (max 2)",
-              "Weight · 45 lb",
-              "A scale mail."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "scale_mail"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -118306,13 +118474,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25 GP", "Weight · 3 lb", "A scimitar."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "scimitar"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -119900,13 +120071,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Armor Class · 2", "Weight · 6 lb", "A shield."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "shield"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -120211,13 +120385,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 25 GP", "Weight · 2 lb", "A shortbow."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "shortbow"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -120317,13 +120494,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 10 GP", "Weight · 2 lb", "A shortsword."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "shortsword"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -120650,13 +120830,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 GP", "Weight · 2 lb", "A sickle."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sickle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -121700,13 +121883,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 SP", "A sling."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sling"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -122687,13 +122873,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 1 GP", "Weight · 3 lb", "A spear."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "spear"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -123111,13 +123300,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 200 GP", "Armor Class · 17", "Weight · 60 lb", "A splint armor."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "splint_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -124061,7 +124253,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "stone_of_good_luck_luckstone"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-82c1540715d66c792194",
@@ -124281,7 +124482,16 @@
       {
         "id": "original",
         "label": "Shop stock",
-        "gm": []
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "string"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
       },
       {
         "id": "printing-b24c7aa1e1a8be11ee1d",
@@ -124374,18 +124584,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 45 GP",
-              "Armor Class · 12 + Dex modifier",
-              "Weight · 13 lb",
-              "A studded leather armor."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "studded_leather_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -126856,13 +127064,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 GP", "Weight · 4 lb", "A trident."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "trident"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -128619,13 +128830,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 GP", "Weight · 2 lb", "A war pick."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "war_pick"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -128765,13 +128979,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 15 GP", "Weight · 5 lb", "A warhammer."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "warhammer"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
@@ -129756,13 +129973,16 @@
         "label": "SRD 5.2.1",
         "edition": "2024 fifth edition",
         "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 2 GP", "Weight · 3 lb", "A whip."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "whip"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        }
       },
       {
         "id": "original",
