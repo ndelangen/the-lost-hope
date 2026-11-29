@@ -288,7 +288,13 @@ export default createScene({
     {
       icon: 'gi/GiPrisoner',
       when: [['They ask why he may not own land or travel.']],
-      response: [['“Twelve armies agreed on one thing in their lives: that I stay here.”']],
+      response: [
+        [
+          '“They took my land, and everyone watched them do it. Then they could not agree who should have the last of it, or who would answer for the shadow. So I keep this.” He means ',
+          refs.locations.fajanet,
+          '. The rumour is true except for this one sliver, which few people know exists. “Twelve armies agreed on one thing in their lives: that I stay here.”',
+        ],
+      ],
       followUps: [
         {
           icon: 'gi/GiOpenGate',
