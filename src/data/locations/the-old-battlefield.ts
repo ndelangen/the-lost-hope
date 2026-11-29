@@ -17,6 +17,7 @@ export default createLocation({
     [
       'It is a garbage dump and a battlefield at once: huge crashed battleships, dead forests, sludge rivers, dust and desert.',
     ],
+    ['The place has many names, depending on who you ask.'],
   ],
   background: [
     [
