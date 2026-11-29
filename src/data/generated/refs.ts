@@ -967,6 +967,11 @@ export const refs = {
     slow: ref('rule', 'slow'),
     topple: ref('rule', 'topple'),
     vex: ref('rule', 'vex'),
+    dazed_mcdm: ref('rule', 'dazed_mcdm'),
+    flanked_mcdm: ref('rule', 'flanked_mcdm'),
+    contamination: ref('rule', 'contamination'),
+    burning_drakkenheim: ref('rule', 'burning_drakkenheim'),
+    weakened_drakkenheim: ref('rule', 'weakened_drakkenheim'),
   },
 } as const
 
