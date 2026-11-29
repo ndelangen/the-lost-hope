@@ -108,6 +108,10 @@ data changes.
 - Store the actual source dimensions in the location's `map` field. When padding a map, translate
   its child locations' `at` coordinates by the added margin, accounting for any uniform scaling.
 - Register map artwork in `scripts/image-sources.ts` for responsive progressive-JPEG delivery.
+- Maps nest like an atlas: the World map shows continents and far places, region maps (Ethium,
+  Reve) hold places a day or a week apart, and local maps hold the rest. The World map stays free
+  of landmarks; region and area maps show them. A place on no map (another plane, a ship that moves
+  around) has no `at`.
 
 ## Icon selection
 
