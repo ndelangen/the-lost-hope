@@ -199,6 +199,7 @@ def monster_lines(key,r,src,rp,unrecorded):
   for k in ['saves','skills','senses']:
     if k in b: L.append(f'        {k}: {{'+', '.join(f'{kk.replace("-","_")}: {js(v)}' for kk,v in b[k].items())+'},')
   if b.get('nonmagicalExcept'): L.append(f"        nonmagicalExcept: {js(b['nonmagicalExcept'])},")
+  if b.get('otherDefenses'): L.append(f"        otherDefenses: {js(b['otherDefenses'])},")
   for k in ['damageResistances','damageImmunities','damageVulnerabilities','conditionImmunities','nonmagicalResistances','nonmagicalImmunities']:
     if b.get(k): L.append(f'        {k}: ['+', '.join('refs.rules.'+x for x in b[k])+'],')
   L.append('        abilities: [')

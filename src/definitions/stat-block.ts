@@ -396,6 +396,13 @@ const statCore = {
     .optional()
     .describe('Weapons that get through those nonmagical defences anyway'),
   conditionImmunities: z.array(RuleRef).optional().describe('Conditions'),
+  otherDefenses: z
+    .array(z.string().trim().min(1))
+    .min(1)
+    .optional()
+    .describe(
+      'Defenses the book prints with a condition the fields above can’t hold, as printed: "Resistances: damage from spells"',
+    ),
   abilities: z.array(CreatureAbility).default([]),
 }
 

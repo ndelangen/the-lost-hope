@@ -159,6 +159,12 @@ export function StatFacts({ stats, block }: { stats: AnyStatBlock; block: Derive
       label: <RuleTerm rule={refs.rules.immunity}>Immune</RuleTerm>,
       value: joinedTerms(termList(immune), nonmagical(stats, 'immunities')),
     },
+    {
+      // Defenses with a condition the book spells out: from spells, while in dim light.
+      key: 'other-defenses',
+      label: 'Also',
+      value: isCreature(stats) && stats.otherDefenses ? stats.otherDefenses.join('; ') : null,
+    },
   ]
 
   return (
