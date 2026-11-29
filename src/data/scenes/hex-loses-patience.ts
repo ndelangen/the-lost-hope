@@ -39,7 +39,9 @@ export default createScene({
       refs.npcs.hex,
       ' is waiting for them: taking a simple job is what makes ',
       refs.npcs.hex,
-      ' lose patience. ',
+      ' lose patience. If they take no job at all and still do not demand to see ',
+      refs.npcs.light_13th_marshal,
+      ', that is reason enough too. ',
       refs.pcs.auren,
       ' is with them again: after ',
       refs.scenes.light_walks_auren_through_fajanet,
@@ -100,6 +102,19 @@ export default createScene({
             ],
             ['WHEN ARE YOU GOING TO START ASKING QUESTIONS?!'],
           ],
+        },
+        {
+          note: [
+            [
+              'If they took no job and are just hanging around, ',
+              refs.npcs.hex,
+              ' loses their cool all the same and adds:',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.hex,
+          say: [['Are you blind, deaf or dumb? Or all of the above?']],
         },
         {
           note: [
