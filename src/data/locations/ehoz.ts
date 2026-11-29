@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Ehoz',
+  publicMapLandmark: true,
   icon: 'gi/GiKnightBanner',
   type: 'region',
   parent: refs.locations.korga,

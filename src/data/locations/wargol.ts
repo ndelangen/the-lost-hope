@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Wargol',
+  publicMapLandmark: true,
   icon: 'gi/GiVerticalBanner',
   type: 'region',
   parent: refs.locations.vharza,

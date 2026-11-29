@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Khardüm',
+  publicMapLandmark: true,
   icon: 'gi/GiCrossedAxes',
   type: 'region',
   parent: refs.locations.vharza,

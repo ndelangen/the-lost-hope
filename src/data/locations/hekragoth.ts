@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Hekragoth',
+  publicMapLandmark: true,
   icon: 'gi/GiDrakkar',
   type: 'region',
   parent: refs.locations.hekra,

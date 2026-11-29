@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Sundered March',
+  publicMapLandmark: true,
   icon: 'gi/GiTatteredBanner',
   type: 'region',
   parent: refs.locations.ethium,

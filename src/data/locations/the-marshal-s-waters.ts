@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Marshal’s Waters',
+  publicMapLandmark: true,
   icon: 'gi/GiAtSea',
   illustration: '/assets/locations/the-marshal-s-waters-illustration.png',
   type: 'region',

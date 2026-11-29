@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Continent of the Dead',
+  publicMapLandmark: true,
   icon: 'gi/GiDeathZone',
   aliases: ['Rotten Continent'],
   type: 'continent',

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Old Battlefield',
+  publicMapLandmark: true,
   aliases: ['The Scrapfields', 'The Graveyard of Giants', 'The Scarred Lands', 'The Meeting Front'],
   icon: 'gi/GiBattleMech',
   illustration: '/assets/locations/the-old-battlefield-illustration.png',

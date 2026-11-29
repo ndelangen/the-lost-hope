@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Selane',
+  publicMapLandmark: true,
   icon: 'gi/GiAncientColumns',
   type: 'region',
   parent: refs.locations.ethium,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Vharza',
+  publicMapLandmark: true,
   icon: 'gi/GiBrokenRibbon',
   type: 'continent',
   parent: refs.locations.world,
