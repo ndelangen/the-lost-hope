@@ -3,7 +3,7 @@
  * listed in `assets/images.derived.json` points at R2 and needs no local work at all. One that is
  * not synced yet (new art from a cloud session, or an edit not run through `media:sync`) is encoded
  * here into `public/assets/generated-images` so dev still shows it; `media:gate` fails until the
- * Mac syncs it. Also renders the opaque app icons, which stay in git.
+ * Mac syncs it. A synced original edited in this checkout is shown from the edited file the same way. Also renders the opaque app icons, which stay in git.
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
@@ -25,7 +25,7 @@ import {
   entryFor,
   readDerived,
 } from './media/derived.ts'
-import { LOCK_PATH, pullOriginals, readLock, sha256 } from './media/originals.ts'
+import { LOCK_PATH, locallyEdited, pullOriginals, readLock, sha256 } from './media/originals.ts'
 
 const ROOT = process.cwd()
 const LOCAL_DIRECTORY = join(ROOT, 'public/assets/generated-images')
@@ -78,12 +78,20 @@ async function encodeLocally(source: ImageSource, kept: Set<string>): Promise<Ge
 
 async function generateContentImages(): Promise<Record<string, GeneratedImage>> {
   const [lock, derived] = await Promise.all([readLock(), readDerived()])
+  // An original revised here and not uploaded yet is shown from the file, so it can be previewed.
+  const edited = await locallyEdited(
+    RESPONSIVE_IMAGE_SOURCES.map((source) => source.repositoryPath),
+  )
   const generated: Record<string, GeneratedImage> = {}
   const unsynced: ImageSource[] = []
   for (const source of RESPONSIVE_IMAGE_SOURCES) {
     const original = lock[source.repositoryPath]
     const entry = derived[source.logicalSource]
-    if (original && entry?.digest === derivedDigest(source, original.sha256)) {
+    if (
+      original &&
+      !edited.has(source.repositoryPath) &&
+      entry?.digest === derivedDigest(source, original.sha256)
+    ) {
       generated[source.logicalSource] = manifestEntry(entry, (width) =>
         derivedUrl(entry.digest, width),
       )
@@ -94,7 +102,9 @@ async function generateContentImages(): Promise<Record<string, GeneratedImage>> 
   const kept = new Set<string>()
   if (unsynced.length > 0) {
     await mkdir(LOCAL_DIRECTORY, { recursive: true })
-    const locked = unsynced.map((source) => source.repositoryPath).filter((path) => lock[path])
+    const locked = unsynced
+      .map((source) => source.repositoryPath)
+      .filter((path) => lock[path] && !edited.has(path))
     if (locked.length > 0) await pullOriginals(locked)
     const missing = unsynced.filter((source) => !existsSync(join(ROOT, source.repositoryPath)))
     if (missing.length > 0) {

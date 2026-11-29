@@ -284,6 +284,28 @@ export async function pullOriginals(
 }
 
 /**
+ * Registered originals edited in this checkout since it last synced: on disk, but neither the
+ * locked version nor the version this checkout last pulled. Builds show these from the local
+ * file, so a revision can be previewed before it is uploaded.
+ */
+export async function locallyEdited(paths: readonly string[]): Promise<Set<string>> {
+  const lock = await readLock()
+  const synced = await readSynced()
+  const edited = new Set<string>()
+  await eachLimited(
+    paths.filter((path) => lock[path]),
+    async (path) => {
+      const current = await fileState(path, synced)
+      if (!current) return
+      if (current.sha256 === lock[path].sha256) synced[path] = current
+      else if (synced[path]?.sha256 !== current.sha256) edited.add(path)
+    },
+  )
+  await writeSynced(synced)
+  return edited
+}
+
+/**
  * Records the versions this checkout just uploaded, so a later pull treats them as synced. A file
  * edited again since its upload is left unrecorded, so the next sync uploads that edit instead of
  * a pull replacing it.
