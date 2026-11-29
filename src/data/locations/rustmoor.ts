@@ -6,8 +6,8 @@ export default createLocation({
   icon: 'gi/GiWreckingBall',
   illustration: '/assets/locations/rustmoor-illustration.png',
   type: 'settlement',
-  parent: refs.locations.world,
-  at: [261, 809],
+  parent: refs.locations.the_old_battlefield,
+  at: [210, 300],
   notes: [
     [
       'A city of scavengers at the edge of ',
