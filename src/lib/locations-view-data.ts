@@ -6,7 +6,6 @@ import {
   locationParent,
   locationTree,
   locationTypeOf,
-  locations,
   mapPlottableLocations,
   type LocationTreeNode,
 } from '#/lib/campaign'
@@ -67,7 +66,7 @@ export function locationMapModel(activeTypes: Set<LocationType>): LocationMapMod
 
   const connectors = plottable.flatMap((entity) => {
     const parent = locationParent(entity.data)
-    if (!parent || parent.slug === locations.world.slug || !visibleSlugs.has(parent.slug)) return []
+    if (!parent || !locationParent(parent) || !visibleSlugs.has(parent.slug)) return []
 
     const childPosition = locationAbsolutePosition(entity.data)
     const parentPosition = locationAbsolutePosition(parent)

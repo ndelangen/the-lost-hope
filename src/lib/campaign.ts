@@ -168,7 +168,25 @@ export function locationAncestors(location: Location): Location[] {
 
 export type LocationTreeNode = LocationEntity & { children: LocationTreeNode[] }
 
-export function locationTree(rootSlug = locations.world.slug): LocationTreeNode[] {
+/**
+ * The location hierarchy below `rootSlug`. Without one: the places on the World, then each other
+ * plane of existence (a location with no parent besides the World) with its own places.
+ */
+export function locationTree(rootSlug?: string): LocationTreeNode[] {
+  if (rootSlug === undefined) {
+    const planes = allEntities('location').filter(
+      (entity) => !locationParent(entity.data) && entity.slug !== locations.world.slug,
+    )
+    return [
+      ...locationTree(locations.world.slug),
+      ...planes.map((entity) => ({
+        kind: entity.kind,
+        slug: entity.slug,
+        data: entity.data,
+        children: locationTree(entity.slug),
+      })),
+    ]
+  }
   return locationChildren(rootSlug).map((entity) => ({
     kind: entity.kind,
     slug: entity.slug,
@@ -188,7 +206,7 @@ export function locationActivityCount(slug: string): number {
 export function locationAbsolutePosition(location: Location): [number, number] | undefined {
   if (!('at' in location) || !location.at) return undefined
   const parent = locationParent(location)
-  if (!parent || parent.slug === locations.world.slug) return location.at
+  if (!parent || !locationParent(parent)) return location.at
   const parentPos = locationAbsolutePosition(parent)
   if (!parentPos) return location.at
   return [parentPos[0] + location.at[0], parentPos[1] + location.at[1]]
