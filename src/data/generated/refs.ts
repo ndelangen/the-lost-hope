@@ -374,6 +374,7 @@ export const refs = {
     william_greenhove: ref('pc', 'william_greenhove'),
   },
   locations: {
+    ride_the_lightning_main_deck: ref('location', 'ride_the_lightning_main_deck'),
     hekra: ref('location', 'hekra'),
     vharza: ref('location', 'vharza'),
     korga: ref('location', 'korga'),
@@ -392,7 +393,6 @@ export const refs = {
     the_eastern_gulf: ref('location', 'the_eastern_gulf'),
     the_southern_ocean: ref('location', 'the_southern_ocean'),
     sylvaranth: ref('location', 'sylvaranth'),
-    ride_the_lightning_main_deck: ref('location', 'ride_the_lightning_main_deck'),
     master_of_puppets_main_deck: ref('location', 'master_of_puppets_main_deck'),
     ride_the_lightning_gun_deck: ref('location', 'ride_the_lightning_gun_deck'),
     master_of_puppets_commanders_office: ref('location', 'master_of_puppets_commanders_office'),
