@@ -8,7 +8,7 @@ export default createLocation({
   type: 'region',
   parent: refs.locations.ethium,
   at: [708, 1140],
-  map: { url: '/assets/maps/aetherion.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/aetherion.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Greek sounds.']],
 })
