@@ -761,4 +761,4 @@ def main():
         tally['unparsed']+=1; why['FAIL '+str(e)[:40]]+=1
   json.dump(out,open(os.path.join(os.environ.get('MIGRATION_OUT',os.path.dirname(__file__)),'out-'+'-'.join(sorted(types))+'.json'),'w'),indent=1)
   print(tally); [print(f'{c:5} {w}') for w,c in why.most_common(40)]
-main()
+if __name__=="__main__": main()

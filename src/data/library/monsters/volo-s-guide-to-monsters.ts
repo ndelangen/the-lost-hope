@@ -13607,6 +13607,55 @@ export default createPublicationMonsters({
         damageResistances: [rules.acid, rules.fire, rules.lightning],
         damageImmunities: [rules.poison],
         conditionImmunities: [rules.poisoned],
+        options: [
+          {
+            key: 'acid-slime',
+            name: 'Acid Slime',
+            abilities: [
+              {
+                key: 'acid-slime',
+                name: 'Acid Slime',
+                timing: 'bonus action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'As a bonus action, the yuan-ti can coat its body in a slimy acid that lasts for 1 minute. A creature that touches the yuan-ti, hits it with a melee attack while within 5 feet of it, or is hit by its constrict attack takes ',
+                  { roll: '1d10' },
+                  ' acid damage.',
+                ],
+              },
+            ],
+          },
+          {
+            key: 'chameleon-skin',
+            name: 'Chameleon Skin',
+            abilities: [
+              {
+                key: 'chameleon-skin',
+                name: 'Chameleon Skin',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: ['The yuan-ti has advantage on Dexterity (Stealth) checks made to hide.'],
+              },
+            ],
+          },
+          {
+            key: 'shed-skin',
+            name: 'Shed Skin',
+            abilities: [
+              {
+                key: 'shed-skin',
+                name: 'Shed Skin',
+                timing: 'bonus action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The yuan-ti can shed its skin as a bonus action to free itself from a grapple, shackles, or other restraints. If the yuan-ti spends 1 minute eating its shed skin, it regains hit points equal to half its hit point maximum.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'innate-spellcasting',
@@ -13809,6 +13858,38 @@ export default createPublicationMonsters({
         senses: { darkvision: 60 },
         damageImmunities: [rules.poison],
         conditionImmunities: [rules.poisoned],
+        options: [
+          {
+            key: 'chameleon-skin',
+            name: 'Chameleon Skin',
+            abilities: [
+              {
+                key: 'chameleon-skin',
+                name: 'Chameleon Skin',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: ['The yuan-ti has advantage on Dexterity (Stealth) checks made to hide.'],
+              },
+            ],
+          },
+          {
+            key: 'shed-skin',
+            name: 'Shed Skin',
+            abilities: [
+              {
+                key: 'shed-skin',
+                name: 'Shed Skin',
+                timing: 'bonus action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The yuan-ti can shed its skin as a bonus action to free itself from a grapple, shackles, or other restraints. If the yuan-ti spends 1 minute eating its shed skin, it regains hit points equal to half its hit point maximum.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'mental-resistance',
@@ -14149,6 +14230,38 @@ export default createPublicationMonsters({
         senses: { darkvision: 120 },
         damageImmunities: [rules.poison],
         conditionImmunities: [rules.poisoned],
+        options: [
+          {
+            key: 'chameleon-skin',
+            name: 'Chameleon Skin',
+            abilities: [
+              {
+                key: 'chameleon-skin',
+                name: 'Chameleon Skin',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: ['The yuan-ti has advantage on Dexterity (Stealth) checks made to hide.'],
+              },
+            ],
+          },
+          {
+            key: 'shed-skin',
+            name: 'Shed Skin',
+            abilities: [
+              {
+                key: 'shed-skin',
+                name: 'Shed Skin',
+                timing: 'bonus action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The yuan-ti can shed its skin as a bonus action to free itself from a grapple, shackles, or other restraints. If the yuan-ti spends 1 minute eating its shed skin, it regains hit points equal to half its hit point maximum.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'spellcasting',
@@ -14282,6 +14395,38 @@ export default createPublicationMonsters({
         senses: { darkvision: 120 },
         damageImmunities: [rules.poison],
         conditionImmunities: [rules.poisoned],
+        options: [
+          {
+            key: 'chameleon-skin',
+            name: 'Chameleon Skin',
+            abilities: [
+              {
+                key: 'chameleon-skin',
+                name: 'Chameleon Skin',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: ['The yuan-ti has advantage on Dexterity (Stealth) checks made to hide.'],
+              },
+            ],
+          },
+          {
+            key: 'shed-skin',
+            name: 'Shed Skin',
+            abilities: [
+              {
+                key: 'shed-skin',
+                name: 'Shed Skin',
+                timing: 'bonus action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The yuan-ti can shed its skin as a bonus action to free itself from a grapple, shackles, or other restraints. If the yuan-ti spends 1 minute eating its shed skin, it regains hit points equal to half its hit point maximum.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'spellcasting',
@@ -14443,6 +14588,38 @@ export default createPublicationMonsters({
         senses: { darkvision: 120 },
         damageImmunities: [rules.poison],
         conditionImmunities: [rules.poisoned],
+        options: [
+          {
+            key: 'chameleon-skin',
+            name: 'Chameleon Skin',
+            abilities: [
+              {
+                key: 'chameleon-skin',
+                name: 'Chameleon Skin',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: ['The yuan-ti has advantage on Dexterity (Stealth) checks made to hide.'],
+              },
+            ],
+          },
+          {
+            key: 'shed-skin',
+            name: 'Shed Skin',
+            abilities: [
+              {
+                key: 'shed-skin',
+                name: 'Shed Skin',
+                timing: 'bonus action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The yuan-ti can shed its skin as a bonus action to free itself from a grapple, shackles, or other restraints. If the yuan-ti spends 1 minute eating its shed skin, it regains hit points equal to half its hit point maximum.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'spellcasting',
