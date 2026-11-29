@@ -541,36 +541,37 @@ def convert(r,p):
   defense_text=' '.join((sec(p,'Other statistics') or [])+(sec(p,'Defenses') or [])
     +[t+' '+'; '.join(sec(p,t) or []) for t in ['Damage resistances','Damage immunities','Condition immunities','Damage vulnerabilities'] if sec(p,t)])
   for m in re.finditer('('+KW+r')\s*:?\s*(.*?)(?=\s'+KW+r'|\sSenses|\sLanguages|\. |\.$|;\s*(?:Senses|Languages)|$)',defense_text,re.I):
-    head=m.group(1).lower(); body=m.group(2).lower()
+    head=m.group(1).lower()
     book_conds=BOOK_CONDITIONS.get(p.get('label'),{})
-    # MCDM calls nonmagical attacks "mundane".
-    if book_conds: body=re.sub(r'\bmundane (attacks|weapons)\b',r'nonmagical \1',body)
-    qm=re.search(r"(?:from )?nonmagical (?:attacks|weapons)(?: that aren['’]?t (silvered|adamantine)(?: weapons)?)?",body)
-    if qm and ('resist' in head or 'immun' in head):
-      # "bludgeoning, piercing, and slashing from nonmagical attacks (that aren't silvered)"
-      plain,qual=body[:qm.start()],body[qm.start():]
-      qual_types=[d for d in DAMAGE if re.search(r'\b'+d+r'\b',plain.split(';')[-1])]
-      rest=';'.join(plain.split(';')[:-1])
-      field='nonmagicalResistances' if 'resist' in head else 'nonmagicalImmunities'
-      block[field]=sorted(set(block.get(field,[])+qual_types),key=DAMAGE.index)
-      if qm.group(1): block['nonmagicalExcept']=qm.group(1)
-      body=rest+(';'+qual[qm.end()-qm.start():] if qual[qm.end()-qm.start():].strip(' .;,') else '')
-      if not body.strip(' .;,'): continue
-    if 'nonmagical' in body or 'silvered' in body or 'adamantine' in body or 'magic' in body:
-      issues.append('qualified damage defense needs a rule'); continue
-    dmg=[d for d in DAMAGE if re.search(r'\b'+d+r'\b',body)]
-    cond=[c for c in CONDS if re.search(r'\b'+c+r'\b',body)]+[k for w,k in book_conds.items() if re.search(r'\b'+w+r'\b',body)]
-    leftover=re.sub(r'\b('+'|'.join(DAMAGE+CONDS+list(book_conds))+r'|and|or|damage|the|condition|conditions)\b|[,;.]','',body).strip()
-    if leftover: issues.append(f'defense words not understood: {leftover[:40]}')
-    if 'vulnerab' in head: field='damageVulnerabilities'
-    elif 'resist' in head:
-      field='damageResistances'
-      if cond: issues.append('condition resistance has no field'); cond=[]
-    else: field='damageImmunities'
-    if dmg: block[field]=sorted(set(block.get(field,[])+dmg),key=DAMAGE.index)
-    if cond and 'immun' in head: block['conditionImmunities']=sorted(set(block.get('conditionImmunities',[])+cond),key=lambda c:(CONDS.index(c) if c in CONDS else len(CONDS),c))
+    label=('Vulnerabilities' if 'vulnerab' in head else 'Resistances' if 'resist' in head else 'Immunities')
+    # Each "; " part is typed when the fields can hold it, or kept as printed.
+    for orig in re.split(r';\s*',m.group(2)):
+      body=orig.lower()
+      # MCDM calls nonmagical attacks "mundane"; other books say it in other words.
+      if book_conds: body=re.sub(r'\bmundane (attacks|weapons)\b',r'nonmagical \1',body)
+      body=re.sub(r"(?:from )?nonmagical attacks not made with (silvered|adamantine) weapons",r"from nonmagical attacks that aren't \1",body)
+      body=re.sub(r"\bthat is nonmagical\b","from nonmagical attacks",body)
+      qm=re.search(r"(?:from )?nonmagical (?:attacks|weapons)(?: that aren['’]?t (silvered|adamantine)(?: weapons)?)?",body)
+      if qm and ('resist' in head or 'immun' in head) and not body[qm.end():].strip(' .,'):
+        # "bludgeoning, piercing, and slashing from nonmagical attacks (that aren't silvered)"
+        qual_types=[d for d in DAMAGE if re.search(r'\b'+d+r'\b',body[:qm.start()])]
+        if qual_types and not re.sub(r'\b('+'|'.join(DAMAGE)+r'|and|or|damage)\b|[,;.]','',body[:qm.start()]).strip():
+          field='nonmagicalResistances' if 'resist' in head else 'nonmagicalImmunities'
+          block[field]=sorted(set(block.get(field,[])+qual_types),key=DAMAGE.index)
+          if qm.group(1): block['nonmagicalExcept']=qm.group(1)
+          continue
+      dmg=[d for d in DAMAGE if re.search(r'\b'+d+r'\b',body)]
+      cond=[c for c in CONDS if re.search(r'\b'+c+r'\b',body)]+[k for w,k in book_conds.items() if re.search(r'\b'+w+r'\b',body)]
+      leftover=re.sub(r'\b('+'|'.join(DAMAGE+CONDS+list(book_conds))+r'|and|or|damage|the|condition|conditions)\b|[,;.]','',body).strip()
+      if leftover or ('resist' in head and cond):
+        # A defense with a condition ("from spells", "while in dim light", "with Mind Blank").
+        block.setdefault('otherDefenses',[]).append(f'{label}: {orig.strip().rstrip(".")}')
+        continue
+      field='damageVulnerabilities' if 'vulnerab' in head else 'damageResistances' if 'resist' in head else 'damageImmunities'
+      if dmg: block[field]=sorted(set(block.get(field,[])+dmg),key=DAMAGE.index)
+      if cond and 'immun' in head: block['conditionImmunities']=sorted(set(block.get('conditionImmunities',[])+cond),key=lambda c:(CONDS.index(c) if c in CONDS else len(CONDS),c))
   for word,field in [('resist','damageResistances'),('immun','damageImmunities'),('vulnerab','damageVulnerabilities')]:
-    if re.search(word,defense_text,re.I) and field not in block and not (word=='immun' and ('conditionImmunities' in block or 'nonmagicalImmunities' in block)) and not (word=='resist' and 'nonmagicalResistances' in block) and not any('defense' in i for i in issues):
+    if re.search(word,defense_text,re.I) and field not in block and not (word=='immun' and ('conditionImmunities' in block or 'nonmagicalImmunities' in block)) and not (word=='resist' and 'nonmagicalResistances' in block) and not block.get('otherDefenses') and not any('defense' in i for i in issues):
       issues.append(f'{word} mentioned but not captured')
   langs=re.search(r'Languages ([^.]*?)(?:\.|$)',other)
   if not langs and re.search(r'\bno(?: listed)?\b[^.]*\blanguages\b|\bno languages\b|lists no languages',other,re.I):
