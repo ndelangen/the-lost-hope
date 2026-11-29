@@ -206,7 +206,15 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Restore Netlify CLI
+        id: netlify-cli-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/netlify-cli
+          key: netlify-cli-27.20.1-node-26-${{ runner.os }}
+
       - name: Install Netlify CLI
+        if: steps.netlify-cli-cache.outputs.cache-hit != 'true'
         run: npm install --prefix "$RUNNER_TEMP/netlify-cli" --no-audit --no-fund netlify-cli@27.20.1
 
       # Cards are named by everything that decides their pixels, so the build reuses the ones
