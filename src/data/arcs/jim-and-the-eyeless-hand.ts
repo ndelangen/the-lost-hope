@@ -12,6 +12,11 @@ export default createArc({
       refs.npcs.the_father,
       ' want him found alive?',
     ],
+    [
+      'Pillar: death is not an exit, because ',
+      refs.npcs.the_father,
+      '’s necromancers bring people back deeper in his hand each time, so killing a villain or dying for a cause settles nothing.',
+    ],
   ],
   notes: [
     [

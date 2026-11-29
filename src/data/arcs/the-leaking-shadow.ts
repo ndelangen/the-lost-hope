@@ -10,6 +10,11 @@ export default createArc({
       refs.locations.shadow_realm,
       ' is leaking into it, and everyone with power lives off the leak.',
     ],
+    [
+      'Pillar: shadow leaks into the world at ',
+      refs.locations.fajanet,
+      ' and settles as Arcane Dust, both the fuel and the drug, so every flight and every high is paid for with someone’s memories.',
+    ],
   ],
   notes: [
     ['The players know none of this.'],
