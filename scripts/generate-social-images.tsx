@@ -40,8 +40,20 @@ const GENERATED_MODULE = join(ROOT, 'src/generated/social-image-paths.ts')
 const GENERATED_PUBLIC_ASSETS_MODULE = join(ROOT, 'src/generated/public-asset-paths.ts')
 const GENERATED_PUBLIC_PAGE_PATHS = join(ROOT, PUBLIC_PAGE_PATHS_FILE)
 const FONT_DIRECTORY = join(ROOT, 'assets/fonts/inter')
-const RENDERER_VERSIONS =
-  'satori@0.63.2|@resvg/resvg-js@2.6.2|sharp@0.35.3|jpeg-q85-v1|lucide-svg-v1'
+/** The installed versions of every package that draws a card, so a dependency bump renames them. */
+const RENDERER_PACKAGES = ['satori', '@resvg/resvg-js', 'sharp', 'lucide-react', 'react-dom']
+
+async function rendererVersions(): Promise<string> {
+  const versions = await Promise.all(
+    RENDERER_PACKAGES.map(async (name) => {
+      const manifest = JSON.parse(
+        await readFile(join(ROOT, 'node_modules', name, 'package.json'), 'utf8'),
+      ) as { version: string }
+      return `${name}@${manifest.version}`
+    }),
+  )
+  return [...versions, 'jpeg-q85-v1', 'lucide-svg-v1'].join('|')
+}
 
 type Font = {
   name: string
@@ -459,6 +471,7 @@ async function generate(): Promise<void> {
   )
   const lockedPath = (path: string) => relative(ROOT, path)
   // Deploys reuse cards from earlier ones, so a change to how cards are drawn must rename them.
+  const renderers = await rendererVersions()
   const rendererSource = Buffer.concat(
     await Promise.all(
       [fileURLToPath(import.meta.url), join(ROOT, 'scripts/social-image-assets.ts')].map((file) =>
@@ -477,7 +490,7 @@ async function generate(): Promise<void> {
     const digest = createHash('sha256')
       .update(JSON.stringify(page))
       .update(SOCIAL_PREVIEW_VERSION)
-      .update(RENDERER_VERSIONS)
+      .update(renderers)
       .update(rendererSource)
       .update(fontBytes[0])
       .update(fontBytes[1])
