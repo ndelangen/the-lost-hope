@@ -10,6 +10,12 @@ export default createArc({
       refs.npcs.light_13th_marshal,
       ' using the party for, and who are the other marshals?',
     ],
+    [
+      'Pillar: what is written down is not lost, so one sleepless clerk decides who stays a person, and whoever he keeps partly belongs to him.',
+    ],
+    [
+      'Pillar: twelve marshals each hold a piece of the world and burn Dust to stop the others winning, so nobody is allowed to win and nothing has needed inventing since the Second Great War. Only the 11th and 12th have faces yet.',
+    ],
   ],
   notes: [
     [
