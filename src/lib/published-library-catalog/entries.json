@@ -529,7 +529,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/ambush-vine-d9bb88c4d5a4362c.png",
+        "file": "/assets/library/worker-art/ambush-vine-d9bb88c4d5a4362c.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -592,7 +592,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/ancient-lightning-eel-2721a928e9b3f722.png",
+        "file": "/assets/library/worker-art/ancient-lightning-eel-2721a928e9b3f722.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -1026,7 +1026,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/ape-giant-222783a97d6a329a.png",
+        "file": "/assets/library/worker-art/ape-giant-222783a97d6a329a.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -1245,7 +1245,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/axolotl-giant-632055c8d38a40a7.png",
+        "file": "/assets/library/worker-art/axolotl-giant-632055c8d38a40a7.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -1680,7 +1680,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/baboon-howler-f1c37f4bf57ecf29.png",
+            "file": "/assets/library/worker-art/baboon-howler-f1c37f4bf57ecf29.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -1688,7 +1688,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/baboon-howler-f1c37f4bf57ecf29.png",
+        "file": "/assets/library/worker-art/baboon-howler-f1c37f4bf57ecf29.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -2112,7 +2112,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/badger-giant-bbf7aab016182a82.png",
+        "file": "/assets/library/worker-art/badger-giant-bbf7aab016182a82.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -2385,7 +2385,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bat-giant-e3317c6f7453d1c8.png",
+        "file": "/assets/library/worker-art/bat-giant-e3317c6f7453d1c8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -2472,7 +2472,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bat-strossen-cfa359910ba50173.png",
+        "file": "/assets/library/worker-art/bat-strossen-cfa359910ba50173.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -2755,7 +2755,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bear-black-85c1117829950d79.png",
+        "file": "/assets/library/worker-art/bear-black-85c1117829950d79.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
@@ -2851,7 +2851,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bear-brown-6ba21e6dd7f6266c.png",
+        "file": "/assets/library/worker-art/bear-brown-6ba21e6dd7f6266c.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
@@ -2937,7 +2937,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bear-polar-30f69508e26fd6b6.png",
+        "file": "/assets/library/worker-art/bear-polar-30f69508e26fd6b6.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -3170,7 +3170,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/beetle-giant-bombardier-7abae290a7bc60c7.png",
+            "file": "/assets/library/worker-art/beetle-giant-bombardier-7abae290a7bc60c7.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -3178,7 +3178,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/beetle-giant-bombardier-7abae290a7bc60c7.png",
+        "file": "/assets/library/worker-art/beetle-giant-bombardier-7abae290a7bc60c7.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -3261,7 +3261,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/beetle-giant-round-19ad27698cb74e39.png",
+        "file": "/assets/library/worker-art/beetle-giant-round-19ad27698cb74e39.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -4403,7 +4403,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/blood-hound-40541a4074abbf6a.png",
+        "file": "/assets/library/worker-art/blood-hound-40541a4074abbf6a.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -4771,7 +4771,7 @@
         "label": "DDEX1-11 - Dark Pyramid of Sorcerer's Isle",
         "art": [
           {
-            "file": "/assets/library/worker-art/boar-4a1f9b8cfaa7dd21.png",
+            "file": "/assets/library/worker-art/boar-4a1f9b8cfaa7dd21.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ],
@@ -4889,7 +4889,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/boar-giant-bde9f166b0b25c50.png",
+        "file": "/assets/library/worker-art/boar-giant-bde9f166b0b25c50.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -5043,7 +5043,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bristled-moorbounder-c7e19b2ba22648a9.png",
+        "file": "/assets/library/worker-art/bristled-moorbounder-c7e19b2ba22648a9.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -5154,7 +5154,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/brontosaurus-c75b4f5b7fe261aa.png",
+        "file": "/assets/library/worker-art/brontosaurus-c75b4f5b7fe261aa.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -5650,7 +5650,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/bull-9a94ee9f8ec69a6b.png",
+            "file": "/assets/library/worker-art/bull-9a94ee9f8ec69a6b.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -5672,7 +5672,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/bull-9a94ee9f8ec69a6b.png",
+        "file": "/assets/library/worker-art/bull-9a94ee9f8ec69a6b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -6229,7 +6229,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/cavalry-camel-f6dfadaf2d970f4c.png",
+        "file": "/assets/library/worker-art/cavalry-camel-f6dfadaf2d970f4c.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
@@ -6413,7 +6413,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/caterpede-e2f890f83f2557ba.png",
+        "file": "/assets/library/worker-art/caterpede-e2f890f83f2557ba.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -6452,7 +6452,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/cavalry-camel-f6dfadaf2d970f4c.png",
+        "file": "/assets/library/worker-art/cavalry-camel-f6dfadaf2d970f4c.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -6600,7 +6600,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/cave-bear-e53673b4402da9da.png",
+        "file": "/assets/library/worker-art/cave-bear-e53673b4402da9da.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -6736,7 +6736,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/cheetah-9788be4925a8dba8.png",
+            "file": "/assets/library/worker-art/cheetah-9788be4925a8dba8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -6744,7 +6744,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/cheetah-9788be4925a8dba8.png",
+        "file": "/assets/library/worker-art/cheetah-9788be4925a8dba8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -7066,7 +7066,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/334/1000/1000/638512253755904534.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/clawfish-585ae2364a6ff396.png",
+            "file": "/assets/library/worker-art/clawfish-585ae2364a6ff396.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ],
@@ -7097,7 +7097,7 @@
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
-            "file": "/assets/library/worker-art/clawfish-companion-94d0a76be853d34a.png",
+            "file": "/assets/library/worker-art/clawfish-companion-94d0a76be853d34a.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ],
@@ -7453,7 +7453,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/46988/250/1000/1000/638735984427660803.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/cosmoth-97f939787c5ef500.png",
+            "file": "/assets/library/worker-art/cosmoth-97f939787c5ef500.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ],
@@ -7846,7 +7846,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/crab-giant-021d94eff223d6cd.png",
+            "file": "/assets/library/worker-art/crab-giant-021d94eff223d6cd.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -7854,7 +7854,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/crab-giant-021d94eff223d6cd.png",
+        "file": "/assets/library/worker-art/crab-giant-021d94eff223d6cd.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -8462,7 +8462,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/crocodile-giant-27a777dc845ddc5a.png",
+            "file": "/assets/library/worker-art/crocodile-giant-27a777dc845ddc5a.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -8470,7 +8470,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/crocodile-giant-27a777dc845ddc5a.png",
+        "file": "/assets/library/worker-art/crocodile-giant-27a777dc845ddc5a.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -8569,7 +8569,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/death-butterfly-swarm-60133ad99a6d3335.png",
+        "file": "/assets/library/worker-art/death-butterfly-swarm-60133ad99a6d3335.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8608,7 +8608,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/death-butterfly-swarm-greater-3798a894dd867f92.png",
+        "file": "/assets/library/worker-art/death-butterfly-swarm-greater-3798a894dd867f92.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8639,7 +8639,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/deathhawk-d60fb6e02ade7284.png",
+        "file": "/assets/library/worker-art/deathhawk-d60fb6e02ade7284.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8736,7 +8736,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/deathjump-spider-100d3f5b7a69eee8.png",
+            "file": "/assets/library/worker-art/deathjump-spider-100d3f5b7a69eee8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -8824,7 +8824,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/deathjump-spider-100d3f5b7a69eee8.png",
+            "file": "/assets/library/worker-art/deathjump-spider-100d3f5b7a69eee8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -8832,7 +8832,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/deathjump-spider-100d3f5b7a69eee8.png",
+        "file": "/assets/library/worker-art/deathjump-spider-100d3f5b7a69eee8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -9991,7 +9991,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dinosaur-velociraptor-a48fb1d89ac25b02.png",
+            "file": "/assets/library/worker-art/dinosaur-velociraptor-a48fb1d89ac25b02.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -9999,7 +9999,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dinosaur-velociraptor-a48fb1d89ac25b02.png",
+        "file": "/assets/library/worker-art/dinosaur-velociraptor-a48fb1d89ac25b02.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10116,7 +10116,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-ape-e57c2efa4fb625d0.png",
+            "file": "/assets/library/worker-art/dire-ape-e57c2efa4fb625d0.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10124,7 +10124,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-ape-e57c2efa4fb625d0.png",
+        "file": "/assets/library/worker-art/dire-ape-e57c2efa4fb625d0.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10229,7 +10229,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-badger-662b0d21d297facd.png",
+            "file": "/assets/library/worker-art/dire-badger-662b0d21d297facd.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10237,7 +10237,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-badger-662b0d21d297facd.png",
+        "file": "/assets/library/worker-art/dire-badger-662b0d21d297facd.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10342,7 +10342,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-bat-df1273b76d4d8659.png",
+            "file": "/assets/library/worker-art/dire-bat-df1273b76d4d8659.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10350,7 +10350,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-bat-df1273b76d4d8659.png",
+        "file": "/assets/library/worker-art/dire-bat-df1273b76d4d8659.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10463,7 +10463,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-bear-c64904fb04d44703.png",
+            "file": "/assets/library/worker-art/dire-bear-c64904fb04d44703.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10551,7 +10551,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-bear-c64904fb04d44703.png",
+        "file": "/assets/library/worker-art/dire-bear-c64904fb04d44703.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10583,7 +10583,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-bird-of-prey-large-ad428db9c14850ce.png",
+        "file": "/assets/library/worker-art/dire-bird-of-prey-large-ad428db9c14850ce.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -10614,7 +10614,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-bird-of-prey-medium-95713f719e1606c5.png",
+        "file": "/assets/library/worker-art/dire-bird-of-prey-medium-95713f719e1606c5.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -10724,7 +10724,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-boar-6d83679eb3519052.png",
+            "file": "/assets/library/worker-art/dire-boar-6d83679eb3519052.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10732,7 +10732,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-boar-6d83679eb3519052.png",
+        "file": "/assets/library/worker-art/dire-boar-6d83679eb3519052.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10845,7 +10845,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-lion-3b8eed579490418e.png",
+            "file": "/assets/library/worker-art/dire-lion-3b8eed579490418e.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10853,7 +10853,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-lion-3b8eed579490418e.png",
+        "file": "/assets/library/worker-art/dire-lion-3b8eed579490418e.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -10960,7 +10960,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-rat-59295c85a4091617.png",
+            "file": "/assets/library/worker-art/dire-rat-59295c85a4091617.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -10968,7 +10968,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-rat-59295c85a4091617.png",
+        "file": "/assets/library/worker-art/dire-rat-59295c85a4091617.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -11075,7 +11075,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-shark-44d82d04ec69c524.png",
+            "file": "/assets/library/worker-art/dire-shark-44d82d04ec69c524.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -11083,7 +11083,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-shark-44d82d04ec69c524.png",
+        "file": "/assets/library/worker-art/dire-shark-44d82d04ec69c524.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -11188,7 +11188,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-tiger-495f4c7bc2fdcf4e.png",
+            "file": "/assets/library/worker-art/dire-tiger-495f4c7bc2fdcf4e.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -11196,7 +11196,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-tiger-495f4c7bc2fdcf4e.png",
+        "file": "/assets/library/worker-art/dire-tiger-495f4c7bc2fdcf4e.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -11389,7 +11389,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-weasel-15387f838f80b17f.png",
+        "file": "/assets/library/worker-art/dire-weasel-15387f838f80b17f.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -11816,7 +11816,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/dire-wolverine-6c96ab85cfba54d5.png",
+            "file": "/assets/library/worker-art/dire-wolverine-6c96ab85cfba54d5.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -11824,7 +11824,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dire-wolverine-6c96ab85cfba54d5.png",
+        "file": "/assets/library/worker-art/dire-wolverine-6c96ab85cfba54d5.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -11922,7 +11922,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dog-24f94b5a22eef171.png",
+        "file": "/assets/library/worker-art/dog-24f94b5a22eef171.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -11996,7 +11996,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/dolphin-4377eca0d18c5f91.png",
+        "file": "/assets/library/worker-art/dolphin-4377eca0d18c5f91.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -156588,7 +156588,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/alseid-571178f71429bfb5.png",
+            "file": "/assets/library/worker-art/alseid-571178f71429bfb5.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -156642,7 +156642,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/annis-hag-8ab5b8f252bd0816.png",
+            "file": "/assets/library/worker-art/annis-hag-8ab5b8f252bd0816.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -156736,7 +156736,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/aranea-2f97c0ccff259bfe.png",
+            "file": "/assets/library/worker-art/aranea-2f97c0ccff259bfe.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -156761,7 +156761,7 @@
         "player": [],
         "art": [
           {
-            "file": "/assets/library/worker-art/arisen-f63f846f58258daa.png",
+            "file": "/assets/library/worker-art/arisen-f63f846f58258daa.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -156827,7 +156827,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/asherati-5ebaf854f813f5ab.png",
+            "file": "/assets/library/worker-art/asherati-5ebaf854f813f5ab.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -156945,7 +156945,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/athach-3f734c9f96afbc92.png",
+            "file": "/assets/library/worker-art/athach-3f734c9f96afbc92.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157043,7 +157043,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/avariel-5155ac03bff8b4df.png",
+            "file": "/assets/library/worker-art/avariel-5155ac03bff8b4df.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157255,7 +157255,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/aventi-3f8f8cc393a02455.png",
+            "file": "/assets/library/worker-art/aventi-3f8f8cc393a02455.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157317,7 +157317,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/azurin-6cc7f4205f6be4ed.png",
+            "file": "/assets/library/worker-art/azurin-6cc7f4205f6be4ed.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157371,7 +157371,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/barghest-f98e91327871fd7c.png",
+            "file": "/assets/library/worker-art/barghest-f98e91327871fd7c.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157442,7 +157442,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/bariaur-ca6fcd618c0aa247.png",
+            "file": "/assets/library/worker-art/bariaur-ca6fcd618c0aa247.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157516,7 +157516,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/bearfolk-97527c8c4bb098a8.png",
+            "file": "/assets/library/worker-art/bearfolk-97527c8c4bb098a8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157629,7 +157629,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/bhuka-b51b2dd74f4a16df.png",
+            "file": "/assets/library/worker-art/bhuka-b51b2dd74f4a16df.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -157704,7 +157704,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/bladeling-2a6b2bf26e9a4750.png",
+            "file": "/assets/library/worker-art/bladeling-2a6b2bf26e9a4750.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158070,7 +158070,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/buomman-02c63804f50467fb.png",
+            "file": "/assets/library/worker-art/buomman-02c63804f50467fb.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158187,7 +158187,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/catfolk-e4f35117d06c991a.png",
+            "file": "/assets/library/worker-art/catfolk-e4f35117d06c991a.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158247,7 +158247,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/cayma-c08ffb04215cfa51.png",
+            "file": "/assets/library/worker-art/cayma-c08ffb04215cfa51.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158466,7 +158466,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/cervan-0fad8e5f296c79de.png",
+            "file": "/assets/library/worker-art/cervan-0fad8e5f296c79de.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158569,7 +158569,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/changeling-6b7a4fb452519d16.png",
+            "file": "/assets/library/worker-art/changeling-6b7a4fb452519d16.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158688,7 +158688,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/chaos-gnome-c25b57959126cec3.png",
+            "file": "/assets/library/worker-art/chaos-gnome-c25b57959126cec3.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158754,7 +158754,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/chitine-846efbe15b43ab66.png",
+            "file": "/assets/library/worker-art/chitine-846efbe15b43ab66.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -158884,7 +158884,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/corvum-9779249a7dd5e8ff.png",
+            "file": "/assets/library/worker-art/corvum-9779249a7dd5e8ff.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159066,7 +159066,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/daelkyr-half-blood-37a94bb750708651.png",
+            "file": "/assets/library/worker-art/daelkyr-half-blood-37a94bb750708651.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159117,7 +159117,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/darakhul-871b464715d6d1e0.png",
+            "file": "/assets/library/worker-art/darakhul-871b464715d6d1e0.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159181,7 +159181,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/darfellan-9dd574d731c6c88c.png",
+            "file": "/assets/library/worker-art/darfellan-9dd574d731c6c88c.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159377,7 +159377,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/deep-imaskari-10a6d0886c6d9de6.png",
+            "file": "/assets/library/worker-art/deep-imaskari-10a6d0886c6d9de6.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159441,7 +159441,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/dekanter-goblin-6a54481ef302fc16.png",
+            "file": "/assets/library/worker-art/dekanter-goblin-6a54481ef302fc16.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159507,7 +159507,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/derro-d12dd60d4f67b7e0.png",
+            "file": "/assets/library/worker-art/derro-d12dd60d4f67b7e0.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159556,7 +159556,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/deva-08cdaf88abd1a0e5.png",
+            "file": "/assets/library/worker-art/deva-08cdaf88abd1a0e5.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159695,7 +159695,7 @@
         "player": [],
         "art": [
           {
-            "file": "/assets/library/worker-art/dhampir-8deb5ec89eff95a3.png",
+            "file": "/assets/library/worker-art/dhampir-8deb5ec89eff95a3.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159759,7 +159759,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/diabolus-df876a2c3a383b75.png",
+            "file": "/assets/library/worker-art/diabolus-df876a2c3a383b75.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159825,7 +159825,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/diopsid-c95bb4afab74cf25.png",
+            "file": "/assets/library/worker-art/diopsid-c95bb4afab74cf25.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159884,7 +159884,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/disembodied-b0cbd3c470185f0e.png",
+            "file": "/assets/library/worker-art/disembodied-b0cbd3c470185f0e.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -159938,7 +159938,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/djinni-78ffad4f9b11e542.png",
+            "file": "/assets/library/worker-art/djinni-78ffad4f9b11e542.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -163864,7 +163864,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/arctic-dwarf-21dda3745a6d8ba9.png",
+            "file": "/assets/library/worker-art/arctic-dwarf-21dda3745a6d8ba9.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
