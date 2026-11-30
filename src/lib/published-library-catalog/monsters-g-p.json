@@ -3114,7 +3114,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ghald.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14348,7 +14354,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/goliath-warrior.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14374,7 +14386,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/goliath-werebear.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14437,7 +14455,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gomazoa.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14462,7 +14486,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gondolo.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14487,7 +14517,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/goon.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14513,7 +14549,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/goon-balloon.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14539,7 +14581,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/goose-mother.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14857,7 +14905,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gorka-tharn.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14882,7 +14936,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gorthok-the-thunder-boar.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14935,7 +14995,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gorvan-ironheart.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -14961,7 +15027,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/goxomoc.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15076,7 +15148,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/graffiti.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15129,7 +15207,13 @@
         }
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grandfather-oak.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15185,7 +15269,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grandlejaw.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15242,7 +15332,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/granite-juggernaut.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -15716,7 +15812,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gravekeeper.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16099,7 +16201,13 @@
         }
       }
     ],
-    "groups": ["Ooze"]
+    "groups": ["Ooze"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gray-ooze-glob.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16399,7 +16507,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grazilaxx.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16559,7 +16673,13 @@
         "source": "https://5e.tools/bestiary.html#great%20chief%20halric%20bonesnapper_skt"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/great-chief-halric-bonesnapper.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16584,7 +16704,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/great-kroom-purple-worm.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16609,7 +16735,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/great-ulfe.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16635,7 +16767,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greater-death-dragon.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16660,7 +16798,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greater-shadow-horror.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16771,7 +16915,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greater-star-spawn-emissary.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16796,7 +16946,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greater-tyrant-shadow.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -16821,7 +16977,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greater-zombie.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17009,7 +17171,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/green-dragonflight-dragon.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17034,7 +17202,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/green-dragonflight-drake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17059,7 +17233,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/green-dragonflight-whelp.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17448,7 +17628,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gregir-fendelsohn-levels-1-4.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17696,7 +17882,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grell-psychic.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17808,7 +18000,13 @@
         "edition": "3.0 edition"
       }
     ],
-    "groups": ["Monstrosity", "Unclassified"]
+    "groups": ["Monstrosity", "Unclassified"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gremishka.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17861,7 +18059,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gremorlys-ghost.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17975,7 +18179,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grenl.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18336,7 +18546,13 @@
         "variantName": "Type 2"
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/griffin.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18642,7 +18858,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/griffon-cavalry-rider.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18910,7 +19132,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grim-champion-of-bloodshed.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18935,7 +19163,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grim-champion-of-desolation.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18960,7 +19194,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grim-champion-of-pestilence.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18986,7 +19226,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grim-custodian.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19394,7 +19640,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grimzod-gargenhale.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19419,7 +19671,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grinda-garloth.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19476,7 +19734,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grippli-warrior.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19501,7 +19765,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grisdelfawr.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19526,7 +19796,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grisha.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19551,7 +19827,13 @@
         }
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/groff.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19608,7 +19890,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gromingorn.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19665,7 +19953,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grotesque-gargantuan.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19690,7 +19984,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grotesque-tentacle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19715,7 +20015,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grottenelle-stonecutter.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19740,7 +20046,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/groundling-grunt.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19765,7 +20077,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/groundling-slayer.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19790,7 +20108,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/groundling-stalker.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19850,7 +20174,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grumink-the-renegade.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -19875,7 +20205,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grumshar.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20101,7 +20437,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grunka.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20126,7 +20468,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grutha.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20151,7 +20499,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gryz-alakritos.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20986,7 +21340,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/guardian-of-gorm.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21039,7 +21399,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/guardian-portrait.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21064,7 +21430,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/guardian-wolf.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21089,7 +21461,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gug.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21205,7 +21583,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gundren-rockseeker.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21230,7 +21614,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gunvald-halraggson.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21334,7 +21724,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gurt-hallowfen.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21391,7 +21787,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gutbuster-hulk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21417,7 +21819,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gutwretch-dreg.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21442,7 +21850,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gwyn-oresong.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21669,7 +22083,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hadronox.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -21860,7 +22280,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hag-of-the-fetid-gaze.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22165,7 +22591,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/haint.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22191,7 +22623,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/halaster-blackcloak.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22216,7 +22654,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/halaster-horror.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22241,7 +22685,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/half-blue-dragon-gladiator.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22445,7 +22895,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/half-green-dragon-assassin.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22548,7 +23004,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/half-red-dragon-gladiator.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22837,7 +23299,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/halog.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22863,7 +23331,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/halorin-yandres.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -22965,7 +23439,13 @@
         "source": "https://5e.tools/bestiary.html#hamadryad_mabjov"
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hamadryad.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23085,7 +23565,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hamish-hewland.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23111,7 +23597,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hamlin-hurlwind.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23277,7 +23769,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hangry-otyugh.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23302,7 +23800,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hanne-hallen.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23420,7 +23924,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harkina-hunt.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23445,7 +23955,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harkon-lukas.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23471,7 +23987,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harlo-honeygrin.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23819,7 +24341,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harpy-matriarch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23875,7 +24403,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harrow-hawk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23900,7 +24434,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harrow-hound.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23925,7 +24465,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harshnag.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23950,7 +24496,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/harvester-devil.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23976,7 +24528,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hashalaq-quori.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24001,7 +24559,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hashutu.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24026,7 +24590,13 @@
         }
       }
     ],
-    "groups": ["Celestial"]
+    "groups": ["Celestial"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hastain.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24169,7 +24739,13 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/430/1000/1000/638512253920483228.png"
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/haunt.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24227,7 +24803,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/havel-of-the-autumn-moon.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24300,7 +24882,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/haze-hulk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24341,7 +24929,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/haze-husk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24367,7 +24961,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/haze-regent-lenore-von-kessel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24408,7 +25008,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/haze-wight.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24434,7 +25040,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazeblood-vampire.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24460,7 +25072,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazewind-harpy-crone.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24486,7 +25104,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazewind-harpy-hunter.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24512,7 +25136,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazewind-harpy-valkyrie.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24538,7 +25168,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazewing-moth-adult.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24564,7 +25200,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazewing-moth-caterpillar.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24590,7 +25232,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazewing-moth-chrysalis.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24615,7 +25263,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazlik.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24640,7 +25294,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hazvongel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24666,7 +25326,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/he-who-laughs-last.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24781,7 +25447,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/headless-body.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -24806,7 +25478,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/headless-iron-golem.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25063,7 +25741,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hedge-bard.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25089,7 +25773,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hedge-mage.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25128,7 +25818,13 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/751/1000/1000/638433706482397283.png"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hedge-witch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25153,7 +25849,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hedrun-arnsfirth.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25209,7 +25911,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/helga-ruvak.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25502,7 +26210,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Fiend", "Outsider"]
+    "groups": ["Fiend", "Outsider"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hellcat-bezekira.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25527,7 +26241,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hellenhild.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25552,7 +26272,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hellenrae.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25648,7 +26374,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hellhound-mcdm.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25736,7 +26468,13 @@
         "variantName": "Large"
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hellion.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -25761,7 +26499,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hellwasp.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26121,7 +26865,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/helmed-horror-detention-drone.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26189,7 +26939,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/helpful-hand.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26214,7 +26970,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hendrik-von-aubrecker.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26239,7 +27001,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hengar-aesnvaard.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26264,7 +27032,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/henrik-van-der-voort.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26289,7 +27063,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/heralds-of-dust-exorcist.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26405,7 +27185,13 @@
         "status": "Encounter procedure"
       }
     ],
-    "groups": ["Unclassified"]
+    "groups": ["Unclassified"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/heroic-spirit.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26430,7 +27216,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hertilod.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26455,7 +27247,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hester-barch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26806,7 +27604,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hierophant-medusa.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26831,7 +27635,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hierophant-of-the-comet.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26857,7 +27667,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-fae-impostor.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26883,7 +27699,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-fae-kindguard.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26909,7 +27731,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-fae-mage.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26935,7 +27763,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-fae-noble.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26961,7 +27795,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-flamekeeper-ophelia-reed.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26986,7 +27826,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-inquisitor-sally-whitemane.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27028,7 +27874,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/high-mage-vairae.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27330,7 +28182,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hill-giant-flunky.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27355,7 +28213,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hill-giant-sergeant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27380,7 +28244,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hill-giant-servant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27405,7 +28275,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hill-giant-subchief.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27471,7 +28347,13 @@
         "source": "https://5e.tools/bestiary.html#hill%20giant%2c%20blorbo_awm"
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hill-giant-blorbo.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27821,7 +28703,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hjoldak-hollowhelm.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27847,7 +28735,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hlam.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29048,7 +29942,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/holga-kilgore.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29105,7 +30005,13 @@
         }
       }
     ],
-    "groups": ["Celestial"]
+    "groups": ["Celestial"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hollyphant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29130,7 +30036,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/homarid.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29320,7 +30232,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/homunculus-servant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29345,7 +30263,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/honna.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29371,7 +30295,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hooded-lantern-apothecary.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29397,7 +30327,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hooded-lantern-scout.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29423,7 +30359,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hooded-lantern-trapper.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29449,7 +30391,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hooded-lantern-veteran.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29620,7 +30568,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hook-horror-spore-servant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29862,7 +30816,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/horned-sister.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -29888,7 +30848,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/horns.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30168,7 +31134,13 @@
         "variantName": "Snapper Saw"
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/horrid-plant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30269,7 +31241,13 @@
         }
       }
     ],
-    "groups": ["Celestial"]
+    "groups": ["Celestial"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/host-of-herons-angel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30353,7 +31331,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hound-of-ill-omen.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30524,7 +31508,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/howling-hatred-initiate.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30549,7 +31539,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/howling-hatred-priest.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30575,7 +31571,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hrabbaz.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30601,7 +31603,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hrigg-roundrook.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30626,7 +31634,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hrossk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30651,7 +31665,13 @@
         }
       }
     ],
-    "groups": ["Ooze"]
+    "groups": ["Ooze"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huge-gray-ooze.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30676,7 +31696,13 @@
         }
       }
     ],
-    "groups": ["Ooze"]
+    "groups": ["Ooze"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huge-ochre-jelly.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30701,7 +31727,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huge-stone-golem.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30726,7 +31758,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hulgaz.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30751,7 +31789,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hulil-lutan.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -30824,7 +31868,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hulking-shadow.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31559,7 +32609,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/humanoid-mutate.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31585,7 +32641,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/humongous-fungus-troll.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31669,7 +32731,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hungry-ghast.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31727,7 +32795,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hunter-haze-hulk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31812,7 +32886,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hurda.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31865,7 +32945,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hurricane.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -31929,7 +33015,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/husk-zombie.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -32268,7 +33360,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hydia-moonmusk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -32626,7 +33724,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hypnos-magen.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -32668,7 +33772,13 @@
         }
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hypnotic-eldritch-blossom.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -32777,7 +33887,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iaseda.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33092,7 +34208,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ice-piercer.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33117,7 +34239,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ice-toad.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33188,7 +34316,13 @@
         }
       }
     ],
-    "groups": ["Giant", "Large natural humanoid"]
+    "groups": ["Giant", "Large natural humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ice-troll.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33242,7 +34376,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/icewind-kobold.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33267,7 +34407,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/icewind-kobold-zombie.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33292,7 +34438,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/icy-simulacrum.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33380,7 +34532,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ignatius-inkblot.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33405,7 +34563,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ignia.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33430,7 +34594,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/illidan-stormrage.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33546,7 +34716,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/illusionist-archmage.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33634,7 +34810,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ilvara-mizzrym.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33659,7 +34841,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/imelda.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33684,7 +34872,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/imix.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33709,7 +34903,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/immolthar.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33734,7 +34934,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/immortal-lotus-monk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33759,7 +34965,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/imoen.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -33978,7 +35190,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/imp-trickster.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34003,7 +35221,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/imperator-uthor.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34131,7 +35355,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/incarnation-of-transience.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34156,7 +35386,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/incarnation-of-vibrance.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34181,7 +35417,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/incomplete-dragon-skeleton.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34355,7 +35597,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/indrina-lamsensettle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34381,7 +35629,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infant-amphithere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34406,7 +35660,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infant-basilisk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34431,7 +35691,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infant-hook-horror.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34457,7 +35723,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infected-elder-brain.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34483,7 +35755,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infected-townsperson.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34508,7 +35786,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infernal.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34672,7 +35956,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Unclassified"]
+    "groups": ["Unclassified"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/inheritor-lich.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34697,7 +35987,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/initiate-of-the-comet.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34723,7 +36019,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/injector.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34748,7 +36050,13 @@
         }
       }
     ],
-    "groups": ["Ooze"]
+    "groups": ["Ooze"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/inkling-mascot.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34774,7 +36082,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/innocent-harvester.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34814,7 +36128,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/inquisitor-of-the-mind-fire.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34854,7 +36174,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/inquisitor-of-the-sword.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34894,7 +36220,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/inquisitor-of-the-tome.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34948,7 +36280,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/insight-acuere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35169,7 +36507,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/intellect-snare.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35194,7 +36538,13 @@
         }
       }
     ],
-    "groups": ["Ooze"]
+    "groups": ["Ooze"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/intelligent-black-pudding.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35220,7 +36570,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/interloper.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35427,7 +36783,13 @@
         }
       }
     ],
-    "groups": ["Celestial"]
+    "groups": ["Celestial"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iona.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35453,7 +36815,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/irda-seeker.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35479,7 +36847,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/irda-veil-keeper.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35504,7 +36878,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ireena-kolyana.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35530,7 +36910,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iriad.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35555,7 +36941,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/irisoth.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35658,7 +37050,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iron-consul.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35684,7 +37082,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iron-defender.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36015,7 +37419,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/irvan-wastewalker-tier-1.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36091,7 +37501,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/isabela-folcarae.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36116,7 +37532,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/isarr-kronenstrom.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36169,7 +37591,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/isendraug.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36194,7 +37622,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ishel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36247,7 +37681,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ishvern.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36272,7 +37712,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iskander.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36297,7 +37743,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ismark-kolyanovich.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36322,7 +37774,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/isolde.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36407,7 +37865,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/istarian-drone.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36433,7 +37897,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/istrid-horn.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36475,7 +37945,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ithurath.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36500,7 +37976,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ivan-dilisnya.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36525,7 +38007,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ivana-boritsi.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36595,7 +38083,13 @@
         "source": "https://5e.tools/bestiary.html#ivlis_hotb"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ivlis.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36722,7 +38216,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ixitxachitl.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36747,7 +38247,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ixitxachitl-cleric.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36772,7 +38278,13 @@
         }
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iymrith.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -36798,7 +38310,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/izek-strazni.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37043,7 +38561,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jacko.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37104,7 +38628,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jade-giant-spider.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37129,7 +38659,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jade-statue.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37154,7 +38690,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jade-tigress.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37179,7 +38721,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jaheira.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37204,7 +38752,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jaina-proudmoore.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37230,7 +38784,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jalester-silvermane.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37255,7 +38815,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jalynvyr-nirthinn.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37280,7 +38846,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/james-cryon.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37305,7 +38877,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jamil-aalithiya.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37362,7 +38940,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jamna-gleamsilver.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37387,7 +38971,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jandar-chergoba.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37488,7 +39078,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jarazoun.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37602,7 +39198,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jarl-grugnur.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37627,7 +39229,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jarl-storvald.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37653,7 +39261,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jarlaxle-baenre.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37678,7 +39292,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jarund-elkhardt.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37703,7 +39323,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jasper-dimmerchasm.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37729,7 +39355,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jedar-pike.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37754,7 +39386,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jelayne.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37779,7 +39417,13 @@
         }
       }
     ],
-    "groups": ["Celestial"]
+    "groups": ["Celestial"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jenevere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37804,7 +39448,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jenks.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37861,7 +39511,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jerbeen-horror.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37900,7 +39556,13 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/754/1000/1000/638433706488325228.png"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jerbeen-swashbuckler.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37939,7 +39601,13 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/757/1000/1000/638433706494096929.png"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jerbeen-thief.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38012,7 +39680,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jerot-galgin.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38128,7 +39802,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jiangshi.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38161,7 +39841,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Unclassified"]
+    "groups": ["Unclassified"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jibaru-phanaton.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38217,7 +39903,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jim-darkmagic.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38242,7 +39934,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jimjar.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38431,7 +40129,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jon-irenicus.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38457,7 +40161,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jonall-hannu.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38482,7 +40192,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jorasco-medic.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38590,7 +40306,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/josbert-plum.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38615,7 +40337,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/joster-mareet.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38640,7 +40368,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jot.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -38666,7 +40400,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jourrael-the-caedogeist.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
