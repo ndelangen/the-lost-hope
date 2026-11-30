@@ -15973,7 +15973,7 @@
         "variantName": "Vizeran DeVir",
         "art": [
           {
-            "file": "/assets/library/creatures/vizeran-devir.png",
+            "file": "/assets/library/creatures/vizeran-devir.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -16310,7 +16310,7 @@
         "variantName": "Zox Clammersham",
         "art": [
           {
-            "file": "/assets/library/creatures/zox-clammersham.png",
+            "file": "/assets/library/creatures/zox-clammersham.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -66795,7 +66795,7 @@
         "variantName": "Varram",
         "art": [
           {
-            "file": "/assets/library/creatures/varram.png",
+            "file": "/assets/library/creatures/varram.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -66804,7 +66804,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/varram.png",
+        "file": "/assets/library/creatures/varram.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
