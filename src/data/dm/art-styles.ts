@@ -121,6 +121,7 @@ export default create({
     ],
     references: [
       refs.locations.shadowpeak,
+      refs.locations.verdant_haven,
       refs.locations.nimbus,
       refs.locations.tempest,
       refs.locations.skynet,
