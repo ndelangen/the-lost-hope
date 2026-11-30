@@ -35,6 +35,9 @@ export default createLocation({
       'Magic has almost died out. People do not live long, magic takes years to master, and Tombe lives day by day, relying on machines and technology instead. Steam locomotives carry people between its cities, and Tombe makes and runs on biofuel.',
     ],
     [
+      'It has modern farming equipment and food processing, acid batteries, and a little electricity for lighting. The party will never have been as comfortable anywhere as on Tombe.',
+    ],
+    [
       'Shape and terrain take inspiration from Taiwan: a long island with at least one large mountain.',
     ],
     [
