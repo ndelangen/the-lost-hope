@@ -65399,7 +65399,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/murgaxor.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66177,7 +66183,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/myla.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66374,7 +66386,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nraqi-faceless-one.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66554,7 +66572,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naergoth-bladelord.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66579,7 +66603,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naes-inuus.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66604,7 +66634,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naevys-tharesso.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66629,7 +66665,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nafas.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66654,7 +66696,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nafik.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66679,7 +66727,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naga-myrmidon.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66735,7 +66789,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naga-siren.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -66926,7 +66986,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nahual.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67212,7 +67278,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/narl-xibrindas.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67237,7 +67309,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/narbeck-horn.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67262,7 +67340,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/narrak.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67287,7 +67371,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/narth-tezrin.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67312,7 +67402,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/narthus.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67341,7 +67437,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Unclassified"]
+    "groups": ["Unclassified"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/narvaezan-fiend.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67421,7 +67523,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nass-lantomirs-ghost.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67446,7 +67554,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nat.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67472,7 +67586,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nathaniel-flint-pilgrimage-leader.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67497,7 +67617,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nauk.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67522,7 +67648,13 @@
         }
       }
     ],
-    "groups": ["Elemental"]
+    "groups": ["Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/navid.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67547,7 +67679,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naxa.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67572,7 +67710,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/naxene-drathkala.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67648,7 +67792,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/necrichor.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67673,7 +67823,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/necro-alchemist.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67743,7 +67899,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/necromancer-archmage.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67800,7 +67962,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/necromite-of-myrkul.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67825,7 +67993,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/necrotic-centipede.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67850,7 +68024,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nedylene.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68215,7 +68395,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nellik.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68240,7 +68426,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nene.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68265,7 +68457,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/neo-otyugh.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68647,7 +68845,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nereid.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68673,7 +68877,13 @@
         }
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nergaliid.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68698,7 +68908,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/neronvain.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68723,7 +68939,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nerozar-the-defeated.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68748,7 +68970,13 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nerubian-crypt-fiend.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68840,7 +69068,13 @@
         "status": "Combat summary"
       }
     ],
-    "groups": ["Unclassified"]
+    "groups": ["Unclassified"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/neshezu.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68866,7 +69100,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nevermind-gnome-inventor.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68892,7 +69132,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nevermind-gnome-mastermind.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68950,7 +69196,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nezznar-the-spider.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68991,7 +69243,13 @@
         }
       }
     ],
-    "groups": ["Humanoid", "Undead"]
+    "groups": ["Humanoid", "Undead"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/night-blade.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69287,7 +69545,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nightgaunt.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69487,7 +69751,13 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "groups": ["Monstrosity"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nightmare-beast.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69513,7 +69783,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nightmare-haunt.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69569,7 +69845,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nightsea-chil-liren.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69762,7 +70044,13 @@
         }
       }
     ],
-    "groups": ["Aberration"]
+    "groups": ["Aberration"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nihiloor.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69787,7 +70075,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nikolai-wachter.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69898,7 +70192,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimblewright.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69923,7 +70223,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimblewright-guard.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69948,7 +70254,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimblewright-hulk.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69973,7 +70285,13 @@
         }
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimblewright-steed.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -70026,7 +70344,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimir.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -70051,7 +70375,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimira.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -70148,7 +70478,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nimuel.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -70204,7 +70540,13 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "groups": ["Fey"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nintra-siotta.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
