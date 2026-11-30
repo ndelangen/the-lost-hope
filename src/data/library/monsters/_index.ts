@@ -47,6 +47,7 @@ import ddex1_09_outlaws_of_the_iron_route from './ddex1-09-outlaws-of-the-iron-r
 import ddex1_10_tyranny_in_phlan from './ddex1-10-tyranny-in-phlan.ts'
 import ddex1_11_dark_pyramid_of_sorcerer_s_isle from './ddex1-11-dark-pyramid-of-sorcerer-s-isle.ts'
 import ddex1_12_raiders_of_the_twilight_marsh from './ddex1-12-raiders-of-the-twilight-marsh.ts'
+import ddex1_13_pool_of_radiance_resurgent from './ddex1-13-pool-of-radiance-resurgent.ts'
 import ddex1_14_escape_from_phlan from './ddex1-14-escape-from-phlan.ts'
 import ddex2_01_city_of_danger from './ddex2-01-city-of-danger.ts'
 import ddex2_02_embers_of_elmwood from './ddex2-02-embers-of-elmwood.ts'
@@ -235,6 +236,7 @@ export default [
   ddex1_10_tyranny_in_phlan,
   ddex1_11_dark_pyramid_of_sorcerer_s_isle,
   ddex1_12_raiders_of_the_twilight_marsh,
+  ddex1_13_pool_of_radiance_resurgent,
   ddex1_14_escape_from_phlan,
   ddex2_01_city_of_danger,
   ddex2_02_embers_of_elmwood,

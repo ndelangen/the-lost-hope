@@ -7,6 +7,63 @@ const { rules } = campaignRefs
 export default createPublicationMonsters({
   publication: refs.publications.ddal04_01_the_suits_of_the_mists,
   monsters: {
+    elf_scout: {
+      name: 'Elf Scout',
+      tags: ['elf'],
+      alignment: 'neutral',
+      languages: ['Common', 'Elvish'],
+      stats: {
+        size: 'medium',
+        type: 'humanoid',
+        cr: '1/4',
+        ac: 14,
+        armor: 'leather armor',
+        hitDice: '3d8',
+        speed: { walk: 35 },
+        scores: { str: 10, dex: 14, con: 10, int: 10, wis: 12, cha: 10 },
+        skills: { perception: 'proficient', stealth: 'proficient' },
+        senses: { darkvision: 60 },
+        abilities: [
+          {
+            key: 'fey-ancestry',
+            name: 'Fey Ancestry',
+            timing: 'trait',
+            icon: 'gi/GiPaw',
+            text: [
+              'The elf scout has advantage on saving throws against being ',
+              rules.charmed,
+              ', and magic cannot put it to sleep.',
+            ],
+          },
+          {
+            key: 'short-sword',
+            name: 'Short Sword',
+            timing: 'action',
+            icon: 'gi/GiBroadsword',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'dex',
+              reach: 5,
+              damage: [{ dice: '1d6', type: rules.slashing, addModifier: true }],
+            },
+          },
+          {
+            key: 'longbow',
+            name: 'Longbow',
+            timing: 'action',
+            icon: 'gi/GiCrossbow',
+            intent: 'damage',
+            attack: {
+              kind: 'ranged',
+              ability: 'dex',
+              range: [150, 600],
+              damage: [{ dice: '1d8', type: rules.piercing, addModifier: true, printedAverage: 5 }],
+            },
+          },
+        ],
+      },
+    },
     fire_stirge: {
       name: 'Fire Stirge',
       page: 14,
