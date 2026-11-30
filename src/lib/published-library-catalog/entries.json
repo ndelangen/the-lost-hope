@@ -262977,6 +262977,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/acid.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263003,6 +263009,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/airship.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263033,6 +263045,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/alchemists-fire.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263065,6 +263083,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/alchemists-supplies-50-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263094,6 +263118,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ball-bearings.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263142,6 +263172,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/blanket.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263172,6 +263208,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/bolts-20.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263224,6 +263266,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/book.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263275,6 +263323,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/bottle-glass.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263305,6 +263359,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/brewers-supplies-20-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263337,6 +263397,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/bullets-firearm-10.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263367,6 +263433,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/bullets-sling-20.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263399,6 +263471,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/calligraphers-supplies-10-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263428,6 +263506,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/caltrops.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263459,6 +263543,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/carpenters-tools-8-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263508,6 +263598,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/cart.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263538,6 +263634,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/cartographers-tools-15-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263590,6 +263692,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/case-crossbow-bolt.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263641,6 +263749,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/case-map-or-scroll.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263670,6 +263784,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/chain.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263722,6 +263842,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/climbers-kit.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263768,6 +263894,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/clothes-fine.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263816,6 +263948,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/clothes-travelers.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263846,6 +263984,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/cobblers-tools-5-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263878,6 +264022,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/cooks-utensils-1-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263907,6 +264057,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/costume.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -263952,6 +264108,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/dart.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -263981,6 +264143,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/druidic-focus-sprig-of-mistletoe.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264013,6 +264181,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/druidic-focus-yew-wand.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264044,6 +264218,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/druidic-focus-wooden-staff.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264070,6 +264250,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/feed-per-day.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264101,6 +264287,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/flask.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264130,6 +264322,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/gaming-set-dice.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264162,6 +264360,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/gaming-set-dragonchess.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264191,6 +264395,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/gaming-set-playing-cards.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264222,6 +264432,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/gaming-set-three-dragon-ante.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264252,6 +264468,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/glassblowers-tools-30-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264285,6 +264507,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/half-plate-armor.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264316,6 +264544,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/holy-symbol-amulet.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264345,6 +264579,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/holy-symbol-emblem.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264377,6 +264617,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/holy-symbol-reliquary.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264407,6 +264653,12 @@
         "edition": "2024 fifth edition",
         "status": "Published rules"
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/holy-water.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264434,6 +264686,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/horse-draft.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264460,6 +264718,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/horse-riding.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264508,6 +264772,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ink-pen.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264536,6 +264806,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ioun-stone.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264581,6 +264857,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/javelin.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264612,6 +264894,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/jewelers-tools-25-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264641,6 +264929,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ladder.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264693,6 +264987,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/lamp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264743,6 +265043,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/lantern-bullseye.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264795,6 +265101,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/lantern-hooded.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264825,6 +265137,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/leatherworkers-tools-5-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264877,6 +265195,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/lock.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264906,6 +265230,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/map.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264938,6 +265268,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/masons-tools-10-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -264967,6 +265303,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/mirror.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -264999,6 +265341,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-bagpipes.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265029,6 +265377,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-drum.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265061,6 +265415,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-dulcimer.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265091,6 +265451,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-flute.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265123,6 +265489,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-horn.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265153,6 +265525,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-lute.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265185,6 +265563,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-lyre.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265215,6 +265599,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-pan-flute.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265247,6 +265637,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-shawm.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265277,6 +265673,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/musical-instrument-viol.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265336,6 +265738,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/needles-50.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265389,6 +265797,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/net.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265418,6 +265832,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/oil.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265450,6 +265870,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/painters-supplies-10-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265479,6 +265905,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/paper.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265510,6 +265942,12 @@
         "edition": "2024 fifth edition",
         "status": "Published rules"
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/parchment.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265539,6 +265977,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/perfume.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265617,6 +266061,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/poison-basic.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265646,6 +266096,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pole.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265693,6 +266149,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pot-iron.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265767,6 +266229,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/potions-of-healing.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265797,6 +266265,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/potters-tools-10-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265849,6 +266323,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pouch.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265900,6 +266380,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ram-portable.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -265929,6 +266415,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/rations.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -265977,6 +266469,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/robe.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266006,6 +266504,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/rope.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266038,6 +266542,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/saddle-exotic.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266069,6 +266579,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/saddle-military.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266095,6 +266611,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/saddle-riding.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266127,6 +266649,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/smiths-tools-20-gp.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266156,6 +266684,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/spell-scroll.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266187,6 +266721,12 @@
         "edition": "2024 fifth edition",
         "status": "Published rules"
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/spikes-iron.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266216,6 +266756,12 @@
         },
         "edition": "2024 fifth edition",
         "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/string.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266268,6 +266814,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/tent.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266298,6 +266850,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/tinkers-tools-50-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266400,6 +266958,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/wagon.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266430,6 +266994,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/weavers-tools-1-gp.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266494,6 +267064,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/abacus.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266563,6 +267139,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/carpenters-tools.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266631,6 +267213,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/cooks-utensils.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266657,6 +267245,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/amulet.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266685,6 +267279,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/emblem.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266711,6 +267311,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/reliquary.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266742,6 +267348,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/antitoxin-vial.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266768,6 +267380,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/arrow-bow.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266818,6 +267436,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/assassins-blood.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266848,6 +267472,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/horn.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266880,6 +267510,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ball-bearings-bag-of-1000.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266906,6 +267542,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/blowgun-needles.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -266955,6 +267597,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/burnt-othur-fumes.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -266986,6 +267634,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/caltrops-bag-of-20.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267012,6 +267666,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/canvas.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267044,6 +267704,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/chain-10-feet.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267070,6 +267736,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/chalk-1-piece.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267098,6 +267770,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/chicken.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267124,6 +267802,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/clothes-common.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267152,6 +267836,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/clothes-costume.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267178,6 +267868,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/copper.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267209,6 +267905,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/copper-piece.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267291,6 +267993,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/crawler-mucus.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267317,6 +268025,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/crossbow-bolt.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267399,6 +268113,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/crossbow-light.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267425,6 +268145,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/crystal.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267453,6 +268179,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/rod.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267480,6 +268212,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/staff.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267506,6 +268244,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/wand.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267537,6 +268281,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/dice-set.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267567,6 +268317,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/playing-card-set.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267596,6 +268352,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/drow-poison.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267628,6 +268390,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/electrum-piece.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267659,6 +268427,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/platinum-piece.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267689,6 +268463,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/essense-of-either.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267715,6 +268495,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/flask-or-tankard.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267743,6 +268529,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/flour.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267769,6 +268561,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/gold.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267801,6 +268599,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/gold-piece.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267827,6 +268631,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/hammer-sledge.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267855,6 +268665,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ink-1-ounce-bottle.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267881,6 +268697,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/iron.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267913,6 +268735,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/jug-or-pitcher.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -267939,6 +268767,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/linen.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -267988,6 +268822,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/malice.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268036,6 +268876,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/midnight-tears.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268062,6 +268908,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/mirror-steel.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268111,6 +268963,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/oil-of-taggit.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268137,6 +268995,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/orb.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268186,6 +269050,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pale-tincture.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268212,6 +269082,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/parchment-one-sheet.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268240,6 +269116,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pick-miners.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268267,6 +269149,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/platinum.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268293,6 +269181,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pole-10-foot.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268342,6 +269236,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/purple-worm-poison.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268372,6 +269272,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/rations-1-day.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268404,6 +269310,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/rope-hempen-50-feet.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268435,6 +269347,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/rope-silk-50-feet.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268461,6 +269379,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/salt.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268492,6 +269416,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/scale-merchants.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268541,6 +269471,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/serpent-venom.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268567,6 +269503,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/sheep.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268595,6 +269537,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/silk.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268621,6 +269569,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/silver.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268653,6 +269607,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/silver-piece.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268679,6 +269639,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/sling-bullets.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268711,6 +269677,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/spellbook.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268738,6 +269710,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/spike-iron.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268764,6 +269742,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/sprig-of-mistletoe.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268813,6 +269797,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/torpor.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268840,6 +269830,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/wooden-staff.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268866,6 +269862,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/yew-wand.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268915,6 +269917,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/truth-serum.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268941,6 +269949,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/wheat.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -268990,6 +270004,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/wyvern-poison.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -269016,6 +270036,12 @@
             "key": "srd_5_2_1"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ammunition.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -269044,6 +270070,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/arcane-focus.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -269070,6 +270102,12 @@
             "key": "srd_5_2_1"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/druidic-focus.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -269098,6 +270136,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/essence-of-ether.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -269124,6 +270168,12 @@
             "key": "srd_5_2_1"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/holy-symbol.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -269191,6 +270241,12 @@
             "key": "srd_5_2_1"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/spiders-sting.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -304870,6 +305926,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ashen-band-of-endless-destruction.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -304901,6 +305963,12 @@
             "key": "world_of_warcraft_icecrown_citadel"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ashen-band-of-endless-might.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -304934,6 +306002,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ashen-band-of-endless-vengeance.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -304966,6 +306040,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ashen-band-of-endless-wisdom.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -304997,6 +306077,12 @@
             "key": "world_of_warcraft_icecrown_citadel"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ashen-band-of-greater-courage.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
