@@ -89,3 +89,12 @@ Let `R=.claude/skills/region-maps`, `PY=<scratch>/venv/bin/python`, `WD=<scratch
 - A region-only terrain-generator run drifted from the world map (94% agreement, ghosted coasts).
 - Laying rivers on top of a painting looks pasted on; let the painter paint rivers in, from a guide.
 - `media:sync` and image registration: see the `campaign-images` skill.
+
+## Settlement maps are different
+
+This skill is for continents, realms and seas. A settlement's own map follows its `size`
+(`village`, `town` or `city` on the location record) and the `areaMap` style
+(`bun run art:style areaMap`): a village draws every building, a town draws houses as a dense
+texture with streets, walls and landmarks (Shadowpeak is the approved ground-town reference), and a
+city is a district overview whose districts open town-style maps. Paint a settlement from the
+record's places and played events, show drafts early, and fix AI tells before showing.
