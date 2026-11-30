@@ -9858,7 +9858,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/anduin-wrynn.png",
+        "file": "/assets/library/creatures/anduin-wrynn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72432,7 +72432,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/duergar-spy.png",
+        "file": "/assets/library/creatures/duergar-spy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72623,7 +72623,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/duke-thalamra-vanthampur.png",
+        "file": "/assets/library/creatures/duke-thalamra-vanthampur.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72654,7 +72654,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/duke-zalto.png",
+        "file": "/assets/library/creatures/duke-zalto.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72685,7 +72685,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/dukha-bhatiyali.png",
+        "file": "/assets/library/creatures/dukha-bhatiyali.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72731,7 +72731,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/dullahan.png",
+        "file": "/assets/library/creatures/dullahan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72814,7 +72814,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/dum-dum-goblin.png",
+        "file": "/assets/library/creatures/dum-dum-goblin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72846,7 +72846,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/dunbarrow-witch.png",
+        "file": "/assets/library/creatures/dunbarrow-witch.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73049,7 +73049,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/durnan.png",
+        "file": "/assets/library/creatures/durnan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73080,7 +73080,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/durnn.png",
+        "file": "/assets/library/creatures/durnn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73143,7 +73143,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/dusk-hag.png",
+        "file": "/assets/library/creatures/dusk-hag.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73174,7 +73174,7 @@
     "groups": ["Plant"],
     "art": [
       {
-        "file": "/assets/library/creatures/duskwalker.png",
+        "file": "/assets/library/creatures/duskwalker.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73471,7 +73471,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/duvessa-shane.png",
+        "file": "/assets/library/creatures/duvessa-shane.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73502,7 +73502,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/dwarf.png",
+        "file": "/assets/library/creatures/dwarf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73533,7 +73533,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/dwarf-skeleton.png",
+        "file": "/assets/library/creatures/dwarf-skeleton.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73865,7 +73865,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/dyrrn.png",
+        "file": "/assets/library/creatures/dyrrn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73896,7 +73896,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/dzaan.png",
+        "file": "/assets/library/creatures/dzaan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -73928,7 +73928,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/dzaans-simulacrum.png",
+        "file": "/assets/library/creatures/dzaans-simulacrum.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74321,7 +74321,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/earth-totem-elemental.png",
+        "file": "/assets/library/creatures/earth-totem-elemental.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74352,7 +74352,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/east-wind.png",
+        "file": "/assets/library/creatures/east-wind.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74512,7 +74512,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/ebonbane.png",
+        "file": "/assets/library/creatures/ebonbane.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74543,7 +74543,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/ebondeath.png",
+        "file": "/assets/library/creatures/ebondeath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74588,7 +74588,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/echo.png",
+        "file": "/assets/library/creatures/echo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74651,7 +74651,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/edgin-darvis.png",
+        "file": "/assets/library/creatures/edgin-darvis.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74682,7 +74682,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/edwin-odesseiron.png",
+        "file": "/assets/library/creatures/edwin-odesseiron.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74713,7 +74713,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/edwin-vancleef.png",
+        "file": "/assets/library/creatures/edwin-vancleef.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74748,7 +74748,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/eeaar.png",
+        "file": "/assets/library/creatures/eeaar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -74780,7 +74780,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/effulgent-cnidarian.png",
+        "file": "/assets/library/creatures/effulgent-cnidarian.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75093,7 +75093,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/eigerons-ghost.png",
+        "file": "/assets/library/creatures/eigerons-ghost.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75201,7 +75201,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eira.png",
+        "file": "/assets/library/creatures/eira.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75263,7 +75263,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/ekengarik.png",
+        "file": "/assets/library/creatures/ekengarik.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75325,7 +75325,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elaina-sartell.png",
+        "file": "/assets/library/creatures/elaina-sartell.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75356,7 +75356,7 @@
     "groups": ["Ooze"],
     "art": [
       {
-        "file": "/assets/library/creatures/elder-black-pudding.png",
+        "file": "/assets/library/creatures/elder-black-pudding.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75473,7 +75473,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/elder-dinosaur.png",
+        "file": "/assets/library/creatures/elder-dinosaur.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75504,7 +75504,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elder-monastery-of-the-distressed-body-monk.png",
+        "file": "/assets/library/creatures/elder-monastery-of-the-distressed-body-monk.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75643,7 +75643,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/elder-thing.png",
+        "file": "/assets/library/creatures/elder-thing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75674,7 +75674,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldeth-feldrun.png",
+        "file": "/assets/library/creatures/eldeth-feldrun.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75705,7 +75705,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldon-keyward.png",
+        "file": "/assets/library/creatures/eldon-keyward.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75821,7 +75821,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldrick-runeweaver.png",
+        "file": "/assets/library/creatures/eldrick-runeweaver.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75853,7 +75853,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-cataclysm.png",
+        "file": "/assets/library/creatures/eldritch-cataclysm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75885,7 +75885,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-crawler.png",
+        "file": "/assets/library/creatures/eldritch-crawler.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75917,7 +75917,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-dreg.png",
+        "file": "/assets/library/creatures/eldritch-dreg.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75948,7 +75948,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-eddy.png",
+        "file": "/assets/library/creatures/eldritch-eddy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -75979,7 +75979,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-horror-hatchling.png",
+        "file": "/assets/library/creatures/eldritch-horror-hatchling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -76011,7 +76011,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-lich.png",
+        "file": "/assets/library/creatures/eldritch-lich.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -76071,7 +76071,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-trickster.png",
+        "file": "/assets/library/creatures/eldritch-trickster.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -76103,7 +76103,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/eldritch-troll.png",
+        "file": "/assets/library/creatures/eldritch-troll.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -76313,7 +76313,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/elemental-spirit.png",
+        "file": "/assets/library/creatures/elemental-spirit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -76987,7 +76987,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eliphas-adulare.png",
+        "file": "/assets/library/creatures/eliphas-adulare.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77018,7 +77018,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/elise.png",
+        "file": "/assets/library/creatures/elise.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77049,7 +77049,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elister.png",
+        "file": "/assets/library/creatures/elister.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77080,7 +77080,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elizar-dryflagon.png",
+        "file": "/assets/library/creatures/elizar-dryflagon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77143,7 +77143,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elliach.png",
+        "file": "/assets/library/creatures/elliach.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77206,7 +77206,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elora-quickwit.png",
+        "file": "/assets/library/creatures/elora-quickwit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77344,7 +77344,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/elzerina-cassalanter.png",
+        "file": "/assets/library/creatures/elzerina-cassalanter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77408,7 +77408,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ember-roc.png",
+        "file": "/assets/library/creatures/ember-roc.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77470,7 +77470,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/emberosa.png",
+        "file": "/assets/library/creatures/emberosa.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77501,7 +77501,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/embric.png",
+        "file": "/assets/library/creatures/embric.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77532,7 +77532,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/emerald-claw-commander.png",
+        "file": "/assets/library/creatures/emerald-claw-commander.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77563,7 +77563,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/emerald-claw-knight.png",
+        "file": "/assets/library/creatures/emerald-claw-knight.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77626,7 +77626,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/emerald-enclave-scout.png",
+        "file": "/assets/library/creatures/emerald-enclave-scout.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77689,7 +77689,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/emil-toranescu.png",
+        "file": "/assets/library/creatures/emil-toranescu.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77720,7 +77720,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/emmek-frewn.png",
+        "file": "/assets/library/creatures/emmek-frewn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77751,7 +77751,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/emo.png",
+        "file": "/assets/library/creatures/emo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -77813,7 +77813,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/empty-echo.png",
+        "file": "/assets/library/creatures/empty-echo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78297,7 +78297,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/empyrean-stag.png",
+        "file": "/assets/library/creatures/empyrean-stag.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78328,7 +78328,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/emrakul.png",
+        "file": "/assets/library/creatures/emrakul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78407,7 +78407,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/encephalon-cluster.png",
+        "file": "/assets/library/creatures/encephalon-cluster.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78439,7 +78439,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/encephalon-gemmule.png",
+        "file": "/assets/library/creatures/encephalon-gemmule.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78501,7 +78501,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/enchanter-archmage.png",
+        "file": "/assets/library/creatures/enchanter-archmage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78563,7 +78563,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/enchanting-infiltrator.png",
+        "file": "/assets/library/creatures/enchanting-infiltrator.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78626,7 +78626,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/ender-dragon.png",
+        "file": "/assets/library/creatures/ender-dragon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78687,7 +78687,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/enduk.png",
+        "file": "/assets/library/creatures/enduk.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78718,7 +78718,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/engineer.png",
+        "file": "/assets/library/creatures/engineer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78749,7 +78749,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/enhanced-medusa.png",
+        "file": "/assets/library/creatures/enhanced-medusa.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78780,7 +78780,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/enna-galakiir-levels-1-4.png",
+        "file": "/assets/library/creatures/enna-galakiir-levels-1-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78811,7 +78811,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/enna-galakiir-levels-5-8.png",
+        "file": "/assets/library/creatures/enna-galakiir-levels-5-8.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78842,7 +78842,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/enna-galakiir-levels-9-11.png",
+        "file": "/assets/library/creatures/enna-galakiir-levels-9-11.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78980,7 +78980,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/entropic-flame.png",
+        "file": "/assets/library/creatures/entropic-flame.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79012,7 +79012,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/entropic-watcher.png",
+        "file": "/assets/library/creatures/entropic-watcher.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79075,7 +79075,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eo-ashmajiir.png",
+        "file": "/assets/library/creatures/eo-ashmajiir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79107,7 +79107,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eoghan-ghostweaver.png",
+        "file": "/assets/library/creatures/eoghan-ghostweaver.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79186,7 +79186,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/eriflamme.png",
+        "file": "/assets/library/creatures/eriflamme.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79400,7 +79400,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/erky-timbers.png",
+        "file": "/assets/library/creatures/erky-timbers.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79515,7 +79515,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ervan-soulfallen.png",
+        "file": "/assets/library/creatures/ervan-soulfallen.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79546,7 +79546,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/escher.png",
+        "file": "/assets/library/creatures/escher.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79670,7 +79670,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/essence-of-storms.png",
+        "file": "/assets/library/creatures/essence-of-storms.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79779,7 +79779,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/estia.png",
+        "file": "/assets/library/creatures/estia.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79810,7 +79810,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/eternal.png",
+        "file": "/assets/library/creatures/eternal.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79855,7 +79855,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eternal-flame-guardian.png",
+        "file": "/assets/library/creatures/eternal-flame-guardian.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -79886,7 +79886,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/eternal-flame-priest.png",
+        "file": "/assets/library/creatures/eternal-flame-priest.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -80671,7 +80671,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/euryale.png",
+        "file": "/assets/library/creatures/euryale.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -80717,7 +80717,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/evil-mage.png",
+        "file": "/assets/library/creatures/evil-mage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -80823,7 +80823,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/evoker-archmage.png",
+        "file": "/assets/library/creatures/evoker-archmage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -80887,7 +80887,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/excess.png",
+        "file": "/assets/library/creatures/excess.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -80935,7 +80935,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/executioner.png",
+        "file": "/assets/library/creatures/executioner.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81000,7 +81000,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/exethanter.png",
+        "file": "/assets/library/creatures/exethanter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81032,7 +81032,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/exorcist.png",
+        "file": "/assets/library/creatures/exorcist.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81063,7 +81063,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/expeditious-messenger.png",
+        "file": "/assets/library/creatures/expeditious-messenger.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81139,7 +81139,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/expert.png",
+        "file": "/assets/library/creatures/expert.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81170,7 +81170,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/exul.png",
+        "file": "/assets/library/creatures/exul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81451,7 +81451,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ez-davenir.png",
+        "file": "/assets/library/creatures/ez-davenir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81483,7 +81483,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ezmerelda-davenir.png",
+        "file": "/assets/library/creatures/ezmerelda-davenir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81514,7 +81514,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/ezzat.png",
+        "file": "/assets/library/creatures/ezzat.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81545,7 +81545,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/fyorl.png",
+        "file": "/assets/library/creatures/fyorl.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81612,7 +81612,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/fachan.png",
+        "file": "/assets/library/creatures/fachan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81643,7 +81643,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/factol-skall.png",
+        "file": "/assets/library/creatures/factol-skall.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -81675,7 +81675,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/faerie-borrower.png",
+        "file": "/assets/library/creatures/faerie-borrower.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82130,7 +82130,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/faerie-host.png",
+        "file": "/assets/library/creatures/faerie-host.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82162,7 +82162,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/faerie-pathlighter.png",
+        "file": "/assets/library/creatures/faerie-pathlighter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82194,7 +82194,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/faerie-pest.png",
+        "file": "/assets/library/creatures/faerie-pest.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82225,7 +82225,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/faerl.png",
+        "file": "/assets/library/creatures/faerl.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82256,7 +82256,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/fala-lefaliir.png",
+        "file": "/assets/library/creatures/fala-lefaliir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82287,7 +82287,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/falcon-the-hunter.png",
+        "file": "/assets/library/creatures/falcon-the-hunter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82318,7 +82318,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/faldorn.png",
+        "file": "/assets/library/creatures/faldorn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82349,7 +82349,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/false-lich.png",
+        "file": "/assets/library/creatures/false-lich.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82381,7 +82381,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/far-dweller-abductor.png",
+        "file": "/assets/library/creatures/far-dweller-abductor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82413,7 +82413,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/far-dweller-mastermind.png",
+        "file": "/assets/library/creatures/far-dweller-mastermind.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82581,7 +82581,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/farastu-stalker.png",
+        "file": "/assets/library/creatures/farastu-stalker.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82612,7 +82612,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/farmer.png",
+        "file": "/assets/library/creatures/farmer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82756,7 +82756,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/farrow.png",
+        "file": "/assets/library/creatures/farrow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82833,7 +82833,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/fate-hag.png",
+        "file": "/assets/library/creatures/fate-hag.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82987,7 +82987,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/fazrian.png",
+        "file": "/assets/library/creatures/fazrian.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83111,7 +83111,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/feathergale-knight.png",
+        "file": "/assets/library/creatures/feathergale-knight.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83142,7 +83142,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/fel-ardra.png",
+        "file": "/assets/library/creatures/fel-ardra.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83173,7 +83173,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/fel-imp.png",
+        "file": "/assets/library/creatures/fel-imp.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83204,7 +83204,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/felrekt-lafeen.png",
+        "file": "/assets/library/creatures/felrekt-lafeen.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83235,7 +83235,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/felbarren-dwarf.png",
+        "file": "/assets/library/creatures/felbarren-dwarf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83266,7 +83266,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/creatures/felgolos.png",
+        "file": "/assets/library/creatures/felgolos.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83297,7 +83297,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/felguard.png",
+        "file": "/assets/library/creatures/felguard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83328,7 +83328,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/felhound.png",
+        "file": "/assets/library/creatures/felhound.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83405,7 +83405,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/felsworn-satyr.png",
+        "file": "/assets/library/creatures/felsworn-satyr.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -83679,7 +83679,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/fennor.png",
+        "file": "/assets/library/creatures/fennor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -84709,7 +84709,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/fiendish-host.png",
+        "file": "/assets/library/creatures/fiendish-host.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -84740,7 +84740,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/fiendish-icon.png",
+        "file": "/assets/library/creatures/fiendish-icon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -84771,7 +84771,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/fiendish-orc.png",
+        "file": "/assets/library/creatures/fiendish-orc.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -84817,7 +84817,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/fiendish-spirit.png",
+        "file": "/assets/library/creatures/fiendish-spirit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -84848,7 +84848,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/fierna.png",
+        "file": "/assets/library/creatures/fierna.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -84879,7 +84879,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/figaro.png",
+        "file": "/assets/library/creatures/figaro.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -85657,7 +85657,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/fire-giant-red-fist.png",
+        "file": "/assets/library/creatures/fire-giant-red-fist.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -85688,7 +85688,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/fire-giant-royal-headsman.png",
+        "file": "/assets/library/creatures/fire-giant-royal-headsman.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -85719,7 +85719,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/fire-giant-servant.png",
+        "file": "/assets/library/creatures/fire-giant-servant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -85883,7 +85883,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/fire-kraken.png",
+        "file": "/assets/library/creatures/fire-kraken.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -86357,7 +86357,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/first-year-student.png",
+        "file": "/assets/library/creatures/first-year-student.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -86388,7 +86388,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/fist-of-bane.png",
+        "file": "/assets/library/creatures/fist-of-bane.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -86419,7 +86419,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/five-armed-troll.png",
+        "file": "/assets/library/creatures/five-armed-troll.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -86450,7 +86450,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/flabbergast.png",
+        "file": "/assets/library/creatures/flabbergast.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -86558,7 +86558,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/flamekeeper.png",
+        "file": "/assets/library/creatures/flamekeeper.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -86685,7 +86685,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/flamewrath.png",
+        "file": "/assets/library/creatures/flamewrath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87093,7 +87093,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/flesh-meld.png",
+        "file": "/assets/library/creatures/flesh-meld.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87125,7 +87125,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/flesh-mournling.png",
+        "file": "/assets/library/creatures/flesh-mournling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87239,7 +87239,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/flight-alabaster-angel.png",
+        "file": "/assets/library/creatures/flight-alabaster-angel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87270,7 +87270,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/flight-goldnight-angel.png",
+        "file": "/assets/library/creatures/flight-goldnight-angel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87301,7 +87301,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/flight-of-moonsilver-angel.png",
+        "file": "/assets/library/creatures/flight-of-moonsilver-angel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87332,7 +87332,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/flimp-shagglecran.png",
+        "file": "/assets/library/creatures/flimp-shagglecran.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87464,7 +87464,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/flintmoth-swarm.png",
+        "file": "/assets/library/creatures/flintmoth-swarm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87610,7 +87610,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/flizzlebin.png",
+        "file": "/assets/library/creatures/flizzlebin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87669,7 +87669,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/floon-blagmaar.png",
+        "file": "/assets/library/creatures/floon-blagmaar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87933,7 +87933,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/flying-shield.png",
+        "file": "/assets/library/creatures/flying-shield.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88144,7 +88144,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/flying-staff.png",
+        "file": "/assets/library/creatures/flying-staff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88290,7 +88290,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/flying-wand.png",
+        "file": "/assets/library/creatures/flying-wand.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88321,7 +88321,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/flying-wonder.png",
+        "file": "/assets/library/creatures/flying-wonder.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88400,7 +88400,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/foghome.png",
+        "file": "/assets/library/creatures/foghome.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88740,7 +88740,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/force-of-blood.png",
+        "file": "/assets/library/creatures/force-of-blood.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88836,7 +88836,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/force-of-iron.png",
+        "file": "/assets/library/creatures/force-of-iron.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88899,7 +88899,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/forest-master.png",
+        "file": "/assets/library/creatures/forest-master.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88931,7 +88931,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/foresworn.png",
+        "file": "/assets/library/creatures/foresworn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88962,7 +88962,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/forge-fitzwilliam.png",
+        "file": "/assets/library/creatures/forge-fitzwilliam.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88994,7 +88994,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/forge-guardian.png",
+        "file": "/assets/library/creatures/forge-guardian.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89322,7 +89322,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/fossil-cryptic.png",
+        "file": "/assets/library/creatures/fossil-cryptic.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89353,7 +89353,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/four-armed-gargoyle.png",
+        "file": "/assets/library/creatures/four-armed-gargoyle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89384,7 +89384,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/four-armed-statue.png",
+        "file": "/assets/library/creatures/four-armed-statue.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89415,7 +89415,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/four-armed-troll.png",
+        "file": "/assets/library/creatures/four-armed-troll.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89447,7 +89447,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/fractal-lepidoptera.png",
+        "file": "/assets/library/creatures/fractal-lepidoptera.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89478,7 +89478,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/fractal-mascot.png",
+        "file": "/assets/library/creatures/fractal-mascot.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89510,7 +89510,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/fractine.png",
+        "file": "/assets/library/creatures/fractine.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89541,7 +89541,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/fragment-of-krokulmar.png",
+        "file": "/assets/library/creatures/fragment-of-krokulmar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89678,7 +89678,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/frelon.png",
+        "file": "/assets/library/creatures/frelon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89725,7 +89725,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/frenzied-dreg.png",
+        "file": "/assets/library/creatures/frenzied-dreg.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89756,7 +89756,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/frody-dartwild.png",
+        "file": "/assets/library/creatures/frody-dartwild.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89889,7 +89889,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/frond-bellewether.png",
+        "file": "/assets/library/creatures/frond-bellewether.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89952,7 +89952,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-druid.png",
+        "file": "/assets/library/creatures/frost-druid.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90224,7 +90224,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-giant-servant.png",
+        "file": "/assets/library/creatures/frost-giant-servant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90256,7 +90256,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-giant-skeleton.png",
+        "file": "/assets/library/creatures/frost-giant-skeleton.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90288,7 +90288,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-giant-storm-hurler.png",
+        "file": "/assets/library/creatures/frost-giant-storm-hurler.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90372,7 +90372,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-giant-zombie.png",
+        "file": "/assets/library/creatures/frost-giant-zombie.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90570,7 +90570,7 @@
     "groups": ["Magical Beast", "Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-worm.png",
+        "file": "/assets/library/creatures/frost-worm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90601,7 +90601,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-wyrm.png",
+        "file": "/assets/library/creatures/frost-wyrm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90745,7 +90745,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/frozen-golem.png",
+        "file": "/assets/library/creatures/frozen-golem.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90790,7 +90790,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/frulam-mondath.png",
+        "file": "/assets/library/creatures/frulam-mondath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90821,7 +90821,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/fume-drake.png",
+        "file": "/assets/library/creatures/fume-drake.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90852,7 +90852,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/fungal-servant.png",
+        "file": "/assets/library/creatures/fungal-servant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -90884,7 +90884,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/fungal-trolling.png",
+        "file": "/assets/library/creatures/fungal-trolling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91028,7 +91028,7 @@
     "groups": ["Ooze"],
     "art": [
       {
-        "file": "/assets/library/creatures/fungusfeaster.png",
+        "file": "/assets/library/creatures/fungusfeaster.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91143,7 +91143,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/furbolg-totemic.png",
+        "file": "/assets/library/creatures/furbolg-totemic.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91291,7 +91291,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/albino-death-weasel.png",
+        "file": "/assets/library/creatures/albino-death-weasel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91320,7 +91320,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alchemical-apprentice.png",
+        "file": "/assets/library/creatures/alchemical-apprentice.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91349,7 +91349,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alliumite.png",
+        "file": "/assets/library/creatures/alliumite.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91378,7 +91378,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alp.png",
+        "file": "/assets/library/creatures/alp.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91407,7 +91407,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/ammut.png",
+        "file": "/assets/library/creatures/ammut.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91436,7 +91436,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/arcamag.png",
+        "file": "/assets/library/creatures/arcamag.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91465,7 +91465,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/archaeopteryx.png",
+        "file": "/assets/library/creatures/archaeopteryx.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91494,7 +91494,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/bearmit-crab.png",
+        "file": "/assets/library/creatures/bearmit-crab.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91523,7 +91523,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/black-sun-orc.png",
+        "file": "/assets/library/creatures/black-sun-orc.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91552,7 +91552,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/boot-grabber.png",
+        "file": "/assets/library/creatures/boot-grabber.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91581,7 +91581,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/carbuncle.png",
+        "file": "/assets/library/creatures/carbuncle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91610,7 +91610,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cave-giant.png",
+        "file": "/assets/library/creatures/cave-giant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91639,7 +91639,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/child-of-yggdrasil.png",
+        "file": "/assets/library/creatures/child-of-yggdrasil.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91668,7 +91668,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/clacking-skeleton.png",
+        "file": "/assets/library/creatures/clacking-skeleton.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91697,7 +91697,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/clockwork-servant.png",
+        "file": "/assets/library/creatures/clockwork-servant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91726,7 +91726,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/corpse-thief.png",
+        "file": "/assets/library/creatures/corpse-thief.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91755,7 +91755,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dark-servant.png",
+        "file": "/assets/library/creatures/dark-servant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91784,7 +91784,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dhampir-commander.png",
+        "file": "/assets/library/creatures/dhampir-commander.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91813,7 +91813,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dream-squire.png",
+        "file": "/assets/library/creatures/dream-squire.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91842,7 +91842,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dvarapala.png",
+        "file": "/assets/library/creatures/dvarapala.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91871,7 +91871,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/flesh-reaver.png",
+        "file": "/assets/library/creatures/flesh-reaver.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91900,7 +91900,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/foxin.png",
+        "file": "/assets/library/creatures/foxin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91943,7 +91943,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/azza-gremlin.png",
+        "file": "/assets/library/creatures/azza-gremlin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91986,7 +91986,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/beggar-ghoul.png",
+        "file": "/assets/library/creatures/beggar-ghoul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92015,7 +92015,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cikavak.png",
+        "file": "/assets/library/creatures/cikavak.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92058,7 +92058,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/clockwork-beetle.png",
+        "file": "/assets/library/creatures/clockwork-beetle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92087,7 +92087,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/clockwork-weaving-spider.png",
+        "file": "/assets/library/creatures/clockwork-weaving-spider.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92116,7 +92116,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/aalpamac.png",
+        "file": "/assets/library/creatures/aalpamac.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92145,7 +92145,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/abbanith-giant.png",
+        "file": "/assets/library/creatures/abbanith-giant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92174,7 +92174,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/akaasit.png",
+        "file": "/assets/library/creatures/akaasit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92203,7 +92203,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/akhlut.png",
+        "file": "/assets/library/creatures/akhlut.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92232,7 +92232,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alchemical-skunk.png",
+        "file": "/assets/library/creatures/alchemical-skunk.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92261,7 +92261,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/angel-of-judgment.png",
+        "file": "/assets/library/creatures/angel-of-judgment.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92290,7 +92290,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/angelic-enforcer.png",
+        "file": "/assets/library/creatures/angelic-enforcer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92319,7 +92319,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/aviere.png",
+        "file": "/assets/library/creatures/aviere.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92348,7 +92348,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/avulzor.png",
+        "file": "/assets/library/creatures/avulzor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92377,7 +92377,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/barometz.png",
+        "file": "/assets/library/creatures/barometz.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92406,7 +92406,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/bleakheart.png",
+        "file": "/assets/library/creatures/bleakheart.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92435,7 +92435,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/blood-imp.png",
+        "file": "/assets/library/creatures/blood-imp.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92464,7 +92464,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cave-goat.png",
+        "file": "/assets/library/creatures/cave-goat.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92493,7 +92493,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cavefish-zombie.png",
+        "file": "/assets/library/creatures/cavefish-zombie.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92522,7 +92522,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/chatterlome.png",
+        "file": "/assets/library/creatures/chatterlome.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92551,7 +92551,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/clockwork-tiger.png",
+        "file": "/assets/library/creatures/clockwork-tiger.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92580,7 +92580,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/compsognathus.png",
+        "file": "/assets/library/creatures/compsognathus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92609,7 +92609,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/crimson-shambler.png",
+        "file": "/assets/library/creatures/crimson-shambler.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92638,7 +92638,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/culicoid.png",
+        "file": "/assets/library/creatures/culicoid.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92667,7 +92667,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/derro-explorer.png",
+        "file": "/assets/library/creatures/derro-explorer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92696,7 +92696,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/derro-guard.png",
+        "file": "/assets/library/creatures/derro-guard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92725,7 +92725,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/destroyer.png",
+        "file": "/assets/library/creatures/destroyer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92754,7 +92754,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/edjet-initiate.png",
+        "file": "/assets/library/creatures/edjet-initiate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92783,7 +92783,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/far-dorocha.png",
+        "file": "/assets/library/creatures/far-dorocha.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92812,7 +92812,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/fennec-fox.png",
+        "file": "/assets/library/creatures/fennec-fox.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92841,7 +92841,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/flithidir.png",
+        "file": "/assets/library/creatures/flithidir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92870,7 +92870,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/frost-mole.png",
+        "file": "/assets/library/creatures/frost-mole.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92899,7 +92899,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alabroza.png",
+        "file": "/assets/library/creatures/alabroza.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92928,7 +92928,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alliumite-husker.png",
+        "file": "/assets/library/creatures/alliumite-husker.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92957,7 +92957,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alpine-creeper.png",
+        "file": "/assets/library/creatures/alpine-creeper.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92986,7 +92986,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/angel-haladron.png",
+        "file": "/assets/library/creatures/angel-haladron.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93015,7 +93015,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/animated-instrument.png",
+        "file": "/assets/library/creatures/animated-instrument.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93044,7 +93044,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/animated-instrument-quartet.png",
+        "file": "/assets/library/creatures/animated-instrument-quartet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93073,7 +93073,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/archon-word.png",
+        "file": "/assets/library/creatures/archon-word.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93102,7 +93102,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/asp-vine.png",
+        "file": "/assets/library/creatures/asp-vine.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93131,7 +93131,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/beetle-clacker-soldier.png",
+        "file": "/assets/library/creatures/beetle-clacker-soldier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93160,7 +93160,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/black-patch.png",
+        "file": "/assets/library/creatures/black-patch.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93189,7 +93189,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/blestsessebe.png",
+        "file": "/assets/library/creatures/blestsessebe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93218,7 +93218,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/catterball.png",
+        "file": "/assets/library/creatures/catterball.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93247,7 +93247,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cloudhoof-assassin.png",
+        "file": "/assets/library/creatures/cloudhoof-assassin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93276,7 +93276,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/coastline-reaper.png",
+        "file": "/assets/library/creatures/coastline-reaper.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93305,7 +93305,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/copperkill-slime.png",
+        "file": "/assets/library/creatures/copperkill-slime.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93334,7 +93334,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/crab-duffel.png",
+        "file": "/assets/library/creatures/crab-duffel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93363,7 +93363,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cueyatl-warchief.png",
+        "file": "/assets/library/creatures/cueyatl-warchief.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93392,7 +93392,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cyonaxin.png",
+        "file": "/assets/library/creatures/cyonaxin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93421,7 +93421,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/daeodon.png",
+        "file": "/assets/library/creatures/daeodon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93450,7 +93450,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/demon-inciter.png",
+        "file": "/assets/library/creatures/demon-inciter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93479,7 +93479,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/desert-slime.png",
+        "file": "/assets/library/creatures/desert-slime.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93508,7 +93508,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dinosaur-therizinosaurus.png",
+        "file": "/assets/library/creatures/dinosaur-therizinosaurus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93537,7 +93537,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/diving-gel.png",
+        "file": "/assets/library/creatures/diving-gel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93566,7 +93566,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dokkaebi.png",
+        "file": "/assets/library/creatures/dokkaebi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93595,7 +93595,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/doppelixir.png",
+        "file": "/assets/library/creatures/doppelixir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93624,7 +93624,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/drake-bakery.png",
+        "file": "/assets/library/creatures/drake-bakery.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93653,7 +93653,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/drake-reef.png",
+        "file": "/assets/library/creatures/drake-reef.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93682,7 +93682,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dubius.png",
+        "file": "/assets/library/creatures/dubius.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93711,7 +93711,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/ettin-kobold.png",
+        "file": "/assets/library/creatures/ettin-kobold.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93740,7 +93740,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/amphiptere.png",
+        "file": "/assets/library/creatures/amphiptere.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93769,7 +93769,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/angatra.png",
+        "file": "/assets/library/creatures/angatra.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93798,7 +93798,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/arboreal-grappler.png",
+        "file": "/assets/library/creatures/arboreal-grappler.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93827,7 +93827,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/aridni.png",
+        "file": "/assets/library/creatures/aridni.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93856,7 +93856,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/bandit-lord.png",
+        "file": "/assets/library/creatures/bandit-lord.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93885,7 +93885,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/bereginyas.png",
+        "file": "/assets/library/creatures/bereginyas.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93914,7 +93914,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/bone-crab.png",
+        "file": "/assets/library/creatures/bone-crab.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93943,7 +93943,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/broodiken.png",
+        "file": "/assets/library/creatures/broodiken.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -93972,7 +93972,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/buraq.png",
+        "file": "/assets/library/creatures/buraq.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94001,7 +94001,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/burrowling.png",
+        "file": "/assets/library/creatures/burrowling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94030,7 +94030,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cavelight-moss.png",
+        "file": "/assets/library/creatures/cavelight-moss.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94059,7 +94059,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/clockwork-beetle-swarm.png",
+        "file": "/assets/library/creatures/clockwork-beetle-swarm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94088,7 +94088,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dau.png",
+        "file": "/assets/library/creatures/dau.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94117,7 +94117,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/derro-fetal-savant.png",
+        "file": "/assets/library/creatures/derro-fetal-savant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94146,7 +94146,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/desert-giant.png",
+        "file": "/assets/library/creatures/desert-giant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94175,7 +94175,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dipsa.png",
+        "file": "/assets/library/creatures/dipsa.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94204,7 +94204,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dissimortuum.png",
+        "file": "/assets/library/creatures/dissimortuum.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94233,7 +94233,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dogmole.png",
+        "file": "/assets/library/creatures/dogmole.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94262,7 +94262,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/domovoi.png",
+        "file": "/assets/library/creatures/domovoi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94291,7 +94291,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dorreq.png",
+        "file": "/assets/library/creatures/dorreq.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94320,7 +94320,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/dust-goblin.png",
+        "file": "/assets/library/creatures/dust-goblin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94349,7 +94349,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/eel-hound.png",
+        "file": "/assets/library/creatures/eel-hound.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94378,7 +94378,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/elemental-locus.png",
+        "file": "/assets/library/creatures/elemental-locus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94407,7 +94407,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/eonic-drifter.png",
+        "file": "/assets/library/creatures/eonic-drifter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94436,7 +94436,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/fate-eater.png",
+        "file": "/assets/library/creatures/fate-eater.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94465,7 +94465,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/fraughashar.png",
+        "file": "/assets/library/creatures/fraughashar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94494,7 +94494,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/aatxe.png",
+        "file": "/assets/library/creatures/aatxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94523,7 +94523,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/agnibarra.png",
+        "file": "/assets/library/creatures/agnibarra.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94552,7 +94552,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/alchemist-archer.png",
+        "file": "/assets/library/creatures/alchemist-archer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94581,7 +94581,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/anophiloi.png",
+        "file": "/assets/library/creatures/anophiloi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94610,7 +94610,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/arborcyte.png",
+        "file": "/assets/library/creatures/arborcyte.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94639,7 +94639,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cats-of-ulthar.png",
+        "file": "/assets/library/creatures/cats-of-ulthar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94668,7 +94668,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cipactli.png",
+        "file": "/assets/library/creatures/cipactli.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94697,7 +94697,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/cueyatl.png",
+        "file": "/assets/library/creatures/cueyatl.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94726,7 +94726,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/devil-bough.png",
+        "file": "/assets/library/creatures/devil-bough.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -94778,7 +94778,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/elder-ghost-boar.png",
+        "file": "/assets/library/creatures/elder-ghost-boar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
