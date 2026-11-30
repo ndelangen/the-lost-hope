@@ -154608,7 +154608,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Athach"]
+    "groups": ["Athach"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tov-flintarm.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
