@@ -8474,6 +8474,25 @@ export default createPublicationMonsters({
         skills: { perception: 'expert' },
         senses: { darkvision: 120 },
         conditionImmunities: [rules.prone],
+        options: [
+          {
+            key: 'variant-abilities',
+            name: 'Variant Abilities',
+            abilities: [
+              {
+                key: 'variant-abilities',
+                name: 'Variant Abilities',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  "When a beholder's dream-imagination runs wild, the result can be an offspring that has an unusual or unique set of abilities. Rather than the standard powers of a beholder's central eye and eyestalks, the creature has one or more variant abilities—guaranteed to surprise any enemies who thought they knew what they were getting themselves into. This section provides several alternative spell effects for a beholder's eye. Each of these effects is designed to be of the same power level as the one it replaces, enabling you to create a custom beholder without altering the monster's challenge rating. As another option, you can switch any of the damaging eye rays in the Monster Manual to an effect with a different damage type, such as replacing the enervation ray with a combustion ray that deals fire damage instead of necrotic damage. Unless otherwise indicated, an alternative ability has the same range as the eye ray it is replacing, and it affects only one creature per use (even if the ability is based on a spell that normally affects an area or multiple targets). The saving throw for an alternative ability uses the same DC and the same ability score as the spell the eye ray is based on. Antimagic Cone: mirage arcane, power word stun (affecting the weakest non-",
+                  rules.stunned,
+                  " target in the cone each round) Charm Ray: banishment (1 minute), confusion (1 minute) Death Ray: circle of death (10-foot-radius sphere; 4d6 necrotic damage to all creatures in the area), feeblemind Disintegration Ray: chain lightning (primary target takes 6d8 lightning damage; two secondary targets within 30 feet of the primary target take 3d8 lightning damage each), eyebite (sickened effect; 1 minute) Enervation Ray: create undead (usable regardless of the time of day), polymorph (1 minute) Fear Ray: gaseous form (self or willing creature only), moonbeam Paralyzing Ray: modify memory, silence (1 minute) Petrification Ray: Otto's irresistible dance (1 minute), wall of ice (1 minute; one 10-foot-square panel) Sleep Ray: blindness/deafness, misty step (self or willing creature only) Slowing Ray: bestow curse (1 minute), sleet storm (one 10-foot-cube) Telekinesis Ray: geas (1 hour), wall of force (1 minute; one 10-foot-square panel)",
+                ],
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'antimagic-cone',
@@ -32709,6 +32728,64 @@ export default createPublicationMonsters({
         speed: { walk: 20 },
         scores: { str: 10, dex: 10, con: 12, int: 10, wis: 13, cha: 7 },
         senses: { darkvision: 120 },
+        options: [
+          {
+            key: 'additional-spore-effects',
+            name: 'Additional Spore Effects',
+            abilities: [
+              {
+                key: 'caustic-spores',
+                name: 'Caustic Spores',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                intent: 'damage',
+                save: {
+                  ability: 'dex',
+                  dc: 'con',
+                  target: { area: { shape: rules.cone, size: 30 } },
+                  onFail: {
+                    damage: [{ dice: '1d6', type: rules.acid }],
+                  },
+                },
+                text: [
+                  "The myconid releases spores in a 30-foot cone. at the start of each of the myconid's turns. A creature can repeat the saving throw at the end of its turn, ending the effect on itself on a success. The save DC is 8 + the myconid's Constitution modifier + the myconid's proficiency bonus.",
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+              {
+                key: 'infestation-spores',
+                name: 'Infestation Spores',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The myconid releases spores that burst out in a cloud that fills a 10-foot-radius sphere centered on it, and the cloud lingers for 1 minute. Any flesh-and-blood creature in the cloud when it appears, or that enters it later, must make a ',
+                  { dc: 'con' },
+                  " Constitution saving throw. The save DC is 8 + the myconid's Constitution modifier + the myconid's proficiency bonus. On a successful save, the creature can't be infected by these spores for 24 hours. On a failed save, the creature is infected with a disease called the spores of Zuggtmoy and also gains a random form of indefinite madness (determined by rolling on the Madness of Zuggtmoy table) that lasts until the creature is cured of the disease or dies. While infected in this way, the creature can't be reinfected, and it must repeat the saving throw at the end of every 24 hours, ending the infection on a success. On a failure, the infected creature's body is slowly taken over by fungal growth, and after three such failed saves, the creature dies and is reanimated as a spore servant if it's a humanoid or a Large or smaller beast.",
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+              {
+                key: 'euphoria-spores',
+                name: 'Euphoria Spores',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The myconid releases a cloud of spores in a 20-foot-radius sphere centered on itself. Other creatures in that area must each succeed on a ',
+                  { dc: 'con' },
+                  ' Constitution saving throw or become ',
+                  rules.poisoned,
+                  " for 1 minute. The save DC is 8 + the myconid's Constitution modifier + the myconid's proficiency bonus. A creature can repeat the saving throw at the end of each of its turns, ending the effect early on itself on a success. When the effect ends on it, the creature gains one level of ",
+                  rules.exhaustion,
+                  '.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'distress-spores',
@@ -32810,6 +32887,64 @@ export default createPublicationMonsters({
         speed: { walk: 30 },
         scores: { str: 12, dex: 10, con: 14, int: 13, wis: 15, cha: 10 },
         senses: { darkvision: 120 },
+        options: [
+          {
+            key: 'additional-spore-effects',
+            name: 'Additional Spore Effects',
+            abilities: [
+              {
+                key: 'caustic-spores',
+                name: 'Caustic Spores',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                intent: 'damage',
+                save: {
+                  ability: 'dex',
+                  dc: 'con',
+                  target: { area: { shape: rules.cone, size: 30 } },
+                  onFail: {
+                    damage: [{ dice: '1d6', type: rules.acid }],
+                  },
+                },
+                text: [
+                  "The myconid releases spores in a 30-foot cone. at the start of each of the myconid's turns. A creature can repeat the saving throw at the end of its turn, ending the effect on itself on a success. The save DC is 8 + the myconid's Constitution modifier + the myconid's proficiency bonus.",
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+              {
+                key: 'infestation-spores',
+                name: 'Infestation Spores',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The myconid releases spores that burst out in a cloud that fills a 10-foot-radius sphere centered on it, and the cloud lingers for 1 minute. Any flesh-and-blood creature in the cloud when it appears, or that enters it later, must make a ',
+                  { dc: 'con' },
+                  " Constitution saving throw. The save DC is 8 + the myconid's Constitution modifier + the myconid's proficiency bonus. On a successful save, the creature can't be infected by these spores for 24 hours. On a failed save, the creature is infected with a disease called the spores of Zuggtmoy and also gains a random form of indefinite madness (determined by rolling on the Madness of Zuggtmoy table) that lasts until the creature is cured of the disease or dies. While infected in this way, the creature can't be reinfected, and it must repeat the saving throw at the end of every 24 hours, ending the infection on a success. On a failure, the infected creature's body is slowly taken over by fungal growth, and after three such failed saves, the creature dies and is reanimated as a spore servant if it's a humanoid or a Large or smaller beast.",
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+              {
+                key: 'euphoria-spores',
+                name: 'Euphoria Spores',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'The myconid releases a cloud of spores in a 20-foot-radius sphere centered on itself. Other creatures in that area must each succeed on a ',
+                  { dc: 'con' },
+                  ' Constitution saving throw or become ',
+                  rules.poisoned,
+                  " for 1 minute. The save DC is 8 + the myconid's Constitution modifier + the myconid's proficiency bonus. A creature can repeat the saving throw at the end of each of its turns, ending the effect early on itself on a success. When the effect ends on it, the creature gains one level of ",
+                  rules.exhaustion,
+                  '.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'distress-spores',

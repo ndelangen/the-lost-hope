@@ -79,12 +79,20 @@ def main():
         if not vm:
           report.append(f"{p['label']} | {rec['name']} · {p['variantName']}: link names no variant"); continue
         base = index.get((vm.group(1).lower(), src.lower()))
+        # The variant can live in another book's printing of the base (Out of the Abyss's
+        # myconids take the Monster Manual's spore effects): any base whose variants name it.
+        if not base:
+          base = next((m for (n, _), m in index.items() if n == vm.group(1).lower() and any(
+            (x.get('_version') or {}).get('name', '').lower() == name.lower() or vm.group(2).split(';')[-1].strip().lower() in b5.text(x.get('name', ''), False).lower()
+            for x in m.get('variant') or [])), None)
         if not base:
           report.append(f"{p['label']} | {rec['name']} · {p['variantName']}: base not in the data"); continue
         base, probs = b5.resolve(base, index, tps)
         v = next((x for x in base.get('variant') or [] if (x.get('_version') or {}).get('name', '').lower() == name.lower()), None)
         # A sidebar variant has no version name: match it by the word in the link ("green hag (coven)").
         v = v or next((x for x in base.get('variant') or [] if not x.get('_version') and vm.group(2).lower().rstrip('s') in b5.text(x.get('name', ''), False).lower()), None)
+        # "Coven; Death" is the Death Coven sidebar.
+        v = v or next((x for x in base.get('variant') or [] if not x.get('_version') and vm.group(2).split(';')[-1].strip().lower() in b5.text(x.get('name', ''), False).lower()), None)
         abl = variant_abilities(v) if v else None
         # A table of boons (the priest of Osybus): the row named like the variant is its trait.
         if not abl:
@@ -101,7 +109,9 @@ def main():
         abilities, issues = convert(base, abl, p['label'])
         if issues:
           report.append(f"{p['label']} | {rec['name']} · {p['variantName']}: {'; '.join(issues)}"); continue
-        opt = re.sub(r'(?i) variant$', '', p['variantName'].split(';')[-1].strip())
+        parts = [x.strip() for x in p['variantName'].split(';')]
+        # "Coven; Death" is the Death Coven.
+        opt = re.sub(r'(?i) variant$', '', f'{parts[-1]} {parts[0]}' if len(parts) > 1 else parts[0])
         plans.append((tk['publication']['key'], tk['monster']['key'], opt, abilities, p['id']))
   done = set()
   for pk, key, opt, abilities, pid in plans:

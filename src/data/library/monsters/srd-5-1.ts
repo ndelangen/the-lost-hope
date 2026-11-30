@@ -8390,6 +8390,28 @@ export default createPublicationMonsters({
         saves: { con: 'proficient', wis: 'proficient', cha: 'proficient' },
         skills: { athletics: 'proficient', perception: 'proficient' },
         damageImmunities: [rules.cold],
+        options: [
+          {
+            key: 'optional-actions',
+            name: 'Optional Actions',
+            abilities: [
+              {
+                key: 'weighted-net',
+                name: 'Weighted Net',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'Ranged Weapon Attack: ',
+                  { toHit: 'str', printed: 5 },
+                  ' to hit',
+                  ', ranged 20/60 ft., one Small, Medium, or Large creature. Hit: The target is ',
+                  rules.restrained,
+                  ' until it escapes the net. Any creature can use its action to make a DC 17 Strength check to free itself or another creature in the net, ending the effect on a success. Dealing 15 slashing damage to the net (AC 12) destroys the net and frees the target.',
+                ],
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'multiattack',
