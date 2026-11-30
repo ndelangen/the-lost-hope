@@ -132174,84 +132174,17 @@
     "printings": [
       {
         "id": "printing-389bb30cc97dff1db7453425",
-        "label": "Flood-route surveyor, Ranger 2, Grove",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Classed NPC using the player species profile. Challenge rating depends on the encounter.",
-              "Speed · 35 ft. walk",
-              "Initiative · 3",
-              "STR · 12",
-              "DEX · 16",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 14",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bracken_mossbell"
           },
-          {
-            "title": "Species",
-            "lines": ["Cervan"]
-          },
-          {
-            "title": "Hook",
-            "lines": ["Bracken needs someone to hold the survey line while she jumps the washout."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Flood-route surveyor"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Flag a dry crossing before the supply cart reaches the flooded ford."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Animal Handling +4",
-              "Athletics +3",
-              "Nature +2",
-              "Perception +4",
-              "Stealth +5",
-              "Survival +4"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Normal vision"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk, Cervan (spoken)"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Studded leather; passive Perception 14. Proficiency +2. Strength save +3, Dexterity save +5. Archery fighting style.",
-              "Grove Cervan. Long jump 30 ft. and high jump 15 ft. with or without a running start, spending movement normally. Opportunity attacks against Bracken have disadvantage.",
-              "Surge of Vigor once per long rest. An attack dealing more than half current HP immediately triggers healing of 1d12+2, including a hit that drops Bracken to 0 HP.",
-              "Favored Enemy beasts and Natural Explorer forest. Speaks Birdfolk and spoken Cervan."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Longbow +7 to hit, range 150/600 ft., 1d8+3 piercing. Shortsword +5 to hit, reach 5 ft., 1d6+3 piercing.",
-              "Spellcasting. Two 1st-level slots per long rest. Cure wounds restores 1d8+2 HP to a touched creature. Hunter’s mark requires concentration and adds 1d6 damage to weapon hits against the marked target."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Bracken leaps across a gap to secure the line. She leaves melee through the clearest route and uses her bow from across the washout."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -133583,88 +133516,17 @@
     "printings": [
       {
         "id": "printing-b0541c2a154466477ccb49ff",
-        "label": "Quickstep dueling courier, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 50 ft.",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 17",
-              "CON · 14",
-              "INT · 12",
-              "WIS · 10",
-              "CHA · 14"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "copperflash"
           },
-          {
-            "title": "Species",
-            "lines": ["Quickstep"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "He asks the party to walk the letter through the main door while he draws attention into the courtyard."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Court courier and duelist"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Deliver a sealed reply before the sender has to call off a duel."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Investigation +3",
-              "Perception +2",
-              "Persuasion +6",
-              "Sleight of Hand +5",
-              "Stealth +7"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Elvish, Umbral"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Dexterity save +5 and Intelligence save +3. Leather armor 11 + Dexterity.",
-              "Fey Ancestry. Advantage on saves against charm. Magic cannot put Copperflash to sleep.",
-              "Startling Speed, two rounds per day. After moving at least 10 ft. on his turn, attacks against him have disadvantage until the start of his next turn. Incapacitation or restraint prevents its use.",
-              "Sneak Attack once per turn adds 1d6 damage to a hit with a finesse or ranged weapon if he has advantage, or an active ally is within 5 ft. of the target and he has no disadvantage.",
-              "Expertise in Persuasion and Stealth."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier. Melee weapon attack +5, reach 5 ft. Hit 1d8 + 3 piercing.",
-              "Dagger. Melee or ranged weapon attack +5, reach 5 ft. or range 20/60 ft. Hit 1d4 + 3 piercing.",
-              "Cunning Action. Bonus action to Dash, Disengage or Hide."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Copperflash spends his speed protection crossing open floor. If someone closes in, he Disengages before running toward the next exit."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -135012,76 +134874,73 @@
     "printings": [
       {
         "id": "printing-99ef5974725577223316f3d3",
-        "label": "Huden Gallus orchard keeper, Druid 1",
+        "label": "The Lost Hope DM Library",
         "gm": [
           {
             "title": "Statistics",
             "lines": [
               "Armor class · 13",
               "Hit points · 10",
-              "Hit dice · 1d8+2",
-              "Challenge · Provisional CR 1/4.",
+              "Hit dice · 1d8 + 2",
+              "Challenge · none",
+              "Proficiency bonus · +2",
               "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 10",
-              "DEX · 14",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 16",
-              "CHA · 10"
+              "Initiative · +2",
+              "Str · 10",
+              "Dex · 14",
+              "Con · 14",
+              "Int · 10",
+              "Wis · 16",
+              "Cha · 10"
             ]
           },
           {
-            "title": "Species",
-            "lines": ["Gallus"]
+            "title": "Classification",
+            "lines": ["Medium humanoid (gallus), neutral good"]
           },
           {
-            "title": "Hook",
-            "lines": ["Edda asks the bent roots what crossed the path that morning."]
+            "title": "Saving throws",
+            "lines": ["Int +2", "Wis +5"]
           },
           {
-            "title": "Role",
-            "lines": ["Huden Gallus orchard keeper"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Find what damaged the orchard path."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Medicine +5", "Nature +2", "Perception +5", "Carpenter’s tools"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 15."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk. Understands spoken Auran."]
+            "title": "Other statistics",
+            "lines": [
+              "Skills Medicine +5, Nature +2, Perception +5, Carpenter's tools. Senses passive Perception 15. Languages Birdfolk, understands spoken Auran."
+            ]
           },
           {
             "title": "Traits",
             "lines": [
-              "Neutral good. Leather armor. Proficiency bonus +2. Saving throws Int +2 and Wis +5.",
-              "Seedspeech exchanges simple ideas with living plants through speech and touch. Communal gives History +4 for local community and cultural history.",
-              "Spellcasting uses Wisdom. Spell save DC 13 and spell attack +5. Cantrips guidance and shillelagh. Two 1st-level slots, with animal friendship, entangle, goodberry, and healing word prepared.",
-              "Glide. React while falling to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., glide in one direction up to movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. You can drop held gear as part of the reaction.",
-              "Wing Flap. As a bonus action, rise up to half your movement speed. You can combine this with a jump, and use it only outside a glide."
+              "Seedspeech. Edda exchanges simple ideas with living plants through speech and touch.\nCommunal. Edda has History +4 for local community and cultural history."
             ]
           },
           {
             "title": "Actions",
             "lines": [
-              "Quarterstaff +2 to hit, 5-ft. reach, 1d6 bludgeoning one-handed or 1d8 two-handed.",
-              "Shillelagh (bonus action). For 1 minute, the staff is magical and attacks at +5 for 1d8+3 bludgeoning.",
-              "Entangle. Creatures in the 20-ft. square make a DC 13 Strength save or become restrained. A restrained creature can spend an action to try a DC 13 Strength check. Concentration up to 1 minute.",
-              "Healing word (bonus action). A creature within 60 ft. regains 1d4+3 HP."
+              "Quarterstaff. Melee Attack Roll: +2, reach 5 ft. Hit: 3 (1d6) bludgeoning damage, or 4 (1d8) bludgeoning damage if used with two hands.\nSpellcasting. Edda casts spells using Wisdom (spell save DC 13, +5 to hit with spell attacks). Cantrips (at will): guidance, shillelagh. Slots: 1st level (2 slots): animal friendship, entangle, goodberry, healing word.\nEntangle. Each creature in a 20-foot square must make a DC 13 Strength saving throw, becoming restrained on a failed save. A restrained creature can use an action to make a DC 13 Strength check to end the restraint. Concentration, up to 1 minute."
             ]
           },
           {
-            "title": "Tactics",
+            "title": "Bonus actions",
             "lines": [
-              "Edda asks the roots what was dragged across the orchard path. If a pursuer arrives, she uses entangle to cover the party’s retreat."
+              "Shillelagh. For 1 minute, Edda's staff is magical. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) bludgeoning damage.\nHealing Word. A creature within 60 ft. regains 5 (1d4 + 3) hit points.\nWing Flap. As a bonus action, Edda rises up to half her movement speed. This can be combined with a jump and can be used only outside a glide."
+            ]
+          },
+          {
+            "title": "Reactions",
+            "lines": [
+              "Glide. When falling, Edda can use a reaction to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., Edda can glide in one direction up to her movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. Edda can drop held gear as part of the reaction."
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "Class: Huden Gallus orchard keeper, Druid 1",
+              "Species: Gallus",
+              "Role: Huden Gallus orchard keeper",
+              "Motive: Find what damaged the orchard path.",
+              "Hook: Edda asks the bent roots what crossed the path that morning.",
+              "Tactics: Edda asks the roots what was dragged across the orchard path. If a pursuer arrives, she uses entangle to cover the party's retreat."
             ]
           }
         ],
@@ -135131,81 +134990,17 @@
     "printings": [
       {
         "id": "printing-f947c4b0559dc7393f552656",
-        "label": "Disembodied missing-person investigator, Divination Wizard 3",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 20",
-              "Hit dice · 3d6+6",
-              "Challenge · Wizard 3. Proficiency bonus +2. Control and planar escape.",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 8",
-              "DEX · 15",
-              "CON · 14",
-              "INT · 17",
-              "WIS · 12",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "elian_voss"
           },
-          {
-            "title": "Species",
-            "lines": ["Disembodied"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Elian asks the party to stand by his departure point while he checks whether the wayhouse has an Ethereal reflection."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Investigates witnesses who vanish between planes."]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Identify what is unsettling the boundary beneath an abandoned wayhouse."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +5", "History +5", "Insight +3", "Investigation +5", "Perception +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dwarvish, Elvish, and Sylvan."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Intelligence save +5 and Wisdom save +3. AC 15 with mage armor active. Shield can add +5 AC as a reaction after a hit or when targeted by magic missile.",
-              "Portent. After a long rest, roll two d20s and record them. Before a visible creature or Elian makes an attack roll, save, or ability check, replace the roll with one recording. Each can be used once and only one can be used per turn.",
-              "Fade Away, once per long rest. Use an action to enter the Ethereal Plane for up to 1 minute, cut off from interactions with the Material Plane. Return as a bonus action or when it ends, at the closest free space to the departure point.",
-              "Planar Outcast. Self-only feather fall and blur each once per day through the species. Blur requires concentration for up to 1 minute.",
-              "Arcane Recovery. Once per day after a short rest, recover expended wizard spell slots totaling up to two levels."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger. +4 to hit, reach 5 ft. or range 20/60 ft., 1d4+2 piercing.",
-              "Fire bolt. +5 ranged spell attack, range 120 ft., 1d10 fire. Other cantrips are mage hand and prestidigitation.",
-              "Wizard spells, DC 13 and +5 spell attack. Four 1st-level slots and two 2nd-level slots. Prepared 1st level spells are mage armor, magic missile, and shield. Prepared 2nd level spells are detect thoughts, invisibility, and misty step."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Elian prefers to preserve a witness and escape with a statement. He uses invisibility to withdraw, or Fade Away to wait out danger near his departure point."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -135855,81 +135650,17 @@
     "printings": [
       {
         "id": "printing-d8b4381e264d83139f561104",
-        "label": "Shadowborn Bearfolk waystone warden, Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 16",
-              "DEX · 14",
-              "CON · 15",
-              "INT · 10",
-              "WIS · 12",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "halla_duskbark"
           },
-          {
-            "title": "Species",
-            "lines": ["Bearfolk"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "She offers to inspect a loose waystone if somebody keeps the travelers within reach of her shield."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Waystone warden"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep a party of lost travelers together through a moonless passage."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Insight +3", "Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Umbral"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +5 and Constitution save +4. AC 17 from 13 + Dexterity + shield.",
-              "Powerful Build. Halla counts as Large when determining carrying, pushing, dragging, and lifting capacity.",
-              "Cloak of Night. In dim light or darkness, Halla has advantage on Stealth checks and can Hide as a bonus action when able to hide.",
-              "Protection fighting style. With shield in hand, use a reaction to impose disadvantage on an attack from someone Halla can see against another target within 5 ft. of her.",
-              "Action Surge once per short or long rest gives one extra action on her turn."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Handaxe. Melee or ranged weapon attack +5, reach 5 ft. or range 20/60 ft. Hit 1d6 + 3 slashing.",
-              "Bite. Melee unarmed attack +5, reach 5 ft. Hit 1d6 + 3 piercing.",
-              "Second Wind. Bonus action, recover 1d10 + 2 HP once per short or long rest."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Halla positions her shield beside the first traveler to reach the stones. She uses the dark verge for cover when the waystone needs to be inspected."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -135944,79 +135675,17 @@
     "printings": [
       {
         "id": "printing-edec52f4fa2aed6fe29ce08f",
-        "label": "Bridge barricade guard, Fighter 2, Pronghorn",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 22",
-              "Hit dice · 2d10+6",
-              "Challenge · Classed NPC using the player species profile. Challenge rating depends on the encounter.",
-              "Speed · 30 ft. walk",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 16",
-              "INT · 10",
-              "WIS · 10",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hollis_shadebuck"
           },
-          {
-            "title": "Species",
-            "lines": ["Cervan"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Hollis asks the party to move away from the bridge mouth, leaving him room to drive a hostile creature back."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Bridge barricade guard"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep the washed-out bridge clear until rope crews can reach the far side."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +2", "Perception +2", "Survival +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Normal vision"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk, Cervan (spoken)"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Scale mail, shield, Defense fighting style. Proficiency +2. Strength and Constitution saves +5. Disadvantage on Stealth.",
-              "Pronghorn Cervan. Carry up to 480 lb. Push, drag, or lift up to 960 lb.",
-              "Surge of Vigor once per long rest. An attack dealing more than half current HP immediately triggers healing of 1d12+3, including a hit that drops Hollis to 0 HP."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Longsword +5 to hit, reach 5 ft., 1d8+3 slashing with shield equipped. Antlers +5 to hit, reach 5 ft., 1d6+3 piercing.",
-              "Charge. After moving at least 20 ft. in a straight line toward the opponent, spend a bonus action for an extra 1d6 piercing on the gore. Large or smaller targets must make a DC 13 Strength save or be pushed 10 ft. away into a space Hollis chooses.",
-              "Action Surge grants one extra action. Second Wind restores 1d10+2 HP as a bonus action. Each recharges on a short or long rest."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Hollis leaves a clear rush lane, starts behind the barricade, and uses the antlers to drive a foe away from the rigging crew."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -136031,87 +135700,17 @@
     "printings": [
       {
         "id": "printing-5f13937ab754306d59ce6674",
-        "label": "Piney forest pathfinder, Ranger 1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 12",
-              "Hit dice · 1d10+2",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 10",
-              "DEX · 14",
-              "CON · 15",
-              "INT · 12",
-              "WIS · 16",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "hushush"
           },
-          {
-            "title": "Species",
-            "lines": ["Piney"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Hushush finds the traders’ tracks beside two fresh trails. One is their own route in reverse, although they swear they never turned around."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Forest pathfinder"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Bring the salt traders back through a pass before their lantern oil runs out."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Animal Handling +5",
-              "Insight +5",
-              "Nature +3",
-              "Perception +5",
-              "Survival +5"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 15"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Piney (spoken)"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +2 and Dexterity save +4. Unarmored AC 10 + Dexterity.",
-              "Margreve Within. Poison resistance, advantage on saves against poison and 30 minutes of direct sunlight can meet daily food needs. Margreve Without gives Hushush barklike skin.",
-              "Favored Enemy (beasts). Advantage on Survival checks to track beasts and Intelligence checks to recall information about them.",
-              "Natural Explorer (forest). Double proficiency for proficient Intelligence or Wisdom checks related to forest terrain. After at least an hour of travel, difficult terrain does not slow the group and only magic can get it lost. Hushush remains alert while busy, can travel stealthily at normal pace alone, finds twice the food when foraging, and learns exact count, sizes and elapsed time when tracking."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Quarterstaff. Melee weapon attack +2, reach 5 ft. Hit 1d6 bludgeoning, or 1d8 with two hands.",
-              "Dagger. Melee or ranged weapon attack +4, reach 5 ft. or range 20/60 ft. Hit 1d4 + 2 piercing."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Hushush leads travelers along routes where they can still turn back. They use their staff to check footing and defend themselves if cornered."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -138104,80 +137703,17 @@
     "printings": [
       {
         "id": "printing-ca1f7abe3aa14172e044cfb5",
-        "label": "Kesh Reedroot, Kijani trail sentinel Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 13",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 14",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kesh_reedroot"
           },
-          {
-            "title": "Species",
-            "lines": ["Kijani"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Kesh waves the party through the crossing and asks someone to warn the next sentry that the road behind them has closed."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Trail sentinel"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep a narrow crossing open long enough for the last travelers to pass."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Nature +2", "Perception +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 14"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Sylvan"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +5 and Constitution save +4. Unarmored AC is 10 + Dexterity modifier.",
-              "Plantborn. Kesh is a Plant and is immune to effects that put a creature to sleep. Kesh rests in dormancy.",
-              "Contained Fury. At 9 HP or fewer, add 1d4 damage to one weapon hit per turn. While at 9 HP or fewer, use a reaction after an attack from a visible attacker hits to raise AC to 13 for that attack.",
-              "Dueling. The listed one-handed damage includes +2 while Kesh wields the staff with no other weapon."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Quarterstaff. Melee weapon attack +5, reach 5 ft. Hit 1d6 + 5 bludgeoning one-handed or 1d8 + 3 with two hands. Contained Fury adds 1d4 bludgeoning when eligible.",
-              "Action Surge. Take one additional action this turn. One use per short or long rest.",
-              "Second Wind. Bonus action to regain 1d10 + 2 HP. One use per short or long rest."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Kesh holds the narrow crossing from the near side. Once wounded, he decides whether to hold the line with Contained Fury or heal with Second Wind and carry a warning to the next sentry."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -138470,81 +138006,17 @@
     "printings": [
       {
         "id": "printing-68e36fd748a290f1a07a158c",
-        "label": "Pulley repairer, Life Cleric 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Classed NPC using the player species profile. Challenge rating depends on the encounter.",
-              "Speed · 30 ft. walk, 20 ft. climb",
-              "Initiative · 1",
-              "STR · 12",
-              "DEX · 12",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 16",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kestrel_pinshank"
           },
-          {
-            "title": "Species",
-            "lines": ["Mapach"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Kestrel can brace the stalled pulley with a temporary tool, but needs someone to keep the cargo platform steady."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Pulley repairer"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Restart the lift before its last passengers run out of drinking water."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +5", "Medicine +5", "Religion +2", "Tinker’s tools proficient"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk, Mapach"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Chain shirt and shield, proficiency +2, Wisdom save +5, Charisma save +2.",
-              "Resilience. Advantage on saves against poison and resistance to poison damage. Advantage on Dexterity (Stealth) checks in dim light and darkness.",
-              "Scroungecraft produces a temporary tool or adventuring item up to 30 gp in 10 minutes with suitable materials. Temporary tools are single-use. Other items generally last an hour. A repair with suitable materials holds as long as the GM decides.",
-              "Disciple of Life adds 2 + spell level to HP restored by spells of 1st level or higher."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Mace +3 to hit, reach 5 ft., 1d6+1 bludgeoning. Sacred flame DC 13 Dexterity save or 1d8 radiant.",
-              "Cleric spell save DC 13, spell attack +5, three 1st-level slots. Cantrips guidance, mending, and sacred flame. Prepared spells detect poison and disease, guiding bolt, healing word, sanctuary, and shield of faith. Domain spells bless and cure wounds are also prepared.",
-              "At 1st level, cure wounds restores 1d8+6 HP and healing word restores 1d4+6 HP with Disciple of Life.",
-              "Channel Divinity once per short or long rest. Preserve Life can allocate 10 HP among creatures within 30 ft., limited to half each target’s max HP and excluding undead and constructs. Turn Undead forces undead within 30 ft. that can see or hear Kestrel to save against DC 13 Wisdom or be turned for 1 minute or until damaged."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Kestrel climbs to the winch, improvises a tool when materials allow, and keeps healing word in reserve for anyone pinned below."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -138843,89 +138315,17 @@
     "printings": [
       {
         "id": "printing-fe658bcbb9bb0619e8334d18",
-        "label": "Sublime Ravenfolk checkpoint scout, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 15",
-              "Hit dice · 2d8+2",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 17",
-              "CON · 13",
-              "INT · 12",
-              "WIS · 14",
-              "CHA · 11"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lampnote"
           },
-          {
-            "title": "Species",
-            "lines": ["Ravenfolk"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "The checkpoint clerk recorded an extra crossing after the last lantern went dark. Lampnote asks the party to repeat the route under observation."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Shadow Realm checkpoint scout"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Find the source of an extra bell note that sounds only when the gate is locked."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Insight +4",
-              "Investigation +5",
-              "Perception +4",
-              "Performance +2",
-              "Stealth +7"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 14"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Ravenfolk, Umbral"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Dexterity save +5 and Intelligence save +3. Leather armor gives AC 11 + Dexterity.",
-              "Expertise in Investigation and Stealth. Thieves’ tools +5 on Dexterity checks. Knows Thieves’ Cant.",
-              "Constant Tune. Advantage on saves against being charmed or frightened. Cosmic Musician gives proficiency with the whistle and Performance.",
-              "Sneak Attack adds 1d6 once per turn to a finesse or ranged hit with advantage, or when a non-incapacitated enemy of the target is within 5 ft. of it and Lampnote has no disadvantage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shortsword. Melee weapon attack +5, reach 5 ft. Hit 1d6 + 3 piercing.",
-              "Cunning Action. Dash, Disengage or Hide as a bonus action.",
-              "Sublime Chord. One action per long rest. Creatures within 30 ft. that can hear Lampnote make a DC 13 Charisma save. On failure they are charmed by Lampnote for 10 minutes and regard them as a casual friend. Targets in combat with Lampnote or an ally have advantage on the save."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Lampnote uses the chord before anyone draws steel, and leaves room for a quick exit if persuasion fails."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -138940,79 +138340,17 @@
     "printings": [
       {
         "id": "printing-6b6b33d6ad13f03326a1b0d9",
-        "label": "Disputed-toll negotiator, Illusion Wizard 5",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 32",
-              "Hit dice · 5d6+10",
-              "Challenge · Classed NPC using the player species profile. Challenge rating depends on the encounter.",
-              "Speed · 30 ft. walk",
-              "Initiative · 2",
-              "STR · 8",
-              "DEX · 14",
-              "CON · 14",
-              "INT · 16",
-              "WIS · 10",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lark_ashplume"
           },
-          {
-            "title": "Species",
-            "lines": ["Vulpin"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Lark makes the case for releasing the courier while quietly preparing an escape route."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Disputed-toll negotiator"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Recover a route contract taken during a dispute over the road toll."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +6", "Insight +3", "Investigation +6", "Persuasion +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk, Vulpin, Mapach"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "AC 15 with mage armor already cast, otherwise AC 12. Proficiency +3. Intelligence save +6, Wisdom save +3. Evasive gives Dexterity save +5 including Intelligence modifier.",
-              "Improved Minor Illusion allows both image and sound with one casting of minor illusion. Arcane Recovery can recover up to 3 combined spell-slot levels after one short rest per day."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite +5 to hit, reach 5 ft., 1d6+2 piercing. Fire bolt +6 to hit, range 120 ft., 2d10 fire.",
-              "Wizard spell save DC 14, spell attack +6. Slots 4/3/2 by spell level, with one 1st-level slot spent if mage armor is active. Cantrips fire bolt, mage hand, message, minor illusion, and prestidigitation.",
-              "Prepared spells. 1st level detect magic, mage armor, shield. 2nd level mirror image, misty step, web. 3rd level counterspell, hypnotic pattern.",
-              "Bewitching Guile supplies charm person, 2nd-level ambush prey, and fear independently once each per long rest at DC 14 where applicable. Ambush prey grants invisibility for up to 1 hour and ends if Lark moves at least 5 ft. from the casting point or makes the first attack against an unaware target, which adds 1d6 damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Lark opens with negotiation. Under threat, she uses ambush prey only when she can hold position, or drops web between herself and her pursuers before using misty step on a later turn."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -140382,90 +139720,17 @@
     "printings": [
       {
         "id": "printing-65ec4fd4c80cc4c30d4f6e4d",
-        "label": "Ogresh informal negotiator, Bard 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Bard 2. Proficiency bonus +2. Social encounter and support.",
-              "Speed · 30 ft.",
-              "Initiative · 3",
-              "STR · 10",
-              "DEX · 14",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 17"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "marel_broadbank"
           },
-          {
-            "title": "Species",
-            "lines": ["Ogresh"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Marel asks the party to stage a calm first meeting before the ferrymen choose sides."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Steers tense negotiations and discovers one relevant secret."]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Learn why the ferrymen stopped honoring a trade agreement."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Deception +5",
-              "History +2",
-              "Insight +2",
-              "Investigation +2",
-              "Perception +2",
-              "Performance +5",
-              "Persuasion +5"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dwarvish, and Sylvan."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Dexterity save +4 and Charisma save +5. Leather armor. Advantage on saves against being charmed and Powerful Build for moving loads.",
-              "Gift of Gab grants Insight and Persuasion. Jack of All Trades adds +1 to ability checks without proficiency, including initiative.",
-              "A Friendly Ear, DC 13 Wisdom. After at least 1 minute of conversation with a nonhostile creature, a failed save charms it for 1 hour and reveals one fact it knows about the topic, chosen by the DM. Target unaware either way. Recharges on a short rest.",
-              "Bardic Inspiration. As a bonus action, give an ally who can hear Marel within 60 ft. a d6. Within 10 minutes it can add the die to one check, attack, or save after rolling but before the result. Three uses per long rest.",
-              "Song of Rest. Allies who hear Marel and spend one or more Hit Dice during the short rest regain an extra 1d6 HP."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier. +4 to hit, reach 5 ft., 1d8+2 piercing.",
-              "Bard spells, DC 13 and +5 spell attack. Cantrips are minor illusion and vicious mockery. Vicious mockery targets a creature who can hear Marel within 60 ft. and deals 1d4 psychic and imposes disadvantage on the target’s next attack before the end of its next turn on a failed Wisdom save.",
-              "Three 1st-level slots. Known spells are comprehend languages, dissonant whispers, faerie fire, healing word, and hideous laughter.",
-              "Healing word restores 1d4+3 HP to a visible creature within 60 ft. as a bonus action. Faerie fire outlines creatures that fail a Dexterity save in a 20-ft. cube within 60 ft. Attackers who can see an outlined creature have advantage. Concentration up to 1 minute."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Marel invites the visitor to sit and talk first. In a fight, Marel marks enemies with faerie fire and uses healing word to recover an ally who has fallen."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -141053,84 +140318,17 @@
     "printings": [
       {
         "id": "printing-2a68fac742ff7b5b0539c2ca",
-        "label": "Shadow Goblin road mediator, Bard 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 15",
-              "Hit dice · 2d8+2",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 4",
-              "STR · 8",
-              "DEX · 16",
-              "CON · 13",
-              "INT · 10",
-              "WIS · 12",
-              "CHA · 16"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "merrin_netward"
           },
-          {
-            "title": "Species",
-            "lines": ["Shadow Goblin"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Merrin has each crew’s witness mark and wants a third party to hear both accounts before the gate opens."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Road mediator"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Get two rival crews to honor a shared right of passage."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +5", "Insight +3", "Perception +3", "Persuasion +5", "Stealth +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Goblin, Umbral"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Dexterity save +5 and Charisma save +5. Leather AC 11 + Dexterity.",
-              "Jack of All Trades adds +1 to checks without proficiency, including initiative. Song of Rest adds 1d6 to healing for allies who spend Hit Dice on a short rest and can hear Merrin.",
-              "Shadow Camouflage gives advantage on Stealth checks to hide in dim light or darkness. Sunlight Sensitivity hampers attacks and sight-based Perception in direct sunlight.",
-              "Unseelie Blessing gives advantage on saves against charm and prevents magical sleep."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier. Melee weapon attack +5, reach 5 ft. Hit 1d8 + 3 piercing.",
-              "Stink Eye. Action, visible target within 30 ft. who can see and hear Merrin, Charisma DC 13. On failure, disadvantage on its next ability check, attack roll or saving throw before Merrin’s next turn.",
-              "Bardic Inspiration. Bonus action, a creature other than Merrin within 60 ft. that can hear him gets 1d6 to add once to an ability check, attack roll or save within 10 minutes. Three uses per long rest.",
-              "Spellcasting, Charisma DC 13 and spell attack +5. Three 1st-level slots. Cantrips Mage Hand and Vicious Mockery. Known spells Charm Person, Disguise Self, Dissonant Whispers, Faerie Fire, and Healing Word.",
-              "Vicious Mockery. Action, visible creature within 60 ft. that can hear Merrin, Wisdom DC 13. Failure deals 1d4 psychic and imposes disadvantage on its next attack roll before its next turn ends.",
-              "Healing Word. Bonus action, visible creature within 60 ft. regains 1d4 + 3 HP. This spell has no effect on Undead or Constructs.",
-              "Dissonant Whispers. Action, target within 60 ft., Wisdom DC 13. Failure deals 3d6 psychic and requires the target to spend its reaction if available to move away as far as its speed allows without entering obviously dangerous ground. Success halves damage and prevents that movement. A deafened creature succeeds automatically."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Merrin uses Stink Eye to break the aggressor’s focus and offers an exit before anyone draws steel. He saves Healing Word for an ally already down."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -141269,85 +140467,17 @@
     "printings": [
       {
         "id": "printing-880af9b429b50cb814bd5d8c",
-        "label": "Tradvakt Ratatosk tree guard, Ranger 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 25 ft., climb 10 ft.",
-              "Initiative · 3",
-              "STR · 12",
-              "DEX · 17",
-              "CON · 14",
-              "INT · 8",
-              "WIS · 12",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "minnet_branchbell"
           },
-          {
-            "title": "Species",
-            "lines": ["Ratatosk"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Minnet asks the closest traveler by telepathy to lower their weapon and wait for an answer."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Branch patrol guard"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Prevent a frightened crossing party from turning a meeting into a fight."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Stealth +5", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "Understands, reads and writes Celestial and Common. Knows Umber Hulk through Favored Enemy. Speaks through telepathy 20 ft."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +3 and Dexterity save +5. Studded leather AC 12 + Dexterity + shield + 1 from the Defense fighting style.",
-              "Grounded Celestial. Humanoid, susceptible to effects that target celestials.",
-              "Telepathic speech to a creature Minnet can see within 20 ft. if it understands a language.",
-              "Favored Enemy, monstrosities. Advantage on Survival to track them and on Intelligence checks to recall information about them.",
-              "Natural Explorer, forest. Double proficiency for proficient Intelligence or Wisdom checks related to forest terrain. See class travel rules for journeys of at least one hour."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Spear. Melee or ranged weapon attack +3, reach 5 ft. or range 20/60 ft. Hit 1d6 + 1 piercing.",
-              "Dart. Ranged weapon attack +5, range 20/60 ft. Hit 1d4 + 3 piercing.",
-              "Tusks. Melee unarmed attack +3, reach 5 ft. Hit 1 piercing plus 1d4 psychic.",
-              "War Chatter. Bonus action once per short or long rest. One non-Ratatosk creature within 30 ft. that can hear Minnet makes a DC 12 Charisma save. Failure gives disadvantage on attack rolls until Minnet’s next turn.",
-              "Two 1st-level spell slots. Hunter’s Mark is a bonus action and requires concentration. It adds 1d6 on weapon hits against the mark. Cure Wounds is an action that heals 1d8 + 1 on touch. Minnet frees the spear hand for the somatic component."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Minnet issues directions silently while closing on the route marker. She uses War Chatter to give the least armored traveler a turn to get behind her."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -141540,88 +140670,17 @@
     "printings": [
       {
         "id": "printing-8050c477da1aa232dfc08325",
-        "label": "Dusk Corvum appraiser, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Provisional CR 1/2.",
-              "Speed · 30 ft.",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 16",
-              "CON · 14",
-              "INT · 14",
-              "WIS · 12",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "miren_inkquill"
           },
-          {
-            "title": "Species",
-            "lines": ["Corvum"]
-          },
-          {
-            "title": "Hook",
-            "lines": ["Miren offers to identify the object if the party helps recover her ledger."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Dusk Corvum appraiser"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Recover a missing collection ledger."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Arcana +4",
-              "Insight +3",
-              "Investigation +4",
-              "Perception +3",
-              "Stealth +7",
-              "Thieves’ tools +7"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk. Understands spoken Auran."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Neutral. Leather armor. Proficiency bonus +2. Saving throws Dex +5 and Int +4.",
-              "Dusk Skulker gives advantage on Stealth in dim light or darkness. Expertise with Stealth and thieves’ tools. Elusive in a crowd.",
-              "Cunning Action lets Miren Dash, Disengage, or Hide as a bonus action. Appraising Eye examines one object as an action to learn its magical properties, how to activate them, and an estimated market price. Recharge after a short or long rest.",
-              "Glide. React while falling to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., glide in one direction up to movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. You can drop held gear as part of the reaction.",
-              "Talons. Unarmed strikes deal 1d4 piercing. You have advantage on Strength (Athletics) checks to climb surfaces your talons can grip."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier +5 to hit, 5-ft. reach, 1d8+3 piercing.",
-              "Shortbow +5 to hit, range 80/320 ft., 1d6+3 piercing.",
-              "Talons +5 to hit, 5-ft. reach, 1d4+3 piercing. Use Dexterity under the appendix’s NPC rules.",
-              "Sneak Attack adds 1d6 once on a turn when a finesse or ranged attack has advantage or an eligible ally is next to the target. Attacks with disadvantage cannot use the ally condition."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Miren offers to inspect an object before naming a price. If the deal turns ugly, she uses cover and Cunning Action to withdraw through the stacks."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -142300,79 +141359,17 @@
     "printings": [
       {
         "id": "printing-a77a20dbc4972cb03a5747a8",
-        "label": "Narel Claywind, Earth Shaper Jinnborn Fighter 1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Hit dice · 1d10+3",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 16",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "narel_claywind"
           },
-          {
-            "title": "Species",
-            "lines": ["Jinnborn"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Narel offers passage with the caravan in exchange for help bringing one late cart in from the salt flats."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Kiln keeper and caravan escort"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Get a cart of clay water jars through the pass before dawn."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Insight +3", "Persuasion +1"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 11"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Terran"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength and Constitution saves +5. AC 14 from chain shirt and Dexterity.",
-              "Earth siraati. Narel has acid resistance. Once on his turn on a melee hit he can add 1d6 acid damage. Three uses per long rest.",
-              "Desert Dependent. Each month spent out of the desert, make a DC 15 Charisma save (−1) or gain indefinite madness as determined with the DM.",
-              "Dueling. The listed melee damage includes +2 when wielding the framing mallet in one hand with no other weapon."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Framing mallet (club). Melee weapon attack +5, reach 5 ft. Hit 1d4 + 5 bludgeoning.",
-              "Second Wind. Bonus action to regain 1d10 + 1 HP. One use per short or long rest."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Narel talks first. If pressed into a fight beside the kiln, he tries to draw the intruder away from the dry clay racks and spends his elemental strike on an opening hit."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -142978,92 +141975,17 @@
     "printings": [
       {
         "id": "printing-2c47e1147693f8871bff9c31",
-        "label": "Morel Mushroomfolk tunnel guide, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 35 ft.",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 16",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 15",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "nerin_alderfold"
           },
-          {
-            "title": "Species",
-            "lines": ["Mushroomfolk"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Nerin recognizes fresh morel tracks beyond a blocked side passage. They need help moving a waterlogged beam to follow them."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Fungal tunnel guide"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Find a route around a flooded section of tunnel before the overnight market lets out."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Insight +4",
-              "Investigation +2",
-              "Medicine +4",
-              "Nature +2",
-              "Perception +4",
-              "Stealth +7",
-              "Survival +6"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 14"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Mushroomfolk, Undercommon, Common, thieves’ cant"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Dexterity save +5 and Intelligence save +2. Leather armor gives AC 11 + Dexterity modifier.",
-              "Fungoid Form. Nerin has advantage on saves against poison, resistance to poison damage, and immunity to disease.",
-              "Adaptable Camouflage. At least a minute spent adjusting coloration in an area rich in naturally occurring plants or fungi gives Nerin advantage on Dexterity (Stealth) checks there for 24 hours.",
-              "Once per turn, Sneak Attack adds 1d6 to a ranged or finesse weapon hit when Nerin has advantage or another enemy of the target is within 5 ft. of it and isn’t incapacitated. Disadvantage blocks the extra damage unless it is canceled.",
-              "Expertise in Stealth and Survival. Proficient with thieves’ tools. Nerin’s background grants Medicine, Nature, Common, and an herbalism kit."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Sling. Ranged weapon attack +5, range 30/120 ft. Hit 1d4 + 3 bludgeoning.",
-              "Quarterstaff. Melee weapon attack +1, reach 5 ft. Hit 1d6 − 1 bludgeoning, or 1d8 − 1 with two hands.",
-              "Cunning Action. Dash, Disengage, or Hide as a bonus action."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Nerin adjusts their coloring in a fungus bed before scouting the next tunnel. If a creature follows, they use its route to lead it away from the group."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -143832,87 +142754,17 @@
     "printings": [
       {
         "id": "printing-c704ba42062be65fc4e2b677",
-        "label": "Erina defensive courier, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 15",
-              "Hit dice · 2d8+2",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 25 ft., burrow 20 ft. in earth or sand",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 17",
-              "CON · 13",
-              "INT · 14",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "oolay"
           },
-          {
-            "title": "Species",
-            "lines": ["Erina"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Oolay has two working routes to the far bank. The shorter passes through sand and the longer crosses a bridge watched by the forgery’s author."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Defensive courier"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Deliver a corrected sluice schedule before the culvert fills."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Insight +3",
-              "Investigation +4",
-              "Perception +5",
-              "Sleight of Hand +5",
-              "Stealth +7"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 15"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Erina, Common"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Dexterity save +5 and Intelligence save +4. Leather armor gives AC 11 + Dexterity.",
-              "Expertise in Perception and Stealth. Thieves’ tools +5 on Dexterity checks. Knows Thieves’ Cant.",
-              "Hardy. Resist poison damage and roll saves against poison with advantage.",
-              "Spines. A creature grappling Oolay, or grappled by him, takes 1d4 piercing at the start of his turn.",
-              "Sneak Attack adds 1d6 once per turn to a finesse or ranged hit with advantage, or when a non-incapacitated enemy of the target is within 5 ft. of it and Oolay has no disadvantage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger. Melee or ranged weapon attack +5, reach 5 ft. or range 20/60 ft. Hit 1d4 + 3 piercing.",
-              "Cunning Action. Dash, Disengage or Hide as a bonus action."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Oolay uses Acrobatics to break a grapple and Disengages before leaving reach. He burrows into firm earth or sand to put a barrier between himself and an attacker."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -144110,79 +142962,17 @@
     "printings": [
       {
         "id": "printing-bcc562d9c4d567d0d7ce0402",
-        "label": "Stout Strig bridge keeper, Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 22",
-              "Hit dice · 2d10+6",
-              "Challenge · Provisional CR 1/2.",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 16",
-              "INT · 10",
-              "WIS · 12",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orla_barkmantle"
           },
-          {
-            "title": "Species",
-            "lines": ["Strig"]
-          },
-          {
-            "title": "Hook",
-            "lines": ["Orla waves the party through as the bridge starts to shake."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Stout Strig bridge keeper"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Hold the bridge until the last evacuee crosses."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +1", "Perception +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk. Understands spoken Auran."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Neutral good. Chain shirt and Defense fighting style. Proficiency bonus +2. Saving throws Str +5 and Con +5.",
-              "Patterned Feathers gives advantage on Stealth checks to hide in a forest. Imposing grants Intimidation proficiency.",
-              "Second Wind (bonus action) restores 1d10+2 HP. Action Surge provides one extra action on Orla’s turn. Both recharge after short or long rests.",
-              "Glide. React while falling to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., glide in one direction up to movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. You can drop held gear as part of the reaction.",
-              "Talons. Unarmed strikes deal 1d4 piercing. You have advantage on Strength (Athletics) checks to climb surfaces your talons can grip."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Light hammer +5 to hit, 5-ft. reach or range 20/60 ft., 1d4+3 bludgeoning.",
-              "Talons +5 to hit, 5-ft. reach, 1d4+3 piercing. Use Strength under the appendix’s NPC rules.",
-              "Brawler (bonus action after a talon hit). With a free hand, grapple that target using Athletics +5 against its choice of Athletics or Acrobatics. The target can be at most one size larger."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Orla lets evacuees pass first. She tries to restrain someone rushing the bridge so the people behind her have time to cross."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -145246,90 +144036,17 @@
     "printings": [
       {
         "id": "printing-13e93d732fe6cdd49224ebbf",
-        "label": "Wechselkind infirmary runner, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 19",
-              "Hit dice · 2d8+6",
-              "Challenge · Rogue 2. Proficiency bonus +2. Infiltration and evacuation.",
-              "Speed · 25 ft.",
-              "Initiative · 2",
-              "STR · 8",
-              "DEX · 15",
-              "CON · 16",
-              "INT · 12",
-              "WIS · 10",
-              "CHA · 14"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "pip_cinderbutton"
           },
-          {
-            "title": "Species",
-            "lines": ["Wechselkind"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Pip asks the party to clear a second exit while they slip through the press to check the wards."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Carries messages where disease or crowds stop other runners."]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Get medicine and patients through a blocked infirmary entrance."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +6",
-              "History +3",
-              "Insight +2",
-              "Investigation +3",
-              "Persuasion +4",
-              "Sleight of Hand +4",
-              "Stealth +6"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "Common and Sylvan from Wechselkind. Dwarvish from the 2014 Noble background."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Dexterity save +4 and Intelligence save +3. Studded leather armor. Expertise in Acrobatics and Stealth.",
-              "Artificial Form. Humanoid. Advantage against being poisoned, poison resistance, disease immunity, and no need for food, drink, sleep, or air. Magical aging has no effect.",
-              "Childish Agility. Can move through the space of larger creatures. Cunning Action allows Dash, Disengage, or Hide as a bonus action.",
-              "Sneak Attack, once per turn. Add 1d6 when a finesse or ranged weapon attack hits with advantage, or when a non-incapacitated enemy of the target is within 5 ft. of it and Pip does not have disadvantage."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier. +4 to hit, reach 5 ft., 1d8+2 piercing.",
-              "Shortbow. +4 to hit, range 80/320 ft., 1d6+2 piercing.",
-              "Faerie Glamour, once per long rest. Cast disguise self (DC 12 to discern by inspection) to resemble the one child Pip was created to replace."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pip slips through the crowd to reach the blocked infirmary exit and uses Cunning Action to cover ground before the next patient arrives."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -145917,83 +144634,17 @@
     "printings": [
       {
         "id": "printing-b8de392517d7d285e7016ffe",
-        "label": "Bearfolk-heritage Darakhul ferryman, Barbarian 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 23",
-              "Hit dice · 2d12+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 17",
-              "DEX · 13",
-              "CON · 15",
-              "INT · 8",
-              "WIS · 12",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rell_ashgate"
           },
-          {
-            "title": "Species",
-            "lines": ["Darakhul"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Rell wants the crossing kept open. He offers to go below the water to retrieve a slipped mooring."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Ferry keeper"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Get the last passenger across before someone cuts the ferry rope."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Perception +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Darakhul, Umbral"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +5 and Constitution save +4. Unarmored AC 10 + Dexterity + Constitution.",
-              "Imperfect Undeath. Humanoid vulnerable to effects that target undead. Rell can receive ordinary healing.",
-              "Resist necrotic and poison. Immune to disease. Advantage on saves against charm and poison. Sunlight Sensitivity applies to attacks and sight-based Perception.",
-              "Undead Vitality. Rell does not breathe. The encounter assumes Rell has fed within the past 24 hours.",
-              "Undead Fortitude. Once per long rest, drop to 1 HP instead of 0 when the hit does not kill Rell outright.",
-              "Reckless Attack. On the first attack of his turn, Rell can claim advantage on Strength-based melee weapon attacks that turn. Attacks against him then have advantage until his next turn.",
-              "Danger Sense gives advantage on Dexterity saves against visible effects while Rell can see, hear and act."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee unarmed attack +5, reach 5 ft. Hit 1d6 + 3 piercing.",
-              "Quarterstaff. Melee weapon attack +5, reach 5 ft. Hit 1d6 + 3 bludgeoning, or 1d8 + 3 with two hands.",
-              "Rage. Bonus action, twice per long rest. Up to 1 minute, advantage on Strength checks and saves, +2 damage to Strength-based melee weapon attacks, and resistance to bludgeoning, piercing and slashing. Ends early on unconsciousness, or at the end of a turn if he has neither attacked a hostile creature since the last turn nor taken damage since then."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Rell holds the landing long enough for passengers to clear it. If pushed into the river, he uses the fact that he does not breathe to reach the rope below the waterline."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -146848,85 +145499,17 @@
     "printings": [
       {
         "id": "printing-2c4636634fc89c984a10dfa5",
-        "label": "Burrow mediator, Bard 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 15",
-              "Hit dice · 2d8+2",
-              "Challenge · Classed NPC using the player species profile. Challenge rating depends on the encounter.",
-              "Speed · 25 ft. walk, 15 ft. burrow through soil",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 14",
-              "CHA · 16"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rowan_burrowfinch"
           },
-          {
-            "title": "Species",
-            "lines": ["Hedge"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Rowan asks a beetle which camp crossed the garden wall, then offers to pass on what it saw."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Burrow mediator"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Send a message to both camps before a quarrel reaches the village."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Animal Handling +4",
-              "Deception +5",
-              "Insight +4",
-              "Nature +2",
-              "Persuasion +5"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Normal vision"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk, Hedge"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Quill AC 14 + Dexterity modifier. Dexterity save +4, Charisma save +5. Jack of All Trades gives +1 to initiative and other ability checks that do not already include proficiency.",
-              "Speak With Bugs conveys simple ideas to Beast insects, spiders, worms, and similar creatures. Song of Rest lets a friendly creature spending Hit Dice in a short rest regain an extra 1d6 HP."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier +4 to hit, reach 5 ft., 1d8+2 piercing. Bard spell save DC 13, spell attack +5, three 1st-level slots. Cantrips mage hand and vicious mockery. Known spells cure wounds, faerie fire, healing word, speak with animals, and thunderwave.",
-              "Bardic Inspiration. Three times per long rest, bonus action to grant a d6 to another creature within 60 ft. that can hear Rowan. Healing word restores 1d4+3 HP at range 60 ft. as a bonus action using a spell slot.",
-              "Forest Magic grants druidcraft and one 2nd-level casting of animal messenger per short or long rest.",
-              "Curl Up as an action. AC 19, no Dexterity bonus. Rowan cannot move, attack, or cast spells with somatic components. Each creature missing him with a melee attack takes 2d4 piercing. A hit knocks him prone at the end of the turn. Rowan may uncurl on his turn."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Rowan sends word before taking sides. If pinned down on soil, he burrows out of reach or curls up to hold the passage."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -148660,80 +147243,17 @@
     "printings": [
       {
         "id": "printing-fa242ebee1b5ac2a751dee40",
-        "label": "Mistral Raptor canopy lookout, Ranger 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Provisional CR 1/2.",
-              "Speed · 25 ft.",
-              "Initiative · 3",
-              "STR · 10",
-              "DEX · 16",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 14",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "senn_reedwing"
           },
-          {
-            "title": "Species",
-            "lines": ["Raptor"]
-          },
-          {
-            "title": "Hook",
-            "lines": ["Senn calls down a warning just before the path gives way."]
-          },
-          {
-            "title": "Role",
-            "lines": ["Mistral Raptor canopy lookout"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep travelers from stepping onto a damaged span."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Acrobatics +5", "Nature +2", "Perception +4", "Stealth +5", "Survival +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 14."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk. Understands spoken Auran."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Neutral. Leather armor. Proficiency bonus +2. Saving throws Str +2 and Dex +5.",
-              "Archery adds +2 to ranged weapon attacks. Woodland Hunter treats half cover as no cover and three-quarters cover as half cover. The longbow does not count as heavy for Senn.",
-              "Aerial Defense imposes disadvantage on attacks against Senn while falling, gliding, or jumping. Favored Enemy beasts and Natural Explorer forest.",
-              "Spellcasting uses Wisdom. Spell save DC 12 and spell attack +4. Two 1st-level slots. Known spells are cure wounds and hunter’s mark.",
-              "Glide. React while falling to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., glide in one direction up to movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. You can drop held gear as part of the reaction.",
-              "Talons. Unarmed strikes deal 1d4 piercing. You have advantage on Strength (Athletics) checks to climb surfaces your talons can grip."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Longbow +7 to hit, range 150/600 ft., 1d8+3 piercing.",
-              "Talons +5 to hit, 5-ft. reach, 1d4+3 piercing. Use Dexterity under the appendix’s NPC rules.",
-              "Hunter’s mark (bonus action). Mark a visible creature within 90 ft. Weapon hits on it add 1d6 damage. Concentration up to 1 hour. Cure wounds heals a touched creature for 1d8+2 HP."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Senn watches the trail through the canopy and warns strangers away from a broken bridge. In a fight, they look for angles through cover and glide to a lower branch when pressed."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -149636,84 +148156,65 @@
     "printings": [
       {
         "id": "printing-48fd38aa8018f7e520c30f4f",
-        "label": "Sivi Amberwing, Hiveless Tosculi Rogue 2",
+        "label": "The Lost Hope DM Library",
         "gm": [
           {
             "title": "Statistics",
             "lines": [
               "Armor class · 14",
               "Hit points · 15",
-              "Hit dice · 2d8+2",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
+              "Hit dice · 2d8 + 2",
+              "Challenge · none",
+              "Proficiency bonus · +2",
               "Speed · 30 ft., glide 40 ft.",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 17",
-              "CON · 13",
-              "INT · 10",
-              "WIS · 16",
-              "CHA · 10"
+              "Initiative · +3",
+              "Str · 8",
+              "Dex · 17",
+              "Con · 13",
+              "Int · 10",
+              "Wis · 16",
+              "Cha · 10"
             ]
           },
           {
-            "title": "Species",
-            "lines": ["Tosculi"]
+            "title": "Classification",
+            "lines": ["Medium humanoid (tosculi)"]
           },
           {
-            "title": "Hook",
+            "title": "Saving throws",
+            "lines": ["Dex +5", "Int +2"]
+          },
+          {
+            "title": "Other statistics",
             "lines": [
-              "Sivi signals from the top of a waypost and asks the party to watch where she lands."
+              "Skills Acrobatics +5, Insight +5, Investigation +2, Perception +7, Sleight of Hand +5, Stealth +7, Thieves' tools. Senses passive Perception 17. Languages Tosculi, Common, Thieves' Cant."
             ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Advance scout"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Find a way across a broken trail before the pack animals arrive."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Insight +5",
-              "Investigation +2",
-              "Perception +7",
-              "Sleight of Hand +5",
-              "Stealth +7"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 17"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Tosculi, Common, Thieves’ Cant"]
           },
           {
             "title": "Traits",
             "lines": [
-              "Proficiency +2. Dexterity save +5 and Intelligence save +2. Natural Armor sets AC to at least 11 + Dexterity modifier.",
-              "Gliding Wings. Sivi cannot hover and takes no fall damage. Finish the round at least one-quarter of the distance flown below the start or fall. A 40 ft. glide requires a drop of at least 10 ft.",
-              "Stalker supplies Perception and Stealth. Expertise doubles the proficiency bonus for both. Sivi is proficient with thieves’ tools.",
-              "Sneak Attack deals an extra 1d6 once per turn on a hit with a finesse or ranged weapon. Sivi needs advantage or an active enemy of the target within 5 ft. of it, provided she has no disadvantage on the attack."
+              "Gliding Wings. Sivi cannot hover and takes no fall damage. She must finish the round at least one-quarter of the distance flown below the start or fall. A 40 ft. glide requires a drop of at least 10 ft.\nStalker. Sivi has proficiency in Perception and Stealth, and expertise doubles her proficiency bonus for both.\nSneak Attack. Once per turn, Sivi deals an extra 3 (1d6) damage when hitting with a finesse or ranged weapon, if she has advantage or an active enemy of the target is within 5 ft. of it, provided she has no disadvantage on the attack."
             ]
           },
           {
             "title": "Actions",
             "lines": [
-              "Shortbow. Ranged weapon attack +5, range 80/320 ft. Hit 1d6 + 3 piercing.",
-              "Dagger. Melee or ranged weapon attack +5, reach 5 ft. or range 20/60 ft. Hit 1d4 + 3 piercing.",
-              "Claw. Melee attack +1, reach 5 ft. Hit 1d4 − 1 slashing.",
-              "Cunning Action. Take Dash, Disengage, or Hide as a bonus action."
+              "Shortbow. Ranged Attack Roll: +5, range 80/320 ft. Hit: 6 (1d6 + 3) piercing damage.\nDagger. Melee or Ranged Attack Roll: +5, reach 5 ft. or range 20/60 ft. Hit: 5 (1d4 + 3) piercing damage.\nClaw. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 − 1) slashing damage."
             ]
           },
           {
-            "title": "Tactics",
+            "title": "Bonus actions",
+            "lines": ["Cunning Action. Sivi takes the Dash, Disengage, or Hide action."]
+          },
+          {
+            "title": "Table notes",
             "lines": [
-              "Sivi scouts from ledge to ledge, keeping enough height to clear each gap. She calls down the route from cover before moving again."
+              "Class: Sivi Amberwing, Hiveless Tosculi Rogue 2",
+              "Species: Tosculi",
+              "Role: Advance scout",
+              "Motive: Find a way across a broken trail before the pack animals arrive.",
+              "Hook: Sivi signals from the top of a waypost and asks the party to watch where she lands.",
+              "Tactics: Sivi scouts from ledge to ledge, keeping enough height to clear each gap. She calls down the route from cover before moving again."
             ]
           }
         ],
@@ -149966,86 +148467,17 @@
     "printings": [
       {
         "id": "printing-356ca19b7a932c44b37df74a",
-        "label": "Stonehide Trollkin watch guard, Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Hit dice · 2d10+6",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 13",
-              "CON · 16",
-              "INT · 8",
-              "WIS · 12",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "split_tusk"
           },
-          {
-            "title": "Species",
-            "lines": ["Trollkin"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "A lamp smashed against the gate has left a burning spill between Split-Tusk and the alarm bell. The carts behind him are still loaded."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Regenerating watch guard"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Hold the loading gate until the last dockhand is accounted for."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Athletics +5",
-              "Insight +3",
-              "Intimidation +2",
-              "Perception +3",
-              "Survival +3"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Northern Tongue, Common (background)"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength and Constitution saves +5. Unarmored AC 10 + Dexterity + 1 from Thick Hide.",
-              "Dueling adds +2 damage when Split-Tusk uses a one-handed melee weapon and holds no other weapon.",
-              "Action Surge grants one extra action on his turn once per short or long rest."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Handaxe. Melee weapon attack +5, reach 5 ft. Hit 1d6 + 5 slashing when Dueling applies, or 1d6 + 3 otherwise.",
-              "Claws or fangs. Unarmed strike +5, reach 5 ft. Hit 1d4 + 3 slashing for claws or piercing for fangs.",
-              "Second Wind. Bonus action, regain 1d10 + 2 HP once per short or long rest.",
-              "Inhuman Vigor. Bonus action, spend one available Hit Die to regain 1d10 + 3 HP once per long rest. Acid or fire damage blocks this until he finishes a short or long rest."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Split-Tusk has both recovery options available at the start of the watch. He tries Second Wind first so he can save a Hit Die for a later rest."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -150621,87 +149053,17 @@
     "printings": [
       {
         "id": "printing-8a7d69b4d6c772e901aba139",
-        "label": "Ropeway courier, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Classed NPC using the player species profile. Challenge rating depends on the encounter.",
-              "Speed · 30 ft. walk",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 16",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 12",
-              "CHA · 14"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "tansy_pipwake"
           },
-          {
-            "title": "Species",
-            "lines": ["Jerbeen"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Tansy points to a shorter crossing and asks who will tie off the line after she jumps."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Ropeway courier"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Get the guild ledger over the old ropeway before the lower trail closes."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +5",
-              "Deception +4",
-              "Insight +3",
-              "Investigation +2",
-              "Perception +3",
-              "Sleight of Hand +5",
-              "Stealth +7",
-              "Thieves’ tools +7 if using Dexterity"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Normal vision"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk, Jerbeen"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Leather armor, proficiency +2, passive Perception 13. Dexterity save +5, Intelligence save +2. Expertise in Stealth and thieves’ tools.",
-              "Standing Leap. Long jump 30 ft. or high jump 15 ft., with or without a running start, spending movement normally. Can move through a larger creature’s space.",
-              "Take Heart. Advantage on Strength saves and saves against being frightened with an ally within 5 ft. who is visible, audible, neither frightened nor incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shortbow +5 to hit, range 80/320 ft., 1d6+3 piercing. Dagger +5 to hit, reach 5 ft. or range 20/60 ft., 1d4+3 piercing.",
-              "Sneak Attack adds 1d6 once per turn on a qualifying finesse or ranged weapon hit. Use the bonus action for Dash, Disengage, Hide, or Help. For combat Help, Tansy must be within 5 ft. of the target when she aids the ally."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Tansy jumps across, keeps an ally close when facing fear, and uses bonus-action Help to line up the ally’s next strike when in range."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -150716,90 +149078,17 @@
     "printings": [
       {
         "id": "printing-800b835290e64815fc0a887f",
-        "label": "Serpentine Lamia river scout, Rogue 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 17",
-              "Hit dice · 2d8+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft., climb 20 ft., swim 20 ft.",
-              "Initiative · 2",
-              "STR · 14",
-              "DEX · 15",
-              "CON · 14",
-              "INT · 10",
-              "WIS · 8",
-              "CHA · 14"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "tara_embercoil"
           },
-          {
-            "title": "Species",
-            "lines": ["Lamia"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Tara can reach the barge from the water if someone draws the sentry away from the mooring."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["River scout"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Rescue a dockhand held on a moored barge."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Acrobatics +4",
-              "Athletics +4",
-              "Deception +6",
-              "Intimidation +4",
-              "Perception +1",
-              "Sleight of Hand +4",
-              "Stealth +6",
-              "Survival +1"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 11"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal, Common, thieves’ cant"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Dexterity save +4 and Intelligence save +2. Leather armor gives AC 11 + Dexterity modifier.",
-              "Serpent Strike gives Tara advantage on attacks against a creature she has surprised or that she or an ally has charmed.",
-              "Snake Body gives advantage on checks and saves to avoid being knocked prone. Tara gains no benefit from effects or gear that require legs or feet.",
-              "Once per turn, Sneak Attack adds 1d6 to a ranged or finesse weapon hit when Tara has advantage or another enemy of the target is within 5 ft. of it and isn’t incapacitated. Disadvantage blocks the extra damage unless it is canceled.",
-              "Expertise in Deception and Stealth. Proficient with thieves’ tools. Tara’s background grants Sleight of Hand, Survival, navigator’s tools, and water vehicles."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shortsword. Melee weapon attack +4, reach 5 ft. Hit 1d6 + 2 piercing.",
-              "Dagger. Melee or ranged weapon attack +4, reach 5 ft. or range 20/60 ft. Hit 1d4 + 2 piercing.",
-              "Cunning Action. Dash, Disengage, or Hide as a bonus action."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Tara swims to the pilings, climbs onto the quay, and waits out the patrol. If spotted, she Disengages and drops back into the river."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -151267,83 +149556,17 @@
     "printings": [
       {
         "id": "printing-9142aa9ca522a7bfd1f1a25d",
-        "label": "Sera Luma songkeeper, Bard 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 15",
-              "Hit dice · 2d8+2",
-              "Challenge · Provisional CR 1/2.",
-              "Speed · 25 ft.",
-              "Initiative · 3",
-              "STR · 8",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 12",
-              "CHA · 16"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "tavi_ashdown"
           },
-          {
-            "title": "Species",
-            "lines": ["Luma"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Tavi waves the party inside while a disagreement builds at the shelter door."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Sera Luma songkeeper"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep the shelter open to both sides of a local dispute."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +3", "Performance +5", "Persuasion +5", "Sleight of Hand +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Birdfolk. Understands spoken Auran."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Chaotic good. Leather armor. Proficiency bonus +2. Saving throws Dex +4 and Cha +5. Jack of All Trades adds +1 to otherwise untrained ability checks, including initiative.",
-              "Fated rerolls one attack, ability check, or save after seeing the roll and before learning the outcome. Recharge after a long rest.",
-              "Spellcasting uses Charisma. Spell save DC 13 and spell attack +5. Cantrips mage hand and vicious mockery, plus light from Touched. Three 1st-level slots. Known spells are detect magic, dissonant whispers, healing word, heroism, and thunderwave.",
-              "Bardic Inspiration (bonus action, 3/long rest). An ally within 60 ft. who can hear Tavi gains a d6 for one check, attack, or save within 10 minutes. Song of Rest adds 1d6 healing for allies spending Hit Dice during a short rest.",
-              "Glide. React while falling to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., glide in one direction up to movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. You can drop held gear as part of the reaction.",
-              "Wing Flap. As a bonus action, rise up to half your movement speed. You can combine this with a jump, and use it only outside a glide."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger +4 to hit, 5-ft. reach or range 20/60 ft., 1d4+2 piercing.",
-              "Songbird. While performing, cast charm person (Wisdom DC 13) without somatic components once per long rest.",
-              "Vicious mockery. One target within 60 ft. that can hear Tavi makes a DC 13 Wisdom save or takes 1d4 psychic damage and has disadvantage on its next attack roll before the end of its next turn.",
-              "Dissonant whispers. One creature within 60 ft. makes a DC 13 Wisdom save. On failure it takes 3d6 psychic damage and uses its reaction, if available, to move away. Success halves the damage and prevents that movement."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Tavi uses a tune to settle a dispute at the shelter door. If someone threatens the guests, they force that creature back with dissonant whispers."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -151923,87 +150146,17 @@
     "printings": [
       {
         "id": "printing-c83ba8f154b01d6251dd161f",
-        "label": "Laneshi warrior shore escort, Ranger 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Ranger 2. Proficiency bonus +2. Amphibious skirmisher.",
-              "Speed · 30 ft., swim 30 ft.",
-              "Initiative · 2",
-              "STR · 16",
-              "DEX · 14",
-              "CON · 14",
-              "INT · 8",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "teral_brineford"
           },
-          {
-            "title": "Species",
-            "lines": ["Laneshi"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Teral asks the party to moor while he questions an animal and checks beneath the boats."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Guides crossings and keeps attackers away from the boats."]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Find the shoal animal that witnessed a missing boat’s passage."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Animal Handling +3",
-              "Athletics +5",
-              "Medicine +3",
-              "Nature +1",
-              "Perception +3",
-              "Survival +3"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Laneshi, and Aquan."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Strength save +5 and Dexterity save +4. Studded leather, shield, and Defense fighting style give AC 17.",
-              "Amphibious. Breathes air and water. Laneshi warrior training supplies Animal Handling and proficiency with spears, tridents, javelins, and light armor.",
-              "Skirmish Tactics. After hitting a hostile creature with a weapon attack, take Disengage as a bonus action before the end of the turn.",
-              "Beast Whisperers. Speak with animals once per long rest through the species.",
-              "Favored Enemy: beasts. Advantage to track beasts with Survival and to recall information on them with Intelligence checks. Natural Explorer: coast."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Trident. +5 to hit, reach 5 ft. or range 20/60 ft., 1d6+3 piercing with the shield equipped.",
-              "Ranger spells, DC 11 and +3 spell attack, two 1st-level slots. Hunter’s mark adds 1d6 on weapon hits against the marked target while concentration holds. Cure wounds restores 1d8+1 HP to a creature Teral touches."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Teral stays within swimming distance. When he neither casts nor moves hunter’s mark with his bonus action, he can use Skirmish Tactics to leave melee after a hit."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -153218,80 +151371,17 @@
     "printings": [
       {
         "id": "printing-1bcd1f5be41b797ccadf7344",
-        "label": "Alseid woodland guide, Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 40 ft.",
-              "Initiative · 3",
-              "STR · 12",
-              "DEX · 17",
-              "CON · 14",
-              "INT · 8",
-              "WIS · 14",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vaethilalora_vael"
           },
-          {
-            "title": "Species",
-            "lines": ["Alseid"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "A new flight of iron rungs leads through a locked hatch. Vael knows an exposed route around the hillside and asks the party to check the hatch."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Woodland patrol guide"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Get a missing charcoal crew home before the stream rises."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +3", "Insight +4", "Perception +4", "Stealth +5", "Survival +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 14"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Elvish"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +3 and Constitution save +4. Leather armor gives AC 11 + Dexterity.",
-              "Quadruped. Trapdoors and manholes may require squeezing, and ladders and stairs count as difficult terrain.",
-              "Woodfriend. In forests Vael leaves no tracks and can always find true north.",
-              "Archery adds +2 to ranged weapon attack rolls. Action Surge grants one extra action on her turn once per short or long rest."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shortbow. Ranged weapon attack +7, range 80/320 ft. Hit 1d6 + 3 piercing.",
-              "Spear. Melee or ranged weapon attack +3, reach 5 ft. or range 20/60 ft. Hit 1d6 + 1 piercing, or 1d8 + 1 with two hands in melee.",
-              "Second Wind. Bonus action, regain 1d10 + 2 HP once per short or long rest."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Vael marks a way out before checking the undergrowth. If threatened, she uses her speed to keep an open line for her shortbow."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -154066,86 +152156,17 @@
     "printings": [
       {
         "id": "printing-aa3d6ce19ed847afc63eb692",
-        "label": "Dreamer expedition archivist, Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 20",
-              "Hit dice · 2d10+4",
-              "Challenge · Fighter 2. Proficiency bonus +2. Exploration and defense.",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 14",
-              "DEX · 14",
-              "CON · 14",
-              "INT · 14",
-              "WIS · 12",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vela_stonewake"
           },
-          {
-            "title": "Species",
-            "lines": ["Dreamer"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Vela asks for a watch while she sleeps within range of the missing survey team."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Maps ruins and listens for clues in nearby dreams."]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Compare a dream of a sealed passage with the actual layout."]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Arcana +4",
-              "Athletics +4",
-              "History +4",
-              "Perception +3",
-              "Cartographer’s tools +4 with Intelligence through Dreamwalking"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 13."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Dreamspeak, Dwarvish, Elvish, and Giant."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Strength and Constitution saves +4. Chain shirt, shield, and Defense fighting style give AC 18.",
-              "Dreamwalking. While asleep Vela can touch the dreams of others within 1 mile. Today’s choice of cartographer’s tools adds her +2 proficiency bonus to applicable rolls. Sleep does not penalize her nonvisual Perception checks.",
-              "Power Nap. Sleep for 1 hour during a short rest to remove one level of exhaustion and regain one spent Hit Die on top of the regular rest benefits.",
-              "Action Surge. Take one extra action on your turn, once per short or long rest.",
-              "Second Wind. As a bonus action, regain 1d10+2 HP, once per short or long rest."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Rapier. +4 to hit, reach 5 ft., 1d8+2 piercing.",
-              "Javelin. +4 to hit, reach 5 ft. or range 30/120 ft., 1d6+2 piercing."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Vela blocks the passage with her shield while expedition members retreat. A safe hour lets her recover a spent die and scout for nearby dreams."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -154331,91 +152352,17 @@
     "printings": [
       {
         "id": "printing-553b82246883cb5a774b8868",
-        "label": "Unbound Satarre threshold scout, Fighter 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 22",
-              "Hit dice · 2d10+6",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 15",
-              "CON · 16",
-              "INT · 10",
-              "WIS · 14",
-              "CHA · 8"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vesk_nhal"
           },
-          {
-            "title": "Species",
-            "lines": ["Satarre"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Vesk has marked a door that disappeared at dusk. He needs someone to hold the last ordinary passage open while he finds it again."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Shadow Realm threshold scout"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Find a route for a missing survey crew to reach its camp before the gates close."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Arcana +2",
-              "Athletics +3",
-              "Insight +4",
-              "Investigation +2",
-              "Perception +4",
-              "Stealth +4"
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft., passive Perception 14"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Umbral, Infernal, Common"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Strength save +3 and Constitution save +5. Leather armor gives AC 11 + Dexterity modifier. The Archery fighting style adds +2 to sling attack rolls.",
-              "Keeper of Secrets grants advantage on Arcana checks about planes and planar travel. Vesk chose Insight proficiency.",
-              "Portal Sense reveals the direction and distance to the nearest nonmagical entrance or exit while Vesk is in a confined area. Vesk has advantage on Investigation or Perception checks to find hidden or invisible doors and magical portals.",
-              "Action Surge grants an extra action on Vesk’s turn once per short or long rest.",
-              "Vesk’s background grants Investigation, Stealth, Common, and cartographer’s tools."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Sling. Ranged weapon attack +6, range 30/120 ft. Hit 1d4 + 2 bludgeoning.",
-              "Quarterstaff. Melee weapon attack +3, reach 5 ft. Hit 1d6 + 1 bludgeoning, or 1d8 + 1 with two hands.",
-              "Unraveling Touch. Action, once per long rest. A creature Vesk can see within 30 ft. makes a DC 13 Constitution save. On a failure it must spend its action each turn to repeat the save. A success ends the effect.",
-              "Second Wind. Bonus action once per short or long rest. Regain 1d10 + 2 HP."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "In a closed room, Vesk calls out the nearest ordinary exit. If someone blocks that route, he uses Unraveling Touch to buy time for others to get past."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -154803,83 +152750,17 @@
     "printings": [
       {
         "id": "printing-bbd4a5c6f49e22a5d6fd03f2",
-        "label": "Vey Tern, Ramag checkpoint Wizard 1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 8",
-              "Hit dice · 1d6+2",
-              "Challenge · Tier 1 class-built NPC · no assigned CR",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 8",
-              "DEX · 14",
-              "CON · 14",
-              "INT · 17",
-              "WIS · 12",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vey_tern"
           },
-          {
-            "title": "Species",
-            "lines": ["Ramag"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Vey opens a hatch above a lower landing and asks who can carry the checkpoint lantern on the way down."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Arcane checkpoint guide"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep travelers moving while the upper passage is closed."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +5", "History +5", "Investigation +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 11"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Giant"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Proficiency +2. Intelligence save +5 and Wisdom save +3. Arcana proficiency comes from Mystical Understanding.",
-              "Spell Damping gives advantage on Strength (−1) and Dexterity (+2) saves against spells. Arcane Heritage waives class prerequisites to attune to a magic item.",
-              "Spellcasting. Intelligence DC 13, spell attack +5. Two 1st-level slots per long rest. Arcane Recovery restores one expended 1st-level slot after a short rest, once per day. The spellbook also contains detect magic and comprehend languages, available as rituals without preparing them."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Quarterstaff. Melee weapon attack +1, reach 5 ft. Hit 1d6 − 1 bludgeoning one-handed or 1d8 − 1 with two hands.",
-              "Ray of frost (cantrip). Ranged spell attack +5, range 60 ft. Hit 1d8 cold and reduce target speed by 10 ft. through the start of Vey’s next turn.",
-              "Light or mage hand (cantrips). Light a touched object for 1 hour, or manipulate a light object in reach of a spectral hand within 30 ft. for up to 1 minute.",
-              "Mage armor (1st level). Touch a willing unarmored creature. Its base AC is 13 + Dexterity modifier for 8 hours (Vey’s AC rises to 15).",
-              "Fog cloud (1st level). A 20 ft. radius sphere within 120 ft. is heavily obscured for up to 1 hour with concentration. Wind of at least 10 mph disperses it.",
-              "Grease (1st level). Cover a 10 ft. square within 60 ft. with difficult terrain for 1 minute. Creatures in it when cast, entering it, or ending a turn there must pass a Dexterity save (DC 13) or fall prone.",
-              "Feather fall (1st level, reaction). When Vey or a creature within 60 ft. falls, choose up to five falling creatures within 60 ft. They descend at 60 ft. per round for up to 1 minute and land on their feet without fall damage if they land before the spell ends."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Vey saves a spell slot for feather fall. When the upper passage closes, she guides travelers to the maintenance shaft and lowers them to the landing beneath it."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
