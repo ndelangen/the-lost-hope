@@ -23,7 +23,9 @@ export default createEvent({
     ],
     [
       refs.npcs.the_fiddler,
-      ' chose the game: three rounds using the ',
+      ' chose the game: three rounds of ',
+      refs.games.the_fiddler_s_draw,
+      ' using the ',
       refs.items.deck_of_many_more_things,
       '. ',
       refs.pcs.cassian_veyl,

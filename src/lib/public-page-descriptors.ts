@@ -60,6 +60,7 @@ const KIND_COLORS: Record<EntityKind, { accent: string; softAccent: string }> = 
   item: { accent: '#c026d3', softAccent: '#fae8ff' },
   effect: { accent: '#4f46e5', softAccent: '#e0e7ff' },
   card: { accent: '#b45309', softAccent: '#fef3c7' },
+  game: { accent: '#4d7c0f', softAccent: '#ecfccb' },
 }
 
 const KIND_LABELS: Record<EntityKind, string> = {
@@ -74,6 +75,7 @@ const KIND_LABELS: Record<EntityKind, string> = {
   item: 'Notable item',
   effect: 'Lasting effect',
   card: 'Card',
+  game: 'Betting game',
 }
 
 const COLLECTION_DESCRIPTIONS: Record<EntityKind, string> = {
@@ -88,6 +90,7 @@ const COLLECTION_DESCRIPTIONS: Record<EntityKind, string> = {
   item: 'Browse notable equipment, artifacts, and possessions from the campaign.',
   effect: 'Check the curses, boons, and bargains that shape the party.',
   card: 'Read every card in the Deck of Many Things and who drew it.',
+  game: 'Learn the rules of the betting games the party has played.',
 }
 
 const STATIC_PAGES: readonly PublicPageDescriptor[] = [
@@ -251,6 +254,11 @@ function entityDescription(entity: Entity): string {
       return `${entity.data.name}, a lasting effect in The Lost Hope campaign.`
     case 'card':
       return `${entity.data.name}, a card of the Deck of Many Things in The Lost Hope campaign.`
+    case 'game':
+      return summarize(
+        entity.data.summary,
+        `${entity.data.name}, a betting game in The Lost Hope campaign.`,
+      )
   }
 }
 
@@ -320,8 +328,8 @@ export function validatePublicPageDescriptors(): string[] {
     if (!page.title.trim()) errors.push(`Missing title: ${page.path}`)
     if (!page.description.trim()) errors.push(`Missing description: ${page.path}`)
   }
-  if (PUBLIC_PAGE_DESCRIPTORS.length !== 596) {
-    errors.push(`Expected 596 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
+  if (PUBLIC_PAGE_DESCRIPTORS.length !== 598) {
+    errors.push(`Expected 598 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
   }
   return errors
 }

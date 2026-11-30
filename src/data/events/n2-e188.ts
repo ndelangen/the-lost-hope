@@ -7,7 +7,9 @@ export default createEvent({
     [
       'At a table in the VIP room, ',
       refs.npcs.the_fiddler,
-      ' offered another game with the ',
+      ' offered another game of ',
+      refs.games.the_fiddler_s_draw,
+      ' with the ',
       refs.items.deck_of_many_more_things,
       '. The group selected the full deck. ',
       refs.pcs.jim,

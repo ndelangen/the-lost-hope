@@ -1,5 +1,6 @@
 import {
   Building2,
+  Dices,
   Dog,
   MapPin,
   Package,
@@ -147,6 +148,7 @@ const collectionDefinitions: SidebarCollectionDefinition[] = [
     },
   },
   { kind: 'card', icon: SquareStack },
+  { kind: 'game', icon: Dices },
   { kind: 'beast', icon: Dog },
 ]
 

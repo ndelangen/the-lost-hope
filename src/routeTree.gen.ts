@@ -22,6 +22,7 @@ import { Route as DmIndexRouteImport } from './routes/dm/index'
 import { Route as DmNowRouteImport } from './routes/dm/now'
 import { Route as EffectsIndexRouteImport } from './routes/effects/index'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as GamesIndexRouteImport } from './routes/games/index'
 import { Route as ItemsIndexRouteImport } from './routes/items/index'
 import { Route as LettersBookOfGruumshRouteImport } from './routes/letters/book-of-gruumsh'
 import { Route as LettersJimRouteImport } from './routes/letters/jim'
@@ -40,6 +41,7 @@ import { Route as BeastsDetailSlugRouteImport } from './routes/beasts/detail.$sl
 import { Route as CardsDetailSlugRouteImport } from './routes/cards/detail.$slug'
 import { Route as DmArcsIndexRouteImport } from './routes/dm/arcs/index'
 import { Route as DmArcsSlugRouteImport } from './routes/dm/arcs/$slug'
+import { Route as DmGamesSlugRouteImport } from './routes/dm/games/$slug'
 import { Route as DmItemsSlugRouteImport } from './routes/dm/items/$slug'
 import { Route as DmLocationsSlugRouteImport } from './routes/dm/locations/$slug'
 import { Route as DmNpcsSlugRouteImport } from './routes/dm/npcs/$slug'
@@ -52,6 +54,7 @@ import { Route as DmToolsFightSimsRouteImport } from './routes/dm/tools/fight-si
 import { Route as EffectsDetailSlugRouteImport } from './routes/effects/detail.$slug'
 import { Route as EventsDetailSlugRouteImport } from './routes/events/detail.$slug'
 import { Route as EventsReplaySlugRouteImport } from './routes/events/replay.$slug'
+import { Route as GamesDetailSlugRouteImport } from './routes/games/detail.$slug'
 import { Route as ItemsDetailSlugRouteImport } from './routes/items/detail.$slug'
 import { Route as LibraryTypeIndexRouteImport } from './routes/library/$type.index'
 import { Route as LibraryTypeSlugRouteImport } from './routes/library/$type.$slug'
@@ -129,6 +132,11 @@ const EffectsIndexRoute = EffectsIndexRouteImport.update({
 const EventsIndexRoute = EventsIndexRouteImport.update({
   id: '/events/',
   path: '/events/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesIndexRoute = GamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ItemsIndexRoute = ItemsIndexRouteImport.update({
@@ -221,6 +229,11 @@ const DmArcsSlugRoute = DmArcsSlugRouteImport.update({
   path: '/arcs/$slug',
   getParentRoute: () => DmRouteRoute,
 } as any)
+const DmGamesSlugRoute = DmGamesSlugRouteImport.update({
+  id: '/games/$slug',
+  path: '/games/$slug',
+  getParentRoute: () => DmRouteRoute,
+} as any)
 const DmItemsSlugRoute = DmItemsSlugRouteImport.update({
   id: '/items/$slug',
   path: '/items/$slug',
@@ -279,6 +292,11 @@ const EventsDetailSlugRoute = EventsDetailSlugRouteImport.update({
 const EventsReplaySlugRoute = EventsReplaySlugRouteImport.update({
   id: '/events/replay/$slug',
   path: '/events/replay/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesDetailSlugRoute = GamesDetailSlugRouteImport.update({
+  id: '/games/detail/$slug',
+  path: '/games/detail/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ItemsDetailSlugRoute = ItemsDetailSlugRouteImport.update({
@@ -367,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/dm/': typeof DmIndexRoute
   '/effects/': typeof EffectsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/games/': typeof GamesIndexRoute
   '/items/': typeof ItemsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/locations/': typeof LocationsIndexRoute
@@ -378,6 +397,7 @@ export interface FileRoutesByFullPath {
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
   '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
+  '/dm/games/$slug': typeof DmGamesSlugRoute
   '/dm/items/$slug': typeof DmItemsSlugRoute
   '/dm/locations/$slug': typeof DmLocationsSlugRoute
   '/dm/npcs/$slug': typeof DmNpcsSlugRoute
@@ -389,6 +409,7 @@ export interface FileRoutesByFullPath {
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
+  '/games/detail/$slug': typeof GamesDetailSlugRoute
   '/items/detail/$slug': typeof ItemsDetailSlugRoute
   '/library/$type/$slug': typeof LibraryTypeSlugRoute
   '/library/spells/$key': typeof LibrarySpellsKeyRoute
@@ -424,6 +445,7 @@ export interface FileRoutesByTo {
   '/dm': typeof DmIndexRoute
   '/effects': typeof EffectsIndexRoute
   '/events': typeof EventsIndexRoute
+  '/games': typeof GamesIndexRoute
   '/items': typeof ItemsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/locations': typeof LocationsIndexRoute
@@ -435,6 +457,7 @@ export interface FileRoutesByTo {
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
   '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
+  '/dm/games/$slug': typeof DmGamesSlugRoute
   '/dm/items/$slug': typeof DmItemsSlugRoute
   '/dm/locations/$slug': typeof DmLocationsSlugRoute
   '/dm/npcs/$slug': typeof DmNpcsSlugRoute
@@ -446,6 +469,7 @@ export interface FileRoutesByTo {
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
+  '/games/detail/$slug': typeof GamesDetailSlugRoute
   '/items/detail/$slug': typeof ItemsDetailSlugRoute
   '/library/$type/$slug': typeof LibraryTypeSlugRoute
   '/library/spells/$key': typeof LibrarySpellsKeyRoute
@@ -483,6 +507,7 @@ export interface FileRoutesById {
   '/dm/': typeof DmIndexRoute
   '/effects/': typeof EffectsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/games/': typeof GamesIndexRoute
   '/items/': typeof ItemsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/locations/': typeof LocationsIndexRoute
@@ -494,6 +519,7 @@ export interface FileRoutesById {
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
   '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
+  '/dm/games/$slug': typeof DmGamesSlugRoute
   '/dm/items/$slug': typeof DmItemsSlugRoute
   '/dm/locations/$slug': typeof DmLocationsSlugRoute
   '/dm/npcs/$slug': typeof DmNpcsSlugRoute
@@ -505,6 +531,7 @@ export interface FileRoutesById {
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
+  '/games/detail/$slug': typeof GamesDetailSlugRoute
   '/items/detail/$slug': typeof ItemsDetailSlugRoute
   '/library/$type/$slug': typeof LibraryTypeSlugRoute
   '/library/spells/$key': typeof LibrarySpellsKeyRoute
@@ -543,6 +570,7 @@ export interface FileRouteTypes {
     | '/dm/'
     | '/effects/'
     | '/events/'
+    | '/games/'
     | '/items/'
     | '/library/'
     | '/locations/'
@@ -554,6 +582,7 @@ export interface FileRouteTypes {
     | '/beasts/detail/$slug'
     | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
+    | '/dm/games/$slug'
     | '/dm/items/$slug'
     | '/dm/locations/$slug'
     | '/dm/npcs/$slug'
@@ -565,6 +594,7 @@ export interface FileRouteTypes {
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
+    | '/games/detail/$slug'
     | '/items/detail/$slug'
     | '/library/$type/$slug'
     | '/library/spells/$key'
@@ -600,6 +630,7 @@ export interface FileRouteTypes {
     | '/dm'
     | '/effects'
     | '/events'
+    | '/games'
     | '/items'
     | '/library'
     | '/locations'
@@ -611,6 +642,7 @@ export interface FileRouteTypes {
     | '/beasts/detail/$slug'
     | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
+    | '/dm/games/$slug'
     | '/dm/items/$slug'
     | '/dm/locations/$slug'
     | '/dm/npcs/$slug'
@@ -622,6 +654,7 @@ export interface FileRouteTypes {
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
+    | '/games/detail/$slug'
     | '/items/detail/$slug'
     | '/library/$type/$slug'
     | '/library/spells/$key'
@@ -658,6 +691,7 @@ export interface FileRouteTypes {
     | '/dm/'
     | '/effects/'
     | '/events/'
+    | '/games/'
     | '/items/'
     | '/library/'
     | '/locations/'
@@ -669,6 +703,7 @@ export interface FileRouteTypes {
     | '/beasts/detail/$slug'
     | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
+    | '/dm/games/$slug'
     | '/dm/items/$slug'
     | '/dm/locations/$slug'
     | '/dm/npcs/$slug'
@@ -680,6 +715,7 @@ export interface FileRouteTypes {
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
+    | '/games/detail/$slug'
     | '/items/detail/$slug'
     | '/library/$type/$slug'
     | '/library/spells/$key'
@@ -715,6 +751,7 @@ export interface RootRouteChildren {
   CardsIndexRoute: typeof CardsIndexRoute
   EffectsIndexRoute: typeof EffectsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  GamesIndexRoute: typeof GamesIndexRoute
   ItemsIndexRoute: typeof ItemsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
@@ -728,6 +765,7 @@ export interface RootRouteChildren {
   EffectsDetailSlugRoute: typeof EffectsDetailSlugRoute
   EventsDetailSlugRoute: typeof EventsDetailSlugRoute
   EventsReplaySlugRoute: typeof EventsReplaySlugRoute
+  GamesDetailSlugRoute: typeof GamesDetailSlugRoute
   ItemsDetailSlugRoute: typeof ItemsDetailSlugRoute
   LibraryTypeSlugRoute: typeof LibraryTypeSlugRoute
   LibrarySpellsKeyRoute: typeof LibrarySpellsKeyRoute
@@ -834,6 +872,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/events/'
       preLoaderRoute: typeof EventsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/': {
+      id: '/games/'
+      path: '/games'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/items/': {
@@ -962,6 +1007,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DmArcsSlugRouteImport
       parentRoute: typeof DmRouteRoute
     }
+    '/dm/games/$slug': {
+      id: '/dm/games/$slug'
+      path: '/games/$slug'
+      fullPath: '/dm/games/$slug'
+      preLoaderRoute: typeof DmGamesSlugRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
     '/dm/items/$slug': {
       id: '/dm/items/$slug'
       path: '/items/$slug'
@@ -1044,6 +1096,13 @@ declare module '@tanstack/react-router' {
       path: '/events/replay/$slug'
       fullPath: '/events/replay/$slug'
       preLoaderRoute: typeof EventsReplaySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/detail/$slug': {
+      id: '/games/detail/$slug'
+      path: '/games/detail/$slug'
+      fullPath: '/games/detail/$slug'
+      preLoaderRoute: typeof GamesDetailSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/items/detail/$slug': {
@@ -1144,6 +1203,7 @@ interface DmRouteRouteChildren {
   DmNowRoute: typeof DmNowRoute
   DmIndexRoute: typeof DmIndexRoute
   DmArcsSlugRoute: typeof DmArcsSlugRoute
+  DmGamesSlugRoute: typeof DmGamesSlugRoute
   DmItemsSlugRoute: typeof DmItemsSlugRoute
   DmLocationsSlugRoute: typeof DmLocationsSlugRoute
   DmNpcsSlugRoute: typeof DmNpcsSlugRoute
@@ -1160,6 +1220,7 @@ const DmRouteRouteChildren: DmRouteRouteChildren = {
   DmNowRoute: DmNowRoute,
   DmIndexRoute: DmIndexRoute,
   DmArcsSlugRoute: DmArcsSlugRoute,
+  DmGamesSlugRoute: DmGamesSlugRoute,
   DmItemsSlugRoute: DmItemsSlugRoute,
   DmLocationsSlugRoute: DmLocationsSlugRoute,
   DmNpcsSlugRoute: DmNpcsSlugRoute,
@@ -1193,6 +1254,7 @@ const rootRouteChildren: RootRouteChildren = {
   CardsIndexRoute: CardsIndexRoute,
   EffectsIndexRoute: EffectsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
+  GamesIndexRoute: GamesIndexRoute,
   ItemsIndexRoute: ItemsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   LocationsIndexRoute: LocationsIndexRoute,
@@ -1206,6 +1268,7 @@ const rootRouteChildren: RootRouteChildren = {
   EffectsDetailSlugRoute: EffectsDetailSlugRoute,
   EventsDetailSlugRoute: EventsDetailSlugRoute,
   EventsReplaySlugRoute: EventsReplaySlugRoute,
+  GamesDetailSlugRoute: GamesDetailSlugRoute,
   ItemsDetailSlugRoute: ItemsDetailSlugRoute,
   LibraryTypeSlugRoute: LibraryTypeSlugRoute,
   LibrarySpellsKeyRoute: LibrarySpellsKeyRoute,

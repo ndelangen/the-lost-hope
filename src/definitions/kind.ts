@@ -12,6 +12,7 @@ export const ENTITY_KINDS = [
   'item',
   'effect',
   'card',
+  'game',
 ] as const
 
 export type EntityKind = (typeof ENTITY_KINDS)[number]

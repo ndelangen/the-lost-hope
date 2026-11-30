@@ -1,4 +1,5 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { Dices } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
@@ -15,6 +16,7 @@ import { refLink } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { creatures, resolveSourceRef, resolveStatBlock } from '#/lib/dm-campaign'
 import { playableStats } from '#/lib/dm-encounter'
+import { gamesDealtBy } from '#/lib/games'
 import { resolvePlayerScreenImage } from '#/lib/player-screen'
 
 const npcs: Readonly<
@@ -49,6 +51,7 @@ function DmNpcRoute() {
   const location = npc.location ? resolveSourceRef(npc.location) : undefined
   const stats = resolveStatBlock(npc.stats)
   const shared = 'ref' in npc.stats ? creatures[npc.stats.key] : undefined
+  const games = gamesDealtBy({ ref: 'npc', key }).flatMap((ref) => resolveSourceRef(ref) ?? [])
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_12rem]">
@@ -111,6 +114,24 @@ function DmNpcRoute() {
         <Section title="Background">
           {npc.background ? <ContentRenderer content={npc.background} /> : <Empty />}
         </Section>
+        {games.length > 0 ? (
+          <Section title="Games dealt">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {games.map((game) => (
+                <li key={game.slug}>
+                  <Link
+                    to="/dm/games/$slug"
+                    params={{ slug: game.slug }}
+                    className="text-primary inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline"
+                  >
+                    <Dices aria-hidden className="size-3.5" />
+                    {game.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
         {stats ? (
           <Section title={shared ? `Stat block · shared ${shared.name}` : 'Stat block'}>
             <StatBlockSheet stats={stats} block={playableStats(stats)} />

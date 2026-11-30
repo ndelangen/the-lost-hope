@@ -18,6 +18,7 @@ import type { Membership } from '#/definitions/organization'
 import type { OwnOrSharedStatBlock, PcStatBlock } from '#/definitions/stat-block'
 import { refLink } from '#/lib/campaign'
 import { sourceRecordBySlug } from '#/lib/dm-campaign'
+import { houseEdgeText } from '#/lib/games'
 import { DM_FIELDS } from '#/lib/player-visibility'
 import { allAbilities, deriveStatBlock } from '#/lib/stat-block'
 
@@ -29,6 +30,8 @@ type DmFieldValues = {
   level?: number
   secretMemberships?: Membership[]
   status?: ItemStatus
+  houseEdge?: number
+  dealing?: Content
 }
 
 type DmFieldName = keyof DmFieldValues
@@ -40,6 +43,8 @@ const FIELD_TITLES: Record<DmFieldName, string> = {
   level: 'Level',
   secretMemberships: 'Secret memberships',
   status: 'Status',
+  houseEdge: 'House edge',
+  dealing: 'Running the table',
 }
 
 /**
@@ -97,7 +102,8 @@ export function DmFields({ kind, slug }: { kind: EntityKind; slug: string }) {
 function DmFieldValue({ field, values }: { field: DmFieldName; values: DmFieldValues }): ReactNode {
   switch (field) {
     case 'background':
-    case 'motivations': {
+    case 'motivations':
+    case 'dealing': {
       const content = values[field]
       return content ? <ContentRenderer content={content} /> : null
     }
@@ -118,6 +124,10 @@ function DmFieldValue({ field, values }: { field: DmFieldName; values: DmFieldVa
       return values.status ? (
         <p className="font-medium">{ITEM_STATUS_LABELS[values.status]}</p>
       ) : null
+    case 'houseEdge':
+      return values.houseEdge === undefined ? null : (
+        <p className="font-medium">{houseEdgeText(values.houseEdge)}</p>
+      )
   }
 }
 
