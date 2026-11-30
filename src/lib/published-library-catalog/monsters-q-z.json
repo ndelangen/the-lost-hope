@@ -20287,100 +20287,23 @@
       {
         "id": "printing-699612b75e3d8da06e12db0b",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Plant",
-              "Speed · 30 ft.",
-              "Str · 16",
-              "Dex · 8",
-              "Con · 14",
-              "Int · 5",
-              "Wis · 10",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Swamps", "Marshes", "Rainforests"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A compact, fern-covered mound with two lashing vines and a woven pocket that can hold prey."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Plant, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Armor class 13 + PB. Constitution save +2 + PB. Skills Athletics +3 + PB and Perception +PB. Poison damage immunity. Immune to Blinded and Poisoned. Blindsight 60 ft., blind beyond that range. Passive Perception 10 + PB."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. A motionless mound looks like ordinary vegetation. A caregiver of Large size or smaller can take the Hide action to try to hide in its space while it remains still."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Vine Lash). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Long-Range Lash (2 Ferocity). Make a signature attack at 30-ft. reach. On a hit against a Medium or smaller creature, the mound can pull it up to 10 ft.\nLevel 3, Verdant Roundup (5 Ferocity). Choose up to PB Large or smaller creatures within 30 ft. Each makes a Dexterity save against DC 10 + PB. On a failure, the target is pulled up to 15 ft. toward the mound and takes PBd4 poison damage.\nLevel 5, Engulf (8 Ferocity). One Large or smaller creature within 5 ft. makes a Strength save against DC 10 + PB. A failure pulls it into the mound’s space, deals PBd8 poison damage and engulfs it. A success deals half damage and leaves it in place. While engulfed it moves with the mound, is Restrained, has total cover from outside effects and takes PBd8 poison damage at the start of each of the mound’s turns. It can spend an action on a Strength check against DC 10 + PB to escape into a free space of its choice within 5 ft. The mound can hold one Large creature or up to four Medium or smaller creatures."
-            ]
-          },
-          {
-            "title": "Mystic connection",
-            "lines": [
-              "Maw of the Mound. At 9th level, a Beastheart with this companion and Mystic Connection can use a bonus action to bite an enemy with an unarmed strike. Use Strength or Dexterity to hit and for damage. A hit deals 1d6 plus the chosen modifier in piercing damage and grants temporary HP equal to the damage dealt. Uses equal PB and refresh on a long rest."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Shambling Mound (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485997-shambling-mound-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/shambling-mound-companion-ce60bf211122bfb8.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "shambling_mound_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Plant"]
@@ -48086,66 +48009,23 @@
       {
         "id": "printing-12aaab20142e43295a53b077",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 16",
-              "Challenge · 9",
-              "Type · Plant",
-              "Speed · 30 ft.",
-              "XP · 500",
-              "Str · 18",
-              "Dex · 10",
-              "Con · 18",
-              "Int · 10",
-              "Wis · 16",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Plant, typically neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Tremorsense 15 ft., passive Perception 13. Speaks Common, Druidic, and Sylvan."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance. A sapling that stays still passes for an ordinary tree.\nGrove Strength. When a non-minion ally lands an attack, the target takes 2 extra slashing damage for each sapling within 5 ft. of it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Claws (group attack). Melee weapon attack, +8 to hit, 5-ft. reach, one target. Hit 5 slashing damage."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4486025-treant-sapling-mcdm",
         "art": [
           {
             "file": "/assets/library/worker-art/treant-sapling-mcdm-0c3bda02ffbe57e9.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "treant_sapling"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Plant"],
@@ -71263,104 +71143,23 @@
       {
         "id": "printing-9352d0a9e8d56c501b5c995c",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Dragon",
-              "Speed · 25 ft. walking",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 14",
-              "Int · 5",
-              "Wis · 14",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Mountains", "Badlands", "Rocky spires"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A two-legged dragon with leathery wings, rocky indigo scales and a hooked tail stinger."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Dragon, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Armor class 13 + PB. Strength save +3 + PB. Perception +2 + PB. Acid damage immunity. Darkvision 60 ft. Passive Perception 12 + PB."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Learning to Fly. The wyvern has a flying speed of 10 × PB feet."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Stinger). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Acidic Sting (2 Ferocity). Make a signature attack at 15-ft. reach. A hit deals extra acid damage equal to PB.\nLevel 3, Liquefied Meal (5 Ferocity). A Large or smaller creature within 5 ft. makes a Dexterity save against DC 10 + PB. On a failure it falls Prone and takes 1d4 + PB acid damage. The wyvern gains temporary hit points equal to the acid damage dealt.\nLevel 5, Tail Sweep (8 Ferocity). Every creature in a 15-ft. cone makes a Strength save against DC 10 + PB. On a failure it takes PBd6 bludgeoning damage and is pushed up to 10 ft. away."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Enraged Protector. When a visible creature within 30 ft. of the wyvern drops its caregiver to 0 HP or scores a critical hit against the caregiver, the wyvern can move up to its speed. If it ends within 5 ft. of that attacker, it can make a signature attack against it."
-            ]
-          },
-          {
-            "title": "Mystic connection",
-            "lines": [
-              "Acid-Enhanced. At 9th level, a Beastheart with this companion and Mystic Connection can spend a bonus action once per long rest to exude acid from their hands for 1 minute. Their melee weapon attacks and unarmed strikes deal an extra 1d8 acid damage during this time."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Wyvern (MCDM) (monster) · https://www.dndbeyond.com/monsters/4486050-wyvern-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/wyvern-companion-853a54cb052f8188.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "wyvern_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Dragon"]

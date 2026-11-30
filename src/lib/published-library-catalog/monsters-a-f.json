@@ -25240,94 +25240,23 @@
       {
         "id": "printing-4bc5db785f990c9069525f7f",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Monstrosity",
-              "Speed · 30 ft.",
-              "Str · 16",
-              "Dex · 10",
-              "Con · 15",
-              "Int · 5",
-              "Wis · 12",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Damp caves", "Rocky dens"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A low-slung, eight-legged reptile with rough slate-green scales and watchful eyes."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor 15 + PB. Constitution save +2 + PB. Athletics +3 + PB and Survival +1 + PB. Darkvision 60 ft. Passive Perception 11."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Bite). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Poison Spittle (2 Ferocity). Make a signature attack. On a hit, add damage equal to PB. A different creature of the basilisk’s choice within 5 ft. of the basilisk takes poison damage equal to PB.\nLevel 3, Poison Gaze (5 Ferocity). Choose up to three creatures the basilisk sees within 15 ft. Each makes a Constitution save against DC 10 + PB or becomes Poisoned until the start of the basilisk’s next turn.\nLevel 5, Lesser Petrifying Eye Beams (8 Ferocity). Choose one visible creature within 30 ft. It makes a Constitution save against DC 10 + PB or becomes Restrained as it starts turning to stone. If it is still Restrained this way at the end of its turn, it repeats the save. A success ends the effect. A failure Petrifies it for 1 hour, or until Cure Ailment, Lesser Restoration, or a similar supernatural effect ends the condition."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Heavy Glare. When the caregiver’s attack hits a creature that can see the basilisk, the target makes a Constitution save against DC 10 + PB. On a failure, until the start of the target’s next turn, its speed drops by 10 ft. and it cannot make opportunity attacks."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Basilisk (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485784-basilisk-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/basilisk-companion-5a482c411acc5ca7.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "basilisk_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -44082,100 +44011,23 @@
       {
         "id": "printing-433e28e0b325ba9e512a4bd0",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Monstrosity",
-              "Speed · 30 ft., fly 30 ft.",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 15",
-              "Int · 5",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Guarded territories", "Sites of magical power"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A winged guardian with three heads, a lion, a ram and a dragon, and a scaled tail."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor 13 + PB. Constitution save +2 + PB. Athletics +3 + PB. Immune to Frightened. Darkvision 60 ft. Passive Perception 11."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Bite). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Ram’s Defense (2 Ferocity). Make a signature attack. A hit gives the target disadvantage on its next attack roll before the start of the chimera’s next turn.\nLevel 3, Lion’s Leap (5 Ferocity). The chimera moves up to half its speed without provoking opportunity attacks. If it ends on the ground, each creature within 5 ft. makes a Strength save against DC 10 + PB or falls Prone.\nLevel 5, Volcanic Blow (8 Ferocity). Choose a visible point within 60 ft. Each creature in a 10-ft.-radius sphere around the point makes a Dexterity save against DC 10 + PB. It takes PBd6 fire damage on a failure or half on a success."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Protective Absorption (short or long rest). When the caregiver takes damage within 60 ft. of the chimera, the chimera can use its reaction to take half that damage in the caregiver’s place, rounded up."
-            ]
-          },
-          {
-            "title": "Mystic connection",
-            "lines": [
-              "Defensive Eruption. At 9th level, a Beastheart with this companion and Mystic Connection can spend a bonus action once per long rest to unleash a burst of energy. Each enemy within 30 ft. makes a Dexterity save against the Beastheart’s exploit save DC. On a failure it takes 4d6 fire damage and falls Prone. On a success it takes half damage. The Beastheart and allies within 30 ft. have advantage on their next attack roll before the start of the Beastheart’s next turn."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Chimera (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485805-chimera-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/chimera-companion-294b150e17ee143e.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "chimera_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -50888,53 +50740,6 @@
       {
         "id": "printing-2db8ec2034f890cd689c09bc",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 2",
-              "Challenge · 0",
-              "Type · Undead",
-              "Speed · 30 ft., climb 30 ft.",
-              "XP · 2",
-              "Str · 10",
-              "Dex · 12",
-              "Con · 10",
-              "Int · 3",
-              "Wis · 8",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny Undead, typically neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Stealth +3. Immune to poison damage, Exhaustion, and Poisoned. Blindsight 30 ft. and blind beyond that radius. Passive Perception 9. Understands the languages it knew in life and cannot speak."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Claw (group attack). Melee weapon attack, +3 to hit, 5-ft. reach, one target. Hit 1 piercing damage. If at least three claws took part, the target must pass a DC 10 Constitution save or contract gravefilth.\nGravefilth halves healing granted by spells, powers, and comparable supernatural effects. The infected creature can repeat the DC 10 Constitution save after each long rest and recovers on a success."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485810-crawling-claw-mcdm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/340/1000/1000/638512253766668756.png",
         "art": [
@@ -50942,7 +50747,17 @@
             "file": "/assets/library/creatures/crawling-claw-mcdm.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "crawling_claw"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Undead"],

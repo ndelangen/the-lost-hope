@@ -49171,97 +49171,23 @@
       {
         "id": "printing-56943e401b8dd6b4048a746e",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 270",
-              "Hit dice · 36d8 + 108",
-              "Challenge · 21",
-              "Type · Undead",
-              "Speed · 30 ft., fly 50 ft. (hover)",
-              "XP · 33000",
-              "Str · 18",
-              "Dex · 14",
-              "Con · 16",
-              "Int · 18",
-              "Wis · 16",
-              "Cha · 20"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Undead, typically neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Saving throws Str +11, Con +10, Wis +10, Cha +12. Arcana +11, Athletics +11, Deception +12, History +11, Perception +10, Stealth +9. Resists necrotic damage and bludgeoning, piercing, and slashing from mundane attacks. Immune to poison damage and to Charmed, Dazed, Exhaustion, Frightened, Paralyzed, Poisoned, and Stunned. Truesight 120 ft., passive Perception 20. Speaks Abyssal, Common, Draconic, and Infernal."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Controller"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Rejuvenation. The destroyed lich takes refuge in its soulstone if it is intact. A creature that can see the occupied stone at the start of its turn must pass a DC 20 Charisma save or become Charmed by the stone until the end of its next turn. The Charmed creature tries its hardest to reach and touch the stone while avoiding obvious hazards. Any creature that touches the occupied stone makes a DC 20 Constitution save. On a failure, the toucher drops to 0 HP and the lich returns at full HP. On a success, the toucher loses half its current HP and the lich returns at half HP. Either way, the lich reforms in an unoccupied space within 5 ft. of the stone. The stone has AC 19, 50 HP, and immunity to every damage type except force and thunder.\nSupernatural Resistance. The lich has advantage on saves against powers, spells, and other supernatural effects.\nTurn Immunity. Effects that turn Undead have no effect on the lich."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Use Glare of Undeath and make four attacks in any combination of Biting Acid, Disruptive Thunder, and Pain of Ages.\nBiting Acid (3rd-level spell). Ranged spell attack, +12 to hit, 120-ft. range, one target. Hit 22 (5d8) acid damage. The target cannot regain HP until the start of the lich's next turn.\nDisruptive Thunder (3rd-level spell). Melee or ranged spell attack, +12 to hit, 5-ft. reach or 60-ft. range, one target. Hit 22 (4d10) thunder damage. Move a Huge or smaller target up to 45 ft. horizontally.\nPain of Ages (3rd-level spell). Melee or ranged spell attack, +12 to hit, 5-ft. reach or 90-ft. range, one creature. Hit 21 (6d6) psychic damage. The first attack the target lands before the start of the lich's next turn deals half damage.\nGlare of Undeath. One visible creature within 60 ft. makes a DC 20 Wisdom save. On failure it clutches itself and becomes Restrained for 1 minute, repeating the save at the end of each of its turns. A creature it hears and understands can use an action to end the effect with a successful DC 20 Charisma (Persuasion) check.\nHorrid Woe (2/day). One visible creature within 90 ft. makes a DC 20 Constitution save, taking 61 (7d8 + 30) necrotic damage on a failure or half on a success. A target reduced to 0 HP becomes stable and cannot heal. Its spirit appears as a wraith in an unoccupied space within 5 ft. of the body. It obeys the lich's spoken commands and acts immediately after the lich on the same turn. When the lich or wraith is destroyed, the spirit returns to the body and the target can regain HP.\nLife Absorption (1/day, 9th-level spell, concentration). Each enemy within 120 ft. makes a DC 20 Constitution save. On a failure, for 1 minute the enemy takes 16 (3d10) necrotic damage at the start of each of its turns. The lich gains temporary HP equal to the total damage dealt."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Necrotic Form (3rd-level spell). Become a shadow and move up to the lich's speed. In this form, the lich is immune to bludgeoning, piercing, and slashing damage and to Grappled and Restrained, and can pass through gaps as narrow as 1 inch without squeezing. The form ends at the end of its turn."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Immortal Insight. When another visible creature rolls an attack, ability check, or saving throw, the lich can impose advantage or disadvantage."
-            ]
-          },
-          {
-            "title": "Utility Spells",
-            "lines": [
-              "Charisma, spell save DC 20. At will: Arcane Lock, Charm Person, Detect Magic, Detect Thoughts, Disguise Self, Identify, Locate Object, Mage Hand. Three times per day each: Arcane Eye, Arcanist's Magic Aura, Contact Other Plane, Legend Lore, Scrying. Once per day each: Forbiddance, Geas, Hallow, Mirage Arcane, Symbol. Identify, Contact Other Plane, Legend Lore, Scrying, and the once-per-day spells use their listed casting times. The others take 1 action."
-            ]
-          },
-          {
-            "title": "Lair Actions",
-            "lines": [
-              "On initiative count 20, losing ties, choose one option. Do not repeat an option on consecutive rounds.\nSoul Sip. Two visible enemies within 90 ft. each make a DC 20 Constitution save, taking 19 (3d12) necrotic damage on a failure.\nSpirit Shell. Until the end of initiative count 20 on the next round, anyone who hits the lich with a melee attack must pass a DC 20 Wisdom save or be Dazed until the start of their next turn.\nUnnatural Born Leader. One visible creature within 90 ft. makes a DC 20 Charisma save. On a failure, it uses its reaction, if available, to move up to its speed and make a weapon attack against a creature the lich chooses."
-            ]
-          },
-          {
-            "title": "Dazed (MCDM)",
-            "lines": [
-              "On its turn, a Dazed creature chooses just one of moving, taking an action, or taking a bonus action. If the creature becomes Dazed during its turn, the turn ends. It still receives any extra actions granted by effects such as Haste or Action Surge. Cure Ailment, Lesser Restoration, or Greater Restoration can clear the condition."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Wraith (MCDM) (monster) · https://www.dndbeyond.com/monsters/4486049-wraith-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485925-lich-mcdm",
         "art": [
           {
             "file": "/assets/library/worker-art/lich-mcdm-c2b690e4e69b536c.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lich"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "art": [
@@ -49711,100 +49637,23 @@
       {
         "id": "printing-1c33c0b393b9f2285db6cf40",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Monstrosity",
-              "Speed · 50 ft.",
-              "Str · 16",
-              "Dex · 14",
-              "Con · 14",
-              "Int · 6",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Sunlit deserts", "Plains", "Forests"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A pale lionlike creature with an iridescent silver mane and two separate whip-like tails."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor 13 + PB. Strength save +3 + PB and Dexterity save +2 + PB. Perception +1 + PB and Stealth +2 + PB. Darkvision 60 ft. Passive Perception 11 + PB."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Bite). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Tail Whip (2 Ferocity). Make a signature attack. On a hit, add radiant damage equal to PB. A different creature of the lightbender’s choice within 15 ft. of the lightbender also takes radiant damage equal to PB.\nLevel 3, Silent Pounce (5 Ferocity). Teleport 30 ft. to a visible unoccupied space. The lightbender can make a signature attack before or after teleporting. On a hit, the target falls Prone.\nLevel 5, Hypnotic Mane (8 Ferocity). Every creature within 10 ft. makes a Wisdom save against DC 10 + PB or is Charmed by the lightbender until the end of the lightbender’s next turn. A creature Charmed this way is Incapacitated and its speed is 0. The effect on it also ends if it takes damage or another creature spends an action shaking it out of the stupor."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Shared Afterimage (long rest). When the lightbender or its caregiver is hit by an attack while they are within 30 ft. of each other, both are revealed as imprints. Each appears in an unoccupied space it can see within 30 ft. of its own imprint. The attack misses and the imprints disappear. This is unavailable against attackers that rely on senses other than sight, such as Blindsight, or can see through illusions, such as with Truesight."
-            ]
-          },
-          {
-            "title": "Mystic connection",
-            "lines": [
-              "Unleash Sunlight. At 9th level, a Beastheart with this companion and Mystic Connection can spend a bonus action once per long rest to flash with bright light. Choose creatures within 10 ft. that can see the Beastheart. Each makes a Constitution save against the Beastheart’s exploit save DC or becomes Blinded for 1 minute, repeating the save at the end of each of its turns and ending the condition on a success."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Lightbender (monster) · https://www.dndbeyond.com/monsters/4485926-lightbender"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/lightbender-companion-37cfa6f857743ff8.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lightbender_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -62243,100 +62092,23 @@
       {
         "id": "printing-e569a27cc276b649db6cf041",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Monstrosity",
-              "Speed · 30 ft.",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 15",
-              "Int · 5",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Dungeons", "Settlements", "Markets"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "An amorphous companion that can wrap itself around its caregiver in the guise of clothing, such as a folded traveling cloak."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity (Shapechanger), unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor 13 + PB. Dexterity save +1 + PB. Stealth +1 + PB. Acid damage immunity. Immune to Prone. Darkvision 60 ft. Passive Perception 11."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance (object form). A motionless mimic passes for an ordinary object."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shapechanger. As an action, the mimic can become a Small, Medium, or Large object or return to its amorphous form. Only its size changes. Its gear stays unchanged. It returns to its true form if it dies.\nSignature Attack (Bite). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Distracting Attack (2 Ferocity). Make a signature attack. On a hit, the next attack against the target before the start of the mimic’s next turn has advantage.\nLevel 3, Adhesive Pseudopods (5 Ferocity). Choose any creatures within 5 ft. Each makes a Dexterity save against DC 10 + PB or is Grappled (escape DC 10 + PB).\nLevel 5, I’m You (8 Ferocity). Use Shapechanger to copy one Large or smaller creature the mimic sees within 5 ft. Only size changes, and the mimic reverts to its previous form at the start of its next turn. After transforming it can make a signature attack against the creature it copied. Hit or miss, the creature then makes a Wisdom save against DC 10 + PB. On a failure, until the start of the mimic’s next turn it has disadvantage on attacks and saves, and attacks against it have advantage."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Wearable Companion. Within 5 ft. of its caregiver, the mimic can enter the caregiver’s space, cover them, and take the form of clothing. Its space is not difficult terrain for the caregiver, who gains advantage on Dexterity (Stealth) checks. While neither is Incapacitated, the caregiver can change the clothing’s appearance at will without an action.\nAn attack that hits either the caregiver or the worn mimic hits both, and both take the full damage and effects. While worn, the mimic cannot move and can only use a bonus action to revert to its previous form. It also reverts automatically if it enters a rampage. On reverting, it stops being worn and enters the nearest unoccupied space of its choice."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mimic (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485947-mimic-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/mimic-companion-431d8a5e9039d353.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mimic_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -80093,100 +79865,23 @@
       {
         "id": "printing-509ce096ed4ff8ab0a483c76",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Monstrosity",
-              "Speed · 40 ft.",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 15",
-              "Int · 5",
-              "Wis · 12",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points, with one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Forests", "Woodlands"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A broad, tawny owlbear with a feathered face, hooked beak and curved talons."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor 13 + PB. Saves Strength +3 + PB and Constitution +2 + PB. Skills Athletics +3 + PB and Perception +1 + PB. Darkvision 60 ft. Passive Perception 11 + PB."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Sight and Smell. The owlbear has advantage on Wisdom (Perception) checks that rely on sight or smell."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Claw). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB slashing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Violent Attack (2 Ferocity). Make a signature attack. A hit deals extra damage equal to PB and lets the owlbear move the target 5 ft. in any direction.\nLevel 3, Owlie Oop (5 Ferocity). Leap up to half speed without provoking opportunity attacks. On landing, every creature within 5 ft. of the owlbear makes a Strength save against DC 10 + PB or falls Prone.\nLevel 5, Bear Hug (8 Ferocity). Choose a visible creature within 5 ft. It makes a Dexterity save against DC 10 + PB. A failure deals PBd10 bludgeoning damage and leaves it Grappled, with escape DC 10 + PB. On success it takes half damage. While grappled this way it is Restrained. Using Bear Hug or the signature attack against a different target ends the grapple."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Give a Hoot (long rest). The owlbear hoots. If its caregiver hears it, the caregiver gains 5 × PB temporary hit points."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Owlbear (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485976-owlbear-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/owlbear-companion-9c38888ac78e45de.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "owlbear_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]

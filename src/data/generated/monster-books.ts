@@ -1874,6 +1874,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     srd_5_1: ['basic_rules_2018', 'ddex1_10_tyranny_in_phlan', 'monster_manual_2014'],
     srd_5_2_1: [],
   },
+  basilisk_companion: {
+    flee_mortals: [],
+  },
   basilisk_mcdm: {
     flee_mortals: ['where_evil_lives'],
   },
@@ -3112,6 +3115,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ],
     srd_5_2_1: [],
   },
+  chimera_companion: {
+    flee_mortals: [],
+  },
   chimera_mcdm: {
     flee_mortals: ['where_evil_lives'],
   },
@@ -3232,6 +3238,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     storm_king_s_thunder: [],
   },
   clawfish: {
+    flee_mortals: [],
+  },
+  clawfish_companion: {
     flee_mortals: [],
   },
   clawfoot: {
@@ -3662,6 +3671,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'tomb_of_annihilation',
       'waterdeep_dragon_heist',
     ],
+    flee_mortals: [],
     monster_manual_2014: [],
     monster_manual_2024: [],
   },
@@ -10155,6 +10165,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     tome_of_beasts: [],
   },
   lich: {
+    flee_mortals: [],
     monster_manual_2014: ['princes_of_the_apocalypse_online_supplement', 'srd_5_1'],
     monster_manual_2024: [],
     srd_5_2_1: [],
@@ -10185,6 +10196,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lightbender: {
     flee_mortals_public_preview: ['flee_mortals', 'where_evil_lives'],
+  },
+  lightbender_companion: {
+    flee_mortals: [],
   },
   lightning_eel: {
     flee_mortals: [],
@@ -11066,6 +11080,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   mimic_chair: {
     candlekeep_mysteries: [],
+  },
+  mimic_companion: {
+    flee_mortals: [],
   },
   mimic_mcdm: {
     flee_mortals: ['where_evil_lives'],
@@ -12458,6 +12475,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   owlbear: {
     monster_manual_2014: ['basic_rules_2018', 'ddex1_09_outlaws_of_the_iron_route', 'srd_5_1'],
     monster_manual_2024: ['srd_5_2_1'],
+  },
+  owlbear_companion: {
+    flee_mortals: [],
   },
   owlbear_mcdm: {
     flee_mortals: ['where_evil_lives'],
@@ -14540,6 +14560,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2024: ['srd_5_2_1'],
     srd_5_1: [],
   },
+  shambling_mound_companion: {
+    flee_mortals: [],
+  },
   shambling_mound_mcdm: {
     flee_mortals: [],
   },
@@ -16618,6 +16641,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     flee_mortals: [],
   },
   treant_sapling: {
+    flee_mortals: [],
     the_wild_beyond_the_witchlight: [],
   },
   treant_totem_elemental: {
@@ -18069,6 +18093,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'srd_5_1',
     ],
     monster_manual_2024: ['srd_5_2_1'],
+  },
+  wyvern_companion: {
+    flee_mortals: [],
   },
   wyvern_knight: {
     creature_codex: [],
