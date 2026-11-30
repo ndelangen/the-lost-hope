@@ -6,6 +6,7 @@ export default createLocation({
   illustration: '/assets/locations/skynet-illustration.png',
   icon: 'gi/GiCloudRing',
   type: 'settlement',
+  size: 'town',
   parent: refs.locations.three_sky_kingdoms,
   at: [845, 461],
   map: { url: '/assets/maps/skynet.jpg', width: 1536, height: 1024, schematicPositions: true },

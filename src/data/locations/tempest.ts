@@ -6,6 +6,7 @@ export default createLocation({
   icon: 'gi/GiWhirlwind',
   illustration: '/assets/locations/tempest-illustration.png',
   type: 'settlement',
+  size: 'town',
   parent: refs.locations.three_sky_kingdoms,
   at: [1260, 840],
   map: { url: '/assets/maps/tempest.jpg', width: 1536, height: 1024, schematicPositions: true },

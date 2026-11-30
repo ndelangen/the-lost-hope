@@ -4,6 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'Greenhollow',
   type: 'settlement',
+  size: 'village',
   parent: refs.locations.khardum,
   at: [1338, 1426],
   notes: [

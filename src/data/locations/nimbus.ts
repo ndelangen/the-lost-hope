@@ -12,6 +12,7 @@ export default createLocation({
   icon: 'lucide/Cloud',
   illustration: '/assets/locations/nimbus-illustration.png',
   type: 'settlement',
+  size: 'town',
   parent: refs.locations.three_sky_kingdoms,
   at: [338, 174],
   map: { url: '/assets/maps/nimbus.jpg', width: 1536, height: 1024, schematicPositions: true },

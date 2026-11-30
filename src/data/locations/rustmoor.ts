@@ -7,6 +7,7 @@ export default createLocation({
   icon: 'gi/GiWreckingBall',
   illustration: '/assets/locations/rustmoor-illustration.png',
   type: 'settlement',
+  size: 'city',
   parent: refs.locations.the_old_battlefield,
   at: [1960, 1000],
   notes: [
