@@ -775,9 +775,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ghosts_of_saltmarsh: [],
     tales_from_the_yawning_portal: [],
   },
-  amphisbaena_monstrosity: {
-    ghosts_of_saltmarsh: [],
-  },
   amphithere: {
     humblewood_tales: [],
   },
@@ -986,15 +983,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   animal_lord: {
     monster_manual_2024: [],
   },
-  animal_lord_forager: {
-    monster_manual_2024: ['monster_manual_2025'],
-  },
-  animal_lord_hunter: {
-    monster_manual_2024: ['monster_manual_2025'],
-  },
-  animal_lord_sage: {
-    monster_manual_2024: ['monster_manual_2025'],
-  },
   animated_armor: {
     ddal04_09_the_tempter: ['basic_rules_2018'],
     monster_manual_2014: ['ddex1_02_secrets_of_sokol_keep'],
@@ -1012,19 +1000,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   animated_breath: {
     fizban_s_treasury_of_dragons: [],
   },
-  animated_breath_acid_form: {
-    fizban_s_treasury_of_dragons: [],
-  },
   animated_breath_cold_form: {
-    fizban_s_treasury_of_dragons: [],
-  },
-  animated_breath_fire_form: {
-    fizban_s_treasury_of_dragons: [],
-  },
-  animated_breath_lightning_form: {
-    fizban_s_treasury_of_dragons: [],
-  },
-  animated_breath_poison_form: {
     fizban_s_treasury_of_dragons: [],
   },
   animated_broom: {
@@ -4135,15 +4111,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
   },
-  deathlock_mastermind_archfey_patron: {
-    mordenkainen_s_tome_of_foes: [],
-  },
-  deathlock_mastermind_fiend_patron: {
-    mordenkainen_s_tome_of_foes: [],
-  },
-  deathlock_mastermind_great_old_one_patron: {
-    mordenkainen_s_tome_of_foes: [],
-  },
   deathlock_wight: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
@@ -5165,9 +5132,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     srd_5_1: ['princes_of_the_apocalypse_online_supplement'],
     srd_5_2_1: [],
   },
-  dust_mephit_summoner: {
-    monster_manual_2014: [],
-  },
   duvessa_shane: {
     storm_king_s_thunder: [],
   },
@@ -5315,24 +5279,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     fizban_s_treasury_of_dragons: [],
   },
   elder_dinosaur: {
-    plane_shift_ixalan: [],
-  },
-  elder_dinosaur_etali_primal_storm: {
-    plane_shift_ixalan: [],
-  },
-  elder_dinosaur_ghalta_primal_hunger: {
-    plane_shift_ixalan: [],
-  },
-  elder_dinosaur_nezahal_primal_tide: {
-    plane_shift_ixalan: [],
-  },
-  elder_dinosaur_tetzimoc_primal_death: {
-    plane_shift_ixalan: [],
-  },
-  elder_dinosaur_zacama_primal_calamity: {
-    plane_shift_ixalan: [],
-  },
-  elder_dinosaur_zetalpa_primal_dawn: {
     plane_shift_ixalan: [],
   },
   elder_ghost_boar: {
@@ -7163,9 +7109,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: ['spelljammer_academy'],
     mordenkainen_s_tome_of_foes: [],
   },
-  giff_gunpowder_keg_variant: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-  },
   giff_shipmate: {
     spelljammer_adventures_in_space: ['spelljammer_academy'],
   },
@@ -7910,73 +7853,13 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'volo_s_guide_to_monsters',
     ],
   },
-  grung_blue: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
   grung_elite_warrior: {
     mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
     tomb_of_annihilation: [],
   },
-  grung_elite_warrior_blue: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_elite_warrior_gold: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_elite_warrior_green: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_elite_warrior_orange: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_elite_warrior_purple: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_elite_warrior_red: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_gold: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_green: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_orange: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_purple: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  grung_red: {
-    mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
   grung_wildling: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     volo_s_guide_to_monsters: ['tomb_of_annihilation'],
-  },
-  grung_wildling_blue: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-    volo_s_guide_to_monsters: [],
-  },
-  grung_wildling_gold: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-    volo_s_guide_to_monsters: [],
-  },
-  grung_wildling_green: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-    volo_s_guide_to_monsters: [],
-  },
-  grung_wildling_orange: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-    volo_s_guide_to_monsters: [],
-  },
-  grung_wildling_purple: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-    volo_s_guide_to_monsters: [],
-  },
-  grung_wildling_red: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-    volo_s_guide_to_monsters: [],
   },
   grunka: {
     the_orrery_of_the_wanderer: [],
@@ -8025,21 +7908,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'rise_of_tiamat',
     ],
     mordenkainen_presents_monsters_of_the_multiverse: ['volo_s_guide_to_monsters'],
-  },
-  guard_drake_black: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-  },
-  guard_drake_blue: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-  },
-  guard_drake_green: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-  },
-  guard_drake_red: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
-  },
-  guard_drake_white: {
-    mordenkainen_presents_monsters_of_the_multiverse: [],
   },
   guardian_giant: {
     guildmasters_guide_to_ravnica: [],
@@ -8165,9 +8033,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
       'icewind_dale_rime_of_the_frostmaiden',
     ],
     princes_of_the_apocalypse_online_supplement: [],
-  },
-  half_ogre_ogrillon: {
-    monster_manual_2014: [],
   },
   half_red_dragon_gladiator: {
     rise_of_tiamat: [],
@@ -8968,17 +8833,11 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     srd_5_1: [],
     srd_5_2_1: [],
   },
-  ice_devil_spear_variant: {
-    monster_manual_2014: [],
-  },
   ice_mephit: {
     monster_manual_2014: ['princes_of_the_apocalypse_online_supplement'],
     monster_manual_2024: [],
     srd_5_1: [],
     srd_5_2_1: [],
-  },
-  ice_mephit_summoner: {
-    monster_manual_2014: [],
   },
   ice_piercer: {
     icewind_dale_rime_of_the_frostmaiden: [],
@@ -10767,9 +10626,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2024: [],
     srd_5_1: [],
     srd_5_2_1: [],
-  },
-  magma_mephit_summoner: {
-    monster_manual_2014: [],
   },
   magma_octopus: {
     tome_of_beasts_2: [],
@@ -12716,9 +12572,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   pentadrone: {
     monster_manual_2014: ['planescape_adventures_in_the_multiverse', 'tomb_of_annihilation'],
   },
-  pentadrone_rogue: {
-    monster_manual_2014: [],
-  },
   percival_de_rolo: {
     tal_dorei_campaign_setting_reborn: [],
   },
@@ -12793,9 +12646,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   phantom_warrior: {
     curse_of_strahd: ['ddal04_09_the_tempter', 'ddal04_14_the_darklord'],
-  },
-  phantom_warrior_archer: {
-    curse_of_strahd: [],
   },
   pharblex_spattergoo: {
     hoard_of_the_dragon_queen: [],
@@ -14106,9 +13956,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2014: ['ghosts_of_saltmarsh'],
   },
   sahuagin_warlock_of_ukotoa: {
-    explorer_s_guide_to_wildemount: [],
-  },
-  sahuagin_warlock_of_ukotoa_variant: {
     explorer_s_guide_to_wildemount: [],
   },
   sahuagin_warrior: {
@@ -16018,9 +15865,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   swarm_of_insects_beetles: {
     monster_manual_2014: [],
   },
-  swarm_of_insects_bullet_ants: {
-    flee_mortals: [],
-  },
   swarm_of_insects_centipedes: {
     monster_manual_2014: [],
   },
@@ -16521,15 +16365,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   thri_kreen_psion: {
     monster_manual_2024: [],
   },
-  thri_kreen_psionics_variant: {
-    monster_manual_2014: [],
-  },
-  thri_kreen_weapons_and_psionics: {
-    monster_manual_2014: [],
-  },
-  thri_kreen_weapons_variant: {
-    monster_manual_2014: [],
-  },
   thrummren: {
     tome_of_beasts_2: [],
   },
@@ -16882,9 +16717,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   troll_limbjumble: {
     flee_mortals: [],
   },
-  troll_loathsome_limbs: {
-    monster_manual_2014: [],
-  },
   troll_mcdm: {
     flee_mortals: ['where_evil_lives'],
   },
@@ -17124,39 +16956,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     storm_king_s_thunder: [],
   },
   uthgardt_shaman: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_black_lion: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_black_raven: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_blue_bear: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_elk: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_gray_wolf: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_great_worm: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_griffon: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_red_tiger: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_sky_pony: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_thunderbeast: {
-    storm_king_s_thunder: [],
-  },
-  uthgardt_shaman_tree_ghost: {
     storm_king_s_thunder: [],
   },
   uvashar: {
@@ -18134,9 +17933,6 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   witchlight_hand: {
     the_wild_beyond_the_witchlight: [],
   },
-  witchlight_hand_medium: {
-    the_wild_beyond_the_witchlight: [],
-  },
   witchlight_hand_small: {
     the_wild_beyond_the_witchlight: [],
   },
@@ -18726,15 +18522,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ],
   },
   yuan_ti_malison_type_1: {
-    monster_manual_2014: ['tomb_of_annihilation'],
     monster_manual_2024: [],
   },
   yuan_ti_malison_type_2: {
-    monster_manual_2014: ['tomb_of_annihilation'],
     monster_manual_2024: [],
   },
   yuan_ti_malison_type_3: {
-    monster_manual_2014: ['tomb_of_annihilation'],
     monster_manual_2024: [],
   },
   yuan_ti_malison_type_4: {

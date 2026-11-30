@@ -7313,29 +7313,6 @@
             "key": "tales_from_the_yawning_portal"
           }
         }
-      },
-      {
-        "id": "printing-b60e13f363067ee7ee8ed999",
-        "label": "Ghosts of Saltmarsh",
-        "source": "https://www.dndbeyond.com/monsters/309672-amphisbaena-monstrosity",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/10845/333/1000/1000/637266669673020153.jpeg",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "amphisbaena_monstrosity"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ghosts_of_saltmarsh"
-          }
-        },
-        "variantName": "Monstrosity",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/amphisbaena-monstrosity-05356f75bbe9e841.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ]
       }
     ],
     "groups": ["Monstrosity"],
@@ -11311,141 +11288,6 @@
             "key": "monster_manual_2024"
           }
         }
-      },
-      {
-        "id": "printing-d206cd3c7c9461d44bc4e462",
-        "label": "Monster Manual (2024)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3b%20forager_xmm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/598/1000/1000/638741963752331239.png",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animal-lord-forager-653ce0d32b4cd7f0.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_forager"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2024"
-          }
-        },
-        "variantName": "Forager"
-      },
-      {
-        "id": "printing-9027673ca286f11e0fe7",
-        "label": "Monster Manual (2025)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20forager_xmm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_forager"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2025"
-          }
-        },
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animal-lord-forager-f625602b33969702.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ],
-        "variantName": "Forager"
-      },
-      {
-        "id": "printing-c2eeeca86a524c23d91941ee",
-        "label": "Monster Manual (2024)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3b%20hunter_xmm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/600/1000/1000/638741963755632421.png",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animal-lord-50d89ad238450182.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_hunter"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2024"
-          }
-        },
-        "variantName": "Hunter"
-      },
-      {
-        "id": "printing-b7bb2ea5f92ff4dd4dd6",
-        "label": "Monster Manual (2025)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20hunter_xmm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_hunter"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2025"
-          }
-        },
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animal-lord-hunter-08db0e9c088840b3.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ],
-        "variantName": "Hunter"
-      },
-      {
-        "id": "printing-417f14bb48bbc96bbb2b4937",
-        "label": "Monster Manual (2024)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3b%20sage_xmm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47159/33/1000/1000/638742841266035680.png",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animal-lord-sage-74c70a650fc2d5c8.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_sage"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2024"
-          }
-        },
-        "variantName": "Sage"
-      },
-      {
-        "id": "printing-d378276947ce7c3a4bcf",
-        "label": "Monster Manual (2025)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20sage_xmm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_sage"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2025"
-          }
-        },
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animal-lord-sage-1a0398d2d0174323.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ],
-        "variantName": "Sage"
       }
     ],
     "groups": ["Celestial"],
@@ -11807,29 +11649,6 @@
         }
       },
       {
-        "id": "printing-e9659686c96eb5241589dd5e",
-        "label": "Fizban's Treasury of Dragons",
-        "source": "https://www.dndbeyond.com/monsters/2059699-animated-breath-acid-form",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/150/1000/1000/637707682347867749.jpeg",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animated_breath_acid_form"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "fizban_s_treasury_of_dragons"
-          }
-        },
-        "variantName": "Acid Form",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animated-breath-acid-form-4a4031d908c00819.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ]
-      },
-      {
         "id": "printing-388870a4ea59a50fa84ad1d6",
         "label": "Fizban's Treasury of Dragons",
         "source": "https://www.dndbeyond.com/monsters/2059700-animated-breath-cold-form",
@@ -11848,75 +11667,6 @@
         "art": [
           {
             "file": "/assets/library/worker-art/animated-breath-cold-form-58fb32b795c50cf9.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ]
-      },
-      {
-        "id": "printing-ca4929d000ea68e3f059e6d5",
-        "label": "Fizban's Treasury of Dragons",
-        "source": "https://www.dndbeyond.com/monsters/2059701-animated-breath-fire-form",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/156/1000/1000/637707682356447355.jpeg",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animated_breath_fire_form"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "fizban_s_treasury_of_dragons"
-          }
-        },
-        "variantName": "Fire Form",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animated-breath-fire-form-721b63f5134c1ec0.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ]
-      },
-      {
-        "id": "printing-a57cc950b605824b11ca3ac5",
-        "label": "Fizban's Treasury of Dragons",
-        "source": "https://www.dndbeyond.com/monsters/2059702-animated-breath-lightning-form",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/159/1000/1000/637707682360971266.jpeg",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animated_breath_lightning_form"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "fizban_s_treasury_of_dragons"
-          }
-        },
-        "variantName": "Lightning Form",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animated-breath-lightning-form-b809a72b970dd3b5.png",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ]
-      },
-      {
-        "id": "printing-8e78ab11f77b089b756fdec3",
-        "label": "Fizban's Treasury of Dragons",
-        "source": "https://www.dndbeyond.com/monsters/2059703-animated-breath-poison-form",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/162/1000/1000/637707682365183303.jpeg",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animated_breath_poison_form"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "fizban_s_treasury_of_dragons"
-          }
-        },
-        "variantName": "Poison Form",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/animated-breath-poison-form-d5cd9b5468d30a4b.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -56516,72 +56266,6 @@
             "key": "mordenkainen_s_tome_of_foes"
           }
         }
-      },
-      {
-        "id": "printing-a20c2006e1622066190a9d21",
-        "label": "Mordenkainen’s Tome of Foes",
-        "source": "https://5e.tools/bestiary.html#deathlock%20mastermind%20(archfey%20patron)_mtf",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/deathlock-mastermind-5f14b7e8ce33015e.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "deathlock_mastermind_archfey_patron"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "mordenkainen_s_tome_of_foes"
-          }
-        },
-        "variantName": "Archfey Patron"
-      },
-      {
-        "id": "printing-454f7fae8e4feda0d55aa199",
-        "label": "Mordenkainen’s Tome of Foes",
-        "source": "https://5e.tools/bestiary.html#deathlock%20mastermind%20(fiend%20patron)_mtf",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/deathlock-mastermind-5f14b7e8ce33015e.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "deathlock_mastermind_fiend_patron"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "mordenkainen_s_tome_of_foes"
-          }
-        },
-        "variantName": "Fiend Patron"
-      },
-      {
-        "id": "printing-99b38a570b2ae2e7b0d1e4a8",
-        "label": "Mordenkainen’s Tome of Foes",
-        "source": "https://5e.tools/bestiary.html#deathlock%20mastermind%20(great%20old%20one%20patron)_mtf",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/deathlock-mastermind-5f14b7e8ce33015e.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "deathlock_mastermind_great_old_one_patron"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "mordenkainen_s_tome_of_foes"
-          }
-        },
-        "variantName": "Great Old One Patron"
       }
     ],
     "groups": ["Undead"]
@@ -73861,28 +73545,6 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      },
-      {
-        "id": "printing-0ea5b590315d6f1bdb76",
-        "label": "Monster Manual (2014)",
-        "source": "https://5e.tools/bestiary.html#dust%20mephit%20(summoner)_mm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "dust_mephit_summoner"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2014"
-          }
-        },
-        "variantName": "Summoner",
-        "art": [
-          {
-            "file": "/assets/library/monsters/dust-mephit.webp",
-            "credit": "OpenAI ImageGen · The Lost Hope"
-          }
-        ]
       }
     ],
     "art": [
@@ -75926,102 +75588,6 @@
             "key": "plane_shift_ixalan"
           }
         }
-      },
-      {
-        "id": "printing-d3978c2d1e4fd9fa5bc8048e",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#elder%20dinosaur%20(etali%2c%20primal%20storm)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "elder_dinosaur_etali_primal_storm"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        },
-        "variantName": "Etali, Primal Storm"
-      },
-      {
-        "id": "printing-58c5e451b00b62f34f9fdec7",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#elder%20dinosaur%20(ghalta%2c%20primal%20hunger)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "elder_dinosaur_ghalta_primal_hunger"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        },
-        "variantName": "Ghalta, Primal Hunger"
-      },
-      {
-        "id": "printing-99e20afda965fde840b26c18",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#elder%20dinosaur%20(nezahal%2c%20primal%20tide)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "elder_dinosaur_nezahal_primal_tide"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        },
-        "variantName": "Nezahal, Primal Tide"
-      },
-      {
-        "id": "printing-f1ea002e49ce169f45f8bc29",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#elder%20dinosaur%20(tetzimoc%2c%20primal%20death)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "elder_dinosaur_tetzimoc_primal_death"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        },
-        "variantName": "Tetzimoc, Primal Death"
-      },
-      {
-        "id": "printing-329b35c933c4844de215a628",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#elder%20dinosaur%20(zacama%2c%20primal%20calamity)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "elder_dinosaur_zacama_primal_calamity"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        },
-        "variantName": "Zacama, Primal Calamity"
-      },
-      {
-        "id": "printing-f4254d40c504049a73b7b291",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#elder%20dinosaur%20(zetalpa%2c%20primal%20dawn)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "elder_dinosaur_zetalpa_primal_dawn"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        },
-        "variantName": "Zetalpa, Primal Dawn"
       }
     ],
     "groups": ["Monstrosity"]

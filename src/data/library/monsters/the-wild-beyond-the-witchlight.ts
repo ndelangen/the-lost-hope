@@ -5321,6 +5321,51 @@ export default createPublicationMonsters({
         speed: { walk: 30 },
         scores: { str: 10, dex: 14, con: 11, int: 12, wis: 13, cha: 12 },
         skills: { sleight_of_hand: 'expert' },
+        options: [
+          {
+            key: 'medium',
+            name: 'Medium',
+            size: 'medium',
+            replaces: ['spellcasting', 'secret-expertise', 'pixie-dust'],
+            abilities: [
+              {
+                key: 'spellcasting',
+                name: 'Spellcasting',
+                timing: 'action',
+                icon: 'gi/GiWizardStaff',
+                text: [
+                  'As an action, cast ',
+                  refs.spells.dancing_lights_srd_5_1,
+                  ', ',
+                  refs.spells.message_srd_5_1,
+                  ', or ',
+                  refs.spells.prestidigitation_srd_5_1,
+                  ' at will using Charisma.',
+                ],
+              },
+              {
+                key: 'secret-expertise',
+                name: 'Secret Expertise',
+                timing: 'trait',
+                icon: 'gi/GiPaw',
+                text: [
+                  'Choose one additional skill bonus for the hand: Acrobatics +6, Animal Handling +5, Arcana +5, Athletics +4, Medicine +5, or Performance +5.',
+                ],
+              },
+              {
+                key: 'pixie-dust',
+                name: 'Pixie Dust',
+                timing: 'action',
+                icon: 'gi/GiMagicSwirl',
+                text: [
+                  'Give the hand or another visible creature within 5 ft. a 30-ft. flying speed for 1 minute. If it is still in the air when the effect expires, it descends safely, takes no falling damage, and lands on its feet.',
+                ],
+                uses: 1,
+                recharge: 'Long rest',
+              },
+            ],
+          },
+        ],
         abilities: [
           {
             key: 'spellcasting',
@@ -5367,93 +5412,6 @@ export default createPublicationMonsters({
             icon: 'gi/GiMagicSwirl',
             text: [
               'The hand sprinkles dust on itself or another visible creature within 5 ft. The recipient gains a fly speed of 30 ft. for 1 minute. If still airborne when it ends, the recipient drops safely and lands on its feet.',
-            ],
-            uses: 1,
-            recharge: 'Long rest',
-          },
-        ],
-      },
-    },
-    witchlight_hand_medium: {
-      name: 'Witchlight Hand (Medium)',
-      page: 27,
-      alignment: 'any alignment',
-      languages: ['Common plus one other language'],
-      tableNotes: [
-        [
-          'Size option: The published block supports both sizes. Medium has 9 HP (2d8) and Small has 7 HP (2d6). See Witchlight Hand (Small) for the other size option.',
-        ],
-        [
-          'Carnival staff: On duty, the hands wear fake butterfly wings. They agree to never harm other staff and to spend no longer than one day at a time away from the carnival.',
-        ],
-      ],
-      appearance: [
-        [
-          'A carnival employee with false butterfly wings strapped on their back during working hours.',
-        ],
-      ],
-      lore: [
-        [
-          "Witchlight hands staff the carnival's stalls, fix what breaks, feed the creatures, keep an eye out for thieves and carry out whatever Mister Witch commands. A few also perform on the side. They know and care about no world but the carnival. They promise never to hurt another member of staff and never to be gone for longer than a day. Small helpings of pixie dust come to them from Mister Witch and Mister Light, and most know a few minor magic tricks. Wages are a modest cut of the profits, and some take extra work to pay off debts.",
-        ],
-        ['Sources: ', 'The Wild Beyond the Witchlight'],
-      ],
-      habitats: ['Witchlight Carnival'],
-      stats: {
-        size: 'medium',
-        type: 'humanoid',
-        cr: '1/8',
-        ac: 12,
-        hitDice: '2d8',
-        speed: { walk: 30 },
-        scores: { str: 10, dex: 14, con: 11, int: 12, wis: 13, cha: 12 },
-        skills: { sleight_of_hand: 'expert' },
-        abilities: [
-          {
-            key: 'spellcasting',
-            name: 'Spellcasting',
-            timing: 'action',
-            icon: 'gi/GiWizardStaff',
-            text: [
-              'As an action, cast ',
-              refs.spells.dancing_lights_srd_5_1,
-              ', ',
-              refs.spells.message_srd_5_1,
-              ', or ',
-              refs.spells.prestidigitation_srd_5_1,
-              ' at will using Charisma.',
-            ],
-          },
-          {
-            key: 'secret-expertise',
-            name: 'Secret Expertise',
-            timing: 'trait',
-            icon: 'gi/GiPaw',
-            text: [
-              'Choose one additional skill bonus for the hand: Acrobatics +6, Animal Handling +5, Arcana +5, Athletics +4, Medicine +5, or Performance +5.',
-            ],
-          },
-          {
-            key: 'dagger',
-            name: 'Dagger',
-            timing: 'action',
-            icon: 'gi/GiThrownDaggers',
-            intent: 'damage',
-            attack: {
-              kind: 'melee',
-              ability: 'dex',
-              reach: 5,
-              thrown: [20, 60],
-              damage: [{ dice: '1d4', type: rules.piercing, addModifier: true }],
-            },
-          },
-          {
-            key: 'pixie-dust',
-            name: 'Pixie Dust',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Give the hand or another visible creature within 5 ft. a 30-ft. flying speed for 1 minute. If it is still in the air when the effect expires, it descends safely, takes no falling damage, and lands on its feet.',
             ],
             uses: 1,
             recharge: 'Long rest',

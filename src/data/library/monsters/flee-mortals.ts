@@ -28559,88 +28559,6 @@ export default createPublicationMonsters({
         ],
       },
     },
-    swarm_of_insects_bullet_ants: {
-      name: 'Swarm of Insects (Bullet Ants)',
-      alignment: 'unaligned',
-      languages: [],
-      tableNotes: [
-        ['Uses the printed base swarm with the Burrower and Sting options listed for ants.'],
-        ['Role: Soldier'],
-        ['Also immune to the Dazed and Flanked conditions (from the printed immunities).'],
-      ],
-      stats: {
-        swarmOf: 'tiny',
-        size: 'medium',
-        type: 'beast',
-        cr: '1/2',
-        ac: 12,
-        hitDice: '4d8',
-        speed: { walk: 20, climb: 20, burrow: 5 },
-        scores: { str: 3, dex: 14, con: 10, int: 2, wis: 9, cha: 2 },
-        senses: { blindsight: 10 },
-        damageResistances: [rules.bludgeoning, rules.piercing, rules.slashing],
-        conditionImmunities: [
-          rules.charmed,
-          rules.frightened,
-          rules.grappled,
-          rules.paralyzed,
-          rules.petrified,
-          rules.prone,
-          rules.restrained,
-          rules.stunned,
-        ],
-        abilities: [
-          {
-            key: 'multitudinous',
-            name: 'Multitudinous',
-            timing: 'trait',
-            icon: 'gi/GiPaw',
-            text: [
-              'The swarm has advantage on opportunity attacks and can make them when a creature leaves its reach even after taking Disengage.',
-            ],
-          },
-          {
-            key: 'swarm',
-            name: 'Swarm',
-            timing: 'trait',
-            icon: 'lucide/UsersRound',
-            text: [
-              'The swarm and other creatures can share occupied spaces. An opening that fits one Tiny insect fits the swarm. The swarm cannot regain HP or gain temporary HP.',
-            ],
-          },
-          {
-            key: 'sting',
-            name: 'Sting',
-            timing: 'action',
-            icon: 'gi/GiPoisonBottle',
-            intent: 'damage',
-            attack: {
-              kind: 'melee',
-              ability: 'dex',
-              reach: 5,
-              damage: [
-                { dice: '1d4', type: rules.piercing },
-                { dice: '2d6', type: rules.poison },
-              ],
-            },
-            text: [
-              'At half HP or less, the hit deals 1 piercing plus ',
-              { roll: '1d6' },
-              ' poison damage.',
-            ],
-          },
-          {
-            key: 'distracting-buzz',
-            name: 'Distracting Buzz',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              "The swarm can use this action while it has at least half its HP. Until the start of the swarm's next turn, creatures within 15 ft. that hear it have disadvantage on attacks against any other target.",
-            ],
-          },
-        ],
-      },
-    },
     swarm_of_insects_mcdm: {
       name: 'Swarm of Insects (MCDM)',
       alignment: 'unaligned',
@@ -28674,6 +28592,37 @@ export default createPublicationMonsters({
           rules.prone,
           rules.restrained,
           rules.stunned,
+        ],
+        options: [
+          {
+            key: 'bullet-ants',
+            name: 'Bullet Ants',
+            speed: { burrow: 5 },
+            replaces: ['bite'],
+            abilities: [
+              {
+                key: 'sting',
+                name: 'Sting',
+                timing: 'action',
+                icon: 'gi/GiPoisonBottle',
+                intent: 'damage',
+                attack: {
+                  kind: 'melee',
+                  ability: 'dex',
+                  reach: 5,
+                  damage: [
+                    { dice: '1d4', type: rules.piercing },
+                    { dice: '2d6', type: rules.poison },
+                  ],
+                },
+                text: [
+                  'At half HP or less, the hit deals 1 piercing plus ',
+                  { roll: '1d6' },
+                  ' poison damage.',
+                ],
+              },
+            ],
+          },
         ],
         abilities: [
           {
