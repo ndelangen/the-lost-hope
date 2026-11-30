@@ -3,7 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Captain Squawk',
-  avatar: '/assets/beasts/captain-squawk-portrait.png',
+  avatar: '/assets/beasts/captain-squawk-portrait.webp',
   previousPortraits: [
     { url: '/assets/beasts/captain-squawk.jpg', description: 'Previous beast portrait' },
   ],

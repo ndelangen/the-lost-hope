@@ -4,7 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'Tempest',
   icon: 'gi/GiWhirlwind',
-  illustration: '/assets/locations/tempest-illustration.png',
+  illustration: '/assets/locations/tempest-illustration.webp',
   type: 'settlement',
   size: 'town',
   parent: refs.locations.three_sky_kingdoms,

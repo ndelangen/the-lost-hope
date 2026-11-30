@@ -17,6 +17,6 @@ export default createEvent({
     ],
   ],
   illustrations: [
-    '/assets/scenes/the-party-carries-the-sleeping-cassian-in-the-bag-of-holding.png',
+    '/assets/scenes/the-party-carries-the-sleeping-cassian-in-the-bag-of-holding.webp',
   ],
 })

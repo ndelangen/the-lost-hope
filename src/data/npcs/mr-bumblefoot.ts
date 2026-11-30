@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Mr. Bumblefoot',
-  avatar: '/assets/npcs/mr-bumblefoot-portrait.png',
+  avatar: '/assets/npcs/mr-bumblefoot-portrait.webp',
   location: refs.locations.giggles_and_gadgets,
   notes: [
     [

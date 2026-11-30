@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Three Sky Kingdoms',
-  illustration: '/assets/locations/three-sky-kingdoms-illustration.png',
+  illustration: '/assets/locations/three-sky-kingdoms-illustration.webp',
   icon: 'gi/GiIsland',
   type: 'region',
   parent: refs.locations.world,

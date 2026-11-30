@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Goblin Grass-Keepers',
-  avatar: '/assets/npcs/goblin-grass-keepers-portrait.png',
+  avatar: '/assets/npcs/goblin-grass-keepers-portrait.webp',
   location: refs.locations.fajanet,
   species: 'Goblin',
   notes: [

@@ -6,7 +6,7 @@ export default createEvent({
   day: 24,
   location: refs.locations.nimbus,
   mark: { type: 'icon', name: 'gi/GiBlast' },
-  illustrations: ['/assets/scenes/the-green-beam-over-the-sky-islands.png'],
+  illustrations: ['/assets/scenes/the-green-beam-over-the-sky-islands.webp'],
   notes: [
     [
       'The flying fortress fired a beam of light and lightning directly toward ',

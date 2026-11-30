@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Meet Victor the lumberjack and Abraham the donkey',
   day: 10,
   location: refs.locations.badesh_forest,
-  illustrations: ['/assets/scenes/meet-victor-the-lumberjack-and-abraham-the-donkey.png'],
+  illustrations: ['/assets/scenes/meet-victor-the-lumberjack-and-abraham-the-donkey.webp'],
   mark: { type: 'icon', name: 'gi/GiWoodAxe' },
   notes: [
     [

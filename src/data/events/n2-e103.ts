@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Bob gives the party special daggers',
   day: 4,
   location: refs.locations.fajanet,
-  illustrations: ['/assets/scenes/bob-gives-the-party-special-daggers.png'],
+  illustrations: ['/assets/scenes/bob-gives-the-party-special-daggers.webp'],
   mark: { type: 'icon', name: 'gi/GiDaggers' },
   notes: [
     [

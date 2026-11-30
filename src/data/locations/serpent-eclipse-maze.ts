@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Serpent Eclipse Maze',
-  illustration: '/assets/locations/serpent-eclipse-maze-illustration.png',
+  illustration: '/assets/locations/serpent-eclipse-maze-illustration.webp',
   icon: 'gi/GiMaze',
   type: 'dungeon',
   parent: refs.locations.temple_of_the_serpent_eclipse,

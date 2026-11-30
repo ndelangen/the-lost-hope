@@ -4,7 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'The clogged mill',
   location: refs.locations.rustmoor,
-  illustrations: ['/assets/scenes/the-clogged-mill.png'],
+  illustrations: ['/assets/scenes/the-clogged-mill.webp'],
   setup: [
     [
       'A job from ',

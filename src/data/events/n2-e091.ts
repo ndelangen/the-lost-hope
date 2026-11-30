@@ -50,6 +50,6 @@ export default createEvent({
     ],
   ],
   illustrations: [
-    '/assets/scenes/the-party-repairs-the-crater-bridge-beneath-an-approaching-shadow.png',
+    '/assets/scenes/the-party-repairs-the-crater-bridge-beneath-an-approaching-shadow.webp',
   ],
 })

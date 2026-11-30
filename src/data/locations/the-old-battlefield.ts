@@ -6,7 +6,7 @@ export default createLocation({
   publicMapLandmark: true,
   aliases: ['The Scrapfields', 'The Graveyard of Giants', 'The Scarred Lands', 'The Meeting Front'],
   icon: 'gi/GiBattleMech',
-  illustration: '/assets/locations/the-old-battlefield-illustration.png',
+  illustration: '/assets/locations/the-old-battlefield-illustration.webp',
   type: 'wilderness',
   parent: refs.locations.vharza,
   at: [260, 326],

@@ -3,9 +3,9 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Knukkles',
-  avatar: '/assets/npcs/knukkles-portrait.png',
+  avatar: '/assets/npcs/knukkles-portrait.webp',
   previousPortraits: [
-    { url: '/assets/npcs/knukkles.png', description: 'Previous character portrait' },
+    { url: '/assets/npcs/knukkles.webp', description: 'Previous character portrait' },
   ],
   location: refs.locations.the_sullen_monk,
   species: 'unknown',

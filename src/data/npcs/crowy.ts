@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Crowy',
-  avatar: '/assets/npcs/crowy-portrait.png',
+  avatar: '/assets/npcs/crowy-portrait.webp',
   species: 'Talking crow',
   languages: ['Common'],
   notes: [

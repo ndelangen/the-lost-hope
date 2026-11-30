@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Hex',
-  avatar: '/assets/npcs/hex-portrait.png',
+  avatar: '/assets/npcs/hex-portrait.webp',
   memberships: [
     {
       organization: refs.organizations.adventurers_guild,

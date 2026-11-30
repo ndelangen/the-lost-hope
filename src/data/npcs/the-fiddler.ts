@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'The Fiddler',
-  avatar: '/assets/npcs/the-fiddler-portrait.png',
+  avatar: '/assets/npcs/the-fiddler-portrait.webp',
   location: refs.locations.borris_s_gambling_den,
   notes: [
     [

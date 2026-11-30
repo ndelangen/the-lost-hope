@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Skynet Market Square',
-  illustration: '/assets/locations/skynet-market-square-illustration.png',
+  illustration: '/assets/locations/skynet-market-square-illustration.webp',
   icon: 'gi/GiDoubleStreetLights',
   type: 'landmark',
   parent: refs.locations.skynet,

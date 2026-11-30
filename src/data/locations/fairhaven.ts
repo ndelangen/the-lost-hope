@@ -4,7 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'Fairhaven',
   icon: 'gi/GiMedievalGate',
-  illustration: '/assets/locations/fairhaven-illustration.png',
+  illustration: '/assets/locations/fairhaven-illustration.webp',
   type: 'settlement',
   size: 'town',
   parent: refs.locations.the_sundered_march,

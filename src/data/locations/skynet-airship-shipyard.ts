@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Skynet Airship Shipyard',
-  illustration: '/assets/locations/skynet-airship-shipyard-illustration.png',
+  illustration: '/assets/locations/skynet-airship-shipyard-illustration.webp',
   icon: 'gi/GiShipWheel',
   type: 'district',
   parent: refs.locations.skynet,

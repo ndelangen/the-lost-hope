@@ -4,7 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'Two crews, one crystal',
   location: refs.locations.rustmoor,
-  illustrations: ['/assets/scenes/two-crews-one-crystal.png'],
+  illustrations: ['/assets/scenes/two-crews-one-crystal.webp'],
   npcs: [refs.npcs.grisk, refs.npcs.brakka, refs.npcs.vesk],
   setup: [
     [

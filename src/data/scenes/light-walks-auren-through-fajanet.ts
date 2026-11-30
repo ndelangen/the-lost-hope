@@ -5,8 +5,8 @@ export default createScene({
   name: 'Light walks Auren through Fajanet',
   location: refs.locations.fajanet,
   illustrations: [
-    '/assets/scenes/light-walks-auren-through-fajanet.png',
-    '/assets/scenes/light-walks-auren-through-fajanet-night.png',
+    '/assets/scenes/light-walks-auren-through-fajanet.webp',
+    '/assets/scenes/light-walks-auren-through-fajanet-night.webp',
   ],
   handouts: ['still_alive'],
   alternateLocations: [

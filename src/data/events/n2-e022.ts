@@ -5,7 +5,7 @@ export default createEvent({
   name: "William's bathroom experience",
   day: 2,
   location: refs.locations.fajanet_guildhall_bathroom,
-  illustrations: ['/assets/scenes/william-s-bathroom-experience.png'],
+  illustrations: ['/assets/scenes/william-s-bathroom-experience.webp'],
   mark: { type: 'icon', name: 'lucide/Toilet' },
   notes: [
     [

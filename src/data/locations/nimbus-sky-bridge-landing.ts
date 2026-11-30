@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Nimbus Sky Bridge Landing',
-  illustration: '/assets/locations/nimbus-illustration.png',
+  illustration: '/assets/locations/nimbus-illustration.webp',
   icon: 'gi/GiWoodenPier',
   type: 'landmark',
   parent: refs.locations.nimbus,

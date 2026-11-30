@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Light instructs the party to use the trapdoor',
   day: 9,
   location: refs.locations.fajanet,
-  illustrations: ['/assets/scenes/light-instructs-the-party-to-use-the-trapdoor.png'],
+  illustrations: ['/assets/scenes/light-instructs-the-party-to-use-the-trapdoor.webp'],
   mark: { type: 'icon', name: 'gi/GiFloorHatch' },
   notes: [
     [

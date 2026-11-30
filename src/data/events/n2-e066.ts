@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Monster-summoning wizards destroy Fairhaven',
   day: 14,
   location: refs.locations.fairhaven,
-  illustrations: ['/assets/scenes/monster-summoning-wizards-destroy-fairhaven.png'],
+  illustrations: ['/assets/scenes/monster-summoning-wizards-destroy-fairhaven.webp'],
   mark: { type: 'icon', name: 'gi/GiMonsterGrasp' },
   notes: [
     [

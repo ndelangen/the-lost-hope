@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Stefanio',
-  avatar: '/assets/npcs/stefanio-portrait.png',
+  avatar: '/assets/npcs/stefanio-portrait.webp',
   location: refs.locations.nimbus,
   notes: [
     [

@@ -16,6 +16,6 @@ export default createLocation({
       '.',
     ],
   ],
-  illustration: '/assets/locations/fajanet-illustration.png',
+  illustration: '/assets/locations/fajanet-illustration.webp',
   map: { url: '/assets/locations/fajanet.png', width: 1200, height: 800 },
 })

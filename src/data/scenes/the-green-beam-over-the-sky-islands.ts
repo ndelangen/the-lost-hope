@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The green beam over the sky islands',
-  illustrations: ['/assets/scenes/the-green-beam-over-the-sky-islands.png'],
+  illustrations: ['/assets/scenes/the-green-beam-over-the-sky-islands.webp'],
   location: refs.locations.three_sky_kingdoms,
   npcs: [refs.npcs.crowy],
   setup: [
@@ -35,7 +35,7 @@ export default createScene({
               refs.pcs.swift_starblade,
               '’s player: he is there to see it first hand.',
             ],
-            [{ type: 'image', url: '/assets/scenes/the-green-beam-over-the-sky-islands.png' }],
+            [{ type: 'image', url: '/assets/scenes/the-green-beam-over-the-sky-islands.webp' }],
           ],
         },
         {

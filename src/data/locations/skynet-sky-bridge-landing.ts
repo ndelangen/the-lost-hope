@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Skynet Sky Bridge Landing',
-  illustration: '/assets/locations/skynet-sky-bridge-landing-illustration.png',
+  illustration: '/assets/locations/skynet-sky-bridge-landing-illustration.webp',
   icon: 'gi/GiMooringBollard',
   type: 'landmark',
   parent: refs.locations.skynet,

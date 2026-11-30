@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Penelope shows the party her original recipes',
   day: 13,
   location: refs.locations.penelope_s_underground_workshop,
-  illustrations: ['/assets/scenes/penelope-shows-the-party-her-original-recipes.png'],
+  illustrations: ['/assets/scenes/penelope-shows-the-party-her-original-recipes.webp'],
   mark: { type: 'avatar', of: refs.npcs.penelope },
   notes: [
     [

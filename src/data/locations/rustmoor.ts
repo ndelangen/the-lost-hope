@@ -5,7 +5,7 @@ export default createLocation({
   name: 'Rustmoor',
   publicMapLandmark: true,
   icon: 'gi/GiWreckingBall',
-  illustration: '/assets/locations/rustmoor-illustration.png',
+  illustration: '/assets/locations/rustmoor-illustration.webp',
   type: 'settlement',
   size: 'city',
   parent: refs.locations.the_old_battlefield,

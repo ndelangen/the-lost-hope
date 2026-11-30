@@ -5,7 +5,7 @@ export default createLocation({
   name: 'The Marshal’s Waters',
   publicMapLandmark: true,
   icon: 'gi/GiAtSea',
-  illustration: '/assets/locations/the-marshal-s-waters-illustration.png',
+  illustration: '/assets/locations/the-marshal-s-waters-illustration.webp',
   type: 'region',
   parent: refs.locations.world,
   at: [399, 614],

@@ -4,7 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'The Grand Hall',
   icon: 'gi/GiLitCandelabra',
-  illustration: '/assets/locations/the-grand-hall-illustration.png',
+  illustration: '/assets/locations/the-grand-hall-illustration.webp',
   type: 'building',
   parent: refs.locations.the_caves_of_steel,
   at: [525, 400],

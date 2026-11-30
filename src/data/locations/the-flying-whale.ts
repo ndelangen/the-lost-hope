@@ -4,7 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'The Flying Whale',
   icon: 'gi/GiCargoShip',
-  illustration: '/assets/locations/sylvias-flying-bazaar-illustration.png',
+  illustration: '/assets/locations/sylvias-flying-bazaar-illustration.webp',
   type: 'route',
   parent: refs.locations.world,
   notes: [

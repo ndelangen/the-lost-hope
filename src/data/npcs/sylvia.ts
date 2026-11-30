@@ -3,9 +3,9 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Sylvia',
-  avatar: '/assets/npcs/sylvia-portrait.png',
+  avatar: '/assets/npcs/sylvia-portrait.webp',
   previousPortraits: [
-    { url: '/assets/npcs/sylvia.png', description: 'Previous character portrait' },
+    { url: '/assets/npcs/sylvia.webp', description: 'Previous character portrait' },
   ],
   location: refs.locations.the_flying_whale,
   species: 'Human',

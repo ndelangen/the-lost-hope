@@ -631,7 +631,7 @@ describe('campaign chronology', () => {
   })
 
   it('shows Jim’s portrait as he looked on each event’s campaign day', () => {
-    expect(pcs.jim.avatar).toBe('/assets/pcs/jim-ghost.png')
+    expect(pcs.jim.avatar).toBe('/assets/pcs/jim-ghost.webp')
     expect(pcs.jim.previousPortraits?.map(({ url, until }) => [url, until])).toEqual([
       ['/assets/pcs/jim.jpg', 24],
       ['/assets/pcs/jim-kenku.jpg', 20],
@@ -654,7 +654,7 @@ describe('campaign chronology', () => {
     expect(eventMarkVisual(events.n2_e119)).toEqual({ type: 'avatar', url: '/assets/pcs/jim.jpg' })
     expect(eventMarkVisual({ ...events.n2_e119, day: 25 })).toEqual({
       type: 'avatar',
-      url: '/assets/pcs/jim-ghost.png',
+      url: '/assets/pcs/jim-ghost.webp',
     })
   })
 

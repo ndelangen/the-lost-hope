@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Borris’s Gambling Den',
-  illustration: '/assets/locations/borris-s-gambling-den-illustration.png',
+  illustration: '/assets/locations/borris-s-gambling-den-illustration.webp',
   icon: 'gi/GiToken',
   type: 'building',
   parent: refs.locations.nimbus,

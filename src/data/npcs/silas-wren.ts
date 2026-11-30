@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Silas Wren',
-  avatar: '/assets/npcs/silas-wren-portrait.png',
+  avatar: '/assets/npcs/silas-wren-portrait.webp',
   species: 'Human',
   notes: [
     [

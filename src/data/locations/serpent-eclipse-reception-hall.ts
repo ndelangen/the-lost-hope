@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Serpent Eclipse Reception Hall',
-  illustration: '/assets/locations/serpent-eclipse-reception-hall-illustration.png',
+  illustration: '/assets/locations/serpent-eclipse-reception-hall-illustration.webp',
   icon: 'gi/GiDesk',
   type: 'dungeon',
   parent: refs.locations.temple_of_the_serpent_eclipse,

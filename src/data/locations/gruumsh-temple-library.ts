@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Gruumsh Temple Library',
-  illustration: '/assets/locations/gruumsh-temple-library-illustration.png',
+  illustration: '/assets/locations/gruumsh-temple-library-illustration.webp',
   icon: 'lucide/Library',
   type: 'building',
   parent: refs.locations.gruumsh_war_temple,

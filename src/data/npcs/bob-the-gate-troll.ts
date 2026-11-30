@@ -3,9 +3,9 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Bob the gate troll',
-  avatar: '/assets/npcs/bob-the-gate-troll-portrait.png',
+  avatar: '/assets/npcs/bob-the-gate-troll-portrait.webp',
   previousPortraits: [
-    { url: '/assets/npcs/bob-the-gate-troll.png', description: 'Previous character portrait' },
+    { url: '/assets/npcs/bob-the-gate-troll.webp', description: 'Previous character portrait' },
   ],
   location: refs.locations.fajanet,
   species: 'Troll',

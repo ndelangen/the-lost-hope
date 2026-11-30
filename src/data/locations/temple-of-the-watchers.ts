@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Temple of the Watchers',
-  illustration: '/assets/locations/temple-of-the-watchers-illustration.png',
+  illustration: '/assets/locations/temple-of-the-watchers-illustration.webp',
   icon: 'gi/GiAllSeeingEye',
   type: 'building',
   parent: refs.locations.nimbus,
