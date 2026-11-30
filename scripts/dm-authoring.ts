@@ -70,6 +70,7 @@ export async function runCodex({
   cwd = ROOT,
   timeoutMs,
   effort = 'medium',
+  ephemeral = false,
 }: {
   prompt: string
   sandbox: 'read-only' | 'workspace-write'
@@ -78,6 +79,8 @@ export async function runCodex({
   timeoutMs: number
   /** How hard the model thinks: medium unless a caller needs less. */
   effort?: 'minimal' | 'low' | 'medium' | 'high'
+  /** Keep no session log on disk: for bulk runs nobody resumes, whose logs fill the disk. */
+  ephemeral?: boolean
 }): Promise<string> {
   const scratch = await mkdtemp(path.join(tmpdir(), 'dm-codex-'))
   try {
@@ -92,6 +95,7 @@ export async function runCodex({
       out,
     ]
     if (cwd !== ROOT) args.push('--skip-git-repo-check')
+    if (ephemeral) args.push('--ephemeral')
     args.push('-c', `model_reasoning_effort="${effort}"`)
     if (schema) {
       const schemaFile = path.join(scratch, 'schema.json')
