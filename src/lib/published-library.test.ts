@@ -109,7 +109,7 @@ test('preserves older beast mechanics as DM content under their own publication'
 test('keeps an existing default portrait ahead of its staged alternates', () => {
   const wolf = getLibraryEntry('monsters', 'wolf', true, 'srd-5-1')!
   const result = browseLibrary(false, 'wolf', 'monsters').find(({ slug }) => slug === 'wolf')
-  expect(wolf.art[0]?.file).toBe('/assets/library/beasts/wolf.png')
+  expect(wolf.art[0]?.file).toBe('/assets/library/beasts/wolf.webp')
   expect(result?.art?.file).toBe(wolf.art[0]?.file)
   expect(new Set(wolf.art.map(({ file }) => file)).size).toBe(wolf.art.length)
 })
