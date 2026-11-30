@@ -9,7 +9,7 @@ export default createOrganization({
     [
       'Long ago the Crown made a pact with ',
       refs.npcs.the_1st_marshal,
-      ': the dragon would protect Tombe. As the society grew strong under its protection, the island could no longer sustain it, so to keep protecting them the dragon demanded tribute: at first 100 human lives a month, to be eaten. The number has been adjusted as the population changed ever since.',
+      ': the dragon would protect Tombe. As the society grew strong under its protection, the island could no longer sustain it, so to keep protecting them the dragon demanded tribute: at first 100 human lives a month, to be eaten. The number has been adjusted as the population changed ever since, and it has grown far beyond that first hundred.',
     ],
     [
       'The Crown still governs, but how it exists and how it governs has changed beyond recognition over the generations. Over those years politics took the pact out of conversation and living memory, and the story was twisted in many ways. Its terms could be renegotiated; nobody remembers that.',
