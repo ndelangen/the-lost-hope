@@ -21911,75 +21911,6 @@
   },
   {
     "type": "monsters",
-    "slug": "halaster-puppet",
-    "name": "Halaster Puppet",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-339263aaff1f3098872d7ed8",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 8",
-              "Size · Medium",
-              "Type · Construct",
-              "Speed · walk 20 ft.",
-              "Passive Perception · 10",
-              "Initiative · 0",
-              "Strength · 10",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Alignment · neutral"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium construct. Named abilities include Antimagic Susceptibility."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison", "psychic", "poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["frightened", "exhaustion", "frightened, exhaustion"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Antimagic Susceptibility · dispel magic"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Antimagic Susceptibility · DC 15 · Dispel magic"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 31 · https://5e.tools/bestiary.html#halaster%20puppet_wdmm",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#halaster%20puppet_wdmm"
-      }
-    ],
-    "groups": ["Construct"]
-  },
-  {
-    "type": "monsters",
     "slug": "half-blue-dragon-gladiator",
     "name": "Half-Blue Dragon Gladiator",
     "summary": "",
@@ -25817,6 +25748,50 @@
         "art": [
           {
             "file": "/assets/library/creatures/reduced-threat-helmed-horror.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-2c7b69e8aa9b7494f81433d6",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#construct%20(helmed%20horror)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "construct_helmed_horror"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Construct",
+        "art": [
+          {
+            "file": "/assets/library/creatures/construct-helmed-horror.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-db64ebb55f8ddf2731aeb18a",
+        "label": "Plane Shift: Ixalan",
+        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(helmed%20horror)_psx",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stone_guardian_helmed_horror"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_ixalan"
+          }
+        },
+        "variantName": "Stone Guardian",
+        "art": [
+          {
+            "file": "/assets/library/creatures/stone-guardian-helmed-horror.png",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -33218,9 +33193,37 @@
             "key": "volo_s_guide_to_monsters"
           }
         }
+      },
+      {
+        "id": "printing-0f2d0084d80a4923ae9ede65",
+        "label": "Volo's Guide to Monsters",
+        "source": "https://www.dndbeyond.com/monsters/17283-mind-flayer-lich-illithilich",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mind_flayer_lich_illithilich"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "volo_s_guide_to_monsters"
+          }
+        },
+        "variantName": "Mind Flayer Lich",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/mind-flayer-lich-illithilich-da3a5b85d7190a10.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/mind-flayer-lich-illithilich-da3a5b85d7190a10.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -35644,90 +35647,6 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
-  },
-  {
-    "type": "monsters",
-    "slug": "iron-spider",
-    "name": "Iron Spider",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-14ac8b4a9d22f22face9254d",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 19",
-              "Hit points · 80",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 6",
-              "Initiative · 0",
-              "Strength · 18",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 3",
-              "Wisdom · 3",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large construct. Named abilities include Spider Climb, Antimagic Susceptibility, Web Cable."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison", "psychic", "poison, psychic"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": [
-              "Spider Climb",
-              "Antimagic Susceptibility · antimagic field · dispel magic · incapacitated · unconscious"
-            ]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": ["Web Cable"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Spider Climb",
-              "Antimagic Susceptibility · 1 minute · Incapacitated · Antimagic field · Dispel magic · Unconscious"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Web Cable · up to 50 feet · within 10 feet"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 165 · https://5e.tools/bestiary.html#iron%20spider_wdmm",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Antimagic field (spell) · https://5e.tools/spells.html#antimagic%20field_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#iron%20spider_wdmm"
-      }
-    ],
-    "groups": ["Construct"]
   },
   {
     "type": "monsters",
@@ -46615,333 +46534,6 @@
   },
   {
     "type": "monsters",
-    "slug": "lamordian-evangelist",
-    "name": "Lamordian Evangelist",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-d3f52d7133ce3bf6bfcc6dd4",
-        "label": "Project_Lamordia",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 9",
-              "Strength · 12",
-              "Dexterity · 9",
-              "Constitution · 10",
-              "Intelligence · 11",
-              "Wisdom · 9",
-              "Charisma · 13",
-              "Alignment · neutral",
-              "Challenge · None",
-              "XP · 0",
-              "Proficiency bonus · +2"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Quarterstaff, Feedback Loop."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Cha +3", "Charisma +3"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Persuasion +3, Religion +2"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Quarterstaff · Melee attack · +3 to hit · 1d6 + 1 bludgeoning damage · 1d8 + 1 bludgeoning damage · reach 5 ft.",
-              "Feedback Loop · Constitution save · DC 11 · 1d8 thunder damage · within 60 feet · end of its next turn · Deafened"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Charisma · Guidance · Cure Wounds",
-              "At will · Guidance",
-              "2/day · Cure Wounds"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Project_Lamordia · https://5e.tools/bestiary.html#lamordian%20evangelist_pl",
-              "Shield (item) · https://5e.tools/items.html#shield_xphb",
-              "Guidance (spell) · https://5e.tools/spells.html#guidance_xphb",
-              "Cure Wounds (spell) · https://5e.tools/spells.html#cure%20wounds_xphb",
-              "Deafened (condition) · https://5e.tools/conditionsdiseases.html#deafened_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#lamordian%20evangelist_pl"
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "lamordian-infiltrator",
-    "name": "Lamordian Infiltrator",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-70c9eb4572a1aa4f5f4b102b",
-        "label": "Project_Lamordia",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 9",
-              "Hit dice · 2d6 + 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 8",
-              "Dexterity · 13",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 12",
-              "Charisma · 9",
-              "Alignment · neutral",
-              "Challenge · None",
-              "XP · 0",
-              "Proficiency bonus · +2"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Dagger, Disengage."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +3", "Dexterity +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +3 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 1 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Sleight Of Hand +3, Stealth +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +3 to hit · 1d4 + 1 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Disengage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Project_Lamordia · https://5e.tools/bestiary.html#lamordian%20infiltrator_pl",
-              "Leather Armor (item) · https://5e.tools/items.html#leather%20armor_xphb",
-              "Disengage (action) · https://5e.tools/actions.html#disengage_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#lamordian%20infiltrator_pl"
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "lamordian-mercenary",
-    "name": "Lamordian Mercenary",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-6c548d555108a4da4374975b",
-        "label": "Project_Lamordia",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 11",
-              "Hit dice · 2d8 + 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 13",
-              "Dexterity · 10",
-              "Constitution · 12",
-              "Intelligence · 8",
-              "Wisdom · 11",
-              "Charisma · 9",
-              "Alignment · neutral",
-              "Challenge · None",
-              "XP · 0",
-              "Proficiency bonus · +2"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Greatclub, Pistol."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +3", "Strength +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greatclub · melee · +3 to hit · reach 5 ft. · 1d8 + 1 bludgeoning",
-              "Pistol · ranged · +2 to hit · range 30/90 ft. · 1d10 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Greatclub · Melee attack · +3 to hit · 1d8 + 1 bludgeoning damage · reach 5 ft.",
-              "Pistol · Ranged attack · +2 to hit · 1d10 piercing damage · range 30/90 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Project_Lamordia · https://5e.tools/bestiary.html#lamordian%20mercenary_pl",
-              "Chain Mail (item) · https://5e.tools/items.html#chain%20mail_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#lamordian%20mercenary_pl"
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "lamordian-technician",
-    "name": "Lamordian Technician",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-1df6d70c574b73153c87ea85",
-        "label": "Project_Lamordia",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 7",
-              "Hit dice · 2d8 - 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 8",
-              "Dexterity · 10",
-              "Constitution · 9",
-              "Intelligence · 13",
-              "Wisdom · 11",
-              "Charisma · 12",
-              "Alignment · neutral",
-              "Challenge · None",
-              "XP · 0",
-              "Proficiency bonus · +2"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid. Named abilities include Static Arc."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +3", "Intelligence +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Static Arc · melee or ranged · +3 to hit · reach 5 ft. · range 120 ft. · 1d10 lightning"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +3, History +3"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Static Arc · Melee or ranged attack · +3 to hit · 1d10 lightning damage · reach 5 ft. · range 120 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 11 · Minor Illusion · Burning Hands · Grease",
-              "At will · Minor Illusion",
-              "2/day each · Burning Hands, Grease"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Project_Lamordia · https://5e.tools/bestiary.html#lamordian%20technician_pl",
-              "Minor Illusion (spell) · https://5e.tools/spells.html#minor%20illusion_xphb",
-              "Burning Hands (spell) · https://5e.tools/spells.html#burning%20hands_xphb",
-              "Grease (spell) · https://5e.tools/spells.html#grease_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#lamordian%20technician_pl"
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
     "slug": "lampad",
     "name": "Lampad",
     "summary": "",
@@ -47800,160 +47392,6 @@
   },
   {
     "type": "monsters",
-    "slug": "left-hand-of-manshoon",
-    "name": "Left Hand of Manshoon",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-c24ccac78f61daaab8ea26f4",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 63",
-              "Hit dice · 18d4 + 18",
-              "Challenge · 12",
-              "Size · Tiny",
-              "Type · Undead",
-              "Speed · walk 30 ft., fly 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Tiny undead with challenge rating 12. Named abilities include Magic Resistance, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +13, History +13"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any six languages"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, deafened"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Blight · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "At will · disguise self, invisibility",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
-              "Level 4 (3 slots) · blight, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 119 · https://5e.tools/bestiary.html#left%20hand%20of%20manshoon_wdmm",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Blight (spell) · https://5e.tools/spells.html#blight_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#left%20hand%20of%20manshoon_wdmm"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
     "slug": "legacy-leech",
     "name": "Legacy Leech",
     "summary": "",
@@ -48056,52 +47494,6 @@
       }
     ],
     "groups": ["Unclassified"]
-  },
-  {
-    "type": "monsters",
-    "slug": "lela-vampire-spawn",
-    "name": "Lela (Vampire Spawn)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-e0ce9106efdac6ccc3f70dee",
-        "label": "DDAL04-05 - The Seer",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 60",
-              "Hit dice · 11d6 + 22",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Str · 16",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 12"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing"]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Undead"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/lela-vampire-spawn-a5ea90f57e89175f.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -49453,85 +48845,6 @@
       }
     ],
     "groups": ["Construct"]
-  },
-  {
-    "type": "monsters",
-    "slug": "lifferlas",
-    "name": "Lifferlas",
-    "summary": "",
-    "group": "Plant",
-    "printings": [
-      {
-        "id": "printing-48b37fb186e9fa958ce95eab",
-        "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 59",
-              "Hit dice · 7d12 + 14",
-              "Size · Huge",
-              "Type · Plant",
-              "Speed · walk 20 ft.",
-              "Passive Perception · 10",
-              "Strength · 19",
-              "Dexterity · 6",
-              "Constitution · 15",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 7",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge plant. Named abilities include False Appearance, Roleplaying Information, Slam."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +6 to hit · reach 10 ft. · 3d6 + 4 bludgeoning"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage vulnerabilities",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["bludgeoning, piercing"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["False Appearance", "Roleplaying Information"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Slam · Melee attack · +6 to hit · 3d6 + 4 bludgeoning damage · reach 10 ft."
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "References",
-            "lines": ["Storm King's Thunder, p. 250 · https://5e.tools/bestiary.html#lifferlas_skt"]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#lifferlas_skt"
-      }
-    ],
-    "groups": ["Plant"]
   },
   {
     "type": "monsters",
@@ -53109,88 +52422,6 @@
       {
         "file": "/assets/library/creatures/lu-zhong-yin.png",
         "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "luca-barbu-commoner",
-    "name": "Luca Barbu (Commoner)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-86ad23dfce3df3f6c2ff0205",
-        "label": "DDAL04-08 - The Broken One",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 3",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 17",
-              "Dex · 11",
-              "Con · 16",
-              "Int · 7",
-              "Wis · 9",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Fencepost · melee · +5 to hit · 1d10 + 3 bludgeoning"]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/luca-barbu-commoner-35511591d391fbf7.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "luca-the-revenant-revenant",
-    "name": "Luca the Revenant (Revenant)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-0f4baa9e6b193a046ebe3665",
-        "label": "DDAL04-08 - The Broken One",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 136",
-              "Hit dice · 16d8 + 64",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Undead"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/luca-the-revenant-revenant-33e25dbf4e60117b.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -58867,71 +58098,6 @@
   },
   {
     "type": "monsters",
-    "slug": "mechanical-bird",
-    "name": "Mechanical Bird",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-6b8341e3db8d0f813250a743",
-        "label": "Waterdeep: Dragon Heist",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 1",
-              "Challenge · Unknown",
-              "Size · Tiny",
-              "Type · Construct",
-              "Speed · fly 60 ft.",
-              "Passive Perception · 10",
-              "Initiative · 0",
-              "Strength · 10",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Alignment · neutral"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Tiny construct. Named abilities include Slam."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["poisoned"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": ["Slam · melee · +0 to hit · reach 5 ft. · 1d3 piercing (hit)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Slam · Melee attack · +0 to hit · 1d3 piercing damage · reach 5 ft."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dragon Heist, p. 46 · https://5e.tools/bestiary.html#mechanical%20bird_wdh"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#mechanical%20bird_wdh"
-      }
-    ],
-    "groups": ["Construct"]
-  },
-  {
-    "type": "monsters",
     "slug": "mechanical-golem",
     "name": "Mechanical Golem",
     "summary": "",
@@ -59777,149 +58943,6 @@
             "key": "mythic_odysseys_of_theros"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "melissara-shadowdusk",
-    "name": "Melissara Shadowdusk",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-0203076ff34575a135ba9a67",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · human",
-              "Alignment · neutral"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +13, History +13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Deep Speech, Draconic, Dwarvish"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Dimension door · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "At will · disguise self, invisibility",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
-              "Level 4 (3 slots) · dimension door, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 281 · https://5e.tools/bestiary.html#melissara%20shadowdusk_wdmm",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Dimension door (spell) · https://5e.tools/spells.html#dimension%20door_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#melissara%20shadowdusk_wdmm"
       }
     ],
     "groups": ["Humanoid"]
@@ -60940,34 +59963,6 @@
   },
   {
     "type": "monsters",
-    "slug": "merle-and-morris-mossbow",
-    "name": "Merle and Morris Mossbow",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-010d7d5cb55fae2bb56004bf",
-        "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 0", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "source": "https://www.dndbeyond.com/monsters/5174383-merle-and-morris-mossbow"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/merle-and-morris-mossbow-6c7a79c79c5d7df2.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "merregon",
     "name": "Merregon",
     "summary": "",
@@ -61778,55 +60773,6 @@
   },
   {
     "type": "monsters",
-    "slug": "militiaman-bandit",
-    "name": "Militiaman (Bandit)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-8b84089394a6828ed6b83e5e",
-        "label": "DDAL04-08 - The Broken One",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 11",
-              "Hit dice · 2d8 + 2",
-              "Challenge · 1/8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 11",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Scimitar · melee · +3 to hit · 1d6 + 1 slashing",
-              "Light Crossbow · ranged · +3 to hit · range 80/320 ft. · 1d8 + 1 piercing"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/militiaman-bandit-1e72db60b99e83c6.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "milivoj",
     "name": "Milivoj",
     "summary": "",
@@ -62452,37 +61398,6 @@
       }
     ],
     "groups": ["Aberration"]
-  },
-  {
-    "type": "monsters",
-    "slug": "mind-flayer-lich-illithilich",
-    "name": "Mind Flayer Lich (Illithilich)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-0f2d0084d80a4923ae9ede65",
-        "label": "Volo's Guide to Monsters",
-        "source": "https://www.dndbeyond.com/monsters/17283-mind-flayer-lich-illithilich",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "mind_flayer_lich_illithilich"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "volo_s_guide_to_monsters"
-          }
-        }
-      }
-    ],
-    "groups": ["Undead"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/mind-flayer-lich-illithilich-da3a5b85d7190a10.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -70684,155 +69599,6 @@
   },
   {
     "type": "monsters",
-    "slug": "nester",
-    "name": "Nester",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-e8155550364ef39f34b0954a",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Alignment · chaotic evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 12. Named abilities include Magic Resistance, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +13, History +13"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "Auran, Common, Draconic, Dwarvish, Giant, Terran, but can't speak (he uses Rary's telepathic bond to communicate)"
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Animate dead · Counterspell · Lightning bolt · Blight · Fire shield · Stoneskin · Cone of cold · Rary's telepathic bond · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "At will · disguise self, invisibility",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · animate dead, counterspell, lightning bolt",
-              "Level 4 (3 slots) · blight, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, Rary's telepathic bond, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 131 · https://5e.tools/bestiary.html#nester_wdmm",
-              "Rary's telepathic bond (spell) · https://5e.tools/spells.html#rary's%20telepathic%20bond_phb",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Animate dead (spell) · https://5e.tools/spells.html#animate%20dead_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Blight (spell) · https://5e.tools/spells.html#blight_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#nester_wdmm"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
     "slug": "nevermind-gnome-inventor",
     "name": "Nevermind Gnome Inventor",
     "summary": "",
@@ -76908,48 +75674,6 @@
   },
   {
     "type": "monsters",
-    "slug": "orc-blood-shaman-orc-war-chief",
-    "name": "Orc Blood Shaman (Orc War Chief)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-2295a5f057c1c8e09d72b785",
-        "label": "DDAL04-12 - The Raven",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 93",
-              "Hit dice · 11d8 + 44",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 18",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 13",
-              "Cha · 16"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/orc-blood-shaman-orc-war-chief-d7f55ca6a00613a3.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "orc-bloodrunner",
     "name": "Orc Bloodrunner",
     "summary": "",
@@ -77850,6 +76574,39 @@
         "edition": "2014 fifth edition",
         "status": "Combat summary",
         "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief"
+      },
+      {
+        "id": "printing-2295a5f057c1c8e09d72b785",
+        "label": "DDAL04-12 - The Raven",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 18",
+              "Hit points · 93",
+              "Hit dice · 11d8 + 44",
+              "Challenge · 4",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Str · 18",
+              "Dex · 12",
+              "Con · 18",
+              "Int · 11",
+              "Wis · 13",
+              "Cha · 16"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Orc Blood Shaman",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/orc-blood-shaman-orc-war-chief-d7f55ca6a00613a3.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Humanoid"],
@@ -86128,6 +84885,28 @@
         ],
         "edition": "4th edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-07281c0929a9051f80c9a1b6",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(pseudodragon)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_pseudodragon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-pseudodragon.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [

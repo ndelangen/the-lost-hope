@@ -5521,49 +5521,6 @@
   },
   {
     "type": "monsters",
-    "slug": "alina-vaduva-werewolf",
-    "name": "Alina Vaduva (Werewolf)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-7c8076ae76ec8195b6347620",
-        "label": "DDAL04-02 - The Beast",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 58",
-              "Hit dice · 9d8 + 18",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 40 ft."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite · melee · +4 to hit · reach 5 ft. · 1d8 + 2 piercing",
-              "Claws · melee · +4 to hit · reach 5 ft. · 2d4 + 2 slashing"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/alina-vaduva-werewolf-82bb4d4e0ba11251.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "aljanor-keenblade",
     "name": "Aljanor Keenblade",
     "summary": "",
@@ -11482,6 +11439,50 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-8213f4c947100fec146f1c43",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#construct%20(animated%20armor)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "construct_animated_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Construct",
+        "art": [
+          {
+            "file": "/assets/library/creatures/construct-animated-armor.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-0a67bc448b4b61e916e08588",
+        "label": "Plane Shift: Ixalan",
+        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(animated%20armor)_psx",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stone_guardian_animated_armor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_ixalan"
+          }
+        },
+        "variantName": "Stone Guardian",
+        "art": [
+          {
+            "file": "/assets/library/creatures/stone-guardian-animated-armor.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -12045,107 +12046,6 @@
   },
   {
     "type": "monsters",
-    "slug": "animated-knife",
-    "name": "Animated Knife",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-e172ffd4bb447ed0ad3d4b2e",
-        "label": "Explorer's Guide to Wildemount",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 12",
-              "Hit dice · 5d4",
-              "Challenge · 1/8",
-              "Size · Tiny",
-              "Type · Construct",
-              "Speed · walk 0 ft., fly 50 ft.",
-              "Passive Perception · 7",
-              "Strength · 12",
-              "Dexterity · 15",
-              "Constitution · 11",
-              "Intelligence · 1",
-              "Wisdom · 5",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Tiny construct with challenge rating 1/8. Named abilities include Antimagic Susceptibility, False Appearance, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +4", "Dexterity +4"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Dagger · melee · +4 to hit · reach 5 ft. · 1d4 + 1 piercing"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, charmed, deafened, frightened, paralyzed, petrified, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Antimagic Susceptibility · 1 minute · Incapacitated · Antimagic field · Dispel magic · Unconscious",
-              "False Appearance"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Dagger · Melee attack · +4 to hit · 1d4 + 1 piercing damage · reach 5 ft."]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Flying Sword"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Explorer's Guide to Wildemount, p. 248 · https://5e.tools/bestiary.html#animated%20knife_egw",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Antimagic field (spell) · https://5e.tools/spells.html#antimagic%20field_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb",
-              "Flying Sword (creature) · https://5e.tools/bestiary.html#flying%20sword_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#animated%20knife_egw"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/animated-knife.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "animated-object",
     "name": "Animated Object",
     "group": "Construct",
@@ -12600,110 +12500,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/animated-slime.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-staff",
-    "name": "Animated Staff",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-8e60fec03d02688c909e6f37",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 40",
-              "Size · Medium",
-              "Type · Construct",
-              "Speed · walk 0 ft., fly 30 ft.",
-              "Passive Perception · 12",
-              "Initiative · 1",
-              "Strength · 12",
-              "Dexterity · 12",
-              "Constitution · 10",
-              "Intelligence · 18",
-              "Wisdom · 14",
-              "Charisma · 10",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium construct. Named abilities include Charm, Staff of Frost, Melee Attack."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["cold"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Charm · DC 12 Cha · charmed"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Staff of Frost · cone of cold · fog cloud · ice storm · wall of ice",
-              "Melee Attack · melee · +5 to hit · reach 5 ft. · 2d6 bludgeoning (hit)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Charm · DC 12 Charisma save · 24 hours · DC 17 · Charmed · Athletics"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Staff of Frost · DC 12 · 1d6 + 4 · d20 · Cone of cold · Fog cloud · Ice storm · Wall of ice",
-              "Melee Attack · Melee attack · +5 to hit · 2d6 bludgeoning damage · 1 cold damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 262 · https://5e.tools/bestiary.html#animated%20staff_wdmm",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Athletics (skill) · https://5e.tools/skills.html#athletics_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Fog cloud (spell) · https://5e.tools/spells.html#fog%20cloud_phb",
-              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
-              "Wall of ice (spell) · https://5e.tools/spells.html#wall%20of%20ice_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#animated%20staff_wdmm"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/animated-staff.png",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -19799,185 +19595,6 @@
   },
   {
     "type": "monsters",
-    "slug": "avatar-of-death",
-    "name": "Avatar of Death",
-    "group": "Undead",
-    "summary": "",
-    "printings": [
-      {
-        "id": "srd-5-1",
-        "label": "SRD 5.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Type · Undead"]
-          }
-        ]
-      },
-      {
-        "id": "srd-5-2-1",
-        "label": "SRD 5.2.1",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · None", "Type · Undead"]
-          }
-        ]
-      },
-      {
-        "id": "printing-a9be57765be66e0a07f88a64",
-        "label": "Dungeon Master's Guide (2014)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Undead",
-              "Size · Medium",
-              "Alignment · neutral evil",
-              "Armor class · 20",
-              "Hit points · half the hit point maximum of its summoner",
-              "Speed · walk 60 ft., fly 60 (hover) (hover)",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 16",
-              "Wisdom · 16",
-              "Charisma · 16",
-              "Passive Perception · 13"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead. Named abilities include Incorporeal Movement, Turn Immunity, Reaping Scythe."
-            ]
-          },
-          {
-            "title": "Scaling inputs",
-            "lines": ["Avatar of Death · --max-hp"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft., truesight 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all languages known to its summoner"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["necrotic, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, frightened, paralyzed, petrified, poisoned, unconscious"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Incorporeal Movement · 1d10 force damage", "Turn Immunity"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Reaping Scythe · 1d8 + 3 slashing damage · 1d8 necrotic damage · within 5 feet"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Dungeon Master's Guide (2014), p. 164 · https://5e.tools/bestiary.html#avatar%20of%20death_dmg",
-              "Deck of Many Things (item) · https://5e.tools/items.html#deck%20of%20many%20things_dmg"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Scalable profile",
-        "source": "https://5e.tools/bestiary.html#avatar%20of%20death_dmg"
-      },
-      {
-        "id": "printing-f81e7f37f126cb11692050eb",
-        "label": "Dungeon Master's Guide (2024)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Undead",
-              "Size · Medium",
-              "Alignment · neutral evil",
-              "Armor class · 20",
-              "Hit points · Half the HP maximum of its summoner",
-              "Speed · walk 60 ft., fly 60 (hover) (hover)",
-              "Proficiency bonus · equals its summoner's",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 16",
-              "Wisdom · 16",
-              "Charisma · 16",
-              "Passive Perception · 13"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead. Named abilities include Incorporeal Movement, Reaping Scythe."
-            ]
-          },
-          {
-            "title": "Scaling inputs",
-            "lines": ["Avatar of Death · --proficiency, --max-hp"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["all languages known to its summoner"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["necrotic, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "charmed, exhaustion, frightened, paralyzed, petrified, poisoned, unconscious"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Incorporeal Movement · 1d10 force damage · Difficult Terrain"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Reaping Scythe · Melee attack · 1d8 + 3 slashing damage · 1d8 necrotic damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Dungeon Master's Guide (2024), p. 252 · https://5e.tools/bestiary.html#avatar%20of%20death_xdmg",
-              "Difficult Terrain (rule) · https://5e.tools/variantrules.html#difficult%20terrain_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Scalable profile",
-        "source": "https://5e.tools/bestiary.html#avatar%20of%20death_xdmg"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/creatures/avatar-of-death.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "avatar-of-nidhogg",
     "name": "Avatar of Nidhogg",
     "summary": "",
@@ -23254,6 +22871,46 @@
         ],
         "edition": "Black Flag Roleplaying",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+      },
+      {
+        "id": "printing-8b84089394a6828ed6b83e5e",
+        "label": "DDAL04-08 - The Broken One",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 11",
+              "Hit dice · 2d8 + 2",
+              "Challenge · 1/8",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Str · 11",
+              "Dex · 12",
+              "Con · 12",
+              "Int · 10",
+              "Wis · 10",
+              "Cha · 10"
+            ]
+          },
+          {
+            "title": "Attacks",
+            "lines": [
+              "Scimitar · melee · +3 to hit · 1d6 + 1 slashing",
+              "Light Crossbow · ranged · +3 to hit · range 80/320 ft. · 1d8 + 1 piercing"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Militiaman",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/militiaman-bandit-1e72db60b99e83c6.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -25781,6 +25438,28 @@
         ],
         "edition": "AD&D 2nd edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-3bd886de9a680738a9546f2b",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(bat)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_bat"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-bat.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Unclassified"],
@@ -26112,86 +25791,6 @@
       {
         "file": "/assets/library/creatures/beanstalk-wurm.png",
         "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "bear-form",
-    "name": "Bear Form",
-    "summary": "",
-    "group": "Special",
-    "printings": [
-      {
-        "id": "printing-60619ae923caec8a5c3bcfa4",
-        "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Special",
-              "Size · Large",
-              "Armor class · 15 + your Wisdom modifier",
-              "Hit points · 3 times your Druid level",
-              "Speed · walk 30 ft.",
-              "Proficiency bonus · Your Proficiency Bonus doesn't change.",
-              "Strength · Your Strength and Dexterity scores are equal to your Wisdom score.",
-              "Dexterity · Your Strength and Dexterity scores are equal to your Wisdom score.",
-              "Constitution · Your Constitution, Intelligence, Wisdom, and Charisma don't change.",
-              "Intelligence · Your Constitution, Intelligence, Wisdom, and Charisma don't change.",
-              "Wisdom · Your Constitution, Intelligence, Wisdom, and Charisma don't change.",
-              "Charisma · Your Constitution, Intelligence, Wisdom, and Charisma don't change."
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large special. Named abilities include Mangle, Frenzied Regeneration, Growl."
-            ]
-          },
-          {
-            "title": "Scaling inputs",
-            "lines": ["Bear Form · --spell-attack, --level, --wisdom"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Your languages don't change."]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Multiattack", "Mangle · Melee attack · 1d8 · 2d8 · 3d8 · 4d8 · reach 5 ft."]
-          },
-          {
-            "title": "Bonus actions reference",
-            "lines": ["Frenzied Regeneration · Temporary Hit Points"]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Growl · within 5 feet · Disadvantage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft · https://5e.tools/bestiary.html#bear%20form_wow",
-              "Temporary Hit Points (rule) · https://5e.tools/variantrules.html#temporary%20hit%20points_xphb",
-              "Disadvantage (rule) · https://5e.tools/variantrules.html#disadvantage_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Scalable profile",
-        "source": "https://5e.tools/bestiary.html#bear%20form_wow"
-      }
-    ],
-    "groups": ["Special"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/bear-form-75928143defe626c.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -28607,34 +28206,6 @@
     "art": [
       {
         "file": "/assets/library/worker-art/birdfolk-thug-d3949ad8a195575b.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "bita",
-    "name": "Bita",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-830af847ea2917d31c176ae4",
-        "label": "Humblewood Tales",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 1/8", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "source": "https://www.dndbeyond.com/monsters/5174342-bita"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/bita-a26529712fa8c9f8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -40021,90 +39592,6 @@
   },
   {
     "type": "monsters",
-    "slug": "cat-form",
-    "name": "Cat Form",
-    "summary": "",
-    "group": "Special",
-    "printings": [
-      {
-        "id": "printing-74aa71c54095780d7f629e62",
-        "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Special",
-              "Size · Medium",
-              "Armor class · 13 + your Wisdom modifier",
-              "Hit points · 3 times your Druid level",
-              "Speed · walk 40 ft.",
-              "Proficiency bonus · Your Proficiency Bonus doesn't change.",
-              "Strength · Your Strength and Dexterity scores are equal to your Wisdom score.",
-              "Dexterity · Your Strength and Dexterity scores are equal to your Wisdom score.",
-              "Constitution · Your Constitution, Intelligence, Wisdom, and Charisma don't change.",
-              "Intelligence · Your Constitution, Intelligence, Wisdom, and Charisma don't change.",
-              "Wisdom · Your Constitution, Intelligence, Wisdom, and Charisma don't change.",
-              "Charisma · Your Constitution, Intelligence, Wisdom, and Charisma don't change."
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium special. Named abilities include Pounce, Primal Wrath, Prowl."]
-          },
-          {
-            "title": "Scaling inputs",
-            "lines": ["Cat Form · --spell-attack, --level, --wisdom, --spell-save-dc"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Special You have proficiency in Stealth."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Your languages don't change."]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Pounce · Melee attack · 1d10 · 2d10 · 3d10 · 4d10 · 1d6 slashing damage · 1d6 · 2d6 · 3d6 · 4d6 · 5d6 · 6d6 · reach 5 ft. · Advantage · Prone",
-              "Primal Wrath · Dexterity save · 2d6 slashing damage · Emanation [Area of Effect]",
-              "Prowl · Speed · Opportunity Attack · Hide"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft · https://5e.tools/bestiary.html#cat%20form_wow",
-              "Stealth (skill) · https://5e.tools/skills.html#stealth_xphb",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_xphb",
-              "Emanation [Area of Effect] (rule) · https://5e.tools/variantrules.html#emanation%20%5Barea%20of%20effect%5D_xphb",
-              "Speed (rule) · https://5e.tools/variantrules.html#speed_xphb",
-              "Opportunity Attack (action) · https://5e.tools/actions.html#opportunity%20attack_xphb",
-              "Hide (action) · https://5e.tools/actions.html#hide_xphb"
-            ]
-          }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Scalable profile",
-        "source": "https://5e.tools/bestiary.html#cat%20form_wow"
-      }
-    ],
-    "groups": ["Special"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/cat-form-3eb1d8341e328bc2.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "cat-skeleton",
     "name": "Cat Skeleton",
     "summary": "",
@@ -47665,6 +47152,43 @@
             "key": "stranger_things_welcome_to_the_hellfire_club"
           }
         }
+      },
+      {
+        "id": "printing-86ad23dfce3df3f6c2ff0205",
+        "label": "DDAL04-08 - The Broken One",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 10",
+              "Hit points · 33",
+              "Hit dice · 6d8 + 3",
+              "Challenge · 1/2",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Str · 17",
+              "Dex · 11",
+              "Con · 16",
+              "Int · 7",
+              "Wis · 9",
+              "Cha · 8"
+            ]
+          },
+          {
+            "title": "Attacks",
+            "lines": ["Fencepost · melee · +5 to hit · 1d10 + 3 bludgeoning"]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Luca Barbu",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/luca-barbu-commoner-35511591d391fbf7.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -47938,68 +47462,6 @@
   },
   {
     "type": "monsters",
-    "slug": "construct-animated-armor",
-    "name": "Construct (Animated Armor)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-8213f4c947100fec146f1c43",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#construct%20(animated%20armor)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "construct_animated_armor"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/construct-animated-armor.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "construct-helmed-horror",
-    "name": "Construct (Helmed Horror)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-2c7b69e8aa9b7494f81433d6",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#construct%20(helmed%20horror)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "construct_helmed_horror"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/construct-helmed-horror.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "construct-modron",
     "name": "Construct (Modron)",
     "summary": "",
@@ -48025,37 +47487,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/construct-modron.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "construct-shield-guardian",
-    "name": "Construct (Shield Guardian)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-adcd304e28c341244e9ee7aa",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#construct%20(shield%20guardian)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "construct_shield_guardian"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/construct-shield-guardian.png",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -51768,6 +51199,45 @@
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
+      },
+      {
+        "id": "printing-03a3bfc07c1c14f239c8d29f",
+        "label": "DDEX1-05 - The Courting of Fire",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 13",
+              "Hit points · 33",
+              "Hit dice · 6d8 + 6",
+              "Challenge · 2",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Str · 11",
+              "Dex · 14",
+              "Con · 12",
+              "Int · 10",
+              "Wis · 13",
+              "Cha · 14"
+            ]
+          },
+          {
+            "title": "Attacks",
+            "lines": [
+              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Spernik",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/spernik-cult-fanatic-daf01367c82996c4.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -52036,6 +51506,27 @@
         "art": [
           {
             "file": "/assets/library/monsters/cultist.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
+      {
+        "id": "printing-ffc5d49b8b7094013b25d111",
+        "label": "DDEP2 - Mulmaster Undone V2",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "font_simulacrum_cultist"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
+          }
+        },
+        "variantName": "Font Simulacrum",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/font-simulacrum-cultist-e89305952ac0de7a.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -82215,29 +81706,6 @@
   },
   {
     "type": "monsters",
-    "slug": "far-dweller-corruptor",
-    "name": "Far Dweller Corruptor",
-    "summary": "",
-    "group": "Aberration",
-    "printings": [
-      {
-        "id": "printing-0a6847e34a178b09345bb512",
-        "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 8", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
-        "source": "https://www.dndbeyond.com/monsters/5524999-far-dweller-corruptor",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/495/1000/1000/638844713963057068.png"
-      }
-    ],
-    "groups": ["Aberration"]
-  },
-  {
-    "type": "monsters",
     "slug": "far-dweller-mastermind",
     "name": "Far Dweller Mastermind",
     "summary": "",
@@ -87520,101 +86988,6 @@
   },
   {
     "type": "monsters",
-    "slug": "flying-dagger",
-    "name": "Flying Dagger",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-661de1e523e8b6b72a5c265d",
-        "label": "Baldur's Gate: Descent Into Avernus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 7",
-              "Hit dice · 3d4",
-              "Challenge · 1/8",
-              "Size · Tiny",
-              "Type · Construct",
-              "Speed · walk 0 ft., fly 50 ft.",
-              "Passive Perception · 7",
-              "Strength · 12",
-              "Dexterity · 15",
-              "Constitution · 11",
-              "Intelligence · 1",
-              "Wisdom · 5",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Tiny construct with challenge rating 1/8. Named abilities include Antimagic Susceptibility, False Appearance, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +4", "Dexterity +4"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Dagger · melee · +3 to hit · reach 5 ft. · 1d4 + 1 piercing"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, charmed, deafened, frightened, paralyzed, petrified, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Antimagic Susceptibility · 1 minute · Incapacitated · Antimagic field · Dispel magic · Unconscious",
-              "False Appearance"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Dagger · Melee attack · +3 to hit · 1d4 + 1 piercing damage · reach 5 ft."]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Flying Sword"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Baldur's Gate: Descent Into Avernus, p. 30 · https://5e.tools/bestiary.html#flying%20dagger_bgdia",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Antimagic field (spell) · https://5e.tools/spells.html#antimagic%20field_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb",
-              "Flying Sword (creature) · https://5e.tools/bestiary.html#flying%20sword_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#flying%20dagger_bgdia"
-      }
-    ],
-    "groups": ["Construct"]
-  },
-  {
-    "type": "monsters",
     "slug": "flying-horror",
     "name": "Flying Horror",
     "summary": "",
@@ -88020,101 +87393,6 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
-  },
-  {
-    "type": "monsters",
-    "slug": "flying-trident",
-    "name": "Flying Trident",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-32b6e1362f5059150318c2f7",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 17",
-              "Hit dice · 5d6",
-              "Challenge · 1/4",
-              "Size · Small",
-              "Type · Construct",
-              "Speed · walk 0 ft., fly 50 ft.",
-              "Passive Perception · 7",
-              "Strength · 12",
-              "Dexterity · 15",
-              "Constitution · 11",
-              "Intelligence · 1",
-              "Wisdom · 5",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small construct with challenge rating 1/4. Named abilities include Antimagic Susceptibility, False Appearance, Trident."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +4", "Dexterity +4"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Trident · melee · +3 to hit · reach 5 ft. · 1d8 + 1 piercing"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, charmed, deafened, frightened, paralyzed, petrified, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Antimagic Susceptibility · 1 minute · Incapacitated · Antimagic field · Dispel magic · Unconscious",
-              "False Appearance"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Trident · Melee attack · +3 to hit · 1d8 + 1 piercing damage · reach 5 ft."]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Flying Sword"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 106 · https://5e.tools/bestiary.html#flying%20trident_wdmm",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Antimagic field (spell) · https://5e.tools/spells.html#antimagic%20field_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_phb",
-              "Flying Sword (creature) · https://5e.tools/bestiary.html#flying%20sword_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#flying%20trident_wdmm"
-      }
-    ],
-    "groups": ["Construct"]
   },
   {
     "type": "monsters",
@@ -88530,36 +87808,6 @@
       }
     ],
     "groups": ["Giant"]
-  },
-  {
-    "type": "monsters",
-    "slug": "font-simulacrum-cultist",
-    "name": "Font Simulacrum (Cultist)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-ffc5d49b8b7094013b25d111",
-        "label": "DDEP2 - Mulmaster Undone V2",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "font_simulacrum_cultist"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddep2_mulmaster_undone_v2"
-          }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/font-simulacrum-cultist-e89305952ac0de7a.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",

@@ -57,6 +57,12 @@ def main():
     if not sv: continue
     base, variant, _ = sv
     target = by_name.get(clean(base))
+    # "Luca Barbu (Commoner)": a named NPC who uses another creature's statistics joins that
+    # creature, named on its printing's tab.
+    pm = re.match(r'^(.*?)\s*\((.+)\)$', r['name'])
+    # A demonic cambion of Baphomet is not Baphomet.
+    if not target and pm and by_name.get(clean(pm.group(2))) and not pm.group(1).startswith('Demonic Cambion'):
+      target, variant = by_name[clean(pm.group(2))], pm.group(1)
     if not target: continue
     t = target[0][1]
     if t is r or id(t) in folded: continue

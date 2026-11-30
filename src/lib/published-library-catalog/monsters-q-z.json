@@ -5244,36 +5244,6 @@
   },
   {
     "type": "monsters",
-    "slug": "red-plume-soldier-thug",
-    "name": "Red Plume Soldier (Thug)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-edf10342252f1871fa3df7a1",
-        "label": "DDEX3-09 - The Waydown",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "red_plume_soldier_thug"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddex3_09_the_waydown"
-          }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/red-plume-soldier-thug-42b3b4fc8f79440f.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "red-ruin",
     "name": "Red Ruin",
     "summary": "",
@@ -5630,6 +5600,27 @@
             "key": "rise_of_tiamat"
           }
         }
+      },
+      {
+        "id": "printing-bed36fca6b089ce387d5c770",
+        "label": "DDEX1-04 - Dues for the Dead",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rorreth_red_wizard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_04_dues_for_the_dead"
+          }
+        },
+        "variantName": "Rorreth",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/rorreth-red-wizard-fdb4a70e5b46031c.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Humanoid"],
@@ -6164,36 +6155,6 @@
       }
     ],
     "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "regold-veteran",
-    "name": "Regold (Veteran)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-d4d91e7ca0a86791cfdd060f",
-        "label": "DDAL04-07 - The Innocent",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "regold_veteran"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddal04_07_the_innocent"
-          }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/regold-veteran-c048daf23d21a959.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -7409,6 +7370,33 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
+      },
+      {
+        "id": "printing-0f4baa9e6b193a046ebe3665",
+        "label": "DDAL04-08 - The Broken One",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 13",
+              "Hit points · 136",
+              "Hit dice · 16d8 + 64",
+              "Challenge · 5",
+              "Size · Medium",
+              "Type · Undead",
+              "Speed · walk 30 ft."
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Luca the Revenant",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/luca-the-revenant-revenant-33e25dbf4e60117b.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Undead"],
@@ -9168,36 +9156,6 @@
     "art": [
       {
         "file": "/assets/library/monsters/roper.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "rorreth-red-wizard",
-    "name": "Rorreth (Red Wizard)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-bed36fca6b089ce387d5c770",
-        "label": "DDEX1-04 - Dues for the Dead",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "rorreth_red_wizard"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddex1_04_dues_for_the_dead"
-          }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/rorreth-red-wizard-fdb4a70e5b46031c.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -14721,6 +14679,27 @@
             "key": "princes_of_the_apocalypse_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-0f047acef853d08460712e31",
+        "label": "DDEX1-03 - Shadows over the Moonsea",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ulburto_scout"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_03_shadows_over_the_moonsea"
+          }
+        },
+        "variantName": "Ulburto",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/ulburto-scout-eaa5c57a00f88493.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -21466,6 +21445,50 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-adcd304e28c341244e9ee7aa",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#construct%20(shield%20guardian)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "construct_shield_guardian"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Construct",
+        "art": [
+          {
+            "file": "/assets/library/creatures/construct-shield-guardian.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-1ca45e185381b5e8966879d6",
+        "label": "Plane Shift: Ixalan",
+        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(shield%20guardian)_psx",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stone_guardian_shield_guardian"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_ixalan"
+          }
+        },
+        "variantName": "Stone Guardian",
+        "art": [
+          {
+            "file": "/assets/library/creatures/stone-guardian-shield-guardian.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -30502,54 +30525,6 @@
   },
   {
     "type": "monsters",
-    "slug": "spernik-cult-fanatic",
-    "name": "Spernik (Cult Fanatic)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-03a3bfc07c1c14f239c8d29f",
-        "label": "DDEX1-05 - The Courting of Fire",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 13",
-              "Cha · 14"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/spernik-cult-fanatic-daf01367c82996c4.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "sphinx-type-1",
     "name": "Sphinx (Type 1)",
     "summary": "",
@@ -35162,115 +35137,7 @@
             "credit": "OpenAI ImageGen"
           }
         ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/stone-golem.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "stone-guardian-animated-armor",
-    "name": "Stone Guardian (Animated Armor)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-0a67bc448b4b61e916e08588",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(animated%20armor)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "stone_guardian_animated_armor"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/stone-guardian-animated-armor.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "stone-guardian-helmed-horror",
-    "name": "Stone Guardian (Helmed Horror)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-db64ebb55f8ddf2731aeb18a",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(helmed%20horror)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "stone_guardian_helmed_horror"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/stone-guardian-helmed-horror.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "stone-guardian-shield-guardian",
-    "name": "Stone Guardian (Shield Guardian)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-1ca45e185381b5e8966879d6",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#stone%20guardian%20(shield%20guardian)_psx",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "stone_guardian_shield_guardian"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/stone-guardian-shield-guardian.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "stone-guardian-stone-golem",
-    "name": "Stone Guardian (Stone Golem)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+      },
       {
         "id": "printing-894d34327fdfca436ea5f962",
         "label": "Plane Shift: Ixalan",
@@ -35284,14 +35151,20 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
+        },
+        "variantName": "Stone Guardian",
+        "art": [
+          {
+            "file": "/assets/library/creatures/stone-guardian-stone-golem.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/stone-guardian-stone-golem.png",
-        "credit": "OpenAI ImageGen"
+        "file": "/assets/library/monsters/stone-golem.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -43641,35 +43514,6 @@
   },
   {
     "type": "monsters",
-    "slug": "think-tank",
-    "name": "Think Tank",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
-      {
-        "id": "printing-664a3ccd4efa728c22015067",
-        "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 19", "Type · Monstrosity"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
-        "source": "https://www.dndbeyond.com/monsters/5525137-think-tank",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/765/1000/1000/638844714300979389.png"
-      }
-    ],
-    "groups": ["Monstrosity"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/think-tank.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "thinnings",
     "name": "Thinnings",
     "summary": "",
@@ -43757,254 +43601,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/thomas-t-toad.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-bat",
-    "name": "Thopter (Bat)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-3bd886de9a680738a9546f2b",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(bat)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_bat"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-bat.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-blood-hawk",
-    "name": "Thopter (Blood Hawk)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-1bebc207e48bddc1f26e4cea",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(blood%20hawk)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_blood_hawk"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-blood-hawk.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-eagle",
-    "name": "Thopter (Eagle)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-68a0aa2ee1f7f8c102d5ce2f",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(eagle)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_eagle"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-eagle.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-hawk",
-    "name": "Thopter (Hawk)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-1f519223e1b82628941d4838",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(hawk)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_hawk"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-hawk.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-owl",
-    "name": "Thopter (Owl)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-01a410f055cff976b3487917",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(owl)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_owl"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-owl.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-pseudodragon",
-    "name": "Thopter (Pseudodragon)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-07281c0929a9051f80c9a1b6",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(pseudodragon)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_pseudodragon"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-pseudodragon.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-raven",
-    "name": "Thopter (Raven)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-e13d3fc980400a65fed89ead",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(raven)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_raven"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-raven.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "thopter-vulture",
-    "name": "Thopter (Vulture)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-d70cfeec9dbd17c165e6f796",
-        "label": "Plane Shift: Kaladesh",
-        "source": "https://5e.tools/bestiary.html#thopter%20(vulture)_psk",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "thopter_vulture"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/thopter-vulture.png",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -45027,6 +44623,27 @@
         ],
         "edition": "Black Flag Roleplaying",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+      },
+      {
+        "id": "printing-edf10342252f1871fa3df7a1",
+        "label": "DDEX3-09 - The Waydown",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "red_plume_soldier_thug"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_09_the_waydown"
+          }
+        },
+        "variantName": "Red Plume Soldier",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/red-plume-soldier-thug-42b3b4fc8f79440f.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -45655,82 +45272,6 @@
       {
         "file": "/assets/library/worker-art/tinder-wyrm-d5c6e39495d6a400.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "tiny-servant",
-    "name": "Tiny Servant",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-55b9611cbbc3624669f88283",
-        "label": "Xanathar's Guide to Everything",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 10",
-              "Hit dice · 4d4",
-              "Size · Tiny",
-              "Type · Construct",
-              "Speed · walk 30 ft., climb 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 4",
-              "Dexterity · 16",
-              "Constitution · 10",
-              "Intelligence · 2",
-              "Wisdom · 10",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Tiny construct. Named abilities include Slam."]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +5 to hit · reach 5 ft. · 1d4 + 3 bludgeoning"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 60 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded, charmed, deafened, exhaustion, frightened, paralyzed, petrified, poisoned"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Slam · Melee attack · +5 to hit · 1d4 + 3 bludgeoning damage · reach 5 ft."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Xanathar's Guide to Everything, p. 169 · https://5e.tools/bestiary.html#tiny%20servant_xge"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#tiny%20servant_xge"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/tiny-servant.png",
-        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -51824,36 +51365,6 @@
   },
   {
     "type": "monsters",
-    "slug": "ulburto-scout",
-    "name": "Ulburto (Scout)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-0f047acef853d08460712e31",
-        "label": "DDEX1-03 - Shadows over the Moonsea",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "ulburto_scout"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddex1_03_shadows_over_the_moonsea"
-          }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/ulburto-scout-eaa5c57a00f88493.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "ulder-ravengard",
     "name": "Ulder Ravengard",
     "summary": "",
@@ -55605,6 +55116,43 @@
             "credit": "OpenAI ImageGen"
           }
         ]
+      },
+      {
+        "id": "printing-e0ce9106efdac6ccc3f70dee",
+        "label": "DDAL04-05 - The Seer",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 15",
+              "Hit points · 60",
+              "Hit dice · 11d6 + 22",
+              "Challenge · 4",
+              "Size · Medium",
+              "Type · Undead",
+              "Speed · walk 30 ft.",
+              "Str · 16",
+              "Dex · 16",
+              "Con · 14",
+              "Int · 11",
+              "Wis · 10",
+              "Cha · 12"
+            ]
+          },
+          {
+            "title": "Attacks",
+            "lines": ["Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing"]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Lela",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/lela-vampire-spawn-a5ea90f57e89175f.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -57922,6 +57470,27 @@
             "key": "princes_of_the_apocalypse_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-d4d91e7ca0a86791cfdd060f",
+        "label": "DDAL04-07 - The Innocent",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "regold_veteran"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_07_the_innocent"
+          }
+        },
+        "variantName": "Regold",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/regold-veteran-c048daf23d21a959.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -66233,6 +65802,40 @@
         "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#werewolf%20(vildin)_psi",
         "variantName": "Vildin"
+      },
+      {
+        "id": "printing-7c8076ae76ec8195b6347620",
+        "label": "DDAL04-02 - The Beast",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 11",
+              "Hit points · 58",
+              "Hit dice · 9d8 + 18",
+              "Challenge · 3",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 40 ft."
+            ]
+          },
+          {
+            "title": "Attacks",
+            "lines": [
+              "Bite · melee · +4 to hit · reach 5 ft. · 1d8 + 2 piercing",
+              "Claws · melee · +4 to hit · reach 5 ft. · 2d4 + 2 slashing"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Alina Vaduva",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/alina-vaduva-werewolf-82bb4d4e0ba11251.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [

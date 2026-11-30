@@ -4298,6 +4298,28 @@
             "credit": "OpenAI ImageGen"
           }
         ]
+      },
+      {
+        "id": "printing-1bebc207e48bddc1f26e4cea",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(blood%20hawk)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_blood_hawk"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-blood-hawk.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -7413,42 +7435,6 @@
       {
         "file": "/assets/library/beasts/staged/constrictor-snake-e9370a413880.webp",
         "credit": "OpenAI ImageGen"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "cooshee-mastiff",
-    "name": "Cooshee (Mastiff)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-8037fccff0f912a8252fe46f",
-        "label": "DDAL04-06 - The Ghost",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/cooshee-mastiff-00e313bb36a7.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "cooshee_mastiff"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddal04_06_the_ghost"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/cooshee-mastiff-080a5ecf68e58e9a.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
     "groups": ["Beast"]
@@ -12949,6 +12935,28 @@
             "credit": "OpenAI ImageGen"
           }
         ]
+      },
+      {
+        "id": "printing-68a0aa2ee1f7f8c102d5ce2f",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(eagle)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_eagle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-eagle.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -15297,42 +15305,6 @@
             "key": "icewind_dale_rime_of_the_frostmaiden"
           }
         }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "frederick-mastiff",
-    "name": "Frederick (Mastiff)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-894b1ef805f34377560225ba",
-        "label": "DDAL04-08 - The Broken One",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/frederick-mastiff-1ec9284dbeb4.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "frederick_mastiff"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddal04_08_the_broken_one"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/frederick-mastiff-d9b1b31e59afb315.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
     "groups": ["Beast"]
@@ -24724,42 +24696,6 @@
   },
   {
     "type": "monsters",
-    "slug": "guard-dog-wolf",
-    "name": "Guard Dog (Wolf)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-17d7553d7860b118e29928fc",
-        "label": "DDEX3-09 - The Waydown",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/guard-dog-wolf-a5f793da44a72696.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "guard_dog_wolf"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ddex3_09_the_waydown"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/guard-dog-wolf-a5f793da44a72696.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
     "slug": "guthash",
     "name": "Guthash",
     "group": "Beast",
@@ -25515,6 +25451,28 @@
         "art": [
           {
             "file": "/assets/library/beasts/hawk.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-1f519223e1b82628941d4838",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(hawk)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_hawk"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-hawk.png",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -33096,6 +33054,48 @@
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
+      },
+      {
+        "id": "printing-8037fccff0f912a8252fe46f",
+        "label": "DDAL04-06 - The Ghost",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/cooshee-mastiff-00e313bb36a7.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "cooshee_mastiff"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_06_the_ghost"
+          }
+        },
+        "variantName": "Cooshee"
+      },
+      {
+        "id": "printing-894b1ef805f34377560225ba",
+        "label": "DDAL04-08 - The Broken One",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/frederick-mastiff-1ec9284dbeb4.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "frederick_mastiff"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_08_the_broken_one"
+          }
+        },
+        "variantName": "Frederick"
       }
     ],
     "art": [
@@ -36615,6 +36615,28 @@
           {
             "file": "/assets/library/beasts/owl.png",
             "credit": "Original portrait generated with OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-01a410f055cff976b3487917",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(owl)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_owl"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-owl.png",
+            "credit": "OpenAI ImageGen"
           }
         ]
       }
@@ -40856,6 +40878,28 @@
           {
             "file": "/assets/library/worker-art/raven-600befd6a0e33f23.png",
             "credit": "The Lost Hope"
+          }
+        ]
+      },
+      {
+        "id": "printing-e13d3fc980400a65fed89ead",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(raven)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_raven"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-raven.png",
+            "credit": "OpenAI ImageGen"
           }
         ]
       }
@@ -47396,106 +47440,6 @@
   },
   {
     "type": "monsters",
-    "slug": "swarm-of-tanglewasps",
-    "name": "Swarm of Tanglewasps",
-    "summary": "",
-    "group": "Beast",
-    "printings": [
-      {
-        "id": "printing-742fc8f4964f71257e398ee8",
-        "label": "Humblewood: The Heart of Dako",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Swarm of Tiny Beasts",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 8",
-              "XP · 100",
-              "Str · 3",
-              "Dex · 13",
-              "Con · 10",
-              "Int · 1",
-              "Wis · 7",
-              "Cha · 1"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Tanglewilds rainforest"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A swarm of tiny iridescent wasps with blue-green thoraxes and dark reddish abdomens. They cluster around a concealed hardened mud nest."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Blindsight 10 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["Bludgeoning", "Piercing", "Slashing", "Fire"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "Charmed",
-              "Frightened",
-              "Grappled",
-              "Paralyzed",
-              "Petrified",
-              "Prone",
-              "Restrained",
-              "Stunned"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Sting · Melee Weapon Attack · +3 to hit · 4d4 poison"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": [
-              "Swarm · The swarm can share spaces with other creatures and move through a gap large enough for one Tiny insect. It cannot regain HP or gain temporary HP.",
-              "Wrong Step · The swarm surrounds a 1-ft. ball of hardened mud in a 5-ft. space. Spotting the concealed nest takes a DC 17 Wisdom (Perception) check. A creature that steps on the nest is grappled on a failed save (escape DC 14). The nest can grapple only one creature. While grappled, the creature takes 5 (2d4) poison damage at the start of each of its turns. Another creature within reach of the nest can spend an action to free it with a DC 14 Strength (Athletics) check. · DC 14 Strength · 2d4 poison (start of grappled target turn)"
-            ]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Sting · +3 to hit · One target in the swarm's space (0-ft. reach) takes 10 (4d4) poison damage on a hit, or 5 (2d4) when the swarm is at half HP or fewer. · 4d4 poison (above half HP) · 2d4 poison (half HP or fewer)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The stat block prints a single 30-ft. speed. The reference art depicts winged insects.",
-              "The night travel table on p. 7 calls for a DC 17 group Wisdom (Perception) check to avoid disturbing nests and provoking 2d6 swarms.",
-              "Hit Point Press, The Heart of Dako, p. 25, and reference cards, p. 10."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Beast"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/swarm-of-tanglewasps.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "swarm-of-venomous-snakes",
     "name": "Swarm of Venomous Snakes",
     "group": "Beast",
@@ -49755,6 +49699,28 @@
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ]
+      },
+      {
+        "id": "printing-d70cfeec9dbd17c165e6f796",
+        "label": "Plane Shift: Kaladesh",
+        "source": "https://5e.tools/bestiary.html#thopter%20(vulture)_psk",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thopter_vulture"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_kaladesh"
+          }
+        },
+        "variantName": "Thopter",
+        "art": [
+          {
+            "file": "/assets/library/creatures/thopter-vulture.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -51987,6 +51953,27 @@
             "credit": "The Lost Hope"
           }
         ]
+      },
+      {
+        "id": "printing-17d7553d7860b118e29928fc",
+        "label": "DDEX3-09 - The Waydown",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/guard-dog-wolf-a5f793da44a72696.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "guard_dog_wolf"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_09_the_waydown"
+          }
+        },
+        "variantName": "Guard Dog"
       }
     ],
     "art": [
