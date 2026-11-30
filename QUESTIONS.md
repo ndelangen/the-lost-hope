@@ -36,6 +36,7 @@ Build one only when the party pushes on it.
 - **Eight of the twelve marshals stay titles.** Build one only when the party can reach it.
 - **Why Wargol has no marshal.** It was made neutral to make room for Tombe; what happened to
   its marshal is not decided.
+- **Why one of the Twin Caskets is in Sylvaranth.** Nobody knows; it may stand in an ancient ruin.
 - **What Bob is.** His rule of balance is known, and the fiction already punishes asking.
 - **How the Fiddler knows the party.** What he wants is a separate, real question.
 - **Who Giggles was.**
