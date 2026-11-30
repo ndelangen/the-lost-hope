@@ -64,7 +64,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/842/1000/1000/637961800780652887.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gaj-d2de2a6c01a980ad.png",
+            "file": "/assets/library/worker-art/gaj-d2de2a6c01a980ad.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -226,7 +226,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/worker-art/galeb-duhr-d0d67c0401442384.png",
+        "file": "/assets/library/worker-art/galeb-duhr-d0d67c0401442384.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -369,7 +369,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gallus-druid-42866012f570314d.png",
+        "file": "/assets/library/worker-art/gallus-druid-42866012f570314d.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -658,7 +658,7 @@
         "source": "https://5e.tools/bestiary.html#galvanic%20blastseeker_ggr",
         "art": [
           {
-            "file": "/assets/library/worker-art/galvanic-blastseeker-59edcbbc0056a63b.png",
+            "file": "/assets/library/worker-art/galvanic-blastseeker-59edcbbc0056a63b.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -689,7 +689,7 @@
         "source": "https://5e.tools/bestiary.html#galvanice%20weird_ggr",
         "art": [
           {
-            "file": "/assets/library/worker-art/galvanice-weird-6dd83fa73fb113a5.png",
+            "file": "/assets/library/worker-art/galvanice-weird-6dd83fa73fb113a5.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -786,7 +786,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/711/1000/1000/638264236459199899.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/gargantua-2e569833cc926c21.png",
+            "file": "/assets/library/worker-art/gargantua-2e569833cc926c21.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1533,7 +1533,7 @@
     "groups": ["Plant"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gas-spore-1a0bd592e399c98b.png",
+        "file": "/assets/library/worker-art/gas-spore-1a0bd592e399c98b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -1552,7 +1552,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/832/1000/1000/638741964073436197.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gas-spore-1a0bd592e399c98b.png",
+            "file": "/assets/library/worker-art/gas-spore-1a0bd592e399c98b.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1609,7 +1609,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/389/1000/1000/637880557559313460.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gauth-536036e4c36b155c.png",
+            "file": "/assets/library/worker-art/gauth-536036e4c36b155c.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1631,7 +1631,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/9/539/1000/1000/636328845136086669.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gauth-536036e4c36b155c.png",
+            "file": "/assets/library/worker-art/gauth-536036e4c36b155c.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1724,7 +1724,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gazer-95b0790c146c351e.png",
+        "file": "/assets/library/worker-art/gazer-95b0790c146c351e.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -1771,7 +1771,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gazer-familiar-d547dc1bb36ec331.png",
+        "file": "/assets/library/worker-art/gazer-familiar-d547dc1bb36ec331.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -2301,7 +2301,7 @@
         "variantName": "Giant Ooze",
         "art": [
           {
-            "file": "/assets/library/worker-art/gelatinous-cube-giant-ooze-variant-7eb763ed6334f23d.png",
+            "file": "/assets/library/worker-art/gelatinous-cube-giant-ooze-variant-7eb763ed6334f23d.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -2407,7 +2407,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/267/1000/1000/637707682509012351.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gem-stalker-25dbe962efb30d41.png",
+            "file": "/assets/library/worker-art/gem-stalker-25dbe962efb30d41.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -2791,7 +2791,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/401/1000/1000/637880557584955721.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/geryon-0af130094bb8252e.png",
+            "file": "/assets/library/worker-art/geryon-0af130094bb8252e.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -2813,7 +2813,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/275/722/1000/1000/636600955121770501.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/geryon-0af130094bb8252e.png",
+            "file": "/assets/library/worker-art/geryon-0af130094bb8252e.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -2846,7 +2846,7 @@
         "variantName": "Variant",
         "art": [
           {
-            "file": "/assets/library/worker-art/geryon-variant-fdcf9b0ecc815aab.png",
+            "file": "/assets/library/worker-art/geryon-variant-fdcf9b0ecc815aab.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -2855,7 +2855,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/worker-art/geryon-variant-fdcf9b0ecc815aab.png",
+        "file": "/assets/library/worker-art/geryon-variant-fdcf9b0ecc815aab.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -3214,7 +3214,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/836/1000/1000/638741964079851978.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/ghast-gravecaller-c80969449b1daebb.png",
+            "file": "/assets/library/worker-art/ghast-gravecaller-c80969449b1daebb.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -3560,7 +3560,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/270/1000/1000/637707682513068207.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/ghost-dragon-a9bdc45e69096456.png",
+            "file": "/assets/library/worker-art/ghost-dragon-a9bdc45e69096456.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -3605,7 +3605,7 @@
         "source": "https://5e.tools/bestiary.html#ghostblade%20eidolon_mot",
         "art": [
           {
-            "file": "/assets/library/worker-art/ghostblade-eidolon-32cf988efed925d6.png",
+            "file": "/assets/library/worker-art/ghostblade-eidolon-32cf988efed925d6.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -4338,7 +4338,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/58417/75/1000/1000/639226713207039092.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-axe-beak-f06356fe70835537.png",
+            "file": "/assets/library/worker-art/giant-axe-beak-f06356fe70835537.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -4523,7 +4523,7 @@
         "source": "https://5e.tools/bestiary.html#giant%20child_bgg",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-child-13d76a07e535c294.png",
+            "file": "/assets/library/worker-art/giant-child-13d76a07e535c294.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5242,7 +5242,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/6565/915/1000/1000/636988768401687325.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-four-armed-gargoyle-922c627751eea77d.png",
+            "file": "/assets/library/worker-art/giant-four-armed-gargoyle-922c627751eea77d.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5299,7 +5299,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/714/1000/1000/638264236466310601.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-goose-a6ccb44138c32581.png",
+            "file": "/assets/library/worker-art/giant-goose-a6ccb44138c32581.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5356,7 +5356,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/717/1000/1000/638264236474211424.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-lynx-aaf68b32407f2d56.png",
+            "file": "/assets/library/worker-art/giant-lynx-aaf68b32407f2d56.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5417,7 +5417,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/worker-art/giant-mimic-132d5bb927dff598.png",
+        "file": "/assets/library/worker-art/giant-mimic-132d5bb927dff598.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -5759,7 +5759,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/720/1000/1000/638264236481242016.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-ox-20d4b2b9ac12f6e3.png",
+            "file": "/assets/library/worker-art/giant-ox-20d4b2b9ac12f6e3.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5840,7 +5840,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/724/1000/1000/638264236489542931.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-ram-809a4222eca23fc5.png",
+            "file": "/assets/library/worker-art/giant-ram-809a4222eca23fc5.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -6281,7 +6281,7 @@
     "groups": ["Elemental", "Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/worker-art/giant-strider-8bf0e36f7326695b.png",
+        "file": "/assets/library/worker-art/giant-strider-8bf0e36f7326695b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -6300,7 +6300,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/727/1000/1000/638264236494763680.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-tick-35d630f6ae77687d.png",
+            "file": "/assets/library/worker-art/giant-tick-35d630f6ae77687d.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8095,7 +8095,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/giff-29e1c529789cf86b.png",
+        "file": "/assets/library/worker-art/giff-29e1c529789cf86b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8141,7 +8141,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/giff-shipmate-7de8660b505408f1.png",
+        "file": "/assets/library/worker-art/giff-shipmate-7de8660b505408f1.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8160,7 +8160,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/848/1000/1000/637961800795004788.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/giff-shock-trooper-e4c6f60f8717973d.png",
+            "file": "/assets/library/worker-art/giff-shock-trooper-e4c6f60f8717973d.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8192,7 +8192,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/851/1000/1000/637961800799996602.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/giff-warlord-019222b7134dfa17.png",
+            "file": "/assets/library/worker-art/giff-warlord-019222b7134dfa17.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8224,7 +8224,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/730/1000/1000/638264236502044170.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/gigant-21976b93b772ea0c.png",
+            "file": "/assets/library/worker-art/gigant-21976b93b772ea0c.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8472,7 +8472,7 @@
     "groups": ["Magical Beast", "Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/worker-art/girallon-a57da4d1e0be7b72.png",
+        "file": "/assets/library/worker-art/girallon-a57da4d1e0be7b72.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8491,7 +8491,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30/779/1000/1000/636395102209814285.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/girallon-zombie-4945b8824e776207.png",
+            "file": "/assets/library/worker-art/girallon-zombie-4945b8824e776207.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8576,7 +8576,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/854/1000/1000/637961800806704396.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-buccaneer-7579e935585d72d1.png",
+            "file": "/assets/library/worker-art/githyanki-buccaneer-7579e935585d72d1.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8608,7 +8608,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/896/1000/1000/638741964163764730.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-dracomancer-fb27f325e31b9653.png",
+            "file": "/assets/library/worker-art/githyanki-dracomancer-fb27f325e31b9653.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8685,7 +8685,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githyanki-gish-d4ce2bcc8010d190.png",
+        "file": "/assets/library/worker-art/githyanki-gish-d4ce2bcc8010d190.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8704,7 +8704,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/418/1000/1000/637880557626499633.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-kithrak-cc6c3666adaccd4a.png",
+            "file": "/assets/library/worker-art/githyanki-kithrak-cc6c3666adaccd4a.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8726,7 +8726,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/293/759/1000/1000/636609839204757912.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-kithrak-cc6c3666adaccd4a.png",
+            "file": "/assets/library/worker-art/githyanki-kithrak-cc6c3666adaccd4a.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8849,7 +8849,7 @@
     "groups": ["Aberration", "Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githyanki-knight-1b8024778911a59e.png",
+        "file": "/assets/library/worker-art/githyanki-knight-1b8024778911a59e.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -8868,7 +8868,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/858/1000/1000/637961800812632445.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-star-seer-0a5c729268e15cec.png",
+            "file": "/assets/library/worker-art/githyanki-star-seer-0a5c729268e15cec.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8900,7 +8900,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/420/1000/1000/637880557629850021.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-supreme-commander-797504ab1ec21a25.png",
+            "file": "/assets/library/worker-art/githyanki-supreme-commander-797504ab1ec21a25.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8922,7 +8922,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/293/757/1000/1000/636609838981682388.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-supreme-commander-797504ab1ec21a25.png",
+            "file": "/assets/library/worker-art/githyanki-supreme-commander-797504ab1ec21a25.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9045,7 +9045,7 @@
     "groups": ["Aberration", "Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githyanki-warrior-8b72c05144c448fb.png",
+        "file": "/assets/library/worker-art/githyanki-warrior-8b72c05144c448fb.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -9064,7 +9064,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/863/1000/1000/637961800821056290.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githyanki-xenomancer-299d273ca844ded5.png",
+            "file": "/assets/library/worker-art/githyanki-xenomancer-299d273ca844ded5.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9096,7 +9096,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/423/1000/1000/637880557633400367.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-anarch-5d6ebfb36cd73636.png",
+            "file": "/assets/library/worker-art/githzerai-anarch-5d6ebfb36cd73636.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9118,7 +9118,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/293/751/1000/1000/636609838491851360.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-anarch-5d6ebfb36cd73636.png",
+            "file": "/assets/library/worker-art/githzerai-anarch-5d6ebfb36cd73636.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9150,7 +9150,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/425/1000/1000/637880557636380542.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-enlightened-56a080a488845060.png",
+            "file": "/assets/library/worker-art/githzerai-enlightened-56a080a488845060.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9172,7 +9172,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/293/749/1000/1000/636609838316510873.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-enlightened-56a080a488845060.png",
+            "file": "/assets/library/worker-art/githzerai-enlightened-56a080a488845060.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9233,7 +9233,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githzerai-futurist-8168a3cdeadf5ca8.png",
+        "file": "/assets/library/worker-art/githzerai-futurist-8168a3cdeadf5ca8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -9252,7 +9252,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30784/518/1000/1000/638062044793391220.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.png",
+            "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9274,7 +9274,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/902/1000/1000/638741964172255310.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.png",
+            "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9306,7 +9306,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/904/1000/1000/638741964174433972.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.png",
+            "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9367,7 +9367,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githzerai-traveler-7d492cb08705514b.png",
+        "file": "/assets/library/worker-art/githzerai-traveler-7d492cb08705514b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -9415,7 +9415,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githzerai-uniter-c7d194ea76244cda.png",
+        "file": "/assets/library/worker-art/githzerai-uniter-c7d194ea76244cda.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -9492,7 +9492,7 @@
     "groups": ["Aberration", "Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.png",
+        "file": "/assets/library/worker-art/githzerai-zerth-8acb00557188f062.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -10017,7 +10017,7 @@
         "source": "https://5e.tools/bestiary.html#glass%20pegasus_wbtw",
         "art": [
           {
-            "file": "/assets/library/worker-art/glass-pegasus-78d0537b5fb938f8.png",
+            "file": "/assets/library/worker-art/glass-pegasus-78d0537b5fb938f8.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10049,7 +10049,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/20472/433/1000/1000/637677440076415821.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/glasswork-golem-67efa039c5b84739.png",
+            "file": "/assets/library/worker-art/glasswork-golem-67efa039c5b84739.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10133,7 +10133,7 @@
         "source": "https://5e.tools/bestiary.html#gloam_wbtw",
         "art": [
           {
-            "file": "/assets/library/worker-art/gloam-2b52f183d631a651.png",
+            "file": "/assets/library/worker-art/gloam-2b52f183d631a651.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10164,7 +10164,7 @@
         "source": "https://5e.tools/bestiary.html#gloamwing_ggr",
         "art": [
           {
-            "file": "/assets/library/worker-art/gloamwing-6a0175ae6d3c798b.png",
+            "file": "/assets/library/worker-art/gloamwing-6a0175ae6d3c798b.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10282,7 +10282,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gloomstalker-03b09a87f4b6fc63.png",
+        "file": "/assets/library/worker-art/gloomstalker-03b09a87f4b6fc63.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -10395,7 +10395,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gnawb-dd2bc592aa27128f.png",
+        "file": "/assets/library/worker-art/gnawb-dd2bc592aa27128f.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -10686,7 +10686,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/912/1000/1000/638741964185085320.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-fang-of-yeenoghu-c81f667da19c0658.png",
+            "file": "/assets/library/worker-art/gnoll-fang-of-yeenoghu-c81f667da19c0658.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10779,7 +10779,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gnoll-fang-of-yeenoghu-c81f667da19c0658.png",
+        "file": "/assets/library/worker-art/gnoll-fang-of-yeenoghu-c81f667da19c0658.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -10798,7 +10798,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/428/1000/1000/637880557644721250.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-flesh-gnawer-8b75458d02eeffa9.png",
+            "file": "/assets/library/worker-art/gnoll-flesh-gnawer-8b75458d02eeffa9.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10820,7 +10820,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/9/677/1000/1000/636330370101337992.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-flesh-gnawer-8b75458d02eeffa9.png",
+            "file": "/assets/library/worker-art/gnoll-flesh-gnawer-8b75458d02eeffa9.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10851,7 +10851,7 @@
         "source": "https://5e.tools/bestiary.html#gnoll%20hunter_mpmm",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-hunter-c9169eb8217f91df.png",
+            "file": "/assets/library/worker-art/gnoll-hunter-c9169eb8217f91df.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -10872,7 +10872,7 @@
         "source": "https://5e.tools/bestiary.html#gnoll%20hunter_vgm",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-hunter-c9169eb8217f91df.png",
+            "file": "/assets/library/worker-art/gnoll-hunter-c9169eb8217f91df.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -11047,7 +11047,7 @@
     "groups": ["Fiend", "Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gnoll-pack-lord-44ecbd0623b6aafa.png",
+        "file": "/assets/library/worker-art/gnoll-pack-lord-44ecbd0623b6aafa.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -11189,7 +11189,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/431/1000/1000/637880557649861863.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-witherling-a668eb5baf67c855.png",
+            "file": "/assets/library/worker-art/gnoll-witherling-a668eb5baf67c855.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -11211,7 +11211,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/9/679/1000/1000/636330376242599377.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnoll-witherling-a668eb5baf67c855.png",
+            "file": "/assets/library/worker-art/gnoll-witherling-a668eb5baf67c855.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -11605,7 +11605,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gnome-vampire-032c3197c7138ff0.png",
+        "file": "/assets/library/worker-art/gnome-vampire-032c3197c7138ff0.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -11645,7 +11645,7 @@
         "variantName": "Svirfneblin",
         "art": [
           {
-            "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.png",
+            "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -12006,7 +12006,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/goblin-assassin-26be75eddfc401a7.png",
+        "file": "/assets/library/worker-art/goblin-assassin-26be75eddfc401a7.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -12217,7 +12217,7 @@
         "variantName": "Variant",
         "art": [
           {
-            "file": "/assets/library/worker-art/goblin-boss-variant-fd6ca18617bb5bcc.png",
+            "file": "/assets/library/worker-art/goblin-boss-variant-fd6ca18617bb5bcc.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -12336,7 +12336,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/goblin-cursespitter-bfe7af0010f0a47e.png",
+        "file": "/assets/library/worker-art/goblin-cursespitter-bfe7af0010f0a47e.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -12425,7 +12425,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/922/1000/1000/638741964198054403.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/goblin-cursespitter-bfe7af0010f0a47e.png",
+            "file": "/assets/library/worker-art/goblin-cursespitter-bfe7af0010f0a47e.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -12681,7 +12681,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/goblin-sniper-2bf5c86254ee708d.png",
+        "file": "/assets/library/worker-art/goblin-sniper-2bf5c86254ee708d.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -12729,7 +12729,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/goblin-spinecleaver-ac2cadc77b725512.png",
+        "file": "/assets/library/worker-art/goblin-spinecleaver-ac2cadc77b725512.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -12806,7 +12806,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/goblin-underboss-slime-servant-cbed07f69f9fae2d.png",
+        "file": "/assets/library/worker-art/goblin-underboss-slime-servant-cbed07f69f9fae2d.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -13361,7 +13361,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/21205/273/1000/1000/637707682517280435.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gold-greatwyrm-8110ec8e339075e8.png",
+            "file": "/assets/library/worker-art/gold-greatwyrm-8110ec8e339075e8.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13392,7 +13392,7 @@
         "source": "https://5e.tools/bestiary.html#gold-forged%20sentinel_mot",
         "art": [
           {
-            "file": "/assets/library/worker-art/gold-forged-sentinel-1bad373f1ac6d848.png",
+            "file": "/assets/library/worker-art/gold-forged-sentinel-1bad373f1ac6d848.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13854,7 +13854,7 @@
         "source": "https://5e.tools/bestiary.html#golgari%20shaman_ggr",
         "art": [
           {
-            "file": "/assets/library/worker-art/golgari-shaman-b7025e3f42636563.png",
+            "file": "/assets/library/worker-art/golgari-shaman-b7025e3f42636563.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13886,7 +13886,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/733/1000/1000/638264236508585065.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/goliath-giant-kin-c590392c2d20ecf1.png",
+            "file": "/assets/library/worker-art/goliath-giant-kin-c590392c2d20ecf1.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -14373,7 +14373,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30781/617/1000/1000/638061931462207904.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/goristro-20b546bba0881d58.png",
+            "file": "/assets/library/worker-art/goristro-20b546bba0881d58.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -14395,7 +14395,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/932/1000/1000/638741964211195819.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/goristro-20b546bba0881d58.png",
+            "file": "/assets/library/worker-art/goristro-20b546bba0881d58.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -14596,7 +14596,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/grabber-forth-cf48657df7518db1.png",
+        "file": "/assets/library/worker-art/grabber-forth-cf48657df7518db1.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -14614,7 +14614,7 @@
         "source": "https://5e.tools/bestiary.html#grabstab_toa",
         "art": [
           {
-            "file": "/assets/library/worker-art/grabstab-14f458149a9c6754.png",
+            "file": "/assets/library/worker-art/grabstab-14f458149a9c6754.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -14724,7 +14724,7 @@
         "source": "https://5e.tools/bestiary.html#grandfather%20zitembe_toa",
         "art": [
           {
-            "file": "/assets/library/worker-art/grandfather-zitembe-081cef09f59dbe5c.png",
+            "file": "/assets/library/worker-art/grandfather-zitembe-081cef09f59dbe5c.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -14881,7 +14881,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/worker-art/grasping-shadow-37925af2eaadf5f7.png",
+        "file": "/assets/library/worker-art/grasping-shadow-37925af2eaadf5f7.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -15695,7 +15695,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/434/1000/1000/637880557660323057.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gray-render-12448214d114f9ec.png",
+            "file": "/assets/library/worker-art/gray-render-12448214d114f9ec.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15717,7 +15717,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/288/329/1000/1000/636607122853150739.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/gray-render-12448214d114f9ec.png",
+            "file": "/assets/library/worker-art/gray-render-12448214d114f9ec.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15782,7 +15782,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/28079/866/1000/1000/637961800825892321.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/gray-scavver-30faad86f222080b.png",
+            "file": "/assets/library/worker-art/gray-scavver-30faad86f222080b.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15923,7 +15923,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gray-slaad-a26a1408374cfa7b.png",
+        "file": "/assets/library/worker-art/gray-slaad-a26a1408374cfa7b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -16021,7 +16021,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/437/1000/1000/637880557666403296.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/grazzt-42a33330f8de67f0.png",
+            "file": "/assets/library/worker-art/grazzt-42a33330f8de67f0.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16043,7 +16043,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/15/13/1000/1000/636369569749292014.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/grazzt-42a33330f8de67f0.png",
+            "file": "/assets/library/worker-art/grazzt-42a33330f8de67f0.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16417,7 +16417,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41008/342/1000/1000/638479352289315944.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/green-abishai-3f3113f892ac8557.png",
+            "file": "/assets/library/worker-art/green-abishai-3f3113f892ac8557.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16439,7 +16439,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/268/122/1000/1000/636597534047397375.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/green-abishai-3f3113f892ac8557.png",
+            "file": "/assets/library/worker-art/green-abishai-3f3113f892ac8557.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16654,7 +16654,7 @@
         "source": "https://5e.tools/bestiary.html#green%20greatwyrm_ftd",
         "art": [
           {
-            "file": "/assets/library/worker-art/green-greatwyrm-c38ec3f857fd4337.png",
+            "file": "/assets/library/worker-art/green-greatwyrm-c38ec3f857fd4337.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16714,7 +16714,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/worker-art/green-guard-drake-48d559f7a62635b2.png",
+        "file": "/assets/library/worker-art/green-guard-drake-48d559f7a62635b2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -16943,7 +16943,7 @@
         },
         "art": [
           {
-            "file": "/assets/library/worker-art/green-slaad-18739d5d1376e4b2.png",
+            "file": "/assets/library/worker-art/green-slaad-18739d5d1376e4b2.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -17000,7 +17000,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/green-slaad-18739d5d1376e4b2.png",
+        "file": "/assets/library/worker-art/green-slaad-18739d5d1376e4b2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -17201,7 +17201,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/grell-1abcca06ef023992.png",
+        "file": "/assets/library/worker-art/grell-1abcca06ef023992.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -18343,7 +18343,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/421/1000/1000/638512253907379337.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/grilp-e7d1b1cf55b380a0.png",
+            "file": "/assets/library/worker-art/grilp-e7d1b1cf55b380a0.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ],
@@ -18946,7 +18946,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/grimshackle-jailer-3aa94702c53249ec.png",
+        "file": "/assets/library/worker-art/grimshackle-jailer-3aa94702c53249ec.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -19015,7 +19015,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/35952/737/1000/1000/638264236514605521.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/grinning-cat-87146967f5639617.png",
+            "file": "/assets/library/worker-art/grinning-cat-87146967f5639617.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -19160,7 +19160,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/grog-strongjaw-2c0ea6e58370a570.png",
+        "file": "/assets/library/worker-art/grog-strongjaw-2c0ea6e58370a570.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -62572,7 +62572,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47139/86/1000/1000/638741964423251585.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/duodrone-d1f2c07a5d5a0cf5.png",
+            "file": "/assets/library/worker-art/duodrone-d1f2c07a5d5a0cf5.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -87418,7 +87418,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-honey-bee-soldier-2d0979e50c5a30cc.png",
+            "file": "/assets/library/worker-art/giant-honey-bee-soldier-2d0979e50c5a30cc.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -87496,7 +87496,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/giant-honey-bee-worker-bc425a102cb8b838.png",
+            "file": "/assets/library/worker-art/giant-honey-bee-worker-bc425a102cb8b838.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
