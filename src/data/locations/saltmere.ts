@@ -5,6 +5,6 @@ export default createLocation({
   name: 'Saltmere',
   type: 'settlement',
   parent: refs.locations.ehoz,
-  at: [589, 174],
+  at: [1178, 348],
   notes: [['A port city near the waters ', refs.npcs.captain_blackthorn, ' sailed.']],
 })

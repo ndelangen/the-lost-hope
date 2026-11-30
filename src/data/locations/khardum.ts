@@ -7,7 +7,7 @@ export default createLocation({
   icon: 'gi/GiCrossedAxes',
   type: 'region',
   parent: refs.locations.vharza,
-  at: [479, 361],
+  at: [958, 722],
   map: { url: '/assets/maps/khardum.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Georgian and Caucasian sounds.']],

@@ -7,8 +7,8 @@ export default createLocation({
   icon: 'gi/GiKnightBanner',
   type: 'region',
   parent: refs.locations.korga,
-  at: [1141, 208],
-  map: { url: '/assets/maps/ehoz.jpg', width: 1536, height: 1024 },
+  at: [2282, 416],
+  map: { url: '/assets/maps/ehoz.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Basque sounds.']],
 })

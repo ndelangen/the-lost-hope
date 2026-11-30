@@ -8,6 +8,6 @@ export default createLocation({
   type: 'continent',
   parent: refs.locations.world,
   at: [2738, 734],
-  map: { url: '/assets/maps/korga.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/korga.jpg', width: 3072, height: 2048 },
   notes: [['The north-eastern continent.']],
 })

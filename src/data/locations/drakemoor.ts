@@ -7,7 +7,7 @@ export default createLocation({
   icon: 'fa/FaDragon',
   type: 'region',
   parent: refs.locations.vharza,
-  at: [1045, 619],
+  at: [2090, 1238],
   map: { url: '/assets/maps/drakemoor.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [

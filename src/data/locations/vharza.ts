@@ -8,6 +8,6 @@ export default createLocation({
   type: 'continent',
   parent: refs.locations.world,
   at: [398, 1162],
-  map: { url: '/assets/maps/vharza.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/vharza.jpg', width: 3072, height: 2048 },
   notes: [['The western continent.']],
 })
