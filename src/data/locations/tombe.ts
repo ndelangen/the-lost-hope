@@ -20,7 +20,7 @@ export default createLocation({
       ', which is also the most dangerous.',
     ],
     [
-      'Life on Tombe is wonderful: beautiful, fun and fulfilling. Under the Tyrant’s protection no invader or marshal has ever touched it, and without Arcane Dust its people kept inventing. It has grown into a semi-industrial society that keeps making life better. Not all of the island is settled: parts of it are kept as preserved nature.',
+      'Life on Tombe is wonderful: beautiful, fun and fulfilling. Under the Tyrant’s protection no invader or marshal has ever touched it, and without Arcane Dust its people kept inventing. It has grown into a semi-industrial society that keeps making life better. Not all of the island is settled: parts of it are kept as preserved nature. About one and a half million people live there.',
     ],
     [
       'Every improvement has a price. Whatever lets people live longer, or pollutes more, raises the monthly tribute.',
@@ -32,7 +32,7 @@ export default createLocation({
       'Its people have not seen another species, or spoken Common, for a very long time. Anyone who is not human, or does not seem so, causes major distress. Visitors need some way to translate.',
     ],
     [
-      'Magic has almost died out. Few people live long: the lottery is weighted by age, a sane policy for a society that wants to keep its birth rate up. Magic takes years to master, and Tombe lives day by day, relying on machines and technology instead. Steam locomotives carry people between its cities, and Tombe makes and runs on biofuel.',
+      'Magic has almost died out. Few people live long: the average life is about 50 years, because the lottery is weighted by age, a sane policy for a society that wants to keep its birth rate up. Magic takes years to master, and Tombe lives day by day, relying on machines and technology instead. Steam locomotives carry people between its cities, and Tombe makes and runs on biofuel.',
     ],
     [
       'It has modern farming equipment and food processing, acid batteries, and a little electricity for lighting. The party will never have been as comfortable anywhere as on Tombe.',
