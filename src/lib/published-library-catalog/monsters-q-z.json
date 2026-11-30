@@ -25,7 +25,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/the-demogorgon.png",
+        "file": "/assets/library/creatures/the-demogorgon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87,7 +87,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/qar-master-of-jackals.png",
+        "file": "/assets/library/creatures/qar-master-of-jackals.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -166,7 +166,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/creatures/qazyldrath.png",
+        "file": "/assets/library/creatures/qazyldrath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -370,7 +370,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/quadrone-detention-drone.png",
+        "file": "/assets/library/creatures/quadrone-detention-drone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -680,7 +680,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/quandrix-apprentice.png",
+        "file": "/assets/library/creatures/quandrix-apprentice.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -711,7 +711,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/quandrix-pledgemage.png",
+        "file": "/assets/library/creatures/quandrix-pledgemage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -742,7 +742,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/quandrix-professor-of-substance.png",
+        "file": "/assets/library/creatures/quandrix-professor-of-substance.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -773,7 +773,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/quandrix-professor-of-theory.png",
+        "file": "/assets/library/creatures/quandrix-professor-of-theory.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1011,7 +1011,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/quavilithku-spyder-fiend.png",
+        "file": "/assets/library/creatures/quavilithku-spyder-fiend.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1090,7 +1090,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/queen-forfallen.png",
+        "file": "/assets/library/creatures/queen-forfallen.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1135,7 +1135,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/queen-of-thieves.png",
+        "file": "/assets/library/creatures/queen-of-thieves.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1166,7 +1166,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/queen-zanobis.png",
+        "file": "/assets/library/creatures/queen-zanobis.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1197,7 +1197,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/quenthel-baenre.png",
+        "file": "/assets/library/creatures/quenthel-baenre.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1552,7 +1552,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/quilboar-thornweaver.png",
+        "file": "/assets/library/creatures/quilboar-thornweaver.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1612,7 +1612,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/qunbraxel.png",
+        "file": "/assets/library/creatures/qunbraxel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1643,7 +1643,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/r04m.png",
+        "file": "/assets/library/creatures/r04m.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1708,7 +1708,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/rabbithead.png",
+        "file": "/assets/library/creatures/rabbithead.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1739,7 +1739,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/rack.png",
+        "file": "/assets/library/creatures/rack.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1771,7 +1771,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/radiant-idol.png",
+        "file": "/assets/library/creatures/radiant-idol.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1898,7 +1898,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/radlee-thugram.png",
+        "file": "/assets/library/creatures/radlee-thugram.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1929,7 +1929,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raegrin-mau.png",
+        "file": "/assets/library/creatures/raegrin-mau.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -1991,7 +1991,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raggadragga.png",
+        "file": "/assets/library/creatures/raggadragga.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2022,7 +2022,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raggnar-redtooth.png",
+        "file": "/assets/library/creatures/raggnar-redtooth.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2053,7 +2053,7 @@
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/creatures/ragnaros.png",
+        "file": "/assets/library/creatures/ragnaros.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2085,7 +2085,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/rahadin.png",
+        "file": "/assets/library/creatures/rahadin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2144,7 +2144,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/rain.png",
+        "file": "/assets/library/creatures/rain.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2176,7 +2176,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/rak-tulkhesh.png",
+        "file": "/assets/library/creatures/rak-tulkhesh.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2215,7 +2215,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/rakasta.png",
+        "file": "/assets/library/creatures/rakasta.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2431,7 +2431,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/raklupis-spyder-fiend.png",
+        "file": "/assets/library/creatures/raklupis-spyder-fiend.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2726,7 +2726,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ram-sugar.png",
+        "file": "/assets/library/creatures/ram-sugar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2757,7 +2757,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ramius.png",
+        "file": "/assets/library/creatures/ramius.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2816,7 +2816,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/ramya-vasavadan.png",
+        "file": "/assets/library/creatures/ramya-vasavadan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2848,7 +2848,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raptor-deckhand.png",
+        "file": "/assets/library/creatures/raptor-deckhand.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2880,7 +2880,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raptor-explorer.png",
+        "file": "/assets/library/creatures/raptor-explorer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -2974,7 +2974,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raptor-ranger.png",
+        "file": "/assets/library/creatures/raptor-ranger.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3217,7 +3217,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/rat-crown-prince.png",
+        "file": "/assets/library/creatures/rat-crown-prince.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3249,7 +3249,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/rat-god.png",
+        "file": "/assets/library/creatures/rat-god.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3295,7 +3295,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/rat-king.png",
+        "file": "/assets/library/creatures/rat-king.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3343,7 +3343,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/rat-prince.png",
+        "file": "/assets/library/creatures/rat-prince.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3481,7 +3481,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/rath-modar.png",
+        "file": "/assets/library/creatures/rath-modar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3513,7 +3513,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ratling.png",
+        "file": "/assets/library/creatures/ratling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3545,7 +3545,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ratling-alchemist.png",
+        "file": "/assets/library/creatures/ratling-alchemist.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3577,7 +3577,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ratling-burrow-warden.png",
+        "file": "/assets/library/creatures/ratling-burrow-warden.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3624,7 +3624,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ratling-guttersnipe.png",
+        "file": "/assets/library/creatures/ratling-guttersnipe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3656,7 +3656,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ratling-pathogenist.png",
+        "file": "/assets/library/creatures/ratling-pathogenist.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3688,7 +3688,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/ratling-warrior.png",
+        "file": "/assets/library/creatures/ratling-warrior.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3720,7 +3720,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ravager-slaughter-lord.png",
+        "file": "/assets/library/creatures/ravager-slaughter-lord.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3752,7 +3752,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ravager-stabby-stabber.png",
+        "file": "/assets/library/creatures/ravager-stabby-stabber.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3783,7 +3783,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/raven-uth-vogler.png",
+        "file": "/assets/library/creatures/raven-uth-vogler.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -3943,7 +3943,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/ravenous-ghoul.png",
+        "file": "/assets/library/creatures/ravenous-ghoul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4019,7 +4019,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/razerblast.png",
+        "file": "/assets/library/creatures/razerblast.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4219,7 +4219,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/reality-cyst.png",
+        "file": "/assets/library/creatures/reality-cyst.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4250,7 +4250,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/reanimated-companion.png",
+        "file": "/assets/library/creatures/reanimated-companion.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4346,7 +4346,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/reaper-of-bhaal.png",
+        "file": "/assets/library/creatures/reaper-of-bhaal.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4377,7 +4377,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/reaper-spirit.png",
+        "file": "/assets/library/creatures/reaper-spirit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4409,7 +4409,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/reautomata.png",
+        "file": "/assets/library/creatures/reautomata.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4441,7 +4441,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/reautomata-wrecker.png",
+        "file": "/assets/library/creatures/reautomata-wrecker.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4563,7 +4563,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/reborn-vladimir-von-drakken.png",
+        "file": "/assets/library/creatures/reborn-vladimir-von-drakken.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4788,7 +4788,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/creatures/red-dragonflight-dragon.png",
+        "file": "/assets/library/creatures/red-dragonflight-dragon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4819,7 +4819,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/creatures/red-dragonflight-drake.png",
+        "file": "/assets/library/creatures/red-dragonflight-drake.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -4850,7 +4850,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/creatures/red-dragonflight-whelp.png",
+        "file": "/assets/library/creatures/red-dragonflight-whelp.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5099,7 +5099,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/red-ruin.png",
+        "file": "/assets/library/creatures/red-ruin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5456,7 +5456,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/red-wizard.png",
+        "file": "/assets/library/creatures/red-wizard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5491,7 +5491,7 @@
     "groups": ["Unclassified"],
     "art": [
       {
-        "file": "/assets/library/creatures/red-zombie.png",
+        "file": "/assets/library/creatures/red-zombie.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5538,7 +5538,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/redbrand-ruffian.png",
+        "file": "/assets/library/creatures/redbrand-ruffian.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5569,7 +5569,7 @@
     "groups": ["Plant"],
     "art": [
       {
-        "file": "/assets/library/creatures/redbud.png",
+        "file": "/assets/library/creatures/redbud.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5757,7 +5757,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/redtooth-werefox.png",
+        "file": "/assets/library/creatures/redtooth-werefox.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5788,7 +5788,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/creatures/reflection.png",
+        "file": "/assets/library/creatures/reflection.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5850,7 +5850,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/refraction-of-ilvaash.png",
+        "file": "/assets/library/creatures/refraction-of-ilvaash.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5913,7 +5913,7 @@
     "groups": ["Ooze"],
     "art": [
       {
-        "file": "/assets/library/creatures/regenerating-black-pudding.png",
+        "file": "/assets/library/creatures/regenerating-black-pudding.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5944,7 +5944,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/reghed-chieftain.png",
+        "file": "/assets/library/creatures/reghed-chieftain.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -5975,7 +5975,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/reghed-great-warrior.png",
+        "file": "/assets/library/creatures/reghed-great-warrior.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6006,7 +6006,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/reghed-shaman.png",
+        "file": "/assets/library/creatures/reghed-shaman.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6037,7 +6037,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/reghed-warrior.png",
+        "file": "/assets/library/creatures/reghed-warrior.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6100,7 +6100,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/regular-orthoclath.png",
+        "file": "/assets/library/creatures/regular-orthoclath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6163,7 +6163,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/relentless-impaler.png",
+        "file": "/assets/library/creatures/relentless-impaler.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6209,7 +6209,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/relentless-juggernaut.png",
+        "file": "/assets/library/creatures/relentless-juggernaut.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6240,7 +6240,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/relentless-nightmare.png",
+        "file": "/assets/library/creatures/relentless-nightmare.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6286,7 +6286,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/relentless-slasher.png",
+        "file": "/assets/library/creatures/relentless-slasher.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6317,7 +6317,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/remallia-haventree.png",
+        "file": "/assets/library/creatures/remallia-haventree.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6377,7 +6377,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/remnant-chosen.png",
+        "file": "/assets/library/creatures/remnant-chosen.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6573,7 +6573,7 @@
         "variantName": "Reduced threat",
         "art": [
           {
-            "file": "/assets/library/creatures/reduced-threat-remorhaz.png",
+            "file": "/assets/library/creatures/reduced-threat-remorhaz.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -6612,7 +6612,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/renaer-neverember.png",
+        "file": "/assets/library/creatures/renaer-neverember.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6643,7 +6643,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/rendelith.png",
+        "file": "/assets/library/creatures/rendelith.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6674,7 +6674,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/renwick.png",
+        "file": "/assets/library/creatures/renwick.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6705,7 +6705,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/replica-duodrone.png",
+        "file": "/assets/library/creatures/replica-duodrone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6736,7 +6736,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/replica-monodrone.png",
+        "file": "/assets/library/creatures/replica-monodrone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6767,7 +6767,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/replica-pentadrone.png",
+        "file": "/assets/library/creatures/replica-pentadrone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6798,7 +6798,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/replica-quadrone.png",
+        "file": "/assets/library/creatures/replica-quadrone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6829,7 +6829,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/replica-tridrone.png",
+        "file": "/assets/library/creatures/replica-tridrone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -6860,7 +6860,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/rerak.png",
+        "file": "/assets/library/creatures/rerak.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -7351,7 +7351,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/rezmir.png",
+        "file": "/assets/library/creatures/rezmir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -7382,7 +7382,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/rezran-snake-eyes-agrodro.png",
+        "file": "/assets/library/creatures/rezran-snake-eyes-agrodro.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -7444,7 +7444,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/riall.png",
+        "file": "/assets/library/creatures/riall.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -7476,7 +7476,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/rictavio.png",
+        "file": "/assets/library/creatures/rictavio.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -7597,7 +7597,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/rihuud.png",
+        "file": "/assets/library/creatures/rihuud.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -21496,7 +21496,7 @@
         "variantName": "Construct",
         "art": [
           {
-            "file": "/assets/library/creatures/construct-shield-guardian.png",
+            "file": "/assets/library/creatures/construct-shield-guardian.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -24858,7 +24858,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/skeletal-bloodfin.png",
+        "file": "/assets/library/creatures/skeletal-bloodfin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -35150,7 +35150,7 @@
         "variantName": "Reduced threat",
         "art": [
           {
-            "file": "/assets/library/creatures/reduced-threat-stone-golem.png",
+            "file": "/assets/library/creatures/reduced-threat-stone-golem.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -61031,7 +61031,7 @@
         "variantName": "Reduced threat",
         "art": [
           {
-            "file": "/assets/library/creatures/reduced-threat-vrock.png",
+            "file": "/assets/library/creatures/reduced-threat-vrock.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -66825,7 +66825,7 @@
         "variantName": "Reduced threat",
         "art": [
           {
-            "file": "/assets/library/creatures/reduced-threat-wight.png",
+            "file": "/assets/library/creatures/reduced-threat-wight.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -70847,7 +70847,7 @@
         "variantName": "Reduced threat",
         "art": [
           {
-            "file": "/assets/library/creatures/reduced-threat-wyvern.png",
+            "file": "/assets/library/creatures/reduced-threat-wyvern.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
