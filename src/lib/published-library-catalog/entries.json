@@ -7072,102 +7072,23 @@
       {
         "id": "printing-45aae38c5efede28184a4ce6",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · Beast",
-              "Speed · 30 ft., climb 30 ft., swim 40 ft.",
-              "Str · 16",
-              "Dex · 13",
-              "Con · 12",
-              "Int · 4",
-              "Wis · 10",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": [
-              "7 + 7 × the caregiver’s level in hit points. It has one d8 Hit Die per caregiver level."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Freshwater rivers", "Riverbanks", "Jungle rivers"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A trained eel-like river beast with eight reptilian legs and long, rippling fins."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor 13 + PB. Saves Strength +3 + PB and Dexterity +1 + PB. Skills Perception +PB and Stealth +1 + PB. Passive Perception 10 + PB. It understands basic commands in one language its caregiver chooses."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Companion"]
-          },
-          {
-            "title": "Caregiver scaling",
-            "lines": ["PB is the caregiver’s proficiency bonus."]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Hold Breath. The companion can hold its breath for 15 minutes."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Signature Attack (Bite). Melee weapon attack at +3 + PB, reach 5 ft., one target. Hit 1d6 + PB piercing damage."
-            ]
-          },
-          {
-            "title": "Ferocity actions",
-            "lines": [
-              "Level 1, Overwhelming Attack (2 Ferocity). Make a Bite. A hit deals extra lightning damage equal to PB, and the target loses reactions until the start of the clawfish’s next turn.\nLevel 3, Coiling Claws (5 Ferocity). Make a Bite against a Medium or smaller creature. A hit also leaves the target Grappled with escape DC 10 + PB. The target stays Restrained during this grapple and the clawfish cannot make a signature attack against another target.\nLevel 5, Lightning Bomb (8 Ferocity). Every creature within 10 ft. makes a Dexterity save against DC 10 + PB, taking PBd8 lightning damage on a failure or half on a success."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Lightning Retaliation (short or long rest). When a creature the clawfish sees within 5 ft. attacks it or its caregiver, the clawfish can shock the attacker. The attacker makes a Dexterity save against DC 10 + PB, taking PBd6 lightning damage on a failure or half on a success."
-            ]
-          },
-          {
-            "title": "Mystic connection",
-            "lines": [
-              "Riverkith. At 9th level, a Beastheart with this companion and the Mystic Connection feature gains a swim speed equal to walking speed and can hold their breath for 15 minutes. Once per long rest, they can use a bonus action to breathe lightning in a 30-ft. cone. Every creature in it makes a Dexterity save against the Beastheart’s exploit save DC, taking 6d6 lightning damage on a failure or half on a success."
-            ]
-          },
-          {
-            "title": "MCDM companion rules",
-            "lines": [
-              "Shared turn. The caregiver and companion act on the same turn. The companion moves and uses its reaction and bonus action independently. To do anything with its action besides Dash, Disengage or Dodge, it normally needs a command that costs the caregiver a bonus action. It must see or hear the caregiver. If the caregiver is Incapacitated, it can act without a command. The GM chooses who controls it when the caregiver is Incapacitated or absent.\nFerocity. At the start of their turn, unless Incapacitated, the companion gains 1d4 Ferocity plus one for each enemy it sees or hears within 5 ft. A swarm sharing one stat block counts as one enemy. Spend the listed cost before taking a Ferocity action. It uses the companion’s action, requires the listed caregiver level and is unavailable during a rampage.\nRampage. After rolling Ferocity, a companion with at least 10 Ferocity risks a rampage if it is not Incapacitated. A caregiver who is not Incapacitated and can be seen or heard can prevent it with a Wisdom (Animal Handling) check against DC 5 + Ferocity, without spending an action. If the companion rampages, it immediately moves toward the nearest creature it senses and makes its signature attack, with extra damage equal to half its Ferocity on a hit. If an ally and enemy tie for nearest, roll any die. On an odd roll the caregiver’s player chooses a tied ally. On an even roll they choose a tied enemy. If it cannot reach a target, it Dashes toward it. If it senses none, it moves as far as it can in a random safe direction. Ferocity falls to 0 after this action or at the end of the turn.\nRecovery. At 0 HP, a companion makes death saves. After combat, Ferocity resets to 0. A companion that is not dying first regains HP equal to its remaining Ferocity."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Clawfish (beast) · https://www.dndbeyond.com/monsters/4485807-clawfish"]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/sources/dnd/fm",
         "art": [
           {
             "file": "/assets/library/worker-art/clawfish-companion-94d0a76be853d34a.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "clawfish_companion"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Beast"]

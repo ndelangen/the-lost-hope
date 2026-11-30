@@ -159,6 +159,22 @@ describe('Dragonlance sidekicks', () => {
 })
 
 const BOOK_VALUES = [
+  'flee_mortals/basilisk_companion - 1: AC 17, HP 14',
+  'flee_mortals/basilisk_companion - 20: AC 21, HP 147',
+  'flee_mortals/chimera_companion - 1: AC 15, HP 14',
+  'flee_mortals/chimera_companion - 20: AC 19, HP 147',
+  'flee_mortals/clawfish_companion - 1: AC 15, HP 14',
+  'flee_mortals/clawfish_companion - 20: AC 19, HP 147',
+  'flee_mortals/lightbender_companion - 1: AC 15, HP 14',
+  'flee_mortals/lightbender_companion - 20: AC 19, HP 147',
+  'flee_mortals/mimic_companion - 1: AC 15, HP 14',
+  'flee_mortals/mimic_companion - 20: AC 19, HP 147',
+  'flee_mortals/owlbear_companion - 1: AC 15, HP 14',
+  'flee_mortals/owlbear_companion - 20: AC 19, HP 147',
+  'flee_mortals/shambling_mound_companion - 1: AC 15, HP 14',
+  'flee_mortals/shambling_mound_companion - 20: AC 19, HP 147',
+  'flee_mortals/wyvern_companion - 1: AC 15, HP 14',
+  'flee_mortals/wyvern_companion - 20: AC 19, HP 147',
   'dragonlance_shadow_of_the_dragon_queen/andir_valmakos - 1: AC 12, HP 11',
   'dragonlance_shadow_of_the_dragon_queen/andir_valmakos - 11: AC 12, HP 66',
   'dragonlance_shadow_of_the_dragon_queen/ayik_ur - 1: AC 15, HP 11',

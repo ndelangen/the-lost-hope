@@ -14,6 +14,14 @@ import eberron_forge_of_the_artificer__homunculus_servant from './eberron-forge-
 import eberron_forge_of_the_artificer__steel_defender from './eberron-forge-of-the-artificer/steel-defender.ts'
 import fizban_s_treasury_of_dragons__draconic_spirit from './fizban-s-treasury-of-dragons/draconic-spirit.ts'
 import fizban_s_treasury_of_dragons__drake_companion from './fizban-s-treasury-of-dragons/drake-companion.ts'
+import flee_mortals__basilisk_companion from './flee-mortals/basilisk-companion.ts'
+import flee_mortals__chimera_companion from './flee-mortals/chimera-companion.ts'
+import flee_mortals__clawfish_companion from './flee-mortals/clawfish-companion.ts'
+import flee_mortals__lightbender_companion from './flee-mortals/lightbender-companion.ts'
+import flee_mortals__mimic_companion from './flee-mortals/mimic-companion.ts'
+import flee_mortals__owlbear_companion from './flee-mortals/owlbear-companion.ts'
+import flee_mortals__shambling_mound_companion from './flee-mortals/shambling-mound-companion.ts'
+import flee_mortals__wyvern_companion from './flee-mortals/wyvern-companion.ts'
 import player_s_handbook_2024__aberrant_spirit from './player-s-handbook-2024/aberrant-spirit.ts'
 import player_s_handbook_2024__animated_object from './player-s-handbook-2024/animated-object.ts'
 import player_s_handbook_2024__beast_of_the_land from './player-s-handbook-2024/beast-of-the-land.ts'
@@ -116,4 +124,12 @@ export const ownedCreatures: Readonly<Record<string, OwnedCreature>> = {
     dragonlance_shadow_of_the_dragon_queen__levna_drakehorn,
   'dragonlance_shadow_of_the_dragon_queen/tem_temble':
     dragonlance_shadow_of_the_dragon_queen__tem_temble,
+  'flee_mortals/basilisk_companion': flee_mortals__basilisk_companion,
+  'flee_mortals/chimera_companion': flee_mortals__chimera_companion,
+  'flee_mortals/clawfish_companion': flee_mortals__clawfish_companion,
+  'flee_mortals/lightbender_companion': flee_mortals__lightbender_companion,
+  'flee_mortals/mimic_companion': flee_mortals__mimic_companion,
+  'flee_mortals/owlbear_companion': flee_mortals__owlbear_companion,
+  'flee_mortals/shambling_mound_companion': flee_mortals__shambling_mound_companion,
+  'flee_mortals/wyvern_companion': flee_mortals__wyvern_companion,
 }
