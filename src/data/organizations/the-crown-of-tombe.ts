@@ -15,6 +15,12 @@ export default createOrganization({
       'The Crown still governs, but how it exists and how it governs has changed beyond recognition over the generations. Over those years politics took the pact out of conversation and living memory, and the story was twisted in many ways. Its terms could be renegotiated; nobody remembers that.',
     ],
     [
+      'Today the Crown is the king and the Matriarch. It once meant the whole royal family, but the people demanded an end to heredity. At 60 the king names three possible heirs, all of Tombe votes, and the king is fed. The king appoints the Matriarch, his mother, without an election, and she holds the office until a new king is elected. She keeps the Charter and the records. The king and the Matriarch are exempt from the lottery while they serve, and a Matriarch is exempt for life.',
+    ],
+    [
+      'The present king is a genuinely good person with no hidden motives, who sincerely believes that killing the Tyrant is the happy ending.',
+    ],
+    [
       'What the people still have and remember is the Charter of Preservation: the surviving document they uphold as law. It stems from the pact, but it has been amended many, many times, refers to other documents and details, and has morphed almost beyond recognition. It now says that leaving Tombe is not allowed, which the pact never said; that the dragon kills all who would come or leave; that it will take tribute or destroy everything; that being tribute is, in the end, a citizen’s duty; and that anyone who believes themselves too important to their community has the right to a hearing.',
     ],
     [
