@@ -21,8 +21,8 @@ Three places hold an image's facts, each owning a different one:
 
 - `scripts/image-sources.ts` owns the image: `id`, `role` (`avatar`, `map` or `illustration`),
   `logicalSource` (the `/assets/...` path data uses) and `repositoryPath` (the file on disk).
-- The campaign record owns the use: for example `avatar: '/assets/npcs/<slug>.png'`,
-  `illustration: '/assets/locations/<slug>.png'` or a location's `map.url`. Use the
+- The campaign record owns the use: for example `avatar: '/assets/npcs/<slug>.webp'`,
+  `illustration: '/assets/locations/<slug>.webp'` or a location's `map.url`. Use the
   `logicalSource` string exactly.
 - `assets/images.lock.json` and `assets/images.derived.json` are derived by `media:sync`. Never
   edit them by hand.
@@ -50,8 +50,11 @@ To change a style, edit its record: references are refs to the record that owns 
    - avatar: square, cropped so the face reads in a circular thumbnail; never stretch.
    - map: 3:2 landscape, new art at 1536 by 1024; store real dimensions in the location's `map`.
    - illustration: whatever the scene needs.
-3. Save it at `assets/images/content/<kind>/<slug>.png` (kinds: `npcs`, `pcs`, `beasts`,
-   `locations`, `scenes`) or `assets/images/maps/<slug>.png`.
+3. Save it at `assets/images/content/<kind>/<slug>.webp` (kinds: `npcs`, `pcs`, `beasts`,
+   `locations`, `scenes`, `items`) or `assets/images/maps/<slug>.png`. Maps stay lossless PNG;
+   every other original is WebP at quality 85 (`ART_WEBP_QUALITY` in
+   `scripts/image-sources.ts`), for example
+   `bun -e "await (await import('sharp')).default('in.png').webp({ quality: 85, effort: 6 }).toFile('out.webp')"`.
 4. Register it in `scripts/image-sources.ts` with `id`, `role`, `logicalSource` and
    `repositoryPath`. Only registered files are uploaded.
 5. Point the campaign record at its `logicalSource` (see `src/data/AGENTS.md` for the record).
