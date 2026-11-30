@@ -55132,6 +55132,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-hunter-wants-the-correct-culprit.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -55958,6 +55964,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-noble-announces-the-wrong-news.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56240,6 +56252,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-pocket-storm-overhead.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56362,6 +56380,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-potters-sample-break-shows-where-the-heat-was.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -56483,6 +56507,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-public-wall-keeps-an-open-account.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -56733,6 +56763,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-rent-in-the-pasture.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -57495,6 +57531,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/a-single-stair-and-many-floors.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -64658,6 +64700,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/pride-delays-evacuation.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -64780,6 +64828,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/protection-with-fixed-boundaries.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -64805,6 +64859,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/provoke-a-choice-in-public.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -64832,6 +64892,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/put-a-final-choice-after-the-last-confrontation.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -64857,6 +64923,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/put-an-alibi-at-two-observation-distances.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -64884,6 +64956,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/put-the-weather-on-a-path.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -64909,6 +64987,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/quarantine-by-trade.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -64962,6 +65046,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/raiders-selling-back-tools.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -64987,6 +65077,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/rain-makes-a-chalk-slope-readable.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -65014,6 +65110,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/rain-scent-without-water.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -65040,6 +65142,12 @@
           }
         ]
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/rat-couriers.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -65065,6 +65173,12 @@
             ]
           }
         ]
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/ideas/read-the-stall-signs-before-splitting-up.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -138632,7 +138746,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Goliath"]
+    "groups": ["Goliath"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/kethan-linekeeper-varukutai.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -138857,7 +138977,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Ravenfolk"]
+    "groups": ["Ravenfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lampnote.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -138882,7 +139008,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Vulpin"]
+    "groups": ["Vulpin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lark-ashplume.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -138976,7 +139108,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Illumian"]
+    "groups": ["Illumian"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/latchwater-veyric.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139001,7 +139139,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Elf"]
+    "groups": ["Elf"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lethir-span.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139096,7 +139240,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kuo-toa"]
+    "groups": ["Kuo-toa"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lilli-seachild.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139194,7 +139344,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Buomman"]
+    "groups": ["Buomman"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lumen.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139292,7 +139448,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Underfolk"]
+    "groups": ["Underfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lysa-chalkmark.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139395,7 +139557,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Daelkyr Half-Blood"]
+    "groups": ["Daelkyr Half-Blood"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lysa-fenwick.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139481,7 +139649,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Azurin"]
+    "groups": ["Azurin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/lysa-vale.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139579,7 +139753,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dream Dwarf"]
+    "groups": ["Dream Dwarf"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/maera-dol-vel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139676,7 +139856,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Neraph"]
+    "groups": ["Neraph"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mai-the-houseless.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139773,7 +139959,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Orog"]
+    "groups": ["Orog"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/maig-forgechant.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139864,7 +140056,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Phanaton"]
+    "groups": ["Phanaton"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/makuri.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -139955,7 +140153,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dvati"]
+    "groups": ["Dvati"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mara-and-sera-reedbank.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140056,7 +140260,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Mongrelfolk"]
+    "groups": ["Mongrelfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mara-fir-vale.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140149,7 +140359,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Bariaur"]
+    "groups": ["Bariaur"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mara-sedgehill.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140237,7 +140453,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Annis Hag"]
+    "groups": ["Annis Hag"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/marda-flintknuckle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140262,7 +140484,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Ogresh"]
+    "groups": ["Ogresh"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/marel-broadbank.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140362,7 +140590,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Sharakim"]
+    "groups": ["Sharakim"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/maren-eldermere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140449,7 +140683,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shade"]
+    "groups": ["Shade"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/marren-sill.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140538,7 +140778,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Gray Orc"]
+    "groups": ["Gray Orc"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/maura-stonewick.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140860,7 +141106,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shadow Goblin"]
+    "groups": ["Shadow Goblin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/merrin-netward.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140959,7 +141211,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shadowswyft"]
+    "groups": ["Shadowswyft"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mheer-wink.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -140984,7 +141242,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tiefling"]
+    "groups": ["Tiefling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mina-letterturn.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141009,7 +141273,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Ratatosk"]
+    "groups": ["Ratatosk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/minnet-branchbell.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141187,7 +141457,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Syderean"]
+    "groups": ["Syderean"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/mira-glassbeck.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141212,7 +141488,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Corvum"]
+    "groups": ["Corvum"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/miren-inkquill.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141313,7 +141595,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Stonechild"]
+    "groups": ["Stonechild"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/miren-slatefold.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141409,7 +141697,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Xeph"]
+    "groups": ["Xeph"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/miren-trackweft.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141497,7 +141791,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Buomman"]
+    "groups": ["Buomman"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/morrow.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141595,7 +141895,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Slyth"]
+    "groups": ["Slyth"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/murra-stonewake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141682,7 +141988,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Centaur"]
+    "groups": ["Centaur"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/myrine-ashrein.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141876,7 +142188,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Stonechild"]
+    "groups": ["Stonechild"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nalin-flintwell.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141901,7 +142219,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Jinnborn"]
+    "groups": ["Jinnborn"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/narel-claywind.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -141993,7 +142317,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Barghest"]
+    "groups": ["Barghest"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nark-bluefur.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142079,7 +142409,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wemic"]
+    "groups": ["Wemic"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nasha-reedstep.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142180,7 +142516,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Whisper Gnome"]
+    "groups": ["Whisper Gnome"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nella-sedgefold.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142274,7 +142616,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Vanara"]
+    "groups": ["Vanara"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nemi.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142299,7 +142647,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dragonborn (Draconblood; Copper)"]
+    "groups": ["Dragonborn (Draconblood; Copper)"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nera-softchime.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142389,7 +142743,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Asherati"]
+    "groups": ["Asherati"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/neral-glassbank.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142517,7 +142877,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Mushroomfolk"]
+    "groups": ["Mushroomfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nerin-alderfold.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142603,7 +142969,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shoal Halfling"]
+    "groups": ["Shoal Halfling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nerin-reefbrace.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142699,7 +143071,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Deep Imaskari"]
+    "groups": ["Deep Imaskari"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/neris-vell.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142787,7 +143165,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shadar-kai"]
+    "groups": ["Shadar-kai"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nesha-flint.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142812,7 +143196,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Lotusden Halfling"]
+    "groups": ["Lotusden Halfling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nessa-lowbranch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142902,7 +143292,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kobold"]
+    "groups": ["Kobold"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nik-coppernotch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -142989,7 +143385,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wild Dwarf"]
+    "groups": ["Wild Dwarf"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nima-reedbend.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143088,7 +143490,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Janni"]
+    "groups": ["Janni"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nura-bint-sahl.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143177,7 +143585,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shardmind"]
+    "groups": ["Shardmind"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nura-glasswake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143271,7 +143685,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Fey’ri"]
+    "groups": ["Fey’ri"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/nyrel-duskmantle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143296,7 +143716,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Erina"]
+    "groups": ["Erina"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/oolay.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143392,7 +143818,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Drider"]
+    "groups": ["Drider"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/orel-slate.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143479,7 +143911,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Neanderthal"]
+    "groups": ["Neanderthal"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/oren-hearthward.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143504,7 +143942,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Strig"]
+    "groups": ["Strig"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/orla-barkmantle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143600,7 +144044,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Vryloka"]
+    "groups": ["Vryloka"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/orla-kest.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143697,7 +144147,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dream Dwarf"]
+    "groups": ["Dream Dwarf"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/ornek-tarn-iol.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143784,7 +144240,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dragonborn of Bahamut"]
+    "groups": ["Dragonborn of Bahamut"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/orra-slatefall.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143867,7 +144329,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dekanter Goblin"]
+    "groups": ["Dekanter Goblin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/orrik-flintnose.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -143962,7 +144430,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Chaos Gnome"]
+    "groups": ["Chaos Gnome"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/orrin-redwick.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144050,7 +144524,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Darfellan"]
+    "groups": ["Darfellan"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/oru-breakwater.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144149,7 +144629,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Sharakim"]
+    "groups": ["Sharakim"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/oswin-fenlock.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144235,7 +144721,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Spiker"]
+    "groups": ["Spiker"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/parry-millguard.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144334,7 +144826,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tibbit"]
+    "groups": ["Tibbit"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/pell-fenwick.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144359,7 +144857,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Halfling"]
+    "groups": ["Halfling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/pell-reedgate.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144455,7 +144959,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Chaos Gnome"]
+    "groups": ["Chaos Gnome"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/pella-reedchime.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144553,7 +145063,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wild Dwarf"]
+    "groups": ["Wild Dwarf"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/perrin-mossline.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144578,7 +145094,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wechselkind"]
+    "groups": ["Wechselkind"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/pip-cinderbutton.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144670,7 +145192,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Mephling"]
+    "groups": ["Mephling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/pip-reedwhistle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144768,7 +145296,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Slyth"]
+    "groups": ["Slyth"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/plip-reedstone.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144865,7 +145399,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shadowswyft"]
+    "groups": ["Shadowswyft"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/pohl-nod.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -144962,7 +145502,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Chitine"]
+    "groups": ["Chitine"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/qid-lowweb.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145051,7 +145597,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Gnoll"]
+    "groups": ["Gnoll"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rasha-longstride.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145151,7 +145703,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Asherati"]
+    "groups": ["Asherati"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rashen-dustline.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145176,7 +145734,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Darakhul"]
+    "groups": ["Darakhul"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rell-ashgate.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145201,7 +145765,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Ravenite Dragonborn"]
+    "groups": ["Ravenite Dragonborn"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rellan-ropewalk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145293,7 +145863,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Changeling"]
+    "groups": ["Changeling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rem.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145380,7 +145956,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Azurin"]
+    "groups": ["Azurin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rena-marr.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145477,7 +146059,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Hadozee"]
+    "groups": ["Hadozee"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/renn-farwake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145567,7 +146155,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Githzerai"]
+    "groups": ["Githzerai"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/reth-quietmere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145661,7 +146255,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Uldra"]
+    "groups": ["Uldra"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rimewillow.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145745,7 +146345,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Mephling"]
+    "groups": ["Mephling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/ripple-lockreach.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145834,7 +146440,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Diopsid"]
+    "groups": ["Diopsid"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rivet.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -145928,7 +146540,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Goliath"]
+    "groups": ["Goliath"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rova-stonecaller-athamavi.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146016,7 +146634,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Xeph"]
+    "groups": ["Xeph"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rovan-threadglass.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146041,7 +146665,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Hedge"]
+    "groups": ["Hedge"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rowan-burrowfinch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146136,7 +146766,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kuo-toa"]
+    "groups": ["Kuo-toa"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rripp-siltwatch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146222,7 +146858,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Umber Hulk"]
+    "groups": ["Umber Hulk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rusk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146308,7 +146950,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wildren"]
+    "groups": ["Wildren"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rusk-ashbank.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146395,7 +147043,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tibbit"]
+    "groups": ["Tibbit"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rusk-brindle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146483,7 +147137,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Quaggoth"]
+    "groups": ["Quaggoth"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rusk-chalkback.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146573,7 +147233,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Bugbear"]
+    "groups": ["Bugbear"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/rusk-sedge.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146655,7 +147321,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Harpy"]
+    "groups": ["Harpy"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/ryn-reedcall.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146744,7 +147416,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Avariel"]
+    "groups": ["Avariel"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sael-frostpinion.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146844,7 +147522,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Mind Flayer"]
+    "groups": ["Mind Flayer"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sael-nethrix.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -146936,7 +147620,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Djinni"]
+    "groups": ["Djinni"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/safa-crosswind.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147023,7 +147713,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Enduk"]
+    "groups": ["Enduk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sarruk-reedhorn.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147120,7 +147816,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Flamebrother Salamander"]
+    "groups": ["Flamebrother Salamander"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sava-coil.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147211,7 +147913,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Rakasta"]
+    "groups": ["Rakasta"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sava-flintstep.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147302,7 +148010,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Feral Gargun"]
+    "groups": ["Feral Gargun"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sava-of-rethma.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147396,7 +148110,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Hengeyokai"]
+    "groups": ["Hengeyokai"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/seki.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147487,7 +148207,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Deva"]
+    "groups": ["Deva"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/selian-dawnledger.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147575,7 +148301,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Aventi"]
+    "groups": ["Aventi"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/selka-of-tideglass.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147671,7 +148403,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tiefling"]
+    "groups": ["Tiefling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sella-cinderlock.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147760,7 +148498,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kalashtar"]
+    "groups": ["Kalashtar"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sena-varan.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147785,7 +148529,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Raptor"]
+    "groups": ["Raptor"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/senn-reedwing.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147873,7 +148623,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Skarn"]
+    "groups": ["Skarn"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sera-flintward.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -147971,7 +148727,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Drow"]
+    "groups": ["Drow"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sera-veld.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148070,7 +148832,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kalashtar"]
+    "groups": ["Kalashtar"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/seravakri.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148167,7 +148935,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Lillend"]
+    "groups": ["Lillend"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sereva-lowstring.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148262,7 +149036,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Changeling"]
+    "groups": ["Changeling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/serr.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148354,7 +149134,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Deep Imaskari"]
+    "groups": ["Deep Imaskari"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/serran-thale.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148379,7 +149165,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Draconblood Dragonborn"]
+    "groups": ["Draconblood Dragonborn"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sethra-spoke.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148404,7 +149196,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dragonborn (Draconblood; Blue)"]
+    "groups": ["Dragonborn (Draconblood; Blue)"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sethren-roofglass.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148490,7 +149288,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Troglodyte"]
+    "groups": ["Troglodyte"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sethrik-chalkscale.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148578,7 +149382,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kir-Lanan"]
+    "groups": ["Kir-Lanan"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sira-duskmere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148673,7 +149483,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Nerra"]
+    "groups": ["Nerra"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sive.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148750,7 +149566,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tosculi"]
+    "groups": ["Tosculi"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sivi-amberwing.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148775,7 +149597,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Goliath"]
+    "groups": ["Goliath"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/skel-downwind.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148861,7 +149689,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Air Elemental"]
+    "groups": ["Air Elemental"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/skirl.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148959,7 +149793,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Vril"]
+    "groups": ["Vril"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/skriv-ashstripe.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -148984,7 +149824,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Orc of Exandria"]
+    "groups": ["Orc of Exandria"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/sova-hingehand.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149009,7 +149855,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Trollkin"]
+    "groups": ["Trollkin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/split-tusk.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149096,7 +149948,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Uldra"]
+    "groups": ["Uldra"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/stillrime.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149293,7 +150151,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Warforged"]
+    "groups": ["Warforged"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/swage.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149386,7 +150250,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Imp"]
+    "groups": ["Imp"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tack.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149477,7 +150347,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Satyr"]
+    "groups": ["Satyr"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tam-mossdial.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149570,7 +150446,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Manscorpion"]
+    "groups": ["Manscorpion"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tamar-of-um-shedu.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149595,7 +150477,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Jerbeen"]
+    "groups": ["Jerbeen"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tansy-pipwake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149620,7 +150508,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Lamia"]
+    "groups": ["Lamia"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tara-embercoil.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149715,7 +150609,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Bhuka"]
+    "groups": ["Bhuka"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/taren-of-high-shelf.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149813,7 +150713,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kalashtar"]
+    "groups": ["Kalashtar"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tarenkhad.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149900,7 +150806,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Raptoran"]
+    "groups": ["Raptoran"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tarinel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -149987,7 +150899,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Darfellan"]
+    "groups": ["Darfellan"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tava-ebbgate.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150073,7 +150991,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wemic"]
+    "groups": ["Wemic"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavaro-sunmane.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150098,7 +151022,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Luma"]
+    "groups": ["Luma"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavi-ashdown.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150194,7 +151124,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Sapopova"]
+    "groups": ["Sapopova"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavi-reedcap.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150291,7 +151227,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Hamadryad"]
+    "groups": ["Hamadryad"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavia-burr.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150387,7 +151329,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Mongrelfolk"]
+    "groups": ["Mongrelfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavin-nek-reed.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150485,7 +151433,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Catfolk"]
+    "groups": ["Catfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavira-of-the-sun-reed.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150569,7 +151523,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dekanter Goblin"]
+    "groups": ["Dekanter Goblin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tavra-slatecall.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150663,7 +151623,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Neraph"]
+    "groups": ["Neraph"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/teo-spent-river.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150688,7 +151654,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Laneshi"]
+    "groups": ["Laneshi"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/teral-brineford.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150774,7 +151746,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Aasimar"]
+    "groups": ["Aasimar"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/teren-mere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150862,7 +151840,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Nezumi"]
+    "groups": ["Nezumi"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tesk-reedmark.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -150955,7 +151939,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Cayma"]
+    "groups": ["Cayma"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tess-reedknot.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151042,7 +152032,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Aranea"]
+    "groups": ["Aranea"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tess-serein.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151140,7 +152136,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shoal Halfling"]
+    "groups": ["Shoal Halfling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tess-siltstep.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151239,7 +152241,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Elan"]
+    "groups": ["Elan"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/teva-alder.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151333,7 +152341,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Nixie"]
+    "groups": ["Nixie"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tivin-reed.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151422,7 +152436,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Diopsid"]
+    "groups": ["Diopsid"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tongs.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151519,7 +152539,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Maenad"]
+    "groups": ["Maenad"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/toren-glasswake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151698,7 +152724,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Whisper Gnome"]
+    "groups": ["Whisper Gnome"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tovin-larkwell.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151789,7 +152821,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Gnome"]
+    "groups": ["Gnome"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/tovin-reedwhistle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151888,7 +152926,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Fey’ri"]
+    "groups": ["Fey’ri"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vaelis-ashthread.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151913,7 +152957,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Alseid"]
+    "groups": ["Alseid"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vaethilalora-vael.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -151999,7 +153049,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Maenad"]
+    "groups": ["Maenad"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vara-flintshore.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152089,7 +153145,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kir-Lanan"]
+    "groups": ["Kir-Lanan"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/varek-ashveil.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152180,7 +153242,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Hobgoblin"]
+    "groups": ["Hobgoblin"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/varek-fordwatch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152275,7 +153343,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Rakshasa"]
+    "groups": ["Rakshasa"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/varek-silt.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152362,7 +153436,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dragonborn"]
+    "groups": ["Dragonborn"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/varesh-cinderkeel.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152554,7 +153634,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tanarukk"]
+    "groups": ["Tanarukk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/varka-coalvein.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152579,7 +153665,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dragonborn"]
+    "groups": ["Dragonborn"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vasha-kilnline.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152673,7 +153765,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Neanderthal"]
+    "groups": ["Neanderthal"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vela-ridgewatch.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152698,7 +153796,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dreamer"]
+    "groups": ["Dreamer"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vela-stonewake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152782,7 +153886,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Tiefling"]
+    "groups": ["Tiefling"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/verren-vale.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152869,7 +153979,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Lizardfolk"]
+    "groups": ["Lizardfolk"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vesh-reedcurrent.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -152987,7 +154103,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Troglodyte"]
+    "groups": ["Troglodyte"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vess-siltcrest.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153080,7 +154202,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Doppelganger"]
+    "groups": ["Doppelganger"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vessa-hallow.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153178,7 +154306,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Seacliff Dwarf"]
+    "groups": ["Seacliff Dwarf"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vessa-mere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153267,7 +154401,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Diabolus"]
+    "groups": ["Diabolus"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vessa-nettle.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153292,7 +154432,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Ramag"]
+    "groups": ["Ramag"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vey-tern.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153385,7 +154531,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Kyton"]
+    "groups": ["Kyton"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/veyl-handlink.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153482,7 +154634,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Gurrash"]
+    "groups": ["Gurrash"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/vorr-deepwake.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153572,7 +154730,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Wallara"]
+    "groups": ["Wallara"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/werrami.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153597,7 +154761,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Dragonborn (Ravenite; Black)"]
+    "groups": ["Dragonborn (Ravenite; Black)"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/yekka-reedbank.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153684,7 +154854,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Diabolus"]
+    "groups": ["Diabolus"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/zareth-flintmere.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "npcs",
@@ -153771,7 +154947,13 @@
       }
     ],
     "gmOnly": true,
-    "groups": ["Shazak"]
+    "groups": ["Shazak"],
+    "art": [
+      {
+        "file": "/assets/library/npcs/zesk-reedmark.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "rules",
@@ -266545,6 +267727,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/pistol.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -268592,6 +269780,12 @@
           }
         ],
         "gm": []
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/crossbow-hand.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },

@@ -60597,5 +60597,1985 @@
     "id": "library-cc346be63d024b341a93",
     "logicalSource": "/assets/library/creatures/jourrael-the-caedogeist.webp",
     "repositoryPath": "assets/images/content/library-release/creatures/jourrael-the-caedogeist.webp"
+  },
+  {
+    "id": "library-7564c6f0a7b3e6372b76",
+    "logicalSource": "/assets/library/ideas/a-hunter-wants-the-correct-culprit.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-hunter-wants-the-correct-culprit.webp"
+  },
+  {
+    "id": "library-fe3dd670e36bfa251e6f",
+    "logicalSource": "/assets/library/ideas/a-noble-announces-the-wrong-news.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-noble-announces-the-wrong-news.webp"
+  },
+  {
+    "id": "library-2fd5e784e8463d366304",
+    "logicalSource": "/assets/library/ideas/a-pocket-storm-overhead.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-pocket-storm-overhead.webp"
+  },
+  {
+    "id": "library-b3251ed73016191c6699",
+    "logicalSource": "/assets/library/ideas/a-potters-sample-break-shows-where-the-heat-was.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-potters-sample-break-shows-where-the-heat-was.webp"
+  },
+  {
+    "id": "library-f4d502125ac54ffa43dd",
+    "logicalSource": "/assets/library/ideas/a-public-wall-keeps-an-open-account.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-public-wall-keeps-an-open-account.webp"
+  },
+  {
+    "id": "library-64365464829b38a3fbbd",
+    "logicalSource": "/assets/library/ideas/a-rent-in-the-pasture.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-rent-in-the-pasture.webp"
+  },
+  {
+    "id": "library-8e5f5b69c747aa93cd12",
+    "logicalSource": "/assets/library/ideas/a-single-stair-and-many-floors.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/a-single-stair-and-many-floors.webp"
+  },
+  {
+    "id": "library-85a7e484e4ab956e6874",
+    "logicalSource": "/assets/library/ideas/pride-delays-evacuation.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/pride-delays-evacuation.webp"
+  },
+  {
+    "id": "library-a735f6e8f5432eeecbb7",
+    "logicalSource": "/assets/library/ideas/protection-with-fixed-boundaries.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/protection-with-fixed-boundaries.webp"
+  },
+  {
+    "id": "library-bdc987abb0c191f19916",
+    "logicalSource": "/assets/library/ideas/provoke-a-choice-in-public.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/provoke-a-choice-in-public.webp"
+  },
+  {
+    "id": "library-071c2050f97aa7c8bc5d",
+    "logicalSource": "/assets/library/ideas/put-a-final-choice-after-the-last-confrontation.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/put-a-final-choice-after-the-last-confrontation.webp"
+  },
+  {
+    "id": "library-635a1ee740329b18307f",
+    "logicalSource": "/assets/library/ideas/put-an-alibi-at-two-observation-distances.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/put-an-alibi-at-two-observation-distances.webp"
+  },
+  {
+    "id": "library-730f9a80f17908a12618",
+    "logicalSource": "/assets/library/ideas/put-the-weather-on-a-path.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/put-the-weather-on-a-path.webp"
+  },
+  {
+    "id": "library-2a908f373080fe787257",
+    "logicalSource": "/assets/library/ideas/quarantine-by-trade.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/quarantine-by-trade.webp"
+  },
+  {
+    "id": "library-2132af24c5a6fa113915",
+    "logicalSource": "/assets/library/ideas/raiders-selling-back-tools.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/raiders-selling-back-tools.webp"
+  },
+  {
+    "id": "library-0c5bc28de4cc82c72688",
+    "logicalSource": "/assets/library/ideas/rain-makes-a-chalk-slope-readable.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/rain-makes-a-chalk-slope-readable.webp"
+  },
+  {
+    "id": "library-0ff93bfca65868e8cf4e",
+    "logicalSource": "/assets/library/ideas/rain-scent-without-water.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/rain-scent-without-water.webp"
+  },
+  {
+    "id": "library-0629c0929a05adcf3ed3",
+    "logicalSource": "/assets/library/ideas/rat-couriers.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/rat-couriers.webp"
+  },
+  {
+    "id": "library-6475cfe7874f0356a79e",
+    "logicalSource": "/assets/library/ideas/read-the-stall-signs-before-splitting-up.webp",
+    "repositoryPath": "assets/images/content/library-release/ideas/read-the-stall-signs-before-splitting-up.webp"
+  },
+  {
+    "id": "library-d2a9c2fc6bd27b73b5f0",
+    "logicalSource": "/assets/library/npcs/kethan-linekeeper-varukutai.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/kethan-linekeeper-varukutai.webp"
+  },
+  {
+    "id": "library-6a2df753e216e5cb160c",
+    "logicalSource": "/assets/library/npcs/lampnote.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lampnote.webp"
+  },
+  {
+    "id": "library-c97a9606fa89f6583319",
+    "logicalSource": "/assets/library/npcs/lark-ashplume.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lark-ashplume.webp"
+  },
+  {
+    "id": "library-fc9070daf6494e47c892",
+    "logicalSource": "/assets/library/npcs/latchwater-veyric.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/latchwater-veyric.webp"
+  },
+  {
+    "id": "library-a2ae232dd6263ac0775b",
+    "logicalSource": "/assets/library/npcs/lethir-span.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lethir-span.webp"
+  },
+  {
+    "id": "library-e3968b4185642138a207",
+    "logicalSource": "/assets/library/npcs/lilli-seachild.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lilli-seachild.webp"
+  },
+  {
+    "id": "library-510ec756432af941a883",
+    "logicalSource": "/assets/library/npcs/lumen.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lumen.webp"
+  },
+  {
+    "id": "library-dac449a7cccdee6b59f9",
+    "logicalSource": "/assets/library/npcs/lysa-chalkmark.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lysa-chalkmark.webp"
+  },
+  {
+    "id": "library-4251783d67e386a98b19",
+    "logicalSource": "/assets/library/npcs/lysa-fenwick.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lysa-fenwick.webp"
+  },
+  {
+    "id": "library-cf2f085870f7b3af3324",
+    "logicalSource": "/assets/library/npcs/lysa-vale.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/lysa-vale.webp"
+  },
+  {
+    "id": "library-95483ec14c07b27fbc28",
+    "logicalSource": "/assets/library/npcs/maera-dol-vel.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/maera-dol-vel.webp"
+  },
+  {
+    "id": "library-1e3983041bb20bb144db",
+    "logicalSource": "/assets/library/npcs/mai-the-houseless.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mai-the-houseless.webp"
+  },
+  {
+    "id": "library-472e1eed84b2a6f7f2d5",
+    "logicalSource": "/assets/library/npcs/maig-forgechant.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/maig-forgechant.webp"
+  },
+  {
+    "id": "library-34cb525c254a39c2a1e1",
+    "logicalSource": "/assets/library/npcs/makuri.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/makuri.webp"
+  },
+  {
+    "id": "library-a66ab571756f68c8e004",
+    "logicalSource": "/assets/library/npcs/mara-and-sera-reedbank.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mara-and-sera-reedbank.webp"
+  },
+  {
+    "id": "library-359023934fbf6c3359d5",
+    "logicalSource": "/assets/library/npcs/mara-fir-vale.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mara-fir-vale.webp"
+  },
+  {
+    "id": "library-29f7bbf52cf6f058677b",
+    "logicalSource": "/assets/library/npcs/mara-sedgehill.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mara-sedgehill.webp"
+  },
+  {
+    "id": "library-9dcf3cc488b0659b251f",
+    "logicalSource": "/assets/library/npcs/marda-flintknuckle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/marda-flintknuckle.webp"
+  },
+  {
+    "id": "library-ad2da15ee58486ca2ae8",
+    "logicalSource": "/assets/library/npcs/marel-broadbank.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/marel-broadbank.webp"
+  },
+  {
+    "id": "library-541a1f8c4247a99c41af",
+    "logicalSource": "/assets/library/npcs/maren-eldermere.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/maren-eldermere.webp"
+  },
+  {
+    "id": "library-cfb0a936455c7edfd99b",
+    "logicalSource": "/assets/library/npcs/marren-sill.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/marren-sill.webp"
+  },
+  {
+    "id": "library-88a65fec9b264c285d1a",
+    "logicalSource": "/assets/library/npcs/maura-stonewick.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/maura-stonewick.webp"
+  },
+  {
+    "id": "library-3871bedaec08829f9a5d",
+    "logicalSource": "/assets/library/npcs/merrin-netward.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/merrin-netward.webp"
+  },
+  {
+    "id": "library-8dceff9a6b01e605c4e1",
+    "logicalSource": "/assets/library/npcs/mheer-wink.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mheer-wink.webp"
+  },
+  {
+    "id": "library-27d6f3962defd334324e",
+    "logicalSource": "/assets/library/npcs/mina-letterturn.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mina-letterturn.webp"
+  },
+  {
+    "id": "library-020ddd6e74f677f9bf17",
+    "logicalSource": "/assets/library/npcs/minnet-branchbell.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/minnet-branchbell.webp"
+  },
+  {
+    "id": "library-3ef4a813de19718b5786",
+    "logicalSource": "/assets/library/npcs/mira-glassbeck.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/mira-glassbeck.webp"
+  },
+  {
+    "id": "library-65198e218b0cdef8671b",
+    "logicalSource": "/assets/library/npcs/miren-inkquill.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/miren-inkquill.webp"
+  },
+  {
+    "id": "library-6232d3839829096b1396",
+    "logicalSource": "/assets/library/npcs/miren-slatefold.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/miren-slatefold.webp"
+  },
+  {
+    "id": "library-64a934574af7b4580ed9",
+    "logicalSource": "/assets/library/npcs/miren-trackweft.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/miren-trackweft.webp"
+  },
+  {
+    "id": "library-153bf38f7ce25c76f02d",
+    "logicalSource": "/assets/library/npcs/morrow.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/morrow.webp"
+  },
+  {
+    "id": "library-3fd9d3ddfa2d85892dec",
+    "logicalSource": "/assets/library/npcs/murra-stonewake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/murra-stonewake.webp"
+  },
+  {
+    "id": "library-6f6ab93e1ee442f82a41",
+    "logicalSource": "/assets/library/npcs/myrine-ashrein.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/myrine-ashrein.webp"
+  },
+  {
+    "id": "library-28fc5bc8a42c0847d8f2",
+    "logicalSource": "/assets/library/npcs/nalin-flintwell.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nalin-flintwell.webp"
+  },
+  {
+    "id": "library-348f3901a86188424c93",
+    "logicalSource": "/assets/library/npcs/narel-claywind.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/narel-claywind.webp"
+  },
+  {
+    "id": "library-4b83747dbc92e6250ce9",
+    "logicalSource": "/assets/library/npcs/nark-bluefur.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nark-bluefur.webp"
+  },
+  {
+    "id": "library-f0ccddbafa6fe495a27f",
+    "logicalSource": "/assets/library/npcs/nasha-reedstep.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nasha-reedstep.webp"
+  },
+  {
+    "id": "library-3466d77a1e8839ef62d2",
+    "logicalSource": "/assets/library/npcs/nella-sedgefold.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nella-sedgefold.webp"
+  },
+  {
+    "id": "library-33c0184c20d2029347fa",
+    "logicalSource": "/assets/library/npcs/nemi.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nemi.webp"
+  },
+  {
+    "id": "library-42124ee373dff6c68f9a",
+    "logicalSource": "/assets/library/npcs/nera-softchime.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nera-softchime.webp"
+  },
+  {
+    "id": "library-69968e3c0222a150fbaf",
+    "logicalSource": "/assets/library/npcs/neral-glassbank.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/neral-glassbank.webp"
+  },
+  {
+    "id": "library-be528999a856de501145",
+    "logicalSource": "/assets/library/npcs/nerin-alderfold.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nerin-alderfold.webp"
+  },
+  {
+    "id": "library-e2ceecc63e538e9e118d",
+    "logicalSource": "/assets/library/npcs/nerin-reefbrace.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nerin-reefbrace.webp"
+  },
+  {
+    "id": "library-253165cc1692a35650bc",
+    "logicalSource": "/assets/library/npcs/neris-vell.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/neris-vell.webp"
+  },
+  {
+    "id": "library-68af99c05545185feca3",
+    "logicalSource": "/assets/library/npcs/nesha-flint.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nesha-flint.webp"
+  },
+  {
+    "id": "library-c0c38bedc57757959d95",
+    "logicalSource": "/assets/library/npcs/nessa-lowbranch.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nessa-lowbranch.webp"
+  },
+  {
+    "id": "library-fd24243b0415ed9089bc",
+    "logicalSource": "/assets/library/npcs/nik-coppernotch.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nik-coppernotch.webp"
+  },
+  {
+    "id": "library-b0bb1d71add227f4f391",
+    "logicalSource": "/assets/library/npcs/nima-reedbend.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nima-reedbend.webp"
+  },
+  {
+    "id": "library-2491c1ddd531fdf8652e",
+    "logicalSource": "/assets/library/npcs/nura-bint-sahl.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nura-bint-sahl.webp"
+  },
+  {
+    "id": "library-27b36841a1a44153c300",
+    "logicalSource": "/assets/library/npcs/nura-glasswake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nura-glasswake.webp"
+  },
+  {
+    "id": "library-b3e58764de4b63c21d43",
+    "logicalSource": "/assets/library/npcs/nyrel-duskmantle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/nyrel-duskmantle.webp"
+  },
+  {
+    "id": "library-bf6506a658c3d013255a",
+    "logicalSource": "/assets/library/npcs/oolay.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/oolay.webp"
+  },
+  {
+    "id": "library-f0e9c089369c206554c0",
+    "logicalSource": "/assets/library/npcs/orel-slate.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/orel-slate.webp"
+  },
+  {
+    "id": "library-eee0b55ae27c7e5c2755",
+    "logicalSource": "/assets/library/npcs/oren-hearthward.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/oren-hearthward.webp"
+  },
+  {
+    "id": "library-4b5f01659035a43f0102",
+    "logicalSource": "/assets/library/npcs/orla-barkmantle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/orla-barkmantle.webp"
+  },
+  {
+    "id": "library-82f1fbeb99a46c23ba7d",
+    "logicalSource": "/assets/library/npcs/orla-kest.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/orla-kest.webp"
+  },
+  {
+    "id": "library-60c20d07127198470403",
+    "logicalSource": "/assets/library/npcs/ornek-tarn-iol.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/ornek-tarn-iol.webp"
+  },
+  {
+    "id": "library-682b9cc656910a50b464",
+    "logicalSource": "/assets/library/npcs/orra-slatefall.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/orra-slatefall.webp"
+  },
+  {
+    "id": "library-c388eb97883f7384bf05",
+    "logicalSource": "/assets/library/npcs/orrik-flintnose.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/orrik-flintnose.webp"
+  },
+  {
+    "id": "library-ec794b70d5d80d7979ec",
+    "logicalSource": "/assets/library/npcs/orrin-redwick.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/orrin-redwick.webp"
+  },
+  {
+    "id": "library-5abfa4909de646503458",
+    "logicalSource": "/assets/library/npcs/oru-breakwater.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/oru-breakwater.webp"
+  },
+  {
+    "id": "library-36f3a99491bf1d24c950",
+    "logicalSource": "/assets/library/npcs/oswin-fenlock.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/oswin-fenlock.webp"
+  },
+  {
+    "id": "library-df9fcb4e16ab059f7282",
+    "logicalSource": "/assets/library/npcs/parry-millguard.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/parry-millguard.webp"
+  },
+  {
+    "id": "library-5947ad3a476030223b24",
+    "logicalSource": "/assets/library/npcs/pell-fenwick.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/pell-fenwick.webp"
+  },
+  {
+    "id": "library-3bcd4a476f8debbfebfb",
+    "logicalSource": "/assets/library/npcs/pell-reedgate.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/pell-reedgate.webp"
+  },
+  {
+    "id": "library-b160bdd0d070dd44daa6",
+    "logicalSource": "/assets/library/npcs/pella-reedchime.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/pella-reedchime.webp"
+  },
+  {
+    "id": "library-0651aeffe219a5f54e29",
+    "logicalSource": "/assets/library/npcs/perrin-mossline.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/perrin-mossline.webp"
+  },
+  {
+    "id": "library-709263dd335622f6d54e",
+    "logicalSource": "/assets/library/npcs/pip-cinderbutton.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/pip-cinderbutton.webp"
+  },
+  {
+    "id": "library-a713bce491bd4d661788",
+    "logicalSource": "/assets/library/npcs/pip-reedwhistle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/pip-reedwhistle.webp"
+  },
+  {
+    "id": "library-89341ede14ce89219e97",
+    "logicalSource": "/assets/library/npcs/plip-reedstone.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/plip-reedstone.webp"
+  },
+  {
+    "id": "library-f2ce67fd667f3d7fbf3c",
+    "logicalSource": "/assets/library/npcs/pohl-nod.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/pohl-nod.webp"
+  },
+  {
+    "id": "library-aeb797dac69114a73022",
+    "logicalSource": "/assets/library/npcs/qid-lowweb.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/qid-lowweb.webp"
+  },
+  {
+    "id": "library-1fc9991f4e40d0042a43",
+    "logicalSource": "/assets/library/npcs/rasha-longstride.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rasha-longstride.webp"
+  },
+  {
+    "id": "library-d27376043d4b3a0ee30d",
+    "logicalSource": "/assets/library/npcs/rashen-dustline.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rashen-dustline.webp"
+  },
+  {
+    "id": "library-fe3ef0e878e75d835175",
+    "logicalSource": "/assets/library/npcs/rell-ashgate.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rell-ashgate.webp"
+  },
+  {
+    "id": "library-e32e1df515c29f7affb5",
+    "logicalSource": "/assets/library/npcs/rellan-ropewalk.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rellan-ropewalk.webp"
+  },
+  {
+    "id": "library-35187a024150d6a4f1ed",
+    "logicalSource": "/assets/library/npcs/rem.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rem.webp"
+  },
+  {
+    "id": "library-45ac86970c7f0d99b4ee",
+    "logicalSource": "/assets/library/npcs/rena-marr.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rena-marr.webp"
+  },
+  {
+    "id": "library-3804a09d466fea501d53",
+    "logicalSource": "/assets/library/npcs/renn-farwake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/renn-farwake.webp"
+  },
+  {
+    "id": "library-9c8139d391a557c52e42",
+    "logicalSource": "/assets/library/npcs/reth-quietmere.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/reth-quietmere.webp"
+  },
+  {
+    "id": "library-14e8e102b39f59e24b1e",
+    "logicalSource": "/assets/library/npcs/rimewillow.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rimewillow.webp"
+  },
+  {
+    "id": "library-909a70facb2466fef13c",
+    "logicalSource": "/assets/library/npcs/ripple-lockreach.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/ripple-lockreach.webp"
+  },
+  {
+    "id": "library-c862adc18e561d70fd99",
+    "logicalSource": "/assets/library/npcs/rivet.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rivet.webp"
+  },
+  {
+    "id": "library-6ec6bb534fa0bd20e726",
+    "logicalSource": "/assets/library/npcs/rova-stonecaller-athamavi.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rova-stonecaller-athamavi.webp"
+  },
+  {
+    "id": "library-1dfc0de646bff21fd710",
+    "logicalSource": "/assets/library/npcs/rovan-threadglass.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rovan-threadglass.webp"
+  },
+  {
+    "id": "library-4c9396893928c632b157",
+    "logicalSource": "/assets/library/npcs/rowan-burrowfinch.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rowan-burrowfinch.webp"
+  },
+  {
+    "id": "library-da3b833f85e6fd503d13",
+    "logicalSource": "/assets/library/npcs/rripp-siltwatch.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rripp-siltwatch.webp"
+  },
+  {
+    "id": "library-3a755366ae2cf6f13bf0",
+    "logicalSource": "/assets/library/npcs/rusk.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rusk.webp"
+  },
+  {
+    "id": "library-36e0cc26871b77a3339b",
+    "logicalSource": "/assets/library/npcs/rusk-ashbank.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rusk-ashbank.webp"
+  },
+  {
+    "id": "library-4ca88e75b43d3fa4ba38",
+    "logicalSource": "/assets/library/npcs/rusk-brindle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rusk-brindle.webp"
+  },
+  {
+    "id": "library-7af33cc962166b81c6e4",
+    "logicalSource": "/assets/library/npcs/rusk-chalkback.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rusk-chalkback.webp"
+  },
+  {
+    "id": "library-f7af9002baf44156cea0",
+    "logicalSource": "/assets/library/npcs/rusk-sedge.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/rusk-sedge.webp"
+  },
+  {
+    "id": "library-e3d99ba67b7bd4ef246b",
+    "logicalSource": "/assets/library/npcs/ryn-reedcall.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/ryn-reedcall.webp"
+  },
+  {
+    "id": "library-bd0fac3f264ac299f9dd",
+    "logicalSource": "/assets/library/npcs/sael-frostpinion.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sael-frostpinion.webp"
+  },
+  {
+    "id": "library-4b52ae0965e10cef24b2",
+    "logicalSource": "/assets/library/npcs/sael-nethrix.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sael-nethrix.webp"
+  },
+  {
+    "id": "library-21f2c33f03ff185de9b0",
+    "logicalSource": "/assets/library/npcs/safa-crosswind.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/safa-crosswind.webp"
+  },
+  {
+    "id": "library-8132f0f926e725262a4e",
+    "logicalSource": "/assets/library/npcs/sarruk-reedhorn.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sarruk-reedhorn.webp"
+  },
+  {
+    "id": "library-9c83912879463e4ac175",
+    "logicalSource": "/assets/library/npcs/sava-coil.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sava-coil.webp"
+  },
+  {
+    "id": "library-2d1b3e4da0d3074ca662",
+    "logicalSource": "/assets/library/npcs/sava-flintstep.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sava-flintstep.webp"
+  },
+  {
+    "id": "library-c2489734f9aaf4f566aa",
+    "logicalSource": "/assets/library/npcs/sava-of-rethma.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sava-of-rethma.webp"
+  },
+  {
+    "id": "library-15d39e825da823b9d543",
+    "logicalSource": "/assets/library/npcs/seki.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/seki.webp"
+  },
+  {
+    "id": "library-aae031b724e41b51d384",
+    "logicalSource": "/assets/library/npcs/selian-dawnledger.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/selian-dawnledger.webp"
+  },
+  {
+    "id": "library-5598c3a0ddc677d90313",
+    "logicalSource": "/assets/library/npcs/selka-of-tideglass.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/selka-of-tideglass.webp"
+  },
+  {
+    "id": "library-efe7ad6f7fb08e692d0b",
+    "logicalSource": "/assets/library/npcs/sella-cinderlock.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sella-cinderlock.webp"
+  },
+  {
+    "id": "library-2ffbd1ac1634de00c159",
+    "logicalSource": "/assets/library/npcs/sena-varan.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sena-varan.webp"
+  },
+  {
+    "id": "library-7b70f259d486020a7d37",
+    "logicalSource": "/assets/library/npcs/senn-reedwing.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/senn-reedwing.webp"
+  },
+  {
+    "id": "library-bb8dbea074adaf878248",
+    "logicalSource": "/assets/library/npcs/sera-flintward.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sera-flintward.webp"
+  },
+  {
+    "id": "library-c076a5a321f67a2e589e",
+    "logicalSource": "/assets/library/npcs/sera-veld.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sera-veld.webp"
+  },
+  {
+    "id": "library-6191e24fc385459edb8c",
+    "logicalSource": "/assets/library/npcs/seravakri.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/seravakri.webp"
+  },
+  {
+    "id": "library-48d7bfb583d6e2e8098f",
+    "logicalSource": "/assets/library/npcs/sereva-lowstring.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sereva-lowstring.webp"
+  },
+  {
+    "id": "library-8863eb64fa70de4003bd",
+    "logicalSource": "/assets/library/npcs/serr.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/serr.webp"
+  },
+  {
+    "id": "library-fdd7f96e351f1166f713",
+    "logicalSource": "/assets/library/npcs/serran-thale.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/serran-thale.webp"
+  },
+  {
+    "id": "library-6adb8408bbe6a5986e92",
+    "logicalSource": "/assets/library/npcs/sethra-spoke.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sethra-spoke.webp"
+  },
+  {
+    "id": "library-9fd50e33bc77c0460195",
+    "logicalSource": "/assets/library/npcs/sethren-roofglass.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sethren-roofglass.webp"
+  },
+  {
+    "id": "library-5db7dc87f2147ffd30d7",
+    "logicalSource": "/assets/library/npcs/sethrik-chalkscale.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sethrik-chalkscale.webp"
+  },
+  {
+    "id": "library-ce36a99c1d7c99f10c74",
+    "logicalSource": "/assets/library/npcs/sira-duskmere.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sira-duskmere.webp"
+  },
+  {
+    "id": "library-dba61dbb99d6d3b580c7",
+    "logicalSource": "/assets/library/npcs/sive.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sive.webp"
+  },
+  {
+    "id": "library-e83c5af58a67bb5c77f7",
+    "logicalSource": "/assets/library/npcs/sivi-amberwing.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sivi-amberwing.webp"
+  },
+  {
+    "id": "library-b8cdd8be7bd326127f61",
+    "logicalSource": "/assets/library/npcs/skel-downwind.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/skel-downwind.webp"
+  },
+  {
+    "id": "library-ac79f7397d56a9dea362",
+    "logicalSource": "/assets/library/npcs/skirl.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/skirl.webp"
+  },
+  {
+    "id": "library-e15d8057eb51c64c1152",
+    "logicalSource": "/assets/library/npcs/skriv-ashstripe.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/skriv-ashstripe.webp"
+  },
+  {
+    "id": "library-011e7cfe16eb71c2501b",
+    "logicalSource": "/assets/library/npcs/sova-hingehand.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/sova-hingehand.webp"
+  },
+  {
+    "id": "library-b699ff0f9b256ea2d428",
+    "logicalSource": "/assets/library/npcs/split-tusk.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/split-tusk.webp"
+  },
+  {
+    "id": "library-903c64e5cde7f0c56985",
+    "logicalSource": "/assets/library/npcs/stillrime.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/stillrime.webp"
+  },
+  {
+    "id": "library-a5573dce6e8bbf710fb8",
+    "logicalSource": "/assets/library/npcs/swage.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/swage.webp"
+  },
+  {
+    "id": "library-80891a78c516918521be",
+    "logicalSource": "/assets/library/npcs/tack.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tack.webp"
+  },
+  {
+    "id": "library-d5908143e1b8de66fcf2",
+    "logicalSource": "/assets/library/npcs/tam-mossdial.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tam-mossdial.webp"
+  },
+  {
+    "id": "library-c9727ed2613daaf1dd60",
+    "logicalSource": "/assets/library/npcs/tamar-of-um-shedu.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tamar-of-um-shedu.webp"
+  },
+  {
+    "id": "library-cc4ebc0074c55ba53311",
+    "logicalSource": "/assets/library/npcs/tansy-pipwake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tansy-pipwake.webp"
+  },
+  {
+    "id": "library-2559c0f14801cc04fde6",
+    "logicalSource": "/assets/library/npcs/tara-embercoil.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tara-embercoil.webp"
+  },
+  {
+    "id": "library-e505ec983f88c38c74a7",
+    "logicalSource": "/assets/library/npcs/taren-of-high-shelf.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/taren-of-high-shelf.webp"
+  },
+  {
+    "id": "library-e6ddd23344f8e38d7f0b",
+    "logicalSource": "/assets/library/npcs/tarenkhad.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tarenkhad.webp"
+  },
+  {
+    "id": "library-6d376e965cf6e8f9ef7f",
+    "logicalSource": "/assets/library/npcs/tarinel.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tarinel.webp"
+  },
+  {
+    "id": "library-fe11d310a66417979ed9",
+    "logicalSource": "/assets/library/npcs/tava-ebbgate.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tava-ebbgate.webp"
+  },
+  {
+    "id": "library-a6c38dc2a4e2c2ddebc1",
+    "logicalSource": "/assets/library/npcs/tavaro-sunmane.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavaro-sunmane.webp"
+  },
+  {
+    "id": "library-6746fe0b1d1a66a5f4ab",
+    "logicalSource": "/assets/library/npcs/tavi-ashdown.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavi-ashdown.webp"
+  },
+  {
+    "id": "library-be36cb796c2627346262",
+    "logicalSource": "/assets/library/npcs/tavi-reedcap.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavi-reedcap.webp"
+  },
+  {
+    "id": "library-909041bdda7bc68b5e04",
+    "logicalSource": "/assets/library/npcs/tavia-burr.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavia-burr.webp"
+  },
+  {
+    "id": "library-def8ffe6cb5e1523bb0a",
+    "logicalSource": "/assets/library/npcs/tavin-nek-reed.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavin-nek-reed.webp"
+  },
+  {
+    "id": "library-a542d6576e985d8968c8",
+    "logicalSource": "/assets/library/npcs/tavira-of-the-sun-reed.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavira-of-the-sun-reed.webp"
+  },
+  {
+    "id": "library-b52abb0064a78d5d3e23",
+    "logicalSource": "/assets/library/npcs/tavra-slatecall.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tavra-slatecall.webp"
+  },
+  {
+    "id": "library-95029c4219f8fb301ad0",
+    "logicalSource": "/assets/library/npcs/teo-spent-river.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/teo-spent-river.webp"
+  },
+  {
+    "id": "library-764540695b4b8fe2d692",
+    "logicalSource": "/assets/library/npcs/teral-brineford.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/teral-brineford.webp"
+  },
+  {
+    "id": "library-7db9d8a2e47b7b3fe2b9",
+    "logicalSource": "/assets/library/npcs/teren-mere.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/teren-mere.webp"
+  },
+  {
+    "id": "library-631da038234ac0bf5d29",
+    "logicalSource": "/assets/library/npcs/tesk-reedmark.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tesk-reedmark.webp"
+  },
+  {
+    "id": "library-3bdc6f60620fab13f53b",
+    "logicalSource": "/assets/library/npcs/tess-reedknot.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tess-reedknot.webp"
+  },
+  {
+    "id": "library-7e91db9a95118043ac43",
+    "logicalSource": "/assets/library/npcs/tess-serein.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tess-serein.webp"
+  },
+  {
+    "id": "library-09338621c2ddf04df9da",
+    "logicalSource": "/assets/library/npcs/tess-siltstep.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tess-siltstep.webp"
+  },
+  {
+    "id": "library-480d83f47fc3982dbc25",
+    "logicalSource": "/assets/library/npcs/teva-alder.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/teva-alder.webp"
+  },
+  {
+    "id": "library-2d4899500b30548107ff",
+    "logicalSource": "/assets/library/npcs/tivin-reed.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tivin-reed.webp"
+  },
+  {
+    "id": "library-998e2a020b0a8ef84a69",
+    "logicalSource": "/assets/library/npcs/tongs.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tongs.webp"
+  },
+  {
+    "id": "library-eadf570c35309b97ad93",
+    "logicalSource": "/assets/library/npcs/toren-glasswake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/toren-glasswake.webp"
+  },
+  {
+    "id": "library-128350f4c54b80d3d9e5",
+    "logicalSource": "/assets/library/npcs/tovin-larkwell.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tovin-larkwell.webp"
+  },
+  {
+    "id": "library-a070a78b298a6ad7eb44",
+    "logicalSource": "/assets/library/npcs/tovin-reedwhistle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tovin-reedwhistle.webp"
+  },
+  {
+    "id": "library-3ef842bb7d930c10bd9c",
+    "logicalSource": "/assets/library/npcs/vaelis-ashthread.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vaelis-ashthread.webp"
+  },
+  {
+    "id": "library-114dc8943ea1efeef260",
+    "logicalSource": "/assets/library/npcs/vaethilalora-vael.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vaethilalora-vael.webp"
+  },
+  {
+    "id": "library-69a4541a2c6ee339acb2",
+    "logicalSource": "/assets/library/npcs/vara-flintshore.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vara-flintshore.webp"
+  },
+  {
+    "id": "library-1fb931e2815fc94282e8",
+    "logicalSource": "/assets/library/npcs/varek-ashveil.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/varek-ashveil.webp"
+  },
+  {
+    "id": "library-b5a13f688c13d0cfebf0",
+    "logicalSource": "/assets/library/npcs/varek-fordwatch.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/varek-fordwatch.webp"
+  },
+  {
+    "id": "library-3e25fb0f68668b820612",
+    "logicalSource": "/assets/library/npcs/varek-silt.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/varek-silt.webp"
+  },
+  {
+    "id": "library-09badc9abe0cb50def3b",
+    "logicalSource": "/assets/library/npcs/varesh-cinderkeel.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/varesh-cinderkeel.webp"
+  },
+  {
+    "id": "library-3b25ec2128e9028c0040",
+    "logicalSource": "/assets/library/npcs/varka-coalvein.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/varka-coalvein.webp"
+  },
+  {
+    "id": "library-d64ce8601dc766014da0",
+    "logicalSource": "/assets/library/npcs/vasha-kilnline.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vasha-kilnline.webp"
+  },
+  {
+    "id": "library-4bfe50b26b3d014c2e42",
+    "logicalSource": "/assets/library/npcs/vela-ridgewatch.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vela-ridgewatch.webp"
+  },
+  {
+    "id": "library-5ff95349ba4ad205b539",
+    "logicalSource": "/assets/library/npcs/vela-stonewake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vela-stonewake.webp"
+  },
+  {
+    "id": "library-c376948826040e844091",
+    "logicalSource": "/assets/library/npcs/verren-vale.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/verren-vale.webp"
+  },
+  {
+    "id": "library-ac150c83ca42d1ac55bf",
+    "logicalSource": "/assets/library/npcs/vesh-reedcurrent.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vesh-reedcurrent.webp"
+  },
+  {
+    "id": "library-105d055575c0710a33e7",
+    "logicalSource": "/assets/library/npcs/vess-siltcrest.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vess-siltcrest.webp"
+  },
+  {
+    "id": "library-a655f42ab46d3345d819",
+    "logicalSource": "/assets/library/npcs/vessa-hallow.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vessa-hallow.webp"
+  },
+  {
+    "id": "library-cf77758668b91b50cdca",
+    "logicalSource": "/assets/library/npcs/vessa-mere.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vessa-mere.webp"
+  },
+  {
+    "id": "library-285fc3185073f8846141",
+    "logicalSource": "/assets/library/npcs/vessa-nettle.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vessa-nettle.webp"
+  },
+  {
+    "id": "library-2f7f871fbbd5dbe827ff",
+    "logicalSource": "/assets/library/npcs/vey-tern.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vey-tern.webp"
+  },
+  {
+    "id": "library-0d29396a18bebb7db7d9",
+    "logicalSource": "/assets/library/npcs/veyl-handlink.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/veyl-handlink.webp"
+  },
+  {
+    "id": "library-236bf0432ec909e7da0f",
+    "logicalSource": "/assets/library/npcs/vorr-deepwake.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/vorr-deepwake.webp"
+  },
+  {
+    "id": "library-a88cef3c45ae10ac5c97",
+    "logicalSource": "/assets/library/npcs/werrami.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/werrami.webp"
+  },
+  {
+    "id": "library-b9178188eb1c2c69ba5c",
+    "logicalSource": "/assets/library/npcs/yekka-reedbank.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/yekka-reedbank.webp"
+  },
+  {
+    "id": "library-0edd4203a506ff81ef74",
+    "logicalSource": "/assets/library/npcs/zareth-flintmere.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/zareth-flintmere.webp"
+  },
+  {
+    "id": "library-7e240e917e495e8144f1",
+    "logicalSource": "/assets/library/npcs/zesk-reedmark.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/zesk-reedmark.webp"
+  },
+  {
+    "id": "library-6cad88bb119e66d9626e",
+    "logicalSource": "/assets/library/items/pistol.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pistol.webp"
+  },
+  {
+    "id": "library-afbd7e3a382b99f52d96",
+    "logicalSource": "/assets/library/items/crossbow-hand.webp",
+    "repositoryPath": "assets/images/content/library-release/items/crossbow-hand.webp"
+  },
+  {
+    "id": "library-1cd058ce5c9e870ece4b",
+    "logicalSource": "/assets/library/creatures/juggernaut-hulk.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/juggernaut-hulk.webp"
+  },
+  {
+    "id": "library-ac539fce48e33a94fe59",
+    "logicalSource": "/assets/library/creatures/juliana.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/juliana.webp"
+  },
+  {
+    "id": "library-8cc737cdd33135ac1592",
+    "logicalSource": "/assets/library/creatures/junior-drow-priestess-of-lolth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/junior-drow-priestess-of-lolth.webp"
+  },
+  {
+    "id": "library-c0338811aa6d191ca9bc",
+    "logicalSource": "/assets/library/creatures/jutkarr-flintfingers.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/jutkarr-flintfingers.webp"
+  },
+  {
+    "id": "library-d14b28586fc7902dcbc7",
+    "logicalSource": "/assets/library/creatures/juvenile-eldritch-horror.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/juvenile-eldritch-horror.webp"
+  },
+  {
+    "id": "library-c0e5955ea12ae788549d",
+    "logicalSource": "/assets/library/creatures/juvenile-hook-horror.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/juvenile-hook-horror.webp"
+  },
+  {
+    "id": "library-5689f047a1f8af6521fd",
+    "logicalSource": "/assets/library/creatures/juvenile-kraken.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/juvenile-kraken.webp"
+  },
+  {
+    "id": "library-f05f47ed9d17d7d26d8e",
+    "logicalSource": "/assets/library/creatures/juvenile-mimic.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/juvenile-mimic.webp"
+  },
+  {
+    "id": "library-134030c068ce4abaf2b4",
+    "logicalSource": "/assets/library/creatures/kthriss-drowb.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kthriss-drowb.webp"
+  },
+  {
+    "id": "library-c1d543cd6bf82b5cbe05",
+    "logicalSource": "/assets/library/creatures/ktulah.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ktulah.webp"
+  },
+  {
+    "id": "library-c6b5c7223accf8bac3b8",
+    "logicalSource": "/assets/library/creatures/k-nine.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/k-nine.webp"
+  },
+  {
+    "id": "library-cac9ab0568b98902c2ae",
+    "logicalSource": "/assets/library/creatures/kaaltar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kaaltar.webp"
+  },
+  {
+    "id": "library-a3c65bcc868588d71f4b",
+    "logicalSource": "/assets/library/creatures/kaarghaz.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kaarghaz.webp"
+  },
+  {
+    "id": "library-386770983998a1f33a58",
+    "logicalSource": "/assets/library/creatures/kadroth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kadroth.webp"
+  },
+  {
+    "id": "library-00e4a3051a30f367577f",
+    "logicalSource": "/assets/library/creatures/kaevja-cynavern.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kaevja-cynavern.webp"
+  },
+  {
+    "id": "library-a63791189f3917608885",
+    "logicalSource": "/assets/library/creatures/kagain.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kagain.webp"
+  },
+  {
+    "id": "library-5528e4c036ace1d0d422",
+    "logicalSource": "/assets/library/creatures/kakkuu-spyder-fiend.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kakkuu-spyder-fiend.webp"
+  },
+  {
+    "id": "library-da78f832345a2e801436",
+    "logicalSource": "/assets/library/creatures/kal-the-crisp.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kal-the-crisp.webp"
+  },
+  {
+    "id": "library-747eef16379e52b25677",
+    "logicalSource": "/assets/library/creatures/kala-mabarin.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kala-mabarin.webp"
+  },
+  {
+    "id": "library-10184a9c52a9a70707d1",
+    "logicalSource": "/assets/library/creatures/kalain.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kalain.webp"
+  },
+  {
+    "id": "library-5f6433bc56abf421a801",
+    "logicalSource": "/assets/library/creatures/kalaman-soldier.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kalaman-soldier.webp"
+  },
+  {
+    "id": "library-3df8cada83caa4ba3977",
+    "logicalSource": "/assets/library/creatures/kalaraq-quori.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kalaraq-quori.webp"
+  },
+  {
+    "id": "library-bec5b78b371d387ae090",
+    "logicalSource": "/assets/library/creatures/kalashtar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kalashtar.webp"
+  },
+  {
+    "id": "library-5236164852d414c8bc25",
+    "logicalSource": "/assets/library/creatures/kalka-kylla.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kalka-kylla.webp"
+  },
+  {
+    "id": "library-c4b1afac77c40ed9b090",
+    "logicalSource": "/assets/library/creatures/kansaldi-fire-eyes.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kansaldi-fire-eyes.webp"
+  },
+  {
+    "id": "library-8c87deb2f76c057b7cc6",
+    "logicalSource": "/assets/library/creatures/kapak-draconian.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kapak-draconian.webp"
+  },
+  {
+    "id": "library-94f4ed22e3553dfe3a96",
+    "logicalSource": "/assets/library/creatures/karas-chembryl.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/karas-chembryl.webp"
+  },
+  {
+    "id": "library-9f66c6a39778aa25ce04",
+    "logicalSource": "/assets/library/creatures/karavarix.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/karavarix.webp"
+  },
+  {
+    "id": "library-ab6ca8dbc5accba5d8c4",
+    "logicalSource": "/assets/library/creatures/karkethzerethzerus-the-sable-despoiler.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/karkethzerethzerus-the-sable-despoiler.webp"
+  },
+  {
+    "id": "library-95f33049ace90949a0f1",
+    "logicalSource": "/assets/library/creatures/karrnathi-undead-soldier.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/karrnathi-undead-soldier.webp"
+  },
+  {
+    "id": "library-d73b7ea4d86143415916",
+    "logicalSource": "/assets/library/creatures/kas-the-betrayer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kas-the-betrayer.webp"
+  },
+  {
+    "id": "library-a517f2339da06149e76b",
+    "logicalSource": "/assets/library/creatures/kasem-aroon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kasem-aroon.webp"
+  },
+  {
+    "id": "library-6db2506e9719e826642c",
+    "logicalSource": "/assets/library/creatures/kasimir-velikov.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kasimir-velikov.webp"
+  },
+  {
+    "id": "library-a10db4b973757e6678d3",
+    "logicalSource": "/assets/library/creatures/kavil-mereshanter.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kavil-mereshanter.webp"
+  },
+  {
+    "id": "library-bc4a0390501d69cd4161",
+    "logicalSource": "/assets/library/creatures/kavoda.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kavoda.webp"
+  },
+  {
+    "id": "library-26851afea0a17f0a9827",
+    "logicalSource": "/assets/library/creatures/kaylan-renaudon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kaylan-renaudon.webp"
+  },
+  {
+    "id": "library-e25a9a680bb9aeeae751",
+    "logicalSource": "/assets/library/creatures/kedjou-kamal.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kedjou-kamal.webp"
+  },
+  {
+    "id": "library-8b41f113518261530b2c",
+    "logicalSource": "/assets/library/creatures/keeper-of-the-feather.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/keeper-of-the-feather.webp"
+  },
+  {
+    "id": "library-b464a204c39448e567fc",
+    "logicalSource": "/assets/library/creatures/keg-robot.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/keg-robot.webp"
+  },
+  {
+    "id": "library-c1750ce401e5a855ea1b",
+    "logicalSource": "/assets/library/creatures/kella-darkhope.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kella-darkhope.webp"
+  },
+  {
+    "id": "library-3e4b5370b86d5cd52296",
+    "logicalSource": "/assets/library/creatures/kellikilli.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kellikilli.webp"
+  },
+  {
+    "id": "library-1e548f1507f9bc54e1f5",
+    "logicalSource": "/assets/library/creatures/kelson-darktreader.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kelson-darktreader.webp"
+  },
+  {
+    "id": "library-ec0841249e78aa356f6d",
+    "logicalSource": "/assets/library/creatures/kelubar-consul.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kelubar-consul.webp"
+  },
+  {
+    "id": "library-9e9f69e75e4705137017",
+    "logicalSource": "/assets/library/creatures/kender-skirmisher.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kender-skirmisher.webp"
+  },
+  {
+    "id": "library-be5208f175e53f364cc3",
+    "logicalSource": "/assets/library/creatures/ker-arach.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ker-arach.webp"
+  },
+  {
+    "id": "library-4914d7eec9e27b0d0111",
+    "logicalSource": "/assets/library/creatures/keresta-delvingstone.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/keresta-delvingstone.webp"
+  },
+  {
+    "id": "library-0caa45fc048cce404664",
+    "logicalSource": "/assets/library/creatures/kevetta-dolindar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kevetta-dolindar.webp"
+  },
+  {
+    "id": "library-3037d7c5cab082f48421",
+    "logicalSource": "/assets/library/creatures/khai-kiroth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/khai-kiroth.webp"
+  },
+  {
+    "id": "library-045963eeea14af57cfc7",
+    "logicalSource": "/assets/library/creatures/khalessa-draga.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/khalessa-draga.webp"
+  },
+  {
+    "id": "library-bcc538bf58886dfc54cd",
+    "logicalSource": "/assets/library/creatures/khaspere-drylund.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/khaspere-drylund.webp"
+  },
+  {
+    "id": "library-82673f1c4c5bacbf5614",
+    "logicalSource": "/assets/library/creatures/kianna.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kianna.webp"
+  },
+  {
+    "id": "library-17258f162005434b0e1d",
+    "logicalSource": "/assets/library/creatures/kiddywidget.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kiddywidget.webp"
+  },
+  {
+    "id": "library-0cbf8e229f2d2a536de9",
+    "logicalSource": "/assets/library/creatures/kieren.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kieren.webp"
+  },
+  {
+    "id": "library-88160451572478a5c034",
+    "logicalSource": "/assets/library/creatures/king-gordok.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/king-gordok.webp"
+  },
+  {
+    "id": "library-aac541367f44394cb24d",
+    "logicalSource": "/assets/library/creatures/king-hekaton.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/king-hekaton.webp"
+  },
+  {
+    "id": "library-0ae9e3009b97ba498d88",
+    "logicalSource": "/assets/library/creatures/king-jhaeros.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/king-jhaeros.webp"
+  },
+  {
+    "id": "library-5336ccc5a86d498c8100",
+    "logicalSource": "/assets/library/creatures/king-robbit-the-slimy.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/king-robbit-the-slimy.webp"
+  },
+  {
+    "id": "library-5187ae4f6f51ba38d9ed",
+    "logicalSource": "/assets/library/creatures/king-snurre.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/king-snurre.webp"
+  },
+  {
+    "id": "library-a33d7fa162f903508824",
+    "logicalSource": "/assets/library/creatures/kingfissure-worm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kingfissure-worm.webp"
+  },
+  {
+    "id": "library-d42cee2919c0f468dca1",
+    "logicalSource": "/assets/library/creatures/kingkiller-hydra.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kingkiller-hydra.webp"
+  },
+  {
+    "id": "library-6e8ca7ebe68b5a2e9a99",
+    "logicalSource": "/assets/library/creatures/kinyel-druugiir.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kinyel-druugiir.webp"
+  },
+  {
+    "id": "library-dad4665d5638bb67d007",
+    "logicalSource": "/assets/library/creatures/kiona-the-dread-lord.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kiona-the-dread-lord.webp"
+  },
+  {
+    "id": "library-b7f9055680f016c084bc",
+    "logicalSource": "/assets/library/creatures/kiril-stoyanovich.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kiril-stoyanovich.webp"
+  },
+  {
+    "id": "library-2dcb729cf09c86ffb384",
+    "logicalSource": "/assets/library/creatures/kishina-darrowind.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kishina-darrowind.webp"
+  },
+  {
+    "id": "library-ac205d60180c05bd7a94",
+    "logicalSource": "/assets/library/creatures/kivan.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kivan.webp"
+  },
+  {
+    "id": "library-b53e3cb96b3967950d0a",
+    "logicalSource": "/assets/library/creatures/klar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/klar.webp"
+  },
+  {
+    "id": "library-1dc1227bb593d5603269",
+    "logicalSource": "/assets/library/creatures/klauth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/klauth.webp"
+  },
+  {
+    "id": "library-d0c7398302ac4eaf509e",
+    "logicalSource": "/assets/library/creatures/knight-of-eldraine.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/knight-of-eldraine.webp"
+  },
+  {
+    "id": "library-20bf334ddca49b72fbd1",
+    "logicalSource": "/assets/library/creatures/knight-of-the-black-sword.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/knight-of-the-black-sword.webp"
+  },
+  {
+    "id": "library-21c7a131e4fab456308e",
+    "logicalSource": "/assets/library/creatures/knight-of-the-mithral-shield.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/knight-of-the-mithral-shield.webp"
+  },
+  {
+    "id": "library-68bc291cd6785a3a55d0",
+    "logicalSource": "/assets/library/creatures/knight-of-the-order.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/knight-of-the-order.webp"
+  },
+  {
+    "id": "library-725ee017781b1d1bbd65",
+    "logicalSource": "/assets/library/creatures/knight-captain-theodore-marshal.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/knight-captain-theodore-marshal.webp"
+  },
+  {
+    "id": "library-d600672ebceb9386df9a",
+    "logicalSource": "/assets/library/creatures/koalinth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/koalinth.webp"
+  },
+  {
+    "id": "library-03a5af96ada1840e3499",
+    "logicalSource": "/assets/library/creatures/koalinth-sergeant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/koalinth-sergeant.webp"
+  },
+  {
+    "id": "library-6a4c31e6fa880e43dde8",
+    "logicalSource": "/assets/library/creatures/kobold-artifex.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-artifex.webp"
+  },
+  {
+    "id": "library-adcaf9ad366d72eb90f1",
+    "logicalSource": "/assets/library/creatures/kobold-commoner.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-commoner.webp"
+  },
+  {
+    "id": "library-fae712a66c07e73735fb",
+    "logicalSource": "/assets/library/creatures/kobold-elite.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-elite.webp"
+  },
+  {
+    "id": "library-cc91a1c29c2fa69868a1",
+    "logicalSource": "/assets/library/creatures/kobold-legionary.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-legionary.webp"
+  },
+  {
+    "id": "library-9c2a160a09498b7b4ae5",
+    "logicalSource": "/assets/library/creatures/kobold-signifer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-signifer.webp"
+  },
+  {
+    "id": "library-0c071169ec0a717b7552",
+    "logicalSource": "/assets/library/creatures/kobold-underling.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-underling.webp"
+  },
+  {
+    "id": "library-de5dca27b96e83a6415b",
+    "logicalSource": "/assets/library/creatures/kobold-vampire-spawn.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-vampire-spawn.webp"
+  },
+  {
+    "id": "library-415c5f30e0b4827dad6e",
+    "logicalSource": "/assets/library/creatures/kobold-veles.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-veles.webp"
+  },
+  {
+    "id": "library-2b5b01a87dd2a884628a",
+    "logicalSource": "/assets/library/creatures/kobold-venator.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kobold-venator.webp"
+  },
+  {
+    "id": "library-97f05133d22c24c4cb82",
+    "logicalSource": "/assets/library/creatures/koh-tam.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/koh-tam.webp"
+  },
+  {
+    "id": "library-c765daf2988202882854",
+    "logicalSource": "/assets/library/creatures/koldaan.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/koldaan.webp"
+  },
+  {
+    "id": "library-4eed4c903b0cde2ee895",
+    "logicalSource": "/assets/library/creatures/kopoha.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kopoha.webp"
+  },
+  {
+    "id": "library-7c9d2740a76e46983b77",
+    "logicalSource": "/assets/library/creatures/koptourok.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/koptourok.webp"
+  },
+  {
+    "id": "library-cb1222b11df80ba2170d",
+    "logicalSource": "/assets/library/creatures/korex.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/korex.webp"
+  },
+  {
+    "id": "library-90d0723db3b2864a1567",
+    "logicalSource": "/assets/library/creatures/koris.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/koris.webp"
+  },
+  {
+    "id": "library-0c823c5dc3db995c8225",
+    "logicalSource": "/assets/library/creatures/kostchtchie.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kostchtchie.webp"
+  },
+  {
+    "id": "library-13c0391f15fa3d4fcc42",
+    "logicalSource": "/assets/library/creatures/kozilek.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kozilek.webp"
+  },
+  {
+    "id": "library-6a6e0e47f31f3d9d86f5",
+    "logicalSource": "/assets/library/creatures/kraghammer-goat-knight.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kraghammer-goat-knight.webp"
+  },
+  {
+    "id": "library-92f47bb558de117bd7ce",
+    "logicalSource": "/assets/library/creatures/krebbyg-masqilyr.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/krebbyg-masqilyr.webp"
+  },
+  {
+    "id": "library-f0f422e07407bb5ba2f3",
+    "logicalSource": "/assets/library/creatures/krell-grohlg.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/krell-grohlg.webp"
+  },
+  {
+    "id": "library-f9aec53fa621cd724a8a",
+    "logicalSource": "/assets/library/creatures/krenko.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/krenko.webp"
+  },
+  {
+    "id": "library-0f8fee0bc4761c28cf15",
+    "logicalSource": "/assets/library/creatures/krikthir-the-gatewatcher.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/krikthir-the-gatewatcher.webp"
+  },
+  {
+    "id": "library-d9a2a05b33f79eb3ee5e",
+    "logicalSource": "/assets/library/creatures/kronen.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kronen.webp"
+  },
+  {
+    "id": "library-a9d74fb0875dfe63997c",
+    "logicalSource": "/assets/library/creatures/krull.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/krull.webp"
+  },
+  {
+    "id": "library-847397555ac2b6328cc9",
+    "logicalSource": "/assets/library/creatures/kun-ahn-jun.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kun-ahn-jun.webp"
+  },
+  {
+    "id": "library-aec39cf5a726a6fbec4e",
+    "logicalSource": "/assets/library/creatures/kundarak-warden.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kundarak-warden.webp"
+  },
+  {
+    "id": "library-4a6a0863bf141ab6b1d3",
+    "logicalSource": "/assets/library/creatures/kuo-toa-heretic.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kuo-toa-heretic.webp"
+  },
+  {
+    "id": "library-791df0f81b17ff325de0",
+    "logicalSource": "/assets/library/creatures/kuo-toa-marauder.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kuo-toa-marauder.webp"
+  },
+  {
+    "id": "library-06ddb9964861916a510d",
+    "logicalSource": "/assets/library/creatures/kurr.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kurr.webp"
+  },
+  {
+    "id": "library-bda2f7ee18264d4c1719",
+    "logicalSource": "/assets/library/creatures/kusa-xungoon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kusa-xungoon.webp"
+  },
+  {
+    "id": "library-7f62c199ababf1ec0d71",
+    "logicalSource": "/assets/library/creatures/kyrilla-accursed-gorgon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kyrilla-accursed-gorgon.webp"
+  },
+  {
+    "id": "library-6a3692c0a28361593a73",
+    "logicalSource": "/assets/library/creatures/kysh.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/kysh.webp"
+  },
+  {
+    "id": "library-807048a1c2f183716770",
+    "logicalSource": "/assets/library/creatures/lacuna.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lacuna.webp"
+  },
+  {
+    "id": "library-95531024de5429f70c8d",
+    "logicalSource": "/assets/library/creatures/lady-avalla-deseo.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-avalla-deseo.webp"
+  },
+  {
+    "id": "library-0f7d0ba5545aa9479c7b",
+    "logicalSource": "/assets/library/creatures/lady-deathwhisper.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-deathwhisper.webp"
+  },
+  {
+    "id": "library-04d59673efdfcbd52837",
+    "logicalSource": "/assets/library/creatures/lady-dre.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-dre.webp"
+  },
+  {
+    "id": "library-6442d9a4078c82c9d3ed",
+    "logicalSource": "/assets/library/creatures/lady-emer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-emer.webp"
+  },
+  {
+    "id": "library-b9672a8cc1fd0286f964",
+    "logicalSource": "/assets/library/creatures/lady-fiona-wachter.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-fiona-wachter.webp"
+  },
+  {
+    "id": "library-8ac2eadf8ccab1da85aa",
+    "logicalSource": "/assets/library/creatures/lady-gondafrey.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-gondafrey.webp"
+  },
+  {
+    "id": "library-f99e2624d7e1e8eb25d9",
+    "logicalSource": "/assets/library/creatures/lady-illmarrow.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-illmarrow.webp"
+  },
+  {
+    "id": "library-10312bbc4745789f1661",
+    "logicalSource": "/assets/library/creatures/lady-lydia-petrovna.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lady-lydia-petrovna.webp"
+  },
+  {
+    "id": "library-9bc9a7a55b21b76f7bdd",
+    "logicalSource": "/assets/library/creatures/laeral-silverhand.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/laeral-silverhand.webp"
+  },
+  {
+    "id": "library-0df4ba623da1cea42076",
+    "logicalSource": "/assets/library/creatures/lahnis.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lahnis.webp"
+  },
+  {
+    "id": "library-5aaf30c5eaf09971a83b",
+    "logicalSource": "/assets/library/creatures/laiba-nana-rosse.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/laiba-nana-rosse.webp"
+  },
+  {
+    "id": "library-ec0beab404889b599047",
+    "logicalSource": "/assets/library/creatures/laleh-ghorbani.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/laleh-ghorbani.webp"
+  },
+  {
+    "id": "library-bd54b189a4ddb60c9a92",
+    "logicalSource": "/assets/library/creatures/lamai-tyenmo.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lamai-tyenmo.webp"
+  },
+  {
+    "id": "library-9c933dd66ccd285a7a9e",
+    "logicalSource": "/assets/library/creatures/lamasombra.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lamasombra.webp"
+  },
+  {
+    "id": "library-d4221319c549d7f25cc4",
+    "logicalSource": "/assets/library/creatures/lambent-dreg.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lambent-dreg.webp"
+  },
+  {
+    "id": "library-5f126c9f985440b5cd97",
+    "logicalSource": "/assets/library/creatures/langdedrosa-cyanwrath.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/langdedrosa-cyanwrath.webp"
+  },
+  {
+    "id": "library-11b5d20fcf668f16f178",
+    "logicalSource": "/assets/library/creatures/last-memory.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/last-memory.webp"
+  },
+  {
+    "id": "library-7fe978c1d47ab8c6063b",
+    "logicalSource": "/assets/library/creatures/laurie-weathermay-foxgrove.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/laurie-weathermay-foxgrove.webp"
+  },
+  {
+    "id": "library-5ee47091035a33382042",
+    "logicalSource": "/assets/library/creatures/laurin-ophidas.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/laurin-ophidas.webp"
+  },
+  {
+    "id": "library-5a4c12f396ede1bd5e49",
+    "logicalSource": "/assets/library/creatures/lava-child.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lava-child.webp"
+  },
+  {
+    "id": "library-b58950722a9c926515ff",
+    "logicalSource": "/assets/library/creatures/layla-the-lizard.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/layla-the-lizard.webp"
+  },
+  {
+    "id": "library-0fc555ec399be0774c23",
+    "logicalSource": "/assets/library/creatures/laysa-matulin.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/laysa-matulin.webp"
+  },
+  {
+    "id": "library-b5ee48eaeb3fef8afcc5",
+    "logicalSource": "/assets/library/creatures/leedara.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/leedara.webp"
+  },
+  {
+    "id": "library-67229c77514f5fe05f94",
+    "logicalSource": "/assets/library/creatures/legacy-troll.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/legacy-troll.webp"
+  },
+  {
+    "id": "library-42b2a2514a6cd2cab6e1",
+    "logicalSource": "/assets/library/creatures/lendarick-rootborn.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lendarick-rootborn.webp"
+  },
+  {
+    "id": "library-273dda5695248eb3339e",
+    "logicalSource": "/assets/library/creatures/lenny.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lenny.webp"
+  },
+  {
+    "id": "library-02b673335d7362c1df80",
+    "logicalSource": "/assets/library/creatures/lenore-von-kessel.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lenore-von-kessel.webp"
+  },
+  {
+    "id": "library-8fca798329fb12fc17a6",
+    "logicalSource": "/assets/library/creatures/leosin-erlanthar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/leosin-erlanthar.webp"
+  },
+  {
+    "id": "library-72b496ce8cb90acd69ac",
+    "logicalSource": "/assets/library/creatures/leprechaun.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/leprechaun.webp"
+  },
+  {
+    "id": "library-67eb1a8b932bf5a0fb6b",
+    "logicalSource": "/assets/library/creatures/lesser-death-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lesser-death-dragon.webp"
+  },
+  {
+    "id": "library-4a13ba0ce9b468c4f3e7",
+    "logicalSource": "/assets/library/creatures/lesser-demon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lesser-demon.webp"
+  },
+  {
+    "id": "library-80570d733f7227be1a0b",
+    "logicalSource": "/assets/library/creatures/lesser-mummy-lord.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lesser-mummy-lord.webp"
+  },
+  {
+    "id": "library-a5c8e37266eb753143fd",
+    "logicalSource": "/assets/library/creatures/lesser-star-spawn-emissary.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lesser-star-spawn-emissary.webp"
+  },
+  {
+    "id": "library-60ba27406cb6ded1e5b9",
+    "logicalSource": "/assets/library/creatures/lesser-tyrant-shadow.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lesser-tyrant-shadow.webp"
+  },
+  {
+    "id": "library-9a92b81bc6ce41a74f6b",
+    "logicalSource": "/assets/library/creatures/lestheris-soldrei.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lestheris-soldrei.webp"
+  },
+  {
+    "id": "library-997ca6289d75d1cb44f0",
+    "logicalSource": "/assets/library/creatures/levistus.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/levistus.webp"
+  },
+  {
+    "id": "library-94cb9d96689aa455ae78",
+    "logicalSource": "/assets/library/creatures/levna-drakehorn.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/levna-drakehorn.webp"
+  },
+  {
+    "id": "library-0f42f299e97f04c6817e",
+    "logicalSource": "/assets/library/creatures/leyleech.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/leyleech.webp"
+  },
+  {
+    "id": "library-75514980705d311c5e1b",
+    "logicalSource": "/assets/library/creatures/lhammaruntosz.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lhammaruntosz.webp"
+  },
+  {
+    "id": "library-59536f5fbb931711a369",
+    "logicalSource": "/assets/library/creatures/lich-king-arthas.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lich-king-arthas.webp"
+  },
+  {
+    "id": "library-2697aa5532dced6bcfa9",
+    "logicalSource": "/assets/library/creatures/lichen-lich.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lichen-lich.webp"
+  },
+  {
+    "id": "library-be2d54e9632cc8d7fc0f",
+    "logicalSource": "/assets/library/creatures/lief-lipsiege.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lief-lipsiege.webp"
+  },
+  {
+    "id": "library-e7c4d98a675e402d9ac0",
+    "logicalSource": "/assets/library/creatures/lieutenant-petra-lang.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lieutenant-petra-lang.webp"
+  },
+  {
+    "id": "library-d180787aa787e7aa8493",
+    "logicalSource": "/assets/library/creatures/lifecraft-elephant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lifecraft-elephant.webp"
+  },
+  {
+    "id": "library-39a19eec10d579238340",
+    "logicalSource": "/assets/library/creatures/light-devourer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/light-devourer.webp"
+  },
+  {
+    "id": "library-dc9368db8c22447e73ec",
+    "logicalSource": "/assets/library/creatures/lightthief.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lightthief.webp"
+  },
+  {
+    "id": "library-eb683a702f04bb577e06",
+    "logicalSource": "/assets/library/creatures/liminal-herald.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/liminal-herald.webp"
+  },
+  {
+    "id": "library-b28386b6ce8ca5d243bc",
+    "logicalSource": "/assets/library/creatures/linan-swift.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/linan-swift.webp"
+  },
+  {
+    "id": "library-48b47c183bb30b8def4f",
+    "logicalSource": "/assets/library/creatures/linvala.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/linvala.webp"
+  },
+  {
+    "id": "library-3df1ebb9b3215c68d27a",
+    "logicalSource": "/assets/library/creatures/living-bigbys-hand.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-bigbys-hand.webp"
+  },
+  {
+    "id": "library-f50d003ce93c79a63a53",
+    "logicalSource": "/assets/library/creatures/living-biohazard.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-biohazard.webp"
+  },
+  {
+    "id": "library-7e6a45340bddc1f1e4f1",
+    "logicalSource": "/assets/library/creatures/living-blade-of-disaster.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-blade-of-disaster.webp"
+  },
+  {
+    "id": "library-43a49eb40492a45243fe",
+    "logicalSource": "/assets/library/creatures/living-burning-hands.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-burning-hands.webp"
+  },
+  {
+    "id": "library-53790cf1cc22b7571474",
+    "logicalSource": "/assets/library/creatures/living-city.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-city.webp"
+  },
+  {
+    "id": "library-3efa4bd2cb4d42020656",
+    "logicalSource": "/assets/library/creatures/living-cloudkill.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-cloudkill.webp"
+  },
+  {
+    "id": "library-e5ba38a0e2002fd70a33",
+    "logicalSource": "/assets/library/creatures/living-cone-of-cold.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-cone-of-cold.webp"
+  },
+  {
+    "id": "library-d984ed2d75d09afa77d1",
+    "logicalSource": "/assets/library/creatures/living-deep-haze.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-deep-haze.webp"
+  },
+  {
+    "id": "library-fa91ca11bf9464713f52",
+    "logicalSource": "/assets/library/creatures/living-iron-statue.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-iron-statue.webp"
+  },
+  {
+    "id": "library-845b4c05c5d5950d2a2f",
+    "logicalSource": "/assets/library/creatures/living-lightning-bolt.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-lightning-bolt.webp"
+  },
+  {
+    "id": "library-94c91ceee00b11ffadee",
+    "logicalSource": "/assets/library/creatures/living-portent.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-portent.webp"
+  },
+  {
+    "id": "library-1eecc81dc2d35ae061c4",
+    "logicalSource": "/assets/library/creatures/living-thunderwave.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-thunderwave.webp"
+  },
+  {
+    "id": "library-2cca2f7b9926dff27741",
+    "logicalSource": "/assets/library/creatures/living-unseen-servant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-unseen-servant.webp"
+  },
+  {
+    "id": "library-48f74816197be3cf0b32",
+    "logicalSource": "/assets/library/creatures/living-vitriolic-sphere.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/living-vitriolic-sphere.webp"
+  },
+  {
+    "id": "library-8c1368fdd3ceef1406d2",
+    "logicalSource": "/assets/library/creatures/lizardfolk-commoner.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-commoner.webp"
+  },
+  {
+    "id": "library-802d80782ef9e1ff0c90",
+    "logicalSource": "/assets/library/creatures/lizardfolk-grunt.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-grunt.webp"
+  },
+  {
+    "id": "library-5df949401fb0a61f9f74",
+    "logicalSource": "/assets/library/creatures/lizardfolk-render.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-render.webp"
+  },
+  {
+    "id": "library-4bdc65a0038ceacf44e5",
+    "logicalSource": "/assets/library/creatures/lizardfolk-scaleshield.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-scaleshield.webp"
+  },
+  {
+    "id": "library-bd91a6af4315b3febf94",
+    "logicalSource": "/assets/library/creatures/lizardfolk-scaletooth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-scaletooth.webp"
+  },
+  {
+    "id": "library-ee07fcf6538839565535",
+    "logicalSource": "/assets/library/creatures/lizardfolk-subchief.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-subchief.webp"
+  },
+  {
+    "id": "library-ff1eec0c395a85674f4b",
+    "logicalSource": "/assets/library/creatures/lizardfolk-terrorsaur.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-terrorsaur.webp"
+  },
+  {
+    "id": "library-c2f5c8c90e4e4798bfb1",
+    "logicalSource": "/assets/library/creatures/lizardfolk-warden.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lizardfolk-warden.webp"
+  },
+  {
+    "id": "library-d6b105fd0faf224b256e",
+    "logicalSource": "/assets/library/creatures/llyvessa.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/llyvessa.webp"
+  },
+  {
+    "id": "library-fbdd932c87ae7ef0f693",
+    "logicalSource": "/assets/library/creatures/loading-rig.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/loading-rig.webp"
+  },
+  {
+    "id": "library-9f35faf20d551e8fb0e4",
+    "logicalSource": "/assets/library/creatures/loathsome-gag-fly.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/loathsome-gag-fly.webp"
+  },
+  {
+    "id": "library-11d0df56d52eb0f7aacd",
+    "logicalSource": "/assets/library/creatures/lob-frog.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lob-frog.webp"
+  },
+  {
+    "id": "library-367b43f344afe96b14ab",
+    "logicalSource": "/assets/library/creatures/locathah.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/locathah.webp"
+  },
+  {
+    "id": "library-ff28a9c5a67ff748aa30",
+    "logicalSource": "/assets/library/creatures/locathah-hunter.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/locathah-hunter.webp"
+  },
+  {
+    "id": "library-4ab8d78da5f078b2f255",
+    "logicalSource": "/assets/library/creatures/logger.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/logger.webp"
+  },
+  {
+    "id": "library-f75e366a5881ad37936e",
+    "logicalSource": "/assets/library/creatures/lohezet.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lohezet.webp"
+  },
+  {
+    "id": "library-19838015bde4885eec64",
+    "logicalSource": "/assets/library/creatures/lonelywood-banshee.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lonelywood-banshee.webp"
+  },
+  {
+    "id": "library-bfa9bd896ada672299ef",
+    "logicalSource": "/assets/library/creatures/lord-commander-elias-drexel.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-commander-elias-drexel.webp"
+  },
+  {
+    "id": "library-f1a456cacfd645e04f0b",
+    "logicalSource": "/assets/library/creatures/lord-erasmus-deseo.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-erasmus-deseo.webp"
+  },
+  {
+    "id": "library-a61b30f398b3158fb53e",
+    "logicalSource": "/assets/library/creatures/lord-godfrey.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-godfrey.webp"
+  },
+  {
+    "id": "library-f0835b3ce81a30d974be",
+    "logicalSource": "/assets/library/creatures/lord-marrowgar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-marrowgar.webp"
+  },
+  {
+    "id": "library-89c7d4f8c8cb1143ee8e",
+    "logicalSource": "/assets/library/creatures/lord-of-the-feast.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-of-the-feast.webp"
+  },
+  {
+    "id": "library-530acadcc8c5ea8522c0",
+    "logicalSource": "/assets/library/creatures/lord-soth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-soth.webp"
+  },
+  {
+    "id": "library-550ac7865b6913ef8bf1",
+    "logicalSource": "/assets/library/creatures/lord-soth-of-sithicus.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-soth-of-sithicus.webp"
+  },
+  {
+    "id": "library-7702d2ed77a2b0649ed9",
+    "logicalSource": "/assets/library/creatures/lord-walden.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lord-walden.webp"
+  },
+  {
+    "id": "library-d17a54e21d48868e4989",
+    "logicalSource": "/assets/library/creatures/lords-alliance-guard.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lords-alliance-guard.webp"
+  },
+  {
+    "id": "library-e0e50d169521a93da396",
+    "logicalSource": "/assets/library/creatures/lords-alliance-spy.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/lords-alliance-spy.webp"
   }
 ]
