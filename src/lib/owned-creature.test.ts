@@ -370,6 +370,9 @@ const BOOK_VALUES = [
   'tasha_s_cauldron_of_everything/undead_spirit skeletal 3: AC 14, HP 20',
   'tasha_s_cauldron_of_everything/undead_spirit skeletal 9: AC 20, HP 80',
   'ravenloft_the_horrors_within/reanimated_companion - 3: AC 14, HP 20',
+  // Half its summoner's hit point maximum: a typical owner has 11 at 1st level and 163 at 20th.
+  'srd_5_2_1/avatar_of_death - 1: AC 20, HP 5',
+  'srd_5_2_1/avatar_of_death - 20: AC 20, HP 81',
   'ravenloft_the_horrors_within/reanimated_companion - 20: AC 14, HP 105',
   'tasha_s_cauldron_of_everything/dancing_item - 6: AC 16, HP 40',
   'tasha_s_cauldron_of_everything/dancing_item - 20: AC 16, HP 110',

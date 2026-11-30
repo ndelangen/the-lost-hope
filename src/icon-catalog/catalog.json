@@ -204556,7 +204556,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/reaper-scythe.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/library/monsters/srd-5-2-1.ts",
+        "src/lib/ability-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiRearAura",
@@ -223071,6 +223074,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/spectre.html",
       "usedIn": [
+        "src/data/library/monsters/srd-5-2-1.ts",
         "src/data/locations/shadow-realm.ts",
         "src/data/npcs/celeste.ts",
         "src/data/pcs/cassian-veyl.ts",

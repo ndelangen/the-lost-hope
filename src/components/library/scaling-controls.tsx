@@ -4,6 +4,7 @@ const LABELS: Record<OwnerNumber, string> = {
   proficiencyBonus: 'Owner’s proficiency bonus',
   spellAttack: 'Spell attack',
   spellSaveDc: 'Spell save DC',
+  hitPointMaximum: 'Owner’s hit point maximum',
   str: 'Owner’s Strength modifier',
   dex: 'Owner’s Dexterity modifier',
   con: 'Owner’s Constitution modifier',
@@ -33,7 +34,10 @@ export function ScalingControls({
   const { min, max } = creature.levels
   const levels = Array.from({ length: max - min + 1 }, (_, i) => min + i)
   const valueOf = (field: OwnerNumber) =>
-    field === 'proficiencyBonus' || field === 'spellAttack' || field === 'spellSaveDc'
+    field === 'proficiencyBonus' ||
+    field === 'spellAttack' ||
+    field === 'spellSaveDc' ||
+    field === 'hitPointMaximum'
       ? owner[field]
       : owner.modifiers[field]
   return (

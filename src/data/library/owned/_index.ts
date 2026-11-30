@@ -38,6 +38,7 @@ import player_s_handbook_2024__giant_insect from './player-s-handbook-2024/giant
 import player_s_handbook_2024__otherworldly_steed from './player-s-handbook-2024/otherworldly-steed.ts'
 import player_s_handbook_2024__undead_spirit from './player-s-handbook-2024/undead-spirit.ts'
 import ravenloft_the_horrors_within__reanimated_companion from './ravenloft-the-horrors-within/reanimated-companion.ts'
+import srd_5_2_1__avatar_of_death from './srd-5-2-1/avatar-of-death.ts'
 import srd_5_2_1__giant_insect from './srd-5-2-1/giant-insect.ts'
 import tasha_s_cauldron_of_everything__aberrant_spirit from './tasha-s-cauldron-of-everything/aberrant-spirit.ts'
 import tasha_s_cauldron_of_everything__beast_of_the_land from './tasha-s-cauldron-of-everything/beast-of-the-land.ts'
@@ -88,6 +89,7 @@ export const ownedCreatures: Readonly<Record<string, OwnedCreature>> = {
   'player_s_handbook_2024/undead_spirit': player_s_handbook_2024__undead_spirit,
   'ravenloft_the_horrors_within/reanimated_companion':
     ravenloft_the_horrors_within__reanimated_companion,
+  'srd_5_2_1/avatar_of_death': srd_5_2_1__avatar_of_death,
   'srd_5_2_1/giant_insect': srd_5_2_1__giant_insect,
   'tasha_s_cauldron_of_everything/aberrant_spirit': tasha_s_cauldron_of_everything__aberrant_spirit,
   'tasha_s_cauldron_of_everything/beast_of_the_land':

@@ -41,10 +41,10 @@ export function companionOwner(pc: PC, companion: Companion, creature: OwnedCrea
     max,
     Math.max(min, companion.level ?? (creature.follows.by === 'class' ? characterLevel : min)),
   )
-  const scores = pc.stats?.scores
+  const stats = pc.stats
   // A companion borrows its PC's real numbers: guessing them would print wrong ones.
-  if (!scores)
-    throw new Error(`${pc.name} needs ability scores to keep a ${companion.creature.key}`)
+  if (!stats) throw new Error(`${pc.name} needs ability scores to keep a ${companion.creature.key}`)
+  const scores = stats.scores
   const modifiers = Object.fromEntries(
     Object.entries(scores).map(([ability, score]) => [ability, modifier(score)]),
   ) as Record<AbilityId, number>
@@ -55,6 +55,7 @@ export function companionOwner(pc: PC, companion: Companion, creature: OwnedCrea
     proficiencyBonus,
     spellAttack: proficiencyBonus + modifiers[casting],
     spellSaveDc: 8 + proficiencyBonus + modifiers[casting],
+    hitPointMaximum: stats.maxHp,
     modifiers,
   }
 }

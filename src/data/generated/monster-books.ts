@@ -1571,6 +1571,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   avatar_of_baalzebul: {
     chains_of_asmodeus: [],
   },
+  avatar_of_death: {
+    srd_5_2_1: [],
+  },
   avi: {
     waterdeep_dragon_heist: [],
   },
