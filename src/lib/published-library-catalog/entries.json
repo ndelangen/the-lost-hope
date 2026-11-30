@@ -188247,7 +188247,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flail-1.png",
+        "file": "/assets/library/items/flail-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188307,7 +188307,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flail-2.png",
+        "file": "/assets/library/items/flail-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188367,7 +188367,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flail-3.png",
+        "file": "/assets/library/items/flail-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188427,7 +188427,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glaive-1.png",
+        "file": "/assets/library/items/glaive-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188487,7 +188487,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glaive-2.png",
+        "file": "/assets/library/items/glaive-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188547,7 +188547,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glaive-3.png",
+        "file": "/assets/library/items/glaive-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188607,7 +188607,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greataxe-1.png",
+        "file": "/assets/library/items/greataxe-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188667,7 +188667,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greataxe-2.png",
+        "file": "/assets/library/items/greataxe-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188727,7 +188727,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greataxe-3.png",
+        "file": "/assets/library/items/greataxe-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188787,7 +188787,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatclub-1.png",
+        "file": "/assets/library/items/greatclub-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188847,7 +188847,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatclub-2.png",
+        "file": "/assets/library/items/greatclub-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188907,7 +188907,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatclub-3.png",
+        "file": "/assets/library/items/greatclub-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -188967,7 +188967,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-1.png",
+        "file": "/assets/library/items/greatsword-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189027,7 +189027,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-2.png",
+        "file": "/assets/library/items/greatsword-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189087,7 +189087,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-3.png",
+        "file": "/assets/library/items/greatsword-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189147,7 +189147,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/halberd-1.png",
+        "file": "/assets/library/items/halberd-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189207,7 +189207,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/halberd-2.png",
+        "file": "/assets/library/items/halberd-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189267,7 +189267,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/halberd-3.png",
+        "file": "/assets/library/items/halberd-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189305,7 +189305,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hand-crossbow-1.png",
+        "file": "/assets/library/items/hand-crossbow-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189343,7 +189343,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hand-crossbow-2.png",
+        "file": "/assets/library/items/hand-crossbow-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189381,7 +189381,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hand-crossbow-3.png",
+        "file": "/assets/library/items/hand-crossbow-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189441,7 +189441,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/handaxe-1.png",
+        "file": "/assets/library/items/handaxe-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189501,7 +189501,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/handaxe-2.png",
+        "file": "/assets/library/items/handaxe-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -189561,7 +189561,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/handaxe-3.png",
+        "file": "/assets/library/items/handaxe-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -195021,7 +195021,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-armor-1.png",
+        "file": "/assets/library/items/half-plate-armor-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -195059,7 +195059,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-armor-2.png",
+        "file": "/assets/library/items/half-plate-armor-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -195097,7 +195097,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-armor-3.png",
+        "file": "/assets/library/items/half-plate-armor-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -197203,7 +197203,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender.png",
+        "file": "/assets/library/items/defender.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -197833,7 +197833,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-lance.png",
+        "file": "/assets/library/items/defender-lance.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -197871,7 +197871,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-light-crossbow.png",
+        "file": "/assets/library/items/defender-light-crossbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -197909,7 +197909,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-light-hammer.png",
+        "file": "/assets/library/items/defender-light-hammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -197947,7 +197947,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-longbow.png",
+        "file": "/assets/library/items/defender-longbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198007,7 +198007,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-longsword.png",
+        "file": "/assets/library/items/defender-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198045,7 +198045,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-mace.png",
+        "file": "/assets/library/items/defender-mace.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198083,7 +198083,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-maul.png",
+        "file": "/assets/library/items/defender-maul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198121,7 +198121,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-morningstar.png",
+        "file": "/assets/library/items/defender-morningstar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198159,7 +198159,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-musket.png",
+        "file": "/assets/library/items/defender-musket.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198197,7 +198197,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-pike.png",
+        "file": "/assets/library/items/defender-pike.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198235,7 +198235,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-pistol.png",
+        "file": "/assets/library/items/defender-pistol.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198273,7 +198273,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-quarterstaff.png",
+        "file": "/assets/library/items/defender-quarterstaff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198333,7 +198333,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-rapier.png",
+        "file": "/assets/library/items/defender-rapier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198371,7 +198371,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-scimitar.png",
+        "file": "/assets/library/items/defender-scimitar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198409,7 +198409,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-shortbow.png",
+        "file": "/assets/library/items/defender-shortbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198469,7 +198469,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-shortsword.png",
+        "file": "/assets/library/items/defender-shortsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198507,7 +198507,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-sickle.png",
+        "file": "/assets/library/items/defender-sickle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198545,7 +198545,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-sling.png",
+        "file": "/assets/library/items/defender-sling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198583,7 +198583,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-spear.png",
+        "file": "/assets/library/items/defender-spear.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198621,7 +198621,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-trident.png",
+        "file": "/assets/library/items/defender-trident.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198659,7 +198659,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-war-pick.png",
+        "file": "/assets/library/items/defender-war-pick.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198697,7 +198697,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-warhammer.png",
+        "file": "/assets/library/items/defender-warhammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198735,7 +198735,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-whip.png",
+        "file": "/assets/library/items/defender-whip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198773,7 +198773,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-breastplate.png",
+        "file": "/assets/library/items/demon-breastplate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198811,7 +198811,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-chain-mail.png",
+        "file": "/assets/library/items/demon-chain-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198849,7 +198849,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-chain-shirt.png",
+        "file": "/assets/library/items/demon-chain-shirt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198887,7 +198887,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-half-plate-armor.png",
+        "file": "/assets/library/items/demon-half-plate-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198925,7 +198925,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-hide-armor.png",
+        "file": "/assets/library/items/demon-hide-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -198963,7 +198963,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-leather-armor.png",
+        "file": "/assets/library/items/demon-leather-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199001,7 +199001,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-padded-armor.png",
+        "file": "/assets/library/items/demon-padded-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199039,7 +199039,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-plate-armor.png",
+        "file": "/assets/library/items/demon-plate-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199077,7 +199077,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-ring-mail.png",
+        "file": "/assets/library/items/demon-ring-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199115,7 +199115,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-scale-mail.png",
+        "file": "/assets/library/items/demon-scale-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199153,7 +199153,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-splint-armor.png",
+        "file": "/assets/library/items/demon-splint-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199191,7 +199191,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-studded-leather-armor.png",
+        "file": "/assets/library/items/demon-studded-leather-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199251,7 +199251,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dimensional-shackles.png",
+        "file": "/assets/library/items/dimensional-shackles.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199289,7 +199289,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-orb.png",
+        "file": "/assets/library/items/dragon-orb.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199349,7 +199349,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-scale-mail.png",
+        "file": "/assets/library/items/dragon-scale-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199387,7 +199387,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-slayer.png",
+        "file": "/assets/library/items/dragon-slayer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199447,7 +199447,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dust-of-sneezing-and-choking.png",
+        "file": "/assets/library/items/dust-of-sneezing-and-choking.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199485,7 +199485,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dwarven-half-plate.png",
+        "file": "/assets/library/items/dwarven-half-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199545,7 +199545,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dwarven-plate.png",
+        "file": "/assets/library/items/dwarven-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199605,7 +199605,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dwarven-thrower.png",
+        "file": "/assets/library/items/dwarven-thrower.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199665,7 +199665,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/efreeti-bottle.png",
+        "file": "/assets/library/items/efreeti-bottle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199725,7 +199725,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-gem.png",
+        "file": "/assets/library/items/elemental-gem.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199763,7 +199763,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elven-chain-mail.png",
+        "file": "/assets/library/items/elven-chain-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199801,7 +199801,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elven-chain-shirt.png",
+        "file": "/assets/library/items/elven-chain-shirt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199861,7 +199861,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eyes-of-charming.png",
+        "file": "/assets/library/items/eyes-of-charming.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199899,7 +199899,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token-anchor.png",
+        "file": "/assets/library/items/feather-token-anchor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199937,7 +199937,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token-bird.png",
+        "file": "/assets/library/items/feather-token-bird.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -199975,7 +199975,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token-fan.png",
+        "file": "/assets/library/items/feather-token-fan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200013,7 +200013,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token-swan-boat.png",
+        "file": "/assets/library/items/feather-token-swan-boat.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200051,7 +200051,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token-tree.png",
+        "file": "/assets/library/items/feather-token-tree.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200089,7 +200089,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token-whip.png",
+        "file": "/assets/library/items/feather-token-whip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200149,7 +200149,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-bronze-griffon.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-bronze-griffon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200209,7 +200209,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-ebony-fly.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-ebony-fly.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200269,7 +200269,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-golden-lions.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-golden-lions.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200329,7 +200329,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-ivory-goats.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-ivory-goats.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200389,7 +200389,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-marble-elephant.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-marble-elephant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200427,7 +200427,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-obsidian-stead.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-obsidian-stead.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200487,7 +200487,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-onyx-dog.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-onyx-dog.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200547,7 +200547,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-serpentine-owl.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-serpentine-owl.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200607,7 +200607,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-silver-raven.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-silver-raven.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200645,7 +200645,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-battleaxe.png",
+        "file": "/assets/library/items/flame-tongue-battleaxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200683,7 +200683,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-club.png",
+        "file": "/assets/library/items/flame-tongue-club.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200721,7 +200721,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-dagger.png",
+        "file": "/assets/library/items/flame-tongue-dagger.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200759,7 +200759,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-dart.png",
+        "file": "/assets/library/items/flame-tongue-dart.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200797,7 +200797,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-flail.png",
+        "file": "/assets/library/items/flame-tongue-flail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200835,7 +200835,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-glaive.png",
+        "file": "/assets/library/items/flame-tongue-glaive.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200873,7 +200873,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-greataxe.png",
+        "file": "/assets/library/items/flame-tongue-greataxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200911,7 +200911,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-greatclub.png",
+        "file": "/assets/library/items/flame-tongue-greatclub.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -200971,7 +200971,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-greatsword.png",
+        "file": "/assets/library/items/flame-tongue-greatsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201009,7 +201009,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-halberd.png",
+        "file": "/assets/library/items/flame-tongue-halberd.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201047,7 +201047,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-handaxe.png",
+        "file": "/assets/library/items/flame-tongue-handaxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201085,7 +201085,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-javelin.png",
+        "file": "/assets/library/items/flame-tongue-javelin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201123,7 +201123,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-lance.png",
+        "file": "/assets/library/items/flame-tongue-lance.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201161,7 +201161,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-light-hammer.png",
+        "file": "/assets/library/items/flame-tongue-light-hammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201221,7 +201221,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-longsword.png",
+        "file": "/assets/library/items/flame-tongue-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201259,7 +201259,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-mace.png",
+        "file": "/assets/library/items/flame-tongue-mace.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201297,7 +201297,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-maul.png",
+        "file": "/assets/library/items/flame-tongue-maul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201373,7 +201373,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-pike.png",
+        "file": "/assets/library/items/flame-tongue-pike.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201411,7 +201411,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-quarterstaff.png",
+        "file": "/assets/library/items/flame-tongue-quarterstaff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201471,7 +201471,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-rapier.png",
+        "file": "/assets/library/items/flame-tongue-rapier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201509,7 +201509,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-scimitar.png",
+        "file": "/assets/library/items/flame-tongue-scimitar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201569,7 +201569,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-shortsword.png",
+        "file": "/assets/library/items/flame-tongue-shortsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201607,7 +201607,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-sickle.png",
+        "file": "/assets/library/items/flame-tongue-sickle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201645,7 +201645,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-spear.png",
+        "file": "/assets/library/items/flame-tongue-spear.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201683,7 +201683,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-trident.png",
+        "file": "/assets/library/items/flame-tongue-trident.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201721,7 +201721,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-war-pick.png",
+        "file": "/assets/library/items/flame-tongue-war-pick.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201759,7 +201759,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-warhammer.png",
+        "file": "/assets/library/items/flame-tongue-warhammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201797,7 +201797,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-whip.png",
+        "file": "/assets/library/items/flame-tongue-whip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201835,7 +201835,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frost-brand.png",
+        "file": "/assets/library/items/frost-brand.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201895,7 +201895,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gauntlets-of-ogre-power.png",
+        "file": "/assets/library/items/gauntlets-of-ogre-power.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -201955,7 +201955,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gem-of-brightness.png",
+        "file": "/assets/library/items/gem-of-brightness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202015,7 +202015,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gem-of-seeing.png",
+        "file": "/assets/library/items/gem-of-seeing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202075,7 +202075,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-battleaxe.png",
+        "file": "/assets/library/items/giant-slayer-battleaxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202113,7 +202113,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-blowgun.png",
+        "file": "/assets/library/items/giant-slayer-blowgun.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202151,7 +202151,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-club.png",
+        "file": "/assets/library/items/giant-slayer-club.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202189,7 +202189,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-dagger.png",
+        "file": "/assets/library/items/giant-slayer-dagger.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202227,7 +202227,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-dart.png",
+        "file": "/assets/library/items/giant-slayer-dart.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202265,7 +202265,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-flail.png",
+        "file": "/assets/library/items/giant-slayer-flail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202303,7 +202303,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-glaive.png",
+        "file": "/assets/library/items/giant-slayer-glaive.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202363,7 +202363,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-greataxe.png",
+        "file": "/assets/library/items/giant-slayer-greataxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202401,7 +202401,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-greatclub.png",
+        "file": "/assets/library/items/giant-slayer-greatclub.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202461,7 +202461,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-greatsword.png",
+        "file": "/assets/library/items/giant-slayer-greatsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202499,7 +202499,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-halberd.png",
+        "file": "/assets/library/items/giant-slayer-halberd.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202537,7 +202537,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-hand-crossbow.png",
+        "file": "/assets/library/items/giant-slayer-hand-crossbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202597,7 +202597,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-handaxe.png",
+        "file": "/assets/library/items/giant-slayer-handaxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202635,7 +202635,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-heavy-crossbow.png",
+        "file": "/assets/library/items/giant-slayer-heavy-crossbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202673,7 +202673,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-javelin.png",
+        "file": "/assets/library/items/giant-slayer-javelin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202711,7 +202711,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-lance.png",
+        "file": "/assets/library/items/giant-slayer-lance.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202749,7 +202749,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-light-crossbow.png",
+        "file": "/assets/library/items/giant-slayer-light-crossbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202787,7 +202787,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-light-hammer.png",
+        "file": "/assets/library/items/giant-slayer-light-hammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202825,7 +202825,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-longbow.png",
+        "file": "/assets/library/items/giant-slayer-longbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202885,7 +202885,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-longsword.png",
+        "file": "/assets/library/items/giant-slayer-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202923,7 +202923,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-mace.png",
+        "file": "/assets/library/items/giant-slayer-mace.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202961,7 +202961,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-maul.png",
+        "file": "/assets/library/items/giant-slayer-maul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -202999,7 +202999,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-morningstar.png",
+        "file": "/assets/library/items/giant-slayer-morningstar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203037,7 +203037,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-musket.png",
+        "file": "/assets/library/items/giant-slayer-musket.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203075,7 +203075,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-pike.png",
+        "file": "/assets/library/items/giant-slayer-pike.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203113,7 +203113,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-pistol.png",
+        "file": "/assets/library/items/giant-slayer-pistol.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203151,7 +203151,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-quarterstaff.png",
+        "file": "/assets/library/items/giant-slayer-quarterstaff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203211,7 +203211,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-rapier.png",
+        "file": "/assets/library/items/giant-slayer-rapier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203249,7 +203249,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-scimitar.png",
+        "file": "/assets/library/items/giant-slayer-scimitar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203287,7 +203287,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-shortbow.png",
+        "file": "/assets/library/items/giant-slayer-shortbow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203347,7 +203347,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-shortsword.png",
+        "file": "/assets/library/items/giant-slayer-shortsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203385,7 +203385,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-sickle.png",
+        "file": "/assets/library/items/giant-slayer-sickle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203423,7 +203423,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-sling.png",
+        "file": "/assets/library/items/giant-slayer-sling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203461,7 +203461,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-spear.png",
+        "file": "/assets/library/items/giant-slayer-spear.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203499,7 +203499,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-trident.png",
+        "file": "/assets/library/items/giant-slayer-trident.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203537,7 +203537,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-war-pick.png",
+        "file": "/assets/library/items/giant-slayer-war-pick.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203575,7 +203575,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-warhammer.png",
+        "file": "/assets/library/items/giant-slayer-warhammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203613,7 +203613,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giant-slayer-whip.png",
+        "file": "/assets/library/items/giant-slayer-whip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203651,7 +203651,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glaive-of-life-stealing.png",
+        "file": "/assets/library/items/glaive-of-life-stealing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203689,7 +203689,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-of-life-stealing.png",
+        "file": "/assets/library/items/greatsword-of-life-stealing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203879,7 +203879,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glaive-of-sharpness.png",
+        "file": "/assets/library/items/glaive-of-sharpness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -203917,7 +203917,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-of-sharpness.png",
+        "file": "/assets/library/items/greatsword-of-sharpness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204031,7 +204031,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glaive-of-wounding.png",
+        "file": "/assets/library/items/glaive-of-wounding.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204069,7 +204069,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-of-wounding.png",
+        "file": "/assets/library/items/greatsword-of-wounding.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204281,7 +204281,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glamoured-studded-leather.png",
+        "file": "/assets/library/items/glamoured-studded-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204341,7 +204341,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloves-of-missile-snaring.png",
+        "file": "/assets/library/items/gloves-of-missile-snaring.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204401,7 +204401,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloves-of-swimming-and-climbing.png",
+        "file": "/assets/library/items/gloves-of-swimming-and-climbing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204439,7 +204439,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-armor-of-etherealness.png",
+        "file": "/assets/library/items/half-plate-armor-of-etherealness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204559,7 +204559,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hammer-of-thunderbolts.png",
+        "file": "/assets/library/items/hammer-of-thunderbolts.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204619,7 +204619,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/handy-haversack.png",
+        "file": "/assets/library/items/handy-haversack.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -204679,7 +204679,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/headband-of-intellect.png",
+        "file": "/assets/library/items/headband-of-intellect.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -218789,7 +218789,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demon-armor.png",
+        "file": "/assets/library/items/demon-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -218827,7 +218827,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-slayer-greatsword.png",
+        "file": "/assets/library/items/dragon-slayer-greatsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -218865,7 +218865,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-slayer-longsword.png",
+        "file": "/assets/library/items/dragon-slayer-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -218903,7 +218903,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-slayer-rapier.png",
+        "file": "/assets/library/items/dragon-slayer-rapier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -218941,7 +218941,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-slayer-shortsword.png",
+        "file": "/assets/library/items/dragon-slayer-shortsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -218979,7 +218979,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elven-chain.png",
+        "file": "/assets/library/items/elven-chain.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -219061,7 +219061,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-token.png",
+        "file": "/assets/library/items/feather-token.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -219099,7 +219099,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-obsidian-steed.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-obsidian-steed.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -219137,7 +219137,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frost-brand-greatsword.png",
+        "file": "/assets/library/items/frost-brand-greatsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -219175,7 +219175,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frost-brand-longsword.png",
+        "file": "/assets/library/items/frost-brand-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -219213,7 +219213,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frost-brand-rapier.png",
+        "file": "/assets/library/items/frost-brand-rapier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -219251,7 +219251,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frost-brand-shortsword.png",
+        "file": "/assets/library/items/frost-brand-shortsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -230309,7 +230309,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-of-warding-1.png",
+        "file": "/assets/library/items/half-plate-of-warding-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -230347,7 +230347,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-of-warding-2.png",
+        "file": "/assets/library/items/half-plate-of-warding-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -230385,7 +230385,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/half-plate-of-warding-3.png",
+        "file": "/assets/library/items/half-plate-of-warding-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -235135,7 +235135,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defender-shabti.png",
+        "file": "/assets/library/items/defender-shabti.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -235173,7 +235173,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/digger-shabti.png",
+        "file": "/assets/library/items/digger-shabti.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -235211,7 +235211,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/farmer-shabti.png",
+        "file": "/assets/library/items/farmer-shabti.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236123,7 +236123,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/deserters-boots.png",
+        "file": "/assets/library/items/deserters-boots.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236161,7 +236161,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devil-shark-mask.png",
+        "file": "/assets/library/items/devil-shark-mask.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236199,7 +236199,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devilish-doubloon.png",
+        "file": "/assets/library/items/devilish-doubloon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236237,7 +236237,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devils-barb.png",
+        "file": "/assets/library/items/devils-barb.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236275,7 +236275,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dimensional-net.png",
+        "file": "/assets/library/items/dimensional-net.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236313,7 +236313,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dirgeblade.png",
+        "file": "/assets/library/items/dirgeblade.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236351,7 +236351,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dirk-of-daring.png",
+        "file": "/assets/library/items/dirk-of-daring.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236389,7 +236389,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/distracting-doubloon.png",
+        "file": "/assets/library/items/distracting-doubloon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236427,7 +236427,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/djinn-vessel.png",
+        "file": "/assets/library/items/djinn-vessel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236465,7 +236465,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/doppelganger-ointment.png",
+        "file": "/assets/library/items/doppelganger-ointment.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236503,7 +236503,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragonstooth-blade.png",
+        "file": "/assets/library/items/dragonstooth-blade.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236541,7 +236541,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/draught-of-ambrosia.png",
+        "file": "/assets/library/items/draught-of-ambrosia.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236579,7 +236579,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/draught-of-the-black-owl.png",
+        "file": "/assets/library/items/draught-of-the-black-owl.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236617,7 +236617,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dread-scarab.png",
+        "file": "/assets/library/items/dread-scarab.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236655,7 +236655,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dust-of-desiccation.png",
+        "file": "/assets/library/items/dust-of-desiccation.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236693,7 +236693,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dust-of-muffling.png",
+        "file": "/assets/library/items/dust-of-muffling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236731,7 +236731,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dust-of-the-dead.png",
+        "file": "/assets/library/items/dust-of-the-dead.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236769,7 +236769,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eagle-cape.png",
+        "file": "/assets/library/items/eagle-cape.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236807,7 +236807,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/earrings-of-the-agent.png",
+        "file": "/assets/library/items/earrings-of-the-agent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236845,7 +236845,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/earrings-of-the-eclipse.png",
+        "file": "/assets/library/items/earrings-of-the-eclipse.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236883,7 +236883,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/earrings-of-the-storm-oyster.png",
+        "file": "/assets/library/items/earrings-of-the-storm-oyster.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236921,7 +236921,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ebon-shards.png",
+        "file": "/assets/library/items/ebon-shards.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236959,7 +236959,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/efficacious-eyewash.png",
+        "file": "/assets/library/items/efficacious-eyewash.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -236997,7 +236997,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eldritch-rod.png",
+        "file": "/assets/library/items/eldritch-rod.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237035,7 +237035,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-wraps.png",
+        "file": "/assets/library/items/elemental-wraps.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237073,7 +237073,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-corruption.png",
+        "file": "/assets/library/items/elixir-of-corruption.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237111,7 +237111,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-deep-slumber.png",
+        "file": "/assets/library/items/elixir-of-deep-slumber.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237149,7 +237149,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-focus.png",
+        "file": "/assets/library/items/elixir-of-focus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237187,7 +237187,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-mimicry.png",
+        "file": "/assets/library/items/elixir-of-mimicry.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237225,7 +237225,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-oracular-delirium.png",
+        "file": "/assets/library/items/elixir-of-oracular-delirium.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237263,7 +237263,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-spike-skin.png",
+        "file": "/assets/library/items/elixir-of-spike-skin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237301,7 +237301,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-the-clear-mind.png",
+        "file": "/assets/library/items/elixir-of-the-clear-mind.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237339,7 +237339,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-the-deep.png",
+        "file": "/assets/library/items/elixir-of-the-deep.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237377,7 +237377,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elixir-of-wakefulness.png",
+        "file": "/assets/library/items/elixir-of-wakefulness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237415,7 +237415,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elk-horn-rod.png",
+        "file": "/assets/library/items/elk-horn-rod.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237453,7 +237453,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-breastplate.png",
+        "file": "/assets/library/items/encouraging-breastplate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237491,7 +237491,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-chain-mail.png",
+        "file": "/assets/library/items/encouraging-chain-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237529,7 +237529,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-chain-shirt.png",
+        "file": "/assets/library/items/encouraging-chain-shirt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237567,7 +237567,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-half-plate.png",
+        "file": "/assets/library/items/encouraging-half-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237605,7 +237605,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-hide-armor.png",
+        "file": "/assets/library/items/encouraging-hide-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237643,7 +237643,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-leather-armor.png",
+        "file": "/assets/library/items/encouraging-leather-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237681,7 +237681,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-padded-armor.png",
+        "file": "/assets/library/items/encouraging-padded-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237719,7 +237719,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-plate.png",
+        "file": "/assets/library/items/encouraging-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237757,7 +237757,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-ring-mail.png",
+        "file": "/assets/library/items/encouraging-ring-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237795,7 +237795,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-scale-mail.png",
+        "file": "/assets/library/items/encouraging-scale-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237833,7 +237833,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-splint.png",
+        "file": "/assets/library/items/encouraging-splint.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237871,7 +237871,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/encouraging-studded-leather.png",
+        "file": "/assets/library/items/encouraging-studded-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237909,7 +237909,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enraging-ammunition.png",
+        "file": "/assets/library/items/enraging-ammunition.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237947,7 +237947,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ensnaring-ammunition.png",
+        "file": "/assets/library/items/ensnaring-ammunition.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -237985,7 +237985,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/entrenching-mattock.png",
+        "file": "/assets/library/items/entrenching-mattock.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238023,7 +238023,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/everflowing-bowl.png",
+        "file": "/assets/library/items/everflowing-bowl.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238061,7 +238061,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/explosive-orb-of-obfuscation.png",
+        "file": "/assets/library/items/explosive-orb-of-obfuscation.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238137,7 +238137,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/exsanguinating-blade.png",
+        "file": "/assets/library/items/exsanguinating-blade.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238175,7 +238175,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/extract-of-dual-mindedness.png",
+        "file": "/assets/library/items/extract-of-dual-mindedness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238213,7 +238213,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eye-of-horus.png",
+        "file": "/assets/library/items/eye-of-horus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238251,7 +238251,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eye-of-the-golden-god.png",
+        "file": "/assets/library/items/eye-of-the-golden-god.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238289,7 +238289,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eyes-of-the-outer-dark.png",
+        "file": "/assets/library/items/eyes-of-the-outer-dark.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238327,7 +238327,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eyes-of-the-portal-masters.png",
+        "file": "/assets/library/items/eyes-of-the-portal-masters.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238365,7 +238365,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fanged-mask.png",
+        "file": "/assets/library/items/fanged-mask.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238403,7 +238403,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/farhealing-bandages.png",
+        "file": "/assets/library/items/farhealing-bandages.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238441,7 +238441,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fear-eaters-mask.png",
+        "file": "/assets/library/items/fear-eaters-mask.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238479,7 +238479,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fellforged-armor.png",
+        "file": "/assets/library/items/fellforged-armor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238517,7 +238517,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ferrymans-coins.png",
+        "file": "/assets/library/items/ferrymans-coins.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238555,7 +238555,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feysworn-contract.png",
+        "file": "/assets/library/items/feysworn-contract.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238593,7 +238593,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fiendish-charter.png",
+        "file": "/assets/library/items/fiendish-charter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238631,7 +238631,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurehead-of-prowess.png",
+        "file": "/assets/library/items/figurehead-of-prowess.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238669,7 +238669,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-amber-bee.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-amber-bee.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238707,7 +238707,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-basalt-cockatrice.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-basalt-cockatrice.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238745,7 +238745,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-coral-shark.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-coral-shark.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238783,7 +238783,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-hematite-aurochs.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-hematite-aurochs.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238821,7 +238821,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-lapis-camel.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-lapis-camel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238859,7 +238859,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-marble-mistwolf.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-marble-mistwolf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238897,7 +238897,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-tin-dog.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-tin-dog.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238935,7 +238935,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-violet-octopoid.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-violet-octopoid.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -238973,7 +238973,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/firebird-feather.png",
+        "file": "/assets/library/items/firebird-feather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239011,7 +239011,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flag-of-the-cursed-fleet.png",
+        "file": "/assets/library/items/flag-of-the-cursed-fleet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239049,7 +239049,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flash-bullet.png",
+        "file": "/assets/library/items/flash-bullet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239087,7 +239087,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flask-of-epiphanies.png",
+        "file": "/assets/library/items/flask-of-epiphanies.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239125,7 +239125,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fleshspurned-mask.png",
+        "file": "/assets/library/items/fleshspurned-mask.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239163,7 +239163,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flood-charm.png",
+        "file": "/assets/library/items/flood-charm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239201,7 +239201,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flute-of-saurian-summoning.png",
+        "file": "/assets/library/items/flute-of-saurian-summoning.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239239,7 +239239,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fly-whisk-of-authority.png",
+        "file": "/assets/library/items/fly-whisk-of-authority.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239277,7 +239277,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fog-stone.png",
+        "file": "/assets/library/items/fog-stone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239315,7 +239315,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/forgefire-maul.png",
+        "file": "/assets/library/items/forgefire-maul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239353,7 +239353,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/forgefire-warhammer.png",
+        "file": "/assets/library/items/forgefire-warhammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239391,7 +239391,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fountmail.png",
+        "file": "/assets/library/items/fountmail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239429,7 +239429,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/freerunner-rod.png",
+        "file": "/assets/library/items/freerunner-rod.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239467,7 +239467,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frost-pellet.png",
+        "file": "/assets/library/items/frost-pellet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239505,7 +239505,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frostfire-lantern.png",
+        "file": "/assets/library/items/frostfire-lantern.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239543,7 +239543,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frungilator.png",
+        "file": "/assets/library/items/frungilator.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239581,7 +239581,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fulminar-bracers.png",
+        "file": "/assets/library/items/fulminar-bracers.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239619,7 +239619,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gale-javelin.png",
+        "file": "/assets/library/items/gale-javelin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239657,7 +239657,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/garments-of-winters-knight.png",
+        "file": "/assets/library/items/garments-of-winters-knight.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239695,7 +239695,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gauntlet-of-the-iron-sphere.png",
+        "file": "/assets/library/items/gauntlet-of-the-iron-sphere.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239733,7 +239733,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gazebo-of-shade-and-shelter.png",
+        "file": "/assets/library/items/gazebo-of-shade-and-shelter.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239771,7 +239771,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-breastplate.png",
+        "file": "/assets/library/items/ghost-barding-breastplate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239809,7 +239809,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-chain-mail.png",
+        "file": "/assets/library/items/ghost-barding-chain-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239847,7 +239847,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-chain-shirt.png",
+        "file": "/assets/library/items/ghost-barding-chain-shirt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239885,7 +239885,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-half-plate.png",
+        "file": "/assets/library/items/ghost-barding-half-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239923,7 +239923,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-hide.png",
+        "file": "/assets/library/items/ghost-barding-hide.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239961,7 +239961,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-leather.png",
+        "file": "/assets/library/items/ghost-barding-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -239999,7 +239999,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-padded.png",
+        "file": "/assets/library/items/ghost-barding-padded.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240037,7 +240037,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-plate.png",
+        "file": "/assets/library/items/ghost-barding-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240075,7 +240075,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-ring-mail.png",
+        "file": "/assets/library/items/ghost-barding-ring-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240113,7 +240113,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-scale-mail.png",
+        "file": "/assets/library/items/ghost-barding-scale-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240151,7 +240151,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-splint.png",
+        "file": "/assets/library/items/ghost-barding-splint.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240189,7 +240189,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-barding-studded-leather.png",
+        "file": "/assets/library/items/ghost-barding-studded-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240227,7 +240227,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-dragon-horn.png",
+        "file": "/assets/library/items/ghost-dragon-horn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240265,7 +240265,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-thread.png",
+        "file": "/assets/library/items/ghost-thread.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240303,7 +240303,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghoul-light.png",
+        "file": "/assets/library/items/ghoul-light.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240341,7 +240341,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghoulbane-oil.png",
+        "file": "/assets/library/items/ghoulbane-oil.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240379,7 +240379,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghoulbane-rod.png",
+        "file": "/assets/library/items/ghoulbane-rod.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240417,7 +240417,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/giggling-orb.png",
+        "file": "/assets/library/items/giggling-orb.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240455,7 +240455,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/girdle-of-traveling-alchemy.png",
+        "file": "/assets/library/items/girdle-of-traveling-alchemy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240493,7 +240493,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glamour-rings.png",
+        "file": "/assets/library/items/glamour-rings.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240531,7 +240531,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glass-wand-of-leng.png",
+        "file": "/assets/library/items/glass-wand-of-leng.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240569,7 +240569,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-battleaxe.png",
+        "file": "/assets/library/items/glazed-battleaxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240607,7 +240607,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-greataxe.png",
+        "file": "/assets/library/items/glazed-greataxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240645,7 +240645,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-greatsword.png",
+        "file": "/assets/library/items/glazed-greatsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240683,7 +240683,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-handaxe.png",
+        "file": "/assets/library/items/glazed-handaxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240721,7 +240721,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-longsword.png",
+        "file": "/assets/library/items/glazed-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240759,7 +240759,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-rapier.png",
+        "file": "/assets/library/items/glazed-rapier.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240797,7 +240797,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-scimitar.png",
+        "file": "/assets/library/items/glazed-scimitar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240835,7 +240835,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glazed-shortsword.png",
+        "file": "/assets/library/items/glazed-shortsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240873,7 +240873,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gliding-cloak.png",
+        "file": "/assets/library/items/gliding-cloak.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240911,7 +240911,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloomflower-corsage.png",
+        "file": "/assets/library/items/gloomflower-corsage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240949,7 +240949,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloves-of-the-magister.png",
+        "file": "/assets/library/items/gloves-of-the-magister.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -240987,7 +240987,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloves-of-the-walking-shade.png",
+        "file": "/assets/library/items/gloves-of-the-walking-shade.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241025,7 +241025,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gnawing-spear.png",
+        "file": "/assets/library/items/gnawing-spear.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241063,7 +241063,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/goblin-shield.png",
+        "file": "/assets/library/items/goblin-shield.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241101,7 +241101,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/goggles-of-firesight.png",
+        "file": "/assets/library/items/goggles-of-firesight.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241139,7 +241139,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/goggles-of-shade.png",
+        "file": "/assets/library/items/goggles-of-shade.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241177,7 +241177,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/golden-bolt.png",
+        "file": "/assets/library/items/golden-bolt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241215,7 +241215,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gorgon-scale.png",
+        "file": "/assets/library/items/gorgon-scale.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241253,7 +241253,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/granny-wax.png",
+        "file": "/assets/library/items/granny-wax.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241291,7 +241291,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grasping-cap.png",
+        "file": "/assets/library/items/grasping-cap.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241329,7 +241329,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grasping-cloak.png",
+        "file": "/assets/library/items/grasping-cloak.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241367,7 +241367,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grasping-shield.png",
+        "file": "/assets/library/items/grasping-shield.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241405,7 +241405,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-reagent.png",
+        "file": "/assets/library/items/grave-reagent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241443,7 +241443,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-breastplate.png",
+        "file": "/assets/library/items/grave-ward-breastplate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241481,7 +241481,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-chain-mail.png",
+        "file": "/assets/library/items/grave-ward-chain-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241519,7 +241519,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-chain-shirt.png",
+        "file": "/assets/library/items/grave-ward-chain-shirt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241557,7 +241557,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-half-plate.png",
+        "file": "/assets/library/items/grave-ward-half-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241595,7 +241595,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-hide.png",
+        "file": "/assets/library/items/grave-ward-hide.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241633,7 +241633,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-leather.png",
+        "file": "/assets/library/items/grave-ward-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241671,7 +241671,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-padded.png",
+        "file": "/assets/library/items/grave-ward-padded.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241709,7 +241709,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-plate.png",
+        "file": "/assets/library/items/grave-ward-plate.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241747,7 +241747,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-ring-mail.png",
+        "file": "/assets/library/items/grave-ward-ring-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241785,7 +241785,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-scale-mail.png",
+        "file": "/assets/library/items/grave-ward-scale-mail.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241823,7 +241823,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-splint.png",
+        "file": "/assets/library/items/grave-ward-splint.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241861,7 +241861,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-ward-studded-leather.png",
+        "file": "/assets/library/items/grave-ward-studded-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241899,7 +241899,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greater-potion-of-troll-blood.png",
+        "file": "/assets/library/items/greater-potion-of-troll-blood.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -241937,7 +241937,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greater-scroll-of-conjuring.png",
+        "file": "/assets/library/items/greater-scroll-of-conjuring.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242051,7 +242051,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-of-fallen-saints.png",
+        "file": "/assets/library/items/greatsword-of-fallen-saints.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242241,7 +242241,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greatsword-of-volsung.png",
+        "file": "/assets/library/items/greatsword-of-volsung.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242317,7 +242317,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/green-mantle.png",
+        "file": "/assets/library/items/green-mantle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242355,7 +242355,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gremlins-paw.png",
+        "file": "/assets/library/items/gremlins-paw.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242393,7 +242393,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grifters-deck.png",
+        "file": "/assets/library/items/grifters-deck.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242431,7 +242431,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grim-escutcheon.png",
+        "file": "/assets/library/items/grim-escutcheon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242469,7 +242469,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gritless-grease.png",
+        "file": "/assets/library/items/gritless-grease.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242507,7 +242507,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hair-pick-of-protection.png",
+        "file": "/assets/library/items/hair-pick-of-protection.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242545,7 +242545,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hallowed-effigy.png",
+        "file": "/assets/library/items/hallowed-effigy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242583,7 +242583,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hallucinatory-dust.png",
+        "file": "/assets/library/items/hallucinatory-dust.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242621,7 +242621,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hammer-of-decrees.png",
+        "file": "/assets/library/items/hammer-of-decrees.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242659,7 +242659,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hammer-of-throwing.png",
+        "file": "/assets/library/items/hammer-of-throwing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242697,7 +242697,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/handy-scroll-quiver.png",
+        "file": "/assets/library/items/handy-scroll-quiver.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242735,7 +242735,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hangmans-noose.png",
+        "file": "/assets/library/items/hangmans-noose.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242773,7 +242773,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hardening-polish.png",
+        "file": "/assets/library/items/hardening-polish.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242811,7 +242811,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/harmonizing-instrument.png",
+        "file": "/assets/library/items/harmonizing-instrument.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242849,7 +242849,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hat-of-mental-acuity.png",
+        "file": "/assets/library/items/hat-of-mental-acuity.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242887,7 +242887,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hazelwood-wand.png",
+        "file": "/assets/library/items/hazelwood-wand.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242925,7 +242925,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/headdress-of-majesty.png",
+        "file": "/assets/library/items/headdress-of-majesty.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -242963,7 +242963,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/headrest-of-the-cattle-queens.png",
+        "file": "/assets/library/items/headrest-of-the-cattle-queens.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270487,7 +270487,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/demonomicon-of-iggwilv.png",
+        "file": "/assets/library/items/demonomicon-of-iggwilv.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270525,7 +270525,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devotees-censer.png",
+        "file": "/assets/library/items/devotees-censer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270563,7 +270563,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/duplicitous-manuscript.png",
+        "file": "/assets/library/items/duplicitous-manuscript.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270601,7 +270601,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-essence-shard.png",
+        "file": "/assets/library/items/elemental-essence-shard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270639,7 +270639,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-essence-shard-air.png",
+        "file": "/assets/library/items/elemental-essence-shard-air.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270677,7 +270677,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-essence-shard-earth.png",
+        "file": "/assets/library/items/elemental-essence-shard-earth.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270715,7 +270715,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-essence-shard-fire.png",
+        "file": "/assets/library/items/elemental-essence-shard-fire.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270753,7 +270753,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elemental-essence-shard-water.png",
+        "file": "/assets/library/items/elemental-essence-shard-water.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270791,7 +270791,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/far-realm-shard.png",
+        "file": "/assets/library/items/far-realm-shard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270829,7 +270829,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feywild-shard.png",
+        "file": "/assets/library/items/feywild-shard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270867,7 +270867,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fire-absorbing-tattoo.png",
+        "file": "/assets/library/items/fire-absorbing-tattoo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270905,7 +270905,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/force-absorbing-tattoo.png",
+        "file": "/assets/library/items/force-absorbing-tattoo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270943,7 +270943,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fulminating-treatise.png",
+        "file": "/assets/library/items/fulminating-treatise.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -270981,7 +270981,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-step-tattoo.png",
+        "file": "/assets/library/items/ghost-step-tattoo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -271019,7 +271019,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/guardian-emblem.png",
+        "file": "/assets/library/items/guardian-emblem.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -272485,7 +272485,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flail-of-tiamat.png",
+        "file": "/assets/library/items/flail-of-tiamat.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -272523,7 +272523,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gold-canary-figurine-of-wondrous-power.png",
+        "file": "/assets/library/items/gold-canary-figurine-of-wondrous-power.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -273891,7 +273891,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/donjon-card.png",
+        "file": "/assets/library/items/donjon-card.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -273929,7 +273929,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/donjons-sundering-sphere.png",
+        "file": "/assets/library/items/donjons-sundering-sphere.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -273967,7 +273967,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/euryale-card.png",
+        "file": "/assets/library/items/euryale-card.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274005,7 +274005,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/euryales-aegis.png",
+        "file": "/assets/library/items/euryales-aegis.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274043,7 +274043,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fabulist-gem.png",
+        "file": "/assets/library/items/fabulist-gem.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274081,7 +274081,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fate-cutter-shears.png",
+        "file": "/assets/library/items/fate-cutter-shears.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274119,7 +274119,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fates-card.png",
+        "file": "/assets/library/items/fates-card.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274157,7 +274157,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flames-card.png",
+        "file": "/assets/library/items/flames-card.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274195,7 +274195,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fool-card.png",
+        "file": "/assets/library/items/fool-card.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274233,7 +274233,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gem-card.png",
+        "file": "/assets/library/items/gem-card.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274271,7 +274271,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grasping-whip.png",
+        "file": "/assets/library/items/grasping-whip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -274309,7 +274309,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hammer-of-runic-focus.png",
+        "file": "/assets/library/items/hammer-of-runic-focus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -276249,7 +276249,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/efreeti-chain.png",
+        "file": "/assets/library/items/efreeti-chain.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -276309,7 +276309,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eye-of-vecna.png",
+        "file": "/assets/library/items/eye-of-vecna.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -276347,7 +276347,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloves-of-thievery.png",
+        "file": "/assets/library/items/gloves-of-thievery.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -276407,7 +276407,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hand-of-vecna.png",
+        "file": "/assets/library/items/hand-of-vecna.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278535,7 +278535,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dread-helm.png",
+        "file": "/assets/library/items/dread-helm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278595,7 +278595,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ear-horn-of-hearing.png",
+        "file": "/assets/library/items/ear-horn-of-hearing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278633,7 +278633,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-cantrip.png",
+        "file": "/assets/library/items/enspelled-staff-cantrip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278671,7 +278671,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-1.png",
+        "file": "/assets/library/items/enspelled-staff-level-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278709,7 +278709,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-2.png",
+        "file": "/assets/library/items/enspelled-staff-level-2.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278747,7 +278747,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-3.png",
+        "file": "/assets/library/items/enspelled-staff-level-3.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278785,7 +278785,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-4.png",
+        "file": "/assets/library/items/enspelled-staff-level-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278823,7 +278823,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-5.png",
+        "file": "/assets/library/items/enspelled-staff-level-5.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278861,7 +278861,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-6.png",
+        "file": "/assets/library/items/enspelled-staff-level-6.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278899,7 +278899,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-7.png",
+        "file": "/assets/library/items/enspelled-staff-level-7.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278937,7 +278937,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/enspelled-staff-level-8.png",
+        "file": "/assets/library/items/enspelled-staff-level-8.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -278997,7 +278997,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ersatz-eye.png",
+        "file": "/assets/library/items/ersatz-eye.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -279057,7 +279057,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hag-eye.png",
+        "file": "/assets/library/items/hag-eye.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -279117,7 +279117,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hat-of-wizardry.png",
+        "file": "/assets/library/items/hat-of-wizardry.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -281741,7 +281741,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gauntlets-of-rage.png",
+        "file": "/assets/library/items/gauntlets-of-rage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -282463,7 +282463,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/delvers-claws.png",
+        "file": "/assets/library/items/delvers-claws.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -282501,7 +282501,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elven-thrower.png",
+        "file": "/assets/library/items/elven-thrower.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -282539,7 +282539,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/glowrune-pigment.png",
+        "file": "/assets/library/items/glowrune-pigment.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -282577,7 +282577,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/harp-of-gilded-plenty.png",
+        "file": "/assets/library/items/harp-of-gilded-plenty.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -283489,7 +283489,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dekella-bident-of-thassa.png",
+        "file": "/assets/library/items/dekella-bident-of-thassa.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -283527,7 +283527,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ephixis-bow-of-nylea.png",
+        "file": "/assets/library/items/ephixis-bow-of-nylea.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -283565,7 +283565,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flying-chariot.png",
+        "file": "/assets/library/items/flying-chariot.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -284021,7 +284021,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gloves-of-soul-catching.png",
+        "file": "/assets/library/items/gloves-of-soul-catching.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -284515,7 +284515,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eagle-whistle.png",
+        "file": "/assets/library/items/eagle-whistle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -284553,7 +284553,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flame-tongue-shortsword-of-greed.png",
+        "file": "/assets/library/items/flame-tongue-shortsword-of-greed.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -285465,7 +285465,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/draconic-longsword.png",
+        "file": "/assets/library/items/draconic-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -285503,7 +285503,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ghost-lantern.png",
+        "file": "/assets/library/items/ghost-lantern.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -285997,7 +285997,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dispelling-stone.png",
+        "file": "/assets/library/items/dispelling-stone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -286035,7 +286035,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/duskcrusher.png",
+        "file": "/assets/library/items/duskcrusher.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -286073,7 +286073,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grimoire-infinitus-dormant.png",
+        "file": "/assets/library/items/grimoire-infinitus-dormant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -286111,7 +286111,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grovelthrash-dormant.png",
+        "file": "/assets/library/items/grovelthrash-dormant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287137,7 +287137,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fork-of-eddy-summoning.png",
+        "file": "/assets/library/items/fork-of-eddy-summoning.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287175,7 +287175,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hat-of-vortexes.png",
+        "file": "/assets/library/items/hat-of-vortexes.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287669,7 +287669,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/diamond-staff.png",
+        "file": "/assets/library/items/diamond-staff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287707,7 +287707,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dictation-quill.png",
+        "file": "/assets/library/items/dictation-quill.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287745,7 +287745,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dissuader.png",
+        "file": "/assets/library/items/dissuader.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287783,7 +287783,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dream-weaver.png",
+        "file": "/assets/library/items/dream-weaver.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287821,7 +287821,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elocutionists-lexicon.png",
+        "file": "/assets/library/items/elocutionists-lexicon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287859,7 +287859,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ensorcelled-missive.png",
+        "file": "/assets/library/items/ensorcelled-missive.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287897,7 +287897,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/evergreen-fertilizer.png",
+        "file": "/assets/library/items/evergreen-fertilizer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -287935,7 +287935,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/grave-reaper.png",
+        "file": "/assets/library/items/grave-reaper.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289417,7 +289417,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/docent.png",
+        "file": "/assets/library/items/docent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289455,7 +289455,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dyrrns-tentacle-whip.png",
+        "file": "/assets/library/items/dyrrns-tentacle-whip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289493,7 +289493,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/earworm.png",
+        "file": "/assets/library/items/earworm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289531,7 +289531,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/finders-goggles.png",
+        "file": "/assets/library/items/finders-goggles.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289911,7 +289911,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/defias-leather.png",
+        "file": "/assets/library/items/defias-leather.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289949,7 +289949,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/doomhammer.png",
+        "file": "/assets/library/items/doomhammer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -289987,7 +289987,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/experimental-goblin-jetpack.png",
+        "file": "/assets/library/items/experimental-goblin-jetpack.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -290025,7 +290025,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/figurine-of-wondrous-power-jeweled-panther.png",
+        "file": "/assets/library/items/figurine-of-wondrous-power-jeweled-panther.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -290063,7 +290063,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flask-of-the-titans.png",
+        "file": "/assets/library/items/flask-of-the-titans.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -290101,7 +290101,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/frostmourne.png",
+        "file": "/assets/library/items/frostmourne.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -290139,7 +290139,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/goblin-jumper-cables.png",
+        "file": "/assets/library/items/goblin-jumper-cables.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291279,7 +291279,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fragment-of-frozen-bone.png",
+        "file": "/assets/library/items/fragment-of-frozen-bone.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291773,7 +291773,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dimir-guild-signet.png",
+        "file": "/assets/library/items/dimir-guild-signet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291811,7 +291811,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dimir-keyrune.png",
+        "file": "/assets/library/items/dimir-keyrune.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291849,7 +291849,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/golgari-guild-signet.png",
+        "file": "/assets/library/items/golgari-guild-signet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291887,7 +291887,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/golgari-keyrune.png",
+        "file": "/assets/library/items/golgari-keyrune.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291925,7 +291925,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gruul-guild-signet.png",
+        "file": "/assets/library/items/gruul-guild-signet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -291963,7 +291963,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gruul-keyrune.png",
+        "file": "/assets/library/items/gruul-keyrune.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293027,7 +293027,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragonstaff-of-ahghairon.png",
+        "file": "/assets/library/items/dragonstaff-of-ahghairon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293065,7 +293065,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/feather-of-diatryma-summoning.png",
+        "file": "/assets/library/items/feather-of-diatryma-summoning.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293445,7 +293445,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devastation-orb-of-air.png",
+        "file": "/assets/library/items/devastation-orb-of-air.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293483,7 +293483,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devastation-orb-of-earth.png",
+        "file": "/assets/library/items/devastation-orb-of-earth.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293521,7 +293521,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devastation-orb-of-fire.png",
+        "file": "/assets/library/items/devastation-orb-of-fire.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293559,7 +293559,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/devastation-orb-of-water.png",
+        "file": "/assets/library/items/devastation-orb-of-water.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293597,7 +293597,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-sensing-longsword.png",
+        "file": "/assets/library/items/dragon-sensing-longsword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -293635,7 +293635,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/drown.png",
+        "file": "/assets/library/items/drown.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -294281,7 +294281,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragon-thighbone-club.png",
+        "file": "/assets/library/items/dragon-thighbone-club.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -294319,7 +294319,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/faerie-dust.png",
+        "file": "/assets/library/items/faerie-dust.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -294357,7 +294357,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gavel-of-the-venn-rune.png",
+        "file": "/assets/library/items/gavel-of-the-venn-rune.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -294395,7 +294395,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gurts-greataxe.png",
+        "file": "/assets/library/items/gurts-greataxe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -294965,7 +294965,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fane-eater.png",
+        "file": "/assets/library/items/fane-eater.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -295003,7 +295003,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gauntlets-of-flaming-fury.png",
+        "file": "/assets/library/items/gauntlets-of-flaming-fury.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -295573,7 +295573,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dust-of-corrosion.png",
+        "file": "/assets/library/items/dust-of-corrosion.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -295611,7 +295611,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eldritch-staff.png",
+        "file": "/assets/library/items/eldritch-staff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -295649,7 +295649,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/green-chromatic-rose.png",
+        "file": "/assets/library/items/green-chromatic-rose.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -296371,7 +296371,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dodecahedron-of-doom.png",
+        "file": "/assets/library/items/dodecahedron-of-doom.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -296409,7 +296409,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/falkirs-helm-of-pigheadedness.png",
+        "file": "/assets/library/items/falkirs-helm-of-pigheadedness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -296979,7 +296979,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragongleam.png",
+        "file": "/assets/library/items/dragongleam.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -297017,7 +297017,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hazirawn.png",
+        "file": "/assets/library/items/hazirawn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -297549,7 +297549,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/green-copper-ewer.png",
+        "file": "/assets/library/items/green-copper-ewer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -297587,7 +297587,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gulthias-staff.png",
+        "file": "/assets/library/items/gulthias-staff.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -298635,7 +298635,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragonguard.png",
+        "file": "/assets/library/items/dragonguard.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -298673,7 +298673,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flayer-slayer.png",
+        "file": "/assets/library/items/flayer-slayer.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -299537,7 +299537,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/harper-pin.png",
+        "file": "/assets/library/items/harper-pin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -300183,7 +300183,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dimensional-loop.png",
+        "file": "/assets/library/items/dimensional-loop.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -300221,7 +300221,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/documancy-satchel.png",
+        "file": "/assets/library/items/documancy-satchel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -300259,7 +300259,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/elder-cartographers-glossography.png",
+        "file": "/assets/library/items/elder-cartographers-glossography.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -300297,7 +300297,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/failed-experiment-wand.png",
+        "file": "/assets/library/items/failed-experiment-wand.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -300335,7 +300335,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/far-gear.png",
+        "file": "/assets/library/items/far-gear.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -301665,7 +301665,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/eyes-of-deceit.png",
+        "file": "/assets/library/items/eyes-of-deceit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -302121,7 +302121,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/gravenhollow-compass-ring.png",
+        "file": "/assets/library/items/gravenhollow-compass-ring.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -302729,7 +302729,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/galders-bubble-pipe.png",
+        "file": "/assets/library/items/galders-bubble-pipe.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303109,7 +303109,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/draakhorn.png",
+        "file": "/assets/library/items/draakhorn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303147,7 +303147,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/dragontooth-dagger.png",
+        "file": "/assets/library/items/dragontooth-dagger.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303223,7 +303223,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/earring-of-message.png",
+        "file": "/assets/library/items/earring-of-message.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303679,7 +303679,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/ebonbane.png",
+        "file": "/assets/library/items/ebonbane.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303739,7 +303739,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/harkons-bite.png",
+        "file": "/assets/library/items/harkons-bite.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303777,7 +303777,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/fish-suit.png",
+        "file": "/assets/library/items/fish-suit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -303929,7 +303929,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/flying-citadel-helm.png",
+        "file": "/assets/library/items/flying-citadel-helm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -304043,7 +304043,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/greater-silver-sword.png",
+        "file": "/assets/library/items/greater-silver-sword.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -304271,7 +304271,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/items/hammock-of-worlds.png",
+        "file": "/assets/library/items/hammock-of-worlds.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
