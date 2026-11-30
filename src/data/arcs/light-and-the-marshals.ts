@@ -27,9 +27,7 @@ export default createArc({
     ],
     [
       refs.npcs.the_1st_marshal,
-      ' is a place of tension in the arc: the most powerful marshal, neutral, doubtful of Light’s plan but not against it. Her stance lives on her record; ',
-      refs.arcs.the_tyrant_of_tombe,
-      ' holds her story.',
+      ' is a place of tension in the arc: the most powerful marshal, neutral, doubtful of Light’s plan but not against it. Her stance lives on her record.',
     ],
   ],
   quests: [refs.quests.who_is_light],
