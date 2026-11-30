@@ -24690,50 +24690,6 @@
             "key": "the_lost_hope_dm_library"
           }
         }
-      },
-      {
-        "id": "printing-e569776de8bdaf7da28883c7",
-        "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 7",
-              "Hit dice · 2d6",
-              "Challenge · 0",
-              "Type · Beast",
-              "Speed · Swim 30 ft.",
-              "XP · 10",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 2",
-              "Wis · 13",
-              "Cha · 3"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Beast, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 11. No languages."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Drain Feeder. In moving water, the gutter ray follows the strongest runoff it can reach. Clearing a blocked outlet sends it toward the renewed current on its next turn."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Tail Sweep. +4 to hit, reach 5 ft. Hit: 4 (1d4 + 2) bludgeoning damage."]
-          }
-        ],
-        "edition": "Fifth edition compatible",
-        "status": "Stat block"
       }
     ],
     "art": [
@@ -24938,50 +24894,6 @@
             "key": "the_lost_hope_dm_library"
           }
         }
-      },
-      {
-        "id": "printing-aa546781360da02469cf0cc7",
-        "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 9",
-              "Hit dice · 2d6 + 2",
-              "Challenge · 0",
-              "Type · Beast",
-              "Speed · 15 ft., Climb 20 ft.",
-              "XP · 10",
-              "Str · 8",
-              "Dex · 10",
-              "Con · 12",
-              "Int · 2",
-              "Wis · 12",
-              "Cha · 4"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Beast, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 11. No languages."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Paint Grazer. During one quiet minute on a railing, the crawler can strip a handspan of its outermost paint layer. An exposed trail runs from the wider end of its rasp marks to the narrower end. Placing mineral paste along a route guides it there."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Shell Bump. +2 to hit, reach 5 ft. Hit: 2 (1d4) bludgeoning damage."]
-          }
-        ],
-        "edition": "Fifth edition compatible",
-        "status": "Stat block"
       }
     ],
     "art": [
@@ -38786,52 +38698,6 @@
             "key": "the_lost_hope_dm_library"
           }
         }
-      },
-      {
-        "id": "printing-f530cc984b0c46a96d5b96c5",
-        "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 13",
-              "Hit dice · 3d6 + 3",
-              "Challenge · 1/8",
-              "Type · Beast",
-              "Speed · 25 ft., Burrow 10 ft.",
-              "XP · 25",
-              "Str · 12",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 3",
-              "Wis · 14",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Beast, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 12. No languages."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Warning Knock. When someone steps directly over its nest, the sentinel knocks once from below. It gives a creature that moves off the boards before its next turn room to leave."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Board Heave (Recharge 5–6). A creature standing on loose boards within 5 feet of the sentinel makes a DC 11 Dexterity saving throw. On a failure it takes 3 (1d6) bludgeoning damage and falls prone. Bite. +3 to hit, reach 5 ft. Hit: 3 (1d4 + 1) piercing damage."
-            ]
-          }
-        ],
-        "edition": "Fifth edition compatible",
-        "status": "Stat block"
       }
     ],
     "art": [
@@ -42140,52 +42006,6 @@
             "key": "the_lost_hope_dm_library"
           }
         }
-      },
-      {
-        "id": "printing-5942fef5e5b9836b1690e66c",
-        "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 10",
-              "Hit dice · 3d6",
-              "Challenge · 1/8",
-              "Type · Beast",
-              "Speed · Swim 30 ft.",
-              "XP · 25",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 2",
-              "Wis · 12",
-              "Cha · 4"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Beast, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 11. No languages."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Vibration Sense. While touching water or metal, the eel knows which moving mechanism within 30 feet is nearest. It approaches that sound if it can reach it safely."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. +4 to hit, reach 5 ft. Hit: 4 (1d4 + 2) piercing damage. Wedge. While adjacent to a moving mechanism within its space, the eel wedges its head in it and stops it. Turning a loose gear within 10 feet draws the eel out at the start of its next turn. A creature can also extract it as an action with a successful DC 11 Strength (Athletics) check."
-            ]
-          }
-        ],
-        "edition": "Fifth edition compatible",
-        "status": "Stat block"
       }
     ],
     "art": [
@@ -43993,52 +43813,6 @@
             "key": "the_lost_hope_dm_library"
           }
         }
-      },
-      {
-        "id": "printing-0114011e670bc7c2a89481fb",
-        "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 14",
-              "Hit dice · 4d8 − 4",
-              "Challenge · 1/8",
-              "Type · Beast",
-              "Speed · 5 ft., Fly 25 ft.",
-              "XP · 25",
-              "Str · 4",
-              "Dex · 14",
-              "Con · 9",
-              "Int · 1",
-              "Wis · 10",
-              "Cha · 3"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Swarm of Tiny Beasts, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 10. No languages."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Door Nest. The colony starts calm when its nest is undisturbed. Warming the opposite side of its door or frame for one minute lets a creature lift the nest without scattering the moths."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Scatter (Recharge 5–6). The moths fly up to 15 feet as a group. Until the start of their next turn, nearby fluttering wings make the area within 5 feet of their new space lightly obscured. Buffeting Wings. +4 to hit, reach 5 ft. Hit: 4 (1d4 + 2) bludgeoning damage."
-            ]
-          }
-        ],
-        "edition": "Fifth edition compatible",
-        "status": "Stat block"
       }
     ],
     "art": [
@@ -45933,50 +45707,6 @@
             "key": "the_lost_hope_dm_library"
           }
         }
-      },
-      {
-        "id": "printing-6671619905b4399cf83f0c0f",
-        "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 5",
-              "Hit dice · 2d4",
-              "Challenge · 0",
-              "Type · Beast",
-              "Speed · 10 ft., Fly 45 ft.",
-              "XP · 10",
-              "Str · 3",
-              "Dex · 16",
-              "Con · 10",
-              "Int · 2",
-              "Wis · 14",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Tiny Beast, Unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 12. No languages."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Fiber Collector. The tern spends its first turn tugging a length of loose fiber it can see within 30 feet. Loose cord offered nearer than its current prize draws it away, and it drops anything it cannot carry alongside the cord."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Peck. +5 to hit, reach 5 ft. Hit: 4 piercing damage."]
-          }
-        ],
-        "edition": "Fifth edition compatible",
-        "status": "Stat block"
       }
     ],
     "art": [
@@ -132310,73 +132040,17 @@
     "printings": [
       {
         "id": "printing-f836d85cc359763f5decc9db",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bekra_gatepin"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn (Ravenite; Gold)"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Bekra can hear the ferry bell through the flood wall. She needs someone in the wheelhouse to tell her when to let go."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Floodgate keeper"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Hold the gate open until the last ferry crosses, even though the officials have ordered it closed."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -133784,73 +133458,17 @@
     "printings": [
       {
         "id": "printing-1a87c3b3b720d4f41581371e",
-        "label": "Ward tender",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Challenge · Provisional CR 1/2 (100 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 8",
-              "DEX · 12",
-              "CON · 10",
-              "INT · 14",
-              "WIS · 14",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bruni_telltale"
           },
-          {
-            "title": "Species",
-            "lines": ["Dwarf"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Bruni offers a drawing that reveals who has been removing approved reinforcement from shipments."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Bridge engineer and reluctant ally"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Close the bridge long enough to replace a failing support."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4", "Insight +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Can identify the visible maker's mark on a local ward without rolling."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Ward spark. Ranged spell attack +4, range 60 ft., one target. Hit 7 (2d6) radiant damage.",
-              "Hold the threshold (1/day). Choose a 5-foot square within 30 ft. Each creature there makes a DC 12 Dexterity save. On a failure, it takes 7 (2d6) force damage and its speed becomes 0 until the end of its next turn. On a success, it takes half damage only."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Protects a door or witness and leaves by a prepared route when challenged in the open."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -134138,75 +133756,17 @@
     "printings": [
       {
         "id": "printing-d1e8b639e6ff30cd70c5a543",
-        "label": "Ward tender",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Challenge · Provisional CR 1/2 (100 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 8",
-              "DEX · 12",
-              "CON · 10",
-              "INT · 14",
-              "WIS · 14",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "cora_spindle"
           },
-          {
-            "title": "Species",
-            "lines": ["Gnome"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "The replacement gear is stamped with who ordered it and can be matched to the seized clock through a service hatch."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Clock repairer and witness"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Get her apprentice released by proving a seized clock never left the workshop."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4", "Insight +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Can identify the visible maker's mark on a local ward without rolling."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Ward spark. Ranged spell attack +4, range 60 ft., one target. Hit 7 (2d6) radiant damage.",
-              "Hold the threshold (1/day). Choose a 5-foot square within 30 ft. Each creature there makes a DC 12 Dexterity save. On a failure, it takes 7 (2d6) force damage and its speed becomes 0 until the end of its next turn. On a success, it takes half damage only."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Protects a door or witness and leaves by a prepared route when challenged in the open."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -135294,77 +134854,17 @@
     "printings": [
       {
         "id": "printing-1878b6a04ffb5399a86489b4",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "doma_three_notches"
           },
-          {
-            "title": "Species",
-            "lines": ["Orc"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Doma can show the party where a public bridge used to stand. The landowner who removed it will be there at dusk."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Ranger and negotiator"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Find a seasonal crossing both families can use without abandoning either herd."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -135564,77 +135064,17 @@
     "printings": [
       {
         "id": "printing-4871524372b9e65d1e7f2cbf",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dovar_sleetstep"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn (Ravenite; White)"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Dovar will backtrack as far as an avalanche scar. He needs another lookout to watch the slope while he follows the tracks."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Missing mule's guide"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Recover the mule that carries the valley's winter letters before a rival guide is blamed for losing them."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -135743,75 +135183,17 @@
     "printings": [
       {
         "id": "printing-89f27982b159b8e073de8f7a",
-        "label": "Ward tender",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Challenge · Provisional CR 1/2 (100 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 8",
-              "DEX · 12",
-              "CON · 10",
-              "INT · 14",
-              "WIS · 14",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "edris_tallowmark"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn (Draconblood; Brass)"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Edris can match the stamp to one of three old molds once the party gets access to the sealed warehouse."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Candle maker's examiner"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Find who reused an obsolete guild stamp before the apprentice who discovered it is dismissed."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4", "Insight +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Can identify the visible maker's mark on a local ward without rolling."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Ward spark. Ranged spell attack +4, range 60 ft., one target. Hit 7 (2d6) radiant damage.",
-              "Hold the threshold (1/day). Choose a 5-foot square within 30 ft. Each creature there makes a DC 12 Dexterity save. On a failure, it takes 7 (2d6) force damage and its speed becomes 0 until the end of its next turn. On a success, it takes half damage only."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Protects a door or witness and leaves by a prepared route when challenged in the open."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -136912,77 +136294,17 @@
     "printings": [
       {
         "id": "printing-e009262734e2b6e5adfe0f75",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ili_venn"
           },
-          {
-            "title": "Species",
-            "lines": ["Pallid Elf"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Ili asks the party to compare the night's watch fires with the account they were given."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Scouting witness"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Clear a fellow witness whose night journey was entered on the wrong route sheet."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -137448,71 +136770,17 @@
     "printings": [
       {
         "id": "printing-54ec906fcbe10a05c84cff49",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ira_stonecup"
           },
-          {
-            "title": "Species",
-            "lines": ["Human"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Ira needs an independent witness for the passenger list before either estate tries to seize the ferry."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Ferry watch captain"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep two feuding estates from bringing their own guards to the landing."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -139930,75 +139198,17 @@
     "printings": [
       {
         "id": "printing-a9759b8f075cf7b42fce232d",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lethir_span"
           },
-          {
-            "title": "Species",
-            "lines": ["Elf"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Lethir can get the group to the survey camp by dawn if they carry a truthful message from the people displaced by the work."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Guide with a conflict of interest"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep a disused path out of a survey that would make it a toll road."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -142111,75 +141321,17 @@
     "printings": [
       {
         "id": "printing-e6afe4214da45c0782a01938",
-        "label": "Ward tender",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Challenge · Provisional CR 1/2 (100 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 8",
-              "DEX · 12",
-              "CON · 10",
-              "INT · 14",
-              "WIS · 14",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mina_letterturn"
           },
-          {
-            "title": "Species",
-            "lines": ["Tiefling"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Mina asks the group to serve as reading witnesses after the usual keeper stops answering messages."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Provisional clerk and guardian"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Keep a locked archive available to people who are still appealing a decision."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4", "Insight +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Can identify the visible maker's mark on a local ward without rolling."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Ward spark. Ranged spell attack +4, range 60 ft., one target. Hit 7 (2d6) radiant damage.",
-              "Hold the threshold (1/day). Choose a 5-foot square within 30 ft. Each creature there makes a DC 12 Dexterity save. On a failure, it takes 7 (2d6) force damage and its speed becomes 0 until the end of its next turn. On a success, it takes half damage only."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Protects a door or witness and leaves by a prepared route when challenged in the open."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -143685,77 +142837,17 @@
     "printings": [
       {
         "id": "printing-a2bb76c0ab2cd5654533726b",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "nera_softchime"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn (Draconblood; Copper)"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Nera offers the party the unlit tower room as a lookout. She wants the culprit identified before anyone cuts the bell rope."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Signal tower caretaker"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Prove someone is sending false warnings to reroute trade away from the hill road."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -144333,77 +143425,17 @@
     "printings": [
       {
         "id": "printing-3d885a63d1ea0b70e99118a7",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "nessa_lowbranch"
           },
-          {
-            "title": "Species",
-            "lines": ["Lotusden Halfling"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Nessa knows who first moved the trail markers. She'll name them if the visitors agree to inspect the alternate route."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Trail keeper and mediator"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Keep an herb garden accessible without letting visiting carts crush the old path."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -146072,75 +145104,17 @@
     "printings": [
       {
         "id": "printing-4d5c1884b23ce6006bfc756c",
-        "label": "Route warden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Challenge · Provisional CR 1/4 (50 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 2",
-              "STR · 12",
-              "DEX · 14",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 13",
-              "CHA · 10"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "pell_reedgate"
           },
-          {
-            "title": "Species",
-            "lines": ["Halfling"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Pell will walk the group to the ferry after closing if they bring a copy of the charter to the next meeting."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Towpath guide and broker"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep a lease over a ferry landing where her neighbors work."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Survival +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 13"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Knows a nearby route to cover. The route is visible to a creature that watches the warden take it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Hook staff. Melee attack +4, reach 5 ft., one target. Hit 5 (1d6 + 2) bludgeoning damage.",
-              "Sling. Ranged attack +4, range 30/120 ft., one target. Hit 4 (1d4 + 2) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Uses cover and directs bystanders out of the scene. Offers a route to safety once the other side stops pressing."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -147111,71 +146085,17 @@
     "printings": [
       {
         "id": "printing-cdcfe666a58db7137f9157cb",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rellan_ropewalk"
           },
-          {
-            "title": "Species",
-            "lines": ["Ravenite Dragonborn"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Rellan is holding the manifest until a neutral party can compare it with the shipowner's advances book."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Dock worker and temporary opponent"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Leave town with all the wages the shipowner promised his crew."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -150474,75 +149394,17 @@
     "printings": [
       {
         "id": "printing-778904254342f0ffb7dc44c2",
-        "label": "Ward tender",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Challenge · Provisional CR 1/2 (100 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 8",
-              "DEX · 12",
-              "CON · 10",
-              "INT · 14",
-              "WIS · 14",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sethra_spoke"
           },
-          {
-            "title": "Species",
-            "lines": ["Draconblood Dragonborn"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Sethra holds the witnessed signature on the guarantee but will wait if the players can provide collateral of equal worth."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Arbitrator and opposing witness"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Protect her retirement fund by collecting a late payment without putting a family out of its home."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4", "Insight +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Can identify the visible maker's mark on a local ward without rolling."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Ward spark. Ranged spell attack +4, range 60 ft., one target. Hit 7 (2d6) radiant damage.",
-              "Hold the threshold (1/day). Choose a 5-foot square within 30 ft. Each creature there makes a DC 12 Dexterity save. On a failure, it takes 7 (2d6) force damage and its speed becomes 0 until the end of its next turn. On a success, it takes half damage only."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Protects a door or witness and leaves by a prepared route when challenged in the open."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -150557,75 +149419,17 @@
     "printings": [
       {
         "id": "printing-29877657af1cef3d164937d0",
-        "label": "Ward tender",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Challenge · Provisional CR 1/2 (100 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 8",
-              "DEX · 12",
-              "CON · 10",
-              "INT · 14",
-              "WIS · 14",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sethren_roofglass"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn (Draconblood; Blue)"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Sethren needs the party to clear the stairs while he grounds the ward. The owner is still insisting the building can stay open."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Roof inspector"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Get the tenants out of a building whose lightning ward was damaged during construction."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +4", "Insight +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Can identify the visible maker's mark on a local ward without rolling."]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Ward spark. Ranged spell attack +4, range 60 ft., one target. Hit 7 (2d6) radiant damage.",
-              "Hold the threshold (1/day). Choose a 5-foot square within 30 ft. Each creature there makes a DC 12 Dexterity save. On a failure, it takes 7 (2d6) force damage and its speed becomes 0 until the end of its next turn. On a success, it takes half damage only."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Protects a door or witness and leaves by a prepared route when challenged in the open."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -151005,71 +149809,17 @@
     "printings": [
       {
         "id": "printing-2969419cc5a49d1688ac4f88",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "skel_downwind"
           },
-          {
-            "title": "Species",
-            "lines": ["Goliath"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Skel trades the best lead for help convincing the rival expedition to lend its rope ladders."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Mountain escort and rival"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Recover a lost climbing crew before bad weather strands a second crew."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -151268,73 +150018,17 @@
     "printings": [
       {
         "id": "printing-6afe4e50963fe553f7ac0fa5",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sova_hingehand"
           },
-          {
-            "title": "Species",
-            "lines": ["Orc of Exandria"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Sova offers to escort the party as far as the old gate in exchange for making room for two injured riders."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Muster leader and protector"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Get stranded travelers across the pass before the next council vote ends their permit."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -155330,71 +154024,17 @@
     "printings": [
       {
         "id": "printing-7e73d0c775cfcb806e9bd6a9",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "vasha_kilnline"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Vasha will name the boat that struck the pier if someone gets the workers a public hearing."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Dockside enforcer and potential witness"]
-          },
-          {
-            "title": "Motive",
-            "lines": ["Keep the night dock open after a fatal accident threatens its license."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2024 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
@@ -156611,73 +155251,17 @@
     "printings": [
       {
         "id": "printing-382756afc8492904492dc990",
-        "label": "Quay champion",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · Provisional CR 1 (200 XP)",
-              "Speed · 30 ft.",
-              "Initiative · 1",
-              "STR · 16",
-              "DEX · 12",
-              "CON · 12",
-              "INT · 10",
-              "WIS · 11",
-              "CHA · 12"
-            ]
+        "label": "The Lost Hope DM Library",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "yekka_reedbank"
           },
-          {
-            "title": "Species",
-            "lines": ["Dragonborn (Ravenite; Black)"]
-          },
-          {
-            "title": "Hook",
-            "lines": [
-              "Yekka will mark every crossing the riders use if the party takes the dawn watch."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Ferryman and shoreline witness"]
-          },
-          {
-            "title": "Motive",
-            "lines": [
-              "Keep a safe crossing open after a merchant starts paying riders to cut the mooring ropes."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +5", "Intimidation +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Passive Perception 10"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common and one local language"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Boat hook attacks.",
-              "Boat hook. Melee attack +5, reach 5 ft., one target. Hit 6 (1d6 + 3) piercing damage. Once per turn on a hit, a Medium or smaller target must succeed on a DC 13 Strength save or move 5 ft. toward the champion.",
-              "Thrown belaying pin. Ranged attack +5, range 20/60 ft., one target. Hit 5 (1d4 + 3) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Tactics",
-            "lines": [
-              "Pulls opponents away from the object or person under guard. Stops fighting once the opponent leaves the guarded area."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "2014 fifth edition"
+        }
       }
     ],
     "gmOnly": true,
