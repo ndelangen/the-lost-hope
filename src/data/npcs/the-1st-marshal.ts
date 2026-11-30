@@ -36,6 +36,7 @@ export default createNPC({
     ['It has no interest in world politics and is content to stay on its island.'],
   ],
   background: [
+    ['It will only communicate in Draconic.'],
     [
       'It needs no food. The tribute was never hunger: it is the pact’s limit on how many people the island can hold.',
     ],
