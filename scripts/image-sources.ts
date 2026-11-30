@@ -899,6 +899,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/verdant-haven.png',
   },
   {
+    id: 'location-map-rustmoor',
+    role: 'map',
+    logicalSource: '/assets/maps/rustmoor.jpg',
+    repositoryPath: 'assets/images/maps/rustmoor.png',
+  },
+  {
     id: 'location-map-onana-tempest-s-estate',
     role: 'map',
     logicalSource: '/assets/maps/onana-tempest-s-estate.jpg',

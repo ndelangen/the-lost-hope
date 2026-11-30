@@ -6,7 +6,7 @@ export default createLocation({
   illustration: '/assets/locations/rustmoor-guildhall-illustration.webp',
   type: 'building',
   parent: refs.locations.rustmoor,
-  at: [525, 350],
+  at: [650, 445],
   notes: [
     [
       'A hall of the ',
