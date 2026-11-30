@@ -6,7 +6,7 @@ export default createNPC({
   name: 'The 1st Marshal',
   location: refs.locations.tombe,
   species: 'Topaz dragon',
-  languages: ['Common', 'Draconic'],
+  languages: ['Celestial', 'Draconic'],
   notes: [
     [
       'A topaz dragon that rules the island of ',
@@ -36,7 +36,9 @@ export default createNPC({
     ['It has no interest in world politics and is content to stay on its island.'],
   ],
   background: [
-    ['It will only communicate in Draconic.'],
+    [
+      'It has unlearned Common and the language its people speak now, because all they say in them is insults, hatred and begging for mercy. To talk with it, use Celestial or Draconic.',
+    ],
     [
       'It needs no food. The tribute was never hunger: it is the pact’s limit on how many people the island can hold.',
     ],
