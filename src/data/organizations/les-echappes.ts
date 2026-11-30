@@ -15,5 +15,10 @@ export default createOrganization({
       refs.items.the_twin_caskets,
       ', and none of them will set foot on Tombe again.',
     ],
+    [
+      'A handful of people on Tombe secretly know about them: families of runaways, a dock foreman. They leave crates of Tombe’s goods on a quiet shore, and the runaways row over to collect them without ever landing, leaving outside goods in return. Tombe’s inventions sell well in ',
+      refs.locations.sylvaranth,
+      '.',
+    ],
   ],
 })
