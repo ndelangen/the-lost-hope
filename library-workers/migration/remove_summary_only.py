@@ -22,6 +22,7 @@ FULL = ('Actions', 'Traits', 'Base creature', 'Base profile', 'Base profiles', '
 
 
 FILLED = set()
+ART_REFERENCES = set(re.findall(r"['\"]([a-z0-9-]+)['\"]", open(os.path.join(REPO, 'src/data/dm/art-styles.ts')).read()))
 
 
 def beast(p):
@@ -47,6 +48,8 @@ def main():
   for f in FILES:
     keep = []
     for r in data[f]:
+      # A creature whose picture is a house-style reference (src/data/dm/art-styles.ts) stays.
+      if r['slug'] in ART_REFERENCES: keep.append(r); continue
       if r['type'] in ('monsters', 'npcs') and not any(p.get('typed') for p in r['printings']) and any(summary_only(p) for p in r['printings']):
         rest = [p for p in r['printings'] if not summary_only(p)]
         if not any(p.get('edition') in FIVE for p in rest) and not rest:

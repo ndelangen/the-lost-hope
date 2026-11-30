@@ -95925,5 +95925,33 @@
         }
       }
     ]
+  },
+  {
+    "type": "monsters",
+    "slug": "bita",
+    "name": "Bita",
+    "summary": "",
+    "group": "Humanoid",
+    "printings": [
+      {
+        "id": "printing-830af847ea2917d31c176ae4",
+        "label": "Humblewood Tales",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 1/8", "Type · Humanoid"]
+          }
+        ],
+        "edition": "2014 fifth edition compatible",
+        "source": "https://www.dndbeyond.com/monsters/5174342-bita"
+      }
+    ],
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/bita-a26529712fa8c9f8.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   }
 ]
