@@ -604,6 +604,7 @@ export const refs = {
     scam: ref('organization', 'scam'),
     the_crown_of_tombe: ref('organization', 'the_crown_of_tombe'),
     les_echappes: ref('organization', 'les_echappes'),
+    the_knights_of_the_crown: ref('organization', 'the_knights_of_the_crown'),
   },
   items: {
     nimbus_casino_vip_card: ref('item', 'nimbus_casino_vip_card'),
