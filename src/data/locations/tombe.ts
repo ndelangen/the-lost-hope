@@ -26,6 +26,9 @@ export default createLocation({
       'Every improvement has a price. Whatever lets people live longer, or pollutes more, raises the monthly tribute.',
     ],
     [
+      'Shape and terrain take inspiration from Taiwan: a long island with at least one large mountain.',
+    ],
+    [
       'Naming: Channel Islands sounds (Norman French of Jersey and Guernsey: bailiffs, states, parishes).',
     ],
   ],
