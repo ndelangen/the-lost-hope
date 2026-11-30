@@ -68,6 +68,7 @@
   "assets/images/content/cards/the-whispers.webp": {"sha256":"268627dfbb271800eb107111f4346b24ba957c6c68eccc611ea60426509c49e3","bytes":97218},
   "assets/images/content/cards/the-wind.webp": {"sha256":"bc0a52af1c1dc37f692dd68b776a0fc16ac73f0c9a77546cdc32a77e98ed0371","bytes":99184},
   "assets/images/content/cards/the-withering.webp": {"sha256":"3652a0aaefa08105c910b167369bf0540d3d9356f53788b27020575706e6d3b1","bytes":136076},
+  "assets/images/content/items/deck-of-many-more-things-card-back.webp": {"sha256":"28a4b4ef52a7ace12eb9f5dcb5a7c6abd4a2534d7baa4eb74781146f802a956f","bytes":117282},
   "assets/images/content/items/shadow-sword.webp": {"sha256":"58879102de0f239720518079fbbd6f539462e3d2c9b5b1c127b14fe6bfbcedb8","bytes":131678},
   "assets/images/content/library-release/beasts/ape.webp": {"sha256":"a80e799bb67d8cb8c8e25bc455f98009ac4eb022c5c8dea01f75dadbdda35f75","bytes":99648},
   "assets/images/content/library-release/beasts/axe-beak.webp": {"sha256":"fda796b8a92be9ff3d4cf48e24267ba1f4844e1fb1bfd287a49d2950ab2d5029","bytes":92420},

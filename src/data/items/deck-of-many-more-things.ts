@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Deck of Many More Things',
+  cardBack: '/assets/items/deck-of-many-more-things-card-back.webp',
   icon: 'gi/GiCardDraw',
   category: 'Wondrous Item',
   currentOwner: refs.npcs.the_fiddler,
