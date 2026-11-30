@@ -3291,6 +3291,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/the-bard-s-new-song.webp',
   },
   {
+    id: 'items-deck-of-many-more-things-card-back',
+    role: 'illustration',
+    logicalSource: '/assets/items/deck-of-many-more-things-card-back.webp',
+    repositoryPath: 'assets/images/content/items/deck-of-many-more-things-card-back.webp',
+  },
+  {
     id: 'cards-balance',
     role: 'illustration',
     logicalSource: '/assets/cards/balance.webp',
