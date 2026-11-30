@@ -397,6 +397,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     fizban_s_treasury_of_dragons: [],
     forgotten_realms_adventures_in_faer_n: ['fizban_s_treasury_of_dragons'],
   },
+  adult_delerium_dragon: {
+    monsters_of_drakkenheim: [],
+  },
   adult_emerald_dragon: {
     fizban_s_treasury_of_dragons: [],
   },
@@ -563,6 +566,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   akroan_hoplite: {
     mythic_odysseys_of_theros: [],
+  },
+  akumai: {
+    d_d_world_of_warcraft: [],
   },
   al_aeshma_genie: {
     tome_of_beasts: [],
@@ -845,6 +851,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ancient_deep_dragon: {
     fizban_s_treasury_of_dragons: [],
     forgotten_realms_adventures_in_faer_n: ['fizban_s_treasury_of_dragons'],
+  },
+  ancient_delerium_dragon: {
+    monsters_of_drakkenheim: [],
   },
   ancient_dragon_turtle: {
     fizban_s_treasury_of_dragons: [],
@@ -5362,6 +5371,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
   },
+  elder_thing: {
+    ravenloft_the_horrors_within: [],
+  },
   eldeth_feldrun: {
     out_of_the_abyss: [],
   },
@@ -6004,6 +6016,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   fiendish_icon: {
     astarion_s_book_of_hungers: [],
+  },
+  fiendish_orc: {
+    critical_role_call_of_the_netherdeep: [],
   },
   fiendish_spirit: {
     player_s_handbook_2024: [],
@@ -9296,6 +9311,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   jaheira: {
     minsc_and_boo_s_journal_of_villainy: [],
   },
+  jaina_proudmoore: {
+    d_d_world_of_warcraft: [],
+  },
   jalester_silvermane: {
     waterdeep_dragon_heist: [],
   },
@@ -10300,6 +10318,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   lightthief: {
     flee_mortals: ['where_evil_lives'],
   },
+  liminal_herald: {
+    monsters_of_drakkenheim: [],
+  },
   linan_swift: {
     hoard_of_the_dragon_queen: [],
   },
@@ -10376,6 +10397,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   living_unseen_servant: {
     waterdeep_dungeon_of_the_mad_mage: [],
+  },
+  living_vitriolic_sphere: {
+    arcana_unleashed: [],
   },
   living_wick: {
     tome_of_beasts_2023: [],
@@ -10509,6 +10533,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lord_syuul: {
     flee_mortals: ['where_evil_lives'],
+  },
+  lord_walden: {
+    d_d_world_of_warcraft: [],
   },
   lords_alliance_guard: {
     out_of_the_abyss: [],
@@ -12428,6 +12455,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   orc_terranova: {
     flee_mortals: ['where_evil_lives'],
   },
+  orc_war_chief: {
+    ghosts_of_saltmarsh: [],
+    icewind_dale_rime_of_the_frostmaiden: [],
+    monster_manual_2014: [],
+    tomb_of_annihilation: [],
+  },
   orcus: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
@@ -13394,6 +13427,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   raptor_mercenary: {
     humblewood_tales: [],
+  },
+  raptor_ranger: {
+    humblewood_campaign_setting: [],
   },
   rat: {
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
@@ -16436,6 +16472,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   thin_giant: {
     tome_of_beasts_2: [],
   },
+  thing_with_the_writhing_tail: {
+    monsters_of_drakkenheim: [],
+  },
   thinnings: {
     the_wild_beyond_the_witchlight: [],
   },
@@ -16812,6 +16851,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   trenzia: {
     waterdeep_dungeon_of_the_mad_mage: [],
+  },
+  trepsin: {
+    hoard_of_the_dragon_queen: [],
   },
   tressym: {
     baldur_s_gate_descent_into_avernus: ['storm_king_s_thunder'],
@@ -18538,6 +18580,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   young_deep_dragon: {
     fizban_s_treasury_of_dragons: [],
     forgotten_realms_adventures_in_faer_n: ['fizban_s_treasury_of_dragons'],
+  },
+  young_delerium_dragon: {
+    monsters_of_drakkenheim: [],
   },
   young_dragon_turtle: {
     fizban_s_treasury_of_dragons: [],

@@ -64,6 +64,14 @@ def lenient(text):
   text=re.sub(r'^((?:Melee|Ranged)[\w ]* Attack:) \1',r'\1',text,flags=re.I)
   text=re.sub(r'^(Melee|Ranged) power attack',r'\1 spell attack',text,flags=re.I)
   text=re.sub(r'\branged (\d+/\d+ ft)',r'range \1',text)
+  text=text.replace('++','+')
+  # "Weapon attack, +5 to hit, reach 5 ft. or range 20/60 ft.": melee or ranged.
+  text=re.sub(r'^Weapon attack,',r'Melee or Ranged Weapon Attack:',text,flags=re.I)
+  # "15 (1d12 + 4 plus 1d8) slashing damage" (the orc war chief's Gruumsh's Fury): two rolls.
+  pm=re.search(r'(\d+) \((\d+d\d+) \+ (\d+) plus (\d+d\d+)\) (\w+) damage',text)
+  if pm:
+    n1,s1=map(int,pm.group(2).split('d')); first=n1*(s1+1)//2+int(pm.group(3))
+    text=text[:pm.start()]+f'{first} ({pm.group(2)} + {pm.group(3)}) {pm.group(5)} damage plus {int(pm.group(1))-first} ({pm.group(4)}) {pm.group(5)} damage'+text[pm.end():]
   h=re.match(r'^(?:Make an? )?(Melee|Ranged|Melee or Ranged) (?:weapon |spell )?attack(?: roll)?[:,]? ?(?:at )?\+?(-?\d+)(?: to hit)?',text,re.I)
   if not h:
     # "+5 to hit with a melee…", or the bonus before the kind: "Make a +7 melee weapon attack".
@@ -221,9 +229,12 @@ def extract_save(ab,text,scores,prof,issues):
       which=' '.join(x.strip() for x in [tm.group(3),tm.group(5)] if x and x.strip())
       if tm.group(2).strip(): which=('that is '+tm.group(2).strip()+(' and that '+which if which else '')).strip()
       if which: target['which']=which
+    if rest_fail and re.search(r'\d+ \(\d+d\d+',rest_fail):
+      # A rider with its own roll ("Failure by 5 or More: 132 (24d10)"): the save stays readable
+      # text, its rolls and DC worked out as tokens.
+      return text
     ab['save']=build_save(a,dc,target,[damage]+([extra] if extra else []),rest_fail,'half' if success else 'none',scores,prof,issues,name)
     ab['intent']='damage'
-    if rest_fail and re.search(r'\d+ \(\d+d\d+',rest_fail): issues.append(f'{name}: printed numbers left in a save rider')
     return (text[:m.start()]+' '+both+' '+text[m.end():]).strip()
   m=re.search(r'\b(?:the target|it|the creature|that creature|each creature[^.]*?)(?: also)?(?: must)? (?:make|makes|succeed on|succeeds on|pass|passes) a DC (\d+) '+ABW+r' sav(?:ing throw|e)(?:,? (?:taking|and takes|or take) |\. (?:It|The target|The creature|On a failure, the creature|On a failed save, the creature|A target) takes )'+DMG+r'(?: on a (?:failed save|failure))?(,? or half (?:as much )?(?:damage )?on a success(?:ful one)?|\. On a success, it takes half (?:that|as much) damage)?\.?',text,re.I)
   if m:

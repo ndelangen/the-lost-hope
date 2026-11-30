@@ -36771,145 +36771,17 @@
       {
         "id": "printing-9e9e765731318d73ae136d65",
         "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 450",
-              "Hit dice · 53d8 + 212",
-              "Challenge · 22",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 22",
-              "Strength · 12",
-              "Dexterity · 18",
-              "Constitution · 19",
-              "Intelligence · 25",
-              "Wisdom · 20",
-              "Charisma · 17",
-              "Creature tags · human, wizard",
-              "Alignment · lawful good",
-              "Initiative · +11"
-            ]
+        "source": "https://5e.tools/bestiary.html#jaina%20proudmoore_wow",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "jaina_proudmoore"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 22. Named abilities include Legendary Resistance (4/Day), Magic Resistance, Master of Frost."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Dex +11",
-              "Con +11",
-              "Int +14",
-              "Wis +12",
-              "Dexterity +11, Constitution +11, Intelligence +14, Wisdom +12"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Staff of Antonidas · melee · +14 to hit · reach 5 ft. · 2d6 + 7 force · 4d8 cold",
-              "Ice Shard · ranged · +14 to hit · range 150 ft. · 2d6 + 7 piercing · 4d6 cold"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +21, Insight +12, Perception +12"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common (WoW), Dwarven"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["cold, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed (with Mind Blank)"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Legendary Resistance (4/Day)",
-              "Magic Resistance · Advantage",
-              "Master of Frost · Damage · Resistance"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Staff of Antonidas · Melee attack · +14 to hit · 2d6 + 7 force damage · 4d8 cold damage · reach 5 ft.",
-              "Ice Shard · Ranged attack · +14 to hit · 2d6 + 7 piercing damage · 4d6 cold damage · range 150 ft.",
-              "Ice Prison · Dexterity save · DC 22 · within 60 feet · Petrified",
-              "Shattering Lance (Recharge 5–6) · Dexterity save · DC 22 · 8d8 cold damage · 4d6 slashing damage · within 60 feet · Emanation [Area of Effect]"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Frost Nova · Constitution save · DC 22 · 4d6 cold damage · end of its next turn · Emanation [Area of Effect] · Speed",
-              "Ice Barrier · 30 Temporary Hit Points · Temporary Hit Points",
-              "Strike"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 22 · Elementalism · Mage Armor · Mage Hand · Message · Detect Thoughts · Invisibility · Mind Blank · Teleport · Wall of Force",
-              "At will · Elementalism, Mage Armor (included in AC), Mage Hand, Message",
-              "2/day each · Detect Thoughts, Invisibility",
-              "1/day each · Mind Blank (cast before combat), Teleport, Wall of Force",
-              "Misty Step (3/Day) · Intelligence · Misty Step",
-              "3/day · Misty Step",
-              "Freezing Counterspell · Intelligence · end of its next turn · Counterspell · Restrained",
-              "At will · Counterspell"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Jaina Proudmoore"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft, p. 234 · https://5e.tools/bestiary.html#jaina%20proudmoore_wow",
-              "Mind Blank (spell) · https://5e.tools/spells.html#mind%20blank_xphb",
-              "Elementalism (spell) · https://5e.tools/spells.html#elementalism_xphb",
-              "Mage Armor (spell) · https://5e.tools/spells.html#mage%20armor_xphb",
-              "Mage Hand (spell) · https://5e.tools/spells.html#mage%20hand_xphb",
-              "Message (spell) · https://5e.tools/spells.html#message_xphb",
-              "Detect Thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_xphb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_xphb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_xphb",
-              "Wall of Force (spell) · https://5e.tools/spells.html#wall%20of%20force_xphb",
-              "Misty Step (spell) · https://5e.tools/spells.html#misty%20step_xphb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_xphb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_xphb",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb",
-              "Damage (rule) · https://5e.tools/variantrules.html#damage_xphb",
-              "Resistance (rule) · https://5e.tools/variantrules.html#resistance_xphb",
-              "Petrified (condition) · https://5e.tools/conditionsdiseases.html#petrified_xphb",
-              "Emanation [Area of Effect] (rule) · https://5e.tools/variantrules.html#emanation%20%5Barea%20of%20effect%5D_xphb",
-              "Speed (rule) · https://5e.tools/variantrules.html#speed_xphb",
-              "Temporary Hit Points (rule) · https://5e.tools/variantrules.html#temporary%20hit%20points_xphb",
-              "Thrall (creature) · https://5e.tools/bestiary.html#thrall_wow"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "d_d_world_of_warcraft"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#jaina%20proudmoore_wow"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -48801,15 +48673,18 @@
       {
         "id": "printing-458f681c913e62f5919a101d",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 4", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525053-liminal-herald",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/603/1000/1000/638844714096129243.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/603/1000/1000/638844714096129243.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "liminal_herald"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -49722,97 +49597,17 @@
       {
         "id": "printing-df1b9a8fed0ff27c5e0a2cd2",
         "label": "Arcana Unleashed",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 76",
-              "Hit dice · 8d10 + 32",
-              "Challenge · 5",
-              "Size · Large",
-              "Type · Construct",
-              "Speed · walk 25 ft., fly 25 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 15",
-              "Constitution · 18",
-              "Intelligence · 3",
-              "Wisdom · 10",
-              "Charisma · 6",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#living%20vitriolic%20sphere_au",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "living_vitriolic_sphere"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large construct with challenge rating 5. Listed habitats: any. Named abilities include Amorphous, Magic Resistance, Magical Strike."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["any"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Magical Strike · melee · +7 to hit · reach 10 ft. · 5d6 + 4 acid"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Blindsight 60 ft."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["acid"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": [
-              "blinded, charmed, deafened, exhaustion, frightened, grappled, poisoned, prone, restrained"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Amorphous", "Magic Resistance · Advantage"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Magical Strike · Melee attack · +7 to hit · 5d6 + 4 acid damage · reach 10 ft.",
-              "Spell Mimicry (Recharge 5–6) · Dexterity save · DC 15 · 10d4 acid damage · 5d4 acid damage · within 150 feet · end of the target's next turn · Sphere [Area of Effect]"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": [
-              "Creating Living Spells",
-              "Damage Immunity",
-              "Magical Strike",
-              "Spell Mimicry"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Arcana Unleashed, p. 146 · https://5e.tools/bestiary.html#living%20vitriolic%20sphere_au",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb",
-              "Sphere [Area of Effect] (rule) · https://5e.tools/variantrules.html#sphere%20%5Barea%20of%20effect%5D_xphb",
-              "Living Thunderwave (creature) · https://5e.tools/bestiary.html#living%20thunderwave_au",
-              "Living Vitriolic Sphere (creature) · https://5e.tools/bestiary.html#living%20vitriolic%20sphere_au",
-              "Living Cone of Cold (creature) · https://5e.tools/bestiary.html#living%20cone%20of%20cold_au",
-              "Immunity (rule) · https://5e.tools/variantrules.html#immunity_xphb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_xphb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "arcana_unleashed"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#living%20vitriolic%20sphere_au"
+        }
       }
     ],
     "groups": ["Construct"]
@@ -51426,107 +51221,17 @@
       {
         "id": "printing-397c6cdf5515e82f2361ed06",
         "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 97",
-              "Hit dice · 15d8 + 30",
-              "Challenge · 6",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 15",
-              "Strength · 16",
-              "Dexterity · 17",
-              "Constitution · 14",
-              "Intelligence · 18",
-              "Wisdom · 14",
-              "Charisma · 8",
-              "Alignment · neutral evil",
-              "Initiative · +6"
-            ]
+        "source": "https://5e.tools/bestiary.html#lord%20walden_wow",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lord_walden"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 6. Named abilities include Legendary Resistance (1/Day), Ice Shard, Alchemical Vials."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +5", "Wis +5", "Constitution +5, Wisdom +5"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Ice Shard · melee or ranged · +7 to hit · reach 5 ft. · range 120 ft. · 2d10 cold"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +7, Perception +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common (WoW), Forsaken, Orcish"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["cold"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["necrotic, poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, exhaustion, poisoned"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Legendary Resistance (1/Day)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Ice Shard · Melee or ranged attack · +7 to hit · 2d10 cold damage · reach 5 ft. · range 120 ft.",
-              "Alchemical Vials · 1d6",
-              "1-2: Poisonous Mixture · Constitution save · DC 15 · 2d6 poison damage · 1d6 poison damage · 1 minute · within 30 feet · Sphere [Area of Effect] · Poisoned",
-              "3-4: Frost Mixture · Constitution save · DC 15 · 4d6 cold damage · within 30 feet · end of its next turn · Sphere [Area of Effect] · Speed",
-              "5: Toxic Coagulant · Dexterity save · DC 15 · 3d8 poison damage · 1 minute · within 30 feet · Sphere [Area of Effect] · Difficult Terrain · Poisoned · Speed",
-              "6: Toxic Catalyst · DC 15 Dexterity save · 3d10 fire damage · 1 minute · within 30 feet · Half damage on a successful save · Sphere [Area of Effect] · Difficult Terrain"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": ["Freezing Strike"]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Lord Walden"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft, p. 212 · https://5e.tools/bestiary.html#lord%20walden_wow",
-              "Sphere [Area of Effect] (rule) · https://5e.tools/variantrules.html#sphere%20%5Barea%20of%20effect%5D_xphb",
-              "Poisoned (condition) · https://5e.tools/conditionsdiseases.html#poisoned_xphb",
-              "Speed (rule) · https://5e.tools/variantrules.html#speed_xphb",
-              "Difficult Terrain (rule) · https://5e.tools/variantrules.html#difficult%20terrain_xphb",
-              "Lord Godfrey (creature) · https://5e.tools/bestiary.html#lord%20godfrey_wow"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "d_d_world_of_warcraft"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#lord%20walden_wow"
+        }
       }
     ],
     "groups": ["Undead"]
@@ -75857,90 +75562,17 @@
       {
         "id": "printing-78fb657ab840e37516fdc4b4",
         "label": "Monster Manual (2014)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 93",
-              "Hit dice · 11d8 + 44",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "XP · 1100",
-              "Str · 18",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 11",
-              "Cha · 16"
-            ]
+        "source": "https://5e.tools/bestiary.html#orc%20war%20chief_mm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_war_chief"
           },
-          {
-            "title": "Description",
-            "lines": ["An orc leader whose battle cry helps nearby allies land their next attacks."]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +6", "Con +6", "Wis +2"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underdark", "Mountain", "Grassland", "Forest", "Swamp", "Hill", "Arctic"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["An armored orc with a heavy greataxe and a spear."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Intimidation +5"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (orc), chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Chain mail. Darkvision 60 ft. Common, Orc."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Aggressive. As a bonus action, move up to its speed toward a hostile creature it can see.\nGruumsh's Fury. Weapon hits deal an extra 4 (1d8) damage. The damage below already includes it."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two attacks with the greataxe or spear.\nGreataxe. Melee weapon attack, +6 to hit, reach 5 ft., one target. Hit 15 (1d12 + 4 plus 1d8) slashing damage.\nSpear. Melee or ranged weapon attack, +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit 12 (1d6 + 4 plus 1d8) piercing damage, or 13 (2d8 + 4) for a two-handed melee attack.\nBattle Cry (1/day). Choose creatures within 30 ft. that can hear the chief and are not already affected by Battle Cry. They gain advantage on attack rolls until the start of the chief’s next turn. The chief can then make one attack as a bonus action."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Monster Manual (2014), p. 246, with official errata."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The 2014 Monster Manual errata changes the average Greataxe damage to 15.",
-              "Spear deals 12 (1d6 + 1d8 + 4) piercing one-handed or when thrown. Two-handed melee deals 13 (2d8 + 4)."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2014), p. 246 · https://5e.tools/bestiary.html#orc%20war%20chief_mm",
-              "Chain mail (item) · https://5e.tools/items.html#chain%20mail_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2014"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#orc%20war%20chief_mm"
+        }
       },
       {
         "id": "printing-75c9d3a6f2007adfbd134f5c",
@@ -75971,188 +75603,47 @@
       {
         "id": "printing-0d468030d8a005c50cbc8ce0",
         "label": "Ghosts of Saltmarsh",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 93",
-              "Hit dice · 11d8 + 44",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "Str · 18",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 11",
-              "Cha · 16"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_war_chief"
           },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +6", "Con +6", "Wis +2"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underdark", "Mountain", "Grassland", "Forest", "Swamp", "Hill", "Arctic"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["An armored orc with a heavy greataxe and a spear."]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greataxe · melee · +6 to hit · reach 5 ft. · 1d12 + 1d8 + 4 slashing",
-              "Spear · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d6 + 1d8 + 4 piercing or 2d8 + 4 piercing"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "This is the base Monster Manual (2014) creature. See the source entry for complete traits and actions and the adventure for encounter-specific changes.",
-              "The 2014 Monster Manual errata changes the average Greataxe damage to 15.",
-              "Spear deals 12 (1d6 + 1d8 + 4) piercing one-handed or when thrown. Two-handed melee deals 13 (2d8 + 4)."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2014) index · https://5e.tools/bestiary.html#orc%20war%20chief_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ghosts_of_saltmarsh"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary",
-        "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief"
+        }
       },
       {
         "id": "printing-4baec60482516ce107f8461a",
         "label": "Icewind Dale: Rime of the Frostmaiden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 93",
-              "Hit dice · 11d8 + 44",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "Str · 18",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 11",
-              "Cha · 16"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_war_chief"
           },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +6", "Con +6", "Wis +2"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underdark", "Mountain", "Grassland", "Forest", "Swamp", "Hill", "Arctic"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["An armored orc with a heavy greataxe and a spear."]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greataxe · melee · +6 to hit · reach 5 ft. · 1d12 + 1d8 + 4 slashing",
-              "Spear · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d6 + 1d8 + 4 piercing or 2d8 + 4 piercing"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "This is the base Monster Manual (2014) creature. See the source entry for complete traits and actions and the adventure for encounter-specific changes.",
-              "The 2014 Monster Manual errata changes the average Greataxe damage to 15.",
-              "Spear deals 12 (1d6 + 1d8 + 4) piercing one-handed or when thrown. Two-handed melee deals 13 (2d8 + 4)."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2014) index · https://5e.tools/bestiary.html#orc%20war%20chief_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "icewind_dale_rime_of_the_frostmaiden"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary",
-        "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief"
+        }
       },
       {
         "id": "printing-e3417f702fc28667b90faed1",
         "label": "Tomb of Annihilation",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 93",
-              "Hit dice · 11d8 + 44",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "Str · 18",
-              "Dex · 12",
-              "Con · 18",
-              "Int · 11",
-              "Wis · 11",
-              "Cha · 16"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "orc_war_chief"
           },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +6", "Con +6", "Wis +2"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underdark", "Mountain", "Grassland", "Forest", "Swamp", "Hill", "Arctic"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["An armored orc with a heavy greataxe and a spear."]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greataxe · melee · +6 to hit · reach 5 ft. · 1d12 + 1d8 + 4 slashing",
-              "Spear · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d6 + 1d8 + 4 piercing or 2d8 + 4 piercing"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "This is the base Monster Manual (2014) creature. See the source entry for complete traits and actions and the adventure for encounter-specific changes.",
-              "The 2014 Monster Manual errata changes the average Greataxe damage to 15.",
-              "Spear deals 12 (1d6 + 1d8 + 4) piercing one-handed or when thrown. Two-handed melee deals 13 (2d8 + 4)."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Monster Manual (2014) index · https://5e.tools/bestiary.html#orc%20war%20chief_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "tomb_of_annihilation"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary",
-        "source": "https://www.dndbeyond.com/monsters/17187-orc-war-chief"
+        }
       },
       {
         "id": "printing-2295a5f057c1c8e09d72b785",

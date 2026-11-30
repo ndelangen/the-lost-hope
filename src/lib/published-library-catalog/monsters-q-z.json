@@ -2957,88 +2957,18 @@
       {
         "id": "printing-0e80a163d962dfb60da7a558",
         "label": "Humblewood Campaign Setting",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 66",
-              "Hit dice · 12d6 + 24",
-              "Challenge · 4",
-              "Type · Humanoid",
-              "Speed · 25 ft.",
-              "XP · 1100",
-              "Str · 12",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 16",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A wilderness archer who can scout through an arrow fired from a Red-Feather Bow."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (Raptor), any neutral alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Studded leather. Athletics +3, Stealth +7, Survival +5. Passive Perception 13. Speaks Birdfolk and Mapach. Understands Auran."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Talons. The ranger has advantage on Strength (Athletics) checks to climb surfaces their talons can grip.\nAerial Defense. Attack rolls against the ranger have disadvantage while the ranger falls, glides, or jumps."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Red-Feather Bow attacks.\nRed-Feather Bow. Ranged weapon attack, +6 to hit, range 80/320 ft., one target. Hit 6 (1d6 + 4) piercing damage.\nDagger. Weapon attack, +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit 5 (1d4 + 3) piercing damage.\nTalons. Melee weapon attack, +5 to hit, reach 5 ft., one target. Hit 5 (1d4 + 3) piercing damage."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Arrow Sight (3/day). When the ranger fires their Red-Feather Bow, see for 1 minute from the spot where that arrow lands. If it hits a creature, see through that creature's eyes instead.\nHunter (3/day). The ranger's next shortbow or longbow attack deals an extra 1d10 damage."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Glide. After falling at least 10 ft., the ranger can spend a reaction to glide up to their speed in one direction while descending. They land in a free space at the end and take no fall damage. They need to be free of heavy objects, heavy weapons, and shields to glide. They can drop anything held as part of the same reaction."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "The ranger casts as a 3rd-level Wisdom spellcaster (save DC 13, +5 to spell attacks). 1st level (3 slots) Cure Wounds, Fog Cloud, Hunter's Mark, Protection from Evil and Good."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Appendix B, p. 205. Ranger background, p. 203. Red-Feather Bow, Appendix D, p. 214."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The printed Red-Feather Bow lists 6 average damage and a roll of 1d6 + 4. Those values differ. The Dagger lists a 20/60 ft. range alongside its melee label. Use the listed range when it is thrown."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4237045-raptor-ranger",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/788/1000/1000/638433706552908432.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/788/1000/1000/638433706552908432.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "raptor_ranger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "humblewood_campaign_setting"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -43539,15 +43469,18 @@
       {
         "id": "printing-17454ca374300eb00cebf3e3",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 24", "Type · Aberration"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525136-thing-with-the-writhing-tail",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/763/1000/1000/638844714298015344.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/763/1000/1000/638844714298015344.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "thing_with_the_writhing_tail"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -47929,75 +47862,17 @@
       {
         "id": "printing-43864d4a3807b4053deeac57",
         "label": "Hoard of the Dragon Queen",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 84",
-              "Hit dice · 8d10 + 40",
-              "Challenge · 6",
-              "Size · Large",
-              "Type · Giant",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 18",
-              "Dexterity · 13",
-              "Constitution · 20",
-              "Intelligence · 7",
-              "Wisdom · 9",
-              "Charisma · 7",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#trepsin_hotdq",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "trepsin"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large giant with challenge rating 6. Named abilities include Keen Smell, Regeneration, Bite."
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite · melee · +7 to hit · reach 5 ft. · 1d6 + 4 piercing",
-              "Claw · melee · +7 to hit · reach 5 ft. · 2d6 + 4 slashing"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +2"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Giant"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Keen Smell · Perception", "Regeneration · 10 hit points · 0 hit points"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack · 2d6 slashing damage",
-              "Bite · Melee attack · +7 to hit · 1d6 + 4 piercing damage · reach 5 ft.",
-              "Claw · Melee attack · +7 to hit · 2d6 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Hoard of the Dragon Queen, p. 63 · https://5e.tools/bestiary.html#trepsin_hotdq",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "hoard_of_the_dragon_queen"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#trepsin_hotdq"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -74379,15 +74254,18 @@
       {
         "id": "printing-16e7595b62eb54415053aa7d",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 11", "Type · Dragon"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525154-young-delerium-dragon",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/799/1000/1000/638844714344192374.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/799/1000/1000/638844714344192374.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "young_delerium_dragon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Dragon"],

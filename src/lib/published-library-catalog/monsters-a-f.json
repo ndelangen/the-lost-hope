@@ -2700,15 +2700,18 @@
       {
         "id": "printing-1d1eb958bd194ce626ee8b96",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 18", "Type · Dragon"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524936-adult-delerium-dragon",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/371/1000/1000/638844713809867733.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/371/1000/1000/638844713809867733.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "adult_delerium_dragon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Dragon"],
@@ -4792,116 +4795,17 @@
       {
         "id": "printing-4fc0c2211f105bb5d911553f",
         "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 149",
-              "Hit dice · 13d12 + 65",
-              "Challenge · 8",
-              "Size · Huge",
-              "Type · Aberration",
-              "Speed · walk 40 ft., swim 40 ft.",
-              "Passive Perception · 13",
-              "Strength · 19",
-              "Dexterity · 16",
-              "Constitution · 20",
-              "Intelligence · 6",
-              "Wisdom · 10",
-              "Charisma · 13",
-              "Alignment · chaotic evil",
-              "Initiative · +6"
-            ]
+        "source": "https://5e.tools/bestiary.html#aku'mai_wow",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "akumai"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge aberration with challenge rating 8. Named abilities include Hold Breath, Legendary Resistance (1/Day), Reactive Heads."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +3", "Cha +4", "Wisdom +3, Charisma +4"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Bite · melee · +7 to hit · reach 10 ft. · 1d10 + 4 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +7, Intimidation +7, Perception +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["understands all languages but can't speak"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["necrotic, poison, psychic"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, charmed, deafened, frightened, stunned, unconscious"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Hold Breath · 1 hour",
-              "Legendary Resistance (1/Day)",
-              "Reactive Heads · Reaction · Opportunity Attack",
-              "Tearing the Void (2/Day) · 1 hour · 0 Hit Points · 149 Hit Points · Hit Points"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Bite · Melee attack · +7 to hit · 1d10 + 4 piercing damage · reach 10 ft.",
-              "Caustic Bile (Recharge 5–6) · Dexterity save · DC 16 · 2d8 acid damage · 1d8 acid damage · within 30 feet · end of its next turn · Sphere [Area of Effect]"
-            ]
-          },
-          {
-            "title": "Legendary actions reference",
-            "lines": [
-              "Bite",
-              "Quake Cavern · Dexterity save · DC 16 · 2d8 bludgeoning damage · within 30 feet · start of its next turn · Prone"
-            ]
-          },
-          {
-            "title": "Mythic actions reference",
-            "lines": [
-              "Mythic actions",
-              "Void Body · Constitution save · DC 16 · 1d6 necrotic damage · within 30 feet · Exhaustion",
-              "Song of Ny'alotha · Wisdom save · DC 12 · within 60 feet · within 5 feet · end of its next turn · Unconscious"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Aku'mai"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft, p. 177 · https://5e.tools/bestiary.html#aku'mai_wow",
-              "Reaction (rule) · https://5e.tools/variantrules.html#reaction_xphb",
-              "Opportunity Attack (action) · https://5e.tools/actions.html#opportunity%20attack_xphb",
-              "Hit Points (rule) · https://5e.tools/variantrules.html#hit%20points_xphb",
-              "Sphere [Area of Effect] (rule) · https://5e.tools/variantrules.html#sphere%20%5Barea%20of%20effect%5D_xphb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_xphb",
-              "Exhaustion (condition) · https://5e.tools/conditionsdiseases.html#exhaustion_xphb",
-              "Unconscious (condition) · https://5e.tools/conditionsdiseases.html#unconscious_xphb",
-              "Lady Sarevess (creature) · https://5e.tools/bestiary.html#lady%20sarevess_wow"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "d_d_world_of_warcraft"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#aku'mai_wow"
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -8048,15 +7952,18 @@
       {
         "id": "printing-b4f4c4e6d8da2b7d6db777e6",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 25", "Type · Dragon"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5524941-ancient-delerium-dragon",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/381/1000/1000/638844713822029702.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/381/1000/1000/638844713822029702.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ancient_delerium_dragon"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Dragon"],
@@ -74850,113 +74757,17 @@
       {
         "id": "printing-66e5bbb78bdb0100eb9762bf",
         "label": "Ravenloft: The Horrors Within",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 209",
-              "Hit dice · 22d10 + 88",
-              "Challenge · 14",
-              "Size · Large",
-              "Type · Aberration",
-              "Speed · walk 20 ft., fly 90 ft.",
-              "Passive Perception · 13",
-              "Strength · 21",
-              "Dexterity · 11",
-              "Constitution · 18",
-              "Intelligence · 20",
-              "Wisdom · 17",
-              "Charisma · 16",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#elder%20thing_rhw",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "elder_thing"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Large aberration with challenge rating 14. Listed habitats: mountain, underdark. Named abilities include Magic Resistance, Soothing Tentacle, Mind-Scouring Spores (Recharge 6)."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +9", "Int +10", "Constitution +9, Intelligence +10"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["mountain", "underdark", "mountain, underdark"]
-          },
-          {
-            "title": "Movement notes",
-            "lines": ["Can hover", "fly · (hover)"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Soothing Tentacle · melee · +10 to hit · reach 10 ft. · 2d8 + 5 psychic"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Truesight 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Deep Speech; telepathy 120 ft."]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["bludgeoning, piercing, psychic, slashing"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["lightning"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["charmed, frightened"]
-          },
-          {
-            "title": "Treasure",
-            "lines": ["arcana"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance · Advantage"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Soothing Tentacle · Melee attack · +10 to hit · 2d8 + 5 psychic damage · reach 10 ft. · Charmed",
-              "Mind-Scouring Spores (Recharge 6) · Intelligence save · DC 18 · 10d10 psychic damage · 3d6 psychic damage · 1 minute · Emanation [Area of Effect] · Magic",
-              "Psychic Skewer · Wisdom save · DC 18 · 4d10 psychic damage · within 60 feet · Charmed · Exhaustion · Stunned"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Eldritch Magic (3/Day) · Intelligence · DC 18 · Command · Detect Thoughts · Gust of Wind · Nondetection",
-              "3/day · Command, Detect Thoughts, Gust of Wind, Nondetection"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Ravenloft: The Horrors Within, p. 245 · https://5e.tools/bestiary.html#elder%20thing_rhw",
-              "Command (spell) · https://5e.tools/spells.html#command_xphb",
-              "Detect Thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_xphb",
-              "Gust of Wind (spell) · https://5e.tools/spells.html#gust%20of%20wind_xphb",
-              "Nondetection (spell) · https://5e.tools/spells.html#nondetection_xphb",
-              "Advantage (rule) · https://5e.tools/variantrules.html#advantage_xphb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_xphb",
-              "Emanation [Area of Effect] (rule) · https://5e.tools/variantrules.html#emanation%20%5Barea%20of%20effect%5D_xphb",
-              "Magic (action) · https://5e.tools/actions.html#magic_xphb",
-              "Exhaustion (condition) · https://5e.tools/conditionsdiseases.html#exhaustion_xphb",
-              "Stunned (condition) · https://5e.tools/conditionsdiseases.html#stunned_xphb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ravenloft_the_horrors_within"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20thing_rhw"
+        }
       }
     ],
     "groups": ["Aberration"]
@@ -83474,87 +83285,17 @@
       {
         "id": "printing-7bc329060843f78cfa0b8003",
         "label": "Critical Role: Call of the Netherdeep",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 93",
-              "Hit dice · 11d8 + 44",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Fiend",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 18",
-              "Dexterity · 12",
-              "Constitution · 18",
-              "Intelligence · 11",
-              "Wisdom · 11",
-              "Charisma · 16",
-              "Creature tags · orc",
-              "Alignment · chaotic evil"
-            ]
+        "source": "https://5e.tools/bestiary.html#fiendish%20orc_crcotn",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "fiendish_orc"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium fiend with challenge rating 4. Named abilities include Aggressive, Gruumsh's Fury, Greataxe."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Str +6", "Con +6", "Wis +2", "Strength +6, Constitution +6, Wisdom +2"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "mountain", "grassland", "forest", "swamp", "hill", "arctic"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Intimidation +5"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal, Common, Orc"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["fire, poison"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Aggressive", "Gruumsh's Fury · 1d8"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Greataxe · Melee attack · +6 to hit · 1d12 + 4 · 1d8 slashing damage · reach 5 ft.",
-              "Spear · Melee or ranged attack · +6 to hit · 1d6 + 4 · 1d8 piercing damage · 2d8 + 4 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Battle Cry (1/Day) · within 30 feet"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Orc War Chief"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Critical Role: Call of the Netherdeep, p. 71 · https://5e.tools/bestiary.html#fiendish%20orc_crcotn",
-              "Chain mail (item) · https://5e.tools/items.html#chain%20mail_phb",
-              "Orc War Chief (creature) · https://5e.tools/bestiary.html#orc%20war%20chief_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "critical_role_call_of_the_netherdeep"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#fiendish%20orc_crcotn"
+        }
       }
     ],
     "groups": ["Fiend"]
