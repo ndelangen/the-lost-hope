@@ -22,6 +22,14 @@ export default createArc({
     [
       'Killing the Tyrant breaks the cycle, but it also ends the only protection Tombe has, against invaders, the other marshals and itself. Breaking or renegotiating the oath is the other way out.',
     ],
+    [
+      'A dual tragedy. Her oath as protector forced her into the role of tyrant, and the people are trapped with her. The takeaway: on a world of limited resources, the cost of progress is death. The DM’s touchstone is the God Emperor of Dune.',
+    ],
+    [
+      'Tombe is ',
+      refs.npcs.light_13th_marshal,
+      '’s future, 4,000 years ahead: a world freed from the Dust that invents again, and pays for it in lives. It is a real wrinkle in his plan, and one he has no answer for. The question for the players: is this the future they want?',
+    ],
   ],
   plots: [
     {
