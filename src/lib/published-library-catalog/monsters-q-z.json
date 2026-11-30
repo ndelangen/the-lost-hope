@@ -40,28 +40,16 @@
       {
         "id": "printing-2b417ea192c4ca2c7562f171",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 229",
-              "Hit dice · 17d10 + 136",
-              "Challenge · 11",
-              "Size · Large",
-              "Type · Elemental",
-              "Speed · walk 30 ft., fly 60 ft., swim 90 ft.",
-              "Str · 22",
-              "Dex · 12",
-              "Con · 26",
-              "Int · 18",
-              "Wis · 17",
-              "Cha · 18"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "qabara"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Elemental"],
@@ -4116,28 +4104,16 @@
       {
         "id": "printing-7ebb5e8a7260ad5662a447aa",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 32",
-              "Hit dice · 5d8 + 10",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 15",
-              "Dex · 11",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 11"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "razerblast_initiate"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -5104,134 +5080,58 @@
       {
         "id": "printing-395ef9f77ed316c09b234672",
         "label": "DDEX3-02 - Shackles of Blood",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 13",
-              "Dex · 10",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "red_plume_patrol"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Longsword · melee · +3 to hit · reach 5 ft. · 1d8 + 1 slashing",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_02_shackles_of_blood"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-b9a59029264323b40b30b9c3",
         "label": "DDEX3-05 - Bane of the Tradeways",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 13",
-              "Dex · 10",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "red_plume_patrol"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Longsword · melee · +3 to hit · reach 5 ft. · 1d8 + 1 slashing",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_05_bane_of_the_tradeways"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-5a27ddcfcc1e833bcf64293d",
         "label": "DDEX3-12 - Hillsfar Reclaimed",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 13",
-              "Dex · 10",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "red_plume_patrol"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Longsword · melee · +3 to hit · reach 5 ft. · 1d8 + 1 slashing",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_12_hillsfar_reclaimed"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-a0b088b82f9c27d624b97326",
         "label": "DDEX3-14 - Death on the Wall",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 13",
-              "Dex · 10",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "red_plume_patrol"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Longsword · melee · +3 to hit · reach 5 ft. · 1d8 + 1 slashing",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_14_death_on_the_wall"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -8761,35 +8661,16 @@
       {
         "id": "printing-0b6e5892274f18de0f589b5a",
         "label": "DDEX3-13 - Writhing in the Dark",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 71",
-              "Hit dice · 13d8 + 13",
-              "Challenge · 9",
-              "Size · Medium",
-              "Type · Aberration",
-              "Speed · walk 30 ft.",
-              "Str · 11",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 17",
-              "Wis · 17",
-              "Cha · 19"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rogue_thought"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Tentacles · melee · +7 to hit · reach 5 ft. · 2d10 + 4 psychic",
-              "Extract Brain · melee · +7 to hit · reach 5 ft. · 10d10 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_13_writhing_in_the_dark"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -26863,32 +26744,16 @@
       {
         "id": "printing-2ad6171e65199a97e2c9495f",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 44",
-              "Hit dice · 8d8 + 8",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "skyweaver"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Dagger · melee · +4 to hit · reach 5 ft. · 1d4 + 1 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-c032caf804fded3385cd6247",
@@ -35358,32 +35223,16 @@
       {
         "id": "printing-92821eb608e21373e6e0467d",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 75",
-              "Hit dice · 10d8 + 30",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 15",
-              "Dex · 10",
-              "Con · 16",
-              "Int · 12",
-              "Wis · 11",
-              "Cha · 17"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "stonemelder_edo"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Black Earth Rod · melee · +5 to hit · reach 5 ft. · 1d6 + 2 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -42865,26 +42714,16 @@
       {
         "id": "printing-d97c044123f386d8ddb26b2b",
         "label": "DDEX2-04 - Mayhem in the Earthspur Mines",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 67",
-              "Hit dice · 9d8 + 27",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft."
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_stone_dwarf"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Hand Axe · melee · +6 to hit · reach 5 ft. · 1d6 + 4 slashing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex2_04_mayhem_in_the_earthspur_mines"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -43175,28 +43014,16 @@
       {
         "id": "printing-8758d8f14cb2f5246cf868b2",
         "label": "DDEX3-13 - Writhing in the Dark",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 97",
-              "Hit dice · 15d8 + 15",
-              "Challenge · 6",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Str · 16",
-              "Dex · 13",
-              "Con · 14",
-              "Int · 12",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "theara_gravelthumb"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_13_writhing_in_the_dark"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -46911,26 +46738,16 @@
       {
         "id": "printing-92df39cc4b6385c2920f1b9c",
         "label": "DDAL04-04 - The Marionette",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 5",
-              "Hit dice · 1d8 + 1",
-              "Challenge · 1/8",
-              "Size · Small",
-              "Type · Construct",
-              "Speed · walk 30 ft."
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "toy_soldier"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Tiny Sword · melee · +3 to hit · reach 5 ft. · 1d4 + 1 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_04_the_marionette"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -63553,32 +63370,16 @@
       {
         "id": "printing-41e4ab57aacde97ea8f1d9b4",
         "label": "DDEX2-03 - The Drowned Tower",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 114",
-              "Hit dice · 12d10 + 48",
-              "Challenge · 5",
-              "Size · Large",
-              "Type · Elemental",
-              "Speed · walk 30 ft., swim 90 ft.",
-              "Str · 18",
-              "Dex · 14",
-              "Con · 18",
-              "Int · 5",
-              "Wis · 10",
-              "Cha · 8"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "water_elemental"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +7 to hit · reach 5 ft. · 2d8 + 4 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex2_03_the_drowned_tower"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-448459d2c5db5b5aacccba72",
@@ -66314,26 +66115,16 @@
       {
         "id": "printing-546152b1ceb62b60474ac04c",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 80",
-              "Hit dice · 11d8 + 22",
-              "Challenge · 8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft., fly 60 ft."
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "whitevane"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Shortsword · melee · +8 to hit · reach 5 ft. · 1d6 + 3 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],

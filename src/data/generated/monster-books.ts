@@ -56,6 +56,7 @@ export const monsterBooks: Readonly<Record<string, string>> = {
   ddex1_10_tyranny_in_phlan: 'ddex1-10-tyranny-in-phlan',
   ddex1_11_dark_pyramid_of_sorcerer_s_isle: 'ddex1-11-dark-pyramid-of-sorcerer-s-isle',
   ddex1_12_raiders_of_the_twilight_marsh: 'ddex1-12-raiders-of-the-twilight-marsh',
+  ddex1_13_pool_of_radiance_resurgent: 'ddex1-13-pool-of-radiance-resurgent',
   ddex1_14_escape_from_phlan: 'ddex1-14-escape-from-phlan',
   ddex2_01_city_of_danger: 'ddex2-01-city-of-danger',
   ddex2_02_embers_of_elmwood: 'ddex2-02-embers-of-elmwood',
@@ -340,6 +341,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     giants_of_the_star_forge: [],
   },
   acolyte: {
+    ddep2_mulmaster_undone_v2: [],
     monster_manual_2014: [
       'basic_rules_2018',
       'hoard_of_the_dragon_queen_online_supplement',
@@ -1249,6 +1251,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   arcturia: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
+  arena_guard: {
+    ddex3_02_shackles_of_blood: [],
+  },
   argan_rael: {
     flee_mortals: [],
   },
@@ -1657,6 +1662,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ],
     srd_5_1: [],
   },
+  azer_acolyte: {
+    ddex3_15_szith_morcane_unbound: [],
+  },
+  azer_priest: {
+    ddex3_15_szith_morcane_unbound: [],
+  },
   azer_pyromancer: {
     monster_manual_2024: [],
   },
@@ -1782,10 +1793,14 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   bandit_lord: {
     tome_of_beasts: [],
   },
+  bandit_mage: {
+    ddex2_07_bounty_in_the_bog: [],
+  },
   banrion: {
     infernal_machine_rebuild: [],
   },
   banshee: {
+    ddex3_07_herald_of_the_moon: [],
     monster_manual_2014: [],
     monster_manual_2024: [],
   },
@@ -2146,6 +2161,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     d_d_world_of_warcraft: [],
   },
   black_earth_guard: {
+    ddep2_mulmaster_undone_v2: [],
     ddex2_07_bounty_in_the_bog: ['princes_of_the_apocalypse'],
   },
   black_earth_priest: {
@@ -2364,6 +2380,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     srd_5_1: [],
     srd_5_2_1: ['monster_manual_2024'],
   },
+  boar_pit_fighter: {
+    ddex2_04_mayhem_in_the_earthspur_mines: [],
+  },
   bodak: {
     ghosts_of_saltmarsh: [],
     mordenkainen_presents_monsters_of_the_multiverse: [],
@@ -2564,6 +2583,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   bredbeddle: {
     flee_mortals: [],
   },
+  breex_vandermast: {
+    ddex3_02_shackles_of_blood: [],
+  },
   bridesmaid_of_zuggtmoy: {
     out_of_the_abyss: [],
   },
@@ -2751,6 +2773,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   burlywhirl: {
     humblewood_tales: [],
+  },
+  burn_puncher: {
+    ddep2_mulmaster_undone_v2: [],
   },
   burney_the_barber: {
     baldur_s_gate_descent_into_avernus: [],
@@ -3657,6 +3682,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     morte_s_planar_parade: [],
     planescape_adventures_in_the_multiverse: [],
   },
+  crannak_smolderburn: {
+    ddep2_mulmaster_undone_v2: [],
+  },
   crater_wurm: {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: ['dungeons_of_drakkenheim'],
@@ -4288,6 +4316,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   demos_magen: {
     icewind_dale_rime_of_the_frostmaiden: [],
   },
+  dengor_bloodheart: {
+    ddex3_15_szith_morcane_unbound: [],
+  },
   dermot_wurder_tier_1: {
     critical_role_call_of_the_netherdeep: [],
   },
@@ -4756,6 +4787,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     rise_of_tiamat: [],
   },
   dragonwing: {
+    ddex1_13_pool_of_radiance_resurgent: [],
     hoard_of_the_dragon_queen: [],
   },
   drake_bakery: {
@@ -4862,6 +4894,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2014: ['out_of_the_abyss'],
   },
   drow_acolyte: {
+    ddex3_15_szith_morcane_unbound: [],
     out_of_the_abyss: [],
   },
   drow_arachnomancer: {
@@ -5371,6 +5404,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   elf_druid: {
     ddex1_11_dark_pyramid_of_sorcerer_s_isle: [],
   },
+  elf_scout: {
+    ddal04_01_the_suits_of_the_mists: [],
+  },
   eliphas_adulare: {
     keys_from_the_golden_vault: [],
   },
@@ -5626,6 +5662,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ettin_kobold: {
     tome_of_beasts_3: [],
   },
+  eugen_adi: {
+    ddal04_08_the_broken_one: [],
+  },
   euryale: {
     the_book_of_many_things: [],
   },
@@ -5637,6 +5676,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   evil_sorcerer: {
     ddep2_mulmaster_undone_v2: [],
+    ddex3_02_shackles_of_blood: [],
   },
   evoker: {
     volo_s_guide_to_monsters: [],
@@ -7021,6 +7061,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     spelljammer_adventures_in_space: [],
   },
   giant_spider: {
+    ddal04_11_the_donjon: [],
     monster_manual_2014: ['basic_rules_2018', 'hoard_of_the_dragon_queen_online_supplement'],
     monster_manual_2024: ['stranger_things_welcome_to_the_hellfire_club'],
     srd_5_1: [],
@@ -7238,6 +7279,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     out_of_the_abyss: [],
   },
   glabrezu: {
+    ddex3_04_it_s_all_in_the_blood: [],
+    ddex3_08_the_malady_of_elventree: [],
+    ddex3_16_assault_on_maerimydra: [],
     monster_manual_2014: [],
     monster_manual_2024: [],
     srd_5_1: [],
@@ -7525,6 +7569,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   goxomoc: {
     flee_mortals: [],
+  },
+  grabber_forth: {
+    ddex3_04_it_s_all_in_the_blood: [],
   },
   grabstab: {
     tomb_of_annihilation: [],
@@ -7945,6 +7992,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   gugalanna: {
     creature_codex: [],
   },
+  guild_mage: {
+    ddex3_05_bane_of_the_tradeways: [],
+    ddex3_12_hillsfar_reclaimed: [],
+  },
   gullkin: {
     tome_of_beasts_3: [],
   },
@@ -8033,6 +8084,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   half_dragon: {
     monster_manual_2024: [],
     srd_5_2_1: [],
+  },
+  half_elf_priest: {
+    ddex1_10_tyranny_in_phlan: [],
   },
   half_green_dragon_assassin: {
     rise_of_tiamat: [],
@@ -9658,6 +9712,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     storm_king_s_thunder: [],
   },
   knight: {
+    ddal04_10_the_artifact: [],
     monster_manual_2014: ['princes_of_the_apocalypse'],
     monster_manual_2024: [],
     srd_5_1: [
@@ -9733,6 +9788,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   kobold_commoner: {
     tales_from_the_yawning_portal: [],
+  },
+  kobold_cult_fanatic: {
+    ddex1_10_tyranny_in_phlan: [],
+    ddex1_12_raiders_of_the_twilight_marsh: [],
   },
   kobold_dragonshield: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
@@ -9878,6 +9937,8 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     eberron_forge_of_the_artificer: [],
   },
   kuo_toa: {
+    ddex3_08_the_malady_of_elventree: [],
+    ddex3_09_the_waydown: [],
     ghosts_of_saltmarsh: [],
     monster_manual_2014: [],
     monster_manual_2024: [],
@@ -10948,6 +11009,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   mei_jiao_shou: {
     tome_of_beasts_2: [],
   },
+  meira_faerenduil: {
+    ddex3_07_herald_of_the_moon: [],
+  },
   melannor_fellbranch: {
     waterdeep_dragon_heist: [],
   },
@@ -11515,6 +11579,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   mutagenist: {
     monsters_of_drakkenheim: [],
+  },
+  mutated_derro_savant: {
+    ddex3_16_assault_on_maerimydra: [],
   },
   mutated_drow: {
     waterdeep_dungeon_of_the_mad_mage: [],
@@ -12177,6 +12244,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   omin_dran: {
     acquisitions_incorporated: [],
+  },
+  omou: {
+    ddal04_13_the_horseman: [],
   },
   one_eyed_shiver: {
     ddep2_mulmaster_undone_v2: [],
@@ -13075,6 +13145,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   pyrrhic_podthrower: {
     tome_of_beasts_3: [],
   },
+  qabara: {
+    ddep2_mulmaster_undone_v2: [],
+  },
   qar_master_of_jackals: {
     flee_mortals: [],
   },
@@ -13359,6 +13432,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   razerblast: {
     princes_of_the_apocalypse: [],
   },
+  razerblast_initiate: {
+    ddep2_mulmaster_undone_v2: [],
+  },
   razorleaf: {
     creature_codex: [],
   },
@@ -13419,6 +13495,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   red_plume_cavalry_officer: {
     ddex3_05_bane_of_the_tradeways: [],
+  },
+  red_plume_patrol: {
+    ddex3_02_shackles_of_blood: [],
+    ddex3_05_bane_of_the_tradeways: [],
+    ddex3_12_hillsfar_reclaimed: [],
+    ddex3_14_death_on_the_wall: [],
   },
   red_plume_soldier_thug: {
     ddex3_09_the_waydown: [],
@@ -13781,6 +13863,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   rock_salamander: {
     tome_of_beasts_3: [],
   },
+  rogue_thought: {
+    ddex3_13_writhing_in_the_dark: [],
+  },
   rool: {
     storm_king_s_thunder: [],
   },
@@ -13912,6 +13997,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     out_of_the_abyss: [],
   },
   saber_toothed_tiger: {
+    ddex1_13_pool_of_radiance_resurgent: [],
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
     srd_5_2_1: ['monster_manual_2024'],
   },
@@ -15006,6 +15092,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     guildmasters_guide_to_ravnica: [],
   },
   skyweaver: {
+    ddep2_mulmaster_undone_v2: [],
     princes_of_the_apocalypse: [],
   },
   slaad_tadpole: {
@@ -15649,6 +15736,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   stonemelder: {
     princes_of_the_apocalypse: [],
   },
+  stonemelder_edo: {
+    ddep2_mulmaster_undone_v2: [],
+  },
   storm_crab: {
     bigby_presents_glory_of_the_giants: [],
   },
@@ -16247,6 +16337,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   the_pudding_king: {
     out_of_the_abyss: [],
   },
+  the_stone_dwarf: {
+    ddex2_04_mayhem_in_the_earthspur_mines: [],
+  },
   the_stranger: {
     keys_from_the_golden_vault: [],
   },
@@ -16261,6 +16354,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   the_wretched: {
     mordenkainen_s_tome_of_foes: [],
+  },
+  theara_gravelthumb: {
+    ddex3_13_writhing_in_the_dark: [],
   },
   theran_chimera: {
     mythic_odysseys_of_theros: [],
@@ -16602,6 +16698,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   tower_sage: {
     quests_from_the_infinite_staircase: [],
+  },
+  toy_soldier: {
+    ddal04_04_the_marionette: [],
   },
   traag_draconian: {
     monstrous_compendium_vol_2_dragonlance_creatures: [],
@@ -17662,6 +17761,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     mordenkainen_presents_monsters_of_the_multiverse: ['mordenkainen_s_tome_of_foes'],
   },
   water_elemental: {
+    ddex2_03_the_drowned_tower: [],
     monster_manual_2014: [],
     monster_manual_2024: [],
     rise_of_tiamat_online_supplement: [],
@@ -17811,6 +17911,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   white_maw: {
     tales_from_the_yawning_portal: [],
+  },
+  whitevane: {
+    ddep2_mulmaster_undone_v2: [],
   },
   whymsee: {
     locathah_rising: [],

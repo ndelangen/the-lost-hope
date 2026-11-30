@@ -22589,77 +22589,22 @@
       {
         "id": "printing-75c5aee7acfb60f663b00b69",
         "label": "DDAL04-11 - The Donjon",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 26",
-              "Hit dice · 4d10 + 4",
-              "Challenge · 1",
-              "Size · Large",
-              "Type · Beast",
-              "Speed · 30 ft., Climb 30 ft.",
-              "XP · 200",
-              "Str · 14",
-              "Dex · 16",
-              "Con · 12",
-              "Int · 2",
-              "Wis · 11",
-              "Cha · 4"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underground"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A long-legged brown spider with a round abdomen and pale chevrons."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "AC includes natural armor. Stealth +7. Blindsight 10 ft. Darkvision 60 ft. Passive Perception 10. No languages."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Wizards of the Coast D&D Adventurers League, Ash Law, The Donjon, version 1.0, ©2016, Appendix: Monster/NPC Statistics, printed and p. 33. https://www.dmsguild.com/product/184344/DDAL0411-The-Donjon-5e"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Spider Climb. The spider can climb difficult surfaces and move upside down on ceilings without an ability check.\n\nWeb Sense. While touching a web, it knows the exact location of any other creature touching that web.\n\nWeb Walker. Webbing does not restrict the spider’s movement."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack, +5 to hit, reach 5 ft., one creature. A hit deals 7 (1d8 + 3) piercing damage. The creature makes a DC 11 Constitution save, taking 9 (2d8) poison damage on a failure or half as much on a success. If this poison damage reduces it to 0 HP, it remains stable and is poisoned for 1 hour even if it regains HP. It is paralyzed while poisoned this way.\n\nWeb (Recharge 5–6). Ranged weapon attack, +5 to hit, range 30/60 ft., one creature. The webbing restrains the target on a hit. The restrained target can take an action and succeed on a DC 12 Strength check to break it. The web can also be attacked and destroyed. It has AC 10, 5 HP, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage."
-            ]
-          },
-          {
-            "title": "Encounter notes",
-            "lines": [
-              "The ceiling hatches in area H were once stocked with live giant spiders. They now drop dead, mold-covered specimens."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/giant-spider-e09482c1c431.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "giant_spider"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_11_the_donjon"
+          }
+        }
       },
       {
         "id": "printing-2384c81596637f94e53e0808",
@@ -42602,90 +42547,22 @@
       {
         "id": "printing-b3af61302a07ec7dfbf71031",
         "label": "DDEX1-13 - Pool of Radiance Resurgent",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 52",
-              "Hit dice · 7d10 + 14",
-              "Challenge · 2",
-              "Size · Large",
-              "Type · Beast",
-              "Speed · 40 ft.",
-              "Passive Perception · 13",
-              "XP · 450",
-              "Str · 18",
-              "Dex · 14",
-              "Con · 15",
-              "Int · 3",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Dragonspine foothills", "Rocky hills"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A stocky cat with a heavy neck and two long, curved upper canines."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3", "Stealth +6"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Beast, unaligned"]
-          },
-          {
-            "title": "Also indexed as",
-            "lines": ["Saber-Toothed Tiger"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Passive Perception 13. No listed special senses or languages."]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Wizards of the Coast, DDEX1-13 - Pool of Radiance Resurgent, March 1, 2015 release, p. 29."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Smell. The tiger has advantage on Wisdom (Perception) checks that rely on smell.\nPounce. If the tiger moves at least 20 ft. straight toward a creature and hits it with Claw on the same turn, the target must succeed on a DC 14 Strength save or fall prone. If it is prone, the tiger can make one Bite against that target as a bonus action."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack, +6 to hit, reach 5 ft., one target. On a hit, deal 10 (1d10 + 5) piercing damage.\nClaw. Melee weapon attack, +6 to hit, reach 5 ft., one target. On a hit, deal 12 (2d6 + 5) slashing damage."
-            ]
-          },
-          {
-            "title": "Encounter ecology",
-            "lines": [
-              "The travel table has 1d2 stone giants accompanied by 1d2 saber-toothed tigers. The group begins hostile, but becomes indifferent if told the party is heading to Kranun’s Crater to deal with the situation there."
-            ]
-          },
-          {
-            "title": "Printing note",
-            "lines": [
-              "Page 29 prints STR 18 (+4) and +6 to hit, with +5 in the damage formula for both attacks. This profile uses the printed formulas."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/worker-art/saber-toothed-tiger-2ee63efb99220d6f.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "saber_toothed_tiger"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_13_pool_of_radiance_resurgent"
+          }
+        }
       }
     ],
     "art": [

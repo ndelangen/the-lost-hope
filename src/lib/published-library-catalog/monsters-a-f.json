@@ -1734,32 +1734,16 @@
       {
         "id": "printing-540cc6d1978e2503bf6257d9",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 4",
-              "Hit dice · 1d8",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 10",
-              "Dex · 10",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 14",
-              "Cha · 11"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "acolyte"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Club · melee · +2 to hit · reach 5 ft. · 1d4 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-93814b10a0f4e29acdc74711",
@@ -15992,34 +15976,16 @@
       {
         "id": "printing-439ceeba7132d228e9aee130",
         "label": "DDEX3-02 - Shackles of Blood",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 11",
-              "Hit dice · 2d8 + 2",
-              "Challenge · 1/8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 13",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "arena_guard"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Spear · melee or ranged · +3 to hit · reach 5 ft. · range 20/60 ft. · 1d6 + 1 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_02_shackles_of_blood"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -21128,28 +21094,16 @@
       {
         "id": "printing-416d95151120aa236dea01fb",
         "label": "DDEX3-15 - Szith Morcane Unbound",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 46",
-              "Hit dice · 7d8 + 14",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Elemental",
-              "Speed · walk 30 ft.",
-              "Str · 17",
-              "Dex · 12",
-              "Con · 15",
-              "Int · 12",
-              "Wis · 14",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "azer_acolyte"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_15_szith_morcane_unbound"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Elemental"],
@@ -21170,28 +21124,16 @@
       {
         "id": "printing-ccdfad6ceabac50a4b5eb6cb",
         "label": "DDEX3-15 - Szith Morcane Unbound",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 77",
-              "Hit dice · 11d8 + 22",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Elemental",
-              "Speed · walk 30 ft.",
-              "Str · 17",
-              "Dex · 12",
-              "Con · 15",
-              "Int · 12",
-              "Wis · 16",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "azer_priest"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_15_szith_morcane_unbound"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Elemental"],
@@ -23181,28 +23123,16 @@
       {
         "id": "printing-c6592dd12153f59f78cc1eef",
         "label": "DDEX2-07 - Bounty in the Bog",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 9",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 17",
-              "Wis · 12",
-              "Cha · 11"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bandit_mage"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex2_07_bounty_in_the_bog"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -23300,32 +23230,16 @@
       {
         "id": "printing-3e6a981371e2edf171ddb61c",
         "label": "DDEX3-07 - Herald of the Moon",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 58",
-              "Hit dice · 13d8",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 0 ft., fly 40 ft.",
-              "Str · 1",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 12",
-              "Wis · 11",
-              "Cha · 17"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "banshee"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Corrupting Touch · melee · +4 to hit · reach 5 ft. · 3d6 + 2 necrotic"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_07_herald_of_the_moon"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-31ad46a20e555a85748ef89d",
@@ -28539,22 +28453,16 @@
       {
         "id": "printing-73ee70750056c967249ac50f",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 39",
-              "Hit dice · 6d8 + 18",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft."
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "black_earth_guard"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-b5ce526a0b9ce215babce362",
@@ -31508,38 +31416,16 @@
       {
         "id": "printing-cee63e814301920967b2bf51",
         "label": "DDEX2-04 - Mayhem in the Earthspur Mines",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 58",
-              "Hit dice · 15d8 + 45",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 16",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 15"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "boar_pit_fighter"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Pike · melee · +5 to hit · reach 10 ft. · 1d10 + 3 piercing"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The adventure lists 58 HP alongside 15d8 + 45 Hit Dice. Use 58 for the printed fixed total."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex2_04_mayhem_in_the_earthspur_mines"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -34619,32 +34505,16 @@
       {
         "id": "printing-7e8b740c5da50a093ef46131",
         "label": "DDEX3-02 - Shackles of Blood",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 71",
-              "Hit dice · 11d8 + 21",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 16",
-              "Dex · 14",
-              "Con · 14",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 15"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "breex_vandermast"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Greatsword · melee · +6 to hit · reach 5 ft. · 2d6 + 3 slashing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_02_shackles_of_blood"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -37282,32 +37152,16 @@
       {
         "id": "printing-8de4372448d9c8b24c47a551",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 22",
-              "Hit dice · 4d8 + 4",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 40 ft.",
-              "Str · 13",
-              "Dex · 15",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 14",
-              "Cha · 9"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "burn_puncher"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +4 to hit · reach 5 ft. · 1d6 + 2 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -49295,28 +49149,16 @@
       {
         "id": "printing-6fc2ad8f0faca62794363715",
         "label": "DDEP2 - Mulmaster Undone V2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 44",
-              "Hit dice · 8d6 + 12",
-              "Challenge · 3",
-              "Size · Small",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Str · 12",
-              "Dex · 15",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 11",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "crannak_smolderburn"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddep2_mulmaster_undone_v2"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -57514,35 +57356,16 @@
       {
         "id": "printing-c1abfb88a68efd5b841559bd",
         "label": "DDEX3-15 - Szith Morcane Unbound",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 224",
-              "Hit dice · 18d12 + 108",
-              "Challenge · 11",
-              "Size · Huge",
-              "Type · Giant",
-              "Speed · walk 30 ft.",
-              "Str · 25",
-              "Dex · 9",
-              "Con · 23",
-              "Int · 10",
-              "Wis · 16",
-              "Cha · 13"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dengor_bloodheart"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Greatsword · melee · +12 to hit · reach 10 ft. · 6d6 + 7 slashing",
-              "Rock · ranged · +12 to hit · range 60/240 ft. · 4d10 + 7 bludgeoning"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_15_szith_morcane_unbound"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -65714,28 +65537,16 @@
       {
         "id": "printing-d66099b5cfba7e0161271460",
         "label": "DDEX1-13 - Pool of Radiance Resurgent",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 11",
-              "Dex · 16",
-              "Con · 13",
-              "Int · 11",
-              "Wis · 11",
-              "Cha · 13"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "dragonwing"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_13_pool_of_radiance_resurgent"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-620c310ddc3add26da44657e",
@@ -68578,32 +68389,16 @@
       {
         "id": "printing-0f5eedcb3617e1be247f7941",
         "label": "DDEX3-15 - Szith Morcane Unbound",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 13",
-              "Hit dice · 3d8",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 11",
-              "Wis · 12",
-              "Cha · 12"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "drow_acolyte"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Shortsword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_15_szith_morcane_unbound"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-bfa8c9e23c03b7ed1c5ac7b3",
@@ -76149,35 +75944,16 @@
       {
         "id": "printing-9a764f6ab7e9e9c704af32e9",
         "label": "DDAL04-01 - The Suits of the Mists",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 13",
-              "Hit dice · 3d8",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 35 ft.",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 12",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "elf_scout"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Short Sword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 slashing",
-              "Longbow · ranged · +4 to hit · range 150/600 ft. · 1d8 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_01_the_suits_of_the_mists"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -80065,32 +79841,16 @@
       {
         "id": "printing-39ae390f4b183f8f2ba587d6",
         "label": "DDAL04-08 - The Broken One",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 150",
-              "Hit dice · 20d8 + 60",
-              "Challenge · 7",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 45 ft.",
-              "Str · 16",
-              "Dex · 14",
-              "Con · 17",
-              "Int · 13",
-              "Wis · 12",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "eugen_adi"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Consuming Bite · melee · +7 to hit · reach 5 ft. · 1d6 + 3 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_08_the_broken_one"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -80190,34 +79950,16 @@
       {
         "id": "printing-e276b5341bfd0b2f67854bf6",
         "label": "DDEX3-02 - Shackles of Blood",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 9",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 11",
-              "Wis · 12",
-              "Cha · 17"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "evil_sorcerer"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_02_shackles_of_blood"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],

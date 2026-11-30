@@ -9600,101 +9600,44 @@
       {
         "id": "printing-9eced74a33123b42779e568f",
         "label": "DDEX3-04 - It's All in the Blood",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 157",
-              "Hit dice · 15d10 + 75",
-              "Challenge · 9",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · walk 40 ft.",
-              "Str · 20",
-              "Dex · 15",
-              "Con · 21",
-              "Int · 19",
-              "Wis · 17",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "glabrezu"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Pincer · melee · +9 to hit · reach 10 ft. · 2d10 + 5 bludgeoning",
-              "Fist · melee · +9 to hit · reach 5 ft. · 2d4 + 2 bludgeoning"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_04_it_s_all_in_the_blood"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-01a140c9af289eb8d17dc52c",
         "label": "DDEX3-08 - The Malady of Elventree",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 157",
-              "Hit dice · 15d10 + 75",
-              "Challenge · 9",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · walk 40 ft.",
-              "Str · 20",
-              "Dex · 15",
-              "Con · 21",
-              "Int · 19",
-              "Wis · 17",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "glabrezu"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Pincer · melee · +9 to hit · reach 10 ft. · 2d10 + 5 bludgeoning",
-              "Fist · melee · +9 to hit · reach 5 ft. · 2d4 + 2 bludgeoning"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_08_the_malady_of_elventree"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-e1106840071aa7e8c082becf",
         "label": "DDEX3-16 - Assault on Maerimydra",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 157",
-              "Hit dice · 15d10 + 75",
-              "Challenge · 9",
-              "Size · Large",
-              "Type · Fiend",
-              "Speed · walk 40 ft.",
-              "Str · 20",
-              "Dex · 15",
-              "Con · 21",
-              "Int · 19",
-              "Wis · 17",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "glabrezu"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Pincer · melee · +9 to hit · reach 10 ft. · 2d10 + 5 bludgeoning",
-              "Fist · melee · +9 to hit · reach 5 ft. · 2d4 + 2 bludgeoning"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_16_assault_on_maerimydra"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-c5ff3ae4a0b2d55b0741ab0a",
@@ -14638,34 +14581,16 @@
       {
         "id": "printing-5b314b5255d414268b892e8c",
         "label": "DDEX3-04 - It's All in the Blood",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 20",
-              "Wis · 15",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "grabber_forth"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_04_it_s_all_in_the_blood"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -20756,66 +20681,30 @@
       {
         "id": "printing-c239d32994c7ed6b34f3dff0",
         "label": "DDEX3-05 - Bane of the Tradeways",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 9",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 17",
-              "Wis · 12",
-              "Cha · 11"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "guild_mage"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_05_bane_of_the_tradeways"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-f458c82331c9649b6589e6fd",
         "label": "DDEX3-12 - Hillsfar Reclaimed",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 22",
-              "Hit dice · 5d8",
-              "Challenge · 1",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 9",
-              "Dex · 14",
-              "Con · 11",
-              "Int · 17",
-              "Wis · 12",
-              "Cha · 11"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "guild_mage"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_12_hillsfar_reclaimed"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -22093,32 +21982,16 @@
       {
         "id": "printing-8a3b00ab2d0f778a6d229fd4",
         "label": "DDEX1-10 - Tyranny in Phlan",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 27",
-              "Hit dice · 5d8 + 5",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Str · 10",
-              "Dex · 10",
-              "Con · 12",
-              "Int · 13",
-              "Wis · 16",
-              "Cha · 13"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "half_elf_priest"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Mace · melee · +2 to hit · reach 5 ft. · 1d6 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_10_tyranny_in_phlan"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -41638,35 +41511,16 @@
       {
         "id": "printing-956f4248b9f83727b11f03e5",
         "label": "DDAL04-10 - The Artifact",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 20",
-              "Hit points · 52",
-              "Hit dice · 8d8 + 16",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 16",
-              "Dex · 11",
-              "Con · 14",
-              "Int · 11",
-              "Wis · 11",
-              "Cha · 15"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "knight"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Longsword · melee · +5 to hit · 1d8 + 3 slashing",
-              "Heavy Crossbow · ranged · +2 to hit · range 100/400 ft. · 1d10 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_10_the_artifact"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-7105d128b165a7b106ba3d5c",
@@ -42353,66 +42207,30 @@
       {
         "id": "printing-f95b078f8627f1a500ad3f48",
         "label": "DDEX1-10 - Tyranny in Phlan",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 13",
-              "Cha · 14"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kobold_cult_fanatic"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_10_tyranny_in_phlan"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-69c2d4c792801e89d16c05c5",
         "label": "DDEX1-12 - Raiders of the Twilight Marsh",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 33",
-              "Hit dice · 6d8 + 6",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 11",
-              "Dex · 14",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 13",
-              "Cha · 14"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kobold_cult_fanatic"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +4 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_12_raiders_of_the_twilight_marsh"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -44936,62 +44754,30 @@
       {
         "id": "printing-d7cb0e204c9c4381d173c5b9",
         "label": "DDEX3-08 - The Malady of Elventree",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 18",
-              "Hit dice · 4d8",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft., swim 30 ft.",
-              "Str · 13",
-              "Dex · 10",
-              "Con · 11",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 8"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kuo_toa"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Bite · melee · +3 to hit · reach 5 ft. · 1d4 + 1 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_08_the_malady_of_elventree"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-2d2171d4240d59403fe9e715",
         "label": "DDEX3-09 - The Waydown",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 18",
-              "Hit dice · 4d8",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft., swim 30 ft.",
-              "Str · 13",
-              "Dex · 10",
-              "Con · 11",
-              "Int · 11",
-              "Wis · 10",
-              "Cha · 8"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kuo_toa"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Bite · melee · +3 to hit · reach 5 ft. · 1d4 + 1 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_09_the_waydown"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-12dcc2d1d2496f3d2329c464",
@@ -58852,35 +58638,16 @@
       {
         "id": "printing-3e5538ad7e89f77a7258024d",
         "label": "DDEX3-07 - Herald of the Moon",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 91",
-              "Hit dice · 14d8 + 28",
-              "Challenge · 8",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 0 ft., fly 40 ft.",
-              "Str · 7",
-              "Dex · 16",
-              "Con · 16",
-              "Int · 13",
-              "Wis · 11",
-              "Cha · 17"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "meira_faerenduil"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shortsword · melee · +7 to hit · reach 5 ft. · 1d6 + 3 piercing",
-              "Oathbow · ranged · +7 to hit · range 150/600 ft. · 1d6 + 3 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_07_herald_of_the_moon"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -66336,35 +66103,16 @@
       {
         "id": "printing-1eed02fcb0e2dbe37716576e",
         "label": "DDEX3-16 - Assault on Maerimydra",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 110",
-              "Hit dice · 13d10 + 39",
-              "Challenge · 7",
-              "Size · Large",
-              "Type · Humanoid",
-              "Speed · walk 30 ft., fly 30 ft.",
-              "Str · 19",
-              "Dex · 11",
-              "Con · 16",
-              "Int · 14",
-              "Wis · 12",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mutated_derro_savant"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claw · melee · +7 to hit · reach 5 ft. · 1d8 + 4 slashing",
-              "Glaive · melee · +7 to hit · 2d10 + 4 slashing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_16_assault_on_maerimydra"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -74692,28 +74440,16 @@
       {
         "id": "printing-37fe55e07826f58af2a25e3f",
         "label": "DDAL04-13 - The Horseman",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 136",
-              "Hit dice · 21d8 + 42",
-              "Challenge · 10",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 40 ft.",
-              "Str · 13",
-              "Dex · 18",
-              "Con · 15",
-              "Int · 16",
-              "Wis · 17",
-              "Cha · 12"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "omou"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_13_the_horseman"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
