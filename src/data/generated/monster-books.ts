@@ -1995,6 +1995,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   behtu: {
     tome_of_beasts: [],
   },
+  bekra_gatepin: {
+    the_lost_hope_dm_library: [],
+  },
   bel: {
     baldur_s_gate_descent_into_avernus: [],
     chains_of_asmodeus: [],
@@ -2666,6 +2669,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   bruna: {
     plane_shift_innistrad: [],
+  },
+  bruni_telltale: {
+    the_lost_hope_dm_library: [],
   },
   brusipha: {
     the_book_of_many_things: [],
@@ -3545,6 +3551,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   copperkill_slime: {
     tome_of_beasts_3: [],
+  },
+  cora_spindle: {
+    the_lost_hope_dm_library: [],
   },
   coral: {
     misplaced_monsters_volume_1: [],
@@ -4591,6 +4600,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   dolphin_delighter: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
   },
+  doma_three_notches: {
+    the_lost_hope_dm_library: [],
+  },
   domestic_wonder: {
     forgotten_realms_adventures_in_faer_n: [],
   },
@@ -4649,6 +4661,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   doru: {
     curse_of_strahd: [],
+  },
+  dovar_sleetstep: {
+    the_lost_hope_dm_library: [],
   },
   dr_cassee_dannell: {
     keys_from_the_golden_vault: [],
@@ -5259,6 +5274,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   edjet_initiate: {
     tome_of_beasts_2: [],
+  },
+  edris_tallowmark: {
+    the_lost_hope_dm_library: [],
   },
   edwin_odesseiron: {
     minsc_and_boo_s_journal_of_villainy: [],
@@ -8961,6 +8979,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ikuchi: {
     tome_of_beasts_2: [],
   },
+  ili_venn: {
+    the_lost_hope_dm_library: [],
+  },
   illhveli_kembingur: {
     tome_of_beasts_2: [],
   },
@@ -9141,6 +9162,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   iona: {
     plane_shift_zendikar: [],
+  },
+  ira_stonecup: {
+    the_lost_hope_dm_library: [],
   },
   irda_seeker: {
     monstrous_compendium_vol_2_dragonlance_creatures: [],
@@ -10198,6 +10222,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   lestheris_soldrei: {
     flee_mortals: [],
   },
+  lethir_span: {
+    the_lost_hope_dm_library: [],
+  },
   leucrotta: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     volo_s_guide_to_monsters: [],
@@ -11154,6 +11181,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   mimic_mimiature: {
     flee_mortals: [],
   },
+  mina_letterturn: {
+    the_lost_hope_dm_library: [],
+  },
   minazorond: {
     dungeons_of_drakkenheim: [],
     monsters_of_drakkenheim: [],
@@ -11817,6 +11847,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   nepartak: {
     tomb_of_annihilation: [],
   },
+  nera_softchime: {
+    the_lost_hope_dm_library: [],
+  },
   nereid: {
     tales_from_the_yawning_portal: [],
   },
@@ -11837,6 +11870,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   nerubian_warrior: {
     d_d_world_of_warcraft: [],
+  },
+  nessa_lowbranch: {
+    the_lost_hope_dm_library: [],
   },
   nevermind_gnome_inventor: {
     monstrous_compendium_vol_2_dragonlance_creatures: [],
@@ -12649,6 +12685,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   pegasus: {
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
     monster_manual_2024: ['srd_5_2_1'],
+  },
+  pell_reedgate: {
+    the_lost_hope_dm_library: [],
   },
   peluda_drake: {
     creature_codex: [],
@@ -13677,6 +13716,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ravenloft_the_horrors_within: [],
     van_richten_s_guide_to_ravenloft: [],
   },
+  rellan_ropewalk: {
+    the_lost_hope_dm_library: [],
+  },
   remallia_haventree: {
     waterdeep_dragon_heist: [],
   },
@@ -14466,6 +14508,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   seth_the_shapeshifting_dragon: {
     misplaced_monsters_volume_1: [],
   },
+  sethra_spoke: {
+    the_lost_hope_dm_library: [],
+  },
+  sethren_roofglass: {
+    the_lost_hope_dm_library: [],
+  },
   severin: {
     rise_of_tiamat: [],
   },
@@ -14940,6 +14988,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   skeemo_weirdbottle: {
     waterdeep_dragon_heist: [],
   },
+  skel_downwind: {
+    the_lost_hope_dm_library: [],
+  },
   skeletal_alchemist: {
     ghosts_of_saltmarsh: [],
   },
@@ -15275,6 +15326,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   soulstinger_demon: {
     plane_shift_amonkhet: [],
+  },
+  sova_hingehand: {
+    the_lost_hope_dm_library: [],
   },
   space_clown: {
     spelljammer_adventures_in_space: [],
@@ -17262,6 +17316,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   varnyr: {
     candlekeep_mysteries: [],
   },
+  vasha_kilnline: {
+    the_lost_hope_dm_library: [],
+  },
   vasilka: {
     curse_of_strahd: [],
   },
@@ -18364,6 +18421,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   yek: {
     creature_codex: [],
+  },
+  yekka_reedbank: {
+    the_lost_hope_dm_library: [],
   },
   yellow_musk_creeper: {
     tomb_of_annihilation: [],
