@@ -46,7 +46,7 @@ export function EntityCollection({
 }
 
 /** A grid of entity cards that link to their pages, each with its kind's icon or its own. */
-export function EntityCardGrid({
+function EntityCardGrid({
   items,
   iconForItem,
 }: {

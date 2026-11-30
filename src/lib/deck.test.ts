@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
-import { deckCards } from '#/lib/dm-campaign'
+import { gameDeckCards } from '#/lib/games'
 
 import { type DeckCard, buildDeck, cardStatus, drawCards, shuffle } from './deck'
+
+/** Every card of the deck the Fiddler's Draw is played with, as the DM's deck table reads them. */
+const deckCards = gameDeckCards(SOURCE_REGISTRIES.game.the_fiddler_s_draw, SOURCE_REGISTRIES)
 
 /** A small deterministic generator (mulberry32), so a shuffle can be repeated. */
 function seeded(seed: number) {

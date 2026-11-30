@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 
 import { entityHref, sortedSessions } from '#/lib/campaign'
+import { DECK_GAME_SLUG } from '#/lib/games'
 import { cn } from '#/lib/utils'
 
 const linkClass =
@@ -46,9 +47,11 @@ export function DmQuickLinks({ stackAt = 'lg' }: { stackAt?: 'lg' | 'xl' | 'neve
       <Link to="/dm/now" className={linkClass}>
         <Sword className="size-4" /> Now
       </Link>
-      <Link to="/dm/tools/deck-of-many-things" className={linkClass}>
-        <Layers className="size-4" /> Deck
-      </Link>
+      {DECK_GAME_SLUG ? (
+        <Link to="/dm/games/$slug" params={{ slug: DECK_GAME_SLUG }} className={linkClass}>
+          <Layers className="size-4" /> Deck
+        </Link>
+      ) : null}
       <Link to="/dm/tools/fight-sims" className={linkClass}>
         <ChartBar className="size-4" /> Fight sims
       </Link>

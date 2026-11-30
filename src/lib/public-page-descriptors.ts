@@ -1,7 +1,6 @@
 import type { EntityKind } from '#/definitions/kind'
 import { DEFAULT_LOCATION_ILLUSTRATION } from '#/definitions/media'
 import {
-  COLLECTIONS,
   COLLECTION_LABELS,
   INDEXED_COLLECTIONS,
   allEntities,
@@ -295,7 +294,7 @@ function detailDescriptor(entity: Entity): PublicPageDescriptor {
 
 export const PUBLIC_PAGE_DESCRIPTORS: readonly PublicPageDescriptor[] = [
   ...STATIC_PAGES,
-  ...COLLECTIONS.flatMap((kind) => allEntities(kind).map(detailDescriptor)),
+  ...INDEXED_COLLECTIONS.flatMap((kind) => allEntities(kind).map(detailDescriptor)),
 ]
 
 // The reader uses the query string to render the requested page on the server.
@@ -329,8 +328,8 @@ export function validatePublicPageDescriptors(): string[] {
     if (!page.title.trim()) errors.push(`Missing title: ${page.path}`)
     if (!page.description.trim()) errors.push(`Missing description: ${page.path}`)
   }
-  if (PUBLIC_PAGE_DESCRIPTORS.length !== 597) {
-    errors.push(`Expected 597 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
+  if (PUBLIC_PAGE_DESCRIPTORS.length !== 571) {
+    errors.push(`Expected 571 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
   }
   return errors
 }

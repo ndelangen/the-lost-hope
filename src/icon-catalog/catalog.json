@@ -299676,6 +299676,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/minus",
       "usedIn": [
+        "src/components/deck-table.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/party-tokens.tsx",
@@ -305515,6 +305516,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/plus",
       "usedIn": [
+        "src/components/deck-table.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/encounter/preset-buttons.tsx",
@@ -305524,7 +305526,6 @@
         "src/components/dm/shop/add-from-library.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
         "src/components/play/condition-panel.tsx",
-        "src/routes/dm/tools/deck-of-many-things.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
     },
@@ -307604,6 +307605,7 @@
       "sourceUrl": "https://lucide.dev/icons/rotate-ccw",
       "usedIn": [
         "src/components/correction-form.tsx",
+        "src/components/deck-table.tsx",
         "src/components/dm/dm-effects-panel.tsx",
         "src/components/dm/encounter/ability-controls.tsx",
         "src/components/dm/encounter/combatant-panel.tsx",
@@ -307614,8 +307616,7 @@
         "src/components/dm/shop/price-cell.tsx",
         "src/components/player-screen/dock/parts.tsx",
         "src/components/player-screen/dock/screen-monitor.tsx",
-        "src/components/player-screen/grid-controls.tsx",
-        "src/routes/dm/tools/deck-of-many-things.tsx"
+        "src/components/player-screen/grid-controls.tsx"
       ]
     },
     {
@@ -322369,7 +322370,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/thumbs-down",
       "usedIn": [
-        "src/routes/dm/tools/deck-of-many-things.tsx"
+        "src/components/deck-table.tsx"
       ]
     },
     {
@@ -322394,7 +322395,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/thumbs-up",
       "usedIn": [
-        "src/routes/dm/tools/deck-of-many-things.tsx"
+        "src/components/deck-table.tsx"
       ]
     },
     {
@@ -328195,6 +328196,7 @@
       "sourceUrl": "https://lucide.dev/icons/x",
       "usedIn": [
         "src/components/campaign-shell.tsx",
+        "src/components/deck-table.tsx",
         "src/components/dm/dm-effects-panel.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/combat-status.tsx",
@@ -328210,7 +328212,6 @@
         "src/components/play/hp-pad.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",
-        "src/routes/dm/tools/deck-of-many-things.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
     },

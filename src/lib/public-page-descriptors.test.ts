@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { DEFAULT_LOCATION_ILLUSTRATION } from '#/definitions/media'
-import { COLLECTIONS, allEntities, getEntity } from '#/lib/campaign'
+import { INDEXED_COLLECTIONS, allEntities, getEntity } from '#/lib/campaign'
 import {
   locationIllustrationImageCandidate,
   PRERENDERED_PUBLIC_PAGE_DESCRIPTORS,
@@ -13,9 +13,12 @@ import {
 import { canonicalUrl, publicPageHead, socialImagePath } from '#/lib/public-page-metadata'
 
 describe('public page descriptors', () => {
-  it('exhaustively projects 17 non-entity pages and every registry entity', () => {
-    const detailCount = COLLECTIONS.reduce((count, kind) => count + allEntities(kind).length, 0)
-    expect(detailCount).toBe(580)
+  it('exhaustively projects 17 non-entity pages and every record with a page of its own', () => {
+    const detailCount = INDEXED_COLLECTIONS.reduce(
+      (count, kind) => count + allEntities(kind).length,
+      0,
+    )
+    expect(detailCount).toBe(554)
     expect(PUBLIC_PAGE_DESCRIPTORS).toHaveLength(17 + detailCount)
     expect(validatePublicPageDescriptors()).toEqual([])
   })

@@ -1,11 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
 import { Minus, Plus, RotateCcw, ThumbsDown, ThumbsUp, X } from 'lucide-react'
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { GiCardDraw } from 'react-icons/gi'
 
 import { DECK_TONES, DeckCardBack, DeckCardFace, DeckCardFlip } from '#/components/deck-card-face'
-import { DmFaces } from '#/components/dm/dm-faces'
-import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { EntityReference } from '#/components/entity-reference'
 import { refLink } from '#/lib/campaign'
 import {
@@ -17,15 +14,7 @@ import {
   cardStatus,
   drawCards,
 } from '#/lib/deck'
-import { deckCards } from '#/lib/dm-campaign'
 import { cn } from '#/lib/utils'
-
-export const Route = createFileRoute('/dm/tools/deck-of-many-things')({
-  head: () => ({
-    meta: [{ title: 'Deck of Many Things | DM' }],
-  }),
-  component: DeckPage,
-})
 
 const TONE_BADGES: Record<CardTone, string> = {
   good: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200',
@@ -36,15 +25,30 @@ const TONE_BADGES: Record<CardTone, string> = {
 /** The pause between two cards of one draw turning over. */
 const FLIP_STAGGER_MS = 450
 
-const byKey = new Map(deckCards.map((card) => [card.key, card]))
-
 const chipClass = (active: boolean) =>
   cn(
     'border-border rounded-md border px-2.5 py-1',
     active ? 'bg-foreground text-background' : 'hover:bg-muted',
   )
 
-function DeckPage() {
+/** The element id of a card on the deck table, which a link to the card opens. */
+export function deckCardAnchor(slug: string) {
+  return `card-${slug}`
+}
+
+/**
+ * A card-drawing game's table: every card face to open and read, and, for the DM, the draw tool
+ * (pick which cards are in the deck, draw some, shuffle them back).
+ */
+export function DeckTable({
+  cards: deckCards,
+  drawing,
+}: {
+  cards: readonly (DeckCard & { slug: string })[]
+  /** Show the draw tool; without it the table only lists the cards. */
+  drawing: boolean
+}) {
+  const byKey = useMemo(() => new Map(deckCards.map((card) => [card.key, card])), [deckCards])
   const [mode, setMode] = useState<DeckMode>('full')
   const [custom, setCustom] = useState<Set<string>>(
     () => new Set(deckCards.filter((card) => card.classic).map((card) => card.key)),
@@ -55,6 +59,17 @@ function DeckPage() {
   const [count, setCount] = useState(1)
   const [toneFilter, setToneFilter] = useState<CardTone | undefined>()
   const [opened, setOpened] = useState<string | undefined>()
+  // A link to a card (`#card-<slug>`) opens it.
+  useEffect(() => {
+    const open = () => {
+      const slug = window.location.hash.replace(/^#card-/u, '')
+      const card = deckCards.find((candidate) => candidate.slug === slug)
+      if (card) setOpened(card.key)
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [deckCards])
 
   const reset = (nextMode = mode, nextCustom = custom) => {
     setRemaining(buildDeck(deckCards, nextMode, nextCustom))
@@ -85,21 +100,13 @@ function DeckPage() {
   const deckSize = remaining.length + drawn.length
   const listed = useMemo(
     () => deckCards.filter((card) => !toneFilter || card.tone === toneFilter),
-    [toneFilter],
+    [deckCards, toneFilter],
   )
   const openedCard = opened ? byKey.get(opened) : undefined
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="grid min-w-0 grid-cols-1 content-start gap-6">
-        <div className="grid gap-1">
-          <h1 className="text-3xl font-bold">Deck of Many Things</h1>
-          <p className="text-muted-foreground text-sm">
-            The 55-card deck the Fiddler plays: the 22 classic cards and 33 more. Drawn cards stay
-            out until you shuffle them back.
-          </p>
-        </div>
-
+    <div className="grid min-w-0 grid-cols-1 content-start gap-6">
+      {drawing ? (
         <section className="border-border bg-card grid gap-4 rounded-xl border p-3 text-sm sm:p-4">
           <div className="grid gap-2">
             <div className="flex flex-wrap gap-1.5">
@@ -215,103 +222,102 @@ function DeckPage() {
             </div>
           </div>
         </section>
+      ) : null}
 
-        {drawn.length > 0 ? (
-          <section className="grid gap-3">
-            <h2 className="text-xl font-semibold">Drawn</h2>
-            <ol className="grid gap-4">
-              {drawn.map(({ key, delay }, index) => {
-                const card = byKey.get(key)!
-                return (
-                  <li
-                    key={key}
-                    className="border-border bg-card grid gap-4 rounded-xl border p-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:p-4"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpened(key)}
-                      aria-label={`Open ${card.name}`}
-                      className="mx-auto w-48 rounded-lg outline-offset-4 sm:w-full"
-                    >
-                      <DeckCardFlip delay={delay}>
-                        <DeckCardFace card={card} />
-                      </DeckCardFlip>
-                    </button>
-                    <div
-                      className="deck-reading grid content-start gap-3"
-                      style={{ '--deck-flip-delay': `${delay}ms` } as CSSProperties}
-                    >
-                      <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                        Draw {drawn.length - index}
-                      </p>
-                      <CardReading card={card} />
-                    </div>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-        ) : null}
-
+      {drawing && drawn.length > 0 ? (
         <section className="grid gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-xl font-semibold">All 55 cards</h2>
-            <div className="flex flex-wrap gap-1.5 text-sm">
-              {([undefined, 'good', 'mixed', 'bad'] as const).map((tone) => (
-                <button
-                  key={tone ?? 'all'}
-                  type="button"
-                  aria-pressed={toneFilter === tone}
-                  onClick={() => setToneFilter(tone)}
-                  className={chipClass(toneFilter === tone)}
-                >
-                  {tone ? DECK_TONES[tone].label : 'All'} (
-                  {deckCards.filter((card) => !tone || card.tone === tone).length})
-                </button>
-              ))}
-            </div>
-          </div>
-          <p className="text-muted-foreground text-sm">
-            Faded cards are not in this deck. Tap a card to read it.
-          </p>
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6">
-            {listed.map((card) => {
-              const status = cardStatus(card.key, remaining, drawnKeys)
+          <h2 className="text-xl font-semibold">Drawn</h2>
+          <ol className="grid gap-4">
+            {drawn.map(({ key, delay }, index) => {
+              const card = byKey.get(key)!
               return (
-                <li key={card.key} className="relative">
+                <li
+                  key={key}
+                  className="border-border bg-card grid gap-4 rounded-xl border p-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:p-4"
+                >
                   <button
                     type="button"
-                    onClick={() => setOpened(card.key)}
+                    onClick={() => setOpened(key)}
                     aria-label={`Open ${card.name}`}
-                    className="block w-full rounded-lg outline-offset-4 transition-transform duration-200 hover:-translate-y-1"
+                    className="mx-auto w-48 rounded-lg outline-offset-4 sm:w-full"
                   >
-                    <DeckCardFace
-                      card={card}
-                      className={cn(status === 'left-out' && 'opacity-35 grayscale')}
-                    />
+                    <DeckCardFlip delay={delay}>
+                      <DeckCardFace card={card} />
+                    </DeckCardFlip>
                   </button>
-                  {status === 'drawn' ? (
-                    <span className="bg-foreground text-background pointer-events-none absolute top-1/3 left-1/2 -translate-1/2 -rotate-12 rounded px-2 py-0.5 text-xs font-semibold tracking-wide uppercase shadow">
-                      Drawn
-                    </span>
-                  ) : null}
-                  {card.draws.length ? (
-                    <div
-                      className="pointer-events-none absolute -right-1 -bottom-1"
-                      title={`Drawn in the campaign by ${card.draws.map((entry) => refLink(entry.by)?.name).join(', ')}`}
-                    >
-                      <DmFaces people={card.draws.map((entry) => entry.by)} size="sm" max={3} />
-                    </div>
-                  ) : null}
+                  <div
+                    className="deck-reading grid content-start gap-3"
+                    style={{ '--deck-flip-delay': `${delay}ms` } as CSSProperties}
+                  >
+                    <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                      Draw {drawn.length - index}
+                    </p>
+                    <CardReading card={card} />
+                  </div>
                 </li>
               )
             })}
-          </ul>
+          </ol>
         </section>
-      </div>
-      <aside className="order-first grid min-w-0 content-start gap-4 xl:sticky xl:top-20 xl:order-none">
-        <DmQuickLinks stackAt="xl" />
-      </aside>
+      ) : null}
+
+      <section className="grid gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="text-xl font-semibold">
+            {drawing ? `All ${deckCards.length} cards` : `Cards drawn so far · ${deckCards.length}`}
+          </h2>
+          <div className="flex flex-wrap gap-1.5 text-sm">
+            {([undefined, 'good', 'mixed', 'bad'] as const).map((tone) => (
+              <button
+                key={tone ?? 'all'}
+                type="button"
+                aria-pressed={toneFilter === tone}
+                onClick={() => setToneFilter(tone)}
+                className={chipClass(toneFilter === tone)}
+              >
+                {tone ? DECK_TONES[tone].label : 'All'} (
+                {deckCards.filter((card) => !tone || card.tone === tone).length})
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="text-muted-foreground text-sm">
+          {drawing ? 'Faded cards are not in this deck. ' : ''}Tap a card to read it.
+        </p>
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6">
+          {listed.map((card) => {
+            const status = cardStatus(card.key, remaining, drawnKeys)
+            return (
+              <li key={card.key} id={deckCardAnchor(card.slug)} className="relative scroll-mt-20">
+                <button
+                  type="button"
+                  onClick={() => setOpened(card.key)}
+                  aria-label={`Open ${card.name}`}
+                  className="block w-full rounded-lg outline-offset-4 transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <DeckCardFace
+                    card={card}
+                    className={cn(status === 'left-out' && 'opacity-35 grayscale')}
+                  />
+                </button>
+                {status === 'drawn' ? (
+                  <span className="bg-foreground text-background pointer-events-none absolute top-1/3 left-1/2 -translate-1/2 -rotate-12 rounded px-2 py-0.5 text-xs font-semibold tracking-wide uppercase shadow">
+                    Drawn
+                  </span>
+                ) : null}
+                {card.draws.length ? (
+                  <span
+                    className="bg-background/90 border-border pointer-events-none absolute -right-1 -bottom-1 rounded-full border px-1.5 text-xs font-semibold tabular-nums shadow-sm"
+                    title={`Drawn in the campaign by ${card.draws.map((entry) => refLink(entry.by)?.name).join(', ')}`}
+                  >
+                    ×{card.draws.length}
+                  </span>
+                ) : null}
+              </li>
+            )
+          })}
+        </ul>
+      </section>
 
       <CardDialog card={openedCard} onClose={() => setOpened(undefined)} />
     </div>
@@ -410,6 +416,7 @@ function CardReading({ card }: { card: DeckCard }) {
       {card.draws.length ? (
         <ul className="border-border grid gap-1.5 border-t pt-3 text-sm">
           {card.draws.map((draw) => {
+            const by = refLink(draw.by)
             const at = refLink(draw.at)
             const outcomes = draw.effects.flatMap((ref) => refLink(ref) ?? [])
             return (
@@ -417,8 +424,8 @@ function CardReading({ card }: { card: DeckCard }) {
                 key={`${draw.by.key}:${draw.at.key}`}
                 className="flex flex-wrap items-center gap-2"
               >
-                <DmFaces people={[draw.by]} size="sm" />
-                <span>Drawn by {refLink(draw.by)?.name}</span>
+                <span>Drawn by</span>
+                {by ? <EntityReference kind={by.kind} slug={by.slug} label={by.name} /> : null}
                 {at ? (
                   <EntityReference kind={at.kind} slug={at.slug} label={`day ${draw.day}`} />
                 ) : null}

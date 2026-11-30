@@ -37,7 +37,6 @@ import { Route as PcsIndexRouteImport } from './routes/pcs/index'
 import { Route as QuestsIndexRouteImport } from './routes/quests/index'
 import { Route as SessionsIndexRouteImport } from './routes/sessions/index'
 import { Route as BeastsDetailSlugRouteImport } from './routes/beasts/detail.$slug'
-import { Route as CardsDetailSlugRouteImport } from './routes/cards/detail.$slug'
 import { Route as DmArcsIndexRouteImport } from './routes/dm/arcs/index'
 import { Route as DmArcsSlugRouteImport } from './routes/dm/arcs/$slug'
 import { Route as DmGamesSlugRouteImport } from './routes/dm/games/$slug'
@@ -48,7 +47,6 @@ import { Route as DmNpcsNewRouteImport } from './routes/dm/npcs/new'
 import { Route as DmScenesIndexRouteImport } from './routes/dm/scenes/index'
 import { Route as DmScenesSlugRouteImport } from './routes/dm/scenes/$slug'
 import { Route as DmToolsArtStylesRouteImport } from './routes/dm/tools/art-styles'
-import { Route as DmToolsDeckOfManyThingsRouteImport } from './routes/dm/tools/deck-of-many-things'
 import { Route as DmToolsFightSimsRouteImport } from './routes/dm/tools/fight-sims'
 import { Route as EffectsDetailSlugRouteImport } from './routes/effects/detail.$slug'
 import { Route as EventsDetailSlugRouteImport } from './routes/events/detail.$slug'
@@ -208,11 +206,6 @@ const BeastsDetailSlugRoute = BeastsDetailSlugRouteImport.update({
   path: '/beasts/detail/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CardsDetailSlugRoute = CardsDetailSlugRouteImport.update({
-  id: '/cards/detail/$slug',
-  path: '/cards/detail/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DmArcsIndexRoute = DmArcsIndexRouteImport.update({
   id: '/arcs/',
   path: '/arcs/',
@@ -261,11 +254,6 @@ const DmScenesSlugRoute = DmScenesSlugRouteImport.update({
 const DmToolsArtStylesRoute = DmToolsArtStylesRouteImport.update({
   id: '/tools/art-styles',
   path: '/tools/art-styles',
-  getParentRoute: () => DmRouteRoute,
-} as any)
-const DmToolsDeckOfManyThingsRoute = DmToolsDeckOfManyThingsRouteImport.update({
-  id: '/tools/deck-of-many-things',
-  path: '/tools/deck-of-many-things',
   getParentRoute: () => DmRouteRoute,
 } as any)
 const DmToolsFightSimsRoute = DmToolsFightSimsRouteImport.update({
@@ -388,7 +376,6 @@ export interface FileRoutesByFullPath {
   '/quests/': typeof QuestsIndexRoute
   '/sessions/': typeof SessionsIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
-  '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
   '/dm/games/$slug': typeof DmGamesSlugRoute
   '/dm/items/$slug': typeof DmItemsSlugRoute
@@ -397,7 +384,6 @@ export interface FileRoutesByFullPath {
   '/dm/npcs/new': typeof DmNpcsNewRoute
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
   '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
-  '/dm/tools/deck-of-many-things': typeof DmToolsDeckOfManyThingsRoute
   '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
@@ -447,7 +433,6 @@ export interface FileRoutesByTo {
   '/quests': typeof QuestsIndexRoute
   '/sessions': typeof SessionsIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
-  '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
   '/dm/games/$slug': typeof DmGamesSlugRoute
   '/dm/items/$slug': typeof DmItemsSlugRoute
@@ -456,7 +441,6 @@ export interface FileRoutesByTo {
   '/dm/npcs/new': typeof DmNpcsNewRoute
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
   '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
-  '/dm/tools/deck-of-many-things': typeof DmToolsDeckOfManyThingsRoute
   '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
@@ -508,7 +492,6 @@ export interface FileRoutesById {
   '/quests/': typeof QuestsIndexRoute
   '/sessions/': typeof SessionsIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
-  '/cards/detail/$slug': typeof CardsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
   '/dm/games/$slug': typeof DmGamesSlugRoute
   '/dm/items/$slug': typeof DmItemsSlugRoute
@@ -517,7 +500,6 @@ export interface FileRoutesById {
   '/dm/npcs/new': typeof DmNpcsNewRoute
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
   '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
-  '/dm/tools/deck-of-many-things': typeof DmToolsDeckOfManyThingsRoute
   '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
@@ -570,7 +552,6 @@ export interface FileRouteTypes {
     | '/quests/'
     | '/sessions/'
     | '/beasts/detail/$slug'
-    | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
     | '/dm/games/$slug'
     | '/dm/items/$slug'
@@ -579,7 +560,6 @@ export interface FileRouteTypes {
     | '/dm/npcs/new'
     | '/dm/scenes/$slug'
     | '/dm/tools/art-styles'
-    | '/dm/tools/deck-of-many-things'
     | '/dm/tools/fight-sims'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
@@ -629,7 +609,6 @@ export interface FileRouteTypes {
     | '/quests'
     | '/sessions'
     | '/beasts/detail/$slug'
-    | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
     | '/dm/games/$slug'
     | '/dm/items/$slug'
@@ -638,7 +617,6 @@ export interface FileRouteTypes {
     | '/dm/npcs/new'
     | '/dm/scenes/$slug'
     | '/dm/tools/art-styles'
-    | '/dm/tools/deck-of-many-things'
     | '/dm/tools/fight-sims'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
@@ -689,7 +667,6 @@ export interface FileRouteTypes {
     | '/quests/'
     | '/sessions/'
     | '/beasts/detail/$slug'
-    | '/cards/detail/$slug'
     | '/dm/arcs/$slug'
     | '/dm/games/$slug'
     | '/dm/items/$slug'
@@ -698,7 +675,6 @@ export interface FileRouteTypes {
     | '/dm/npcs/new'
     | '/dm/scenes/$slug'
     | '/dm/tools/art-styles'
-    | '/dm/tools/deck-of-many-things'
     | '/dm/tools/fight-sims'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
@@ -748,7 +724,6 @@ export interface RootRouteChildren {
   QuestsIndexRoute: typeof QuestsIndexRoute
   SessionsIndexRoute: typeof SessionsIndexRoute
   BeastsDetailSlugRoute: typeof BeastsDetailSlugRoute
-  CardsDetailSlugRoute: typeof CardsDetailSlugRoute
   EffectsDetailSlugRoute: typeof EffectsDetailSlugRoute
   EventsDetailSlugRoute: typeof EventsDetailSlugRoute
   EventsReplaySlugRoute: typeof EventsReplaySlugRoute
@@ -966,13 +941,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeastsDetailSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cards/detail/$slug': {
-      id: '/cards/detail/$slug'
-      path: '/cards/detail/$slug'
-      fullPath: '/cards/detail/$slug'
-      preLoaderRoute: typeof CardsDetailSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dm/arcs/': {
       id: '/dm/arcs/'
       path: '/arcs'
@@ -1041,13 +1009,6 @@ declare module '@tanstack/react-router' {
       path: '/tools/art-styles'
       fullPath: '/dm/tools/art-styles'
       preLoaderRoute: typeof DmToolsArtStylesRouteImport
-      parentRoute: typeof DmRouteRoute
-    }
-    '/dm/tools/deck-of-many-things': {
-      id: '/dm/tools/deck-of-many-things'
-      path: '/tools/deck-of-many-things'
-      fullPath: '/dm/tools/deck-of-many-things'
-      preLoaderRoute: typeof DmToolsDeckOfManyThingsRouteImport
       parentRoute: typeof DmRouteRoute
     }
     '/dm/tools/fight-sims': {
@@ -1190,7 +1151,6 @@ interface DmRouteRouteChildren {
   DmNpcsNewRoute: typeof DmNpcsNewRoute
   DmScenesSlugRoute: typeof DmScenesSlugRoute
   DmToolsArtStylesRoute: typeof DmToolsArtStylesRoute
-  DmToolsDeckOfManyThingsRoute: typeof DmToolsDeckOfManyThingsRoute
   DmToolsFightSimsRoute: typeof DmToolsFightSimsRoute
   DmArcsIndexRoute: typeof DmArcsIndexRoute
   DmScenesIndexRoute: typeof DmScenesIndexRoute
@@ -1207,7 +1167,6 @@ const DmRouteRouteChildren: DmRouteRouteChildren = {
   DmNpcsNewRoute: DmNpcsNewRoute,
   DmScenesSlugRoute: DmScenesSlugRoute,
   DmToolsArtStylesRoute: DmToolsArtStylesRoute,
-  DmToolsDeckOfManyThingsRoute: DmToolsDeckOfManyThingsRoute,
   DmToolsFightSimsRoute: DmToolsFightSimsRoute,
   DmArcsIndexRoute: DmArcsIndexRoute,
   DmScenesIndexRoute: DmScenesIndexRoute,
@@ -1243,7 +1202,6 @@ const rootRouteChildren: RootRouteChildren = {
   QuestsIndexRoute: QuestsIndexRoute,
   SessionsIndexRoute: SessionsIndexRoute,
   BeastsDetailSlugRoute: BeastsDetailSlugRoute,
-  CardsDetailSlugRoute: CardsDetailSlugRoute,
   EffectsDetailSlugRoute: EffectsDetailSlugRoute,
   EventsDetailSlugRoute: EventsDetailSlugRoute,
   EventsReplaySlugRoute: EventsReplaySlugRoute,
