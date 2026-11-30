@@ -51,6 +51,14 @@ export default createNPC({
       ' has learned to read the signs and raise the number before she comes.',
     ],
     [
+      refs.npcs.light_13th_marshal,
+      ' speaks for her at ',
+      refs.organizations.marshals_court,
+      ', and she is the reason he has a seat there at all. They write to each other in letters carried by animals such as ',
+      refs.npcs.crowy,
+      '.',
+    ],
+    [
       'She needs no food. The tribute was never hunger: it is the pact’s limit on how many people the island can hold.',
     ],
     [
