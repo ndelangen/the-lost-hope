@@ -50947,7 +50947,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/worker-art/vragni-moonsmith-12db98310446347b.png",
+        "file": "/assets/library/worker-art/vragni-moonsmith-12db98310446347b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -62725,7 +62725,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47139/95/1000/1000/638741964435177620.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/tridrone-28d4651d3a04637b.png",
+            "file": "/assets/library/worker-art/tridrone-28d4651d3a04637b.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
