@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiChurch',
   type: 'building',
   parent: refs.locations.verdant_haven,
-  at: [770, 480],
+  at: [790, 575],
   notes: [['A large church capable of feeding and housing many people.']],
 })
