@@ -7,8 +7,8 @@ export default createLocation({
   icon: 'gi/GiCamel',
   type: 'region',
   parent: refs.locations.vharza,
-  at: [212, 446],
-  map: { url: '/assets/maps/vharzakar.jpg', width: 1536, height: 1024 },
+  at: [424, 892],
+  map: { url: '/assets/maps/vharzakar.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Persian sounds.']],
 })

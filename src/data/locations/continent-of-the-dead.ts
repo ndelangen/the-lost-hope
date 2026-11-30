@@ -9,7 +9,7 @@ export default createLocation({
   type: 'continent',
   parent: refs.locations.world,
   at: [1406, 794],
-  map: { url: '/assets/maps/continent-of-the-dead.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/continent-of-the-dead.jpg', width: 3072, height: 2048 },
   notes: [
     [
       'A continent said by ',

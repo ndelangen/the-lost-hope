@@ -9,7 +9,7 @@ export default createLocation({
   illustration: '/assets/locations/the-old-battlefield-illustration.png',
   type: 'wilderness',
   parent: refs.locations.vharza,
-  at: [130, 163],
+  at: [260, 326],
   map: { url: '/assets/maps/the-old-battlefield.jpg', width: 3072, height: 2048 },
   notes: [
     [

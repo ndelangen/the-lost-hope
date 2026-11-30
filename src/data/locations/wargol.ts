@@ -7,8 +7,8 @@ export default createLocation({
   icon: 'gi/GiVerticalBanner',
   type: 'region',
   parent: refs.locations.vharza,
-  at: [533, 810],
-  map: { url: '/assets/maps/wargol.jpg', width: 1536, height: 1024 },
+  at: [1066, 1620],
+  map: { url: '/assets/maps/wargol.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Himalayan and Tibetan highland sounds.']],
 })
