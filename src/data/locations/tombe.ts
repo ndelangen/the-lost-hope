@@ -26,6 +26,9 @@ export default createLocation({
       'Every improvement has a price. Whatever lets people live longer, or pollutes more, raises the monthly tribute.',
     ],
     [
+      'The people and the Tyrant are stuck in a feedback loop and now depend on each other completely. If the dragon stopped eating, the population would explode, and large parts of the economy and culture are built on the tribute. Tombe has no military at all: without the Tyrant anyone could conquer it.',
+    ],
+    [
       'Shape and terrain take inspiration from Taiwan: a long island with at least one large mountain.',
     ],
     [
