@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: false,
+  image: '/assets/cards/the-whispers.webp',
   text: 'You are haunted by voices only you can hear. You have disadvantage on all Wisdom (Perception) and Wisdom (Insight) checks. Additionally, you must make a DC 15 Wisdom saving throw at the start of each day or be unable to benefit from a long rest that day.',
   drawback: 'Disadvantage on Perception/Insight, risk of no rest',
 })

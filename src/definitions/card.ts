@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { Background } from './content'
 import { makeCreate } from './create'
 import { entityRefOf } from './kind'
+import { MediaUrl } from './media'
 import { deriveSlug } from './slug'
 
 export const CARD_SUITS = ['Key', 'Ruin', 'Star', 'Jester', 'Balance'] as const
@@ -34,6 +35,9 @@ export const Card = deriveSlug(
       .boolean()
       .describe('One of the 22 cards of the original Deck of Many Things, not a later addition'),
     text: z.string().trim().min(1).describe('The card’s full wording'),
+    image: MediaUrl.optional().describe(
+      'The card’s artwork at 2:3 portrait, full bleed: the table draws its frame and name over it',
+    ),
     benefit: z.string().trim().min(1).optional().describe('The upside in a few words'),
     drawback: z.string().trim().min(1).optional().describe('The downside in a few words'),
     extraDraws: z

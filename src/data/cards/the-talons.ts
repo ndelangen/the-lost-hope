@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: true,
+  image: '/assets/cards/the-talons.webp',
   text: "Every magic item you wear or carry disintegrates. Artifacts in your possession aren't destroyed but do vanish.",
   drawback: 'All magic items destroyed',
 })

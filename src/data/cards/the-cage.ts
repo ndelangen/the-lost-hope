@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: false,
+  image: '/assets/cards/the-cage.webp',
   text: 'You are unable to leave a 100-foot radius from the spot where you drew this card. If you try, you are teleported back to that spot and take 2d6 force damage. This effect lasts for 30 days or until a wish spell removes it.',
   drawback: 'Trapped in 100-foot radius for 30 days',
 })

@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Star',
   tone: 'good',
   classic: false,
+  image: '/assets/cards/the-library.webp',
   text: 'You gain proficiency with all tools and instruments. Additionally, you can learn one additional language for every 2 levels you have. You instantly learn these languages upon drawing this card.',
   benefit: 'Proficiency with all tools/instruments, bonus languages',
 })

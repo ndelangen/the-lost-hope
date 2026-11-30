@@ -47,3 +47,11 @@ export function gameDeckCards(
 export const DECK_GAME_SLUG = Object.values(SOURCE_REGISTRIES.game).find((game) =>
   Object.values(SOURCE_REGISTRIES.card).some((card) => card.deck.key === game.playedWith?.key),
 )?.slug
+
+/** The artwork on the back of the cards a game is played with, if its deck has one. */
+export function gameDeckBack(game: { playedWith?: EntityRef<'item'> }): string | undefined {
+  const deck = game.playedWith
+  return deck
+    ? SOURCE_REGISTRIES.item[deck.key as keyof typeof SOURCE_REGISTRIES.item]?.cardBack
+    : undefined
+}

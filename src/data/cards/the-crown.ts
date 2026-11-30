@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Key',
   tone: 'good',
   classic: false,
+  image: '/assets/cards/the-crown.webp',
   text: 'You gain the ability to speak, read, and write all languages. Additionally, you can cast the tongues spell at will without expending a spell slot.',
   benefit: 'Know all languages, tongues spell at will',
 })

@@ -14,7 +14,7 @@ import { Stack } from '#/components/ui/layout'
 import { cards, effects, events, getEntity, refLink } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { entityContextData } from '#/lib/entity-context-data'
-import { gameDeckCards } from '#/lib/games'
+import { gameDeckBack, gameDeckCards } from '#/lib/games'
 import { publicEntityPageHead } from '#/lib/public-page-metadata'
 
 export const Route = createFileRoute('/games/detail/$slug')({
@@ -80,7 +80,9 @@ function GamePage() {
         <Fact label="How to play">
           <GameRules rules={game.rules} />
         </Fact>
-        {deck.length > 0 ? <DeckTable key={String(dmMode)} cards={deck} drawing={dmMode} /> : null}
+        {deck.length > 0 ? (
+          <DeckTable key={String(dmMode)} cards={deck} back={gameDeckBack(game)} drawing={dmMode} />
+        ) : null}
       </Stack>
     </EntityDetail>
   )

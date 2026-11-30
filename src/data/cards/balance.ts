@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Balance',
   tone: 'bad',
   classic: true,
+  image: '/assets/cards/balance.webp',
   text: 'Your mind suffers a wrenching alteration, causing your alignment to change. Law becomes chaos, chaos becomes law, good becomes evil, evil becomes good. If you are true neutral or unaligned, this card has no effect on you.',
   drawback: 'Alignment reverses (law/chaos, good/evil)',
 })

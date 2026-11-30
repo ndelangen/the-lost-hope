@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: false,
+  image: '/assets/cards/the-betrayal.webp',
   text: 'One of your allies turns against you. The DM chooses which ally becomes hostile. This ally will actively work against you and may even try to kill you. The enmity lasts until either you or the ally dies, or until a wish spell is used to restore their friendship.',
   drawback: 'An ally becomes a hostile enemy',
 })
