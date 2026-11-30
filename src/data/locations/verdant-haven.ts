@@ -8,6 +8,7 @@ export default createLocation({
   size: 'village',
   parent: refs.locations.drakemoor,
   at: [1970, 262],
+  map: { url: '/assets/maps/verdant-haven.jpg', width: 1536, height: 1024 },
   notes: [
     [
       'A settlement reached from ',

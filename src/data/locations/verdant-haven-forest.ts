@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiCircleForest',
   type: 'wilderness',
   parent: refs.locations.verdant_haven,
-  at: [725, 450],
+  at: [1180, 900],
   notes: [['The forest surrounding ', refs.locations.verdant_haven, '.']],
 })
