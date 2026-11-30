@@ -2,17 +2,19 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { Dices } from 'lucide-react'
 import type { ReactNode } from 'react'
 
+import { DeckTable } from '#/components/deck-table'
+import { useDmMode } from '#/components/dm-mode'
 import { DmFields } from '#/components/dm/dm-fields'
 import { EntityContext } from '#/components/entity-context'
 import { EntityCorrectionSubmission } from '#/components/entity-correction-submission'
-import { EntityCardGrid, EntityDetail } from '#/components/entity-page'
+import { EntityDetail } from '#/components/entity-page'
 import { EntityReference } from '#/components/entity-reference'
 import { GameRules } from '#/components/game-rules'
 import { Stack } from '#/components/ui/layout'
-import { cardsOfGame, getEntity, refLink } from '#/lib/campaign'
-import { CARD_SUIT_ICONS } from '#/lib/card-icons'
+import { cards, effects, events, getEntity, refLink } from '#/lib/campaign'
+import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { entityContextData } from '#/lib/entity-context-data'
-import { entityCollectionItems } from '#/lib/entity-page-data'
+import { gameDeckCards } from '#/lib/games'
 import { publicEntityPageHead } from '#/lib/public-page-metadata'
 
 export const Route = createFileRoute('/games/detail/$slug')({
@@ -30,9 +32,12 @@ function GamePage() {
   const game = entity.data
   const dealers = game.dealers.flatMap((ref) => refLink(ref) ?? [])
   const playedWith = game.playedWith ? refLink(game.playedWith) : undefined
-  const cards = cardsOfGame(game)
-  const suits = new Map(cards.map((card) => [card.slug, card.data.suit]))
-  const cardItems = entityCollectionItems('card').filter((item) => suits.has(item.slug))
+  const dmMode = useDmMode()
+  // The DM runs the whole deck; players see the cards they have drawn.
+  const deck = gameDeckCards(
+    game,
+    dmMode ? SOURCE_REGISTRIES : { card: cards, event: events, effect: effects },
+  )
 
   return (
     <EntityDetail
@@ -75,14 +80,7 @@ function GamePage() {
         <Fact label="How to play">
           <GameRules rules={game.rules} />
         </Fact>
-        {cardItems.length > 0 ? (
-          <Fact label={`Cards drawn so far · ${cardItems.length}`}>
-            <EntityCardGrid
-              items={cardItems}
-              iconForItem={(item) => CARD_SUIT_ICONS[suits.get(item.slug) ?? 'Star']}
-            />
-          </Fact>
-        ) : null}
+        {deck.length > 0 ? <DeckTable key={String(dmMode)} cards={deck} drawing={dmMode} /> : null}
       </Stack>
     </EntityDetail>
   )

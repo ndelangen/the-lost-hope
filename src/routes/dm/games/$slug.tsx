@@ -3,6 +3,7 @@ import { Dices } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
+import { DeckTable } from '#/components/deck-table'
 import { DmReferenceContext } from '#/components/dm-reference-context'
 import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { DmReference } from '#/components/dm/dm-reference'
@@ -11,7 +12,7 @@ import { GameRules } from '#/components/game-rules'
 import type { EntityRef } from '#/definitions/kind'
 import { refLink, reverseLinks } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
-import { houseEdgeText } from '#/lib/games'
+import { gameDeckCards, houseEdgeText } from '#/lib/games'
 
 const games: Readonly<
   Record<string, (typeof SOURCE_REGISTRIES.game)[keyof typeof SOURCE_REGISTRIES.game]>
@@ -34,6 +35,7 @@ function DmGameRoute() {
   const { key } = Route.useLoaderData()
   const game = games[key]!
   const met = refLink({ ref: 'game', key }) !== undefined
+  const deck = gameDeckCards(game, SOURCE_REGISTRIES)
   const events = met
     ? reverseLinks('game', game.slug).filter((link) => link.entity.kind === 'event')
     : []
@@ -84,6 +86,7 @@ function DmGameRoute() {
               <ContentRenderer content={game.background} />
             </Section>
           ) : null}
+          {deck.length > 0 ? <DeckTable cards={deck} drawing /> : null}
           <Section title="In played events">
             {events.length > 0 ? (
               <ul className="grid gap-1 text-sm">

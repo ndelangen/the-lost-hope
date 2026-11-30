@@ -58,18 +58,15 @@ export const COLLECTIONS: readonly EntityKind[] = [
   'game',
 ]
 
-/** Kinds with an index page of their own. Cards are listed on the game played with their deck. */
+/**
+ * Kinds with pages of their own: an index and a page per record. Cards are read on the game played
+ * with their deck.
+ */
 export type IndexedKind = Exclude<EntityKind, 'card'>
 
 export const INDEXED_COLLECTIONS: readonly IndexedKind[] = COLLECTIONS.filter(
   (kind): kind is IndexedKind => kind !== 'card',
 )
-
-/** The cards players have met from the deck a game is played with. */
-export function cardsOfGame(game: { playedWith?: EntityRef<'item'> }): EntityOf<'card'>[] {
-  const deck = game.playedWith
-  return deck ? allEntities('card').filter((card) => card.data.deck.key === deck.key) : []
-}
 
 /** The game played with a card's deck, which lists the card. */
 export function gameOfCard(card: { deck: EntityRef<'item'> }): EntityOf<'game'> | undefined {
@@ -298,7 +295,6 @@ type EntityTo =
   | '/organizations/detail/$slug'
   | '/items/detail/$slug'
   | '/effects/detail/$slug'
-  | '/cards/detail/$slug'
   | '/games/detail/$slug'
 
 /** Route pattern for an entity kind's collection/index page. */
@@ -315,7 +311,7 @@ type CollectionTo =
   | '/effects'
   | '/games'
 
-const ENTITY_TO: Record<EntityKind, EntityTo> = {
+const ENTITY_TO: Record<IndexedKind, EntityTo> = {
   pc: '/pcs/detail/$slug',
   npc: '/npcs/detail/$slug',
   location: '/locations/detail/$slug',
@@ -326,7 +322,6 @@ const ENTITY_TO: Record<EntityKind, EntityTo> = {
   organization: '/organizations/detail/$slug',
   item: '/items/detail/$slug',
   effect: '/effects/detail/$slug',
-  card: '/cards/detail/$slug',
   game: '/games/detail/$slug',
 }
 
@@ -344,11 +339,32 @@ const COLLECTION_TO: Record<IndexedKind, CollectionTo> = {
   game: '/games',
 }
 
-/** Typed router props (`to` + `params`) for an entity's detail page. */
+/** Where a card sits on its game's deck table: the element a link to the card opens. */
+export function cardAnchor(slug: string): string {
+  return `card-${slug}`
+}
+
+/** Where a card is read: on the game played with its deck, or else on the deck itself. */
+function cardHome(slug: string): { kind: 'game' | 'item'; slug: string; hash?: string } {
+  const card = getEntity('card', slug)
+  const game = card ? gameOfCard(card.data) : undefined
+  if (game) return { kind: 'game', slug: game.slug, hash: cardAnchor(slug) }
+  const deck = card ? resolveRef(card.data.deck) : undefined
+  return { kind: 'item', slug: deck?.slug ?? slug }
+}
+
+/**
+ * Typed router props (`to` + `params`) for an entity's page. A card has no page of its own: it
+ * links to its place on its game's deck table.
+ */
 export function entityLink(
   kind: EntityKind,
   slug: string,
-): { to: EntityTo; params: { slug: string } } {
+): { to: EntityTo; params: { slug: string }; hash?: string } {
+  if (kind === 'card') {
+    const home = cardHome(slug)
+    return { to: ENTITY_TO[home.kind], params: { slug: home.slug }, hash: home.hash }
+  }
   return { to: ENTITY_TO[kind], params: { slug } }
 }
 
@@ -363,6 +379,10 @@ export function collectionTo(kind: IndexedKind): CollectionTo {
  * comparing against `location.pathname`).
  */
 export function entityHref(kind: EntityKind, slug: string): string {
+  if (kind === 'card') {
+    const home = cardHome(slug)
+    return `${entityHref(home.kind, home.slug)}${home.hash ? `#${home.hash}` : ''}`
+  }
   return `/${COLLECTION_PATH[kind]}/detail/${slug}`
 }
 
