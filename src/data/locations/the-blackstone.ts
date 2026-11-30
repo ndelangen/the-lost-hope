@@ -7,6 +7,6 @@ export default createLocation({
   illustration: '/assets/locations/the-blackstone-illustration.webp',
   type: 'building',
   parent: refs.locations.shadowpeak,
-  at: [825, 220],
+  at: [860, 160],
   notes: [['A large, guarded mansion and estate with extensive stables.']],
 })

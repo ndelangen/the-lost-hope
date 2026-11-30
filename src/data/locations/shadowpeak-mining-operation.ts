@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/shadowpeak-mining-operation-illustration.webp',
   type: 'dungeon',
   parent: refs.locations.shadowpeak,
-  at: [675, 520],
+  at: [1290, 650],
   notes: [
     [
       'A large underground mine reached by elevator, with stalagmites, stalactites, a crowded work floor, and a slave pit providing only minimal necessities.',

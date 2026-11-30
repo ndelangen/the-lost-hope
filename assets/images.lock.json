@@ -13498,6 +13498,7 @@
   "assets/images/maps/serpent-eclipse-shadow-arena.png": {"sha256":"5dba45ed76505916e289a95f97fbdb83928c827667b8089c1430194bbb927819","bytes":2894280},
   "assets/images/maps/serpent-eclipse-three-door-chamber.png": {"sha256":"44ac521186e343cb9550dcc52d90aa8e74a728793410dd59cce74bd085294947","bytes":2896357},
   "assets/images/maps/serpent-eclipse-waterfall-descent.png": {"sha256":"756b5fbaa43624bdd053a36a8d23f56c734fd89ebb35612057471230a1b82509","bytes":2334186},
+  "assets/images/maps/shadowpeak.png": {"sha256":"32c8f7de36ea135232bf317cc0646434052d43090f28bca9ba61d1ea522a7a6a","bytes":3273969},
   "assets/images/maps/silencio.png": {"sha256":"66644677384639661e8c8b9e284f74a5fcc8929bcd790229b4394e3d2e7b9612","bytes":9314225},
   "assets/images/maps/sky-bridge-ferry.png": {"sha256":"e06e02ba52523bb294e0d86369af7b4aa23859f9f15fa0b117b78d78f44bb098","bytes":2659238},
   "assets/images/maps/skynet-airship-shipyard.png": {"sha256":"f806f1ede4f57cb268a78dafd13e9bb22dcfa992d3ebf5d1dd33bdf1c6bd7fef","bytes":3539628},

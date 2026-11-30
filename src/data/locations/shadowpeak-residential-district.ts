@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiFamilyHouse',
   type: 'district',
   parent: refs.locations.shadowpeak,
-  at: [245, 440],
+  at: [300, 620],
   notes: [['The residential area of ', refs.locations.shadowpeak, '.']],
 })

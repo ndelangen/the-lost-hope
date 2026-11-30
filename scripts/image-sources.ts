@@ -887,6 +887,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/tempest.png',
   },
   {
+    id: 'location-map-shadowpeak',
+    role: 'map',
+    logicalSource: '/assets/maps/shadowpeak.jpg',
+    repositoryPath: 'assets/images/maps/shadowpeak.png',
+  },
+  {
     id: 'location-map-onana-tempest-s-estate',
     role: 'map',
     logicalSource: '/assets/maps/onana-tempest-s-estate.jpg',
