@@ -2388,7 +2388,7 @@
     "groups": ["Ooze"],
     "art": [
       {
-        "file": "/assets/library/creatures/gem-jelly.png",
+        "file": "/assets/library/creatures/gem-jelly.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -8031,7 +8031,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/gideon-lightward.png",
+        "file": "/assets/library/creatures/gideon-lightward.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -14794,7 +14794,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/grandolpha-muzgardt.png",
+        "file": "/assets/library/creatures/grandolpha-muzgardt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -22719,7 +22719,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/hammer-handed-golem.png",
+        "file": "/assets/library/creatures/hammer-handed-golem.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -31336,7 +31336,7 @@
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/creatures/hunter-hulk.png",
+        "file": "/assets/library/creatures/hunter-hulk.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -33876,7 +33876,7 @@
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/creatures/inda-malayuri.png",
+        "file": "/assets/library/creatures/inda-malayuri.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -37651,7 +37651,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/jeyev-veldrews.png",
+        "file": "/assets/library/creatures/jeyev-veldrews.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -37769,7 +37769,7 @@
     "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/creatures/jijibisha-manivarshi.png",
+        "file": "/assets/library/creatures/jijibisha-manivarshi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -39683,7 +39683,7 @@
     "groups": ["Plant"],
     "art": [
       {
-        "file": "/assets/library/creatures/kelpie.png",
+        "file": "/assets/library/creatures/kelpie.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -46249,7 +46249,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/large-mimic.png",
+        "file": "/assets/library/creatures/large-mimic.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -48505,7 +48505,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/lightning-golem.png",
+        "file": "/assets/library/creatures/lightning-golem.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -49250,7 +49250,7 @@
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/living-demiplane.png",
+        "file": "/assets/library/creatures/living-demiplane.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -51761,7 +51761,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/lu-zhong-yin.png",
+        "file": "/assets/library/creatures/lu-zhong-yin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -55332,7 +55332,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/mapach-bandit.png",
+        "file": "/assets/library/creatures/mapach-bandit.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -55460,7 +55460,7 @@
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/creatures/marble-stone-giant.png",
+        "file": "/assets/library/creatures/marble-stone-giant.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91521,7 +91521,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/mbielu.png",
+        "file": "/assets/library/creatures/mbielu.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91666,7 +91666,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/oozasis.png",
+        "file": "/assets/library/creatures/oozasis.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -92532,7 +92532,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/hoard-drake.png",
+        "file": "/assets/library/creatures/hoard-drake.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
