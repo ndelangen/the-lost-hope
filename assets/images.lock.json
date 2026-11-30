@@ -5495,6 +5495,7 @@
   "assets/images/content/library-release/items/crossbow-heavy-1.webp": {"sha256":"195d07a2f59f624a3b9194bbc96e374b1d58f3867485d3c59bdf023904a76779","bytes":238856},
   "assets/images/content/library-release/items/crossbow-heavy-2.webp": {"sha256":"a641de1012f428c7868eead23cd9684000c240566ac6e37b63283e705c486c76","bytes":244458},
   "assets/images/content/library-release/items/crossbow-heavy-3.webp": {"sha256":"01d08bbe44c97788c6e55f13bb33194c779f9c33cca06bbd93611191cb8fce71","bytes":338326},
+  "assets/images/content/library-release/items/crossbow-heavy.webp": {"sha256":"de1ad8b723822261b21789af88d2a2a3cd639459f3f3213e46a0a6bf028f0cd5","bytes":343582},
   "assets/images/content/library-release/items/crossbow-light-1.webp": {"sha256":"70c95c6db9992a219d04cb644cbbc319a87cd57302e862f7ab09728dfc3dadfb","bytes":276644},
   "assets/images/content/library-release/items/crossbow-light-2.webp": {"sha256":"bf66a6d3dd36af78e0df48868949134a3f337343fd80a0de609ba28f408e1f0c","bytes":279868},
   "assets/images/content/library-release/items/crossbow-light-3.webp": {"sha256":"b1b3574b613670239c3ec5ce1cf84750fe3c35a1cc3b523a933f66acdd40e3ef","bytes":252854},
