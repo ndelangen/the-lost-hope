@@ -18,7 +18,7 @@ export default createOrganization({
       'The records are still there, old versions of the texts included, for anyone who truly wants them. They suffer from too many revisions, and it is so much easier to say the Tyrant is the problem. The Crown has spent so long on how to meet the quota that it is locked into this exact arrangement and sees no way out.',
     ],
     [
-      'The tribute is chosen by a completely fair lottery, which favours the elderly to some degree. Apart from a few exceptions that keep things running, everyone on Tombe is in it. Whoever is picked is sent as tribute the next month.',
+      'The tribute is chosen by a completely fair lottery, weighted by age: anyone can grow old, but the older you are, the likelier your name is drawn. Having small children lowers your weight. Apart from a few exceptions that keep things running, everyone on Tombe is in it. Whoever is picked is sent as tribute the next month.',
     ],
     [
       'There are processes, procedures and hearings for someone who is indispensable to their community or family. Anyone can offer themselves in another’s place. Prisoners are more likely to be picked.',
