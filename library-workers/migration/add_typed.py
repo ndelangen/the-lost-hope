@@ -90,6 +90,9 @@ def main():
     for rec in json.load(open(os.path.join(CAT, f + '.json'))):
       for p in rec['printings']:
         recs[(rec['type'], rec['slug'], p['id'])] = p
+  # A variant printing ("Diseased Giant Rat" under the giant rat) is not its creature's block:
+  # it becomes an option, never the creature itself.
+  rows = [r for r in rows if not (recs.get((r['type'], r['slug'], r['printing'])) or {}).get('variantName')]
   for r in rows:
     if r['label'] in emit.OPEN5E_PUBS:
       emit.PUBS[r['label']] = emit.OPEN5E_PUBS[r['label']]
