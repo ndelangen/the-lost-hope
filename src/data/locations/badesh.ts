@@ -5,6 +5,7 @@ export default createLocation({
   name: 'Badesh',
   icon: 'gi/GiHutsVillage',
   type: 'settlement',
+  size: 'town',
   parent: refs.locations.reve,
   at: [262, 560],
   notes: [['A small forest town — hometown of ', refs.pcs.victor_dranzig, '.']],

@@ -6,6 +6,7 @@ export default createLocation({
   icon: 'gi/GiCastle',
   aliases: ['Citadel of Reve'],
   type: 'settlement',
+  size: 'city',
   parent: refs.locations.reve,
   at: [210, 105],
   notes: [

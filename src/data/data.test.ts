@@ -194,6 +194,19 @@ describe('registry integrity', () => {
   })
 })
 
+describe('settlement sizes', () => {
+  it('gives every settlement a size, except the Caves of Steel, which is a vessel', () => {
+    const settlements = SOURCE_REGISTRIES.location as Record<
+      string,
+      { type?: string; size?: string }
+    >
+    const unsized = Object.entries(settlements)
+      .filter(([, location]) => location.type === 'settlement' && !location.size)
+      .map(([key]) => key)
+    expect(unsized).toEqual(['the_caves_of_steel'])
+  })
+})
+
 describe('quest taxonomy', () => {
   it('classifies every quest by its current objective', () => {
     const questValues = Object.values(quests)

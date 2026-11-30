@@ -22,6 +22,11 @@ export const LOCATION_TYPES = [
 
 export type LocationType = (typeof LOCATION_TYPES)[number]
 
+/** How big a settlement is, which decides the look of its map. */
+export const SETTLEMENT_SIZES = ['village', 'town', 'city'] as const
+
+export type SettlementSize = (typeof SETTLEMENT_SIZES)[number]
+
 export const LOCATION_TYPE_LABELS: Record<LocationType, string> = {
   continent: 'Continents',
   settlement: 'Settlements',
@@ -135,6 +140,12 @@ const locationSchema = z.xor([
   z.strictObject({
     ...locationFields,
     type: z.enum(LOCATION_TYPES),
+    size: z
+      .enum(SETTLEMENT_SIZES)
+      .optional()
+      .describe(
+        "A settlement's size, which decides its map's look: a village draws every building, a town draws houses as a dense texture with its streets and landmarks, and a city is an overview of districts that each open a town-style map.",
+      ),
     parent: EntityRefSchema,
     at: z
       .tuple([z.number(), z.number()])
@@ -147,6 +158,13 @@ const locationSchema = z.xor([
 
 export const Location = deriveSlug(
   locationSchema.superRefine((location, context) => {
+    if ('size' in location && location.size && location.type !== 'settlement') {
+      context.addIssue({
+        code: 'custom',
+        path: ['size'],
+        message: 'Only settlements have a size',
+      })
+    }
     location.connections.forEach((connection, index) => {
       if (connection.at[0] > location.map.width || connection.at[1] > location.map.height) {
         context.addIssue({

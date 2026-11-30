@@ -6,6 +6,7 @@ export default createLocation({
   icon: 'gi/GiMedievalGate',
   illustration: '/assets/locations/fairhaven-illustration.png',
   type: 'settlement',
+  size: 'town',
   parent: refs.locations.the_sundered_march,
   at: [1036, 1104],
   notes: [

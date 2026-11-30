@@ -5,6 +5,7 @@ export default createLocation({
   name: 'Verdant Haven',
   icon: 'gi/GiHidden',
   type: 'settlement',
+  size: 'village',
   parent: refs.locations.drakemoor,
   at: [1970, 262],
   notes: [
