@@ -8,6 +8,6 @@ export default createLocation({
   type: 'continent',
   parent: refs.locations.world,
   at: [378, 374],
-  map: { url: '/assets/maps/hekra.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/hekra.jpg', width: 3072, height: 2048 },
   notes: [['The north-western continent, home of Hekragoth.']],
 })

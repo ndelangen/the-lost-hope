@@ -8,7 +8,7 @@ export default createLocation({
   type: 'region',
   parent: refs.locations.korga,
   at: [1269, 533],
-  map: { url: '/assets/maps/korgar.jpg', width: 1536, height: 1024 },
+  map: { url: '/assets/maps/korgar.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Turkic steppe; the dwarven war-forges sounds.']],
 })

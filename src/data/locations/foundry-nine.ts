@@ -5,7 +5,7 @@ export default createLocation({
   name: 'Foundry Nine',
   type: 'building',
   parent: refs.locations.korgar,
-  at: [1237, 425],
+  at: [2474, 850],
   notes: [
     [
       'An abandoned dwarven war factory in the far east of the world. The region around it became a sanctuary for refugees of the Second Great War.',

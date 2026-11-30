@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-caves-of-steel-illustration.png',
   type: 'settlement',
   parent: refs.locations.the_marshal_s_waters,
-  at: [760, 611],
+  at: [1520, 1222],
   notes: [
     [
       'A whole nation living in a giant cave of steel beneath the surface of ',
