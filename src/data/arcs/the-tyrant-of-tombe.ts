@@ -45,6 +45,11 @@ export default createArc({
           refs.organizations.les_echappes,
           ' guard the other.',
         ],
+        [
+          'Once across, the party has to pass as human and find a way to translate. A possible start, not settled: ',
+          refs.npcs.light_13th_marshal,
+          ' sends them there.',
+        ],
       ],
     },
     {
