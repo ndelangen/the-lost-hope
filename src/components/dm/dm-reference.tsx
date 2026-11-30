@@ -48,6 +48,18 @@ export function DmReference({ reference }: { reference: DmReferenceTarget }) {
       {unmetNote}
     </>
   )
+  if (reference.ref === 'game') {
+    return (
+      <Link
+        to="/dm/games/$slug"
+        params={{ slug: record.slug }}
+        title="Players have not played this game yet"
+        className={linkClassName}
+      >
+        {content}
+      </Link>
+    )
+  }
   return reference.ref === 'item' ? (
     <Link
       to="/dm/items/$slug"

@@ -23,6 +23,7 @@ import {
   cards,
   effects,
   events,
+  games,
   items,
   locations,
   npcs,
@@ -54,6 +55,7 @@ export const COLLECTIONS: readonly EntityKind[] = [
   'item',
   'effect',
   'card',
+  'game',
 ]
 
 export const COLLECTION_LABELS: Record<EntityKind, string> = {
@@ -68,6 +70,7 @@ export const COLLECTION_LABELS: Record<EntityKind, string> = {
   item: 'Items',
   effect: 'Effects',
   card: 'Cards',
+  game: 'Games',
 }
 
 const COLLECTION_PATH: Record<EntityKind, string> = {
@@ -82,6 +85,7 @@ const COLLECTION_PATH: Record<EntityKind, string> = {
   item: 'items',
   effect: 'effects',
   card: 'cards',
+  game: 'games',
 }
 
 const campaignModel = createCampaignReadModel({
@@ -96,6 +100,7 @@ export {
   cards,
   effects,
   events,
+  games,
   items,
   locations,
   npcs,
@@ -259,6 +264,7 @@ export function contentToText(content: unknown): string {
 /** Derive the short collection-card preview for an entity from canonical data. */
 export function entityTeaser(entity: Entity): string {
   if ('notes' in entity.data && entity.data.notes) return contentToText(entity.data.notes)
+  if (entity.kind === 'game') return entity.data.summary
   return entity.kind === 'pc' ? pcStatLine(entity.data) : ''
 }
 
@@ -275,6 +281,7 @@ type EntityTo =
   | '/items/detail/$slug'
   | '/effects/detail/$slug'
   | '/cards/detail/$slug'
+  | '/games/detail/$slug'
 
 /** Route pattern for an entity kind's collection/index page. */
 type CollectionTo =
@@ -289,6 +296,7 @@ type CollectionTo =
   | '/items'
   | '/effects'
   | '/cards'
+  | '/games'
 
 const ENTITY_TO: Record<EntityKind, EntityTo> = {
   pc: '/pcs/detail/$slug',
@@ -302,6 +310,7 @@ const ENTITY_TO: Record<EntityKind, EntityTo> = {
   item: '/items/detail/$slug',
   effect: '/effects/detail/$slug',
   card: '/cards/detail/$slug',
+  game: '/games/detail/$slug',
 }
 
 const COLLECTION_TO: Record<EntityKind, CollectionTo> = {
@@ -316,6 +325,7 @@ const COLLECTION_TO: Record<EntityKind, CollectionTo> = {
   item: '/items',
   effect: '/effects',
   card: '/cards',
+  game: '/games',
 }
 
 /** Typed router props (`to` + `params`) for an entity's detail page. */

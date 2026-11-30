@@ -55,6 +55,7 @@ const REF_NAMESPACE = {
   item: 'items',
   effect: 'effects',
   card: 'cards',
+  game: 'games',
 } as const satisfies Record<(typeof ENTITY_KINDS)[number], keyof typeof refs>
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

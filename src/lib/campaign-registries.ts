@@ -2,6 +2,7 @@ import beastRecords from '#/data/beasts/_index'
 import cardRecords from '#/data/cards/_index'
 import effectRecords from '#/data/effects/_index'
 import eventRecords from '#/data/events/_index'
+import gameRecords from '#/data/games/_index'
 import itemRecords from '#/data/items/_index'
 import locationRecords from '#/data/locations/_index'
 import npcRecords from '#/data/npcs/_index'
@@ -36,6 +37,7 @@ export const SOURCE_REGISTRIES = {
   item: itemRecords,
   effect: effectRecords,
   card: cardRecords,
+  game: gameRecords,
 } as const satisfies Record<EntityKind, RegistryRecord>
 
 type SourceRegistries = typeof SOURCE_REGISTRIES
@@ -72,6 +74,7 @@ export const REGISTRIES = {
   item: player('item'),
   effect: player('effect'),
   card: player('card'),
+  game: player('game'),
 } as const satisfies Record<EntityKind, RegistryRecord>
 
 type Registries = typeof REGISTRIES
@@ -97,6 +100,7 @@ export const {
   card: cards,
   effect: effects,
   event: events,
+  game: games,
   item: items,
   location: locations,
   npc: npcs,

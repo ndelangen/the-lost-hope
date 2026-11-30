@@ -279405,10 +279405,13 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/dices",
       "usedIn": [
+        "src/components/campaign-shell/sidebar-data.ts",
         "src/components/dm/encounter/turn-card.tsx",
         "src/components/dm/fight-sim-replay.tsx",
         "src/components/dm/group-save-tracker.tsx",
         "src/components/dm/shop/shop-panel.tsx",
+        "src/components/entity-reference.tsx",
+        "src/lib/entity-kind-visuals.ts",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
     },
@@ -294252,6 +294255,7 @@
         "src/routes/dm/arcs/index.tsx",
         "src/routes/dm/items/$slug.tsx",
         "src/routes/dm/locations/$slug.tsx",
+        "src/routes/dm/npcs/$slug.tsx",
         "src/routes/dm/scenes/$slug.tsx",
         "src/routes/events/replay.$slug.tsx",
         "src/routes/index.tsx",

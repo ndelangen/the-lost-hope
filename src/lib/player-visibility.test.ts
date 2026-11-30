@@ -19,6 +19,7 @@ const EMPTY = {
   item: {},
   effect: {},
   card: {},
+  game: {},
 } satisfies Record<EntityKind, Record<string, object>>
 
 const ref = <K extends EntityKind>(kind: K, key: string) => ({ ref: kind, key })

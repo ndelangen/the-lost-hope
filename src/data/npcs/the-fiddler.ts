@@ -33,11 +33,7 @@ export default createNPC({
     [
       'Relaxed, warm and a little lost. He greets the party as if picking up a conversation from another time, mixes them up with other versions of themselves, and now and then asks what day, or what year, it is. Never menacing: the danger at his table comes from the deck, not from him.',
     ],
-    [
-      'He deals straight. The cards are never rigged and a draw always stands. Undoing one has a price, and it is steep, like the 10,000 GP to release ',
-      refs.pcs.cassian_veyl,
-      '.',
-    ],
+    ['He deals straight in every game he runs.'],
     [
       'He never says how he knows things. Answer a question about it with a question of his own, or with a slip into the wrong tense.',
     ],

@@ -57,6 +57,7 @@ const collectionDescriptions = {
   item: 'Browse notable equipment and artifacts',
   effect: 'Check curses, boons, and bargains',
   card: 'Read the Deck of Many Things',
+  game: 'Learn the table games',
 } as const
 
 function HomePage() {

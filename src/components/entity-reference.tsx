@@ -1,4 +1,4 @@
-import { CalendarRange } from 'lucide-react'
+import { CalendarRange, Dices } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 
 import {
@@ -328,6 +328,21 @@ function referencePresentation(
             {card?.data.drawback ? (
               <span className="text-muted-foreground">Drawback: {card.data.drawback}</span>
             ) : null}
+          </ReferencePreviewHeader>
+        ),
+      }
+    }
+    case 'game': {
+      const game = getEntity('game', slug)?.data
+      const name = label ?? game?.name ?? slug
+      const icon = <Dices aria-hidden className="size-3.5" />
+      return {
+        label: name,
+        icon,
+        preview: (
+          <ReferencePreviewHeader icon={icon} name={name}>
+            <span className="text-muted-foreground">Betting game</span>
+            {game ? <span className="text-muted-foreground">{game.summary}</span> : null}
           </ReferencePreviewHeader>
         ),
       }

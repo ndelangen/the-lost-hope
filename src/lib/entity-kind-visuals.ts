@@ -1,6 +1,7 @@
 import {
   Building2,
   CalendarRange,
+  Dices,
   Dog,
   MapPin,
   Package,
@@ -27,6 +28,7 @@ export type EntityKindColor =
   | 'fuchsia'
   | 'indigo'
   | 'yellow'
+  | 'lime'
 
 export type EntityKindVisual = {
   color: EntityKindColor
@@ -160,5 +162,16 @@ export const ENTITY_KIND_VISUALS: Record<EntityKind, EntityKindVisual> = {
     ringClassName: 'ring-yellow-500/40',
     hoverClassName:
       'hover:border-yellow-300 hover:bg-yellow-50/70 focus-visible:ring-yellow-500/40 dark:hover:border-yellow-800 dark:hover:bg-yellow-950/20',
+  },
+  game: {
+    color: 'lime',
+    icon: Dices,
+    accentClassName: 'text-lime-700 dark:text-lime-300',
+    pillClassName: 'bg-lime-100 text-lime-800 dark:bg-lime-950/50 dark:text-lime-300',
+    borderClassName: 'border-lime-300/80 dark:border-lime-800',
+    surfaceClassName: 'bg-lime-50/60 dark:bg-lime-950/20',
+    ringClassName: 'ring-lime-500/40',
+    hoverClassName:
+      'hover:border-lime-300 hover:bg-lime-50/70 focus-visible:ring-lime-500/40 dark:hover:border-lime-800 dark:hover:bg-lime-950/20',
   },
 }

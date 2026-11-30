@@ -752,6 +752,10 @@ export const refs = {
     the_wind: ref('card', 'the_wind'),
     the_withering: ref('card', 'the_withering'),
   },
+  games: {
+    the_fiddler_s_draw: ref('game', 'the_fiddler_s_draw'),
+    twenty_one: ref('game', 'twenty_one'),
+  },
   arcs: {
     abraham_s_promise: ref('arc', 'abraham_s_promise'),
     bob_s_bargains: ref('arc', 'bob_s_bargains'),
@@ -993,6 +997,7 @@ export type OrganizationKey = keyof typeof refs.organizations
 export type ItemKey = keyof typeof refs.items
 export type EffectKey = keyof typeof refs.effects
 export type CardKey = keyof typeof refs.cards
+export type GameKey = keyof typeof refs.games
 export type ArcKey = keyof typeof refs.arcs
 export type SceneKey = keyof typeof refs.scenes
 export type CreatureKey = keyof typeof refs.creatures

@@ -46,6 +46,7 @@ const EDITABLE_KINDS: Readonly<Record<string, string>> = {
   item: 'items',
   effect: 'effects',
   card: 'cards',
+  game: 'games',
 }
 
 const ENDPOINT = '/__dev/records'
