@@ -33,7 +33,17 @@ export default createNPC({
     [
       'She waits for the oath to be broken, somehow. She remembers the pact as it was sworn, including that its terms can be renegotiated. But she is limited in how she can speak to her people: she can demand more tribute, and not much else.',
     ],
-    ['She has no interest in world politics and is content to stay on her island.'],
+    [
+      'She is mostly neutral and very powerful. The world could burn, and as long as Tombe is safe she would probably do nothing. Only a threat to the whole world is a threat to Tombe, and there she stands with ',
+      refs.npcs.light_13th_marshal,
+      '.',
+    ],
+    [
+      'She disagrees with Light’s plan. She has seen what unlimited progress does and believes it cannot be sustained. But she does not oppose him: the rest of the world may find peace and advance, and she will let it be.',
+    ],
+    [
+      'What she wants is a way for Tombe to no longer need protection, and she cannot see one. Maybe, just maybe, Light will find it somehow. That is why she supports him, somewhat.',
+    ],
   ],
   background: [
     [

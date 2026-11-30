@@ -25,6 +25,12 @@ export default createArc({
       refs.npcs.light_13th_marshal,
       ': what he wants, what he is, and why he calls himself a necessary evil.',
     ],
+    [
+      refs.npcs.the_1st_marshal,
+      ' is a place of tension in the arc: the most powerful marshal, neutral, doubtful of Light’s plan but not against it. Her stance lives on her record; ',
+      refs.arcs.the_tyrant_of_tombe,
+      ' holds her story.',
+    ],
   ],
   quests: [refs.quests.who_is_light],
   plots: [
