@@ -52676,7 +52676,7 @@
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/lynx-creatlach.png",
+        "file": "/assets/library/creatures/lynx-creatlach.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -56086,7 +56086,7 @@
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/creatures/marlos-urnrayle.png",
+        "file": "/assets/library/creatures/marlos-urnrayle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -69167,7 +69167,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/nezznar-the-black-spider.png",
+        "file": "/assets/library/creatures/nezznar-the-black-spider.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -72236,7 +72236,7 @@
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/obaya-uday.png",
+        "file": "/assets/library/creatures/obaya-uday.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87291,7 +87291,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/giant-armadillo.png",
+        "file": "/assets/library/creatures/giant-armadillo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -87679,7 +87679,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/haleshi.png",
+        "file": "/assets/library/creatures/haleshi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -88694,7 +88694,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/ice-willow.png",
+        "file": "/assets/library/creatures/ice-willow.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -89709,7 +89709,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/miremal.png",
+        "file": "/assets/library/creatures/miremal.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -91072,7 +91072,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/creatures/nullicorn.png",
+        "file": "/assets/library/creatures/nullicorn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
