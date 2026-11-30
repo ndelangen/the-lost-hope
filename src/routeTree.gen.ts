@@ -17,7 +17,6 @@ import { Route as IntroRouteImport } from './routes/intro'
 import { Route as NovelRouteImport } from './routes/novel'
 import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as BeastsIndexRouteImport } from './routes/beasts/index'
-import { Route as CardsIndexRouteImport } from './routes/cards/index'
 import { Route as DmIndexRouteImport } from './routes/dm/index'
 import { Route as DmNowRouteImport } from './routes/dm/now'
 import { Route as EffectsIndexRouteImport } from './routes/effects/index'
@@ -107,11 +106,6 @@ const QuestionsRoute = QuestionsRouteImport.update({
 const BeastsIndexRoute = BeastsIndexRouteImport.update({
   id: '/beasts/',
   path: '/beasts/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CardsIndexRoute = CardsIndexRouteImport.update({
-  id: '/cards/',
-  path: '/cards/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DmIndexRoute = DmIndexRouteImport.update({
@@ -381,7 +375,6 @@ export interface FileRoutesByFullPath {
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
-  '/cards/': typeof CardsIndexRoute
   '/dm/': typeof DmIndexRoute
   '/effects/': typeof EffectsIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -441,7 +434,6 @@ export interface FileRoutesByTo {
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts': typeof BeastsIndexRoute
-  '/cards': typeof CardsIndexRoute
   '/dm': typeof DmIndexRoute
   '/effects': typeof EffectsIndexRoute
   '/events': typeof EventsIndexRoute
@@ -503,7 +495,6 @@ export interface FileRoutesById {
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
-  '/cards/': typeof CardsIndexRoute
   '/dm/': typeof DmIndexRoute
   '/effects/': typeof EffectsIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -566,7 +557,6 @@ export interface FileRouteTypes {
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
-    | '/cards/'
     | '/dm/'
     | '/effects/'
     | '/events/'
@@ -626,7 +616,6 @@ export interface FileRouteTypes {
     | '/locations/list'
     | '/locations/map'
     | '/beasts'
-    | '/cards'
     | '/dm'
     | '/effects'
     | '/events'
@@ -687,7 +676,6 @@ export interface FileRouteTypes {
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
-    | '/cards/'
     | '/dm/'
     | '/effects/'
     | '/events/'
@@ -748,7 +736,6 @@ export interface RootRouteChildren {
   LocationsListRoute: typeof LocationsListRoute
   LocationsMapRoute: typeof LocationsMapRoute
   BeastsIndexRoute: typeof BeastsIndexRoute
-  CardsIndexRoute: typeof CardsIndexRoute
   EffectsIndexRoute: typeof EffectsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   GamesIndexRoute: typeof GamesIndexRoute
@@ -837,13 +824,6 @@ declare module '@tanstack/react-router' {
       path: '/beasts'
       fullPath: '/beasts/'
       preLoaderRoute: typeof BeastsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cards/': {
-      id: '/cards/'
-      path: '/cards'
-      fullPath: '/cards/'
-      preLoaderRoute: typeof CardsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dm/': {
@@ -1251,7 +1231,6 @@ const rootRouteChildren: RootRouteChildren = {
   LocationsListRoute: LocationsListRoute,
   LocationsMapRoute: LocationsMapRoute,
   BeastsIndexRoute: BeastsIndexRoute,
-  CardsIndexRoute: CardsIndexRoute,
   EffectsIndexRoute: EffectsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   GamesIndexRoute: GamesIndexRoute,

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   allEntities,
-  COLLECTIONS,
+  INDEXED_COLLECTIONS,
   entityHref,
   nonActivePcs,
   sessionDays,
@@ -18,7 +18,9 @@ import {
 
 describe('sidebar collection data', () => {
   it('includes each non-story entity kind exactly once', () => {
-    const expectedKinds = COLLECTIONS.filter((kind) => kind !== 'session' && kind !== 'event')
+    const expectedKinds = INDEXED_COLLECTIONS.filter(
+      (kind) => kind !== 'session' && kind !== 'event',
+    )
     const actualKinds = sidebarCollections.map((collection) => collection.kind)
 
     expect(new Set(actualKinds)).toEqual(new Set(expectedKinds))

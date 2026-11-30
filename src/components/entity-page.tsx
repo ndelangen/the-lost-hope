@@ -6,7 +6,7 @@ import { EntityReference } from '#/components/entity-reference'
 import { Avatar } from '#/components/ui/avatar'
 import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card'
 import { Grid, Inline, Stack, SwitchLayout } from '#/components/ui/layout'
-import { COLLECTION_LABELS, collectionTo, type EntityKind } from '#/lib/campaign'
+import { COLLECTION_LABELS, collectionTo, entityLink, type EntityKind } from '#/lib/campaign'
 import { ENTITY_KIND_VISUALS } from '#/lib/entity-kind-visuals'
 import type { EntityCardItem } from '#/lib/entity-page-data'
 import { cn } from '#/lib/utils'
@@ -40,70 +40,83 @@ export function EntityCollection({
         {controls}
       </Stack>
 
-      <Grid gap="lg" smTemplate={2}>
-        {items.map((item) => {
-          const visual = ENTITY_KIND_VISUALS[item.kind]
-          const Icon = iconForItem?.(item) ?? visual.icon
-          return (
-            <EntityReference
-              key={`${item.kind}-${item.slug}`}
-              kind={item.kind}
-              slug={item.slug}
-              unstyled
-              wrapperClassName="block h-full"
-              className="group block h-full rounded-xl focus-visible:ring-2 focus-visible:outline-none"
-            >
-              {() => (
-                <Card
-                  className={cn(
-                    'relative h-full overflow-hidden transition-colors',
-                    visual.hoverClassName,
-                  )}
-                >
-                  <Icon
-                    className={cn(
-                      'pointer-events-none absolute -right-4 -bottom-5 size-24 rotate-[-8deg] opacity-[0.06] transition-all group-hover:scale-110 group-hover:opacity-[0.16]',
-                      visual.accentClassName,
-                    )}
-                    aria-hidden
-                  />
-                  <CardHeader className="relative z-10 pb-6">
-                    <Inline gap="md" align="start">
-                      {item.avatar ? (
-                        <Avatar
-                          src={item.avatar}
-                          sizes="20px"
-                          maxWidth={64}
-                          className="size-5 translate-y-0.5"
-                        />
-                      ) : (
-                        <Icon
-                          className={cn('size-5 shrink-0 translate-y-0.5', visual.accentClassName)}
-                        />
-                      )}
-                      <Stack gap="xs" className="min-w-0">
-                        <CardTitle className="text-base">{item.name}</CardTitle>
-                        {item.meta ? (
-                          <Inline as="p" gap="xs" className="text-muted-foreground text-xs">
-                            <Clock3 className="size-3.5" />
-                            {item.meta}
-                          </Inline>
-                        ) : null}
-                        {item.description ? (
-                          <CardDescription className="line-clamp-2">
-                            {item.description}
-                          </CardDescription>
-                        ) : null}
-                      </Stack>
-                    </Inline>
-                  </CardHeader>
-                </Card>
-              )}
-            </EntityReference>
-          )
-        })}
-      </Grid>
+      <EntityCardGrid items={items} iconForItem={iconForItem} />
     </Stack>
+  )
+}
+
+/** A grid of entity cards that link to their pages, each with its kind's icon or its own. */
+export function EntityCardGrid({
+  items,
+  iconForItem,
+}: {
+  items: EntityCardItem[]
+  iconForItem?: (item: EntityCardItem) => CollectionIcon
+}) {
+  return (
+    <Grid gap="lg" smTemplate={2}>
+      {items.map((item) => {
+        const visual = ENTITY_KIND_VISUALS[item.kind]
+        const Icon = iconForItem?.(item) ?? visual.icon
+        return (
+          <EntityReference
+            key={`${item.kind}-${item.slug}`}
+            kind={item.kind}
+            slug={item.slug}
+            unstyled
+            wrapperClassName="block h-full"
+            className="group block h-full rounded-xl focus-visible:ring-2 focus-visible:outline-none"
+          >
+            {() => (
+              <Card
+                className={cn(
+                  'relative h-full overflow-hidden transition-colors',
+                  visual.hoverClassName,
+                )}
+              >
+                <Icon
+                  className={cn(
+                    'pointer-events-none absolute -right-4 -bottom-5 size-24 rotate-[-8deg] opacity-[0.06] transition-all group-hover:scale-110 group-hover:opacity-[0.16]',
+                    visual.accentClassName,
+                  )}
+                  aria-hidden
+                />
+                <CardHeader className="relative z-10 pb-6">
+                  <Inline gap="md" align="start">
+                    {item.avatar ? (
+                      <Avatar
+                        src={item.avatar}
+                        sizes="20px"
+                        maxWidth={64}
+                        className="size-5 translate-y-0.5"
+                      />
+                    ) : (
+                      <Icon
+                        className={cn('size-5 shrink-0 translate-y-0.5', visual.accentClassName)}
+                      />
+                    )}
+                    <Stack gap="xs" className="min-w-0">
+                      <CardTitle className="text-base">{item.name}</CardTitle>
+                      {item.meta ? (
+                        <Inline as="p" gap="xs" className="text-muted-foreground text-xs">
+                          <Clock3 className="size-3.5" />
+                          {item.meta}
+                        </Inline>
+                      ) : null}
+                      {item.description ? (
+                        <CardDescription className="line-clamp-2">
+                          {item.description}
+                        </CardDescription>
+                      ) : null}
+                    </Stack>
+                  </Inline>
+                </CardHeader>
+              </Card>
+            )}
+          </EntityReference>
+        )
+      })}
+    </Grid>
   )
 }
 
@@ -118,6 +131,7 @@ export function EntityDetail({
   dm,
   correction,
   context,
+  back,
   children,
 }: {
   kind: EntityKind
@@ -131,11 +145,13 @@ export function EntityDetail({
   dm?: ReactNode
   correction: ReactNode
   context: ReactNode
+  /** Where the back link goes when the kind has no index page of its own, such as a card. */
+  back?: { kind: EntityKind; slug: string; name: string }
   children?: ReactNode
 }) {
   return (
     <Stack as="article" gap="2xl">
-      <EntityBackLink kind={kind} />
+      <EntityBackLink kind={kind} back={back} />
       <EntityDetailHeader
         kind={kind}
         title={title}
@@ -244,9 +260,26 @@ export function EntityDetailHeader({
   )
 }
 
-function EntityBackLink({ kind }: { kind: EntityKind }) {
+function EntityBackLink({
+  kind,
+  back,
+}: {
+  kind: EntityKind
+  back?: { kind: EntityKind; slug: string; name: string }
+}) {
+  const className = 'text-muted-foreground hover:text-foreground text-sm'
+  if (back)
+    return (
+      <Link {...entityLink(back.kind, back.slug)} className={className}>
+        <Inline as="span" inline gap="2xs">
+          <ArrowLeft className="size-3.5" />
+          {back.name}
+        </Inline>
+      </Link>
+    )
+  if (kind === 'card') return null
   return (
-    <Link to={collectionTo(kind)} className="text-muted-foreground hover:text-foreground text-sm">
+    <Link to={collectionTo(kind)} className={className}>
       <Inline as="span" inline gap="2xs">
         <ArrowLeft className="size-3.5" />
         All {COLLECTION_LABELS[kind]}
