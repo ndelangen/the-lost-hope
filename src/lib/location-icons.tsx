@@ -156,6 +156,8 @@ import {
   GiWhirlwind,
   GiWoodenPier,
   GiWreckingBall,
+  GiPalmTree,
+  GiSmokingVolcano,
 } from 'react-icons/gi'
 
 import { LOCATION_TYPE_LABELS, type LocationType } from '#/definitions/location.ts'
@@ -336,6 +338,8 @@ export const LOCATION_ICONS: Record<string, LocationGlyph> = {
   'gi/GiWaves': GiWaves,
   'gi/GiWhirlwind': GiWhirlwind,
   'gi/GiBlood': GiBlood,
+  'gi/GiPalmTree': GiPalmTree,
+  'gi/GiSmokingVolcano': GiSmokingVolcano,
   [LOCATION_ICON_PLACEHOLDER]: FaMapMarkerAlt,
 }
 

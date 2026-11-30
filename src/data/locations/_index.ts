@@ -5,6 +5,7 @@ import bessy_s_nimbus_stall from './bessy-s-nimbus-stall.ts'
 import blackstone_stables from './blackstone-stables.ts'
 import bob_s_stall from './bob-s-stall.ts'
 import borris_s_gambling_den from './borris-s-gambling-den.ts'
+import cendree from './cendree.ts'
 import continent_of_the_dead from './continent-of-the-dead.ts'
 import dining_room_at_skynet_s_second_best_inn from './dining-room-at-skynet-s-second-best-inn.ts'
 import drakemoor from './drakemoor.ts'
@@ -148,6 +149,7 @@ import the_sundered_march from './the-sundered-march.ts'
 import thornwall_gap from './thornwall-gap.ts'
 import thornwall_maze from './thornwall-maze.ts'
 import three_sky_kingdoms from './three-sky-kingdoms.ts'
+import tombe from './tombe.ts'
 import trapdoor from './trapdoor.ts'
 import unidentified_floating_island from './unidentified-floating-island.ts'
 import verdant_haven_church from './verdant-haven-church.ts'
@@ -318,4 +320,6 @@ export default {
   the_abyss,
   the_grand_hall,
   the_caves_of_steel_generator_room,
+  tombe,
+  cendree,
 }

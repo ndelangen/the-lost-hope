@@ -23,6 +23,7 @@ import {
   GiShop,
   GiViolin,
   GiWolfHowl,
+  GiDragonHead,
 } from 'react-icons/gi'
 
 import { cn } from '#/lib/utils'
@@ -52,6 +53,7 @@ export const ARC_ICONS = {
   'gi/GiShop': GiShop,
   'gi/GiViolin': GiViolin,
   'gi/GiWolfHowl': GiWolfHowl,
+  'gi/GiDragonHead': GiDragonHead,
 } as const satisfies Record<string, IconType>
 
 const DEFAULT_ICON = GiCrystalWand

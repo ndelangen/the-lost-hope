@@ -87,6 +87,7 @@ import sylvia_s_brother from './sylvia-s-brother.ts'
 import sylvia from './sylvia.ts'
 import tempest_patriarch from './tempest-patriarch.ts'
 import tempest_soldier from './tempest-soldier.ts'
+import the_1st_marshal from './the-1st-marshal.ts'
 import the_11th_marshal from './the-11th-marshal.ts'
 import the_12th_marshal from './the-12th-marshal.ts'
 import the_father from './the-father.ts'
@@ -201,4 +202,5 @@ export default {
   grisk,
   brakka,
   vesk,
+  the_1st_marshal,
 }
