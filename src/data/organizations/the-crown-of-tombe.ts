@@ -21,7 +21,7 @@ export default createOrganization({
       'The present king is a genuinely good person with no hidden motives, who sincerely believes that killing the Tyrant is the happy ending.',
     ],
     [
-      'What the people still have and remember is the Charter of Preservation: the surviving document they uphold as law. It stems from the pact, but it has been amended many, many times, refers to other documents and details, and has morphed almost beyond recognition. It now says that leaving Tombe is not allowed, which the pact never said; that the dragon kills all who would come or leave; that it will take tribute or destroy everything; that being tribute is, in the end, a citizen’s duty; and that anyone who believes themselves too important to their community has the right to a hearing.',
+      'What the people still have and remember is the Charter of Preservation: the surviving document they uphold as law. It stems from the pact, but it has been amended many, many times, refers to other documents and details, and has morphed almost beyond recognition. It now says that leaving Tombe is not allowed, which the pact never said; that the dragon kills all who would come or leave; that it will take tribute or destroy everything; that being tribute is, in the end, a citizen’s duty; and that anyone who believes themselves too important to their community has the right to a hearing. The Charter is about 4,000 years old and has been revised more than twenty times; only the last two revisions are clearly marked, and nobody in the Crown knows why it is the way it is. It still calls the arrangement an agreement, and it refers to older documents that are now lost.',
     ],
     [
       'The records are still there, old versions of the texts included, for anyone who truly wants them. They suffer from too many revisions, and it is so much easier to say the Tyrant is the problem. The Crown has spent so long on how to meet the quota that it is locked into this exact arrangement and sees no way out.',
@@ -29,7 +29,7 @@ export default createOrganization({
     [
       'The tribute is chosen by a completely fair lottery, weighted by age: anyone can grow old, but the older you are, the likelier your name is drawn. Having small children lowers your weight. Some are never drawn: anyone aged 20 or under, parents of children under 16, and ',
       refs.organizations.the_knights_of_the_crown,
-      '. Apart from them, everyone on Tombe is in it. Whoever is picked is sent as tribute the next month.',
+      '. Apart from them, everyone on Tombe is in it. Whoever is drawn receives a notice, formal and full of regret, giving them 10 days to report to the distribution city by 09:00. If they do not, a member of their family or community is taken by force. Every legal procedure is free.',
     ],
     [
       'There are processes, procedures and hearings for someone who is indispensable to their community or family. Anyone can offer themselves in another’s place. Prisoners are more likely to be picked.',
