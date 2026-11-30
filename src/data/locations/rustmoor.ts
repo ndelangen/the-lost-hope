@@ -10,6 +10,7 @@ export default createLocation({
   size: 'city',
   parent: refs.locations.the_old_battlefield,
   at: [1960, 1000],
+  map: { url: '/assets/maps/rustmoor.jpg', width: 1536, height: 1024 },
   notes: [
     [
       'A city of scavengers at the edge of ',
