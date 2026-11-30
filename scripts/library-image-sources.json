@@ -46723,5 +46723,1710 @@
     "id": "library-4fc7bd818de8758cf184",
     "logicalSource": "/assets/library/creatures/trollkin-ironmonger.png",
     "repositoryPath": "assets/images/content/library-release/creatures/trollkin-ironmonger.png"
+  },
+  {
+    "id": "library-0e4fc14dfb69a98176f6",
+    "logicalSource": "/assets/library/species/dragonborn-metallic-copper.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-metallic-copper.png"
+  },
+  {
+    "id": "library-9b04f5bf3f568b6bac6c",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-black.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-black.png"
+  },
+  {
+    "id": "library-5d743f9c0309289417c5",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-blue.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-blue.png"
+  },
+  {
+    "id": "library-588db04a7b13076ae2fd",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-copper.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-copper.png"
+  },
+  {
+    "id": "library-381dfbacebb4c9c0e119",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-gold.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-gold.png"
+  },
+  {
+    "id": "library-34ae2fa8cdfc7d40a5b7",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-green.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-green.png"
+  },
+  {
+    "id": "library-0299946c5c8fbf75dcd4",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-red.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-red.png"
+  },
+  {
+    "id": "library-f500c61e8010cd285617",
+    "logicalSource": "/assets/library/species/dragonborn-ravenite-silver.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-ravenite-silver.png"
+  },
+  {
+    "id": "library-40c23473e61879d9cb41",
+    "logicalSource": "/assets/library/species/dragonborn-red.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-red.png"
+  },
+  {
+    "id": "library-aa2f077b418a5074cf8c",
+    "logicalSource": "/assets/library/species/dragonborn-silver.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-silver.png"
+  },
+  {
+    "id": "library-1e6c3a23002b89502039",
+    "logicalSource": "/assets/library/species/dragonborn-white.png",
+    "repositoryPath": "assets/images/content/library-release/species/dragonborn-white.png"
+  },
+  {
+    "id": "library-e026c8a3c197121daf6a",
+    "logicalSource": "/assets/library/species/drow-half-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/drow-half-elf.png"
+  },
+  {
+    "id": "library-b1b6bb7ac37689e67005",
+    "logicalSource": "/assets/library/species/duergar.png",
+    "repositoryPath": "assets/images/content/library-release/species/duergar.png"
+  },
+  {
+    "id": "library-d8eec8027a21fef854c4",
+    "logicalSource": "/assets/library/species/dwarf-duergar.png",
+    "repositoryPath": "assets/images/content/library-release/species/dwarf-duergar.png"
+  },
+  {
+    "id": "library-5cd8dec133bdf0670511",
+    "logicalSource": "/assets/library/species/dwarf-kaladesh.png",
+    "repositoryPath": "assets/images/content/library-release/species/dwarf-kaladesh.png"
+  },
+  {
+    "id": "library-1b76d1ba17be5ba1f7c3",
+    "logicalSource": "/assets/library/species/dwarf-mark-of-warding.png",
+    "repositoryPath": "assets/images/content/library-release/species/dwarf-mark-of-warding.png"
+  },
+  {
+    "id": "library-b01d3280e52e8f0d704d",
+    "logicalSource": "/assets/library/species/earth-genasi.png",
+    "repositoryPath": "assets/images/content/library-release/species/earth-genasi.png"
+  },
+  {
+    "id": "library-08bbd1c5c0f525c0ce6e",
+    "logicalSource": "/assets/library/species/earthen.png",
+    "repositoryPath": "assets/images/content/library-release/species/earthen.png"
+  },
+  {
+    "id": "library-6276347db1bdf9d149db",
+    "logicalSource": "/assets/library/species/eladrin.png",
+    "repositoryPath": "assets/images/content/library-release/species/eladrin.png"
+  },
+  {
+    "id": "library-239b4acf6e0c2e38a19d",
+    "logicalSource": "/assets/library/species/elf-eladrin.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-eladrin.png"
+  },
+  {
+    "id": "library-19cbcf0b41e86161bf74",
+    "logicalSource": "/assets/library/species/elf-kaladesh.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-kaladesh.png"
+  },
+  {
+    "id": "library-c928326f1d3e45031cbf",
+    "logicalSource": "/assets/library/species/elf-kaladesh-bishatar-and-tirahar.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-kaladesh-bishatar-and-tirahar.png"
+  },
+  {
+    "id": "library-547f46fb0fc46565596f",
+    "logicalSource": "/assets/library/species/elf-kaladesh-vahadar.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-kaladesh-vahadar.png"
+  },
+  {
+    "id": "library-96998150957e5702bdf6",
+    "logicalSource": "/assets/library/species/elf-mark-of-shadow.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-mark-of-shadow.png"
+  },
+  {
+    "id": "library-e8af43aeeef3435a08a5",
+    "logicalSource": "/assets/library/species/elf-sea.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-sea.png"
+  },
+  {
+    "id": "library-75468ec80235d8b3b1ed",
+    "logicalSource": "/assets/library/species/elf-shadar-kai.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-shadar-kai.png"
+  },
+  {
+    "id": "library-6b815a5bd36ad43b3c31",
+    "logicalSource": "/assets/library/species/elf-zendikar.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-zendikar.png"
+  },
+  {
+    "id": "library-da04c8eedec6ab1a5501",
+    "logicalSource": "/assets/library/species/elf-zendikar-joraga-nation.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-zendikar-joraga-nation.png"
+  },
+  {
+    "id": "library-617663b71b700c6bf43c",
+    "logicalSource": "/assets/library/species/elf-zendikar-mul-daya-nation.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-zendikar-mul-daya-nation.png"
+  },
+  {
+    "id": "library-95887e5d2d3b11dea654",
+    "logicalSource": "/assets/library/species/elf-zendikar-tajuru-nation.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-zendikar-tajuru-nation.png"
+  },
+  {
+    "id": "library-0173205f7ad45084d167",
+    "logicalSource": "/assets/library/species/elf-blood-elf-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-blood-elf-lineage.png"
+  },
+  {
+    "id": "library-645ace7b5626e2be4a21",
+    "logicalSource": "/assets/library/species/elf-drow-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-drow-lineage.png"
+  },
+  {
+    "id": "library-088063f3757ff5f1916f",
+    "logicalSource": "/assets/library/species/elf-high-elf-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-high-elf-lineage.png"
+  },
+  {
+    "id": "library-17fc2db18d9eac29c92a",
+    "logicalSource": "/assets/library/species/elf-lorwyn-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-lorwyn-lineage.png"
+  },
+  {
+    "id": "library-197da258b30a82c86c42",
+    "logicalSource": "/assets/library/species/elf-night-elf-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-night-elf-lineage.png"
+  },
+  {
+    "id": "library-19606aca41c696cd36b6",
+    "logicalSource": "/assets/library/species/elf-nightborne-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-nightborne-lineage.png"
+  },
+  {
+    "id": "library-ad96ca5cf6de7b5b3742",
+    "logicalSource": "/assets/library/species/elf-shadowmoor-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-shadowmoor-lineage.png"
+  },
+  {
+    "id": "library-2d2fac024354084c1bf2",
+    "logicalSource": "/assets/library/species/elf-void-elf-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-void-elf-lineage.png"
+  },
+  {
+    "id": "library-1d7ff01ac044a2eddcb6",
+    "logicalSource": "/assets/library/species/elf-wood-elf-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/elf-wood-elf-lineage.png"
+  },
+  {
+    "id": "library-50a58099ddbd1ca3c8d8",
+    "logicalSource": "/assets/library/species/faerie.png",
+    "repositoryPath": "assets/images/content/library-release/species/faerie.png"
+  },
+  {
+    "id": "library-560955c5272d9915a177",
+    "logicalSource": "/assets/library/species/faerie-lorwyn.png",
+    "repositoryPath": "assets/images/content/library-release/species/faerie-lorwyn.png"
+  },
+  {
+    "id": "library-fa2a7bb479e647badb51",
+    "logicalSource": "/assets/library/species/faerie-shadowmoor.png",
+    "repositoryPath": "assets/images/content/library-release/species/faerie-shadowmoor.png"
+  },
+  {
+    "id": "library-d5195482703781178789",
+    "logicalSource": "/assets/library/species/fairy.png",
+    "repositoryPath": "assets/images/content/library-release/species/fairy.png"
+  },
+  {
+    "id": "library-1d1634f89fc4601641ff",
+    "logicalSource": "/assets/library/species/feral-tiefling.png",
+    "repositoryPath": "assets/images/content/library-release/species/feral-tiefling.png"
+  },
+  {
+    "id": "library-a15e367c95ef1c8e7fd6",
+    "logicalSource": "/assets/library/species/firbolg.png",
+    "repositoryPath": "assets/images/content/library-release/species/firbolg.png"
+  },
+  {
+    "id": "library-6fb6b99148cd8ca0498d",
+    "logicalSource": "/assets/library/species/fire-genasi.png",
+    "repositoryPath": "assets/images/content/library-release/species/fire-genasi.png"
+  },
+  {
+    "id": "library-283a41634d65e55c5a69",
+    "logicalSource": "/assets/library/species/fire-goliath.png",
+    "repositoryPath": "assets/images/content/library-release/species/fire-goliath.png"
+  },
+  {
+    "id": "library-0de0f45f8ee19bea0136",
+    "logicalSource": "/assets/library/species/fjord-dwarf.png",
+    "repositoryPath": "assets/images/content/library-release/species/fjord-dwarf.png"
+  },
+  {
+    "id": "library-8e162dbbf38b6f52a78f",
+    "logicalSource": "/assets/library/species/flamekin.png",
+    "repositoryPath": "assets/images/content/library-release/species/flamekin.png"
+  },
+  {
+    "id": "library-9947a7705e310b76ef8d",
+    "logicalSource": "/assets/library/species/forest-gnome.png",
+    "repositoryPath": "assets/images/content/library-release/species/forest-gnome.png"
+  },
+  {
+    "id": "library-d1904ad304cc210f1bb4",
+    "logicalSource": "/assets/library/species/forsaken.png",
+    "repositoryPath": "assets/images/content/library-release/species/forsaken.png"
+  },
+  {
+    "id": "library-2c39bf4276edb9b0822c",
+    "logicalSource": "/assets/library/species/frost-goliath.png",
+    "repositoryPath": "assets/images/content/library-release/species/frost-goliath.png"
+  },
+  {
+    "id": "library-da9a5bc86f31491cc220",
+    "logicalSource": "/assets/library/species/ghostwise-halfling.png",
+    "repositoryPath": "assets/images/content/library-release/species/ghostwise-halfling.png"
+  },
+  {
+    "id": "library-33877b96bc7f220bf955",
+    "logicalSource": "/assets/library/species/giantkin.png",
+    "repositoryPath": "assets/images/content/library-release/species/giantkin.png"
+  },
+  {
+    "id": "library-0a6f12d9f647f1d6ed34",
+    "logicalSource": "/assets/library/species/giff.png",
+    "repositoryPath": "assets/images/content/library-release/species/giff.png"
+  },
+  {
+    "id": "library-de2135d82cfd1d1d6111",
+    "logicalSource": "/assets/library/species/giomorgo-half-vistani.png",
+    "repositoryPath": "assets/images/content/library-release/species/giomorgo-half-vistani.png"
+  },
+  {
+    "id": "library-c7801f3e03fd009335cd",
+    "logicalSource": "/assets/library/species/gith.png",
+    "repositoryPath": "assets/images/content/library-release/species/gith.png"
+  },
+  {
+    "id": "library-84b5bee12c36e43e0011",
+    "logicalSource": "/assets/library/species/gith-githyanki.png",
+    "repositoryPath": "assets/images/content/library-release/species/gith-githyanki.png"
+  },
+  {
+    "id": "library-1de7f6d92c8a5adf0e7c",
+    "logicalSource": "/assets/library/species/gith-githzerai.png",
+    "repositoryPath": "assets/images/content/library-release/species/gith-githzerai.png"
+  },
+  {
+    "id": "library-09167614eb00be0ec9e8",
+    "logicalSource": "/assets/library/species/gnome-deep.png",
+    "repositoryPath": "assets/images/content/library-release/species/gnome-deep.png"
+  },
+  {
+    "id": "library-040a4b04c71e3e7d8d3d",
+    "logicalSource": "/assets/library/species/gnome-mark-of-scribing.png",
+    "repositoryPath": "assets/images/content/library-release/species/gnome-mark-of-scribing.png"
+  },
+  {
+    "id": "library-d2e2a0adb41bf15faa12",
+    "logicalSource": "/assets/library/species/gnome-forest-gnome-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/gnome-forest-gnome-lineage.png"
+  },
+  {
+    "id": "library-fddca44675a75e532b63",
+    "logicalSource": "/assets/library/species/gnome-rock-gnome-lineage.png",
+    "repositoryPath": "assets/images/content/library-release/species/gnome-rock-gnome-lineage.png"
+  },
+  {
+    "id": "library-b1c16fb8907cc6b53b5e",
+    "logicalSource": "/assets/library/species/goblin.png",
+    "repositoryPath": "assets/images/content/library-release/species/goblin.png"
+  },
+  {
+    "id": "library-c0f74d947c831643f491",
+    "logicalSource": "/assets/library/species/goblin-dankwood.png",
+    "repositoryPath": "assets/images/content/library-release/species/goblin-dankwood.png"
+  },
+  {
+    "id": "library-cff6b080eff9de55cb43",
+    "logicalSource": "/assets/library/species/goblin-ixalan.png",
+    "repositoryPath": "assets/images/content/library-release/species/goblin-ixalan.png"
+  },
+  {
+    "id": "library-bc041a81b309ec891acb",
+    "logicalSource": "/assets/library/species/goblin-zendikar-grotag-tribe.png",
+    "repositoryPath": "assets/images/content/library-release/species/goblin-zendikar-grotag-tribe.png"
+  },
+  {
+    "id": "library-9ed44e899c77435a1f65",
+    "logicalSource": "/assets/library/species/goblin-zendikar-lavastep-tribe.png",
+    "repositoryPath": "assets/images/content/library-release/species/goblin-zendikar-lavastep-tribe.png"
+  },
+  {
+    "id": "library-9a58b9d6591041ab1588",
+    "logicalSource": "/assets/library/species/goblin-zendikar-tuktuk-tribe.png",
+    "repositoryPath": "assets/images/content/library-release/species/goblin-zendikar-tuktuk-tribe.png"
+  },
+  {
+    "id": "library-a73ce5cb96d2cb183548",
+    "logicalSource": "/assets/library/species/gold-dragonborn.png",
+    "repositoryPath": "assets/images/content/library-release/species/gold-dragonborn.png"
+  },
+  {
+    "id": "library-1423786b0d4f43cb1c1f",
+    "logicalSource": "/assets/library/species/goliath-cloud-giant-ancestry.png",
+    "repositoryPath": "assets/images/content/library-release/species/goliath-cloud-giant-ancestry.png"
+  },
+  {
+    "id": "library-9fcf1f62cdb991aef08c",
+    "logicalSource": "/assets/library/species/goliath-fire-giant-ancestry.png",
+    "repositoryPath": "assets/images/content/library-release/species/goliath-fire-giant-ancestry.png"
+  },
+  {
+    "id": "library-d434f96ef28f6be889b5",
+    "logicalSource": "/assets/library/species/goliath-frost-giant-ancestry.png",
+    "repositoryPath": "assets/images/content/library-release/species/goliath-frost-giant-ancestry.png"
+  },
+  {
+    "id": "library-f48595625d1a8b161f8b",
+    "logicalSource": "/assets/library/species/goliath-hill-giant-ancestry.png",
+    "repositoryPath": "assets/images/content/library-release/species/goliath-hill-giant-ancestry.png"
+  },
+  {
+    "id": "library-ea4bdaf3b57761e599a9",
+    "logicalSource": "/assets/library/species/goliath-stone-giant-ancestry.png",
+    "repositoryPath": "assets/images/content/library-release/species/goliath-stone-giant-ancestry.png"
+  },
+  {
+    "id": "library-4acbf82b29924f56024d",
+    "logicalSource": "/assets/library/species/goliath-storm-giant-ancestry.png",
+    "repositoryPath": "assets/images/content/library-release/species/goliath-storm-giant-ancestry.png"
+  },
+  {
+    "id": "library-abfbd6c097e8f8ed30dc",
+    "logicalSource": "/assets/library/species/green-dragonborn.png",
+    "repositoryPath": "assets/images/content/library-release/species/green-dragonborn.png"
+  },
+  {
+    "id": "library-3c3eefc614406b76c636",
+    "logicalSource": "/assets/library/species/grung.png",
+    "repositoryPath": "assets/images/content/library-release/species/grung.png"
+  },
+  {
+    "id": "library-d0a0b636a01102b8f927",
+    "logicalSource": "/assets/library/species/half-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf.png"
+  },
+  {
+    "id": "library-1f7132d16f7c588c678a",
+    "logicalSource": "/assets/library/species/half-elf-variant-aquatic-elf-descent.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-aquatic-elf-descent.png"
+  },
+  {
+    "id": "library-e60f3771bdcb1ac6c9dd",
+    "logicalSource": "/assets/library/species/half-elf-variant-aquatic-elf-descent-skill-versatility.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-aquatic-elf-descent-skill-versatility.png"
+  },
+  {
+    "id": "library-2b635ad85a073ef65acc",
+    "logicalSource": "/assets/library/species/half-elf-variant-aquatic-elf-descent-swim-speed.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-aquatic-elf-descent-swim-speed.png"
+  },
+  {
+    "id": "library-a1db37d094ad7c88bf09",
+    "logicalSource": "/assets/library/species/half-elf-variant-drow-descent.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-drow-descent.png"
+  },
+  {
+    "id": "library-2f4ee7c7fbe84c72b0af",
+    "logicalSource": "/assets/library/species/half-elf-variant-drow-descent-drow-magic.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-drow-descent-drow-magic.png"
+  },
+  {
+    "id": "library-b4afbb6c241ff6cdb834",
+    "logicalSource": "/assets/library/species/half-elf-variant-drow-descent-skill-versatility.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-drow-descent-skill-versatility.png"
+  },
+  {
+    "id": "library-17011f5de8194587c041",
+    "logicalSource": "/assets/library/species/half-elf-variant-mark-of-detection.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-mark-of-detection.png"
+  },
+  {
+    "id": "library-b4f0cec45f45051c967d",
+    "logicalSource": "/assets/library/species/half-elf-variant-mark-of-storm.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-mark-of-storm.png"
+  },
+  {
+    "id": "library-c1904e69c0eca7d72845",
+    "logicalSource": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-moon-elf-or-sun-elf-descent.png"
+  },
+  {
+    "id": "library-afc94f746a3bfb4ab9fd",
+    "logicalSource": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-cantrip.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-moon-elf-or-sun-elf-descent-cantrip.png"
+  },
+  {
+    "id": "library-fbb95308b07f31b6fdf1",
+    "logicalSource": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-elf-weapon-training.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-moon-elf-or-sun-elf-descent-elf-weapon-training.png"
+  },
+  {
+    "id": "library-3e44ba156b0e925143ab",
+    "logicalSource": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-skill-versatility.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-moon-elf-or-sun-elf-descent-skill-versatility.png"
+  },
+  {
+    "id": "library-be8cf89c7fabd5b678e6",
+    "logicalSource": "/assets/library/species/half-elf-variant-wood-elf-descent.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-wood-elf-descent.png"
+  },
+  {
+    "id": "library-7cd221a478dbc5d0c7f2",
+    "logicalSource": "/assets/library/species/half-elf-variant-wood-elf-descent-elf-weapon-training.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-wood-elf-descent-elf-weapon-training.png"
+  },
+  {
+    "id": "library-498a9658134b846e910c",
+    "logicalSource": "/assets/library/species/half-elf-variant-wood-elf-descent-fleet-of-foot.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-wood-elf-descent-fleet-of-foot.png"
+  },
+  {
+    "id": "library-a3b6cad8667484bb53de",
+    "logicalSource": "/assets/library/species/half-elf-variant-wood-elf-descent-mask-of-the-wild.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-wood-elf-descent-mask-of-the-wild.png"
+  },
+  {
+    "id": "library-eb2f7e643d37b49d2c32",
+    "logicalSource": "/assets/library/species/half-elf-variant-wood-elf-descent-skill-versatility.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-elf-variant-wood-elf-descent-skill-versatility.png"
+  },
+  {
+    "id": "library-ce1f21cc7d2ccbefc081",
+    "logicalSource": "/assets/library/species/half-orc.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-orc.png"
+  },
+  {
+    "id": "library-a9caa75bd85b58f37480",
+    "logicalSource": "/assets/library/species/half-orc-variant-mark-of-finding.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-orc-variant-mark-of-finding.png"
+  },
+  {
+    "id": "library-5897e91480d242503f31",
+    "logicalSource": "/assets/library/species/half-vistani.png",
+    "repositoryPath": "assets/images/content/library-release/species/half-vistani.png"
+  },
+  {
+    "id": "library-e0c830dfbdf3f131d3bc",
+    "logicalSource": "/assets/library/species/halfling-mark-of-healing.png",
+    "repositoryPath": "assets/images/content/library-release/species/halfling-mark-of-healing.png"
+  },
+  {
+    "id": "library-8ada4c5bbd9510ebf580",
+    "logicalSource": "/assets/library/species/halfling-mark-of-hospitality.png",
+    "repositoryPath": "assets/images/content/library-release/species/halfling-mark-of-hospitality.png"
+  },
+  {
+    "id": "library-6f8e258c9306d4bee913",
+    "logicalSource": "/assets/library/species/haranir.png",
+    "repositoryPath": "assets/images/content/library-release/species/haranir.png"
+  },
+  {
+    "id": "library-1099147d14e07b9f2b08",
+    "logicalSource": "/assets/library/species/harengon.png",
+    "repositoryPath": "assets/images/content/library-release/species/harengon.png"
+  },
+  {
+    "id": "library-506bd85872db46d89347",
+    "logicalSource": "/assets/library/species/hellfire-tiefling.png",
+    "repositoryPath": "assets/images/content/library-release/species/hellfire-tiefling.png"
+  },
+  {
+    "id": "library-6a752da900cf62a66bb4",
+    "logicalSource": "/assets/library/species/hexblood.png",
+    "repositoryPath": "assets/images/content/library-release/species/hexblood.png"
+  },
+  {
+    "id": "library-43b6b5e5067f98f69cc9",
+    "logicalSource": "/assets/library/species/high-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/high-elf.png"
+  },
+  {
+    "id": "library-582f8aa889701ee188c0",
+    "logicalSource": "/assets/library/species/high-half-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/high-half-elf.png"
+  },
+  {
+    "id": "library-7fb1a9ef321367e80c06",
+    "logicalSource": "/assets/library/species/hill-dwarf.png",
+    "repositoryPath": "assets/images/content/library-release/species/hill-dwarf.png"
+  },
+  {
+    "id": "library-a530c5c40f0a93786c63",
+    "logicalSource": "/assets/library/species/hill-goliath.png",
+    "repositoryPath": "assets/images/content/library-release/species/hill-goliath.png"
+  },
+  {
+    "id": "library-e8484a8c0c920997c8d0",
+    "logicalSource": "/assets/library/species/human-amonkhet.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-amonkhet.png"
+  },
+  {
+    "id": "library-a5fec0a16b8d954d5f37",
+    "logicalSource": "/assets/library/species/human-innistrad.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-innistrad.png"
+  },
+  {
+    "id": "library-7307baa9469a65ce21bf",
+    "logicalSource": "/assets/library/species/human-innistrad-gavony.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-innistrad-gavony.png"
+  },
+  {
+    "id": "library-f0afe07fa3177fc137cc",
+    "logicalSource": "/assets/library/species/human-innistrad-kessig.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-innistrad-kessig.png"
+  },
+  {
+    "id": "library-124c2753c8dacc59fd93",
+    "logicalSource": "/assets/library/species/human-innistrad-nephalia.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-innistrad-nephalia.png"
+  },
+  {
+    "id": "library-f7b804e322a411009fa5",
+    "logicalSource": "/assets/library/species/human-innistrad-stensia.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-innistrad-stensia.png"
+  },
+  {
+    "id": "library-aef5c9aed61c4471765b",
+    "logicalSource": "/assets/library/species/human-ixalan.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-ixalan.png"
+  },
+  {
+    "id": "library-f3257130a4b972b075ab",
+    "logicalSource": "/assets/library/species/human-kaladesh.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-kaladesh.png"
+  },
+  {
+    "id": "library-346430876c359d87dd37",
+    "logicalSource": "/assets/library/species/human-keldon.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-keldon.png"
+  },
+  {
+    "id": "library-727610c5a21dd4110413",
+    "logicalSource": "/assets/library/species/human-mark-of-handling.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-mark-of-handling.png"
+  },
+  {
+    "id": "library-221e759ca9da8f7a3ecf",
+    "logicalSource": "/assets/library/species/human-mark-of-making.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-mark-of-making.png"
+  },
+  {
+    "id": "library-798cca3497d812048798",
+    "logicalSource": "/assets/library/species/human-mark-of-passage.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-mark-of-passage.png"
+  },
+  {
+    "id": "library-7f0455a4f91c0c265b24",
+    "logicalSource": "/assets/library/species/human-mark-of-sentinel.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-mark-of-sentinel.png"
+  },
+  {
+    "id": "library-047b09210658844e7ef1",
+    "logicalSource": "/assets/library/species/human-variant-mark-of-finding.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-variant-mark-of-finding.png"
+  },
+  {
+    "id": "library-645207d720834b5b6fc2",
+    "logicalSource": "/assets/library/species/human-zendikar.png",
+    "repositoryPath": "assets/images/content/library-release/species/human-zendikar.png"
+  },
+  {
+    "id": "library-7c1b758a0d9879c79421",
+    "logicalSource": "/assets/library/species/ice-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/ice-elf.png"
+  },
+  {
+    "id": "library-96bee4c4609804b9aa89",
+    "logicalSource": "/assets/library/species/infernal-tiefling.png",
+    "repositoryPath": "assets/images/content/library-release/species/infernal-tiefling.png"
+  },
+  {
+    "id": "library-213e1b5c2a8a151937f2",
+    "logicalSource": "/assets/library/species/kender.png",
+    "repositoryPath": "assets/images/content/library-release/species/kender.png"
+  },
+  {
+    "id": "library-bdf6717f110c3da01ff9",
+    "logicalSource": "/assets/library/species/kenku.png",
+    "repositoryPath": "assets/images/content/library-release/species/kenku.png"
+  },
+  {
+    "id": "library-6f1b909c9c3c38d40f03",
+    "logicalSource": "/assets/library/species/khenra.png",
+    "repositoryPath": "assets/images/content/library-release/species/khenra.png"
+  },
+  {
+    "id": "library-e3a2b3577e0eace272f4",
+    "logicalSource": "/assets/library/species/khoravar.png",
+    "repositoryPath": "assets/images/content/library-release/species/khoravar.png"
+  },
+  {
+    "id": "library-b1a4ead6e03443b0864d",
+    "logicalSource": "/assets/library/species/kithkin.png",
+    "repositoryPath": "assets/images/content/library-release/species/kithkin.png"
+  },
+  {
+    "id": "library-1077429252ab44b94d0d",
+    "logicalSource": "/assets/library/species/kithkin-lorwyn.png",
+    "repositoryPath": "assets/images/content/library-release/species/kithkin-lorwyn.png"
+  },
+  {
+    "id": "library-f26ee6b6c349e60de4e6",
+    "logicalSource": "/assets/library/species/kithkin-shadowmoor.png",
+    "repositoryPath": "assets/images/content/library-release/species/kithkin-shadowmoor.png"
+  },
+  {
+    "id": "library-501b6981f6d8b6c8dbbe",
+    "logicalSource": "/assets/library/species/kobold-craftiness.png",
+    "repositoryPath": "assets/images/content/library-release/species/kobold-craftiness.png"
+  },
+  {
+    "id": "library-a2b0659c92130d87de2d",
+    "logicalSource": "/assets/library/species/kobold-defiance.png",
+    "repositoryPath": "assets/images/content/library-release/species/kobold-defiance.png"
+  },
+  {
+    "id": "library-5c19890d0a95a4dc04f0",
+    "logicalSource": "/assets/library/species/kobold-draconic-sorcery.png",
+    "repositoryPath": "assets/images/content/library-release/species/kobold-draconic-sorcery.png"
+  },
+  {
+    "id": "library-3846f2a85da39f26ba4f",
+    "logicalSource": "/assets/library/species/kor.png",
+    "repositoryPath": "assets/images/content/library-release/species/kor.png"
+  },
+  {
+    "id": "library-04fe3f28bf67560ec14a",
+    "logicalSource": "/assets/library/species/leonin.png",
+    "repositoryPath": "assets/images/content/library-release/species/leonin.png"
+  },
+  {
+    "id": "library-35b79fad159316a83299",
+    "logicalSource": "/assets/library/species/lightfoot-halfling.png",
+    "repositoryPath": "assets/images/content/library-release/species/lightfoot-halfling.png"
+  },
+  {
+    "id": "library-b6726dd2931eb8ea2f2d",
+    "logicalSource": "/assets/library/species/locathah.png",
+    "repositoryPath": "assets/images/content/library-release/species/locathah.png"
+  },
+  {
+    "id": "library-93cf3d23597620db1179",
+    "logicalSource": "/assets/library/species/lorwyn-changeling.png",
+    "repositoryPath": "assets/images/content/library-release/species/lorwyn-changeling.png"
+  },
+  {
+    "id": "library-941a56e8fb3c80125185",
+    "logicalSource": "/assets/library/species/lorwyn-shadowmoor-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/lorwyn-shadowmoor-elf.png"
+  },
+  {
+    "id": "library-c0eff7be2fbc47dce7cd",
+    "logicalSource": "/assets/library/species/lotusden-halfling.png",
+    "repositoryPath": "assets/images/content/library-release/species/lotusden-halfling.png"
+  },
+  {
+    "id": "library-3e0d9ce4a90cf33f2337",
+    "logicalSource": "/assets/library/species/loxodon.png",
+    "repositoryPath": "assets/images/content/library-release/species/loxodon.png"
+  },
+  {
+    "id": "library-a7e7a9fef6f44a3b4434",
+    "logicalSource": "/assets/library/species/mechagnome.png",
+    "repositoryPath": "assets/images/content/library-release/species/mechagnome.png"
+  },
+  {
+    "id": "library-e44e55d3a470bd57df55",
+    "logicalSource": "/assets/library/species/merfolk.png",
+    "repositoryPath": "assets/images/content/library-release/species/merfolk.png"
+  },
+  {
+    "id": "library-41494ac04296ac366f06",
+    "logicalSource": "/assets/library/species/merfolk-ixalan-blue.png",
+    "repositoryPath": "assets/images/content/library-release/species/merfolk-ixalan-blue.png"
+  },
+  {
+    "id": "library-d4fc19eefeda8e34d06c",
+    "logicalSource": "/assets/library/species/merfolk-ixalan-green.png",
+    "repositoryPath": "assets/images/content/library-release/species/merfolk-ixalan-green.png"
+  },
+  {
+    "id": "library-c71b5f28e44ff09331b4",
+    "logicalSource": "/assets/library/species/merfolk-zendikar-cosi-creed.png",
+    "repositoryPath": "assets/images/content/library-release/species/merfolk-zendikar-cosi-creed.png"
+  },
+  {
+    "id": "library-d5c804dcf87f29c1c6b0",
+    "logicalSource": "/assets/library/species/merfolk-zendikar-emeria-creed.png",
+    "repositoryPath": "assets/images/content/library-release/species/merfolk-zendikar-emeria-creed.png"
+  },
+  {
+    "id": "library-fc4f62b7714a88f7f1ce",
+    "logicalSource": "/assets/library/species/merfolk-zendikar-ula-creed.png",
+    "repositoryPath": "assets/images/content/library-release/species/merfolk-zendikar-ula-creed.png"
+  },
+  {
+    "id": "library-1cfa67166ab8362819e2",
+    "logicalSource": "/assets/library/species/minotaur-amonkhet.png",
+    "repositoryPath": "assets/images/content/library-release/species/minotaur-amonkhet.png"
+  },
+  {
+    "id": "library-1ae88ea999b0e3fcba95",
+    "logicalSource": "/assets/library/species/minotaur-krynn-playtest.png",
+    "repositoryPath": "assets/images/content/library-release/species/minotaur-krynn-playtest.png"
+  },
+  {
+    "id": "library-0900267308ce9bd3bdd3",
+    "logicalSource": "/assets/library/species/mountain-dwarf.png",
+    "repositoryPath": "assets/images/content/library-release/species/mountain-dwarf.png"
+  },
+  {
+    "id": "library-4ceb66357778af5b2a82",
+    "logicalSource": "/assets/library/species/naga.png",
+    "repositoryPath": "assets/images/content/library-release/species/naga.png"
+  },
+  {
+    "id": "library-a728c5b2ed3082e8ebd7",
+    "logicalSource": "/assets/library/species/orc-ixalan.png",
+    "repositoryPath": "assets/images/content/library-release/species/orc-ixalan.png"
+  },
+  {
+    "id": "library-ace43bd08cfcd13a17da",
+    "logicalSource": "/assets/library/species/orc-of-exandria.png",
+    "repositoryPath": "assets/images/content/library-release/species/orc-of-exandria.png"
+  },
+  {
+    "id": "library-68f697c0954610657208",
+    "logicalSource": "/assets/library/species/owlin.png",
+    "repositoryPath": "assets/images/content/library-release/species/owlin.png"
+  },
+  {
+    "id": "library-65a3cd643d675126f97c",
+    "logicalSource": "/assets/library/species/pallid-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/pallid-elf.png"
+  },
+  {
+    "id": "library-e45489d94d9b6c945a2d",
+    "logicalSource": "/assets/library/species/pandaren.png",
+    "repositoryPath": "assets/images/content/library-release/species/pandaren.png"
+  },
+  {
+    "id": "library-b286a407224ac2a5cd96",
+    "logicalSource": "/assets/library/species/plasmoid.png",
+    "repositoryPath": "assets/images/content/library-release/species/plasmoid.png"
+  },
+  {
+    "id": "library-5e9ff1f4f9f865ec5ca1",
+    "logicalSource": "/assets/library/species/ravenite-dragonborn.png",
+    "repositoryPath": "assets/images/content/library-release/species/ravenite-dragonborn.png"
+  },
+  {
+    "id": "library-d3da502679e0d59a6fc0",
+    "logicalSource": "/assets/library/species/reborn.png",
+    "repositoryPath": "assets/images/content/library-release/species/reborn.png"
+  },
+  {
+    "id": "library-331a2de9f2586658291b",
+    "logicalSource": "/assets/library/species/red-dragonborn.png",
+    "repositoryPath": "assets/images/content/library-release/species/red-dragonborn.png"
+  },
+  {
+    "id": "library-27d39772cfdddbbfad64",
+    "logicalSource": "/assets/library/species/rimekin.png",
+    "repositoryPath": "assets/images/content/library-release/species/rimekin.png"
+  },
+  {
+    "id": "library-b9d7f9fc2a9addb27cfe",
+    "logicalSource": "/assets/library/species/rock-gnome.png",
+    "repositoryPath": "assets/images/content/library-release/species/rock-gnome.png"
+  },
+  {
+    "id": "library-f4c0d8b692e5b13ea48f",
+    "logicalSource": "/assets/library/species/sea-elf.png",
+    "repositoryPath": "assets/images/content/library-release/species/sea-elf.png"
+  },
+  {
+    "id": "library-7fff1a74d8b3a313bfd3",
+    "logicalSource": "/assets/library/species/seacliff-dwarf.png",
+    "repositoryPath": "assets/images/content/library-release/species/seacliff-dwarf.png"
+  },
+  {
+    "id": "library-1e4c326f6f0902f25d5b",
+    "logicalSource": "/assets/library/species/shifter-beasthide.png",
+    "repositoryPath": "assets/images/content/library-release/species/shifter-beasthide.png"
+  },
+  {
+    "id": "library-6f9a57ec6191105111c5",
+    "logicalSource": "/assets/library/creatures/sinensa.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sinensa.png"
+  },
+  {
+    "id": "library-e77739a0f73852ec9481",
+    "logicalSource": "/assets/library/creatures/sing-along.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sing-along.png"
+  },
+  {
+    "id": "library-ec9774447dd6840adc85",
+    "logicalSource": "/assets/library/creatures/sinister.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sinister.png"
+  },
+  {
+    "id": "library-f4421fa7aba6ad132aec",
+    "logicalSource": "/assets/library/creatures/sion.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sion.png"
+  },
+  {
+    "id": "library-0c5ba10e14a9709dd264",
+    "logicalSource": "/assets/library/creatures/sir-baric-nylef.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sir-baric-nylef.png"
+  },
+  {
+    "id": "library-050c578f687c213d1a60",
+    "logicalSource": "/assets/library/creatures/sir-braford.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sir-braford.png"
+  },
+  {
+    "id": "library-21813a3ec9bdbdb6a60f",
+    "logicalSource": "/assets/library/creatures/sir-godfrey-gwilym.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sir-godfrey-gwilym.png"
+  },
+  {
+    "id": "library-81768bec2d9984be7531",
+    "logicalSource": "/assets/library/creatures/sir-jared.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sir-jared.png"
+  },
+  {
+    "id": "library-2305a7aaaaa63e841e35",
+    "logicalSource": "/assets/library/creatures/sir-ursas.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sir-ursas.png"
+  },
+  {
+    "id": "library-af85a7d3ecf63d51d393",
+    "logicalSource": "/assets/library/creatures/sirac-of-suzail.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sirac-of-suzail.png"
+  },
+  {
+    "id": "library-958409c591bb6b544590",
+    "logicalSource": "/assets/library/creatures/siren.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/siren.png"
+  },
+  {
+    "id": "library-d5ea6c295fe741ee9083",
+    "logicalSource": "/assets/library/creatures/sirene.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sirene.png"
+  },
+  {
+    "id": "library-fbb2aa1315ac97598d8b",
+    "logicalSource": "/assets/library/creatures/sister-svalna.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sister-svalna.png"
+  },
+  {
+    "id": "library-c27d6b87815b2a18eb94",
+    "logicalSource": "/assets/library/creatures/sivak-draconian.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sivak-draconian.png"
+  },
+  {
+    "id": "library-790fc1be933bc3d60cd6",
+    "logicalSource": "/assets/library/creatures/sivis-scribe.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sivis-scribe.png"
+  },
+  {
+    "id": "library-6144ef14af4a742405b3",
+    "logicalSource": "/assets/library/creatures/skaab.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skaab.png"
+  },
+  {
+    "id": "library-b451fbb09eb967301457",
+    "logicalSource": "/assets/library/creatures/skaab-armor-plating.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skaab-armor-plating.png"
+  },
+  {
+    "id": "library-708181d613c85982ab21",
+    "logicalSource": "/assets/library/creatures/skaab-goliath.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skaab-goliath.png"
+  },
+  {
+    "id": "library-f2dec5fa8ed75af6e060",
+    "logicalSource": "/assets/library/creatures/skaab-six-arms.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skaab-six-arms.png"
+  },
+  {
+    "id": "library-a91cdfe7ae27df10af48",
+    "logicalSource": "/assets/library/creatures/skaab-three-heads.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skaab-three-heads.png"
+  },
+  {
+    "id": "library-79f31b99932f45d80811",
+    "logicalSource": "/assets/library/creatures/skaab-winged.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skaab-winged.png"
+  },
+  {
+    "id": "library-a09d14cc00e009000b19",
+    "logicalSource": "/assets/library/creatures/skeemo-weirdbottle.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeemo-weirdbottle.png"
+  },
+  {
+    "id": "library-9a4fceeab0dd125bc604",
+    "logicalSource": "/assets/library/creatures/skeletal-alchemist.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-alchemist.png"
+  },
+  {
+    "id": "library-c98b9d1587619cbf8cf2",
+    "logicalSource": "/assets/library/creatures/skeletal-giant-owl.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-giant-owl.png"
+  },
+  {
+    "id": "library-2eed5bd02a13f7ba7cba",
+    "logicalSource": "/assets/library/creatures/skeletal-horror.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-horror.png"
+  },
+  {
+    "id": "library-84971244fcfdd5315086",
+    "logicalSource": "/assets/library/creatures/skeletal-juggernaut.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-juggernaut.png"
+  },
+  {
+    "id": "library-68466364e707e93844c9",
+    "logicalSource": "/assets/library/creatures/skeletal-knight.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-knight.png"
+  },
+  {
+    "id": "library-ecc5c1f0e8e862e46f93",
+    "logicalSource": "/assets/library/creatures/skeletal-owlbear.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-owlbear.png"
+  },
+  {
+    "id": "library-d35104560787b297b3c8",
+    "logicalSource": "/assets/library/creatures/skeletal-polar-bear.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-polar-bear.png"
+  },
+  {
+    "id": "library-5acd535f21605c4b24fd",
+    "logicalSource": "/assets/library/creatures/skeletal-rats.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-rats.png"
+  },
+  {
+    "id": "library-da829429afeafacfc184",
+    "logicalSource": "/assets/library/creatures/skeletal-riding-horse.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-riding-horse.png"
+  },
+  {
+    "id": "library-8cc841873c1f91b3371e",
+    "logicalSource": "/assets/library/creatures/skeletal-swarm.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-swarm.png"
+  },
+  {
+    "id": "library-de2e0f439b11b8619b17",
+    "logicalSource": "/assets/library/creatures/skeletal-two-headed-owlbear.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeletal-two-headed-owlbear.png"
+  },
+  {
+    "id": "library-05da80b94f3cf4e06afd",
+    "logicalSource": "/assets/library/creatures/skeleton-archer.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeleton-archer.png"
+  },
+  {
+    "id": "library-fafd31edae80aa2f2be3",
+    "logicalSource": "/assets/library/creatures/skeleton-lord.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeleton-lord.png"
+  },
+  {
+    "id": "library-12dfa4b0b6a71233b690",
+    "logicalSource": "/assets/library/creatures/skeleton-mage.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeleton-mage.png"
+  },
+  {
+    "id": "library-fe66b0c0cff2df2d733e",
+    "logicalSource": "/assets/library/creatures/skeleton-soldier.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeleton-soldier.png"
+  },
+  {
+    "id": "library-77e519a4265cf6972f7c",
+    "logicalSource": "/assets/library/creatures/skeleton-warrior.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skeleton-warrior.png"
+  },
+  {
+    "id": "library-c6a96dde926448f1371f",
+    "logicalSource": "/assets/library/creatures/skin-crawler.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skin-crawler.png"
+  },
+  {
+    "id": "library-cd366c927ab93bf593b0",
+    "logicalSource": "/assets/library/creatures/skinwing.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skinwing.png"
+  },
+  {
+    "id": "library-2c86a4d2474d424d9206",
+    "logicalSource": "/assets/library/creatures/skitterwidget.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skitterwidget.png"
+  },
+  {
+    "id": "library-37378b0e3f644e904667",
+    "logicalSource": "/assets/library/creatures/skopps-the-beast-breaker.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skopps-the-beast-breaker.png"
+  },
+  {
+    "id": "library-61a4258838598f62f7d2",
+    "logicalSource": "/assets/library/creatures/skretch.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skretch.png"
+  },
+  {
+    "id": "library-d5f2ccc6a7055856050a",
+    "logicalSource": "/assets/library/creatures/skriss.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skriss.png"
+  },
+  {
+    "id": "library-afc3eb9e92f4d31e13ae",
+    "logicalSource": "/assets/library/creatures/skra-sorsk.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skra-sorsk.png"
+  },
+  {
+    "id": "library-0f9b1ad105441b9d59aa",
+    "logicalSource": "/assets/library/creatures/skull-flier.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skull-flier.png"
+  },
+  {
+    "id": "library-3e8c1a4c2c92c103de10",
+    "logicalSource": "/assets/library/creatures/skull-lasher-of-myrkul.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skull-lasher-of-myrkul.png"
+  },
+  {
+    "id": "library-683ac556ebb2a76905f5",
+    "logicalSource": "/assets/library/creatures/skum.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skum.png"
+  },
+  {
+    "id": "library-b518aa83b7da836db54d",
+    "logicalSource": "/assets/library/creatures/skyweaver.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/skyweaver.png"
+  },
+  {
+    "id": "library-eb24dadcb001b64b4a7d",
+    "logicalSource": "/assets/library/creatures/sladis-vadir.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sladis-vadir.png"
+  },
+  {
+    "id": "library-f1c2a18b153e98dc94b0",
+    "logicalSource": "/assets/library/creatures/slarkrethel.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slarkrethel.png"
+  },
+  {
+    "id": "library-51dec36568f02b27fc37",
+    "logicalSource": "/assets/library/creatures/slayer.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slayer.png"
+  },
+  {
+    "id": "library-0f0aa40f971cd938383e",
+    "logicalSource": "/assets/library/creatures/slime-familiar.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slime-familiar.png"
+  },
+  {
+    "id": "library-93ace7ac978e48b8ffc1",
+    "logicalSource": "/assets/library/creatures/slime-king.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slime-king.png"
+  },
+  {
+    "id": "library-4fbd9a61f1ff4a92d4b2",
+    "logicalSource": "/assets/library/creatures/slimesworn-cultist.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slimesworn-cultist.png"
+  },
+  {
+    "id": "library-b7b8a016d7fbed498e9c",
+    "logicalSource": "/assets/library/creatures/slithering-bloodfin.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slithering-bloodfin.png"
+  },
+  {
+    "id": "library-29188fdeb70dbef92386",
+    "logicalSource": "/assets/library/creatures/sloopidoop.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sloopidoop.png"
+  },
+  {
+    "id": "library-e2aef173683c1460f5b0",
+    "logicalSource": "/assets/library/creatures/sludge-hag.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sludge-hag.png"
+  },
+  {
+    "id": "library-a214cd8b1d73efb72522",
+    "logicalSource": "/assets/library/creatures/slurmy.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/slurmy.png"
+  },
+  {
+    "id": "library-bd59474a95ccc9de3a59",
+    "logicalSource": "/assets/library/creatures/smiler-the-defiler.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/smiler-the-defiler.png"
+  },
+  {
+    "id": "library-685be3419147404f26c7",
+    "logicalSource": "/assets/library/creatures/snake-horror.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snake-horror.png"
+  },
+  {
+    "id": "library-1679bffcacd4925c9b4c",
+    "logicalSource": "/assets/library/creatures/snap.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snap.png"
+  },
+  {
+    "id": "library-357b3dd4532ce565d123",
+    "logicalSource": "/assets/library/creatures/snapping-hydra.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snapping-hydra.png"
+  },
+  {
+    "id": "library-28cdd6476d7e00ce22de",
+    "logicalSource": "/assets/library/creatures/snapshadow.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snapshadow.png"
+  },
+  {
+    "id": "library-e3d8624374faf2fce96e",
+    "logicalSource": "/assets/library/creatures/snarla.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snarla.png"
+  },
+  {
+    "id": "library-99d266ae4c23165070e4",
+    "logicalSource": "/assets/library/creatures/sneak.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sneak.png"
+  },
+  {
+    "id": "library-94a78e8cd1c3da48f646",
+    "logicalSource": "/assets/library/creatures/snow-golem.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snow-golem.png"
+  },
+  {
+    "id": "library-526f9097365b113e9b41",
+    "logicalSource": "/assets/library/creatures/snow-maiden.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snow-maiden.png"
+  },
+  {
+    "id": "library-b56848d7262edd417dcf",
+    "logicalSource": "/assets/library/creatures/snowy-owlbear.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snowy-owlbear.png"
+  },
+  {
+    "id": "library-80a067eb4fcf1e789381",
+    "logicalSource": "/assets/library/creatures/snurrevin.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/snurrevin.png"
+  },
+  {
+    "id": "library-3e54612852b961fddd39",
+    "logicalSource": "/assets/library/creatures/sofina.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sofina.png"
+  },
+  {
+    "id": "library-ca384c68d47e992459dd",
+    "logicalSource": "/assets/library/creatures/solar-bastion-knight.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/solar-bastion-knight.png"
+  },
+  {
+    "id": "library-9cb0b924baed665b938e",
+    "logicalSource": "/assets/library/creatures/soluun-xibrindas.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/soluun-xibrindas.png"
+  },
+  {
+    "id": "library-7e73f8dd11637821848f",
+    "logicalSource": "/assets/library/creatures/sorrowfish.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sorrowfish.png"
+  },
+  {
+    "id": "library-a0137042aeca141f48fc",
+    "logicalSource": "/assets/library/creatures/soul-shaker.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/soul-shaker.png"
+  },
+  {
+    "id": "library-3508abb63a020d1db559",
+    "logicalSource": "/assets/library/creatures/soulstinger-demon.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/soulstinger-demon.png"
+  },
+  {
+    "id": "library-8ce0caa2cc4ae4ac2392",
+    "logicalSource": "/assets/library/creatures/sovereign-basidia.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sovereign-basidia.png"
+  },
+  {
+    "id": "library-7e56e60c20c37fa3d84a",
+    "logicalSource": "/assets/library/creatures/speaker-devil.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/speaker-devil.png"
+  },
+  {
+    "id": "library-6966511b7f95e602c105",
+    "logicalSource": "/assets/library/creatures/speaking-skull.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/speaking-skull.png"
+  },
+  {
+    "id": "library-4a849eecf11badde6e9f",
+    "logicalSource": "/assets/library/creatures/specter-of-night.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/specter-of-night.png"
+  },
+  {
+    "id": "library-52b891179ae28efa5e41",
+    "logicalSource": "/assets/library/creatures/spellcaster.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spellcaster.png"
+  },
+  {
+    "id": "library-285dcf13cb32af1ace99",
+    "logicalSource": "/assets/library/creatures/spellguard.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spellguard.png"
+  },
+  {
+    "id": "library-2ae3569db770aa9f76d8",
+    "logicalSource": "/assets/library/creatures/spellix-romwod.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spellix-romwod.png"
+  },
+  {
+    "id": "library-55e167ead065d8c45047",
+    "logicalSource": "/assets/library/creatures/sphinx-type-1.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sphinx-type-1.png"
+  },
+  {
+    "id": "library-ed1f7b631affad88d11c",
+    "logicalSource": "/assets/library/creatures/sphinx-type-2.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sphinx-type-2.png"
+  },
+  {
+    "id": "library-506a60e0f25ecce6cf5b",
+    "logicalSource": "/assets/library/creatures/spider-spy.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spider-spy.png"
+  },
+  {
+    "id": "library-38e13af0702883b75a6c",
+    "logicalSource": "/assets/library/creatures/spiderbait.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spiderbait.png"
+  },
+  {
+    "id": "library-dc00b190afa610b602e2",
+    "logicalSource": "/assets/library/creatures/spiderdragon.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spiderdragon.png"
+  },
+  {
+    "id": "library-e197aed34f56b1f795dc",
+    "logicalSource": "/assets/library/creatures/spirit.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spirit.png"
+  },
+  {
+    "id": "library-4436b3f5581bae4df392",
+    "logicalSource": "/assets/library/creatures/spirit-dragon-wyrmling.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spirit-dragon-wyrmling.png"
+  },
+  {
+    "id": "library-326a5b606666edd568b6",
+    "logicalSource": "/assets/library/creatures/spirit-of-hunger.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spirit-of-hunger.png"
+  },
+  {
+    "id": "library-d55ebaa17b867925ec82",
+    "logicalSource": "/assets/library/creatures/spirit-statue-mascot.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spirit-statue-mascot.png"
+  },
+  {
+    "id": "library-a5df348b0cf2c7c6b6aa",
+    "logicalSource": "/assets/library/creatures/spitting-mimic.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spitting-mimic.png"
+  },
+  {
+    "id": "library-9e7fbba1b9b8882e2af1",
+    "logicalSource": "/assets/library/creatures/spleck-smandra.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spleck-smandra.png"
+  },
+  {
+    "id": "library-2a9c4050d0410d113d03",
+    "logicalSource": "/assets/library/creatures/splugoth-the-returned.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/splugoth-the-returned.png"
+  },
+  {
+    "id": "library-3b87348655548c62f610",
+    "logicalSource": "/assets/library/creatures/spore-of-moander.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spore-of-moander.png"
+  },
+  {
+    "id": "library-3a2358549e75daaae97f",
+    "logicalSource": "/assets/library/creatures/spore-servant-octopus.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/spore-servant-octopus.png"
+  },
+  {
+    "id": "library-9ea55e0bfb5553648534",
+    "logicalSource": "/assets/library/creatures/sprite-skirmisher.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sprite-skirmisher.png"
+  },
+  {
+    "id": "library-7f1757dab9052800d55a",
+    "logicalSource": "/assets/library/creatures/squiddly.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/squiddly.png"
+  },
+  {
+    "id": "library-c018f5444586a53a2592",
+    "logicalSource": "/assets/library/creatures/squire.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/squire.png"
+  },
+  {
+    "id": "library-ff04957fefc8516bbcdd",
+    "logicalSource": "/assets/library/creatures/ssendam-lord-of-madness.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/ssendam-lord-of-madness.png"
+  },
+  {
+    "id": "library-daebe5f0e1cabffe95ba",
+    "logicalSource": "/assets/library/creatures/stalagma-steelshadow.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stalagma-steelshadow.png"
+  },
+  {
+    "id": "library-85153550a7ab6a3c604d",
+    "logicalSource": "/assets/library/creatures/stanimir.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stanimir.png"
+  },
+  {
+    "id": "library-1f81ac17dc923bb7631a",
+    "logicalSource": "/assets/library/creatures/star-angler.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/star-angler.png"
+  },
+  {
+    "id": "library-23f66ca1c78f3ad58be6",
+    "logicalSource": "/assets/library/creatures/star-warden.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/star-warden.png"
+  },
+  {
+    "id": "library-2b3af2ae059b5a86b804",
+    "logicalSource": "/assets/library/creatures/stargleam.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stargleam.png"
+  },
+  {
+    "id": "library-e7941a7959aa3f14a28e",
+    "logicalSource": "/assets/library/creatures/statue-of-talos.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/statue-of-talos.png"
+  },
+  {
+    "id": "library-ea9548429195d9a5eee9",
+    "logicalSource": "/assets/library/creatures/statue-of-vergadain.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/statue-of-vergadain.png"
+  },
+  {
+    "id": "library-e6a60f396110d676add3",
+    "logicalSource": "/assets/library/creatures/steel-crane.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/steel-crane.png"
+  },
+  {
+    "id": "library-35590e83eff6bc7ffb7f",
+    "logicalSource": "/assets/library/creatures/steel-defender.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/steel-defender.png"
+  },
+  {
+    "id": "library-8ccea265ab10ff4b7d82",
+    "logicalSource": "/assets/library/creatures/stella-wachter.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stella-wachter.png"
+  },
+  {
+    "id": "library-a52fec310dd6360ac627",
+    "logicalSource": "/assets/library/creatures/sticky-slime.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sticky-slime.png"
+  },
+  {
+    "id": "library-aef34c8c17801bf49ee9",
+    "logicalSource": "/assets/library/creatures/stirge-mcdm.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stirge-mcdm.png"
+  },
+  {
+    "id": "library-af6565924fca2bf4fcf9",
+    "logicalSource": "/assets/library/creatures/stitcher.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stitcher.png"
+  },
+  {
+    "id": "library-d8454f1fbc3d9ff4b9dd",
+    "logicalSource": "/assets/library/creatures/stolos.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stolos.png"
+  },
+  {
+    "id": "library-bc709f63a8f3df4282d5",
+    "logicalSource": "/assets/library/creatures/stomping-foot.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stomping-foot.png"
+  },
+  {
+    "id": "library-5f7d77f4580d383f1f71",
+    "logicalSource": "/assets/library/creatures/stone-dragon-statue.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-dragon-statue.png"
+  },
+  {
+    "id": "library-1061ef75cf84d86d04d2",
+    "logicalSource": "/assets/library/creatures/stone-giant-statue.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-giant-statue.png"
+  },
+  {
+    "id": "library-f3a56a8e0b8cd6a54cc1",
+    "logicalSource": "/assets/library/creatures/stone-guardian-animated-armor.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-guardian-animated-armor.png"
+  },
+  {
+    "id": "library-04985167a85425023e62",
+    "logicalSource": "/assets/library/creatures/stone-guardian-helmed-horror.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-guardian-helmed-horror.png"
+  },
+  {
+    "id": "library-a87e3212c7e83fd8382a",
+    "logicalSource": "/assets/library/creatures/stone-guardian-shield-guardian.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-guardian-shield-guardian.png"
+  },
+  {
+    "id": "library-2536cc2b481f698bd686",
+    "logicalSource": "/assets/library/creatures/stone-guardian-stone-golem.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-guardian-stone-golem.png"
+  },
+  {
+    "id": "library-c805316a3b7dc887fa39",
+    "logicalSource": "/assets/library/creatures/stone-warrior.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stone-warrior.png"
+  },
+  {
+    "id": "library-b52d01c7356fa485e19d",
+    "logicalSource": "/assets/library/creatures/stonecloak.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stonecloak.png"
+  },
+  {
+    "id": "library-fd790a83e2466da31be1",
+    "logicalSource": "/assets/library/creatures/stonemelder.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stonemelder.png"
+  },
+  {
+    "id": "library-5cf4490d9a645a446b7a",
+    "logicalSource": "/assets/library/creatures/stool.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/stool.png"
+  },
+  {
+    "id": "library-f826b1e5abc22a81dd68",
+    "logicalSource": "/assets/library/creatures/storm-giant-skeleton.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/storm-giant-skeleton.png"
+  },
+  {
+    "id": "library-e2ecd9af80e3364c6112",
+    "logicalSource": "/assets/library/creatures/storm-troll.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/storm-troll.png"
+  },
+  {
+    "id": "library-f4884321755b46cd0b41",
+    "logicalSource": "/assets/library/creatures/strahd-skeleton.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strahd-skeleton.png"
+  },
+  {
+    "id": "library-d746bdaa083f20a3a17b",
+    "logicalSource": "/assets/library/creatures/strahd-von-zarovich.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strahd-von-zarovich.png"
+  },
+  {
+    "id": "library-132f59d91b091b78264b",
+    "logicalSource": "/assets/library/creatures/strahd-zombie.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strahd-zombie.png"
+  },
+  {
+    "id": "library-3202493c803f995b18a8",
+    "logicalSource": "/assets/library/creatures/strahd-master-of-death-house.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strahd-master-of-death-house.png"
+  },
+  {
+    "id": "library-5b993fdf9a8a3f09bc53",
+    "logicalSource": "/assets/library/creatures/strahds-animated-armor.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strahds-animated-armor.png"
+  },
+  {
+    "id": "library-b8501823daf6166c0509",
+    "logicalSource": "/assets/library/creatures/strefan-maurer.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strefan-maurer.png"
+  },
+  {
+    "id": "library-29e7a56e62b2aa9433fe",
+    "logicalSource": "/assets/library/creatures/strig-knight.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strig-knight.png"
+  },
+  {
+    "id": "library-8ee062160808e990f200",
+    "logicalSource": "/assets/library/creatures/striga.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/striga.png"
+  },
+  {
+    "id": "library-cd2a288884aa68a2c1f4",
+    "logicalSource": "/assets/library/creatures/strigoi.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strigoi.png"
+  },
+  {
+    "id": "library-972bc4370e47544d99ff",
+    "logicalSource": "/assets/library/creatures/strixhaven-campus-guide.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/strixhaven-campus-guide.png"
+  },
+  {
+    "id": "library-036583744370aed0b585",
+    "logicalSource": "/assets/library/creatures/styx-dragon.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/styx-dragon.png"
+  },
+  {
+    "id": "library-07448866ed0047539ae5",
+    "logicalSource": "/assets/library/creatures/sul-khatesh.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sul-khatesh.png"
+  },
+  {
+    "id": "library-0b1ad628fa6694c3c514",
+    "logicalSource": "/assets/library/creatures/suldil-baldoriel.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/suldil-baldoriel.png"
+  },
+  {
+    "id": "library-b6ddafe7ebaf3a026d5f",
+    "logicalSource": "/assets/library/creatures/sunbird.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sunbird.png"
+  },
+  {
+    "id": "library-8aaa44df950b34070c53",
+    "logicalSource": "/assets/library/creatures/sundeth.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sundeth.png"
+  },
+  {
+    "id": "library-8fce864b254f82dd2f6b",
+    "logicalSource": "/assets/library/creatures/surrakar.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/surrakar.png"
+  },
+  {
+    "id": "library-2f63654dfbb7e905856d",
+    "logicalSource": "/assets/library/creatures/svirfneblin-wererat.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/svirfneblin-wererat.png"
+  },
+  {
+    "id": "library-7cc1425cc153adf77068",
+    "logicalSource": "/assets/library/creatures/swamp-dryad.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swamp-dryad.png"
+  },
+  {
+    "id": "library-8d2ee1ca555a72711d40",
+    "logicalSource": "/assets/library/creatures/swanmay.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swanmay.png"
+  },
+  {
+    "id": "library-ba24a7c3331b54cf4fff",
+    "logicalSource": "/assets/library/creatures/swarm-of-animated-books.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-animated-books.png"
+  },
+  {
+    "id": "library-add3f59e3f476e75b684",
+    "logicalSource": "/assets/library/creatures/swarm-of-books.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-books.png"
+  },
+  {
+    "id": "library-84be06cc622e328656d9",
+    "logicalSource": "/assets/library/creatures/swarm-of-corrupted-rats.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-corrupted-rats.png"
+  },
+  {
+    "id": "library-884282ac61ac15c6acef",
+    "logicalSource": "/assets/library/creatures/swarm-of-gibberlings.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-gibberlings.png"
+  },
+  {
+    "id": "library-980b08d3d26772eec0da",
+    "logicalSource": "/assets/library/creatures/swarm-of-gremishkas.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-gremishkas.png"
+  },
+  {
+    "id": "library-414f1f399ac45ffd8a5b",
+    "logicalSource": "/assets/library/creatures/swarm-of-mechanical-spiders.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-mechanical-spiders.png"
+  },
+  {
+    "id": "library-52aa8974dc5f26c7b665",
+    "logicalSource": "/assets/library/creatures/swarm-of-ratlings.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-ratlings.png"
+  },
+  {
+    "id": "library-9560cdf50baf2203b836",
+    "logicalSource": "/assets/library/creatures/swarm-of-sorrowfish.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-sorrowfish.png"
+  },
+  {
+    "id": "library-1fd883f134d1a28cf761",
+    "logicalSource": "/assets/library/creatures/swarm-of-undead-snakes.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-undead-snakes.png"
+  },
+  {
+    "id": "library-71c0cb5447f9528bc9a4",
+    "logicalSource": "/assets/library/creatures/swarm-of-zombie-limbs.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swarm-of-zombie-limbs.png"
+  },
+  {
+    "id": "library-a54f5a880fdfbcbeecfe",
+    "logicalSource": "/assets/library/creatures/swavain-basilisk.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/swavain-basilisk.png"
+  },
+  {
+    "id": "library-23b251dbf48bfbd6c6e3",
+    "logicalSource": "/assets/library/creatures/sweettooth-horror.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sweettooth-horror.png"
+  },
+  {
+    "id": "library-b4e34dfe74dbdf51ea11",
+    "logicalSource": "/assets/library/creatures/sylphise.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sylphise.png"
+  },
+  {
+    "id": "library-28d5e67e5470a5378255",
+    "logicalSource": "/assets/library/creatures/sylvanas-windrunner.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sylvanas-windrunner.png"
+  },
+  {
+    "id": "library-4ea4621f76698d7bd15b",
+    "logicalSource": "/assets/library/creatures/sylvira-savikas.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sylvira-savikas.png"
+  },
+  {
+    "id": "library-1100488d6dfc2738993e",
+    "logicalSource": "/assets/library/creatures/sythian-skalderang.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/sythian-skalderang.png"
+  },
+  {
+    "id": "library-71baa5f2c909b5cab3a9",
+    "logicalSource": "/assets/library/creatures/szass-tam.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/szass-tam.png"
+  },
+  {
+    "id": "library-aee7e5735cbc89d895ea",
+    "logicalSource": "/assets/library/creatures/szoldar-szoldarovich.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/szoldar-szoldarovich.png"
+  },
+  {
+    "id": "library-558e17987559c6436023",
+    "logicalSource": "/assets/library/creatures/taisus.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/taisus.png"
+  },
+  {
+    "id": "library-055d035a02f7765a6879",
+    "logicalSource": "/assets/library/creatures/talis-the-white.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/talis-the-white.png"
+  },
+  {
+    "id": "library-27fd9dc6a0cfb26843c1",
+    "logicalSource": "/assets/library/creatures/talon-beast.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/talon-beast.png"
+  },
+  {
+    "id": "library-74f89274797bb3fa4ba5",
+    "logicalSource": "/assets/library/creatures/tanazir-quandrix.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/tanazir-quandrix.png"
+  },
+  {
+    "id": "library-8284d9183564ad338576",
+    "logicalSource": "/assets/library/creatures/tanker.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/tanker.png"
+  },
+  {
+    "id": "library-c46f50b44360760e69da",
+    "logicalSource": "/assets/library/creatures/tarak.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/tarak.png"
+  },
+  {
+    "id": "library-a980ccc1005eefd895a9",
+    "logicalSource": "/assets/library/creatures/tarkanan-assassin.png",
+    "repositoryPath": "assets/images/content/library-release/creatures/tarkanan-assassin.png"
   }
 ]
