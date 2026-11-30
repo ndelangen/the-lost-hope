@@ -17659,7 +17659,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gregir-fendelsohn-levels-1-4.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17684,7 +17690,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gregir-fendelsohn-levels-1-4.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37450,7 +37462,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/irvan-wastewalker-tier-1.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -37476,7 +37494,13 @@
         }
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/irvan-wastewalker-tier-1.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -57322,7 +57346,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/maggie-keeneyes-tier-1.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -57348,7 +57378,13 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "groups": ["Giant"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/maggie-keeneyes-tier-1.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",

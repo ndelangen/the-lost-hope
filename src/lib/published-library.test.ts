@@ -66,6 +66,16 @@ test('every published image has a registered original and each entry has a uniqu
   expect(invalidPrintings).toEqual([])
 })
 
+test('every entry but a rule shows a picture on its card and its page', () => {
+  // Some pictures sit on a later printing only, such as Dhampir's on Grim Hollow.
+  const cards = browseLibrary(true).filter(({ type, art }) => type !== 'rules' && !art)
+  const pages = libraryRecords()
+    .filter(({ type, slug }) => type !== 'rules' && !getLibraryEntry(type, slug, true)?.art.length)
+    .map(({ type, slug }) => type + '/' + slug)
+  expect(cards.map(({ type, slug }) => type + '/' + slug)).toEqual([])
+  expect(pages).toEqual([])
+})
+
 test('bare dm opts in and valid page numbers survive the URL', () => {
   expect(librarySearch({ dm: '' }).dm).toBe(true)
   expect(librarySearch({ dm: false }).dm).toBeUndefined()

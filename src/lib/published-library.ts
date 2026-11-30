@@ -117,7 +117,8 @@ export function browseLibrary(
         group: mainGroup,
         type: record.type,
         price,
-        art: art?.[0] ?? record.printings[0].art?.[0],
+        // Bulk painting put some pictures on a later printing (often the older book's).
+        art: art?.[0] ?? record.printings.find((printing) => printing.art?.length)?.art?.[0],
       },
     ]
   })
@@ -158,10 +159,13 @@ export function getLibraryEntry(type: LibraryType, slug: string, dm: boolean, ve
   const printingArt = selected.art ?? []
   const [primary, alternates] =
     selected === opening ? [defaultArt, printingArt] : [printingArt, defaultArt]
+  // Then every other printing's pictures, so an entry whose art sits on a printing the page
+  // does not open on still shows it.
   const artwork = [
     ...primary,
-    ...alternates.filter((image) => !primary.some(({ file }) => file === image.file)),
-  ]
+    ...alternates,
+    ...printings.flatMap((printing) => (printing === selected ? [] : (printing.art ?? []))),
+  ].filter((image, index, all) => all.findIndex(({ file }) => file === image.file) === index)
   const glossary =
     selected.edition === '2014 fifth edition' ||
     selected.edition === '2014 fifth edition compatible'
