@@ -7,6 +7,8 @@ A creature the catalog lists more than once becomes one entry with every printin
 - "Base (Variant)", "Reduced-Threat Base" and "Base: Variant" when "Base" has an entry: the
   printings join Base with that variant name, which the page shows on the printing's tab,
 - "Base (MCDM)": Flee, Mortals!'s own take on Base, joining it as that book's printing.
+- a creature printed only as another creature with changes ("Base creature: Archmage"):
+  it joins that creature, named on its printing's tab.
 Each moved printing keeps its own art, or takes the entry's. Links to a folded entry's page
 in other entries' text point at the entry it joined. Prints what it folds.
 """
@@ -67,6 +69,19 @@ def main():
     t = target[0][1]
     if t is r or id(t) in folded: continue
     folds.append((t, r, variant))
+    folded.add(id(r))
+  # A creature the book builds on another ("Base creature: Archmage", with a template such as
+  # Drow) and that has no stat block of its own joins that creature, named on its printing's tab.
+  for f, r in mons:
+    if id(r) in folded or any(p.get('typed') for p in r['printings']): continue
+    bases = [l for p in r['printings'] for s in p.get('gm', []) if s['title'] in ('Base creature', 'Base profile', 'Base profiles') for l in s['lines']]
+    if not bases or any(p.get('variantName') for p in r['printings']): continue
+    target = by_name.get(clean(bases[0]))
+    if not target or target[0][1] is r or id(target[0][1]) in folded: continue
+    base_name = target[0][1]['name']
+    # "Android Aerialist" is the Android's Aerialist; "Vizeran DeVir" keeps his name.
+    variant = r['name'][len(base_name):].strip(' :,') if clean(r['name']).startswith(clean(base_name) + ' ') else r['name']
+    folds.append((target[0][1], r, variant))
     folded.add(id(r))
   moved = 0
   links = {}

@@ -29491,17 +29491,7 @@
             "key": "quests_from_the_infinite_staircase"
           }
         }
-      }
-    ],
-    "groups": ["Plant"]
-  },
-  {
-    "type": "monsters",
-    "slug": "horrid-plant-dew-drinker",
-    "name": "Horrid Plant Dew Drinker",
-    "summary": "",
-    "group": "Plant",
-    "printings": [
+      },
       {
         "id": "printing-ffb17a5db6a96622cf838d81",
         "label": "Quests from the Infinite Staircase",
@@ -29584,18 +29574,9 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#horrid%20plant%20dew%20drinker_qftis"
-      }
-    ],
-    "groups": ["Plant"]
-  },
-  {
-    "type": "monsters",
-    "slug": "horrid-plant-purple-blossom",
-    "name": "Horrid Plant Purple Blossom",
-    "summary": "",
-    "group": "Plant",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#horrid%20plant%20dew%20drinker_qftis",
+        "variantName": "Dew Drinker"
+      },
       {
         "id": "printing-27a7d3aa96b2bbb1598256d7",
         "label": "Quests from the Infinite Staircase",
@@ -29678,18 +29659,9 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#horrid%20plant%20purple%20blossom_qftis"
-      }
-    ],
-    "groups": ["Plant"]
-  },
-  {
-    "type": "monsters",
-    "slug": "horrid-plant-snapper-saw",
-    "name": "Horrid Plant Snapper Saw",
-    "summary": "",
-    "group": "Plant",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#horrid%20plant%20purple%20blossom_qftis",
+        "variantName": "Purple Blossom"
+      },
       {
         "id": "printing-53435a26318352714e6d65d5",
         "label": "Quests from the Infinite Staircase",
@@ -29772,7 +29744,8 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#horrid%20plant%20snapper%20saw_qftis"
+        "source": "https://5e.tools/bestiary.html#horrid%20plant%20snapper%20saw_qftis",
+        "variantName": "Snapper Saw"
       }
     ],
     "groups": ["Plant"]
@@ -40262,129 +40235,6 @@
             "key": "out_of_the_abyss"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "kharbek",
-    "name": "Kharbek",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-3d7c58ddffb16ebeef11a754",
-        "label": "Candlekeep Mysteries",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 1",
-              "Hit dice · 3d8 + 3",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 15",
-              "Initiative · 2",
-              "Strength · 11",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 13",
-              "Charisma · 11",
-              "Creature tags · tag dwarf, prefix Mountain",
-              "Alignment · any alignment"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/2. Named abilities include Keen Hearing and Sight, Exhaustion, Dwarven Resilience."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common", "Dwarvish", "Common, Dwarvish"]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Nature +4",
-              "Perception +5",
-              "Stealth +6",
-              "Survival +5",
-              "Nature +4, Perception +5, Stealth +6, Survival +5"
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Scout"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Mountain Dwarf"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Keen Hearing and Sight", "Exhaustion · exhaustion", "Dwarven Resilience"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack · 2 attacks",
-              "Shortsword · melee · +4 to hit · reach 5 ft. · 1d6 + 2 piercing (hit)",
-              "Longbow · ranged · +4 to hit · 1d8 + 2 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Keen Hearing and Sight · Perception", "Exhaustion", "Dwarven Resilience"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Shortsword · Melee attack · +4 to hit · 1d6 + 2 piercing damage · reach 5 ft.",
-              "Longbow · Ranged attack · +4 to hit · 1d8 + 2 piercing damage"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Personality Trait", "Ideal", "Bond", "Flaw"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Scout"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Candlekeep Mysteries, p. 167 · https://5e.tools/bestiary.html#kharbek_cm",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Exhaustion (condition) · https://5e.tools/conditionsdiseases.html#exhaustion_phb",
-              "Scout (creature) · https://5e.tools/bestiary.html#scout_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#kharbek_cm"
       }
     ],
     "groups": ["Humanoid"]
@@ -53228,152 +53078,6 @@
   },
   {
     "type": "monsters",
-    "slug": "maccath-the-crimson",
-    "name": "Maccath the Crimson",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-e629df5724770116cc553f9d",
-        "label": "Rise of Tiamat",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 40",
-              "Hit dice · 9d8",
-              "Challenge · 6",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Initiative · 2",
-              "Strength · 9",
-              "Dexterity · 14",
-              "Constitution · 11",
-              "Intelligence · 17",
-              "Wisdom · 12",
-              "Charisma · 11",
-              "Creature tags · tiefling",
-              "Alignment · any alignment"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 6. Named abilities include 5etools Note, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +6", "Wis +4", "Intelligence +6, Wisdom +4"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any four languages", "Infernal", "any four languages, Infernal"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Arcana +6", "History +6", "Arcana +6, History +6"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["fire"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Mage"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Tiefling"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["5etools Note"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Dagger · melee or ranged · +5 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Spellcasting mechanics",
-            "lines": ["Spellcasting · +6 to hit"]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["5etools Note · Mage"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +5 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 14 · +6 to hit · Fire bolt · Light · Mage hand · Prestidigitation · Detect magic · Mage armor · Magic missile · Shield · Misty step · Suggestion · Counterspell · Fireball · Fly · Greater invisibility · Ice storm · Cone of cold",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation",
-              "Level 1 (4 slots) · detect magic, mage armor, magic missile, shield",
-              "Level 2 (3 slots) · misty step, suggestion",
-              "Level 3 (3 slots) · counterspell, fireball, fly",
-              "Level 4 (3 slots) · greater invisibility, ice storm",
-              "Level 5 (1 slots) · cone of cold"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Mage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The Rise of Tiamat, p. 33 · https://5e.tools/bestiary.html#maccath%20the%20crimson_rot",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Mage (creature) · https://5e.tools/bestiary.html#mage_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#maccath%20the%20crimson_rot"
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
     "slug": "mad-golem",
     "name": "Mad Golem",
     "summary": "",
@@ -53511,97 +53215,6 @@
       }
     ],
     "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "madcap",
-    "name": "Madcap",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
-      {
-        "id": "printing-81bdbb906f36c7d1bdd4",
-        "label": "Baldur's Gate: Descent Into Avernus",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Type · fey",
-              "Size · Small",
-              "Alignment · chaotic evil",
-              "Armor class · 13 · natural armor",
-              "Hit points · 45",
-              "Hit dice · 6d6 + 24",
-              "Speed · walk 25 ft.",
-              "Challenge · 3",
-              "Strength · 18",
-              "Dexterity · 13",
-              "Constitution · 18",
-              "Intelligence · 10",
-              "Wisdom · 12",
-              "Charisma · 9",
-              "Passive Perception · 13"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small fey with challenge rating 3. Listed habitats: forest, swamp, hill. Named abilities include Iron Boots, Outsize Strength, Madcap."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Athletics +6, Perception +3"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Sylvan"]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["forest, swamp, hill"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Iron Boots · Stealth", "Outsize Strength", "Madcap · 0 hit points"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Wicked Sickle · Melee attack · +6 to hit · 2d4 + 4 slashing damage · reach 5 ft.",
-              "Ironbound Pursuit · DC 14 Dexterity save · 3d10 + 4 bludgeoning damage · Prone"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Redcap"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Stealth (skill) · https://5e.tools/skills.html#stealth_phb",
-              "Prone (condition) · https://5e.tools/conditionsdiseases.html#prone_phb",
-              "Redcap (creature) · https://5e.tools/bestiary.html#redcap_vgm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#madcap_bgdia"
-      }
-    ],
-    "groups": ["Fey"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/madcap-78460e8be56bb7be.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -54019,6 +53632,143 @@
             "key": "curse_of_strahd"
           }
         }
+      },
+      {
+        "id": "printing-e629df5724770116cc553f9d",
+        "label": "Rise of Tiamat",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 40",
+              "Hit dice · 9d8",
+              "Challenge · 6",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 11",
+              "Initiative · 2",
+              "Strength · 9",
+              "Dexterity · 14",
+              "Constitution · 11",
+              "Intelligence · 17",
+              "Wisdom · 12",
+              "Charisma · 11",
+              "Creature tags · tiefling",
+              "Alignment · any alignment"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 6. Named abilities include 5etools Note, Dagger."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +6", "Wis +4", "Intelligence +6, Wisdom +4"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 60 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": ["any four languages", "Infernal", "any four languages, Infernal"]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Arcana +6", "History +6", "Arcana +6, History +6"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": ["fire"]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Mage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Tiefling"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["5etools Note"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Dagger · melee or ranged · +5 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)"
+            ]
+          },
+          {
+            "title": "Spellcasting mechanics",
+            "lines": ["Spellcasting · +6 to hit"]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["5etools Note · Mage"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +5 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 14 · +6 to hit · Fire bolt · Light · Mage hand · Prestidigitation · Detect magic · Mage armor · Magic missile · Shield · Misty step · Suggestion · Counterspell · Fireball · Fly · Greater invisibility · Ice storm · Cone of cold",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation",
+              "Level 1 (4 slots) · detect magic, mage armor, magic missile, shield",
+              "Level 2 (3 slots) · misty step, suggestion",
+              "Level 3 (3 slots) · counterspell, fireball, fly",
+              "Level 4 (3 slots) · greater invisibility, ice storm",
+              "Level 5 (1 slots) · cone of cold"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Mage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "The Rise of Tiamat, p. 33 · https://5e.tools/bestiary.html#maccath%20the%20crimson_rot",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
+              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Mage (creature) · https://5e.tools/bestiary.html#mage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#maccath%20the%20crimson_rot",
+        "variantName": "Maccath the Crimson"
       }
     ],
     "art": [
@@ -63818,6 +63568,99 @@
             "key": "tomb_of_annihilation"
           }
         }
+      },
+      {
+        "id": "printing-b7d4e5fcaad813246959ee5a",
+        "label": "Monster Manual (2014)",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Type · Construct"]
+          },
+          {
+            "title": "Description",
+            "lines": ["A modron cut off from Primus's directives. Other modrons hunt rogues."]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Construct, any alignment except lawful neutral"]
+          },
+          {
+            "title": "Running the encounter",
+            "lines": [
+              "Choose one rank below. Use that rank's size, stats, challenge, senses, and attacks. The rogue loses Axiomatic Mind and has an alignment other than lawful neutral. All ranks have natural armor, truesight 120 ft., and the Modron language. Ability scores below are listed in Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma order."
+            ]
+          },
+          {
+            "title": "Traits",
+            "lines": [
+              "Disintegration. At death, the modron crumbles into dust. Its weapons and other possessions remain."
+            ]
+          },
+          {
+            "title": "Actions",
+            "lines": ["Use the attacks and special actions of the chosen rank below."]
+          },
+          {
+            "title": "Monodrone",
+            "lines": [
+              "Medium, AC 15, HP 5 (1d8 + 1), speed 30 ft., fly 30 ft., CR 1/8 (25 XP). Scores 10, 13, 12, 4, 10, 5. Passive Perception 10.\nDagger. Melee weapon attack, +3 to hit, 5-ft. reach, one target. Hit 3 (1d4 + 1) piercing damage.\nJavelin. Melee or ranged weapon attack, +2 to hit, 5-ft. reach or 30/120-ft. range, one target. Hit 3 (1d6) piercing damage."
+            ]
+          },
+          {
+            "title": "Duodrone",
+            "lines": [
+              "Medium, AC 15, HP 11 (2d8 + 2), speed 30 ft., CR 1/4 (50 XP). Scores 11, 13, 12, 6, 10, 7. Passive Perception 10.\nMultiattack. Make two Fist attacks or two Javelin attacks.\nFist. Melee weapon attack, +2 to hit, 5-ft. reach, one target. Hit 2 (1d4) bludgeoning damage.\nJavelin. Melee or ranged weapon attack, +3 to hit, 5-ft. reach or 30/120-ft. range, one target. Hit 4 (1d6 + 1) piercing damage."
+            ]
+          },
+          {
+            "title": "Tridrone",
+            "lines": [
+              "Medium, AC 15, HP 16 (3d8 + 3), speed 30 ft., CR 1/2 (100 XP). Scores 12, 13, 12, 9, 10, 9. Passive Perception 10.\nMultiattack. Make three Fist attacks or three Javelin attacks.\nFist. Melee weapon attack, +3 to hit, 5-ft. reach, one target. Hit 3 (1d4 + 1) bludgeoning damage.\nJavelin. Melee or ranged weapon attack, +3 to hit, 5-ft. reach or 30/120-ft. range, one target. Hit 4 (1d6 + 1) piercing damage."
+            ]
+          },
+          {
+            "title": "Quadrone",
+            "lines": [
+              "Medium, AC 16, HP 22 (4d8 + 4), speed 30 ft., fly 30 ft., CR 1 (200 XP). Scores 12, 14, 12, 10, 10, 11. Perception +2, passive Perception 12.\nMultiattack. Make two Fist attacks or four Shortbow attacks.\nFist. Melee weapon attack, +3 to hit, 5-ft. reach, one target. Hit 3 (1d4 + 1) bludgeoning damage.\nShortbow. Ranged weapon attack, +4 to hit, 80/320-ft. range, one target. Hit 5 (1d6 + 2) piercing damage."
+            ]
+          },
+          {
+            "title": "Pentadrone",
+            "lines": [
+              "Large, AC 16, HP 32 (5d10 + 5), speed 40 ft., CR 2 (450 XP). Scores 15, 14, 12, 10, 10, 13. Perception +4, passive Perception 14.\nMultiattack. Make five Arm attacks.\nArm. Melee weapon attack, +4 to hit, 5-ft. reach, one target. Hit 5 (1d6 + 2) bludgeoning damage.\nParalysis Gas (recharge 5–6). Each creature in a 30-ft. cone makes a DC 11 Constitution save. On a failure it is Paralyzed for 1 minute. It repeats the save at the end of each of its turns and ends the effect on a success."
+            ]
+          },
+          {
+            "title": "Printed source",
+            "lines": ["Monster Manual (2014), pp. 224–226."]
+          },
+          {
+            "title": "Rogue Modron",
+            "lines": [
+              "Use the chosen rank’s statistics. Remove Axiomatic Mind. Choose any alignment other than lawful neutral."
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "The 2014 errata corrects the monodrone's Javelin to +2 to hit and 3 (1d6) damage. The first printing has +3 to hit and 4 (1d6 + 1)."
+            ]
+          },
+          {
+            "title": "Base profiles",
+            "lines": ["Monodrone", "Duodrone", "Tridrone", "Quadrone", "Pentadrone"]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Stat block",
+        "variantName": "Rogue Modron",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/rogue-modron-7fa3f67077327fbf.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Construct"],
