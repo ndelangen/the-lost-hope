@@ -249074,7 +249074,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/visored-helm.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/organizations/the-knights-of-the-crown.ts",
+        "src/lib/organization-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiVitruvianMan",

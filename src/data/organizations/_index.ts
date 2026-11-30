@@ -9,6 +9,7 @@ import starblade_family from './starblade-family.ts'
 import tempest_family from './tempest-family.ts'
 import the_crown_of_tombe from './the-crown-of-tombe.ts'
 import the_eyeless_hand from './the-eyeless-hand.ts'
+import the_knights_of_the_crown from './the-knights-of-the-crown.ts'
 
 export default {
   tempest_family,
@@ -23,4 +24,5 @@ export default {
   scam,
   the_crown_of_tombe,
   les_echappes,
+  the_knights_of_the_crown,
 }
