@@ -7,7 +7,7 @@ export default createLocation({
   icon: 'gi/GiPalmTree',
   type: 'region',
   parent: refs.locations.world,
-  at: [1470, 390],
+  at: [1480, 390],
   notes: [['An island realm in the northern ocean, ruled by one of the twelve marshals.']],
   background: [
     [
