@@ -332,7 +332,36 @@ def entries_block(xs, v2024):
   return out
 
 
+def at_first_level(m):
+  '''A Flee, Mortals! companion prints numbers as "+3 plus PB": its block at proficiency bonus +2
+  (its caregiver at levels 1 to 4), which the owned-creature function then follows.'''
+  if not m.get('summonedScaleByPlayerLevel'): return m
+  m = json.loads(json.dumps(m))
+  def avg(dice, bonus):
+    n, d = map(int, dice.split('d'))
+    return n * (d + 1) // 2 + bonus
+  def fix(v):
+    if isinstance(v, str):
+      v = re.sub(r'\{@hit (\d+) plus PB\}', lambda x: '{@hit ' + str(int(x.group(1)) + 2) + '}', v)
+      v = re.sub(r'\{@damage (\d+d\d+) plus PB\}', lambda x: f"{avg(x.group(1), 2)} ({x.group(1)} + 2)", v)
+      v = re.sub(r'\{@dc (\d+) plus PB\}', lambda x: 'DC ' + str(int(x.group(1)) + 2), v)
+      v = re.sub(r'\{@damage 0d1 \+ PB\|PB\}', 'PB', v)
+      v = re.sub(r'\{@damage PBd(\d+)\}', r'PBd\1', v)
+      return re.sub(r'^([+-]?\d+) plus PB$', lambda x: f'{int(x.group(1)) + 2:+d}', v)
+    if isinstance(v, list): return [fix(x) for x in v]
+    if isinstance(v, dict): return {k: fix(x) for k, x in v.items()}
+    return v
+  for k in ('trait', 'action', 'bonus', 'reaction', 'save', 'skill'):
+    if k in m: m[k] = fix(m[k])
+  if isinstance(m.get('passive'), str): m['passive'] = int(m['passive'].split()[0]) + 2
+  ac = re.match(r'(\d+) plus PB(?: \((.*)\))?', str(m['ac'][0].get('special', '')) if isinstance(m['ac'][0], dict) else '')
+  if ac: m['ac'] = [{'ac': int(ac.group(1)) + 2, 'from': [ac.group(2)] if ac.group(2) else []}]
+  if 'caregiver' in str(m['hp'].get('special', '')): m['hp'] = {'average': 14, 'formula': '1d8'}
+  return m
+
+
 def render(m, held, legendary_groups):
+  m = at_first_level(m)
   v2024 = held.get('edition', '') .startswith('2024') or m['source'] in ('XMM', 'XPHB', 'XDMG')
   probs = []
   ac0 = m['ac'][0]
