@@ -7,13 +7,13 @@ export default createScene({
   location: refs.locations.the_marshal_s_waters,
   alternateLocations: [refs.locations.the_caves_of_steel],
   illustrations: [
-    '/assets/scenes/a-fleet-on-an-empty-sea.png',
-    '/assets/locations/the-caves-of-steel-illustration.png',
-    '/assets/locations/the-abyss-illustration.png',
-    '/assets/locations/the-grand-hall-illustration.png',
-    '/assets/scenes/a-fleet-on-an-empty-sea-subship.png',
-    '/assets/scenes/a-fleet-on-an-empty-sea-devan-on-stage.png',
-    '/assets/scenes/a-fleet-on-an-empty-sea-pearls.png',
+    '/assets/scenes/a-fleet-on-an-empty-sea.webp',
+    '/assets/locations/the-caves-of-steel-illustration.webp',
+    '/assets/locations/the-abyss-illustration.webp',
+    '/assets/locations/the-grand-hall-illustration.webp',
+    '/assets/scenes/a-fleet-on-an-empty-sea-subship.webp',
+    '/assets/scenes/a-fleet-on-an-empty-sea-devan-on-stage.webp',
+    '/assets/scenes/a-fleet-on-an-empty-sea-pearls.webp',
   ],
   npcs: [
     refs.npcs.caves_of_steel_fisher,
@@ -56,7 +56,7 @@ export default createScene({
   beats: [
     {
       title: 'Strange ships below',
-      illustrations: ['/assets/scenes/a-fleet-on-an-empty-sea.png'],
+      illustrations: ['/assets/scenes/a-fleet-on-an-empty-sea.webp'],
       lines: [
         {
           do: [
@@ -165,7 +165,7 @@ export default createScene({
     },
     {
       title: 'Alongside the fleet',
-      illustrations: ['/assets/scenes/a-fleet-on-an-empty-sea-subship.png'],
+      illustrations: ['/assets/scenes/a-fleet-on-an-empty-sea-subship.webp'],
       lines: [
         {
           speaker: refs.npcs.caves_of_steel_fisher,
@@ -276,9 +276,9 @@ export default createScene({
     {
       title: 'Welcomed like royalty',
       illustrations: [
-        '/assets/locations/the-caves-of-steel-illustration.png',
-        '/assets/locations/the-abyss-illustration.png',
-        '/assets/locations/the-grand-hall-illustration.png',
+        '/assets/locations/the-caves-of-steel-illustration.webp',
+        '/assets/locations/the-abyss-illustration.webp',
+        '/assets/locations/the-grand-hall-illustration.webp',
       ],
       onlyIf: [['The party goes down with the fleet.']],
       lines: [
@@ -427,8 +427,8 @@ export default createScene({
     {
       title: 'On the stage',
       illustrations: [
-        '/assets/scenes/a-fleet-on-an-empty-sea-devan-on-stage.png',
-        '/assets/scenes/a-fleet-on-an-empty-sea-pearls.png',
+        '/assets/scenes/a-fleet-on-an-empty-sea-devan-on-stage.webp',
+        '/assets/scenes/a-fleet-on-an-empty-sea-pearls.webp',
       ],
       onlyIf: [['The party goes down with the fleet.']],
       lines: [

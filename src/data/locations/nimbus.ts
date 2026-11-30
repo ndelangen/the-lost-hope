@@ -5,12 +5,12 @@ export default createLocation({
   name: 'Nimbus',
   additionalPortraits: [
     {
-      url: '/assets/locations/nimbus-ferry-worker-portrait.png',
+      url: '/assets/locations/nimbus-ferry-worker-portrait.webp',
       description: 'Nimbus ferry worker',
     },
   ],
   icon: 'lucide/Cloud',
-  illustration: '/assets/locations/nimbus-illustration.png',
+  illustration: '/assets/locations/nimbus-illustration.webp',
   type: 'settlement',
   size: 'town',
   parent: refs.locations.three_sky_kingdoms,

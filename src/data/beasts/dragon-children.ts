@@ -3,7 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Dragon Children',
-  avatar: '/assets/beasts/dragon-children-portrait.png',
+  avatar: '/assets/beasts/dragon-children-portrait.webp',
   location: refs.locations.mountain_top,
   species: 'Dragon',
   notes: [

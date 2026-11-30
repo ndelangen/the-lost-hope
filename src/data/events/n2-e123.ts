@@ -33,6 +33,6 @@ export default createEvent({
     ],
   ],
   illustrations: [
-    '/assets/scenes/the-party-presents-the-dungeon-pass-at-the-serpent-eclipse-entrance.png',
+    '/assets/scenes/the-party-presents-the-dungeon-pass-at-the-serpent-eclipse-entrance.webp',
   ],
 })

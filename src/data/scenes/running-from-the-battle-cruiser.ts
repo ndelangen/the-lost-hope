@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Running from the battle-cruiser',
-  illustrations: ['/assets/scenes/running-from-the-battle-cruiser.png'],
+  illustrations: ['/assets/scenes/running-from-the-battle-cruiser.webp'],
   location: refs.locations.skynet_nimbus_crossing,
   battleMaps: [refs.locations.little_purple_decks, refs.locations.sky_bridge_ferry],
   npcs: [refs.npcs.captain_garran, refs.npcs.tempest_soldier],

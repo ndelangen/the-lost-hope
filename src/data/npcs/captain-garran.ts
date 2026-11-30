@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Captain Garran',
-  avatar: '/assets/npcs/captain-garran-portrait.png',
+  avatar: '/assets/npcs/captain-garran-portrait.webp',
   species: 'Human',
   memberships: [
     { organization: refs.organizations.tempest_family, status: 'active', rank: 'Captain' },

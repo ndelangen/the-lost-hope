@@ -7,8 +7,8 @@ export default createEvent({
   location: refs.locations.nimbus_harbour,
   mark: { type: 'icon', name: 'gi/GiLifeBuoy' },
   illustrations: [
-    '/assets/scenes/the-party-reunites-and-helps-rescue-nimbus-residents-novel.png',
-    '/assets/scenes/the-party-reunites-on-the-docks.png',
+    '/assets/scenes/the-party-reunites-and-helps-rescue-nimbus-residents-novel.webp',
+    '/assets/scenes/the-party-reunites-on-the-docks.webp',
   ],
   notes: [
     [

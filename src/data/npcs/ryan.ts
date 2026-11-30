@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Ryan',
-  avatar: '/assets/npcs/ryan-portrait.png',
+  avatar: '/assets/npcs/ryan-portrait.webp',
   location: refs.locations.badesh,
   notes: [['The guard captain of ', refs.locations.badesh, '.']],
   stats: {

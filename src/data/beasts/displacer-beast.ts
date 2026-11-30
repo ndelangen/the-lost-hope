@@ -3,7 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Displacer Beast',
-  avatar: '/assets/beasts/displacer-beast-portrait.png',
+  avatar: '/assets/beasts/displacer-beast-portrait.webp',
   location: refs.locations.fajanet,
   species: 'Displacer Beast (Monstrosity)',
   notes: [

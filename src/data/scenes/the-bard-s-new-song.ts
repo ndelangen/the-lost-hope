@@ -4,7 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'The bard’s new song',
   location: refs.locations.rustmoor,
-  illustrations: ['/assets/scenes/the-bard-s-new-song.png'],
+  illustrations: ['/assets/scenes/the-bard-s-new-song.webp'],
   handouts: ['still_alive'],
   npcs: [
     refs.npcs.tobin_reedwhistle,

@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Skynet',
-  illustration: '/assets/locations/skynet-illustration.png',
+  illustration: '/assets/locations/skynet-illustration.webp',
   icon: 'gi/GiCloudRing',
   type: 'settlement',
   size: 'town',

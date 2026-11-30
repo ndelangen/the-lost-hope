@@ -4,9 +4,9 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'Boarding Ride the Lightning',
   illustrations: [
-    '/assets/scenes/boarding-ride-the-lightning.png',
-    '/assets/scenes/boarding-ball-loading.png',
-    '/assets/scenes/boarding-ball-impact.png',
+    '/assets/scenes/boarding-ride-the-lightning.webp',
+    '/assets/scenes/boarding-ball-loading.webp',
+    '/assets/scenes/boarding-ball-impact.webp',
   ],
   location: refs.locations.master_of_puppets_gun_deck,
   battleMaps: [

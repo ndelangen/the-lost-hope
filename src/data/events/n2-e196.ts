@@ -33,6 +33,6 @@ export default createEvent({
   location: refs.locations.borris_s_gambling_den,
   mark: { type: 'icon', name: 'gi/GiLightningStorm' },
   illustrations: [
-    '/assets/scenes/cassian-pays-to-remove-jim-s-confinement-and-lightning-storm.png',
+    '/assets/scenes/cassian-pays-to-remove-jim-s-confinement-and-lightning-storm.webp',
   ],
 })

@@ -34,9 +34,9 @@ const avatars = [
 
 describe('avatar assets', () => {
   it('keeps both of Wolfie’s forms available and the pup portrait primary', () => {
-    expect(beasts.wolfie.avatar).toBe('/assets/npcs/wolfie.png')
+    expect(beasts.wolfie.avatar).toBe('/assets/npcs/wolfie.webp')
     expect(beasts.wolfie.additionalPortraits).toContainEqual(
-      expect.objectContaining({ url: '/assets/beasts/wolfie-upright.png' }),
+      expect.objectContaining({ url: '/assets/beasts/wolfie-upright.webp' }),
     )
   })
 

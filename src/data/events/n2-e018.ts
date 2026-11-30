@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Recover a displacer beast (animal 2/3)',
   day: 2,
   location: refs.locations.fajanet,
-  illustrations: ['/assets/scenes/recover-a-displacer-beast-animal-2-3.png'],
+  illustrations: ['/assets/scenes/recover-a-displacer-beast-animal-2-3.webp'],
   mark: { type: 'icon', name: 'gi/GiSaberToothedCatHead' },
   notes: [
     [

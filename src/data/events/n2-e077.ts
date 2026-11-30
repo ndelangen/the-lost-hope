@@ -38,5 +38,5 @@ export default createEvent({
       '.',
     ],
   ],
-  illustrations: ['/assets/scenes/light-sends-cassian-to-watch-over-the-party.png'],
+  illustrations: ['/assets/scenes/light-sends-cassian-to-watch-over-the-party.webp'],
 })

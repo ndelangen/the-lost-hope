@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Swift’s Room at Skynet’s Second-Best Inn',
-  illustration: '/assets/locations/swift-s-room-at-skynet-s-second-best-inn-illustration.png',
+  illustration: '/assets/locations/swift-s-room-at-skynet-s-second-best-inn-illustration.webp',
   icon: 'lucide/BedDouble',
   type: 'district',
   parent: refs.locations.skynet_s_second_best_inn,

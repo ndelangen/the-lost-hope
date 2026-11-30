@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Celeste',
-  avatar: '/assets/npcs/celeste-portrait.png',
+  avatar: '/assets/npcs/celeste-portrait.webp',
   location: refs.locations.verdant_haven,
   notes: [
     [

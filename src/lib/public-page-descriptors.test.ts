@@ -22,7 +22,7 @@ describe('public page descriptors', () => {
 
   it('gives the Novel an illustrated card and leaves page queries to the server', () => {
     const novel = publicPageDescriptor('/novel')!
-    expect(novel.imageCandidate).toBe('/assets/scenes/month-long-boat-journey.png')
+    expect(novel.imageCandidate).toBe('/assets/scenes/month-long-boat-journey.webp')
     expect(socialImagePath(novel)).toMatch(/^\/social-previews\/novel\.[a-f0-9]{16}\.jpg$/u)
     expect(PRERENDERED_PUBLIC_PAGE_DESCRIPTORS).not.toContain(novel)
   })
@@ -53,7 +53,7 @@ describe('public page descriptors', () => {
       '/assets/locations/fairhaven.webp',
     )
     expect(publicEntityPageDescriptor('location', 'fairhaven')?.imageCandidate).toBe(
-      '/assets/locations/fairhaven-illustration.png',
+      '/assets/locations/fairhaven-illustration.webp',
     )
     expect(publicEntityPageDescriptor('location', 'world')?.imageCandidate).toBeUndefined()
   })

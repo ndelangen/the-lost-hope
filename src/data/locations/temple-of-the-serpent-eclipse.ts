@@ -4,7 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'Temple of the Serpent Eclipse',
   icon: 'gi/GiTempleGate',
-  illustration: '/assets/locations/temple-of-the-serpent-eclipse-illustration.png',
+  illustration: '/assets/locations/temple-of-the-serpent-eclipse-illustration.webp',
   type: 'dungeon',
   parent: refs.locations.skynet,
   at: [1375, 620],

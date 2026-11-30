@@ -7,8 +7,8 @@ export default createEvent({
   location: refs.locations.skynet_sky_bridge_landing,
   mark: { type: 'icon', name: 'gi/GiDirewolf' },
   illustrations: [
-    '/assets/scenes/devan-and-cassian-ride-to-the-crowded-ferry-landing-novel.png',
-    '/assets/scenes/the-clogged-ferry-landing.png',
+    '/assets/scenes/devan-and-cassian-ride-to-the-crowded-ferry-landing-novel.webp',
+    '/assets/scenes/the-clogged-ferry-landing.webp',
   ],
   notes: [
     [

@@ -3,9 +3,9 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Sir Fabulous, Divine Steed',
-  avatar: '/assets/beasts/sir-fabulous-divine-steed-portrait.png',
+  avatar: '/assets/beasts/sir-fabulous-divine-steed-portrait.webp',
   previousPortraits: [
-    { url: '/assets/npcs/sir-fabulous-divine-steed.png', description: 'Previous beast portrait' },
+    { url: '/assets/npcs/sir-fabulous-divine-steed.webp', description: 'Previous beast portrait' },
   ],
   species: 'Dire wolf',
   notes: [

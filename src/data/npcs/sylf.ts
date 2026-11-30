@@ -3,8 +3,10 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Sylf',
-  avatar: '/assets/npcs/sylf-portrait.png',
-  previousPortraits: [{ url: '/assets/npcs/sylf.png', description: 'Previous character portrait' }],
+  avatar: '/assets/npcs/sylf-portrait.webp',
+  previousPortraits: [
+    { url: '/assets/npcs/sylf.webp', description: 'Previous character portrait' },
+  ],
   species: 'Demon',
   languages: ['Infernal'],
   notes: [

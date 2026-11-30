@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Abraham',
-  avatar: '/assets/npcs/abraham-portrait.png',
+  avatar: '/assets/npcs/abraham-portrait.webp',
   location: refs.locations.badesh_forest,
   species: 'Donkey',
   notes: [['Age, appearance, and temperament are all unestablished.']],

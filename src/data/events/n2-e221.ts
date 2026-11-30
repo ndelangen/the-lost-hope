@@ -7,9 +7,9 @@ export default createEvent({
   location: refs.locations.ride_the_lightning_main_deck,
   mark: { type: 'icon', name: 'gi/GiCargoShip' },
   illustrations: [
-    '/assets/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.png',
-    '/assets/scenes/boarding-ball-loading.png',
-    '/assets/scenes/boarding-ball-impact.png',
+    '/assets/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.webp',
+    '/assets/scenes/boarding-ball-loading.webp',
+    '/assets/scenes/boarding-ball-impact.webp',
   ],
   visualizations: [{ kind: 'fleet-battle', fleet: refs.organizations.tempest_family }],
   notes: [

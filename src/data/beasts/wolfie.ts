@@ -4,9 +4,9 @@ import { create as createBeast } from '#/definitions/beast.ts'
 export default createBeast({
   name: 'Wolfie',
   additionalPortraits: [
-    { url: '/assets/beasts/wolfie-upright.png', description: 'Wolfie in his upright form' },
+    { url: '/assets/beasts/wolfie-upright.webp', description: 'Wolfie in his upright form' },
   ],
-  avatar: '/assets/npcs/wolfie.png',
+  avatar: '/assets/npcs/wolfie.webp',
   species: 'Dire wolf in a humanoid form',
   notes: [
     ['One of two pups taken from the stables of ', refs.npcs.lord_malachar, ' by the party.'],

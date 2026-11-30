@@ -15,7 +15,7 @@ const round = (dc: number) => ({
 export default createScene({
   name: 'Fix’s last delivery',
   location: refs.locations.skynet_s_second_best_inn,
-  illustrations: ['/assets/scenes/fix-s-last-delivery.png'],
+  illustrations: ['/assets/scenes/fix-s-last-delivery.webp'],
   setup: [
     [
       'The next time the party stops in a town, ',

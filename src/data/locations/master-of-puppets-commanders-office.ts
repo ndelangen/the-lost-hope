@@ -5,7 +5,7 @@ export default createLocation({
   icon: 'gi/GiSpyglass',
   name: 'Master of Puppets Commander’s Office',
   map: { url: '/assets/maps/master-of-puppets-commanders-office.jpg', width: 1536, height: 1024 },
-  illustration: '/assets/locations/master-of-puppets-commanders-office-illustration.png',
+  illustration: '/assets/locations/master-of-puppets-commanders-office-illustration.webp',
   deck: { vessel: refs.items.master_of_puppets },
   notes: [
     ['The office of ', refs.npcs.onana_tempest, ' aboard ', refs.items.master_of_puppets, '.'],

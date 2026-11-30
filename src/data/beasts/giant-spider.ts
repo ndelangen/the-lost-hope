@@ -3,7 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Giant Spider',
-  avatar: '/assets/beasts/giant-spider-portrait.png',
+  avatar: '/assets/beasts/giant-spider-portrait.webp',
   location: refs.locations.fajanet_tunnels,
   species: 'Giant Spider',
   notes: [

@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Serpent Eclipse Left-Door Passage',
-  illustration: '/assets/locations/serpent-eclipse-left-door-passage-illustration.png',
+  illustration: '/assets/locations/serpent-eclipse-left-door-passage-illustration.webp',
   icon: 'gi/GiTwoShadows',
   type: 'dungeon',
   parent: refs.locations.temple_of_the_serpent_eclipse,

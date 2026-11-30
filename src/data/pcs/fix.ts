@@ -3,7 +3,7 @@ import { create as createPC } from '#/definitions/pc.ts'
 
 export default createPC({
   name: 'Fix',
-  avatar: '/assets/pcs/fix-portrait.png',
+  avatar: '/assets/pcs/fix-portrait.webp',
   player: 'Eefiene',
   url: '',
   status: 'occasional',

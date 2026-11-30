@@ -5,7 +5,7 @@ export default createPC({
   name: 'Jim',
   player: 'norbertdlangen',
   url: 'https://www.dndbeyond.com/characters/159958003',
-  avatar: '/assets/pcs/jim-ghost.png',
+  avatar: '/assets/pcs/jim-ghost.webp',
   previousPortraits: [
     {
       url: '/assets/pcs/jim.jpg',

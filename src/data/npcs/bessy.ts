@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Bessy',
-  avatar: '/assets/npcs/bessy-portrait.png',
+  avatar: '/assets/npcs/bessy-portrait.webp',
   location: refs.locations.bessy_s_nimbus_stall,
   species: 'Minotaur',
   notes: [

@@ -5,7 +5,7 @@ export default createEvent({
   name: 'Jim receives a letter from Light',
   day: 1,
   location: refs.locations.the_boat_to_fajanet_celesta,
-  illustrations: ['/assets/scenes/jim-receives-a-letter-from-light.png'],
+  illustrations: ['/assets/scenes/jim-receives-a-letter-from-light.webp'],
   mark: { type: 'avatar', of: refs.pcs.jim },
   notes: [
     [

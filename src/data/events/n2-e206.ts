@@ -6,7 +6,7 @@ export default createEvent({
   day: 24,
   location: refs.locations.borris_s_gambling_den,
   mark: { type: 'icon', name: 'gi/GiPrisoner' },
-  illustrations: ['/assets/scenes/the-hand-comes-for-jim.png'],
+  illustrations: ['/assets/scenes/the-hand-comes-for-jim.webp'],
   notes: [
     [
       refs.pcs.jim,

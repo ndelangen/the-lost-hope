@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Boarded by the battle-cruiser',
-  illustrations: ['/assets/scenes/boarded-by-the-battle-cruiser.png'],
+  illustrations: ['/assets/scenes/boarded-by-the-battle-cruiser.webp'],
   location: refs.locations.little_purple_decks,
   alternateLocations: [refs.locations.sky_bridge_ferry],
   battleMaps: [

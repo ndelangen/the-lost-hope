@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Gruumsh Temple Main Hall',
-  illustration: '/assets/locations/gruumsh-temple-main-hall-illustration.png',
+  illustration: '/assets/locations/gruumsh-temple-main-hall-illustration.webp',
   icon: 'gi/GiThroneKing',
   type: 'building',
   parent: refs.locations.gruumsh_war_temple,

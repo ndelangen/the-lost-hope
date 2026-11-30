@@ -4,7 +4,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 export default createLocation({
   name: 'The Crater Bridge',
   icon: 'gi/GiBridge',
-  illustration: '/assets/locations/the-crater-bridge-illustration.png',
+  illustration: '/assets/locations/the-crater-bridge-illustration.webp',
   type: 'landmark',
   parent: refs.locations.drakemoor,
   at: [1773, 500],

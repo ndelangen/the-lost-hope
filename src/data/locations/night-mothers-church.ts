@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Night Mothers’ Church',
-  illustration: '/assets/locations/night-mothers-church-illustration.png',
+  illustration: '/assets/locations/night-mothers-church-illustration.webp',
   icon: 'lucide/MoonStar',
   type: 'building',
   parent: refs.locations.skynet,

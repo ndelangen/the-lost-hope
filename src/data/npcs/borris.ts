@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Borris',
-  avatar: '/assets/npcs/borris-portrait.png',
+  avatar: '/assets/npcs/borris-portrait.webp',
   location: refs.locations.borris_s_gambling_den,
   species: 'unknown',
   notes: [['A recurring crime boss and friend of ', refs.pcs.devan, '.']],

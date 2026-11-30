@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Dust-Lost Sailor',
-  avatar: '/assets/npcs/dust-lost-sailor-portrait.png',
+  avatar: '/assets/npcs/dust-lost-sailor-portrait.webp',
   memberships: [
     { organization: refs.organizations.tempest_family, status: 'active', rank: 'Sailor' },
   ],

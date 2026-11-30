@@ -5,7 +5,7 @@ export default createEvent({
   name: 'The guild tattoo ritual',
   day: 2,
   location: refs.locations.fajanet_guildhall,
-  illustrations: ['/assets/scenes/the-guild-tattoo-ritual.png'],
+  illustrations: ['/assets/scenes/the-guild-tattoo-ritual.webp'],
   mark: { type: 'icon', name: 'gi/GiNeedleDrill' },
   notes: [
     [

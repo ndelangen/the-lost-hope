@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The ents hold the shipyard',
-  illustrations: ['/assets/scenes/the-ents-hold-the-shipyard.png'],
+  illustrations: ['/assets/scenes/the-ents-hold-the-shipyard.webp'],
   location: refs.locations.skynet_airship_shipyard,
   battleMaps: [refs.locations.little_purple_decks],
   npcs: [refs.npcs.esia, refs.npcs.hollin_slowbough, refs.npcs.shipyard_ent],

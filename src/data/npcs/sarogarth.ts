@@ -3,9 +3,9 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Sarogarth',
-  avatar: '/assets/npcs/sarogarth-portrait.png',
+  avatar: '/assets/npcs/sarogarth-portrait.webp',
   previousPortraits: [
-    { url: '/assets/npcs/sarogarth.png', description: 'Previous character portrait' },
+    { url: '/assets/npcs/sarogarth.webp', description: 'Previous character portrait' },
   ],
   notes: [
     [

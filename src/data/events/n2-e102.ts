@@ -5,7 +5,7 @@ export default createEvent({
   name: 'The party is arrested for reckless donkey driving',
   day: 10,
   location: refs.locations.badesh,
-  illustrations: ['/assets/scenes/the-party-is-arrested-for-reckless-donkey-driving.png'],
+  illustrations: ['/assets/scenes/the-party-is-arrested-for-reckless-donkey-driving.webp'],
   mark: { type: 'avatar', of: refs.npcs.ryan },
   notes: [
     [

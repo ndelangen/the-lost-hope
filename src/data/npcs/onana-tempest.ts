@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Onana Tempest',
-  avatar: '/assets/npcs/onana-tempest-portrait.png',
+  avatar: '/assets/npcs/onana-tempest-portrait.webp',
   location: refs.locations.onana_tempest_s_estate,
   species: 'Air Genasi',
   memberships: [

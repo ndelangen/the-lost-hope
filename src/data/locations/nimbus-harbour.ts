@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Nimbus Harbour',
-  illustration: '/assets/locations/nimbus-harbour-illustration.png',
+  illustration: '/assets/locations/nimbus-harbour-illustration.webp',
   icon: 'lucide/Anchor',
   type: 'district',
   parent: refs.locations.nimbus,

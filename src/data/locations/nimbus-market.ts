@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Nimbus Market',
-  illustration: '/assets/locations/nimbus-market-illustration.png',
+  illustration: '/assets/locations/nimbus-market-illustration.webp',
   icon: 'lucide/Store',
   type: 'district',
   parent: refs.locations.nimbus,

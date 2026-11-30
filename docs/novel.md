@@ -112,7 +112,7 @@ your bearings, and `search` finds a record by name.
   frame, because slanted panels clip their corners and layouts may still be tuned.
 - **No text, speech bubbles, captions or borders** in the picture. The page draws its own frames
   and chapter titles.
-- Use `assets/images/content/novel/adventurers-guild-tattoo.png` whenever the guild tattoo is
+- Use `assets/images/content/novel/adventurers-guild-tattoo.webp` whenever the guild tattoo is
   visible. The stencil shows a grim reaper strangling a shadow.
 - Keep drafts and prompts under `output/`, which Git ignores.
 

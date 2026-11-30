@@ -3,8 +3,10 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Esia',
-  avatar: '/assets/npcs/esia-portrait.png',
-  previousPortraits: [{ url: '/assets/npcs/esia.png', description: 'Previous character portrait' }],
+  avatar: '/assets/npcs/esia-portrait.webp',
+  previousPortraits: [
+    { url: '/assets/npcs/esia.webp', description: 'Previous character portrait' },
+  ],
   notes: [
     [
       'A red-haired shipwright with leaves in her hair who oversees work at the ',

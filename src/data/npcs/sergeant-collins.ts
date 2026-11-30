@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Sergeant Collins',
-  avatar: '/assets/npcs/sergeant-collins-portrait.png',
+  avatar: '/assets/npcs/sergeant-collins-portrait.webp',
   species: 'Orc',
   secretMemberships: [
     { organization: refs.organizations.the_eyeless_hand, status: 'active', rank: 'Member' },
