@@ -56,6 +56,9 @@ export const derivedKey = (digest: string, width: number): string =>
 export const derivedUrl = (digest: string, width: number): string =>
   `${MEDIA_ORIGIN}/${derivedKey(digest, width)}`
 
+/** The shared start of a derivative set's addresses on the media origin. */
+export const derivedBase = (digest: string): string => `${MEDIA_ORIGIN}/derived/${digest}`
+
 const ENTRY_KEYS = new Set(['digest', 'width', 'height', 'candidates'])
 
 export async function readDerived(): Promise<DerivedLock> {

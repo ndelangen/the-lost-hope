@@ -2,11 +2,12 @@ import { Suspense, type ComponentProps } from 'react'
 
 import { ResponsiveImage } from '#/components/responsive-image'
 import { deferredModule, lazyFrom, loadAfterPageLoad } from '#/lib/deferred-module'
+import { decodeResponsiveImage } from '#/lib/responsive-images'
 
 type Props = Omit<ComponentProps<typeof ResponsiveImage>, 'image'>
 
 /**
- * The sizes of every library picture (about 330 KB gzip). They load on their own, so a library page
+ * The sizes of every library picture. They load on their own, so a library page
  * hydrates without waiting for them: the server loads them before it renders, so its HTML already
  * carries each picture's sizes, and the browser keeps that HTML until they arrive.
  */
@@ -21,9 +22,8 @@ const SizedLibraryImage = lazyFrom(
   sizes,
   ({ GENERATED_LIBRARY_RESPONSIVE_IMAGES }) =>
     function LibraryImageWithSizes(props: Props) {
-      const images: Readonly<Record<string, ComponentProps<typeof ResponsiveImage>['image']>> =
-        GENERATED_LIBRARY_RESPONSIVE_IMAGES
-      return <ResponsiveImage {...props} image={images[props.src]} />
+      const image = decodeResponsiveImage(GENERATED_LIBRARY_RESPONSIVE_IMAGES, props.src)
+      return <ResponsiveImage {...props} image={image} />
     },
 )
 

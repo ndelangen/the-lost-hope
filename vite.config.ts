@@ -64,6 +64,24 @@ function netlifyOutsideModuleRequests(plugins: Plugin[]): Plugin[] {
   })
 }
 
+/**
+ * Renders the home page once as soon as the dev server listens. The first server render loads the
+ * whole campaign (~13 s cold); doing it at start means the first page a person opens is quick.
+ */
+function warmFirstRenderPlugin(): Plugin {
+  return {
+    name: 'warm-first-render',
+    apply: 'serve',
+    configureServer(server) {
+      server.httpServer?.once('listening', () => {
+        const address = server.httpServer?.address()
+        if (!address || typeof address === 'string') return
+        fetch(`http://localhost:${address.port}/`).catch(() => {})
+      })
+    },
+  }
+}
+
 const config = defineConfig(({ mode }) => {
   const publicPagePaths = readPublicPagePaths(process.cwd())
   // Handouts are prerendered so their QR codes work on the live site, but stay out of the sitemap.
@@ -119,8 +137,12 @@ const config = defineConfig(({ mode }) => {
     server: {
       // Builds, drafts and screenshots land in these; a page reload for each would disturb the app.
       watch: { ignored: ['**/output/**', '**/dist/**', '**/.netlify/**'] },
+      // Prepare every page's modules for the browser at start: the first page load after a restart
+      // otherwise waits ~6 s while ~1,500 modules are transformed one request at a time.
+      warmup: { clientFiles: ['./src/routes/**/*.tsx'] },
     },
     plugins: [
+      warmFirstRenderPlugin(),
       generatedRefsPlugin(),
       libraryCatalogPlugin(),
       dmAuthoringPlugin(),

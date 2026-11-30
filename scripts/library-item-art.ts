@@ -13,6 +13,7 @@ import { promisify } from 'node:util'
 
 import sharp from 'sharp'
 
+import { decodeResponsiveImage, type ResponsiveImage } from '../src/lib/responsive-images.ts'
 import { runCodex } from './dm-authoring.ts'
 import { ART_WEBP_QUALITY } from './image-sources.ts'
 
@@ -103,8 +104,8 @@ export async function addCatalogEntry({ kind, key, entry, group }: MadeItem) {
   await writeJson(CATALOG, catalog)
 }
 
-/** A picture's responsive sizes, as `src/generated/library-responsive-images.ts` holds them. */
-export type ResponsiveSizes = Record<string, unknown>
+/** A picture's responsive sizes, as pages draw them. */
+export type ResponsiveSizes = ResponsiveImage
 
 type ArtJob =
   | { state: 'painting' }
@@ -170,12 +171,18 @@ async function installPicture(slug: string, png: string) {
  * before the picture existed, so the server hands them over with the finished job.
  */
 async function responsiveSizes(source: string): Promise<ResponsiveSizes | undefined> {
+  // Read the file afresh: the module this server loaded predates the picture.
   const text = await readFile(path.join(ROOT, 'src/generated/library-responsive-images.ts'), 'utf8')
-  const start = text.indexOf('{', text.indexOf('GENERATED_LIBRARY_RESPONSIVE_IMAGES'))
-  const end = text.lastIndexOf('} as const')
-  if (start === -1 || end === -1) return undefined
-  const all = JSON.parse(text.slice(start, end + 1)) as Record<string, ResponsiveSizes>
-  return all[source]
+  const lines = text.split('\n')
+  const value = (prefix: string) =>
+    lines.find((line) => line.startsWith(prefix))?.slice(prefix.length, -1)
+  const widths = value('  widths: ')
+  const entry = value(`    ${JSON.stringify(source)}: `)
+  if (!widths || !entry) return undefined
+  return decodeResponsiveImage(
+    { widths: JSON.parse(widths), images: { [source]: JSON.parse(entry) } },
+    source,
+  )
 }
 
 /**

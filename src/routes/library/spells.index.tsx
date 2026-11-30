@@ -51,7 +51,14 @@ function SpellsPage() {
       filters={filters}
       page={page}
       dm={dm}
-      onChange={(next, nextPage) => void navigate({ search: { dm, ...next, page: nextPage } })}
+      onChange={(next, nextPage) =>
+        // Growing the list keeps the reader's place and adds no history step.
+        void navigate({
+          search: { dm, ...next, page: nextPage },
+          replace: nextPage !== undefined,
+          resetScroll: nextPage === undefined,
+        })
+      }
     />
   )
 }
