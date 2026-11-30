@@ -3000,7 +3000,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/105/1000/1000/637880557083119765.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.png",
+            "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -3022,7 +3022,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/281/245/1000/1000/636603648269593853.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.png",
+            "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -23426,7 +23426,7 @@
         "variantName": "Militiaman",
         "art": [
           {
-            "file": "/assets/library/worker-art/militiaman-bandit-1e72db60b99e83c6.png",
+            "file": "/assets/library/worker-art/militiaman-bandit-1e72db60b99e83c6.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -47488,7 +47488,7 @@
         "variantName": "Luca Barbu",
         "art": [
           {
-            "file": "/assets/library/worker-art/luca-barbu-commoner-35511591d391fbf7.png",
+            "file": "/assets/library/worker-art/luca-barbu-commoner-35511591d391fbf7.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]

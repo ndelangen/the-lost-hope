@@ -24602,7 +24602,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/grove-bear-4d37023ca5cff136.png",
+            "file": "/assets/library/worker-art/grove-bear-4d37023ca5cff136.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -24624,7 +24624,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/grove-bear-4d37023ca5cff136.png",
+        "file": "/assets/library/worker-art/grove-bear-4d37023ca5cff136.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -24685,7 +24685,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/gutter-ray-1223db277f3a2ad2.png",
+        "file": "/assets/library/worker-art/gutter-ray-1223db277f3a2ad2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -24829,7 +24829,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/hammberbill-goose-668ed905e82976a2.png",
+        "file": "/assets/library/worker-art/hammberbill-goose-668ed905e82976a2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -24889,7 +24889,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/handrail-crawler-1992bab22b082abc.png",
+        "file": "/assets/library/worker-art/handrail-crawler-1992bab22b082abc.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -25414,7 +25414,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/hawk-blood-057085cf9a9622f2.png",
+        "file": "/assets/library/worker-art/hawk-blood-057085cf9a9622f2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -25543,7 +25543,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/heavy-horse-f5358f2615b30b91.png",
+        "file": "/assets/library/worker-art/heavy-horse-f5358f2615b30b91.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -25644,7 +25644,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/heavy-warhorse-412e7a162f914bd4.png",
+        "file": "/assets/library/worker-art/heavy-warhorse-412e7a162f914bd4.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -25684,7 +25684,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/hedgehog-giant-6f4cd777fb9f5e04.png",
+        "file": "/assets/library/worker-art/hedgehog-giant-6f4cd777fb9f5e04.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -25807,7 +25807,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/herathian-voat-04ae81fb8fa9a4c9.png",
+            "file": "/assets/library/worker-art/herathian-voat-04ae81fb8fa9a4c9.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -25815,7 +25815,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/herathian-voat-04ae81fb8fa9a4c9.png",
+        "file": "/assets/library/worker-art/herathian-voat-04ae81fb8fa9a4c9.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -25892,7 +25892,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/hippocampus-6d9a67cb650bd929.png",
+            "file": "/assets/library/worker-art/hippocampus-6d9a67cb650bd929.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -25968,7 +25968,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/hippocampus-6d9a67cb650bd929.png",
+            "file": "/assets/library/worker-art/hippocampus-6d9a67cb650bd929.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -25976,7 +25976,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/hippocampus-6d9a67cb650bd929.png",
+        "file": "/assets/library/worker-art/hippocampus-6d9a67cb650bd929.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -26109,7 +26109,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/honey-bee-giant-6f5ba034954e18e1.png",
+        "file": "/assets/library/worker-art/honey-bee-giant-6f5ba034954e18e1.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -26148,7 +26148,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/honey-bee-swarm-of-bees-88f57d92c22e9577.png",
+        "file": "/assets/library/worker-art/honey-bee-swarm-of-bees-88f57d92c22e9577.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -26258,7 +26258,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/horse-draft-50debce0d3844eb2.png",
+        "file": "/assets/library/worker-art/horse-draft-50debce0d3844eb2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -26342,7 +26342,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/horse-riding-1a07a50b2b319e46.png",
+        "file": "/assets/library/worker-art/horse-riding-1a07a50b2b319e46.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -26426,7 +26426,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/horse-war-c06d1eb973c4e6d2.png",
+        "file": "/assets/library/worker-art/horse-war-c06d1eb973c4e6d2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -26519,7 +26519,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/hound-hunting-c4e618a2ee820560.png",
+        "file": "/assets/library/worker-art/hound-hunting-c4e618a2ee820560.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
@@ -26814,7 +26814,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/huge-shark-5fc5264564d6ee33.png",
+            "file": "/assets/library/worker-art/huge-shark-5fc5264564d6ee33.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -26822,7 +26822,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/huge-shark-5fc5264564d6ee33.png",
+        "file": "/assets/library/worker-art/huge-shark-5fc5264564d6ee33.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -26992,7 +26992,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/huge-viper-snake-4998519c56e7f971.png",
+        "file": "/assets/library/worker-art/huge-viper-snake-4998519c56e7f971.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -27669,7 +27669,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/hyena-giant-a7beaac1a4006bd5.png",
+        "file": "/assets/library/worker-art/hyena-giant-a7beaac1a4006bd5.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -27687,7 +27687,7 @@
         "label": "DDAL04-01 - The Suits of the Mists",
         "art": [
           {
-            "file": "/assets/library/worker-art/ice-cat-c9671c22da742395.png",
+            "file": "/assets/library/worker-art/ice-cat-c9671c22da742395.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -27705,7 +27705,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/ice-cat-c9671c22da742395.png",
+        "file": "/assets/library/worker-art/ice-cat-c9671c22da742395.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -27853,7 +27853,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/insect-giant-centipede-1883ca2bd64e7524.png",
+        "file": "/assets/library/worker-art/insect-giant-centipede-1883ca2bd64e7524.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -28035,7 +28035,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/insect-giant-scorpion-fc900e496f70aaaa.png",
+            "file": "/assets/library/worker-art/insect-giant-scorpion-fc900e496f70aaaa.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -28043,7 +28043,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/insect-giant-scorpion-fc900e496f70aaaa.png",
+        "file": "/assets/library/worker-art/insect-giant-scorpion-fc900e496f70aaaa.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -28219,7 +28219,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/insect-scorpion-81d33f825300c76a.png",
+            "file": "/assets/library/worker-art/insect-scorpion-81d33f825300c76a.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -28227,7 +28227,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/insect-scorpion-81d33f825300c76a.png",
+        "file": "/assets/library/worker-art/insect-scorpion-81d33f825300c76a.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -28725,7 +28725,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/jorri-9126d0431d6f7927.png",
+            "file": "/assets/library/worker-art/jorri-9126d0431d6f7927.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -28733,7 +28733,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/jorri-9126d0431d6f7927.png",
+        "file": "/assets/library/worker-art/jorri-9126d0431d6f7927.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -28860,7 +28860,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/juvenile-forest-prowler-2ed19e1584430936.png",
+        "file": "/assets/library/worker-art/juvenile-forest-prowler-2ed19e1584430936.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -29435,7 +29435,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.png",
+            "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -29443,7 +29443,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.png",
+        "file": "/assets/library/worker-art/kruthik-adult-6cf6301344955689.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -29546,7 +29546,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-hatchling-c82aff07b3e0fcc4.png",
+            "file": "/assets/library/worker-art/kruthik-hatchling-c82aff07b3e0fcc4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -29554,7 +29554,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/kruthik-hatchling-c82aff07b3e0fcc4.png",
+        "file": "/assets/library/worker-art/kruthik-hatchling-c82aff07b3e0fcc4.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -29654,7 +29654,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.png",
+            "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -29662,7 +29662,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.png",
+        "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30082,7 +30082,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/large-shark-e4f385eaf890271f.png",
+        "file": "/assets/library/worker-art/large-shark-e4f385eaf890271f.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30248,7 +30248,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/large-viper-snake-ee7bd4ac0cad7f23.png",
+        "file": "/assets/library/worker-art/large-viper-snake-ee7bd4ac0cad7f23.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30317,7 +30317,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/leech-giant-37c9b97aeed307a8.png",
+            "file": "/assets/library/worker-art/leech-giant-37c9b97aeed307a8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -30325,7 +30325,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/leech-giant-37c9b97aeed307a8.png",
+        "file": "/assets/library/worker-art/leech-giant-37c9b97aeed307a8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30432,7 +30432,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/leopard-37ead8cb0b634f64.png",
+            "file": "/assets/library/worker-art/leopard-37ead8cb0b634f64.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -30440,7 +30440,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/leopard-37ead8cb0b634f64.png",
+        "file": "/assets/library/worker-art/leopard-37ead8cb0b634f64.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30538,7 +30538,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/light-horse-dd2479f44752091f.png",
+        "file": "/assets/library/worker-art/light-horse-dd2479f44752091f.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30639,7 +30639,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/light-warhorse-3a5b332d014b1128.png",
+        "file": "/assets/library/worker-art/light-warhorse-3a5b332d014b1128.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -30671,7 +30671,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/lightning-eel-15686a689bf88e68.png",
+        "file": "/assets/library/worker-art/lightning-eel-15686a689bf88e68.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -31200,7 +31200,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/little-wildcat-small-7423ff599554a631.png",
+        "file": "/assets/library/worker-art/little-wildcat-small-7423ff599554a631.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -31231,7 +31231,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/little-wildcat-tiny-cd29912b6f2e848b.png",
+        "file": "/assets/library/worker-art/little-wildcat-tiny-cd29912b6f2e848b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -31626,7 +31626,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/lizard-giant-cd39e9e3bcf07c82.png",
+        "file": "/assets/library/worker-art/lizard-giant-cd39e9e3bcf07c82.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -31707,7 +31707,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/lizard-giant-frilled-96bbda539f5d459b.png",
+            "file": "/assets/library/worker-art/lizard-giant-frilled-96bbda539f5d459b.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -31715,7 +31715,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/lizard-giant-frilled-96bbda539f5d459b.png",
+        "file": "/assets/library/worker-art/lizard-giant-frilled-96bbda539f5d459b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -31802,7 +31802,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/lupasus-98cf7398361fa5a2.png",
+            "file": "/assets/library/worker-art/lupasus-98cf7398361fa5a2.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -31810,7 +31810,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/lupasus-98cf7398361fa5a2.png",
+        "file": "/assets/library/worker-art/lupasus-98cf7398361fa5a2.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -32222,7 +32222,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/manta-ray-403fcaf89655d4e3.png",
+            "file": "/assets/library/worker-art/manta-ray-403fcaf89655d4e3.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -32230,7 +32230,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/manta-ray-403fcaf89655d4e3.png",
+        "file": "/assets/library/worker-art/manta-ray-403fcaf89655d4e3.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -32315,7 +32315,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/margreve-hound-561ae73cb36bcd79.png",
+            "file": "/assets/library/worker-art/margreve-hound-561ae73cb36bcd79.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -32323,7 +32323,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/margreve-hound-561ae73cb36bcd79.png",
+        "file": "/assets/library/worker-art/margreve-hound-561ae73cb36bcd79.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -32406,7 +32406,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/margreve-stag-1f2e3bdf74fb2ebf.png",
+            "file": "/assets/library/worker-art/margreve-stag-1f2e3bdf74fb2ebf.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -32414,7 +32414,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/margreve-stag-1f2e3bdf74fb2ebf.png",
+        "file": "/assets/library/worker-art/margreve-stag-1f2e3bdf74fb2ebf.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -32503,7 +32503,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/marine-cat-c5230db7261305c1.png",
+            "file": "/assets/library/worker-art/marine-cat-c5230db7261305c1.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -32511,7 +32511,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/marine-cat-c5230db7261305c1.png",
+        "file": "/assets/library/worker-art/marine-cat-c5230db7261305c1.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -33175,7 +33175,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/medium-shark-6075af7cdba3cdaf.png",
+        "file": "/assets/library/worker-art/medium-shark-6075af7cdba3cdaf.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -33280,7 +33280,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/medium-viper-snake-2b6ee3dcda4af219.png",
+        "file": "/assets/library/worker-art/medium-viper-snake-2b6ee3dcda4af219.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -33471,7 +33471,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/megaraptor-d94729f4775d2c9b.png",
+            "file": "/assets/library/worker-art/megaraptor-d94729f4775d2c9b.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -33479,7 +33479,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/megaraptor-d94729f4775d2c9b.png",
+        "file": "/assets/library/worker-art/megaraptor-d94729f4775d2c9b.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -33519,7 +33519,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/millipede-giant-d5bd68c571b59c60.png",
+        "file": "/assets/library/worker-art/millipede-giant-d5bd68c571b59c60.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -33790,7 +33790,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/mongoose-giant-2d08fb51cb31d3a8.png",
+            "file": "/assets/library/worker-art/mongoose-giant-2d08fb51cb31d3a8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -33798,7 +33798,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/mongoose-giant-2d08fb51cb31d3a8.png",
+        "file": "/assets/library/worker-art/mongoose-giant-2d08fb51cb31d3a8.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -33903,7 +33903,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/monitor-lizard-46a4eae54d0e1083.png",
+            "file": "/assets/library/worker-art/monitor-lizard-46a4eae54d0e1083.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -33911,7 +33911,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/monitor-lizard-46a4eae54d0e1083.png",
+        "file": "/assets/library/worker-art/monitor-lizard-46a4eae54d0e1083.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -34018,7 +34018,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/worker-art/monkey-6956eadcade88f55.png",
+            "file": "/assets/library/worker-art/monkey-6956eadcade88f55.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -34026,7 +34026,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/monkey-6956eadcade88f55.png",
+        "file": "/assets/library/worker-art/monkey-6956eadcade88f55.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -34116,7 +34116,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/moorbounder-4a7e4817241957da.png",
+        "file": "/assets/library/worker-art/moorbounder-4a7e4817241957da.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -34196,7 +34196,7 @@
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/moose-4d93b21e6397385d.png",
+        "file": "/assets/library/worker-art/moose-4d93b21e6397385d.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -34315,7 +34315,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/39918/779/1000/1000/638433706534032518.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/mountain-lion-3a90c25c404fd008.png",
+            "file": "/assets/library/worker-art/mountain-lion-3a90c25c404fd008.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -51489,7 +51489,7 @@
         "label": "DDEX3-09 - The Waydown",
         "art": [
           {
-            "file": "/assets/library/worker-art/guard-dog-wolf-a5f793da44a72696.png",
+            "file": "/assets/library/worker-art/guard-dog-wolf-a5f793da44a72696.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -169126,7 +169126,7 @@
         "player": [],
         "art": [
           {
-            "file": "/assets/library/worker-art/grudgel-800b9310bc3bb0cf.png",
+            "file": "/assets/library/worker-art/grudgel-800b9310bc3bb0cf.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -169250,7 +169250,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/gurrash-ef23f666973facbb.png",
+            "file": "/assets/library/worker-art/gurrash-ef23f666973facbb.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -169342,7 +169342,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hadozee-fb2d5f7769ef65ad.png",
+            "file": "/assets/library/worker-art/hadozee-fb2d5f7769ef65ad.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -170147,11 +170147,11 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/half-giant-6210261fa94dec0b.png",
+            "file": "/assets/library/worker-art/half-giant-6210261fa94dec0b.webp",
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/worker-art/half-giant-fd40cbd6f749c001.png",
+            "file": "/assets/library/worker-art/half-giant-fd40cbd6f749c001.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -170213,7 +170213,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/half-ogre-4c86329755978486.png",
+            "file": "/assets/library/worker-art/half-ogre-4c86329755978486.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -170880,7 +170880,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hamadryad-63a5e3b1127f812d.png",
+            "file": "/assets/library/worker-art/hamadryad-63a5e3b1127f812d.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171121,7 +171121,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hedge-1e766217a8307812.png",
+            "file": "/assets/library/worker-art/hedge-1e766217a8307812.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171214,7 +171214,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171250,7 +171250,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171286,7 +171286,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171322,7 +171322,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171359,7 +171359,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171396,7 +171396,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171432,7 +171432,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171468,7 +171468,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171504,7 +171504,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171541,7 +171541,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171577,7 +171577,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171625,7 +171625,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171661,7 +171661,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.png",
+            "file": "/assets/library/worker-art/hengeyokai-7c5e05f6938396e4.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -171670,7 +171670,7 @@
     "groups": ["3.0 edition"],
     "art": [
       {
-        "file": "/assets/library/worker-art/hengeyokai-a953dc9e9679fc1d.png",
+        "file": "/assets/library/worker-art/hengeyokai-a953dc9e9679fc1d.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -172140,7 +172140,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/hound-archon-74b100561302bf85.png",
+            "file": "/assets/library/worker-art/hound-archon-74b100561302bf85.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173141,7 +173141,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/illumian-64c517fa48b467d7.png",
+            "file": "/assets/library/worker-art/illumian-64c517fa48b467d7.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173273,7 +173273,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/janni-14d46b297787192a.png",
+            "file": "/assets/library/worker-art/janni-14d46b297787192a.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173320,7 +173320,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/jerbeen-270a0943d4a2f0c3.png",
+            "file": "/assets/library/worker-art/jerbeen-270a0943d4a2f0c3.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173375,7 +173375,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/jinnborn-fb43c5dba5e94480.png",
+            "file": "/assets/library/worker-art/jinnborn-fb43c5dba5e94480.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173478,7 +173478,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/kalashtar-edadfc98ee16f49c.png",
+            "file": "/assets/library/worker-art/kalashtar-edadfc98ee16f49c.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173518,7 +173518,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/kalashtar-6ac291f60308858c.png",
+            "file": "/assets/library/worker-art/kalashtar-6ac291f60308858c.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173584,7 +173584,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/karsite-8c1dac2e8a0d44e8.png",
+            "file": "/assets/library/worker-art/karsite-8c1dac2e8a0d44e8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173900,7 +173900,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/kijani-4a37033736b0fa2b.png",
+            "file": "/assets/library/worker-art/kijani-4a37033736b0fa2b.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173943,7 +173943,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/killoren-4a178da1f23535bb.png",
+            "file": "/assets/library/worker-art/killoren-4a178da1f23535bb.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -173987,7 +173987,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/killoren-4a178da1f23535bb.png",
+            "file": "/assets/library/worker-art/killoren-4a178da1f23535bb.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174031,7 +174031,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/killoren-4a178da1f23535bb.png",
+            "file": "/assets/library/worker-art/killoren-4a178da1f23535bb.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174040,7 +174040,7 @@
     "groups": ["3.5 edition"],
     "art": [
       {
-        "file": "/assets/library/worker-art/killoren-3ef94aedb80c737d.png",
+        "file": "/assets/library/worker-art/killoren-3ef94aedb80c737d.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -174105,7 +174105,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/kir-lanan-376d908ebe7ad1c6.png",
+            "file": "/assets/library/worker-art/kir-lanan-376d908ebe7ad1c6.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174576,11 +174576,11 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/korobokuru-034edd7fee57f287.png",
+            "file": "/assets/library/worker-art/korobokuru-034edd7fee57f287.webp",
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/worker-art/korobokuru-7bd5f6a8f76c4368.png",
+            "file": "/assets/library/worker-art/korobokuru-7bd5f6a8f76c4368.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -174647,7 +174647,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/kuo-toa-31e624730d11d289.png",
+            "file": "/assets/library/worker-art/kuo-toa-31e624730d11d289.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174701,7 +174701,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/kyton-3c982f2ab68af5b7.png",
+            "file": "/assets/library/worker-art/kyton-3c982f2ab68af5b7.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174755,7 +174755,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/lamia-0555982c6b4028ea.png",
+            "file": "/assets/library/worker-art/lamia-0555982c6b4028ea.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174815,7 +174815,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/laneshi-c17da1ba1d773dd9.png",
+            "file": "/assets/library/worker-art/laneshi-c17da1ba1d773dd9.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -174980,7 +174980,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/lillend-07d2c84205afb740.png",
+            "file": "/assets/library/worker-art/lillend-07d2c84205afb740.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -175442,7 +175442,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/luma-b910d2393362e889.png",
+            "file": "/assets/library/worker-art/luma-b910d2393362e889.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -175494,7 +175494,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/lumi-95b89813d1773861.png",
+            "file": "/assets/library/worker-art/lumi-95b89813d1773861.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -175584,7 +175584,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/lupin-79828c9c411145c2.png",
+            "file": "/assets/library/worker-art/lupin-79828c9c411145c2.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -175646,11 +175646,11 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/maenad-4e6eb9610993aa42.png",
+            "file": "/assets/library/worker-art/maenad-4e6eb9610993aa42.webp",
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/worker-art/maenad-ab6b3e17a1c3575b.png",
+            "file": "/assets/library/worker-art/maenad-ab6b3e17a1c3575b.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -175705,7 +175705,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/manscorpion-59351098a5c15c0a.png",
+            "file": "/assets/library/worker-art/manscorpion-59351098a5c15c0a.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -175753,7 +175753,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/mapach-b0c9752e9a267f61.png",
+            "file": "/assets/library/worker-art/mapach-b0c9752e9a267f61.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -175806,7 +175806,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/maug-85509de3c50856c7.png",
+            "file": "/assets/library/worker-art/maug-85509de3c50856c7.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -176003,7 +176003,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/mephling-7e94ef2de1b4d3ff.png",
+            "file": "/assets/library/worker-art/mephling-7e94ef2de1b4d3ff.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -176296,7 +176296,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/mind-flayer-0755e7fd667c8eb8.png",
+            "file": "/assets/library/worker-art/mind-flayer-0755e7fd667c8eb8.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -176607,7 +176607,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/mongrelfolk-bc472884378d6227.png",
+            "file": "/assets/library/worker-art/mongrelfolk-bc472884378d6227.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -176690,7 +176690,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/mul-f96c1d5716916432.png",
+            "file": "/assets/library/worker-art/mul-f96c1d5716916432.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -176745,7 +176745,7 @@
         ],
         "art": [
           {
-            "file": "/assets/library/worker-art/mushroomfolk-7d08aba23ca50e9f.png",
+            "file": "/assets/library/worker-art/mushroomfolk-7d08aba23ca50e9f.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
