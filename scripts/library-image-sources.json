@@ -56617,5 +56617,1990 @@
     "id": "library-7a37f967357cd46d6884",
     "logicalSource": "/assets/library/creatures/nintra-siotta.webp",
     "repositoryPath": "assets/images/content/library-release/creatures/nintra-siotta.webp"
+  },
+  {
+    "id": "library-65629a4aedfd46810ef6",
+    "logicalSource": "/assets/library/items/acid.webp",
+    "repositoryPath": "assets/images/content/library-release/items/acid.webp"
+  },
+  {
+    "id": "library-fcfab0dbf2fc18d4e906",
+    "logicalSource": "/assets/library/items/airship.webp",
+    "repositoryPath": "assets/images/content/library-release/items/airship.webp"
+  },
+  {
+    "id": "library-1874c02ccd8700e077e1",
+    "logicalSource": "/assets/library/items/alchemists-fire.webp",
+    "repositoryPath": "assets/images/content/library-release/items/alchemists-fire.webp"
+  },
+  {
+    "id": "library-7db76010556961b6238e",
+    "logicalSource": "/assets/library/items/alchemists-supplies-50-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/alchemists-supplies-50-gp.webp"
+  },
+  {
+    "id": "library-1262875e8e06ba418d00",
+    "logicalSource": "/assets/library/items/ball-bearings.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ball-bearings.webp"
+  },
+  {
+    "id": "library-262dc15b3ee26ec10726",
+    "logicalSource": "/assets/library/items/blanket.webp",
+    "repositoryPath": "assets/images/content/library-release/items/blanket.webp"
+  },
+  {
+    "id": "library-674d7ab7c6702e9cabbe",
+    "logicalSource": "/assets/library/items/bolts-20.webp",
+    "repositoryPath": "assets/images/content/library-release/items/bolts-20.webp"
+  },
+  {
+    "id": "library-e07c1a93686a2c497179",
+    "logicalSource": "/assets/library/items/book.webp",
+    "repositoryPath": "assets/images/content/library-release/items/book.webp"
+  },
+  {
+    "id": "library-7dd6b81e6c6fc706550c",
+    "logicalSource": "/assets/library/items/bottle-glass.webp",
+    "repositoryPath": "assets/images/content/library-release/items/bottle-glass.webp"
+  },
+  {
+    "id": "library-fbf344eab26c2bb3fa5b",
+    "logicalSource": "/assets/library/items/brewers-supplies-20-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/brewers-supplies-20-gp.webp"
+  },
+  {
+    "id": "library-50de9c742e2eef120e81",
+    "logicalSource": "/assets/library/items/bullets-firearm-10.webp",
+    "repositoryPath": "assets/images/content/library-release/items/bullets-firearm-10.webp"
+  },
+  {
+    "id": "library-014ec10ae704c7bb1879",
+    "logicalSource": "/assets/library/items/bullets-sling-20.webp",
+    "repositoryPath": "assets/images/content/library-release/items/bullets-sling-20.webp"
+  },
+  {
+    "id": "library-67ea04b1ed55a822ceb6",
+    "logicalSource": "/assets/library/items/calligraphers-supplies-10-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/calligraphers-supplies-10-gp.webp"
+  },
+  {
+    "id": "library-facabfcb68652afa956e",
+    "logicalSource": "/assets/library/items/caltrops.webp",
+    "repositoryPath": "assets/images/content/library-release/items/caltrops.webp"
+  },
+  {
+    "id": "library-f0a529bf48ecb820dd2c",
+    "logicalSource": "/assets/library/items/carpenters-tools-8-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/carpenters-tools-8-gp.webp"
+  },
+  {
+    "id": "library-8a6523b3c3e4dd753584",
+    "logicalSource": "/assets/library/items/cart.webp",
+    "repositoryPath": "assets/images/content/library-release/items/cart.webp"
+  },
+  {
+    "id": "library-6183681df93fa4ec30cd",
+    "logicalSource": "/assets/library/items/cartographers-tools-15-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/cartographers-tools-15-gp.webp"
+  },
+  {
+    "id": "library-342ccb04b676ca980392",
+    "logicalSource": "/assets/library/items/case-crossbow-bolt.webp",
+    "repositoryPath": "assets/images/content/library-release/items/case-crossbow-bolt.webp"
+  },
+  {
+    "id": "library-29790ff5471a4ee4a432",
+    "logicalSource": "/assets/library/items/case-map-or-scroll.webp",
+    "repositoryPath": "assets/images/content/library-release/items/case-map-or-scroll.webp"
+  },
+  {
+    "id": "library-b9c907e7a3868dc8e7a7",
+    "logicalSource": "/assets/library/items/chain.webp",
+    "repositoryPath": "assets/images/content/library-release/items/chain.webp"
+  },
+  {
+    "id": "library-5220025c02b53da51e18",
+    "logicalSource": "/assets/library/items/climbers-kit.webp",
+    "repositoryPath": "assets/images/content/library-release/items/climbers-kit.webp"
+  },
+  {
+    "id": "library-2d45fed8e470e2b49a35",
+    "logicalSource": "/assets/library/items/clothes-fine.webp",
+    "repositoryPath": "assets/images/content/library-release/items/clothes-fine.webp"
+  },
+  {
+    "id": "library-762ccf405eb7ada79b64",
+    "logicalSource": "/assets/library/items/clothes-travelers.webp",
+    "repositoryPath": "assets/images/content/library-release/items/clothes-travelers.webp"
+  },
+  {
+    "id": "library-cdef582ecd0cb0ea6db5",
+    "logicalSource": "/assets/library/items/cobblers-tools-5-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/cobblers-tools-5-gp.webp"
+  },
+  {
+    "id": "library-b93844973b1f2b42c15f",
+    "logicalSource": "/assets/library/items/cooks-utensils-1-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/cooks-utensils-1-gp.webp"
+  },
+  {
+    "id": "library-ecf8bc2b5a5541747045",
+    "logicalSource": "/assets/library/items/costume.webp",
+    "repositoryPath": "assets/images/content/library-release/items/costume.webp"
+  },
+  {
+    "id": "library-95b6f94ae39471cca329",
+    "logicalSource": "/assets/library/items/dart.webp",
+    "repositoryPath": "assets/images/content/library-release/items/dart.webp"
+  },
+  {
+    "id": "library-ed6a2828519515caec9d",
+    "logicalSource": "/assets/library/items/druidic-focus-sprig-of-mistletoe.webp",
+    "repositoryPath": "assets/images/content/library-release/items/druidic-focus-sprig-of-mistletoe.webp"
+  },
+  {
+    "id": "library-586397d96987466bb8c3",
+    "logicalSource": "/assets/library/items/druidic-focus-yew-wand.webp",
+    "repositoryPath": "assets/images/content/library-release/items/druidic-focus-yew-wand.webp"
+  },
+  {
+    "id": "library-e709b3dc84b0b85e0cb6",
+    "logicalSource": "/assets/library/items/druidic-focus-wooden-staff.webp",
+    "repositoryPath": "assets/images/content/library-release/items/druidic-focus-wooden-staff.webp"
+  },
+  {
+    "id": "library-e4a9728c6cdedd64a32c",
+    "logicalSource": "/assets/library/items/feed-per-day.webp",
+    "repositoryPath": "assets/images/content/library-release/items/feed-per-day.webp"
+  },
+  {
+    "id": "library-e9bbd833c5679f014b4f",
+    "logicalSource": "/assets/library/items/flask.webp",
+    "repositoryPath": "assets/images/content/library-release/items/flask.webp"
+  },
+  {
+    "id": "library-c779118b815f9732edf0",
+    "logicalSource": "/assets/library/items/gaming-set-dice.webp",
+    "repositoryPath": "assets/images/content/library-release/items/gaming-set-dice.webp"
+  },
+  {
+    "id": "library-bff8921b1cf63d4634ca",
+    "logicalSource": "/assets/library/items/gaming-set-dragonchess.webp",
+    "repositoryPath": "assets/images/content/library-release/items/gaming-set-dragonchess.webp"
+  },
+  {
+    "id": "library-f15e45cbf008eacd5c68",
+    "logicalSource": "/assets/library/items/gaming-set-playing-cards.webp",
+    "repositoryPath": "assets/images/content/library-release/items/gaming-set-playing-cards.webp"
+  },
+  {
+    "id": "library-fc05248de9c90aa179d9",
+    "logicalSource": "/assets/library/items/gaming-set-three-dragon-ante.webp",
+    "repositoryPath": "assets/images/content/library-release/items/gaming-set-three-dragon-ante.webp"
+  },
+  {
+    "id": "library-769a753ede832cd1f868",
+    "logicalSource": "/assets/library/items/glassblowers-tools-30-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/glassblowers-tools-30-gp.webp"
+  },
+  {
+    "id": "library-01cdd4e049c76fb691c1",
+    "logicalSource": "/assets/library/items/half-plate-armor.webp",
+    "repositoryPath": "assets/images/content/library-release/items/half-plate-armor.webp"
+  },
+  {
+    "id": "library-1f2ab88fdbaf465d9351",
+    "logicalSource": "/assets/library/items/holy-symbol-amulet.webp",
+    "repositoryPath": "assets/images/content/library-release/items/holy-symbol-amulet.webp"
+  },
+  {
+    "id": "library-80abe20ffdc1effefa60",
+    "logicalSource": "/assets/library/items/holy-symbol-emblem.webp",
+    "repositoryPath": "assets/images/content/library-release/items/holy-symbol-emblem.webp"
+  },
+  {
+    "id": "library-cfaead553fb5c04c5175",
+    "logicalSource": "/assets/library/items/holy-symbol-reliquary.webp",
+    "repositoryPath": "assets/images/content/library-release/items/holy-symbol-reliquary.webp"
+  },
+  {
+    "id": "library-e22655e744788bd360fa",
+    "logicalSource": "/assets/library/items/holy-water.webp",
+    "repositoryPath": "assets/images/content/library-release/items/holy-water.webp"
+  },
+  {
+    "id": "library-a78ad846c9b5da5bc979",
+    "logicalSource": "/assets/library/items/horse-draft.webp",
+    "repositoryPath": "assets/images/content/library-release/items/horse-draft.webp"
+  },
+  {
+    "id": "library-ddf2821502fe2cbaf4f1",
+    "logicalSource": "/assets/library/items/horse-riding.webp",
+    "repositoryPath": "assets/images/content/library-release/items/horse-riding.webp"
+  },
+  {
+    "id": "library-d438d8e7bf64061dd08c",
+    "logicalSource": "/assets/library/items/ink-pen.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ink-pen.webp"
+  },
+  {
+    "id": "library-5dfdb130cbd89e8d60be",
+    "logicalSource": "/assets/library/items/ioun-stone.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ioun-stone.webp"
+  },
+  {
+    "id": "library-c040b9b3bd5788b30d58",
+    "logicalSource": "/assets/library/items/javelin.webp",
+    "repositoryPath": "assets/images/content/library-release/items/javelin.webp"
+  },
+  {
+    "id": "library-a3166f9c7e191dceb9b3",
+    "logicalSource": "/assets/library/items/jewelers-tools-25-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/jewelers-tools-25-gp.webp"
+  },
+  {
+    "id": "library-b6fc65ab477d32d34990",
+    "logicalSource": "/assets/library/items/ladder.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ladder.webp"
+  },
+  {
+    "id": "library-838457cdcbdb18026fe2",
+    "logicalSource": "/assets/library/items/lamp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/lamp.webp"
+  },
+  {
+    "id": "library-8ad36b6d8804b95c44ae",
+    "logicalSource": "/assets/library/items/lantern-bullseye.webp",
+    "repositoryPath": "assets/images/content/library-release/items/lantern-bullseye.webp"
+  },
+  {
+    "id": "library-e37f4ba847480c802046",
+    "logicalSource": "/assets/library/items/lantern-hooded.webp",
+    "repositoryPath": "assets/images/content/library-release/items/lantern-hooded.webp"
+  },
+  {
+    "id": "library-46b05fcfbc79125456a3",
+    "logicalSource": "/assets/library/items/leatherworkers-tools-5-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/leatherworkers-tools-5-gp.webp"
+  },
+  {
+    "id": "library-302132ad1d2d21f1c2b2",
+    "logicalSource": "/assets/library/items/lock.webp",
+    "repositoryPath": "assets/images/content/library-release/items/lock.webp"
+  },
+  {
+    "id": "library-871a01d23d5ecea21af9",
+    "logicalSource": "/assets/library/items/map.webp",
+    "repositoryPath": "assets/images/content/library-release/items/map.webp"
+  },
+  {
+    "id": "library-5303c8b9e45af4af8fe7",
+    "logicalSource": "/assets/library/items/masons-tools-10-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/masons-tools-10-gp.webp"
+  },
+  {
+    "id": "library-38c1654b6fb6402ce59f",
+    "logicalSource": "/assets/library/items/mirror.webp",
+    "repositoryPath": "assets/images/content/library-release/items/mirror.webp"
+  },
+  {
+    "id": "library-39163b08089c1002ad9f",
+    "logicalSource": "/assets/library/items/musical-instrument-bagpipes.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-bagpipes.webp"
+  },
+  {
+    "id": "library-5f5bc7852a00e806cd56",
+    "logicalSource": "/assets/library/items/musical-instrument-drum.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-drum.webp"
+  },
+  {
+    "id": "library-cddc7c2b9124679b9357",
+    "logicalSource": "/assets/library/items/musical-instrument-dulcimer.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-dulcimer.webp"
+  },
+  {
+    "id": "library-bff39d0e1ad5bea1618b",
+    "logicalSource": "/assets/library/items/musical-instrument-flute.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-flute.webp"
+  },
+  {
+    "id": "library-dbb2369ac13a97e927d2",
+    "logicalSource": "/assets/library/items/musical-instrument-horn.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-horn.webp"
+  },
+  {
+    "id": "library-97691860b05df43fd274",
+    "logicalSource": "/assets/library/items/musical-instrument-lute.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-lute.webp"
+  },
+  {
+    "id": "library-487006d11aa2fee1ced9",
+    "logicalSource": "/assets/library/items/musical-instrument-lyre.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-lyre.webp"
+  },
+  {
+    "id": "library-16389246b395446e7eb1",
+    "logicalSource": "/assets/library/items/musical-instrument-pan-flute.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-pan-flute.webp"
+  },
+  {
+    "id": "library-31c81c6cb55d22f90ed3",
+    "logicalSource": "/assets/library/items/musical-instrument-shawm.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-shawm.webp"
+  },
+  {
+    "id": "library-62e60cee341ba0547a7b",
+    "logicalSource": "/assets/library/items/musical-instrument-viol.webp",
+    "repositoryPath": "assets/images/content/library-release/items/musical-instrument-viol.webp"
+  },
+  {
+    "id": "library-0d272fa2bcde058b1e76",
+    "logicalSource": "/assets/library/items/needles-50.webp",
+    "repositoryPath": "assets/images/content/library-release/items/needles-50.webp"
+  },
+  {
+    "id": "library-367ec84840491939897a",
+    "logicalSource": "/assets/library/items/net.webp",
+    "repositoryPath": "assets/images/content/library-release/items/net.webp"
+  },
+  {
+    "id": "library-a70f384c6697cf2a9d35",
+    "logicalSource": "/assets/library/items/oil.webp",
+    "repositoryPath": "assets/images/content/library-release/items/oil.webp"
+  },
+  {
+    "id": "library-778d274ac74f6d0347c9",
+    "logicalSource": "/assets/library/items/painters-supplies-10-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/painters-supplies-10-gp.webp"
+  },
+  {
+    "id": "library-97f40299ae0a1b200b7f",
+    "logicalSource": "/assets/library/items/paper.webp",
+    "repositoryPath": "assets/images/content/library-release/items/paper.webp"
+  },
+  {
+    "id": "library-c0b0bfa2c034f58e199c",
+    "logicalSource": "/assets/library/items/parchment.webp",
+    "repositoryPath": "assets/images/content/library-release/items/parchment.webp"
+  },
+  {
+    "id": "library-77ea4c6ec870080e1728",
+    "logicalSource": "/assets/library/items/perfume.webp",
+    "repositoryPath": "assets/images/content/library-release/items/perfume.webp"
+  },
+  {
+    "id": "library-9ca74da8a30dad651208",
+    "logicalSource": "/assets/library/items/poison-basic.webp",
+    "repositoryPath": "assets/images/content/library-release/items/poison-basic.webp"
+  },
+  {
+    "id": "library-8e37d3db01586c19bea5",
+    "logicalSource": "/assets/library/items/pole.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pole.webp"
+  },
+  {
+    "id": "library-61bbe43889f847f7fcb9",
+    "logicalSource": "/assets/library/items/pot-iron.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pot-iron.webp"
+  },
+  {
+    "id": "library-b81dc9d47ecb0415ab13",
+    "logicalSource": "/assets/library/items/potions-of-healing.webp",
+    "repositoryPath": "assets/images/content/library-release/items/potions-of-healing.webp"
+  },
+  {
+    "id": "library-4c3d7901d4b65a4a50de",
+    "logicalSource": "/assets/library/items/potters-tools-10-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/potters-tools-10-gp.webp"
+  },
+  {
+    "id": "library-427ce2dc1ac530a6f02c",
+    "logicalSource": "/assets/library/items/pouch.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pouch.webp"
+  },
+  {
+    "id": "library-29fd08cea94e47c97391",
+    "logicalSource": "/assets/library/items/ram-portable.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ram-portable.webp"
+  },
+  {
+    "id": "library-7e47f59bea931bb471a5",
+    "logicalSource": "/assets/library/items/rations.webp",
+    "repositoryPath": "assets/images/content/library-release/items/rations.webp"
+  },
+  {
+    "id": "library-86207b8b3fcf2feaef70",
+    "logicalSource": "/assets/library/items/robe.webp",
+    "repositoryPath": "assets/images/content/library-release/items/robe.webp"
+  },
+  {
+    "id": "library-54e412718148753a4f8f",
+    "logicalSource": "/assets/library/items/rope.webp",
+    "repositoryPath": "assets/images/content/library-release/items/rope.webp"
+  },
+  {
+    "id": "library-eebb7440195b4993d2af",
+    "logicalSource": "/assets/library/items/saddle-exotic.webp",
+    "repositoryPath": "assets/images/content/library-release/items/saddle-exotic.webp"
+  },
+  {
+    "id": "library-44a167acbebf8c3c29e7",
+    "logicalSource": "/assets/library/items/saddle-military.webp",
+    "repositoryPath": "assets/images/content/library-release/items/saddle-military.webp"
+  },
+  {
+    "id": "library-6928c9fcc8fcf7f8b984",
+    "logicalSource": "/assets/library/items/saddle-riding.webp",
+    "repositoryPath": "assets/images/content/library-release/items/saddle-riding.webp"
+  },
+  {
+    "id": "library-6090312d5f0cb7f348d1",
+    "logicalSource": "/assets/library/items/smiths-tools-20-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/smiths-tools-20-gp.webp"
+  },
+  {
+    "id": "library-fa81306c86df1d92945b",
+    "logicalSource": "/assets/library/items/spell-scroll.webp",
+    "repositoryPath": "assets/images/content/library-release/items/spell-scroll.webp"
+  },
+  {
+    "id": "library-d6adab7f7a367a18571e",
+    "logicalSource": "/assets/library/items/spikes-iron.webp",
+    "repositoryPath": "assets/images/content/library-release/items/spikes-iron.webp"
+  },
+  {
+    "id": "library-476a5d3887178d2bf956",
+    "logicalSource": "/assets/library/items/string.webp",
+    "repositoryPath": "assets/images/content/library-release/items/string.webp"
+  },
+  {
+    "id": "library-cce0235494331f6c3143",
+    "logicalSource": "/assets/library/items/tent.webp",
+    "repositoryPath": "assets/images/content/library-release/items/tent.webp"
+  },
+  {
+    "id": "library-ac29262221fa1ecb9571",
+    "logicalSource": "/assets/library/items/tinkers-tools-50-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/tinkers-tools-50-gp.webp"
+  },
+  {
+    "id": "library-7fa8bfd39cc3f04266e7",
+    "logicalSource": "/assets/library/items/wagon.webp",
+    "repositoryPath": "assets/images/content/library-release/items/wagon.webp"
+  },
+  {
+    "id": "library-b4fddbbc151cc8cde8de",
+    "logicalSource": "/assets/library/items/weavers-tools-1-gp.webp",
+    "repositoryPath": "assets/images/content/library-release/items/weavers-tools-1-gp.webp"
+  },
+  {
+    "id": "library-e2f4b7d01925a405bf40",
+    "logicalSource": "/assets/library/items/abacus.webp",
+    "repositoryPath": "assets/images/content/library-release/items/abacus.webp"
+  },
+  {
+    "id": "library-80fd05b594a495688d97",
+    "logicalSource": "/assets/library/items/carpenters-tools.webp",
+    "repositoryPath": "assets/images/content/library-release/items/carpenters-tools.webp"
+  },
+  {
+    "id": "library-ec4306138cfa7f52992e",
+    "logicalSource": "/assets/library/items/cooks-utensils.webp",
+    "repositoryPath": "assets/images/content/library-release/items/cooks-utensils.webp"
+  },
+  {
+    "id": "library-e8fc3fe8b18db2791a66",
+    "logicalSource": "/assets/library/items/amulet.webp",
+    "repositoryPath": "assets/images/content/library-release/items/amulet.webp"
+  },
+  {
+    "id": "library-0bc6d6cf10b808e88195",
+    "logicalSource": "/assets/library/items/emblem.webp",
+    "repositoryPath": "assets/images/content/library-release/items/emblem.webp"
+  },
+  {
+    "id": "library-e5997a5515b61036775a",
+    "logicalSource": "/assets/library/items/reliquary.webp",
+    "repositoryPath": "assets/images/content/library-release/items/reliquary.webp"
+  },
+  {
+    "id": "library-e9550651af29f5c2a64c",
+    "logicalSource": "/assets/library/items/antitoxin-vial.webp",
+    "repositoryPath": "assets/images/content/library-release/items/antitoxin-vial.webp"
+  },
+  {
+    "id": "library-055b9b77372cc4e1cb9e",
+    "logicalSource": "/assets/library/items/arrow-bow.webp",
+    "repositoryPath": "assets/images/content/library-release/items/arrow-bow.webp"
+  },
+  {
+    "id": "library-116751511ac6c1cc41c9",
+    "logicalSource": "/assets/library/items/assassins-blood.webp",
+    "repositoryPath": "assets/images/content/library-release/items/assassins-blood.webp"
+  },
+  {
+    "id": "library-cb5f4e4154a893e6e3ff",
+    "logicalSource": "/assets/library/items/horn.webp",
+    "repositoryPath": "assets/images/content/library-release/items/horn.webp"
+  },
+  {
+    "id": "library-ebf71b40971eec926ce3",
+    "logicalSource": "/assets/library/items/ball-bearings-bag-of-1000.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ball-bearings-bag-of-1000.webp"
+  },
+  {
+    "id": "library-15eb02a983c3ccce3fae",
+    "logicalSource": "/assets/library/items/blowgun-needles.webp",
+    "repositoryPath": "assets/images/content/library-release/items/blowgun-needles.webp"
+  },
+  {
+    "id": "library-922cbca7e1c0fd3084fa",
+    "logicalSource": "/assets/library/items/burnt-othur-fumes.webp",
+    "repositoryPath": "assets/images/content/library-release/items/burnt-othur-fumes.webp"
+  },
+  {
+    "id": "library-e733bce2725f5bee084a",
+    "logicalSource": "/assets/library/items/caltrops-bag-of-20.webp",
+    "repositoryPath": "assets/images/content/library-release/items/caltrops-bag-of-20.webp"
+  },
+  {
+    "id": "library-cdb63fc4ba99f6ac9c89",
+    "logicalSource": "/assets/library/items/canvas.webp",
+    "repositoryPath": "assets/images/content/library-release/items/canvas.webp"
+  },
+  {
+    "id": "library-7dc76184ea6f45841fe8",
+    "logicalSource": "/assets/library/items/chain-10-feet.webp",
+    "repositoryPath": "assets/images/content/library-release/items/chain-10-feet.webp"
+  },
+  {
+    "id": "library-2e599c37ba571920c513",
+    "logicalSource": "/assets/library/items/chalk-1-piece.webp",
+    "repositoryPath": "assets/images/content/library-release/items/chalk-1-piece.webp"
+  },
+  {
+    "id": "library-85feec9c8e843cffbb47",
+    "logicalSource": "/assets/library/items/chicken.webp",
+    "repositoryPath": "assets/images/content/library-release/items/chicken.webp"
+  },
+  {
+    "id": "library-97aaec677a791bd2032b",
+    "logicalSource": "/assets/library/items/clothes-common.webp",
+    "repositoryPath": "assets/images/content/library-release/items/clothes-common.webp"
+  },
+  {
+    "id": "library-97731c6605a998a9d1d5",
+    "logicalSource": "/assets/library/items/clothes-costume.webp",
+    "repositoryPath": "assets/images/content/library-release/items/clothes-costume.webp"
+  },
+  {
+    "id": "library-5ef51f059f5afed6a733",
+    "logicalSource": "/assets/library/items/copper.webp",
+    "repositoryPath": "assets/images/content/library-release/items/copper.webp"
+  },
+  {
+    "id": "library-a050b039ddfb038313a4",
+    "logicalSource": "/assets/library/items/copper-piece.webp",
+    "repositoryPath": "assets/images/content/library-release/items/copper-piece.webp"
+  },
+  {
+    "id": "library-07cbb53484fb90353aab",
+    "logicalSource": "/assets/library/items/crawler-mucus.webp",
+    "repositoryPath": "assets/images/content/library-release/items/crawler-mucus.webp"
+  },
+  {
+    "id": "library-afdf4ebeb7fe5c216bc5",
+    "logicalSource": "/assets/library/items/crossbow-bolt.webp",
+    "repositoryPath": "assets/images/content/library-release/items/crossbow-bolt.webp"
+  },
+  {
+    "id": "library-636aad6d454e68c25975",
+    "logicalSource": "/assets/library/items/crossbow-light.webp",
+    "repositoryPath": "assets/images/content/library-release/items/crossbow-light.webp"
+  },
+  {
+    "id": "library-19d674e8ee76d3880df8",
+    "logicalSource": "/assets/library/items/crystal.webp",
+    "repositoryPath": "assets/images/content/library-release/items/crystal.webp"
+  },
+  {
+    "id": "library-0f6f0a6bbf9e97472edd",
+    "logicalSource": "/assets/library/items/rod.webp",
+    "repositoryPath": "assets/images/content/library-release/items/rod.webp"
+  },
+  {
+    "id": "library-158f3e0ae7b5f3778e6e",
+    "logicalSource": "/assets/library/items/staff.webp",
+    "repositoryPath": "assets/images/content/library-release/items/staff.webp"
+  },
+  {
+    "id": "library-e16c54fac9fb5858899d",
+    "logicalSource": "/assets/library/items/wand.webp",
+    "repositoryPath": "assets/images/content/library-release/items/wand.webp"
+  },
+  {
+    "id": "library-8857e20f85effe70f894",
+    "logicalSource": "/assets/library/items/dice-set.webp",
+    "repositoryPath": "assets/images/content/library-release/items/dice-set.webp"
+  },
+  {
+    "id": "library-0e9d87642a1d3eb19711",
+    "logicalSource": "/assets/library/items/playing-card-set.webp",
+    "repositoryPath": "assets/images/content/library-release/items/playing-card-set.webp"
+  },
+  {
+    "id": "library-6e8844ea720b21d67258",
+    "logicalSource": "/assets/library/items/drow-poison.webp",
+    "repositoryPath": "assets/images/content/library-release/items/drow-poison.webp"
+  },
+  {
+    "id": "library-ed67fae59a3d69a823c6",
+    "logicalSource": "/assets/library/items/electrum-piece.webp",
+    "repositoryPath": "assets/images/content/library-release/items/electrum-piece.webp"
+  },
+  {
+    "id": "library-dd7650f0fe191f15349a",
+    "logicalSource": "/assets/library/items/platinum-piece.webp",
+    "repositoryPath": "assets/images/content/library-release/items/platinum-piece.webp"
+  },
+  {
+    "id": "library-3294f7d5d88904124051",
+    "logicalSource": "/assets/library/items/essense-of-either.webp",
+    "repositoryPath": "assets/images/content/library-release/items/essense-of-either.webp"
+  },
+  {
+    "id": "library-30766c72bbd15b7807d3",
+    "logicalSource": "/assets/library/items/flask-or-tankard.webp",
+    "repositoryPath": "assets/images/content/library-release/items/flask-or-tankard.webp"
+  },
+  {
+    "id": "library-b1d2d63613a39b453ea4",
+    "logicalSource": "/assets/library/items/flour.webp",
+    "repositoryPath": "assets/images/content/library-release/items/flour.webp"
+  },
+  {
+    "id": "library-0acadc41fb6540b78798",
+    "logicalSource": "/assets/library/items/gold.webp",
+    "repositoryPath": "assets/images/content/library-release/items/gold.webp"
+  },
+  {
+    "id": "library-f2f1a594d39144323ebf",
+    "logicalSource": "/assets/library/items/gold-piece.webp",
+    "repositoryPath": "assets/images/content/library-release/items/gold-piece.webp"
+  },
+  {
+    "id": "library-300daf55ddc6788386f9",
+    "logicalSource": "/assets/library/items/hammer-sledge.webp",
+    "repositoryPath": "assets/images/content/library-release/items/hammer-sledge.webp"
+  },
+  {
+    "id": "library-016f22d85b4f11ba263d",
+    "logicalSource": "/assets/library/items/ink-1-ounce-bottle.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ink-1-ounce-bottle.webp"
+  },
+  {
+    "id": "library-68af5df9c48c69604fa8",
+    "logicalSource": "/assets/library/items/iron.webp",
+    "repositoryPath": "assets/images/content/library-release/items/iron.webp"
+  },
+  {
+    "id": "library-0990dc59637403a24b7f",
+    "logicalSource": "/assets/library/items/jug-or-pitcher.webp",
+    "repositoryPath": "assets/images/content/library-release/items/jug-or-pitcher.webp"
+  },
+  {
+    "id": "library-d8b089db8fc125208b37",
+    "logicalSource": "/assets/library/items/linen.webp",
+    "repositoryPath": "assets/images/content/library-release/items/linen.webp"
+  },
+  {
+    "id": "library-d7861e7e7c641ba3612d",
+    "logicalSource": "/assets/library/items/malice.webp",
+    "repositoryPath": "assets/images/content/library-release/items/malice.webp"
+  },
+  {
+    "id": "library-63cfd4498a6bb0394154",
+    "logicalSource": "/assets/library/items/midnight-tears.webp",
+    "repositoryPath": "assets/images/content/library-release/items/midnight-tears.webp"
+  },
+  {
+    "id": "library-4e5a640416fa06cce4ad",
+    "logicalSource": "/assets/library/items/mirror-steel.webp",
+    "repositoryPath": "assets/images/content/library-release/items/mirror-steel.webp"
+  },
+  {
+    "id": "library-79a31f5ec4df6b183c7a",
+    "logicalSource": "/assets/library/items/oil-of-taggit.webp",
+    "repositoryPath": "assets/images/content/library-release/items/oil-of-taggit.webp"
+  },
+  {
+    "id": "library-8586a4f257323d9712be",
+    "logicalSource": "/assets/library/items/orb.webp",
+    "repositoryPath": "assets/images/content/library-release/items/orb.webp"
+  },
+  {
+    "id": "library-1f8bed34263ac38f7733",
+    "logicalSource": "/assets/library/items/pale-tincture.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pale-tincture.webp"
+  },
+  {
+    "id": "library-2460d558bcbfe95b7fda",
+    "logicalSource": "/assets/library/items/parchment-one-sheet.webp",
+    "repositoryPath": "assets/images/content/library-release/items/parchment-one-sheet.webp"
+  },
+  {
+    "id": "library-260be227900574d467b5",
+    "logicalSource": "/assets/library/items/pick-miners.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pick-miners.webp"
+  },
+  {
+    "id": "library-181e45696b040c7d990f",
+    "logicalSource": "/assets/library/items/platinum.webp",
+    "repositoryPath": "assets/images/content/library-release/items/platinum.webp"
+  },
+  {
+    "id": "library-557115a5fa8eeaa8f793",
+    "logicalSource": "/assets/library/items/pole-10-foot.webp",
+    "repositoryPath": "assets/images/content/library-release/items/pole-10-foot.webp"
+  },
+  {
+    "id": "library-55fb9c6e7994c7e0e948",
+    "logicalSource": "/assets/library/items/purple-worm-poison.webp",
+    "repositoryPath": "assets/images/content/library-release/items/purple-worm-poison.webp"
+  },
+  {
+    "id": "library-419a568e319fab4b61eb",
+    "logicalSource": "/assets/library/items/rations-1-day.webp",
+    "repositoryPath": "assets/images/content/library-release/items/rations-1-day.webp"
+  },
+  {
+    "id": "library-6d14325eaef7f9e06c5e",
+    "logicalSource": "/assets/library/items/rope-hempen-50-feet.webp",
+    "repositoryPath": "assets/images/content/library-release/items/rope-hempen-50-feet.webp"
+  },
+  {
+    "id": "library-f7c88640a7fcd0dee99d",
+    "logicalSource": "/assets/library/items/rope-silk-50-feet.webp",
+    "repositoryPath": "assets/images/content/library-release/items/rope-silk-50-feet.webp"
+  },
+  {
+    "id": "library-8bbd828d4ea8afbeb4b9",
+    "logicalSource": "/assets/library/items/salt.webp",
+    "repositoryPath": "assets/images/content/library-release/items/salt.webp"
+  },
+  {
+    "id": "library-c2d6b2a965109a8f665f",
+    "logicalSource": "/assets/library/items/scale-merchants.webp",
+    "repositoryPath": "assets/images/content/library-release/items/scale-merchants.webp"
+  },
+  {
+    "id": "library-b8dde2e64d6e2fb20d29",
+    "logicalSource": "/assets/library/items/serpent-venom.webp",
+    "repositoryPath": "assets/images/content/library-release/items/serpent-venom.webp"
+  },
+  {
+    "id": "library-23bce4c2b745b6473baf",
+    "logicalSource": "/assets/library/items/sheep.webp",
+    "repositoryPath": "assets/images/content/library-release/items/sheep.webp"
+  },
+  {
+    "id": "library-bb13ca290fcb40613c94",
+    "logicalSource": "/assets/library/items/silk.webp",
+    "repositoryPath": "assets/images/content/library-release/items/silk.webp"
+  },
+  {
+    "id": "library-43f03128ccea95346288",
+    "logicalSource": "/assets/library/items/silver.webp",
+    "repositoryPath": "assets/images/content/library-release/items/silver.webp"
+  },
+  {
+    "id": "library-b9f9f6b0cba1d0176b48",
+    "logicalSource": "/assets/library/items/silver-piece.webp",
+    "repositoryPath": "assets/images/content/library-release/items/silver-piece.webp"
+  },
+  {
+    "id": "library-50c807ba0c6c6f0bfc3b",
+    "logicalSource": "/assets/library/items/sling-bullets.webp",
+    "repositoryPath": "assets/images/content/library-release/items/sling-bullets.webp"
+  },
+  {
+    "id": "library-39126996465d1458fe62",
+    "logicalSource": "/assets/library/items/spellbook.webp",
+    "repositoryPath": "assets/images/content/library-release/items/spellbook.webp"
+  },
+  {
+    "id": "library-deb17dc4521a781aff20",
+    "logicalSource": "/assets/library/items/spike-iron.webp",
+    "repositoryPath": "assets/images/content/library-release/items/spike-iron.webp"
+  },
+  {
+    "id": "library-027ebd40c60fb24dbac7",
+    "logicalSource": "/assets/library/items/sprig-of-mistletoe.webp",
+    "repositoryPath": "assets/images/content/library-release/items/sprig-of-mistletoe.webp"
+  },
+  {
+    "id": "library-ab6fc372cae28bad195a",
+    "logicalSource": "/assets/library/items/torpor.webp",
+    "repositoryPath": "assets/images/content/library-release/items/torpor.webp"
+  },
+  {
+    "id": "library-168f2bba0a994cddfce9",
+    "logicalSource": "/assets/library/items/wooden-staff.webp",
+    "repositoryPath": "assets/images/content/library-release/items/wooden-staff.webp"
+  },
+  {
+    "id": "library-30b5518fe3b44c039d14",
+    "logicalSource": "/assets/library/items/yew-wand.webp",
+    "repositoryPath": "assets/images/content/library-release/items/yew-wand.webp"
+  },
+  {
+    "id": "library-05e2568b76ce980ef20d",
+    "logicalSource": "/assets/library/items/truth-serum.webp",
+    "repositoryPath": "assets/images/content/library-release/items/truth-serum.webp"
+  },
+  {
+    "id": "library-ac5317146ebd277f8c08",
+    "logicalSource": "/assets/library/items/wheat.webp",
+    "repositoryPath": "assets/images/content/library-release/items/wheat.webp"
+  },
+  {
+    "id": "library-63fcc3a6870450709220",
+    "logicalSource": "/assets/library/items/wyvern-poison.webp",
+    "repositoryPath": "assets/images/content/library-release/items/wyvern-poison.webp"
+  },
+  {
+    "id": "library-11af7f19f85082a4aa0d",
+    "logicalSource": "/assets/library/items/ammunition.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ammunition.webp"
+  },
+  {
+    "id": "library-d604828e6772bdd1fcb0",
+    "logicalSource": "/assets/library/items/arcane-focus.webp",
+    "repositoryPath": "assets/images/content/library-release/items/arcane-focus.webp"
+  },
+  {
+    "id": "library-dbcb17c117a70f1e65e4",
+    "logicalSource": "/assets/library/items/druidic-focus.webp",
+    "repositoryPath": "assets/images/content/library-release/items/druidic-focus.webp"
+  },
+  {
+    "id": "library-d0775db2ef5b320087cb",
+    "logicalSource": "/assets/library/items/essence-of-ether.webp",
+    "repositoryPath": "assets/images/content/library-release/items/essence-of-ether.webp"
+  },
+  {
+    "id": "library-5b47ee585754aa1fc9a6",
+    "logicalSource": "/assets/library/items/holy-symbol.webp",
+    "repositoryPath": "assets/images/content/library-release/items/holy-symbol.webp"
+  },
+  {
+    "id": "library-aaff819881cd3ae72ac0",
+    "logicalSource": "/assets/library/items/spiders-sting.webp",
+    "repositoryPath": "assets/images/content/library-release/items/spiders-sting.webp"
+  },
+  {
+    "id": "library-df9a69ddd5c7a891c5e8",
+    "logicalSource": "/assets/library/items/ashen-band-of-endless-destruction.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ashen-band-of-endless-destruction.webp"
+  },
+  {
+    "id": "library-7869a19191135f98bba1",
+    "logicalSource": "/assets/library/items/ashen-band-of-endless-might.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ashen-band-of-endless-might.webp"
+  },
+  {
+    "id": "library-d4e2f951cc2f3244b6a4",
+    "logicalSource": "/assets/library/items/ashen-band-of-endless-vengeance.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ashen-band-of-endless-vengeance.webp"
+  },
+  {
+    "id": "library-dfbe36e3c655f120b0bd",
+    "logicalSource": "/assets/library/items/ashen-band-of-endless-wisdom.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ashen-band-of-endless-wisdom.webp"
+  },
+  {
+    "id": "library-36558dd98f226832974d",
+    "logicalSource": "/assets/library/items/ashen-band-of-greater-courage.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ashen-band-of-greater-courage.webp"
+  },
+  {
+    "id": "library-62fc8289b2edcbcb99a8",
+    "logicalSource": "/assets/library/creatures/enderman.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/enderman.webp"
+  },
+  {
+    "id": "library-fd7642027aa345339759",
+    "logicalSource": "/assets/library/creatures/feonor.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/feonor.webp"
+  },
+  {
+    "id": "library-e4cf8978f29043877b45",
+    "logicalSource": "/assets/library/creatures/feral-ashenwight.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/feral-ashenwight.webp"
+  },
+  {
+    "id": "library-d1b91e2688f03413f5ac",
+    "logicalSource": "/assets/library/creatures/fernitha.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fernitha.webp"
+  },
+  {
+    "id": "library-7ecb9f7653e9c9dbaa3a",
+    "logicalSource": "/assets/library/creatures/ferol-sal.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ferol-sal.webp"
+  },
+  {
+    "id": "library-1e33b828f3459bd1774f",
+    "logicalSource": "/assets/library/creatures/festergut.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/festergut.webp"
+  },
+  {
+    "id": "library-bf5128771bd914cfa16e",
+    "logicalSource": "/assets/library/creatures/fewmaster-gholcag.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fewmaster-gholcag.webp"
+  },
+  {
+    "id": "library-af1ee6f78e7b0d735509",
+    "logicalSource": "/assets/library/creatures/fey-spirit.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fey-spirit.webp"
+  },
+  {
+    "id": "library-4d63d82de1f77dcf4f6b",
+    "logicalSource": "/assets/library/creatures/fhenimore.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fhenimore.webp"
+  },
+  {
+    "id": "library-df134938c27fea5895de",
+    "logicalSource": "/assets/library/creatures/fidelio.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fidelio.webp"
+  },
+  {
+    "id": "library-4b0f25ca14a21c0612d2",
+    "logicalSource": "/assets/library/creatures/fiendish-auger.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fiendish-auger.webp"
+  },
+  {
+    "id": "library-3f8e58190dea0dc3c774",
+    "logicalSource": "/assets/library/creatures/fiendish-flesh-golem.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fiendish-flesh-golem.webp"
+  },
+  {
+    "id": "library-b2726475f53f1ecb7882",
+    "logicalSource": "/assets/library/creatures/fiendish-formian.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fiendish-formian.webp"
+  },
+  {
+    "id": "library-8bbd6f9cef5996eb1343",
+    "logicalSource": "/assets/library/creatures/fire-guardian.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fire-guardian.webp"
+  },
+  {
+    "id": "library-2b1ae31511154e9b127d",
+    "logicalSource": "/assets/library/creatures/froghemoth-elder.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/froghemoth-elder.webp"
+  },
+  {
+    "id": "library-98f58cddb68061895144",
+    "logicalSource": "/assets/library/creatures/dream-wraith.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dream-wraith.webp"
+  },
+  {
+    "id": "library-b898fb87691973bae218",
+    "logicalSource": "/assets/library/creatures/eye-of-the-gods.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/eye-of-the-gods.webp"
+  },
+  {
+    "id": "library-4140991327659cd3ab01",
+    "logicalSource": "/assets/library/creatures/fang-of-the-great-wolf.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fang-of-the-great-wolf.webp"
+  },
+  {
+    "id": "library-5dc4b5e211b7ad05a8a1",
+    "logicalSource": "/assets/library/creatures/fear-liath.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fear-liath.webp"
+  },
+  {
+    "id": "library-8f4a1d43e53f2f7131e7",
+    "logicalSource": "/assets/library/creatures/fierstjerren.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fierstjerren.webp"
+  },
+  {
+    "id": "library-1cb3ba9a20389d1b2ba2",
+    "logicalSource": "/assets/library/creatures/flame-eater-swarm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/flame-eater-swarm.webp"
+  },
+  {
+    "id": "library-b6d6ab52b3088b99240a",
+    "logicalSource": "/assets/library/creatures/fleshpod-hornet.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fleshpod-hornet.webp"
+  },
+  {
+    "id": "library-d38c1b5ef02a25dc9b8a",
+    "logicalSource": "/assets/library/creatures/fulminar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fulminar.webp"
+  },
+  {
+    "id": "library-24e7119aade3b007d37b",
+    "logicalSource": "/assets/library/creatures/ashwalker.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ashwalker.webp"
+  },
+  {
+    "id": "library-f49872d7062c695c5e55",
+    "logicalSource": "/assets/library/creatures/cobbleswarm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cobbleswarm.webp"
+  },
+  {
+    "id": "library-9051099c9d8599069035",
+    "logicalSource": "/assets/library/creatures/amber-ooze.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/amber-ooze.webp"
+  },
+  {
+    "id": "library-3b06df3436f61eb6a654",
+    "logicalSource": "/assets/library/creatures/august-rooster.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/august-rooster.webp"
+  },
+  {
+    "id": "library-159d38e99b488544e3ec",
+    "logicalSource": "/assets/library/creatures/bone-colossus.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/bone-colossus.webp"
+  },
+  {
+    "id": "library-709b14ebb15eb605d84a",
+    "logicalSource": "/assets/library/creatures/carrier-mosquito.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/carrier-mosquito.webp"
+  },
+  {
+    "id": "library-df9563d90012b14288ba",
+    "logicalSource": "/assets/library/creatures/chamrosh.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/chamrosh.webp"
+  },
+  {
+    "id": "library-051b5297f37efb6fa7fb",
+    "logicalSource": "/assets/library/creatures/chill-haunt.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/chill-haunt.webp"
+  },
+  {
+    "id": "library-446594fc47cf22a8bdf9",
+    "logicalSource": "/assets/library/creatures/clockwork-leech.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/clockwork-leech.webp"
+  },
+  {
+    "id": "library-0a107d98c4e597f3a548",
+    "logicalSource": "/assets/library/creatures/corpse-worm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/corpse-worm.webp"
+  },
+  {
+    "id": "library-7b00ec5d1805ec0aeeb7",
+    "logicalSource": "/assets/library/creatures/darakhul-spy.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/darakhul-spy.webp"
+  },
+  {
+    "id": "library-1e17d6415bc9145a4c52",
+    "logicalSource": "/assets/library/creatures/de-ogen.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/de-ogen.webp"
+  },
+  {
+    "id": "library-45903ee1ba068c60ebf1",
+    "logicalSource": "/assets/library/creatures/derro-shadowseeker.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/derro-shadowseeker.webp"
+  },
+  {
+    "id": "library-14cd4220e99febc0b9ed",
+    "logicalSource": "/assets/library/creatures/dread-walker-excavator.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dread-walker-excavator.webp"
+  },
+  {
+    "id": "library-a0d21a20830c17cbb7a4",
+    "logicalSource": "/assets/library/creatures/fabricator.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fabricator.webp"
+  },
+  {
+    "id": "library-fca6fb1589268f23f62a",
+    "logicalSource": "/assets/library/creatures/fleshspurned.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fleshspurned.webp"
+  },
+  {
+    "id": "library-ece6caa7703a0884c2bb",
+    "logicalSource": "/assets/library/creatures/fragrant-one.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fragrant-one.webp"
+  },
+  {
+    "id": "library-8e2195a31f83025819bc",
+    "logicalSource": "/assets/library/creatures/alazai.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/alazai.webp"
+  },
+  {
+    "id": "library-b77373fcc47a8f08f444",
+    "logicalSource": "/assets/library/creatures/beetle-clacker-swarm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/beetle-clacker-swarm.webp"
+  },
+  {
+    "id": "library-47a13038e87bab2e0d5d",
+    "logicalSource": "/assets/library/creatures/belu.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/belu.webp"
+  },
+  {
+    "id": "library-733215ffc90139f14312",
+    "logicalSource": "/assets/library/creatures/blood-barnacle.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/blood-barnacle.webp"
+  },
+  {
+    "id": "library-409134c60008b0a1002b",
+    "logicalSource": "/assets/library/creatures/climbing-vine.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/climbing-vine.webp"
+  },
+  {
+    "id": "library-71c8fe0a4f520d17b9e6",
+    "logicalSource": "/assets/library/creatures/conniption-bug.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/conniption-bug.webp"
+  },
+  {
+    "id": "library-5581d2f6c678c6cb63bb",
+    "logicalSource": "/assets/library/creatures/crab-razorback.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/crab-razorback.webp"
+  },
+  {
+    "id": "library-468568f208d7d7da8cc7",
+    "logicalSource": "/assets/library/creatures/death-worm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/death-worm.webp"
+  },
+  {
+    "id": "library-1bf88cb74f379d63dafd",
+    "logicalSource": "/assets/library/creatures/devil-moldering.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/devil-moldering.webp"
+  },
+  {
+    "id": "library-ba3f203bc5b0d1686f2b",
+    "logicalSource": "/assets/library/creatures/drake-cactus.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/drake-cactus.webp"
+  },
+  {
+    "id": "library-290ad57222f05c0df58e",
+    "logicalSource": "/assets/library/creatures/drake-shepherd.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/drake-shepherd.webp"
+  },
+  {
+    "id": "library-ebd1a95cc454495ee37a",
+    "logicalSource": "/assets/library/creatures/drudge-pitcher.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/drudge-pitcher.webp"
+  },
+  {
+    "id": "library-46fa61a30e76ab57db55",
+    "logicalSource": "/assets/library/creatures/dust-grazer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dust-grazer.webp"
+  },
+  {
+    "id": "library-326a4339c47e5d1b5a3c",
+    "logicalSource": "/assets/library/creatures/accursed-defiler.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/accursed-defiler.webp"
+  },
+  {
+    "id": "library-9319ea68121ca93d5fee",
+    "logicalSource": "/assets/library/creatures/algorith.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/algorith.webp"
+  },
+  {
+    "id": "library-38ccd3f61a1c85220d09",
+    "logicalSource": "/assets/library/creatures/angler-worm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/angler-worm.webp"
+  },
+  {
+    "id": "library-20e6194066ab972deb71",
+    "logicalSource": "/assets/library/creatures/apau-perape.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/apau-perape.webp"
+  },
+  {
+    "id": "library-7af7b573d74865ca3266",
+    "logicalSource": "/assets/library/creatures/ash-drake.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ash-drake.webp"
+  },
+  {
+    "id": "library-d311e39a394c216ba574",
+    "logicalSource": "/assets/library/creatures/blemmyes.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/blemmyes.webp"
+  },
+  {
+    "id": "library-f0840864d5b980011154",
+    "logicalSource": "/assets/library/creatures/boloti.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/boloti.webp"
+  },
+  {
+    "id": "library-0ae37a2d7dc7b07599ba",
+    "logicalSource": "/assets/library/creatures/cactid.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cactid.webp"
+  },
+  {
+    "id": "library-961f5db35bc2c55b55eb",
+    "logicalSource": "/assets/library/creatures/clockwork-huntsman.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/clockwork-huntsman.webp"
+  },
+  {
+    "id": "library-af0b41e26e587a77d348",
+    "logicalSource": "/assets/library/creatures/corpse-mound.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/corpse-mound.webp"
+  },
+  {
+    "id": "library-84fc3cd4314ed05d91f9",
+    "logicalSource": "/assets/library/creatures/dune-mimic.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dune-mimic.webp"
+  },
+  {
+    "id": "library-c6f78d83c1cde614ef9b",
+    "logicalSource": "/assets/library/creatures/edimmu.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/edimmu.webp"
+  },
+  {
+    "id": "library-26519689430545624d47",
+    "logicalSource": "/assets/library/creatures/elder-shadow-drake.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/elder-shadow-drake.webp"
+  },
+  {
+    "id": "library-6eb99346ca955c9d6deb",
+    "logicalSource": "/assets/library/creatures/erina-defender.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/erina-defender.webp"
+  },
+  {
+    "id": "library-64b990ce534435a561ef",
+    "logicalSource": "/assets/library/creatures/fire-dancer-swarm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fire-dancer-swarm.webp"
+  },
+  {
+    "id": "library-ff06759884a4c03178a5",
+    "logicalSource": "/assets/library/creatures/flab-giant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/flab-giant.webp"
+  },
+  {
+    "id": "library-c9898665a9b8b98f8d97",
+    "logicalSource": "/assets/library/creatures/frostveil.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/frostveil.webp"
+  },
+  {
+    "id": "library-80eb4ad387b693db502a",
+    "logicalSource": "/assets/library/creatures/acid-ant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/acid-ant.webp"
+  },
+  {
+    "id": "library-74c71afe3b569eb8d9ba",
+    "logicalSource": "/assets/library/creatures/alkonost.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/alkonost.webp"
+  },
+  {
+    "id": "library-4fea4618bd0ca9efde1c",
+    "logicalSource": "/assets/library/creatures/cacus-giant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cacus-giant.webp"
+  },
+  {
+    "id": "library-58fc94e96499ef961e67",
+    "logicalSource": "/assets/library/creatures/centaur-chieftain.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/centaur-chieftain.webp"
+  },
+  {
+    "id": "library-016fb08522477241ae4b",
+    "logicalSource": "/assets/library/creatures/elite-kobold.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/elite-kobold.webp"
+  },
+  {
+    "id": "library-04e7349643d0dc2ed549",
+    "logicalSource": "/assets/library/creatures/flame-scourged-scion.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/flame-scourged-scion.webp"
+  },
+  {
+    "id": "library-f55966ba8580ab6d97fd",
+    "logicalSource": "/assets/library/creatures/flying-polyp.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/flying-polyp.webp"
+  },
+  {
+    "id": "library-a6608b9125a29d7d9c57",
+    "logicalSource": "/assets/library/creatures/forest-drake.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/forest-drake.webp"
+  },
+  {
+    "id": "library-35e9a8dfa5d88b5db00c",
+    "logicalSource": "/assets/library/creatures/fragrite.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fragrite.webp"
+  },
+  {
+    "id": "library-66f7de914073dd2f849c",
+    "logicalSource": "/assets/library/creatures/adult-imperial-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/adult-imperial-dragon.webp"
+  },
+  {
+    "id": "library-aee288a1ab237cc1191b",
+    "logicalSource": "/assets/library/creatures/ancient-imperial-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-imperial-dragon.webp"
+  },
+  {
+    "id": "library-ff2f22dfc62e5329fbfc",
+    "logicalSource": "/assets/library/creatures/avalanche-screamer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/avalanche-screamer.webp"
+  },
+  {
+    "id": "library-2208e1762af923c46547",
+    "logicalSource": "/assets/library/creatures/boomer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/boomer.webp"
+  },
+  {
+    "id": "library-dd17a61f7b38f153a39a",
+    "logicalSource": "/assets/library/creatures/boreas-chosen.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/boreas-chosen.webp"
+  },
+  {
+    "id": "library-18765d24b06106415950",
+    "logicalSource": "/assets/library/creatures/carnivorous-ship.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/carnivorous-ship.webp"
+  },
+  {
+    "id": "library-b46232aa51b185d2db0a",
+    "logicalSource": "/assets/library/creatures/dancing-foliage.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dancing-foliage.webp"
+  },
+  {
+    "id": "library-c98b0b04089f373d14e8",
+    "logicalSource": "/assets/library/creatures/death-vulture.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/death-vulture.webp"
+  },
+  {
+    "id": "library-cc8f1b5d2f6b210a5f7a",
+    "logicalSource": "/assets/library/creatures/falsifier-fog.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/falsifier-fog.webp"
+  },
+  {
+    "id": "library-5c9a7c6453c9ae770e17",
+    "logicalSource": "/assets/library/creatures/fleshdreg.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fleshdreg.webp"
+  },
+  {
+    "id": "library-ee3eb297dbdca3f3dff0",
+    "logicalSource": "/assets/library/creatures/eala.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/eala.webp"
+  },
+  {
+    "id": "library-7652355e3bbef4542c78",
+    "logicalSource": "/assets/library/creatures/adult-light-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/adult-light-dragon.webp"
+  },
+  {
+    "id": "library-7de15e4d877e96434fce",
+    "logicalSource": "/assets/library/creatures/ancient-light-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-light-dragon.webp"
+  },
+  {
+    "id": "library-d19bc278535924145c03",
+    "logicalSource": "/assets/library/creatures/ancient-wasteland-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-wasteland-dragon.webp"
+  },
+  {
+    "id": "library-5c2ffeec1c6e56a3865e",
+    "logicalSource": "/assets/library/creatures/bloated-ghoul.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/bloated-ghoul.webp"
+  },
+  {
+    "id": "library-60bd19b5bd6282a2bfc1",
+    "logicalSource": "/assets/library/creatures/cave-dragon-wyrmling.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cave-dragon-wyrmling.webp"
+  },
+  {
+    "id": "library-0e06bf5052424ab63f84",
+    "logicalSource": "/assets/library/creatures/alabaster-tree.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/alabaster-tree.webp"
+  },
+  {
+    "id": "library-49aa422f2dd12c6e5c66",
+    "logicalSource": "/assets/library/creatures/chaos-spawn-goblin.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/chaos-spawn-goblin.webp"
+  },
+  {
+    "id": "library-facc434635f758e7ded3",
+    "logicalSource": "/assets/library/creatures/darakhul-captain.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/darakhul-captain.webp"
+  },
+  {
+    "id": "library-244223483aa493afbfa2",
+    "logicalSource": "/assets/library/creatures/bukavac.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/bukavac.webp"
+  },
+  {
+    "id": "library-65fc72e07f3c5c969139",
+    "logicalSource": "/assets/library/creatures/ahuizotl.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ahuizotl.webp"
+  },
+  {
+    "id": "library-97f61c61d2f46bfd6a2e",
+    "logicalSource": "/assets/library/creatures/alnaar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/alnaar.webp"
+  },
+  {
+    "id": "library-47e501f32d25435ceb5d",
+    "logicalSource": "/assets/library/creatures/ancient-mandriano.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-mandriano.webp"
+  },
+  {
+    "id": "library-5ebabe3dea76dbbb1ef9",
+    "logicalSource": "/assets/library/creatures/ankou-soul-herald.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ankou-soul-herald.webp"
+  },
+  {
+    "id": "library-5560016261d29ed8bb9a",
+    "logicalSource": "/assets/library/creatures/bilwis.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/bilwis.webp"
+  },
+  {
+    "id": "library-a181d87468e56707237d",
+    "logicalSource": "/assets/library/creatures/blood-giant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/blood-giant.webp"
+  },
+  {
+    "id": "library-5208c031b09d61ecf073",
+    "logicalSource": "/assets/library/creatures/blood-ooze.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/blood-ooze.webp"
+  },
+  {
+    "id": "library-c76eaaa61d193c1a1158",
+    "logicalSource": "/assets/library/creatures/dark-eye.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dark-eye.webp"
+  },
+  {
+    "id": "library-97bf00bb46812037ad96",
+    "logicalSource": "/assets/library/creatures/dark-voice.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dark-voice.webp"
+  },
+  {
+    "id": "library-c3a2373f98471695ee0a",
+    "logicalSource": "/assets/library/creatures/deathsworn-elf.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/deathsworn-elf.webp"
+  },
+  {
+    "id": "library-4bab7b215b6dba92c859",
+    "logicalSource": "/assets/library/creatures/desert-troll.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/desert-troll.webp"
+  },
+  {
+    "id": "library-b583bcf8b1bfd8869f85",
+    "logicalSource": "/assets/library/creatures/devil-shark.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/devil-shark.webp"
+  },
+  {
+    "id": "library-834197e92917f5343905",
+    "logicalSource": "/assets/library/creatures/droth.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/droth.webp"
+  },
+  {
+    "id": "library-74ab9a06b67b4c9ae428",
+    "logicalSource": "/assets/library/creatures/foxfire-ooze.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/foxfire-ooze.webp"
+  },
+  {
+    "id": "library-c86584bf7d0cf2979136",
+    "logicalSource": "/assets/library/creatures/fulad-zereh.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fulad-zereh.webp"
+  },
+  {
+    "id": "library-81a606ff92c9cd1eb0a7",
+    "logicalSource": "/assets/library/creatures/fetal-savant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fetal-savant.webp"
+  },
+  {
+    "id": "library-a1edc8c7079c1c154701",
+    "logicalSource": "/assets/library/creatures/ancient-boreal-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-boreal-dragon.webp"
+  },
+  {
+    "id": "library-47820e352531c218a459",
+    "logicalSource": "/assets/library/creatures/apaxrusl.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/apaxrusl.webp"
+  },
+  {
+    "id": "library-ada9b9fc745cacb918c7",
+    "logicalSource": "/assets/library/creatures/ashen-custodian.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ashen-custodian.webp"
+  },
+  {
+    "id": "library-ed466d3e997d7ef20219",
+    "logicalSource": "/assets/library/creatures/bloodsapper.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/bloodsapper.webp"
+  },
+  {
+    "id": "library-1fba321f31983aeb3f20",
+    "logicalSource": "/assets/library/creatures/bonespitter.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/bonespitter.webp"
+  },
+  {
+    "id": "library-8ae9228bba845b6925c3",
+    "logicalSource": "/assets/library/creatures/boreal-dragon-wyrmling.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/boreal-dragon-wyrmling.webp"
+  },
+  {
+    "id": "library-79eea957f0e269021e8f",
+    "logicalSource": "/assets/library/creatures/cackling-skeleton.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cackling-skeleton.webp"
+  },
+  {
+    "id": "library-8dcca0044588c39a3b7f",
+    "logicalSource": "/assets/library/creatures/cherufe.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cherufe.webp"
+  },
+  {
+    "id": "library-c1dedb85d4c13706ee43",
+    "logicalSource": "/assets/library/creatures/crinaea.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/crinaea.webp"
+  },
+  {
+    "id": "library-47ba4c31f7e37704d885",
+    "logicalSource": "/assets/library/creatures/cryoceros.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/cryoceros.webp"
+  },
+  {
+    "id": "library-e73b391a0abfd89bdae8",
+    "logicalSource": "/assets/library/creatures/crystalline-monolith.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/crystalline-monolith.webp"
+  },
+  {
+    "id": "library-9965817d4858ab125fad",
+    "logicalSource": "/assets/library/creatures/dimensional-shambler.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/dimensional-shambler.webp"
+  },
+  {
+    "id": "library-65096df292c878273d0c",
+    "logicalSource": "/assets/library/creatures/egret-harpy.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/egret-harpy.webp"
+  },
+  {
+    "id": "library-9ebe53c1086e2d47b185",
+    "logicalSource": "/assets/library/creatures/eldritch-ooze.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/eldritch-ooze.webp"
+  },
+  {
+    "id": "library-12c36fec21feb50ad89c",
+    "logicalSource": "/assets/library/creatures/emperors-hyena.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/emperors-hyena.webp"
+  },
+  {
+    "id": "library-7e66a5e3952a38a918e7",
+    "logicalSource": "/assets/library/creatures/fire-infused-water-elemental.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/fire-infused-water-elemental.webp"
+  },
+  {
+    "id": "library-6d71c0f0273d31b5e0c6",
+    "logicalSource": "/assets/library/creatures/forest-emperor.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/forest-emperor.webp"
+  },
+  {
+    "id": "library-8ef39a76b1456ee3f68a",
+    "logicalSource": "/assets/library/creatures/adult-sea-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/adult-sea-dragon.webp"
+  },
+  {
+    "id": "library-57dadbf00a37e04034b6",
+    "logicalSource": "/assets/library/creatures/adult-void-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/adult-void-dragon.webp"
+  },
+  {
+    "id": "library-e8a6f3662367dcef3065",
+    "logicalSource": "/assets/library/creatures/al-aeshma-genie.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/al-aeshma-genie.webp"
+  },
+  {
+    "id": "library-9801497be0872bd57f46",
+    "logicalSource": "/assets/library/creatures/ala.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ala.webp"
+  },
+  {
+    "id": "library-cf830de5dd53698f85c6",
+    "logicalSource": "/assets/library/creatures/ancient-sea-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-sea-dragon.webp"
+  },
+  {
+    "id": "library-c495034a5123baea0c2a",
+    "logicalSource": "/assets/library/creatures/ancient-void-dragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ancient-void-dragon.webp"
+  },
+  {
+    "id": "library-24580e7ed932a09503c5",
+    "logicalSource": "/assets/library/creatures/asanbosam.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/asanbosam.webp"
+  },
+  {
+    "id": "library-d1154e323d6940358424",
+    "logicalSource": "/assets/library/creatures/crimson-drake.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/crimson-drake.webp"
+  },
+  {
+    "id": "library-379e0e74ab9e7975483a",
+    "logicalSource": "/assets/library/creatures/deathcap-myconid.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/deathcap-myconid.webp"
+  },
+  {
+    "id": "library-338b52b6fb038273d719",
+    "logicalSource": "/assets/library/creatures/deep-drake.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/deep-drake.webp"
+  },
+  {
+    "id": "library-381f6cb68de072bb8cd3",
+    "logicalSource": "/assets/library/creatures/degenerate-titan.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/degenerate-titan.webp"
+  },
+  {
+    "id": "library-4253cc1f042804f278c7",
+    "logicalSource": "/assets/library/creatures/drakon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/drakon.webp"
+  },
+  {
+    "id": "library-0ad86c95f63f8099f02d",
+    "logicalSource": "/assets/library/creatures/firegeist.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/firegeist.webp"
+  },
+  {
+    "id": "library-5bcd79a1e6c41910bf15",
+    "logicalSource": "/assets/library/creatures/flutterflesh.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/flutterflesh.webp"
+  },
+  {
+    "id": "library-7d5d3c181557952e0c65",
+    "logicalSource": "/assets/library/creatures/gadabout.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gadabout.webp"
+  },
+  {
+    "id": "library-546bedcbf40f5707cfe0",
+    "logicalSource": "/assets/library/creatures/gadof-blinsky.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gadof-blinsky.webp"
+  },
+  {
+    "id": "library-895ff43e258ab8258698",
+    "logicalSource": "/assets/library/creatures/galazeth-prismari.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galazeth-prismari.webp"
+  },
+  {
+    "id": "library-0540780f19e8d80b14e5",
+    "logicalSource": "/assets/library/creatures/galeokaerda.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galeokaerda.webp"
+  },
+  {
+    "id": "library-5da45074d10c36067a85",
+    "logicalSource": "/assets/library/creatures/gallows-speaker.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gallows-speaker.webp"
+  },
+  {
+    "id": "library-5ec15e12531dd4b20258",
+    "logicalSource": "/assets/library/creatures/gallus-monk.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gallus-monk.webp"
+  },
+  {
+    "id": "library-3d54efd6455e2d621127",
+    "logicalSource": "/assets/library/creatures/gallus-necromancer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gallus-necromancer.webp"
+  },
+  {
+    "id": "library-52a940840266fdd31f6d",
+    "logicalSource": "/assets/library/creatures/galsariad-ardyth-tier-1.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galsariad-ardyth-tier-1.webp"
+  },
+  {
+    "id": "library-d3588d9f78a7fdee49db",
+    "logicalSource": "/assets/library/creatures/galsariad-ardyth-tier-2.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galsariad-ardyth-tier-2.webp"
+  },
+  {
+    "id": "library-a6d67288fd4850be8e23",
+    "logicalSource": "/assets/library/creatures/galsariad-ardyth-tier-3.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galsariad-ardyth-tier-3.webp"
+  },
+  {
+    "id": "library-3ed18e4ba8fd543fc866",
+    "logicalSource": "/assets/library/creatures/galvan.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galvan.webp"
+  },
+  {
+    "id": "library-366f922f6fcbcee3e58f",
+    "logicalSource": "/assets/library/creatures/galvan-magen.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/galvan-magen.webp"
+  },
+  {
+    "id": "library-c704b33674b07e5397a1",
+    "logicalSource": "/assets/library/creatures/gammon-xungoon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gammon-xungoon.webp"
+  },
+  {
+    "id": "library-bf789695144b267f1fd3",
+    "logicalSource": "/assets/library/creatures/gar-shatterkeel.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gar-shatterkeel.webp"
+  },
+  {
+    "id": "library-ca5a7d13616bb2e450d1",
+    "logicalSource": "/assets/library/creatures/gargantuan-rug-of-smothering.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gargantuan-rug-of-smothering.webp"
+  },
+  {
+    "id": "library-4a0fb51ee3945c8672bc",
+    "logicalSource": "/assets/library/creatures/garmyr-berserker.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garmyr-berserker.webp"
+  },
+  {
+    "id": "library-41a1a53939ed0bd346eb",
+    "logicalSource": "/assets/library/creatures/garmyr-bloodhound.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garmyr-bloodhound.webp"
+  },
+  {
+    "id": "library-b32cfabebbed62c8da6d",
+    "logicalSource": "/assets/library/creatures/garmyr-thaumaturge.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garmyr-thaumaturge.webp"
+  },
+  {
+    "id": "library-785e0b41ea910161a0ef",
+    "logicalSource": "/assets/library/creatures/garmyr-war-dog.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garmyr-war-dog.webp"
+  },
+  {
+    "id": "library-b4a1aa5059a05e34591e",
+    "logicalSource": "/assets/library/creatures/garmyr-warrior.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garmyr-warrior.webp"
+  },
+  {
+    "id": "library-1aac0ea0351b66330d01",
+    "logicalSource": "/assets/library/creatures/garra.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garra.webp"
+  },
+  {
+    "id": "library-cc0bdb22ecc2f316125f",
+    "logicalSource": "/assets/library/creatures/garret-levistusson.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/garret-levistusson.webp"
+  },
+  {
+    "id": "library-79b5a0c7e7d018554803",
+    "logicalSource": "/assets/library/creatures/gash.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gash.webp"
+  },
+  {
+    "id": "library-7c7279bcf370ff30f9da",
+    "logicalSource": "/assets/library/creatures/gearbox.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gearbox.webp"
+  },
+  {
+    "id": "library-ab324d617eccc4966732",
+    "logicalSource": "/assets/library/creatures/gearkeeper-construct.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gearkeeper-construct.webp"
+  },
+  {
+    "id": "library-9bfcd1d8452d989a9ff5",
+    "logicalSource": "/assets/library/creatures/geist.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/geist.webp"
+  },
+  {
+    "id": "library-8d3872b395e2070351e6",
+    "logicalSource": "/assets/library/creatures/gennifer-weathermay-foxgrove.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gennifer-weathermay-foxgrove.webp"
+  },
+  {
+    "id": "library-322dab61df2f3e3db8dc",
+    "logicalSource": "/assets/library/creatures/geonid.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/geonid.webp"
+  },
+  {
+    "id": "library-bd54837b493de91e7b3a",
+    "logicalSource": "/assets/library/creatures/gerta-von-aubrecker.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gerta-von-aubrecker.webp"
+  },
+  {
+    "id": "library-409de33e830fb4a90a20",
+    "logicalSource": "/assets/library/creatures/gertrube.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gertrube.webp"
+  },
+  {
+    "id": "library-1fcb7364c082952c0ac4",
+    "logicalSource": "/assets/library/creatures/gertruda.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gertruda.webp"
+  },
+  {
+    "id": "library-80a83847ba358293a363",
+    "logicalSource": "/assets/library/creatures/ghallanda-troubleshooter.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ghallanda-troubleshooter.webp"
+  },
+  {
+    "id": "library-1a821f5524977248093a",
+    "logicalSource": "/assets/library/creatures/ghazrim-duloc.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ghazrim-duloc.webp"
+  },
+  {
+    "id": "library-26c86c2dd6cadbbdde16",
+    "logicalSource": "/assets/library/creatures/ghelryn-foehammer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ghelryn-foehammer.webp"
+  },
+  {
+    "id": "library-d59e191fb76aa34f792b",
+    "logicalSource": "/assets/library/creatures/ghoul-lord.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ghoul-lord.webp"
+  },
+  {
+    "id": "library-93433721196cb2cd3159",
+    "logicalSource": "/assets/library/creatures/ghoul-priest.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ghoul-priest.webp"
+  },
+  {
+    "id": "library-ae5f72e632ddb4cef725",
+    "logicalSource": "/assets/library/creatures/ghriest.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/ghriest.webp"
+  },
+  {
+    "id": "library-6fc66f95deb21f9e1b0d",
+    "logicalSource": "/assets/library/creatures/giant-corrupted-rat.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-corrupted-rat.webp"
+  },
+  {
+    "id": "library-292d6aeeb7efe839cee7",
+    "logicalSource": "/assets/library/creatures/giant-gelatinous-cube.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-gelatinous-cube.webp"
+  },
+  {
+    "id": "library-fff46085120d4678bde3",
+    "logicalSource": "/assets/library/creatures/giant-ice-toad.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-ice-toad.webp"
+  },
+  {
+    "id": "library-2b9f1479f0b33f90a9a0",
+    "logicalSource": "/assets/library/creatures/giant-ratling.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-ratling.webp"
+  },
+  {
+    "id": "library-949772cbc86292db42d5",
+    "logicalSource": "/assets/library/creatures/giant-river-serpent.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-river-serpent.webp"
+  },
+  {
+    "id": "library-2a890387fdddc7d0ea15",
+    "logicalSource": "/assets/library/creatures/giant-shark-skeleton.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-shark-skeleton.webp"
+  },
+  {
+    "id": "library-50b844a8385e141a962e",
+    "logicalSource": "/assets/library/creatures/giant-skeleton.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-skeleton.webp"
+  },
+  {
+    "id": "library-6439dbe78cb25dd59f74",
+    "logicalSource": "/assets/library/creatures/giant-slug.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-slug.webp"
+  },
+  {
+    "id": "library-2ea4cf1c4fd49930f81c",
+    "logicalSource": "/assets/library/creatures/giant-whirlwyrm.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-whirlwyrm.webp"
+  },
+  {
+    "id": "library-6f2ef43d950646a3bfaf",
+    "logicalSource": "/assets/library/creatures/giant-zombie-constrictor-snake.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/giant-zombie-constrictor-snake.webp"
+  },
+  {
+    "id": "library-e16a87239f26bc4ddf93",
+    "logicalSource": "/assets/library/creatures/gibberling.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gibberling.webp"
+  },
+  {
+    "id": "library-62af47b656d4a75587fe",
+    "logicalSource": "/assets/library/creatures/gildha-duhn.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gildha-duhn.webp"
+  },
+  {
+    "id": "library-91ad7f4af6629ed9d360",
+    "logicalSource": "/assets/library/creatures/gingerbrute.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gingerbrute.webp"
+  },
+  {
+    "id": "library-75c26766617e66effd43",
+    "logicalSource": "/assets/library/creatures/gingwatzim.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gingwatzim.webp"
+  },
+  {
+    "id": "library-a1932f8bfc083b5981aa",
+    "logicalSource": "/assets/library/creatures/gisela.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gisela.webp"
+  },
+  {
+    "id": "library-e9d124bada42ddbc2297",
+    "logicalSource": "/assets/library/creatures/glabbagool.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/glabbagool.webp"
+  },
+  {
+    "id": "library-d2cacee6a266e61db3f7",
+    "logicalSource": "/assets/library/creatures/glaive.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/glaive.webp"
+  },
+  {
+    "id": "library-d54320bb839ecd0dd36b",
+    "logicalSource": "/assets/library/creatures/glasya.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/glasya.webp"
+  },
+  {
+    "id": "library-09f9e72c2cc7d62747d1",
+    "logicalSource": "/assets/library/creatures/gloine-nathair-nathair.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gloine-nathair-nathair.webp"
+  },
+  {
+    "id": "library-e24d4149b46df84e3362",
+    "logicalSource": "/assets/library/creatures/glyphic-shroomlight.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/glyphic-shroomlight.webp"
+  },
+  {
+    "id": "library-66e90f679cb4710f1756",
+    "logicalSource": "/assets/library/creatures/glyster.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/glyster.webp"
+  },
+  {
+    "id": "library-7cf2dc2a705c8aaea419",
+    "logicalSource": "/assets/library/creatures/gnoll-abyssal-summoner.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gnoll-abyssal-summoner.webp"
+  },
+  {
+    "id": "library-fd87ca0cfee5e2809775",
+    "logicalSource": "/assets/library/creatures/gnoll-bonesplitter.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gnoll-bonesplitter.webp"
+  },
+  {
+    "id": "library-9f1f743e7563e07188c8",
+    "logicalSource": "/assets/library/creatures/gnoll-marauder.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gnoll-marauder.webp"
+  },
+  {
+    "id": "library-8da6a718fcb7cc9b764d",
+    "logicalSource": "/assets/library/creatures/gnoll-vampire.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gnoll-vampire.webp"
+  },
+  {
+    "id": "library-ba98a8ca8bb4af76bc9e",
+    "logicalSource": "/assets/library/creatures/gnome-ceremorph.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gnome-ceremorph.webp"
+  },
+  {
+    "id": "library-2564dc2d9a1652795128",
+    "logicalSource": "/assets/library/creatures/gnome-squidling.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/gnome-squidling.webp"
+  },
+  {
+    "id": "library-cc2cfed05bd4dac54cac",
+    "logicalSource": "/assets/library/creatures/goat-knight-steed.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/goat-knight-steed.webp"
+  },
+  {
+    "id": "library-d2b0537cdc49015480cf",
+    "logicalSource": "/assets/library/creatures/goblin-commoner.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/goblin-commoner.webp"
+  },
+  {
+    "id": "library-b799257ab06286f1946d",
+    "logicalSource": "/assets/library/creatures/goblin-gang-member.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/goblin-gang-member.webp"
+  },
+  {
+    "id": "library-78c37c37c68b3d80fa1e",
+    "logicalSource": "/assets/library/creatures/goblin-psi-brawler.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/goblin-psi-brawler.webp"
+  },
+  {
+    "id": "library-6c6966b03cb20b6fbddd",
+    "logicalSource": "/assets/library/creatures/goblin-psi-commander.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/goblin-psi-commander.webp"
+  },
+  {
+    "id": "library-3b35660b0979b7de37ff",
+    "logicalSource": "/assets/library/creatures/golem.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/golem.webp"
   }
 ]
