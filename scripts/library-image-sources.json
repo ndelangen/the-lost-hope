@@ -64572,5 +64572,480 @@
     "id": "library-b2f70587495966238a71",
     "logicalSource": "/assets/library/creatures/mary-greymalkin.webp",
     "repositoryPath": "assets/images/content/library-release/creatures/mary-greymalkin.webp"
+  },
+  {
+    "id": "library-cb4a290d0d5aaee2fd20",
+    "logicalSource": "/assets/library/npcs/tov-flintarm.webp",
+    "repositoryPath": "assets/images/content/library-release/npcs/tov-flintarm.webp"
+  },
+  {
+    "id": "library-1ae24cf8d0ce63fd7686",
+    "logicalSource": "/assets/library/creatures/marzena-belview.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/marzena-belview.webp"
+  },
+  {
+    "id": "library-e5136476e6db7b663958",
+    "logicalSource": "/assets/library/creatures/maschin-i-bozorg.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/maschin-i-bozorg.webp"
+  },
+  {
+    "id": "library-50ae89ce5b73bf3d3a1b",
+    "logicalSource": "/assets/library/creatures/master-mage.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/master-mage.webp"
+  },
+  {
+    "id": "library-15c45abeca1969306c23",
+    "logicalSource": "/assets/library/creatures/master-of-souls.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/master-of-souls.webp"
+  },
+  {
+    "id": "library-f9558adc6465872f3637",
+    "logicalSource": "/assets/library/creatures/master-refrum.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/master-refrum.webp"
+  },
+  {
+    "id": "library-f932436988c24a78026c",
+    "logicalSource": "/assets/library/creatures/master-sage.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/master-sage.webp"
+  },
+  {
+    "id": "library-00308d1b026568b49711",
+    "logicalSource": "/assets/library/creatures/mattrim-threestrings-mereg.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mattrim-threestrings-mereg.webp"
+  },
+  {
+    "id": "library-2bee74bd5fbf5bd0f60f",
+    "logicalSource": "/assets/library/creatures/maude.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/maude.webp"
+  },
+  {
+    "id": "library-db040a70752f394adb07",
+    "logicalSource": "/assets/library/creatures/maw-of-sekolah.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/maw-of-sekolah.webp"
+  },
+  {
+    "id": "library-6c396034ad19f25e944c",
+    "logicalSource": "/assets/library/creatures/maw-vermin.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/maw-vermin.webp"
+  },
+  {
+    "id": "library-eaffc66f58bd6291f822",
+    "logicalSource": "/assets/library/creatures/mechachimera.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mechachimera.webp"
+  },
+  {
+    "id": "library-3999c673455e8d29adea",
+    "logicalSource": "/assets/library/creatures/medani-inquisitive.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/medani-inquisitive.webp"
+  },
+  {
+    "id": "library-2aaf6a2baa2a85b4f787",
+    "logicalSource": "/assets/library/creatures/meera-raheer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/meera-raheer.webp"
+  },
+  {
+    "id": "library-e9d2e9b437f9f0d8839f",
+    "logicalSource": "/assets/library/creatures/meeseeks.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/meeseeks.webp"
+  },
+  {
+    "id": "library-b84bb911df253c49f21d",
+    "logicalSource": "/assets/library/creatures/melannor-fellbranch.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/melannor-fellbranch.webp"
+  },
+  {
+    "id": "library-34080406707aaffe89c4",
+    "logicalSource": "/assets/library/creatures/meloon-wardragon.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/meloon-wardragon.webp"
+  },
+  {
+    "id": "library-8e0485d75425d7ef16f6",
+    "logicalSource": "/assets/library/creatures/memory-web.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/memory-web.webp"
+  },
+  {
+    "id": "library-b1b2a4f907401cd4fa50",
+    "logicalSource": "/assets/library/creatures/mend-nets.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mend-nets.webp"
+  },
+  {
+    "id": "library-4efd4efb9fbf614dc547",
+    "logicalSource": "/assets/library/creatures/mennek-ariz.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mennek-ariz.webp"
+  },
+  {
+    "id": "library-7bd72291b562d1bd46c9",
+    "logicalSource": "/assets/library/creatures/mephistopheles.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mephistopheles.webp"
+  },
+  {
+    "id": "library-2bc9a897f1909e2a35a7",
+    "logicalSource": "/assets/library/creatures/mercenary-envoy.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mercenary-envoy.webp"
+  },
+  {
+    "id": "library-f76203980fdd7ca9bbe6",
+    "logicalSource": "/assets/library/creatures/merfolk-salvager.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/merfolk-salvager.webp"
+  },
+  {
+    "id": "library-0470491c7204136e3e02",
+    "logicalSource": "/assets/library/creatures/merfolk-scout.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/merfolk-scout.webp"
+  },
+  {
+    "id": "library-a5b5d03c201592e2899c",
+    "logicalSource": "/assets/library/creatures/meri.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/meri.webp"
+  },
+  {
+    "id": "library-ff571a95a5cdc779f771",
+    "logicalSource": "/assets/library/creatures/merrow-doublespeaker.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/merrow-doublespeaker.webp"
+  },
+  {
+    "id": "library-a2169eda7c8d336c0cee",
+    "logicalSource": "/assets/library/creatures/merrow-extortionist.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/merrow-extortionist.webp"
+  },
+  {
+    "id": "library-6055d99112e4200bb693",
+    "logicalSource": "/assets/library/creatures/merrow-haranguer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/merrow-haranguer.webp"
+  },
+  {
+    "id": "library-b4146be4de5b66fc80d7",
+    "logicalSource": "/assets/library/creatures/merrow-shallowpriest.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/merrow-shallowpriest.webp"
+  },
+  {
+    "id": "library-1cfd49df4158e524861d",
+    "logicalSource": "/assets/library/creatures/metal-wasp.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/metal-wasp.webp"
+  },
+  {
+    "id": "library-603604f57a0928252e1e",
+    "logicalSource": "/assets/library/creatures/mev-flintknapper.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mev-flintknapper.webp"
+  },
+  {
+    "id": "library-e2e00d93746d5c7d4cef",
+    "logicalSource": "/assets/library/creatures/mi-go.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mi-go.webp"
+  },
+  {
+    "id": "library-66747fa8e4b7e9187434",
+    "logicalSource": "/assets/library/creatures/miasmorne.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/miasmorne.webp"
+  },
+  {
+    "id": "library-4d9b173829857cd23b42",
+    "logicalSource": "/assets/library/creatures/mighty-servant-of-leuk-o.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mighty-servant-of-leuk-o.webp"
+  },
+  {
+    "id": "library-942254cecc0d6dcec87c",
+    "logicalSource": "/assets/library/creatures/miirym.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/miirym.webp"
+  },
+  {
+    "id": "library-a5fe77e2a8b7a236990b",
+    "logicalSource": "/assets/library/creatures/milivoj.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/milivoj.webp"
+  },
+  {
+    "id": "library-976db640e9279fdd4806",
+    "logicalSource": "/assets/library/creatures/mimic-chair.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mimic-chair.webp"
+  },
+  {
+    "id": "library-a8ccf63bd2a1c23ec4e1",
+    "logicalSource": "/assets/library/creatures/minazorond.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minazorond.webp"
+  },
+  {
+    "id": "library-90c0c0d68508c817e1d5",
+    "logicalSource": "/assets/library/creatures/mind-flayer-clairvoyant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mind-flayer-clairvoyant.webp"
+  },
+  {
+    "id": "library-33dc16dd1c2c46954a60",
+    "logicalSource": "/assets/library/creatures/mind-flayer-nothic.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mind-flayer-nothic.webp"
+  },
+  {
+    "id": "library-b0d56f6e64ed6aaa8e39",
+    "logicalSource": "/assets/library/creatures/mind-flayer-prophet.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mind-flayer-prophet.webp"
+  },
+  {
+    "id": "library-9dec82f22143fbca2e75",
+    "logicalSource": "/assets/library/creatures/minotaur-archaeologist.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minotaur-archaeologist.webp"
+  },
+  {
+    "id": "library-ac962c6749c11eb4895a",
+    "logicalSource": "/assets/library/creatures/minotaur-infiltrator.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minotaur-infiltrator.webp"
+  },
+  {
+    "id": "library-b9e99ef30372ec72d467",
+    "logicalSource": "/assets/library/creatures/minotaur-lackey.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minotaur-lackey.webp"
+  },
+  {
+    "id": "library-c2f3b28b1ffa629097d7",
+    "logicalSource": "/assets/library/creatures/minotaur-lackey-slime-servant.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minotaur-lackey-slime-servant.webp"
+  },
+  {
+    "id": "library-7b705300eb2b0df3b15c",
+    "logicalSource": "/assets/library/creatures/minotaur-living-crystal-statue.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minotaur-living-crystal-statue.webp"
+  },
+  {
+    "id": "library-01c204b05fd4ae2b0cba",
+    "logicalSource": "/assets/library/creatures/minsc-and-boo.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/minsc-and-boo.webp"
+  },
+  {
+    "id": "library-92eeef3cb8ae49d60ca3",
+    "logicalSource": "/assets/library/creatures/miraj-vizann.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/miraj-vizann.webp"
+  },
+  {
+    "id": "library-ad158152250a1d1e14fb",
+    "logicalSource": "/assets/library/creatures/miros-xelbrin.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/miros-xelbrin.webp"
+  },
+  {
+    "id": "library-b74ac4f28bcf69af6872",
+    "logicalSource": "/assets/library/creatures/mirran.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mirran.webp"
+  },
+  {
+    "id": "library-d5a53eaee518db164065",
+    "logicalSource": "/assets/library/creatures/mirror-shade.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mirror-shade.webp"
+  },
+  {
+    "id": "library-f7911b75b3ac033b5c44",
+    "logicalSource": "/assets/library/creatures/mirt.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mirt.webp"
+  },
+  {
+    "id": "library-4f0f1c94f8e37f98fed0",
+    "logicalSource": "/assets/library/creatures/mishka-belview.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mishka-belview.webp"
+  },
+  {
+    "id": "library-783afc0305a84b878554",
+    "logicalSource": "/assets/library/creatures/miska-the-wolf-spider.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/miska-the-wolf-spider.webp"
+  },
+  {
+    "id": "library-2e4c881872aa888f9d5e",
+    "logicalSource": "/assets/library/creatures/missionary.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/missionary.webp"
+  },
+  {
+    "id": "library-2013202cd4e843902b96",
+    "logicalSource": "/assets/library/creatures/mist-horror.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mist-horror.webp"
+  },
+  {
+    "id": "library-89e72787a434d539b2e0",
+    "logicalSource": "/assets/library/creatures/mist-wanderer.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mist-wanderer.webp"
+  },
+  {
+    "id": "library-48c7828bbc35953d6183",
+    "logicalSource": "/assets/library/creatures/mjenir.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mjenir.webp"
+  },
+  {
+    "id": "library-8707b61a369c36dbe1b6",
+    "logicalSource": "/assets/library/creatures/mobar.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mobar.webp"
+  },
+  {
+    "id": "library-493eadc5a244729cec14",
+    "logicalSource": "/assets/library/creatures/modron-planar-incarnate.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/modron-planar-incarnate.webp"
+  },
+  {
+    "id": "library-7d5b67c07058f99b8e92",
+    "logicalSource": "/assets/library/creatures/moghadam.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/moghadam.webp"
+  },
+  {
+    "id": "library-5a24fdbed27a87f1f3b1",
+    "logicalSource": "/assets/library/creatures/molten-magma-roper.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/molten-magma-roper.webp"
+  },
+  {
+    "id": "library-1948ca6215c4cfae6346",
+    "logicalSource": "/assets/library/creatures/monastery-of-the-distressed-body-grand-master.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/monastery-of-the-distressed-body-grand-master.webp"
+  },
+  {
+    "id": "library-2ee237f8bc527aaa77ba",
+    "logicalSource": "/assets/library/creatures/monastery-of-the-distressed-body-monk.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/monastery-of-the-distressed-body-monk.webp"
+  },
+  {
+    "id": "library-a72a64863d6f6729245c",
+    "logicalSource": "/assets/library/creatures/monastic-high-curator.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/monastic-high-curator.webp"
+  },
+  {
+    "id": "library-53bd8b841466551b5b96",
+    "logicalSource": "/assets/library/creatures/monastic-infiltrator.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/monastic-infiltrator.webp"
+  },
+  {
+    "id": "library-f60a068667ab99963740",
+    "logicalSource": "/assets/library/creatures/monastic-operative.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/monastic-operative.webp"
+  },
+  {
+    "id": "library-e464e9e5f209706b012e",
+    "logicalSource": "/assets/library/creatures/mongrelfolk.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mongrelfolk.webp"
+  },
+  {
+    "id": "library-3adc8a87b34676f3019d",
+    "logicalSource": "/assets/library/creatures/monstrous-peryton.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/monstrous-peryton.webp"
+  },
+  {
+    "id": "library-7267de814733d6f847ec",
+    "logicalSource": "/assets/library/creatures/montaron-and-the-laughing-skull.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/montaron-and-the-laughing-skull.webp"
+  },
+  {
+    "id": "library-eb4e60daa317d28698f2",
+    "logicalSource": "/assets/library/creatures/moonflower.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/moonflower.webp"
+  },
+  {
+    "id": "library-6eba1d99981e80793fae",
+    "logicalSource": "/assets/library/creatures/moonkin.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/moonkin.webp"
+  },
+  {
+    "id": "library-917e45ed467dcab540cc",
+    "logicalSource": "/assets/library/creatures/moonlight-guardian.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/moonlight-guardian.webp"
+  },
+  {
+    "id": "library-6c15954f32000d3e88cb",
+    "logicalSource": "/assets/library/creatures/morak-urgray.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/morak-urgray.webp"
+  },
+  {
+    "id": "library-f038a57b95d7a2a16b11",
+    "logicalSource": "/assets/library/creatures/mordakhesh.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mordakhesh.webp"
+  },
+  {
+    "id": "library-681dad6e8648554930ae",
+    "logicalSource": "/assets/library/creatures/mordenheims-monster.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mordenheims-monster.webp"
+  },
+  {
+    "id": "library-275622ce4e10a110df9f",
+    "logicalSource": "/assets/library/creatures/morgantha.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/morgantha.webp"
+  },
+  {
+    "id": "library-008483715e2bab826d14",
+    "logicalSource": "/assets/library/creatures/mormesk-the-wraith.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mormesk-the-wraith.webp"
+  },
+  {
+    "id": "library-bdab9af62201dd212743",
+    "logicalSource": "/assets/library/creatures/mortlock-vanthampur.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mortlock-vanthampur.webp"
+  },
+  {
+    "id": "library-f5dac0455729566c20e2",
+    "logicalSource": "/assets/library/creatures/morwena-veilmist.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/morwena-veilmist.webp"
+  },
+  {
+    "id": "library-795f75987b6acdbbed9c",
+    "logicalSource": "/assets/library/creatures/mossback-steward.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mossback-steward.webp"
+  },
+  {
+    "id": "library-a81dc6eadbd0226bd0c3",
+    "logicalSource": "/assets/library/creatures/mother-lorinda.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mother-lorinda.webp"
+  },
+  {
+    "id": "library-2fbeae3d231f6fd3090f",
+    "logicalSource": "/assets/library/creatures/mr-dory.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mr-dory.webp"
+  },
+  {
+    "id": "library-038dc22a5302a02097da",
+    "logicalSource": "/assets/library/creatures/mr-greystone.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mr-greystone.webp"
+  },
+  {
+    "id": "library-c8d0db81d486a7bb44ad",
+    "logicalSource": "/assets/library/creatures/mr-honeycutt.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mr-honeycutt.webp"
+  },
+  {
+    "id": "library-de390c8f8f33245b2961",
+    "logicalSource": "/assets/library/creatures/muiral.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/muiral.webp"
+  },
+  {
+    "id": "library-d1de0c1252aa222e2f62",
+    "logicalSource": "/assets/library/creatures/multivok-bodyguard.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/multivok-bodyguard.webp"
+  },
+  {
+    "id": "library-65d78e582be0427e18b0",
+    "logicalSource": "/assets/library/creatures/multivok-chief.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/multivok-chief.webp"
+  },
+  {
+    "id": "library-709bf26d55ba5c34193f",
+    "logicalSource": "/assets/library/creatures/murloc-forager.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/murloc-forager.webp"
+  },
+  {
+    "id": "library-d16985038c9f111b5ec9",
+    "logicalSource": "/assets/library/creatures/mutagenist.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mutagenist.webp"
+  },
+  {
+    "id": "library-9f76f725b6775a4c7053",
+    "logicalSource": "/assets/library/creatures/mutated-drow.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mutated-drow.webp"
+  },
+  {
+    "id": "library-44565373ccd74807197e",
+    "logicalSource": "/assets/library/creatures/mycete.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/mycete.webp"
+  },
+  {
+    "id": "library-0d1498a4ad47f1462bf6",
+    "logicalSource": "/assets/library/creatures/myx-nargis-ruba.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/myx-nargis-ruba.webp"
+  },
+  {
+    "id": "library-0284206bcb11afbd9c57",
+    "logicalSource": "/assets/library/creatures/morgn.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/morgn.webp"
+  },
+  {
+    "id": "library-7bbd030a4e6f52826016",
+    "logicalSource": "/assets/library/creatures/otto-belview.webp",
+    "repositoryPath": "assets/images/content/library-release/creatures/otto-belview.webp"
   }
 ]
