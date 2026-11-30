@@ -12,6 +12,9 @@ export const RESPONSIVE_IMAGE_ENCODING = {
   chromaSubsampling: '4:2:0',
 } as const
 
+/** Library art originals are stored as WebP at this quality; maps, portraits and scenes stay PNG. */
+export const LIBRARY_ART_WEBP_QUALITY = 85
+
 export const APP_ICON_BACKGROUND = '#07111f'
 
 export type ResponsiveImageSource = {

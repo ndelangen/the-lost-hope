@@ -11,7 +11,10 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
+import sharp from 'sharp'
+
 import { runCodex } from './dm-authoring.ts'
+import { LIBRARY_ART_WEBP_QUALITY } from './image-sources.ts'
 
 const ROOT = process.cwd()
 const CATALOG = path.join(ROOT, 'src/lib/published-library-catalog/entries.json')
@@ -134,10 +137,13 @@ async function installPicture(slug: string, png: string) {
   if (!size) throw new Error('Codex did not produce a PNG')
   if (size.width !== size.height) throw new Error(`It is ${size.width}×${size.height}, not square`)
 
-  const repositoryPath = `assets/images/content/library-release/items/${slug}.png`
-  const logicalSource = `/assets/library/items/${slug}.png`
+  // Library art is stored as lossy WebP: the pages only show resized JPEGs of it.
+  const repositoryPath = `assets/images/content/library-release/items/${slug}.webp`
+  const logicalSource = `/assets/library/items/${slug}.webp`
   await mkdir(path.join(ROOT, path.dirname(repositoryPath)), { recursive: true })
-  await copyFile(png, path.join(ROOT, repositoryPath))
+  await sharp(png)
+    .webp({ quality: LIBRARY_ART_WEBP_QUALITY, effort: 6 })
+    .toFile(path.join(ROOT, repositoryPath))
 
   const sources = JSON.parse(await readFile(IMAGE_SOURCES, 'utf8')) as { logicalSource: string }[]
   if (!sources.some((source) => source.logicalSource === logicalSource)) {
