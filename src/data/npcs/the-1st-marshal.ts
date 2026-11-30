@@ -23,54 +23,52 @@ export default createNPC({
   ],
   motivations: [
     [
-      'It keeps the oath it swore to ',
+      'She keeps the oath she swore to ',
       refs.organizations.the_crown_of_tombe,
-      ': to protect Tombe from every threat. Invaders, the other marshals, and the threats from within, such as overpopulation and pollution. It still serves that purpose. Without it the people would suffocate themselves.',
+      ': to protect Tombe from every threat. Invaders, the other marshals, and the threats from within, such as overpopulation and pollution. She still serves that purpose. Without her the people would suffocate themselves.',
     ],
     [
-      'It does not want the tribute. The benevolent protector became the unwilling tyrant: the system worked for both sides, then grew out of control. It sees the tribute as pruning, the way topaz dragons see decay as what clears room for new growth, and takes no pleasure in it.',
+      'She does not want the tribute. The benevolent protector became the unwilling tyrant: the system worked for both sides, then grew out of control. She sees the tribute as pruning, the way topaz dragons see decay as what clears room for new growth, and takes no pleasure in it.',
     ],
     [
-      'It waits for the oath to be broken, somehow. It remembers the pact as it was sworn, including that its terms can be renegotiated. But it is limited in how it can speak to its people: it can demand more tribute, and not much else.',
+      'She waits for the oath to be broken, somehow. She remembers the pact as it was sworn, including that its terms can be renegotiated. But she is limited in how she can speak to her people: she can demand more tribute, and not much else.',
     ],
-    ['It has no interest in world politics and is content to stay on its island.'],
+    ['She has no interest in world politics and is content to stay on her island.'],
   ],
   background: [
     [
-      'She is female. To the islanders, and to the party at first, the Tyrant is an “it”: the faceless monster. The party learns otherwise only by reading the original pact in the records of ',
-      refs.organizations.the_crown_of_tombe,
-      ', or by speaking with her in Celestial or Draconic. Her human-sized form, taken with Change Shape, is a woman. Her Draconic name, which the original pact would give, is not chosen yet.',
+      'She is female. It defines nothing about her and changes none of her actions. Her people call her the Tyrant, and many speak of her as “it”. ',
+      refs.npcs.light_13th_marshal,
+      ' knows who she is and never says Tyrant: he calls her the 1st Marshal, the Marshal of Tombe, or by her name. Her name is not chosen yet.',
+    ],
+    ['Play her cold, alien and tired.'],
+    [
+      'She has unlearned Common and the language her people speak now, because all they say in them is insults, hatred and begging for mercy. To talk with her, use Celestial or Draconic.',
     ],
     [
-      'Play her cold, alien and tired, never warm like a mother and never flirtatious. She is no devouring mother: she does not eat out of hunger, and the lottery is the Crown’s policy, not hers. Check the tone with the group before the reveal.',
+      'She needs no food. The tribute was never hunger: it is the pact’s limit on how many people the island can hold.',
     ],
     [
-      'It has unlearned Common and the language its people speak now, because all they say in them is insults, hatred and begging for mercy. To talk with it, use Celestial or Draconic.',
-    ],
-    [
-      'It needs no food. The tribute was never hunger: it is the pact’s limit on how many people the island can hold.',
-    ],
-    [
-      'It is the oldest of the marshals. It kept its pact with Tombe before ',
+      'She is the oldest of the marshals. She kept her pact with Tombe before ',
       refs.organizations.marshals_court,
-      ' existed, and joined first, on condition that it be left alone. It could take on an army by itself, so the others leave it be.',
+      ' existed, and joined first, on condition that she be left alone. She could take on an army by herself, so the others leave her be.',
     ],
     [
-      'It refuses its share of Arcane Dust. ',
+      'She refuses her share of Arcane Dust. ',
       refs.locations.tombe,
       ' is the one realm outside the Dust economy, which is why its people still invent things and why it stays out of the marshals’ wars. If ',
       refs.npcs.light_13th_marshal,
       ' stops writing, Tombe barely notices.',
     ],
     [
-      'Anything that approaches Tombe by air or by sea, it sees and destroys before it arrives. It allows ',
+      'Anything that approaches Tombe by air or by sea, she sees and destroys before it arrives. She allows ',
       refs.items.the_twin_caskets,
       ' because they carry only objects.',
     ],
     [
-      'How it differs from ',
+      'How she differs from ',
       refs.npcs.the_11th_marshal,
-      ': the 11th uses its people as a weapon, the Tyrant is its people’s only protector. The 11th wanted complete stagnation and forced it; the Tyrant fell into the trap reluctantly.',
+      ': the 11th uses its people as a weapon, the Tyrant is her people’s only protector. The 11th wanted complete stagnation and forced it; the Tyrant fell into the trap reluctantly.',
     ],
     [
       'The DM’s touchstone is Nick Bostrom’s The Fable of the Dragon-Tyrant: a horror a whole society accepts, builds an economy around and calls necessary, long after anyone remembers it could be otherwise.',

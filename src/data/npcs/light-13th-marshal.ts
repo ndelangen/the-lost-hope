@@ -60,7 +60,7 @@ export default createNPC({
     [
       'He produces Arcane Dust and supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand. Only ',
       refs.npcs.the_1st_marshal,
-      ' refuses its share.',
+      ' refuses her share.',
     ],
     [
       'The rest fuel their war machines with it and fight each other. They see him as a thing that has to go on but must never grow too strong. He may not go wherever he wants, and their use of the Dust floods him with more records than he can keep.',
