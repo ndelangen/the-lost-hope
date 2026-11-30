@@ -37,6 +37,14 @@ export default createNPC({
   ],
   background: [
     [
+      'She is female. To the islanders, and to the party at first, the Tyrant is an “it”: the faceless monster. The party learns otherwise only by reading the original pact in the records of ',
+      refs.organizations.the_crown_of_tombe,
+      ', or by speaking with her in Celestial or Draconic. Her human-sized form, taken with Change Shape, is a woman. Her Draconic name, which the original pact would give, is not chosen yet.',
+    ],
+    [
+      'Play her cold, alien and tired, never warm like a mother and never flirtatious. She is no devouring mother: she does not eat out of hunger, and the lottery is the Crown’s policy, not hers. Check the tone with the group before the reveal.',
+    ],
+    [
       'It has unlearned Common and the language its people speak now, because all they say in them is insults, hatred and begging for mercy. To talk with it, use Celestial or Draconic.',
     ],
     [
