@@ -32,7 +32,7 @@ export default createLocation({
       'Its people have not seen another species, or spoken Common, for a very long time. Anyone who is not human, or does not seem so, causes major distress. Visitors need some way to translate.',
     ],
     [
-      'Magic has almost died out. People do not live long, magic takes years to master, and Tombe lives day by day, relying on machines and technology instead. Steam locomotives carry people between its cities, and Tombe makes and runs on biofuel.',
+      'Magic has almost died out. People do not live long: whoever reaches old age is the likeliest to be drawn in the lottery, a sane policy for a society that wants to keep its birth rate up. Magic takes years to master, and Tombe lives day by day, relying on machines and technology instead. Steam locomotives carry people between its cities, and Tombe makes and runs on biofuel.',
     ],
     [
       'It has modern farming equipment and food processing, acid batteries, and a little electricity for lighting. The party will never have been as comfortable anywhere as on Tombe.',
