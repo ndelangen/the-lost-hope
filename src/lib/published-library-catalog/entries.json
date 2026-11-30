@@ -609,7 +609,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -629,7 +629,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -649,7 +649,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -670,7 +670,7 @@
         "source": "https://5e.tools/bestiary.html#ape_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -692,7 +692,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/43938/889/1000/1000/638607408673681530.png",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -799,7 +799,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -868,7 +868,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -932,7 +932,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/ape.png",
+            "file": "/assets/library/beasts/ape.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -940,7 +940,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/ape.png",
+        "file": "/assets/library/beasts/ape.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -1262,7 +1262,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ],
@@ -1282,7 +1282,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1302,7 +1302,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1323,7 +1323,7 @@
         "source": "https://5e.tools/bestiary.html#baboon_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ],
@@ -1345,7 +1345,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47144/597/1000/1000/638742154067495194.png",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1454,7 +1454,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -1525,7 +1525,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ]
@@ -1593,7 +1593,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/baboon.png",
+            "file": "/assets/library/beasts/baboon.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -1601,7 +1601,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/baboon.png",
+        "file": "/assets/library/beasts/baboon.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -1706,7 +1706,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ],
@@ -1726,7 +1726,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1746,7 +1746,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1768,7 +1768,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/16/528/1000/1000/636376327632236333.jpeg",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ],
@@ -1790,7 +1790,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/43938/902/1000/1000/638607409157242443.png",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -1899,7 +1899,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -1964,7 +1964,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ]
@@ -2026,7 +2026,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/badger.png",
+            "file": "/assets/library/beasts/badger.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -2034,7 +2034,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/badger.png",
+        "file": "/assets/library/beasts/badger.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -2743,11 +2743,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "Black bear in autumn woodland · The Lost Hope · OpenAI ImageGen · Monster Vault"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "Black bear wading in a river · The Lost Hope · OpenAI ImageGen · Monster Vault"
           }
         ]
@@ -2759,11 +2759,11 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/black-bear.png",
+        "file": "/assets/library/beasts/black-bear.webp",
         "credit": "Black bear in autumn woodland · The Lost Hope · OpenAI ImageGen · Monster Vault"
       },
       {
-        "file": "/assets/library/beasts/black-bear-alternate.png",
+        "file": "/assets/library/beasts/black-bear-alternate.webp",
         "credit": "Black bear wading in a river · The Lost Hope · OpenAI ImageGen · Monster Vault"
       }
     ],
@@ -2843,7 +2843,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "Brown bear on a rocky slope · The Lost Hope · OpenAI ImageGen · Monster Vault"
           }
         ]
@@ -2855,7 +2855,7 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/brown-bear.png",
+        "file": "/assets/library/beasts/brown-bear.webp",
         "credit": "Brown bear on a rocky slope · The Lost Hope · OpenAI ImageGen · Monster Vault"
       }
     ],
@@ -3582,11 +3582,11 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3606,11 +3606,11 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3634,11 +3634,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3662,11 +3662,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3691,11 +3691,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3719,11 +3719,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3749,11 +3749,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -3860,11 +3860,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -3928,11 +3928,11 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -3994,11 +3994,11 @@
         "status": "Combat summary",
         "art": [
           {
-            "file": "/assets/library/beasts/black-bear.png",
+            "file": "/assets/library/beasts/black-bear.webp",
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/black-bear-alternate.png",
+            "file": "/assets/library/beasts/black-bear-alternate.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -4006,11 +4006,11 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/black-bear.png",
+        "file": "/assets/library/beasts/black-bear.webp",
         "credit": "The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/black-bear-alternate.png",
+        "file": "/assets/library/beasts/black-bear-alternate.webp",
         "credit": "The Lost Hope"
       },
       {
@@ -4420,7 +4420,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -4440,7 +4440,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -4460,7 +4460,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -4480,7 +4480,7 @@
         "label": "DDEX3-02 - Shackles of Blood",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -4501,7 +4501,7 @@
         "source": "https://5e.tools/bestiary.html#boar_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -4523,7 +4523,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/58415/683/1000/1000/639226665175002998.jpeg",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -4630,7 +4630,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -4697,7 +4697,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
@@ -4761,7 +4761,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/boar.png",
+            "file": "/assets/library/beasts/boar.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -4803,7 +4803,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/boar.png",
+        "file": "/assets/library/beasts/boar.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -5173,7 +5173,7 @@
         "artReference": "https://www.dndbeyond.com/monsters/4775806-brown-bear",
         "art": [
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5194,7 +5194,7 @@
         "artReference": "https://www.dndbeyond.com/monsters/4775806-brown-bear",
         "art": [
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5219,7 +5219,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5244,7 +5244,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5269,7 +5269,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5295,7 +5295,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5321,7 +5321,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -5435,7 +5435,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -5500,7 +5500,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -5567,7 +5567,7 @@
         "artReference": "https://www.dndbeyond.com/monsters/4775806-brown-bear",
         "art": [
           {
-            "file": "/assets/library/beasts/brown-bear.png",
+            "file": "/assets/library/beasts/brown-bear.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -5575,7 +5575,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/brown-bear.png",
+        "file": "/assets/library/beasts/brown-bear.webp",
         "credit": "The Lost Hope"
       },
       {
@@ -5749,7 +5749,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5769,7 +5769,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5789,7 +5789,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5810,7 +5810,7 @@
         "source": "https://5e.tools/bestiary.html#camel_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5832,7 +5832,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/43939/74/1000/1000/638607413887821584.png",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5949,7 +5949,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -6018,7 +6018,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -6082,7 +6082,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -6094,7 +6094,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/324/1000/1000/638512253739056681.png",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -6116,7 +6116,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/324/1000/1000/638512253739056681.png",
         "art": [
           {
-            "file": "/assets/library/beasts/camel.png",
+            "file": "/assets/library/beasts/camel.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -6134,7 +6134,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/camel.png",
+        "file": "/assets/library/beasts/camel.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -7514,7 +7514,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7534,7 +7534,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7554,7 +7554,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7575,7 +7575,7 @@
         "source": "https://5e.tools/bestiary.html#crab_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7597,7 +7597,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/58416/246/1000/1000/639226684528190184.jpeg",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7678,7 +7678,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "Original portrait generated with built-in OpenAI ImageGen"
           }
         ]
@@ -7748,7 +7748,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/crab.png",
+            "file": "/assets/library/beasts/crab.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -7756,7 +7756,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/crab.png",
+        "file": "/assets/library/beasts/crab.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -7872,7 +7872,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -7892,7 +7892,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7912,7 +7912,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7932,7 +7932,7 @@
         "label": "DDEX1-07 - Drums in the Marsh",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -7952,7 +7952,7 @@
         "label": "Hoard of the Dragon Queen - Online Supplement",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -7973,7 +7973,7 @@
         "source": "https://5e.tools/bestiary.html#crocodile_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -7995,7 +7995,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/43939/131/1000/1000/638607415525020149.png",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8104,7 +8104,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -8181,7 +8181,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
@@ -8265,7 +8265,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/crocodile.png",
+            "file": "/assets/library/beasts/crocodile.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -8376,7 +8376,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/crocodile.png",
+        "file": "/assets/library/beasts/crocodile.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -8934,7 +8934,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8954,7 +8954,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8974,7 +8974,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -8994,7 +8994,7 @@
         "label": "Hoard of the Dragon Queen - Online Supplement",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9015,7 +9015,7 @@
         "source": "https://5e.tools/bestiary.html#deer_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9037,7 +9037,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/755/1000/1000/638741963968756119.png",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -9118,7 +9118,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
@@ -9184,7 +9184,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/deer.png",
+            "file": "/assets/library/beasts/deer.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -9192,7 +9192,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/deer.png",
+        "file": "/assets/library/beasts/deer.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -12508,7 +12508,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -12528,7 +12528,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -12548,7 +12548,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -12570,7 +12570,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30849/292/1000/1000/638064498871776868.png",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -12592,7 +12592,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/782/1000/1000/638741964003618292.png",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -12695,7 +12695,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -12768,7 +12768,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
@@ -12832,7 +12832,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/eagle.png",
+            "file": "/assets/library/beasts/eagle.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -12862,7 +12862,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/eagle.png",
+        "file": "/assets/library/beasts/eagle.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -12938,7 +12938,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/giant-eagle.png",
+            "file": "/assets/library/beasts/giant-eagle.webp",
             "credit": "Giant Eagle on a mountain crag · The Lost Hope · OpenAI ImageGen · Monster Vault"
           }
         ]
@@ -12950,7 +12950,7 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/giant-eagle.png",
+        "file": "/assets/library/beasts/giant-eagle.webp",
         "credit": "Giant Eagle on a mountain crag · The Lost Hope · OpenAI ImageGen · Monster Vault"
       }
     ],
@@ -13451,7 +13451,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13471,7 +13471,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13491,7 +13491,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13512,7 +13512,7 @@
         "source": "https://5e.tools/bestiary.html#elephant_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13534,7 +13534,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/43939/193/1000/1000/638607417003290867.png",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13651,7 +13651,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -13730,7 +13730,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
@@ -13800,7 +13800,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -13808,7 +13808,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/elephant.png",
+        "file": "/assets/library/beasts/elephant.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -13826,7 +13826,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -13846,7 +13846,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13866,7 +13866,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13886,7 +13886,7 @@
         "label": "DDAL04-01 - The Suits of the Mists",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -13906,7 +13906,7 @@
         "label": "DDAL04-02 - The Beast",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -13926,7 +13926,7 @@
         "label": "Hoard of the Dragon Queen - Online Supplement",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -13947,7 +13947,7 @@
         "source": "https://5e.tools/bestiary.html#elk_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
@@ -13969,7 +13969,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47158/816/1000/1000/638742831955053667.png",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -14046,7 +14046,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ]
@@ -14108,7 +14108,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/elk.png",
+            "file": "/assets/library/beasts/elk.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -14116,7 +14116,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/elk.png",
+        "file": "/assets/library/beasts/elk.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -15253,7 +15253,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15273,7 +15273,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15293,7 +15293,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15315,7 +15315,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/16/523/1000/1000/636376321230650501.jpeg",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15337,7 +15337,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/43939/208/1000/1000/638607417427831272.png",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -15414,7 +15414,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -15476,7 +15476,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/frog.png",
+            "file": "/assets/library/beasts/frog.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -15484,7 +15484,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/frog.png",
+        "file": "/assets/library/beasts/frog.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -16925,7 +16925,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16945,7 +16945,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16965,7 +16965,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -16985,7 +16985,7 @@
         "label": "Hoard of the Dragon Queen - Online Supplement",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -17006,7 +17006,7 @@
         "source": "https://5e.tools/bestiary.html#giant%20centipede_mm",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -17028,7 +17028,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/854/1000/1000/638741964101500955.png",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -17093,7 +17093,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/beasts/giant-centipede.png",
+        "file": "/assets/library/beasts/giant-centipede.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
@@ -19648,7 +19648,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           },
           {
@@ -20222,7 +20222,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20246,7 +20246,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20274,7 +20274,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20302,7 +20302,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20330,7 +20330,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20360,7 +20360,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20388,7 +20388,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20418,7 +20418,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -20541,7 +20541,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -20625,7 +20625,7 @@
             "credit": "The Lost Hope"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -20637,7 +20637,7 @@
         "credit": "The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/giant-octopus-alternate.png",
+        "file": "/assets/library/beasts/giant-octopus-alternate.webp",
         "credit": "The Lost Hope"
       },
       {
@@ -27845,7 +27845,7 @@
         "status": "Stat block",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-centipede.png",
+            "file": "/assets/library/beasts/giant-centipede.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -35336,7 +35336,7 @@
             "credit": "Giant Octopus emerging from its den · The Lost Hope · OpenAI ImageGen · Monster Vault"
           },
           {
-            "file": "/assets/library/beasts/giant-octopus-alternate.png",
+            "file": "/assets/library/beasts/giant-octopus-alternate.webp",
             "credit": "Giant Octopus among coastal kelp · The Lost Hope · OpenAI ImageGen · Monster Vault"
           }
         ]
@@ -35352,7 +35352,7 @@
         "credit": "Giant Octopus emerging from its den · The Lost Hope · OpenAI ImageGen · Monster Vault"
       },
       {
-        "file": "/assets/library/beasts/giant-octopus-alternate.png",
+        "file": "/assets/library/beasts/giant-octopus-alternate.webp",
         "credit": "Giant Octopus among coastal kelp · The Lost Hope · OpenAI ImageGen · Monster Vault"
       }
     ],
@@ -35880,7 +35880,7 @@
         "source": "https://5e.tools/bestiary.html#ophelia_tofw",
         "art": [
           {
-            "file": "/assets/library/beasts/elephant.png",
+            "file": "/assets/library/beasts/elephant.webp",
             "credit": "Original portrait generated with OpenAI ImageGen"
           }
         ],
