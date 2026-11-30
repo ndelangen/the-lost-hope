@@ -20138,6 +20138,30 @@
   },
   {
     "type": "monsters",
+    "slug": "avatar-of-death",
+    "name": "Avatar of Death",
+    "group": "Undead",
+    "summary": "The ghostly skeleton with a spectral scythe that the Skull card of the Deck of Many Things summons to fight whoever drew it.",
+    "printings": [
+      {
+        "id": "srd-5-2-1",
+        "label": "SRD 5.2.1",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "avatar_of_death"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        }
+      }
+    ],
+    "groups": ["Undead"]
+  },
+  {
+    "type": "monsters",
     "slug": "avatar-of-nidhogg",
     "name": "Avatar of Nidhogg",
     "summary": "",

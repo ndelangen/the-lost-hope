@@ -44,12 +44,13 @@ export function useCreatureBlock(
     if (!creature) return undefined
     const { min, max } = creature.levels
     const typical = typicalOwner(creature, Math.min(max, Math.max(min, level ?? min)))
-    const { proficiencyBonus, spellAttack, spellSaveDc, ...modifiers } = overrides
+    const { proficiencyBonus, spellAttack, spellSaveDc, hitPointMaximum, ...modifiers } = overrides
     return {
       ...typical,
       proficiencyBonus: proficiencyBonus ?? typical.proficiencyBonus,
       spellAttack: spellAttack ?? typical.spellAttack,
       spellSaveDc: spellSaveDc ?? typical.spellSaveDc,
+      hitPointMaximum: hitPointMaximum ?? typical.hitPointMaximum,
       modifiers: { ...typical.modifiers, ...modifiers },
     }
   }, [creature, level, overrides])

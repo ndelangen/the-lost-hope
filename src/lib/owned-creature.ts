@@ -12,11 +12,18 @@ export type Owner = {
   proficiencyBonus: number
   spellAttack: number
   spellSaveDc: number
+  /** The owner's hit point maximum, for a creature whose hit points are a share of it. */
+  hitPointMaximum: number
   modifiers: Record<AbilityId, number>
 }
 
 /** An owner's number a creature reads, so a page asks for those and no others. */
-export type OwnerNumber = 'proficiencyBonus' | 'spellAttack' | 'spellSaveDc' | AbilityId
+export type OwnerNumber =
+  | 'proficiencyBonus'
+  | 'spellAttack'
+  | 'spellSaveDc'
+  | 'hitPointMaximum'
+  | AbilityId
 
 /**
  * How a creature's statistics follow its owner: a function from the printed stat block, the
@@ -60,6 +67,7 @@ export function ownerNumbersRead(
         'proficiencyBonus',
         'spellAttack',
         'spellSaveDc',
+        'hitPointMaximum',
       ]),
       picked,
     )
@@ -71,6 +79,7 @@ const OWNER_NUMBERS: readonly OwnerNumber[] = [
   'proficiencyBonus',
   'spellAttack',
   'spellSaveDc',
+  'hitPointMaximum',
   'str',
   'dex',
   'con',
@@ -101,13 +110,23 @@ export function ownedCreature(creature: OwnedCreature) {
 
 /**
  * A typical owner at a level: a caster who can cast the spell at that slot (or a character of
- * that class level) with a +3 in every ability, for the library to show a creature nobody owns.
+ * that class level) with a +3 in every ability and the hit points that gives, for the library to
+ * show a creature nobody owns.
  */
 export function typicalOwner(creature: OwnedCreature, level: number): Owner {
   const characterLevel = creature.follows.by === 'spell' ? Math.min(20, level * 2 - 1) : level
   const pb = proficiencyForLevel(characterLevel)
   const modifiers = { str: 3, dex: 3, con: 3, int: 3, wis: 3, cha: 3 }
-  return { level, proficiencyBonus: pb, spellAttack: pb + 3, spellSaveDc: 8 + pb + 3, modifiers }
+  // A d8 hit die with +3 Constitution: 11 at 1st level, then 8 for each level after.
+  const hitPointMaximum = 11 + 8 * (characterLevel - 1)
+  return {
+    level,
+    proficiencyBonus: pb,
+    spellAttack: pb + 3,
+    spellSaveDc: 8 + pb + 3,
+    hitPointMaximum,
+    modifiers,
+  }
 }
 
 /**
@@ -143,7 +162,7 @@ export function withOwnerNumbers(
           : token,
       ),
       ...(ability.key === 'multiattack' && attacks !== undefined
-        ? [` At this level: ${attacks} attacks.`]
+        ? [` At this level: ${attacks} attack${attacks === 1 ? '' : 's'}.`]
         : []),
     ],
   })

@@ -724,6 +724,7 @@ export const refs = {
     avalanche_screamer: ref('monster', 'avalanche_screamer'),
     avarice: ref('monster', 'avarice'),
     avatar_of_baalzebul: ref('monster', 'avatar_of_baalzebul'),
+    avatar_of_death: ref('monster', 'avatar_of_death'),
     avi: ref('monster', 'avi'),
     aviere: ref('monster', 'aviere'),
     avoral_guardinal: ref('monster', 'avoral_guardinal'),
