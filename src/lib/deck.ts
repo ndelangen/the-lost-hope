@@ -145,3 +145,35 @@ export function cardStatus(
   if (drawn.includes(key)) return 'drawn'
   return remaining.includes(key) ? 'in-deck' : 'left-out'
 }
+
+/** Someone at the table: who, how many cards they declared, and how many they have drawn. */
+export type Seat = {
+  who: EntityRef<'pc' | 'npc'>
+  declared: number
+  taken: number
+}
+
+/** How many cards the seat whose turn it is still has to draw. */
+export function owed(seat: Seat | undefined): number {
+  return seat ? Math.max(0, seat.declared - seat.taken) : 0
+}
+
+/**
+ * The table after the seat whose turn it is drew `count` cards. Once that seat has drawn all it
+ * declared, the turn passes to the next seat that still owes cards, going round the table.
+ */
+export function afterDraw(
+  seats: readonly Seat[],
+  turn: number,
+  count: number,
+): { seats: Seat[]; turn: number } {
+  const next = seats.map((seat, index) =>
+    index === turn ? { ...seat, taken: seat.taken + count } : seat,
+  )
+  if (owed(next[turn]) > 0) return { seats: next, turn }
+  for (let step = 1; step <= next.length; step++) {
+    const index = (turn + step) % next.length
+    if (owed(next[index]) > 0) return { seats: next, turn: index }
+  }
+  return { seats: next, turn }
+}

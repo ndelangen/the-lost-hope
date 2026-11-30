@@ -270752,6 +270752,7 @@
       "usedIn": [
         "src/components/campaign-shell/nav.tsx",
         "src/components/campaign-shell/sidebar.tsx",
+        "src/components/deck-table.tsx",
         "src/components/dm/dm-past-scenes.tsx",
         "src/components/dm/fight-sim-replay.tsx",
         "src/components/dm/scene-script.tsx",
@@ -324936,6 +324937,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/user-plus",
       "usedIn": [
+        "src/components/deck-table.tsx",
         "src/components/dm/dm-quick-links.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
