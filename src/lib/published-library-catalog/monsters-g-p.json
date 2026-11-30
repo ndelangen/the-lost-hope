@@ -58825,69 +58825,18 @@
       {
         "id": "printing-67f1cba63cdf95da634a068e",
         "label": "Planescape: Adventures in the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 104",
-              "Hit dice · 16d8 + 48",
-              "Challenge · 7",
-              "Size · Small / Medium",
-              "Type · Humanoid",
-              "Speed · walk 40 ft.",
-              "Passive Perception · 18",
-              "Str · 17",
-              "Dex · 12",
-              "Con · 16",
-              "Int · 12",
-              "Wis · 15",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Sigil", "Outer Planes"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A black-armored tracker whose spiked gauntlets end in steel claws."]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Clawed Gauntlet · melee · +6 to hit · reach 5 ft. · 1d8 + 3 slashing · 3d6 necrotic"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": ["Portal Sense"]
-          },
-          {
-            "title": "Actions",
-            "lines": ["Multiattack", "Clawed Gauntlet"]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": ["Marked for Pursuit (3/Day)"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "This is the base Morte's Planar Parade creature. See the source entry for complete traits and actions and the adventure for encounter-specific changes."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Morte's Planar Parade index · https://5e.tools/bestiary.html#mercykiller%20bloodhound_mpp"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary",
         "source": "https://www.dndbeyond.com/monsters/3883551-mercykiller-bloodhound",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/37204/490/1000/1000/638318543775979439.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/37204/490/1000/1000/638318543775979439.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mercykiller_bloodhound"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "planescape_adventures_in_the_multiverse"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],

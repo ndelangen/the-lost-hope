@@ -12180,15 +12180,18 @@
       {
         "id": "printing-286c1cca1f86da4671cff748",
         "label": "Monsters of Drakkenheim",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 4", "Type · Humanoid"]
-          }
-        ],
-        "edition": "2024 fifth edition compatible",
         "source": "https://www.dndbeyond.com/monsters/5525103-sanctified-knight",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/701/1000/1000/638844714220171403.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/49561/701/1000/1000/638844714220171403.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sanctified_knight"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monsters_of_drakkenheim"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],

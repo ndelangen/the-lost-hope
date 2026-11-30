@@ -3582,6 +3582,62 @@ export default createPublicationMonsters({
         ],
       },
     },
+    relic_sloth: {
+      name: 'Relic Sloth',
+      page: 210,
+      alignment: 'unaligned',
+      languages: [],
+      habitats: ['Ruins'],
+      appearance: [
+        [
+          'A hulking, shaggy gray-brown beast with a long neck, strong forelimbs and inward-curving sickle claws.',
+        ],
+      ],
+      stats: {
+        size: 'huge',
+        type: 'beast',
+        cr: '2',
+        ac: 13,
+        armor: 'natural armor',
+        hitDice: '8d12',
+        speed: { walk: 20, climb: 20 },
+        scores: { str: 20, dex: 9, con: 17, int: 2, wis: 12, cha: 8 },
+        skills: { perception: 'proficient' },
+        abilities: [
+          {
+            key: 'claws',
+            name: 'Claws',
+            timing: 'action',
+            icon: 'gi/GiClaws',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 10,
+              damage: [{ dice: '2d8', type: rules.slashing, addModifier: true }],
+            },
+            text: [
+              'The target is ',
+              rules.grappled,
+              ' (escape DC 15). The relic sloth can grapple no more than two targets at a time.',
+            ],
+          },
+          {
+            key: 'slow-but-sturdy',
+            name: 'Slow but Sturdy',
+            timing: 'reaction',
+            icon: 'gi/GiMagicSwirl',
+            text: [
+              'When the relic sloth is subjected to an effect that would move it out of its current space or knock it ',
+              rules.prone,
+              ', it is neither moved nor knocked ',
+              rules.prone,
+              '.',
+            ],
+          },
+        ],
+      },
+    },
     ruin_grinder: {
       name: 'Ruin Grinder',
       alignment: 'unaligned',

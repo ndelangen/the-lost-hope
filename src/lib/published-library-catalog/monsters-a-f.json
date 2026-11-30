@@ -9842,119 +9842,17 @@
       {
         "id": "printing-ca1d37f8171b95617e945d72",
         "label": "D&D: World of Warcraft",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 348",
-              "Hit dice · 41d8 + 164",
-              "Challenge · 20",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 27",
-              "Strength · 20",
-              "Dexterity · 16",
-              "Constitution · 18",
-              "Intelligence · 17",
-              "Wisdom · 21",
-              "Charisma · 19",
-              "Creature tags · cleric, human",
-              "Alignment · lawful good",
-              "Initiative · +15"
-            ]
+        "source": "https://5e.tools/bestiary.html#anduin%20wrynn_wow",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "anduin_wrynn"
           },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 20. Named abilities include Legendary Resistance (4/Day), Shalamayne, Holy Fire."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": [
-              "Dex +9",
-              "Con +10",
-              "Wis +11",
-              "Cha +10",
-              "Dexterity +9, Constitution +10, Wisdom +11, Charisma +10"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Shalamayne · melee · +14 to hit · reach 5 ft. · 2d10 + 8 slashing · 2d12 force",
-              "Holy Fire · ranged · +11 to hit · range 120 ft. · 3d10 fire · 3d10 radiant"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Insight +11, Medicine +11, Perception +17, Religion +9"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common (WoW), Dwarven"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["radiant"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Legendary Resistance (4/Day)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Shalamayne · Melee attack · +14 to hit · 2d10 + 8 slashing damage · 2d12 force damage · reach 5 ft.",
-              "Holy Fire · Ranged attack · +11 to hit · 3d10 fire damage · 3d10 radiant damage · range 120 ft.",
-              "Radiant Volley (Recharge 5–6) · 7d12 · Dexterity save · DC 19 · 7d12 radiant damage · Emanation [Area of Effect] · Hit Points"
-            ]
-          },
-          {
-            "title": "Reactions reference",
-            "lines": ["Power Word: Shield · 25 Temporary Hit Points · Temporary Hit Points"]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Wisdom · DC 19 · Light · Thaumaturgy · Daylight · Dispel Evil and Good · Zone of Truth · Raise Dead · Sunburst",
-              "At will · Light, Thaumaturgy",
-              "2/day each · Daylight, Dispel Evil and Good, Zone of Truth",
-              "1/day each · Raise Dead, Sunburst",
-              "Divine Aid · Wisdom · Bless · Dispel Magic · Greater Restoration",
-              "At will · Bless, Dispel Magic, Greater Restoration"
-            ]
-          },
-          {
-            "title": "Lore topics in the source",
-            "lines": ["Anduin Wrynn"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "D&D: World of Warcraft, p. 219 · https://5e.tools/bestiary.html#anduin%20wrynn_wow",
-              "Light (spell) · https://5e.tools/spells.html#light_xphb",
-              "Thaumaturgy (spell) · https://5e.tools/spells.html#thaumaturgy_xphb",
-              "Daylight (spell) · https://5e.tools/spells.html#daylight_xphb",
-              "Dispel Evil and Good (spell) · https://5e.tools/spells.html#dispel%20evil%20and%20good_xphb",
-              "Zone of Truth (spell) · https://5e.tools/spells.html#zone%20of%20truth_xphb",
-              "Raise Dead (spell) · https://5e.tools/spells.html#raise%20dead_xphb",
-              "Sunburst (spell) · https://5e.tools/spells.html#sunburst_xphb",
-              "Bless (spell) · https://5e.tools/spells.html#bless_xphb",
-              "Dispel Magic (spell) · https://5e.tools/spells.html#dispel%20magic_xphb",
-              "Greater Restoration (spell) · https://5e.tools/spells.html#greater%20restoration_xphb",
-              "Emanation [Area of Effect] (rule) · https://5e.tools/variantrules.html#emanation%20%5Barea%20of%20effect%5D_xphb",
-              "Hit Points (rule) · https://5e.tools/variantrules.html#hit%20points_xphb",
-              "Temporary Hit Points (rule) · https://5e.tools/variantrules.html#temporary%20hit%20points_xphb"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "d_d_world_of_warcraft"
           }
-        ],
-        "edition": "2024 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#anduin%20wrynn_wow"
+        }
       }
     ],
     "groups": ["Humanoid"]
@@ -12856,82 +12754,6 @@
       {
         "id": "printing-47a6b8cae90a819972324ba9",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 68",
-              "Hit dice · 8d10 + 24",
-              "Challenge · 2",
-              "Type · Monstrosity",
-              "Speed · 40 ft., burrow 20 ft.",
-              "XP · 450",
-              "Str · 18",
-              "Dex · 10",
-              "Con · 16",
-              "Int · 3",
-              "Wis · 12",
-              "Cha · 5"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Roadside earth", "Woodland edges", "Burrows"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A giant burrowing insect with a ridged exoskeleton, curved mandibles and long crooked feelers."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Large Monstrosity, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Athletics +6. Acid resistance. Immune to Flanked. Darkvision 60 ft., tremorsense 30 ft. Passive Perception 11. No languages."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Solo"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Disoriented Resistance (2/day). On a failed save, the ankheg can succeed instead. It then cannot take bonus actions until the end of its next turn.\nEarth Walk. Difficult terrain made of earth or stone costs no extra movement.\nSoft Underbelly. A Prone creature attacking from within 5 ft. of the ankheg gets advantage in place of the usual disadvantage for attacking while Prone.\nUnstable Tunneler. The ankheg leaves a tunnel 10 ft. across as it burrows. Each section collapses 1 minute after it leaves that space."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. Melee weapon attack +6, reach 5 ft., one target. Hit 7 (1d6 + 4) slashing plus 2 (1d4) acid damage. A Large or smaller target is Grappled, escape DC 14. It is also Restrained while this grapple lasts, and the ankheg cannot Bite another target during it.\nClaw. Melee weapon attack +6, reach 5 ft., one target. Hit 13 (2d8 + 4) slashing damage.\nAcid Spit (Recharge 6). Every creature in a 30-ft. line, 5 ft. wide, makes a DC 13 Dexterity save. On a failure the creature takes 7 (2d6) acid damage and is coated in acid. On a success it takes half damage only. A coated creature takes 3 (1d6) acid damage at the start of each of its turns for 1 minute. It repeats the save at the end of each of its turns, ending the effect on a success. Any creature can use an action to wipe acid off itself or another creature it can reach."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Earth Eruption. When it is burrowing within 10 ft. of the surface, the ankheg can rise without spending movement into a 10-ft. square directly above it. The square becomes difficult terrain. Each creature on the ground in it makes a DC 14 Dexterity save. On a failure, the ankheg pushes it 5 ft. into an unoccupied space of the ankheg’s choice and rubble Restrains it. A creature can use an action to free itself or another creature within reach. On a success, the creature moves 5 ft. into an unoccupied space of its own choice."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Skitter. When a creature attacks the ankheg, it can move up to half its speed without provoking opportunity attacks."
-            ]
-          },
-          {
-            "title": "Villain Actions",
-            "lines": [
-              "Each can be used once per encounter after an enemy’s turn. The ankheg can use them in any order, at most one per round.\nBig Bug! Every enemy within 30 ft. that can see the ankheg makes a DC 13 Wisdom save or is Frightened of it for 1 minute. The enemy repeats the save at the end of each of its turns, ending the fear on a success.\nQuick Burrow. If the ankheg is Grappled, end that condition for it. It burrows up to twice its speed without provoking opportunity attacks. Grappling a Large or smaller creature does not halve its speed during this move.\nAcid Bath. Each creature within 15 ft. makes a DC 13 Dexterity save, taking 7 (2d6) acid damage on a failure or half on a success."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485772-ankheg-mcdm",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/272/1000/1000/638512253647329755.png",
         "art": [
@@ -12939,7 +12761,17 @@
             "file": "/assets/library/monsters/ankheg.png",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ankheg"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "art": [

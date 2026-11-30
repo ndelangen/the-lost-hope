@@ -45,7 +45,7 @@ def ability_for(bonus,scores,prof,cands=('str','dex')):
 def split_abilities(lines):
   # Join, then split on "Name. " headings (Capitalized words followed by optional parenthetical then '.')
   text=' '.join(x.strip() for l in lines for x in l.split('\n') if x.strip())
-  parts=re.split(r'(?:(?<=^)|(?<=\. )|(?<=\.\) ))((?:[A-Z][\w’\'-]*)(?: (?:[A-Z][\w’\'-]*|of|the|and|to|in|a|from|with|by|\d+))*(?: \([^)]*\))?)\. ',text)
+  parts=re.split(r'(?:(?<=^)|(?<=\. )|(?<=\.\) ))((?:[A-Z][\w’\'-]*)(?::? (?:[A-Z][\w’\'-]*|of|the|and|to|in|a|from|with|by|on|but|for|at|into|over|upon|\d+))*(?: \([^)]*\))?)\. ',text)
   res=[]; i=1
   pre=parts[0].strip()
   while i<len(parts):

@@ -948,6 +948,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2014: ['plane_shift_amonkhet', 'plane_shift_zendikar'],
     srd_5_1: [],
   },
+  anduin_wrynn: {
+    d_d_world_of_warcraft: [],
+  },
   angatra: {
     tome_of_beasts: [],
   },
@@ -1083,6 +1086,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     keys_from_the_golden_vault: [],
   },
   ankheg: {
+    flee_mortals: [],
     monster_manual_2014: ['ddex2_01_city_of_danger', 'princes_of_the_apocalypse_online_supplement'],
     monster_manual_2024: [],
     srd_5_1: [],
@@ -11098,6 +11102,7 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   mercykiller_bloodhound: {
     morte_s_planar_parade: [],
+    planescape_adventures_in_the_multiverse: [],
   },
   merfolk: {
     monster_manual_2014: [],
@@ -13752,6 +13757,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     ravenloft_the_horrors_within: [],
     van_richten_s_guide_to_ravenloft: [],
   },
+  relic_sloth: {
+    strixhaven_a_curriculum_of_chaos: [],
+  },
   rellan_ropewalk: {
     the_lost_hope_dm_library: [],
   },
@@ -14201,6 +14209,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   sanbalet: {
     ghosts_of_saltmarsh: [],
+  },
+  sanctified_knight: {
+    monsters_of_drakkenheim: [],
   },
   sanctified_monk: {
     monsters_of_drakkenheim: [],
