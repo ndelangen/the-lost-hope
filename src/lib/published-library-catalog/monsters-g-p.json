@@ -4620,7 +4620,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/giant-eagle.png",
+            "file": "/assets/library/beasts/giant-eagle.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -4673,7 +4673,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-eagle.png",
+            "file": "/assets/library/beasts/giant-eagle.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -4697,7 +4697,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/giant-eagle.png",
+            "file": "/assets/library/beasts/giant-eagle.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -4721,7 +4721,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/giant-eagle.png",
+            "file": "/assets/library/beasts/giant-eagle.webp",
             "credit": "The Lost Hope"
           }
         ],
@@ -4803,7 +4803,7 @@
             "credit": "OpenAI ImageGen"
           },
           {
-            "file": "/assets/library/beasts/giant-eagle.png",
+            "file": "/assets/library/beasts/giant-eagle.webp",
             "credit": "The Lost Hope"
           }
         ]
@@ -4815,7 +4815,7 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/giant-eagle.png",
+        "file": "/assets/library/beasts/giant-eagle.webp",
         "credit": "The Lost Hope"
       },
       {
@@ -5023,7 +5023,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/9/896/1000/1000/636334287498492864.jpeg",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-fire-beetle.png",
+            "file": "/assets/library/beasts/giant-fire-beetle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5091,7 +5091,7 @@
         "label": "SRD 5.1",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-fire-beetle.png",
+            "file": "/assets/library/beasts/giant-fire-beetle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5111,7 +5111,7 @@
         "label": "SRD 5.2.1",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-fire-beetle.png",
+            "file": "/assets/library/beasts/giant-fire-beetle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5131,7 +5131,7 @@
         "label": "Basic Rules (2018)",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-fire-beetle.png",
+            "file": "/assets/library/beasts/giant-fire-beetle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5153,7 +5153,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/47138/864/1000/1000/638741964115265335.png",
         "art": [
           {
-            "file": "/assets/library/beasts/giant-fire-beetle.png",
+            "file": "/assets/library/beasts/giant-fire-beetle.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -5223,7 +5223,7 @@
         "credit": "OpenAI ImageGen · The Lost Hope"
       },
       {
-        "file": "/assets/library/beasts/giant-fire-beetle.png",
+        "file": "/assets/library/beasts/giant-fire-beetle.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
