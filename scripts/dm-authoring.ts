@@ -18,6 +18,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
+import sharp from 'sharp'
 import type { Plugin, ViteDevServer } from 'vite'
 
 import type { Tokens } from '../src/definitions/tokens.ts'
@@ -33,6 +34,7 @@ import {
 } from '../src/lib/npc-authoring.ts'
 import { adjustTokens, tokensSource, withCounts } from '../src/lib/pc-tokens.ts'
 import { GENERATED_REFS_PATH, generateRefs } from './generate-refs.ts'
+import { ART_WEBP_QUALITY } from './image-sources.ts'
 
 type PortraitJob = { description: string } & (
   | { state: 'running'; startedAt: number }
@@ -209,15 +211,17 @@ async function installPortrait(slug: string, png: string) {
   if (size.width !== size.height)
     throw new Error(`Portrait is ${size.width}×${size.height}, not square`)
 
-  const repositoryPath = `assets/images/content/npcs/${slug}.png`
-  const logicalSource = `/assets/npcs/${slug}.png`
+  const repositoryPath = `assets/images/content/npcs/${slug}.webp`
+  const logicalSource = `/assets/npcs/${slug}.webp`
   await mkdir(path.join(ROOT, 'assets/images/content/npcs'), { recursive: true })
-  await copyFile(png, path.join(ROOT, repositoryPath))
+  await sharp(bytes)
+    .webp({ quality: ART_WEBP_QUALITY, effort: 6 })
+    .toFile(path.join(ROOT, repositoryPath))
 
   const sourcesPath = path.join(ROOT, 'scripts/image-sources.ts')
   const sources = await readFile(sourcesPath, 'utf8')
   if (!sources.includes(`'${repositoryPath}'`)) {
-    const marker = 'export const RESPONSIVE_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n'
+    const marker = 'export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n'
     if (!sources.includes(marker)) throw new Error('Could not find the image source list')
     const entry = `  {\n    id: '${slug}',\n    role: 'avatar',\n    logicalSource: '${logicalSource}',\n    repositoryPath: '${repositoryPath}',\n  },\n`
     await writeFile(sourcesPath, sources.replace(marker, marker + entry))

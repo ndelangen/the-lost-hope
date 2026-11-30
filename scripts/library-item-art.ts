@@ -14,7 +14,7 @@ import { promisify } from 'node:util'
 import sharp from 'sharp'
 
 import { runCodex } from './dm-authoring.ts'
-import { LIBRARY_ART_WEBP_QUALITY } from './image-sources.ts'
+import { ART_WEBP_QUALITY } from './image-sources.ts'
 
 const ROOT = process.cwd()
 const CATALOG = path.join(ROOT, 'src/lib/published-library-catalog/entries.json')
@@ -142,7 +142,7 @@ async function installPicture(slug: string, png: string) {
   const logicalSource = `/assets/library/items/${slug}.webp`
   await mkdir(path.join(ROOT, path.dirname(repositoryPath)), { recursive: true })
   await sharp(png)
-    .webp({ quality: LIBRARY_ART_WEBP_QUALITY, effort: 6 })
+    .webp({ quality: ART_WEBP_QUALITY, effort: 6 })
     .toFile(path.join(ROOT, repositoryPath))
 
   const sources = JSON.parse(await readFile(IMAGE_SOURCES, 'utf8')) as { logicalSource: string }[]
