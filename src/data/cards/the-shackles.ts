@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: false,
+  image: '/assets/cards/the-shackles.webp',
   text: 'Magical chains bind you, reducing your movement speed by half and preventing you from taking the Dash action. You cannot fly, teleport, or use any form of enhanced movement. Only a wish spell can remove these shackles.',
   drawback: 'Movement speed halved, no Dash/fly/teleport',
 })

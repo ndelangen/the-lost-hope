@@ -2,6 +2,7 @@ import { Star } from 'lucide-react'
 import type { ComponentType, CSSProperties, ReactNode } from 'react'
 import { GiCastleRuins, GiCursedStar, GiJesterHat, GiKey, GiScales } from 'react-icons/gi'
 
+import { ResponsiveImage } from '#/components/responsive-image'
 import type { CardTone, DeckCard } from '#/lib/deck'
 import { cn } from '#/lib/utils'
 
@@ -43,9 +44,10 @@ export function DeckCardFace({
     <div className={cn(cardShape, className)}>
       <div className={cn(cardBody, 'ring-[0.9cqw] ring-inset', tone.edge)}>
         {card.image ? (
-          <img
+          <ResponsiveImage
             src={card.image}
             alt=""
+            sizes="(min-width: 640px) 18rem, 50vw"
             loading="lazy"
             draggable={false}
             className="absolute inset-0 size-full object-cover"
@@ -88,8 +90,22 @@ export function DeckCardFace({
   )
 }
 
-/** The back every card of the deck shares. */
-export function DeckCardBack({ className }: { className?: string }) {
+/** The back every card of the deck shares: the deck's own artwork, or a drawn pattern until then. */
+export function DeckCardBack({ image, className }: { image?: string; className?: string }) {
+  if (image)
+    return (
+      <div className={cn(cardShape, className)} aria-hidden>
+        <div className={cn(cardBody, 'ring-[0.9cqw] ring-amber-200/60 ring-inset')}>
+          <ResponsiveImage
+            src={image}
+            alt=""
+            sizes="(min-width: 640px) 18rem, 50vw"
+            draggable={false}
+            className="absolute inset-0 size-full object-cover"
+          />
+        </div>
+      </div>
+    )
   return (
     <div className={cn(cardShape, className)} aria-hidden>
       <div
@@ -113,10 +129,13 @@ export function DeckCardBack({ className }: { className?: string }) {
  */
 export function DeckCardFlip({
   delay = 0,
+  back,
   className,
   children,
 }: {
   delay?: number
+  /** The deck's back artwork. */
+  back?: string
   className?: string
   children: ReactNode
 }) {
@@ -127,7 +146,7 @@ export function DeckCardFlip({
         style={{ '--deck-flip-delay': `${delay}ms` } as CSSProperties}
       >
         <div className="deck-flip-face">{children}</div>
-        <DeckCardBack className="deck-flip-face deck-flip-back absolute inset-0" />
+        <DeckCardBack image={back} className="deck-flip-face deck-flip-back absolute inset-0" />
       </div>
     </div>
   )

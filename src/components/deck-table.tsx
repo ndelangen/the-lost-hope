@@ -42,9 +42,12 @@ export function deckCardAnchor(slug: string) {
  */
 export function DeckTable({
   cards: deckCards,
+  back,
   drawing,
 }: {
   cards: readonly (DeckCard & { slug: string })[]
+  /** The artwork on the back of the deck's cards. */
+  back?: string
   /** Show the draw tool; without it the table only lists the cards. */
   drawing: boolean
 }) {
@@ -152,12 +155,21 @@ export function DeckTable({
               {remaining.length > 0 ? (
                 <>
                   {remaining.length > 2 ? (
-                    <DeckCardBack className="absolute inset-0 translate-x-2 translate-y-2 opacity-60" />
+                    <DeckCardBack
+                      image={back}
+                      className="absolute inset-0 translate-x-2 translate-y-2 opacity-60"
+                    />
                   ) : null}
                   {remaining.length > 1 ? (
-                    <DeckCardBack className="absolute inset-0 translate-x-1 translate-y-1 opacity-80" />
+                    <DeckCardBack
+                      image={back}
+                      className="absolute inset-0 translate-x-1 translate-y-1 opacity-80"
+                    />
                   ) : null}
-                  <DeckCardBack className="transition-transform duration-200 group-hover:-translate-y-1.5 group-hover:-rotate-2 group-active:translate-y-0" />
+                  <DeckCardBack
+                    image={back}
+                    className="transition-transform duration-200 group-hover:-translate-y-1.5 group-hover:-rotate-2 group-active:translate-y-0"
+                  />
                 </>
               ) : (
                 <div className="border-border text-muted-foreground grid aspect-[5/7] place-items-center rounded-lg border-2 border-dashed p-2 text-center text-xs">
@@ -241,7 +253,7 @@ export function DeckTable({
                     aria-label={`Open ${card.name}`}
                     className="mx-auto w-48 rounded-lg outline-offset-4 sm:w-full"
                   >
-                    <DeckCardFlip delay={delay}>
+                    <DeckCardFlip delay={delay} back={back}>
                       <DeckCardFace card={card} />
                     </DeckCardFlip>
                   </button>

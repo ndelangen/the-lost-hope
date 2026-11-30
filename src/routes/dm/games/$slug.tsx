@@ -12,7 +12,7 @@ import { GameRules } from '#/components/game-rules'
 import type { EntityRef } from '#/definitions/kind'
 import { refLink, reverseLinks } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
-import { gameDeckCards, houseEdgeText } from '#/lib/games'
+import { gameDeckBack, gameDeckCards, houseEdgeText } from '#/lib/games'
 
 const games: Readonly<
   Record<string, (typeof SOURCE_REGISTRIES.game)[keyof typeof SOURCE_REGISTRIES.game]>
@@ -86,7 +86,7 @@ function DmGameRoute() {
               <ContentRenderer content={game.background} />
             </Section>
           ) : null}
-          {deck.length > 0 ? <DeckTable cards={deck} drawing /> : null}
+          {deck.length > 0 ? <DeckTable cards={deck} back={gameDeckBack(game)} drawing /> : null}
           <Section title="In played events">
             {events.length > 0 ? (
               <ul className="grid gap-1 text-sm">

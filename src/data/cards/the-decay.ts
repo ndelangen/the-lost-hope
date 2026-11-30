@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: false,
+  image: '/assets/cards/the-decay.webp',
   text: 'Your maximum hit points are reduced by 1d6 + your Constitution modifier. This reduction is permanent and cannot be restored by normal means. Only a wish spell can restore these hit points.',
   drawback: 'Permanent reduction to max HP',
 })

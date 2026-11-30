@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Key',
   tone: 'good',
   classic: true,
+  image: '/assets/cards/the-key.webp',
   text: 'A rare or rarer magic weapon with which you are proficient appears in your hands. The DM chooses the weapon.',
   benefit: 'Rare or rarer magic weapon',
 })

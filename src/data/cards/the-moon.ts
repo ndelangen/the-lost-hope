@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Star',
   tone: 'good',
   classic: true,
+  image: '/assets/cards/the-moon.webp',
   text: 'You are granted the ability to cast the wish spell 1d3 times.',
   benefit: 'Cast wish 1d3 times',
 })

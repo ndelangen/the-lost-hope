@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Star',
   tone: 'good',
   classic: true,
+  image: '/assets/cards/the-star.webp',
   text: "Increase one of your Ability Scores by 2. The score can exceed 20 but can't exceed 24.",
   benefit: '+2 to one ability score (max 24)',
 })

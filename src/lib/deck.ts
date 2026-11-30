@@ -51,6 +51,7 @@ export function buildDeckCards(
     benefit: card.benefit,
     drawback: card.drawback,
     extraDraws: card.extraDraws,
+    image: card.image,
     draws: draws
       .filter((draw) => draw.card === key)
       .map(({ by, at, day }) => ({

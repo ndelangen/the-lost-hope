@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Key',
   tone: 'good',
   classic: false,
+  image: '/assets/cards/the-dragon.webp',
   text: 'A young dragon of a color determined by the DM becomes your ally. It serves you loyally and will fight by your side. The dragon matures normally and its loyalty remains even after it reaches adulthood.',
   benefit: 'Gain a young dragon as a permanent ally',
 })

@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Star',
   tone: 'good',
   classic: false,
+  image: '/assets/cards/the-sage.webp',
   text: 'You gain proficiency in one skill of your choice and expertise (double proficiency) in that skill. Additionally, you gain advantage on all Intelligence and Wisdom saving throws.',
   benefit: 'Proficiency and expertise in one skill, advantage on Int/Wis saves',
 })

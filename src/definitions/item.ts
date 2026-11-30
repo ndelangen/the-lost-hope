@@ -57,6 +57,9 @@ const Item = deriveSlug(
     .strictObject({
       name: z.string().describe('The canonical name of the item'),
       avatar: MediaUrl.optional().describe('The square artwork for this item'),
+      cardBack: MediaUrl.optional().describe(
+        'For a deck of cards: the artwork on the back every card shares, at 2:3 portrait',
+      ),
       icon: z
         .string()
         .describe(

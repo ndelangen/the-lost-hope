@@ -7,6 +7,7 @@ export default createCard({
   suit: 'Ruin',
   tone: 'bad',
   classic: false,
+  image: '/assets/cards/the-pain.webp',
   text: 'You are wracked with constant pain. You take a -1 penalty to all ability scores. This penalty is permanent and cannot be removed except by a wish spell or divine intervention.',
   drawback: 'Permanent -1 to all ability scores',
 })
