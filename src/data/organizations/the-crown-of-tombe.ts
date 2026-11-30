@@ -15,6 +15,9 @@ export default createOrganization({
       'The Crown still governs, but how it exists and how it governs has changed beyond recognition over the generations. Over those years politics took the pact out of conversation and living memory, and the story was twisted in many ways. Its terms could be renegotiated; nobody remembers that.',
     ],
     [
+      'What the people still have and remember is the Charter of Preservation: the surviving document they uphold as law. It stems from the pact, but it has been amended many, many times, refers to other documents and details, and has morphed almost beyond recognition. It now says that leaving Tombe is not allowed, which the pact never said; that the dragon kills all who would come or leave; that it will take tribute or destroy everything; that being tribute is, in the end, a citizen’s duty; and that anyone who believes themselves too important to their community has the right to a hearing.',
+    ],
+    [
       'The records are still there, old versions of the texts included, for anyone who truly wants them. They suffer from too many revisions, and it is so much easier to say the Tyrant is the problem. The Crown has spent so long on how to meet the quota that it is locked into this exact arrangement and sees no way out.',
     ],
     [
@@ -24,7 +27,7 @@ export default createOrganization({
       'There are processes, procedures and hearings for someone who is indispensable to their community or family. Anyone can offer themselves in another’s place. Prisoners are more likely to be picked.',
     ],
     [
-      'Almost nobody runs, even when death is a month away. Leaving breaks the pact, and someone else is chosen in your place, so the social pressure not to let your family pay your tribute is immense. There is nowhere to go. There are many stories of ships that left and came back with everyone aboard dead, and stories of the Tyrant coming to collect those who leave. As in Bostrom’s fable, the people simply accept this way of life.',
+      'Almost nobody runs, even when death is a month away. Leaving breaks the Charter, and someone else is chosen in your place, so the social pressure not to let your family pay your tribute is immense. There is nowhere to go. There are many stories of ships that left and came back with everyone aboard dead, and stories of the Tyrant coming to collect those who leave. As in Bostrom’s fable, the people simply accept this way of life.',
     ],
   ],
 })
