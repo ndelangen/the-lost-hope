@@ -29,6 +29,12 @@ export default createLocation({
       'The people and the Tyrant are stuck in a feedback loop and now depend on each other completely. If the dragon stopped eating, the population would explode, and large parts of the economy and culture are built on the tribute. Tombe has no military at all: without the Tyrant anyone could conquer it.',
     ],
     [
+      'Its people have not seen another species, or spoken Common, for a very long time. Anyone who is not human, or does not seem so, causes major distress. Visitors need some way to translate.',
+    ],
+    [
+      'Magic has almost died out. People do not live long, magic takes years to master, and Tombe lives day by day, relying on machines and technology instead. Steam locomotives carry people between its cities.',
+    ],
+    [
       'Shape and terrain take inspiration from Taiwan: a long island with at least one large mountain.',
     ],
     [
