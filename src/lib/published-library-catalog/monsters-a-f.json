@@ -4044,195 +4044,6 @@
   },
   {
     "type": "monsters",
-    "slug": "afsoun-ghorbani",
-    "name": "Afsoun Ghorbani",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-dc32f995dd069df339a88fc5",
-        "label": "Journeys through the Radiant Citadel",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 12",
-              "Initiative · 2",
-              "XP · 8400",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · tag elf, prefix High",
-              "Alignment · chaotic good"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Fey Ancestry, Dagger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any six languages", "Elvish", "any six languages, Elvish"]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Arcana +13",
-              "History +13",
-              "Perception +6",
-              "Arcana +13, History +13, Perception +6"
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["High Elf"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid, chaotic good"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Saving Throws Int +9, Wis +6 Skills Arcana +13, History +13, Perception +6 Damage Resistances bludgeoning, piercing, slashing (nonmagical (from stoneskin)) Senses darkvision 60 ft., passive Perception 12 Languages any six languages, Elvish"
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Magic Resistance. The archmage has advantage on saving throws against spells and other magical effects. Spellcasting. The archmage is an 18th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks). The archmage can cast disguise self and invisibility at will and has the following wizard spells prepared: Cantrips (at will): fire bolt, light, mage hand, prestidigitation, shocking grasp 1st level (4 slots): detect magic, identify, mage armor,* magic missile 2nd level (3 slots): detect thoughts, mirror image, misty step 3rd level (3 slots): counterspell, fly, lightning bolt 4th level (3 slots): banishment, fire shield, stoneskin* 5th level (3 slots): cone of cold, scrying, wall of force 6th level (1 slot): globe of invulnerability 7th level (1 slot): teleport 8th level (1 slot): mind blank* 9th level (1 slot): time stop *The archmage casts these spells on itself before combat. Fey Ancestry. Advantage on saves against charm. Magical sleep fails."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger. Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage. Archmages are powerful (and usually quite old) spellcasters dedicated to the study of the arcane arts. Benevolent ones counsel kings and queens, while evil ones rule as tyrants and pursue lichdom. Those who are neither good nor evil sequester themselves in remote towers to practice their magic without interruption. An archmage typically has one or more apprentice mages, and an archmage’s abode has numerous magical wards and guardians to discourage interlopers."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Applied the named source templates to the base creature.",
-              "AC 15 with mage armor"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Magic Resistance", "Fey Ancestry · Charmed"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "At will · disguise self, invisibility",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
-              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Journeys through the Radiant Citadel, p. 162 · https://5e.tools/bestiary.html#afsoun%20ghorbani_jttrc",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#afsoun%20ghorbani_jttrc"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/afsoun-ghorbani.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "agathe-silverspoon",
     "name": "Agathe Silverspoon",
     "summary": "",
@@ -9324,23 +9135,7 @@
             "key": "quests_from_the_infinite_staircase"
           }
         }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/android.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "android-aerialist",
-    "name": "Android Aerialist",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+      },
       {
         "id": "printing-d7f7952cbc167aa05c307d8f",
         "label": "Quests from the Infinite Staircase",
@@ -9444,24 +9239,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#android%20aerialist_qftis"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/android-aerialist.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "android-diplomat",
-    "name": "Android Diplomat",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#android%20aerialist_qftis",
+        "variantName": "Aerialist",
+        "art": [
+          {
+            "file": "/assets/library/creatures/android-aerialist.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-d8c5fcdd26685083a507bd32",
         "label": "Quests from the Infinite Staircase",
@@ -9570,24 +9356,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#android%20diplomat_qftis"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/android-diplomat.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "android-diver",
-    "name": "Android Diver",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#android%20diplomat_qftis",
+        "variantName": "Diplomat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/android-diplomat.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-9eb2aab0bd6323a9e771102c",
         "label": "Quests from the Infinite Staircase",
@@ -9687,24 +9464,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#android%20diver_qftis"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/android-diver.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "android-duelist",
-    "name": "Android Duelist",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#android%20diver_qftis",
+        "variantName": "Diver",
+        "art": [
+          {
+            "file": "/assets/library/creatures/android-diver.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-2bb8b849c96ab3e4f4b58c13",
         "label": "Quests from the Infinite Staircase",
@@ -9808,24 +9576,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#android%20duelist_qftis"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/android-duelist.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "android-medic",
-    "name": "Android Medic",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#android%20duelist_qftis",
+        "variantName": "Duelist",
+        "art": [
+          {
+            "file": "/assets/library/creatures/android-duelist.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-61728265ef29374ebd3ba917",
         "label": "Quests from the Infinite Staircase",
@@ -9934,24 +9693,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#android%20medic_qftis"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/android-medic.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "android-sentry",
-    "name": "Android Sentry",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#android%20medic_qftis",
+        "variantName": "Medic",
+        "art": [
+          {
+            "file": "/assets/library/creatures/android-medic.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-1ef7483ad9ee5e4564771071",
         "label": "Quests from the Infinite Staircase",
@@ -10051,13 +9801,20 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#android%20sentry_qftis"
+        "source": "https://5e.tools/bestiary.html#android%20sentry_qftis",
+        "variantName": "Sentry",
+        "art": [
+          {
+            "file": "/assets/library/creatures/android-sentry.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/android-sentry.png",
+        "file": "/assets/library/creatures/android.png",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -13798,17 +13555,7 @@
             "key": "mythic_odysseys_of_theros"
           }
         }
-      }
-    ],
-    "groups": ["Construct"]
-  },
-  {
-    "type": "monsters",
-    "slug": "anvilwrought-raptor-familiar",
-    "name": "Anvilwrought Raptor Familiar",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+      },
       {
         "id": "printing-e36485c9783345258b9d",
         "label": "Mythic Odysseys of Theros",
@@ -13889,7 +13636,14 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#anvilwrought%20raptor%20familiar_mot"
+        "source": "https://5e.tools/bestiary.html#anvilwrought%20raptor%20familiar_mot",
+        "variantName": "Familiar",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/anvilwrought-raptor-familiar-b9f1526607013929.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Construct"],
@@ -15737,6 +15491,1084 @@
           }
         ],
         "variantName": "Familiar"
+      },
+      {
+        "id": "printing-dc32f995dd069df339a88fc5",
+        "label": "Journeys through the Radiant Citadel",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 99",
+              "Hit dice · 18d8 + 18",
+              "Challenge · 12",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · 30 ft.",
+              "Passive Perception · 12",
+              "Initiative · 2",
+              "XP · 8400",
+              "Strength · 10",
+              "Dexterity · 14",
+              "Constitution · 12",
+              "Intelligence · 20",
+              "Wisdom · 15",
+              "Charisma · 16",
+              "Creature tags · tag elf, prefix High",
+              "Alignment · chaotic good"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Fey Ancestry, Dagger."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 60 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": ["any six languages", "Elvish", "any six languages, Elvish"]
+          },
+          {
+            "title": "Skills",
+            "lines": [
+              "Arcana +13",
+              "History +13",
+              "Perception +6",
+              "Arcana +13, History +13, Perception +6"
+            ]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
+              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["High Elf"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Medium humanoid, chaotic good"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": [
+              "Saving Throws Int +9, Wis +6 Skills Arcana +13, History +13, Perception +6 Damage Resistances bludgeoning, piercing, slashing (nonmagical (from stoneskin)) Senses darkvision 60 ft., passive Perception 12 Languages any six languages, Elvish"
+            ]
+          },
+          {
+            "title": "Traits",
+            "lines": [
+              "Magic Resistance. The archmage has advantage on saving throws against spells and other magical effects. Spellcasting. The archmage is an 18th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks). The archmage can cast disguise self and invisibility at will and has the following wizard spells prepared: Cantrips (at will): fire bolt, light, mage hand, prestidigitation, shocking grasp 1st level (4 slots): detect magic, identify, mage armor,* magic missile 2nd level (3 slots): detect thoughts, mirror image, misty step 3rd level (3 slots): counterspell, fly, lightning bolt 4th level (3 slots): banishment, fire shield, stoneskin* 5th level (3 slots): cone of cold, scrying, wall of force 6th level (1 slot): globe of invulnerability 7th level (1 slot): teleport 8th level (1 slot): mind blank* 9th level (1 slot): time stop *The archmage casts these spells on itself before combat. Fey Ancestry. Advantage on saves against charm. Magical sleep fails."
+            ]
+          },
+          {
+            "title": "Actions",
+            "lines": [
+              "Dagger. Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage. Archmages are powerful (and usually quite old) spellcasters dedicated to the study of the arcane arts. Benevolent ones counsel kings and queens, while evil ones rule as tyrants and pursue lichdom. Those who are neither good nor evil sequester themselves in remote towers to practice their magic without interruption. An archmage typically has one or more apprentice mages, and an archmage’s abode has numerous magical wards and guardians to discourage interlopers."
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "Applied the named source templates to the base creature.",
+              "AC 15 with mage armor"
+            ]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Magic Resistance", "Fey Ancestry · Charmed"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
+              "At will · disguise self, invisibility",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
+              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
+              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
+              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
+              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
+              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
+              "Level 6 (1 slots) · globe of invulnerability",
+              "Level 7 (1 slots) · teleport",
+              "Level 8 (1 slots) · mind blank*",
+              "Level 9 (1 slots) · time stop"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Journeys through the Radiant Citadel, p. 162 · https://5e.tools/bestiary.html#afsoun%20ghorbani_jttrc",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
+              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
+              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
+              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
+              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
+              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
+              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
+              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
+              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
+              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
+              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
+              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
+              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Stat block",
+        "source": "https://5e.tools/bestiary.html#afsoun%20ghorbani_jttrc",
+        "variantName": "Afsoun Ghorbani",
+        "art": [
+          {
+            "file": "/assets/library/creatures/afsoun-ghorbani.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-66a446e0b5a9a0bbc14a54a7",
+        "label": "Waterdeep: Dungeon of the Mad Mage",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 99",
+              "Hit dice · 18d8 + 18",
+              "Challenge · 12",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 12",
+              "Initiative · 2",
+              "Strength · 10",
+              "Dexterity · 14",
+              "Constitution · 12",
+              "Intelligence · 20",
+              "Wisdom · 15",
+              "Charisma · 16",
+              "Creature tags · tag elf, prefix Drow",
+              "Alignment · neutral evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Fey Ancestry, Sunlight Sensitivity."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 120 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "Abyssal",
+              "Common",
+              "Dwarvish",
+              "Elvish",
+              "Goblin",
+              "Undercommon",
+              "Abyssal, Common, Dwarvish, Elvish, Goblin, Undercommon"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": [
+              "Arcana +13",
+              "History +13",
+              "Perception +6",
+              "Arcana +13, History +13, Perception +6"
+            ]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
+              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Drow (Levitate)"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Magic Resistance", "Fey Ancestry · charmed", "Sunlight Sensitivity"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)",
+              "Summon Demon (1/Day) · 1/Day"
+            ]
+          },
+          {
+            "title": "Spellcasting mechanics",
+            "lines": [
+              "Spellcasting · +9 to hit · disguise self · invisibility",
+              "Innate Spellcasting"
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": [
+              "Magic Resistance",
+              "Fey Ancestry · Charmed",
+              "Sunlight Sensitivity · Perception"
+            ]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft.",
+              "Summon Demon (1/Day) · within 60 feet · 0 hit points"
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
+              "At will · disguise self, invisibility",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
+              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
+              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
+              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
+              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
+              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
+              "Level 6 (1 slots) · globe of invulnerability",
+              "Level 7 (1 slots) · teleport",
+              "Level 8 (1 slots) · mind blank*",
+              "Level 9 (1 slots) · time stop",
+              "Innate Spellcasting · Charisma · DC 15 · Dancing lights · Darkness · Faerie fire · Levitate",
+              "At will · dancing lights",
+              "1/day each · darkness, faerie fire, levitate (self only)"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Waterdeep: Dungeon of the Mad Mage, p. 169 · https://5e.tools/bestiary.html#drivvin%20freth_wdmm",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
+              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
+              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
+              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
+              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
+              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
+              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
+              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
+              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
+              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
+              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
+              "Dancing lights (spell) · https://5e.tools/spells.html#dancing%20lights_phb",
+              "Darkness (spell) · https://5e.tools/spells.html#darkness_phb",
+              "Faerie fire (spell) · https://5e.tools/spells.html#faerie%20fire_phb",
+              "Levitate (spell) · https://5e.tools/spells.html#levitate_phb",
+              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
+              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
+              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#drivvin%20freth_wdmm",
+        "variantName": "Drivvin Freth"
+      },
+      {
+        "id": "printing-5d331476f467750b846caf9e",
+        "label": "Waterdeep: Dungeon of the Mad Mage",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 99",
+              "Hit dice · 18d8 + 18",
+              "Challenge · 12",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 25 ft.",
+              "Passive Perception · 12",
+              "Initiative · 2",
+              "Strength · 10",
+              "Dexterity · 14",
+              "Constitution · 12",
+              "Intelligence · 20",
+              "Wisdom · 15",
+              "Charisma · 16",
+              "Creature tags · tag dwarf, prefix Duergar",
+              "Alignment · lawful evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Dwarven Resilience, Dagger."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 120 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "Common",
+              "Dwarvish",
+              "Infernal",
+              "Terran",
+              "Troglodyte",
+              "Undercommon",
+              "Common, Dwarvish, Infernal, Terran, Troglodyte, Undercommon"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Arcana +13", "History +13", "Arcana +13, History +13"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
+              "poison",
+              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin), poison"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Duergar"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Magic Resistance", "Dwarven Resilience"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)",
+              "Enlarge (Recharges after a Short or Long Rest)",
+              "Invisibility (Recharges after a Short or Long Rest) · invisible"
+            ]
+          },
+          {
+            "title": "Spellcasting mechanics",
+            "lines": ["Spellcasting · +9 to hit · disguise self · invisibility"]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Magic Resistance", "Dwarven Resilience"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft.",
+              "Enlarge (Recharges after a Short or Long Rest) · 1 minute",
+              "Invisibility (Recharges after a Short or Long Rest) · 1 hour · Invisible · Concentration"
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Fire shield · Otiluke's Resilient Sphere · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
+              "At will · disguise self, invisibility",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
+              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
+              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
+              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
+              "Level 4 (3 slots) · fire shield, Otiluke's Resilient Sphere, stoneskin*",
+              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
+              "Level 6 (1 slots) · globe of invulnerability",
+              "Level 7 (1 slots) · teleport",
+              "Level 8 (1 slots) · mind blank*",
+              "Level 9 (1 slots) · time stop"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Waterdeep: Dungeon of the Mad Mage, p. 271 · https://5e.tools/bestiary.html#valtagar%20steelshadow_wdmm",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
+              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
+              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
+              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
+              "Otiluke's Resilient Sphere (spell) · https://5e.tools/spells.html#otiluke's%20resilient%20sphere_phb",
+              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
+              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
+              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
+              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
+              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
+              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
+              "Invisible (condition) · https://5e.tools/conditionsdiseases.html#invisible_phb",
+              "Concentration (status) · https://5e.tools/conditionsdiseases.html#concentration_phb",
+              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#valtagar%20steelshadow_wdmm",
+        "variantName": "Valtagar Steelshadow",
+        "art": [
+          {
+            "file": "/assets/library/creatures/valtagar-steelshadow.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-bbd9735d0ee840f0c5ede295",
+        "label": "Out of the Abyss",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 99",
+              "Hit dice · 18d8 + 18",
+              "Challenge · 12",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · 30 ft.",
+              "Passive Perception · 12",
+              "Initiative · 2",
+              "XP · 8400",
+              "Strength · 10",
+              "Dexterity · 14",
+              "Constitution · 12",
+              "Intelligence · 20",
+              "Wisdom · 15",
+              "Charisma · 16",
+              "Creature tags · tag elf, prefix Drow",
+              "Alignment · neutral evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Fey Ancestry, Sunlight Sensitivity."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 120 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "any six languages",
+              "Elvish",
+              "Undercommon",
+              "any six languages, Elvish, Undercommon"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": [
+              "Arcana +13",
+              "History +13",
+              "Perception +6",
+              "Arcana +13, History +13, Perception +6"
+            ]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
+              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Drow (Levitate)"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Medium humanoid, neutral evil"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": [
+              "Saving Throws Int +9, Wis +6 Skills Arcana +13, History +13, Perception +6 Damage Resistances bludgeoning, piercing, slashing (nonmagical (from stoneskin)) Senses darkvision 120 ft., passive Perception 12 Languages any six languages, Elvish, Undercommon"
+            ]
+          },
+          {
+            "title": "Traits",
+            "lines": [
+              "Magic Resistance. The archmage has advantage on saving throws against spells and other magical effects. Spellcasting. The archmage is an 18th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks). The archmage can cast disguise self and invisibility at will and has the following wizard spells prepared: Cantrips (at will): fire bolt, light, mage hand, prestidigitation, shocking grasp 1st level (4 slots): detect magic, identify, mage armor,* magic missile 2nd level (3 slots): detect thoughts, mirror image, misty step 3rd level (3 slots): counterspell, fly, lightning bolt 4th level (3 slots): banishment, fire shield, stoneskin* 5th level (3 slots): cone of cold, scrying, wall of force 6th level (1 slot): globe of invulnerability 7th level (1 slot): teleport 8th level (1 slot): mind blank* 9th level (1 slot): time stop *The archmage casts these spells on itself before combat. Fey Ancestry. Advantage on saves against charm. Magical sleep fails. Sunlight Sensitivity. Direct sunlight imposes disadvantage on attacks and sight-based Perception checks. Innate spells use Cha, save DC 15, with no material components. At will: dancing lights. 1/day each: darkness, faerie fire, levitate (self only)."
+            ]
+          },
+          {
+            "title": "Actions",
+            "lines": [
+              "Dagger. Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 4 (1d4 + 2) piercing damage. Archmages are powerful (and usually quite old) spellcasters dedicated to the study of the arcane arts. Benevolent ones counsel kings and queens, while evil ones rule as tyrants and pursue lichdom. Those who are neither good nor evil sequester themselves in remote towers to practice their magic without interruption. An archmage typically has one or more apprentice mages, and an archmage’s abode has numerous magical wards and guardians to discourage interlopers."
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "Applied the named source templates to the base creature.",
+              "AC 15 with mage armor"
+            ]
+          },
+          {
+            "title": "Traits reference",
+            "lines": [
+              "Magic Resistance",
+              "Fey Ancestry · Charmed",
+              "Sunlight Sensitivity · Perception"
+            ]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
+              "At will · disguise self, invisibility",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
+              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
+              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
+              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
+              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
+              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
+              "Level 6 (1 slots) · globe of invulnerability",
+              "Level 7 (1 slots) · teleport",
+              "Level 8 (1 slots) · mind blank*",
+              "Level 9 (1 slots) · time stop",
+              "Innate Spellcasting · Charisma · DC 15 · Dancing lights · Darkness · Faerie fire · Levitate",
+              "At will · dancing lights",
+              "1/day each · darkness, faerie fire, levitate (self only)"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Out of the Abyss, p. 155 · https://5e.tools/bestiary.html#vizeran%20devir_oota",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
+              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
+              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
+              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
+              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
+              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
+              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
+              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
+              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
+              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
+              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
+              "Dancing lights (spell) · https://5e.tools/spells.html#dancing%20lights_phb",
+              "Darkness (spell) · https://5e.tools/spells.html#darkness_phb",
+              "Faerie fire (spell) · https://5e.tools/spells.html#faerie%20fire_phb",
+              "Levitate (spell) · https://5e.tools/spells.html#levitate_phb",
+              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
+              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
+              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Stat block",
+        "source": "https://5e.tools/bestiary.html#vizeran%20devir_oota",
+        "variantName": "Vizeran DeVir",
+        "art": [
+          {
+            "file": "/assets/library/creatures/vizeran-devir.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-ccc07b37e5f0755a90d4bf3a",
+        "label": "Candlekeep Mysteries",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 144",
+              "Hit dice · 18d8 + 18",
+              "Challenge · 12",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft., swim 30 ft.",
+              "Passive Perception · 12",
+              "Initiative · 2",
+              "Strength · 10",
+              "Dexterity · 14",
+              "Constitution · 12",
+              "Intelligence · 20",
+              "Wisdom · 15",
+              "Charisma · 16",
+              "Creature tags · tag genasi, prefix Water",
+              "Alignment · any alignment"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Amphibious, Dagger."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "Aquan",
+              "Common",
+              "Primordial",
+              "Sahuagin",
+              "Undercommon",
+              "Aquan, Common, Primordial, Sahuagin, Undercommon"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Arcana +13", "History +13", "Arcana +13, History +13"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
+              "acid",
+              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin), acid"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Water Genasi"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Magic Resistance", "Amphibious"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)"
+            ]
+          },
+          {
+            "title": "Spellcasting mechanics",
+            "lines": ["Spellcasting · +9 to hit · disguise self · invisibility"]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Magic Resistance", "Amphibious"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Conjure elemental · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
+              "At will · disguise self, invisibility",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
+              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
+              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
+              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
+              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
+              "Level 5 (3 slots) · cone of cold, conjure elemental, scrying, wall of force",
+              "Level 6 (1 slots) · globe of invulnerability",
+              "Level 7 (1 slots) · teleport",
+              "Level 8 (1 slots) · mind blank*",
+              "Level 9 (1 slots) · time stop"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Candlekeep Mysteries, p. 145 · https://5e.tools/bestiary.html#zikran_cm",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
+              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
+              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
+              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
+              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
+              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Conjure elemental (spell) · https://5e.tools/spells.html#conjure%20elemental_phb",
+              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
+              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
+              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
+              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
+              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
+              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
+              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#zikran_cm",
+        "variantName": "Zikran",
+        "art": [
+          {
+            "file": "/assets/library/creatures/zikran.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-c2bee09dad15aaea4fd5b021",
+        "label": "Waterdeep: Dungeon of the Mad Mage",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 99",
+              "Hit dice · 18d8 + 18",
+              "Challenge · 12",
+              "Size · Small",
+              "Type · Humanoid",
+              "Speed · walk 25 ft.",
+              "Passive Perception · 12",
+              "Initiative · 2",
+              "Strength · 10",
+              "Dexterity · 14",
+              "Constitution · 12",
+              "Intelligence · 20",
+              "Wisdom · 15",
+              "Charisma · 16",
+              "Creature tags · tag gnome, prefix Rock",
+              "Alignment · chaotic good"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Small humanoid with challenge rating 12. Named abilities include Magic Resistance, Gnome Cunning, Dagger."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 60 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "Aquan",
+              "Auran",
+              "Common",
+              "Gnomish",
+              "Ignan",
+              "Terran",
+              "Aquan, Auran, Common, Gnomish, Ignan, Terran"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Arcana +13", "History +13", "Arcana +13, History +13"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
+              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Rock Gnome"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["15 · with mage armor"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Magic Resistance", "Gnome Cunning"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)"
+            ]
+          },
+          {
+            "title": "Spellcasting mechanics",
+            "lines": ["Spellcasting · +9 to hit · disguise self · invisibility"]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Magic Resistance", "Gnome Cunning"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft."
+            ]
+          },
+          {
+            "title": "Spellcasting reference",
+            "lines": [
+              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Confusion · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
+              "At will · disguise self, invisibility",
+              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
+              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
+              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
+              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
+              "Level 4 (3 slots) · confusion, fire shield, stoneskin*",
+              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
+              "Level 6 (1 slots) · globe of invulnerability",
+              "Level 7 (1 slots) · teleport",
+              "Level 8 (1 slots) · mind blank*",
+              "Level 9 (1 slots) · time stop"
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Archmage"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Waterdeep: Dungeon of the Mad Mage, p. 176 · https://5e.tools/bestiary.html#zox%20clammersham_wdmm",
+              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
+              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
+              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
+              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
+              "Light (spell) · https://5e.tools/spells.html#light_phb",
+              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
+              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
+              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
+              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
+              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
+              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
+              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
+              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
+              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
+              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
+              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
+              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
+              "Confusion (spell) · https://5e.tools/spells.html#confusion_phb",
+              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
+              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
+              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
+              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
+              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
+              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
+              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
+              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
+              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
+              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#zox%20clammersham_wdmm",
+        "variantName": "Zox Clammersham",
+        "art": [
+          {
+            "file": "/assets/library/creatures/zox-clammersham.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -25473,134 +26305,6 @@
       }
     ],
     "groups": ["Celestial"]
-  },
-  {
-    "type": "monsters",
-    "slug": "battlehammer-dwarf",
-    "name": "Battlehammer Dwarf",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-84d876184cfb6cb2bb6f3c45",
-        "label": "Icewind Dale: Rime of the Frostmaiden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 16",
-              "Hit dice · 3d8 + 3",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 15",
-              "Initiative · 2",
-              "Strength · 11",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 11",
-              "Wisdom · 13",
-              "Charisma · 11",
-              "Creature tags · tag dwarf, prefix Mountain",
-              "Alignment · lawful good"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/2. Named abilities include Keen Hearing and Sight, Dwarven Resilience, Handaxe."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "any one language (usually Common)",
-              "Dwarvish",
-              "any one language (usually Common), Dwarvish"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Nature +4",
-              "Perception +5",
-              "Stealth +6",
-              "Survival +5",
-              "Nature +4, Perception +5, Stealth +6, Survival +5"
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Scout"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Mountain Dwarf"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Keen Hearing and Sight", "Dwarven Resilience"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack · 2 attacks",
-              "Handaxe · melee or ranged · +2 to hit · reach 5 ft. · range 20/60 ft. · 1d6 slashing (hit)",
-              "Light Crossbow · ranged · +4 to hit · 1d8 + 2 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Keen Hearing and Sight · Perception", "Dwarven Resilience"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Handaxe · Melee or ranged attack · +2 to hit · 1d6 + 0 slashing damage · reach 5 ft. · range 20/60 ft.",
-              "Light Crossbow · Ranged attack · +4 to hit · 1d8 + 2 piercing damage"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Scout"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Icewind Dale: Rime of the Frostmaiden, p. 107 · https://5e.tools/bestiary.html#battlehammer%20dwarf_idrotf",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Scout (creature) · https://5e.tools/bestiary.html#scout_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#battlehammer%20dwarf_idrotf"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/battlehammer-dwarf.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -51372,6 +52076,106 @@
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
+      },
+      {
+        "id": "printing-cb2ce57b1046cc60083eca1e",
+        "label": "Infernal Machine Rebuild",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 9",
+              "Hit dice · 2d8",
+              "Challenge · 1/8",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 25 ft.",
+              "Passive Perception · 10",
+              "Initiative · 1",
+              "Strength · 11",
+              "Dexterity · 12",
+              "Constitution · 10",
+              "Intelligence · 10",
+              "Wisdom · 11",
+              "Charisma · 10",
+              "Creature tags · tag dwarf, prefix Mountain",
+              "Alignment · lawful neutral chaotic neutral evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 1/8. Named abilities include Dark Devotion, Dwarven Resilience, Pick or Hammer."
+            ]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 60 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "any one language (usually Common)",
+              "Dwarvish",
+              "any one language (usually Common), Dwarvish"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Deception +2", "Religion +2", "Deception +2, Religion +2"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": ["poison"]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Cultist"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Mountain Dwarf"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Dark Devotion · charmed · frightened", "Dwarven Resilience"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": ["Pick or Hammer · melee · +3 to hit · reach 5 ft. · 1d6 + 1 piercing (hit)"]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Dark Devotion · Charmed · Frightened", "Dwarven Resilience"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": ["Pick or Hammer · Melee attack · +3 to hit · 1d6 + 1 · reach 5 ft."]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Cultist"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Infernal Machine Rebuild, p. 15 · https://5e.tools/bestiary.html#dwarven%20worker_imr",
+              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
+              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
+              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
+              "Cultist (creature) · https://5e.tools/bestiary.html#cultist_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#dwarven%20worker_imr",
+        "variantName": "Dwarven Worker"
       }
     ],
     "art": [
@@ -65523,9 +66327,154 @@
             "key": "rise_of_tiamat"
           }
         }
+      },
+      {
+        "id": "printing-1ed41dc7aa4f8da59b3c1d80",
+        "label": "Rise of Tiamat",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 16",
+              "Hit points · 110",
+              "Hit dice · 17d8 + 34",
+              "Challenge · 7",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 25 ft.",
+              "Passive Perception · 11",
+              "Initiative · 4",
+              "Strength · 11",
+              "Dexterity · 18",
+              "Constitution · 14",
+              "Intelligence · 13",
+              "Wisdom · 12",
+              "Charisma · 16",
+              "Creature tags · tag dwarf, prefix Mountain",
+              "Alignment · neutral evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 7. Named abilities include 5etools Note, Dragon Fanatic, Fanatic Advantage."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Wis +4", "Wisdom +4"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 60 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": [
+              "Common",
+              "Draconic",
+              "Infernal",
+              "Dwarvish",
+              "Common, Draconic, Infernal, Dwarvish"
+            ]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Deception +6", "Stealth +7", "Deception +6, Stealth +7"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": [
+              "acid, cold, fire, lightning, poison (one of the following:)",
+              "poison",
+              "one of the following: acid, cold, fire, lightning, poison, poison"
+            ]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Dragonsoul"]
+          },
+          {
+            "title": "Applied templates",
+            "lines": ["Mountain Dwarf"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": [
+              "5etools Note",
+              "Dragon Fanatic · charmed · frightened",
+              "Fanatic Advantage · 3d6 damage",
+              "Limited Flight",
+              "Pack Tactics · incapacitated",
+              "Dwarven Resilience"
+            ]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Multiattack",
+              "Shortsword · melee · +7 to hit · reach 5 ft. · 1d6 + 3 piercing (hit) · 3d6 damage (hit)",
+              "Orb of Dragon's Breath (3/Day) · ranged · +7 to hit · range 90 ft. · 3/Day · 6d8 damage (hit)"
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": ["Applied the named source templates to the base creature."]
+          },
+          {
+            "title": "Traits reference",
+            "lines": [
+              "5etools Note · Dragonsoul",
+              "Dragon Fanatic · Charmed · Frightened",
+              "Fanatic Advantage · 3d6",
+              "Limited Flight",
+              "Pack Tactics · within 5 feet · Incapacitated",
+              "Dwarven Resilience"
+            ]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Multiattack",
+              "Shortsword · Melee attack · +7 to hit · 1d6 + 3 piercing damage · 3d6 · reach 5 ft.",
+              "Orb of Dragon's Breath (3/Day) · Ranged attack · +7 to hit · 6d8 · range 90 ft."
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Dragonsoul"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "The Rise of Tiamat, p. 9 · https://5e.tools/bestiary.html#varram_rot",
+              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
+              "Dragonsoul (creature) · https://5e.tools/bestiary.html#dragonsoul_rot",
+              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
+              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
+              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#varram_rot",
+        "variantName": "Varram",
+        "art": [
+          {
+            "file": "/assets/library/creatures/varram.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/creatures/varram.png",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -67939,202 +68888,6 @@
       }
     ],
     "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "drivvin-freth",
-    "name": "Drivvin Freth",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-66a446e0b5a9a0bbc14a54a7",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 99",
-              "Hit dice · 18d8 + 18",
-              "Challenge · 12",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Initiative · 2",
-              "Strength · 10",
-              "Dexterity · 14",
-              "Constitution · 12",
-              "Intelligence · 20",
-              "Wisdom · 15",
-              "Charisma · 16",
-              "Creature tags · tag elf, prefix Drow",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 12. Named abilities include Magic Resistance, Fey Ancestry, Sunlight Sensitivity."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +9", "Wis +6", "Intelligence +9, Wisdom +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 120 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "Abyssal",
-              "Common",
-              "Dwarvish",
-              "Elvish",
-              "Goblin",
-              "Undercommon",
-              "Abyssal, Common, Dwarvish, Elvish, Goblin, Undercommon"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": [
-              "Arcana +13",
-              "History +13",
-              "Perception +6",
-              "Arcana +13, History +13, Perception +6"
-            ]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "bludgeoning, piercing, slashing (nonmagical (from stoneskin))",
-              "damage from spells, nonmagical bludgeoning, piercing, slashing (from stoneskin)"
-            ]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Drow (Levitate)"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["15 · with mage armor"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Magic Resistance", "Fey Ancestry · charmed", "Sunlight Sensitivity"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Dagger · melee or ranged · +6 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 2 piercing (hit)",
-              "Summon Demon (1/Day) · 1/Day"
-            ]
-          },
-          {
-            "title": "Spellcasting mechanics",
-            "lines": [
-              "Spellcasting · +9 to hit · disguise self · invisibility",
-              "Innate Spellcasting"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "Magic Resistance",
-              "Fey Ancestry · Charmed",
-              "Sunlight Sensitivity · Perception"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Dagger · Melee or ranged attack · +6 to hit · 1d4 + 2 piercing damage · reach 5 ft. · range 20/60 ft.",
-              "Summon Demon (1/Day) · within 60 feet · 0 hit points"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 17 · +9 to hit · Disguise self · Invisibility · Fire bolt · Light · Mage hand · Prestidigitation · Shocking grasp · Detect magic · Identify · Mage armor · Magic missile · Detect thoughts · Mirror image · Misty step · Counterspell · Fly · Lightning bolt · Banishment · Fire shield · Stoneskin · Cone of cold · Scrying · Wall of force · Globe of invulnerability · Teleport · Mind blank · Time stop",
-              "At will · disguise self, invisibility",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation, shocking grasp",
-              "Level 1 (4 slots) · detect magic, identify, mage armor*, magic missile",
-              "Level 2 (3 slots) · detect thoughts, mirror image, misty step",
-              "Level 3 (3 slots) · counterspell, fly, lightning bolt",
-              "Level 4 (3 slots) · banishment, fire shield, stoneskin*",
-              "Level 5 (3 slots) · cone of cold, scrying, wall of force",
-              "Level 6 (1 slots) · globe of invulnerability",
-              "Level 7 (1 slots) · teleport",
-              "Level 8 (1 slots) · mind blank*",
-              "Level 9 (1 slots) · time stop",
-              "Innate Spellcasting · Charisma · DC 15 · Dancing lights · Darkness · Faerie fire · Levitate",
-              "At will · dancing lights",
-              "1/day each · darkness, faerie fire, levitate (self only)"
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Archmage"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 169 · https://5e.tools/bestiary.html#drivvin%20freth_wdmm",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Disguise self (spell) · https://5e.tools/spells.html#disguise%20self_phb",
-              "Invisibility (spell) · https://5e.tools/spells.html#invisibility_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Shocking grasp (spell) · https://5e.tools/spells.html#shocking%20grasp_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Identify (spell) · https://5e.tools/spells.html#identify_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Detect thoughts (spell) · https://5e.tools/spells.html#detect%20thoughts_phb",
-              "Mirror image (spell) · https://5e.tools/spells.html#mirror%20image_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Lightning bolt (spell) · https://5e.tools/spells.html#lightning%20bolt_phb",
-              "Banishment (spell) · https://5e.tools/spells.html#banishment_phb",
-              "Fire shield (spell) · https://5e.tools/spells.html#fire%20shield_phb",
-              "Stoneskin (spell) · https://5e.tools/spells.html#stoneskin_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Scrying (spell) · https://5e.tools/spells.html#scrying_phb",
-              "Wall of force (spell) · https://5e.tools/spells.html#wall%20of%20force_phb",
-              "Globe of invulnerability (spell) · https://5e.tools/spells.html#globe%20of%20invulnerability_phb",
-              "Teleport (spell) · https://5e.tools/spells.html#teleport_phb",
-              "Mind blank (spell) · https://5e.tools/spells.html#mind%20blank_phb",
-              "Time stop (spell) · https://5e.tools/spells.html#time%20stop_phb",
-              "Dancing lights (spell) · https://5e.tools/spells.html#dancing%20lights_phb",
-              "Darkness (spell) · https://5e.tools/spells.html#darkness_phb",
-              "Faerie fire (spell) · https://5e.tools/spells.html#faerie%20fire_phb",
-              "Levitate (spell) · https://5e.tools/spells.html#levitate_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Archmage (creature) · https://5e.tools/bestiary.html#archmage_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#drivvin%20freth_wdmm"
-      }
-    ],
-    "groups": ["Humanoid"]
   },
   {
     "type": "monsters",
@@ -72293,115 +73046,6 @@
   },
   {
     "type": "monsters",
-    "slug": "dwarven-worker",
-    "name": "Dwarven Worker",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-cb2ce57b1046cc60083eca1e",
-        "label": "Infernal Machine Rebuild",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Challenge · 1/8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 25 ft.",
-              "Passive Perception · 10",
-              "Initiative · 1",
-              "Strength · 11",
-              "Dexterity · 12",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 11",
-              "Charisma · 10",
-              "Creature tags · tag dwarf, prefix Mountain",
-              "Alignment · lawful neutral chaotic neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 1/8. Named abilities include Dark Devotion, Dwarven Resilience, Pick or Hammer."
-            ]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": [
-              "any one language (usually Common)",
-              "Dwarvish",
-              "any one language (usually Common), Dwarvish"
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +2", "Religion +2", "Deception +2, Religion +2"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Cultist"]
-          },
-          {
-            "title": "Applied templates",
-            "lines": ["Mountain Dwarf"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Dark Devotion · charmed · frightened", "Dwarven Resilience"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": ["Pick or Hammer · melee · +3 to hit · reach 5 ft. · 1d6 + 1 piercing (hit)"]
-          },
-          {
-            "title": "Table notes",
-            "lines": ["Applied the named source templates to the base creature."]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Dark Devotion · Charmed · Frightened", "Dwarven Resilience"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Pick or Hammer · Melee attack · +3 to hit · 1d6 + 1 · reach 5 ft."]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Cultist"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Infernal Machine Rebuild, p. 15 · https://5e.tools/bestiary.html#dwarven%20worker_imr",
-              "Leather armor (item) · https://5e.tools/items.html#leather%20armor_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Cultist (creature) · https://5e.tools/bestiary.html#cultist_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dwarven%20worker_imr"
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
     "slug": "dybbuk",
     "name": "Dybbuk",
     "summary": "",
@@ -74316,883 +74960,6 @@
       }
     ],
     "groups": ["Aberration"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-all-abilities",
-    "name": "Elder Vampire: All Abilities",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-3e210821a2fdb39489bcdd2c",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft., fly 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Creature tags · shapechanger",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Shapechanger, Gorger."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)", "Shapechanger", "Gorger"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence",
-              "Charm · DC 17 Wisdom save · within 30 feet · 24 hours · Charmed"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Cleric Spellcasting · Wisdom · DC 13 · +5 to hit · Priest · Light · Sacred flame · Thaumaturgy · Cure wounds · Guiding bolt · Sanctuary · Lesser restoration · Spiritual weapon · Dispel magic · Spirit guardians",
-              "Cantrips · light, sacred flame, thaumaturgy",
-              "Level 1 (4 slots) · cure wounds, guiding bolt, sanctuary",
-              "Level 2 (3 slots) · lesser restoration, spiritual weapon",
-              "Level 3 (2 slots) · dispel magic, spirit guardians",
-              "Wizard Spellcasting · Intelligence · DC 14 · +6 to hit · Mage · Fire bolt · Light · Mage hand · Prestidigitation · Detect magic · Mage armor · Magic missile · Shield · Misty step · Suggestion · Counterspell · Fireball · Fly · Greater invisibility · Ice storm · Cone of cold",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation",
-              "Level 1 (4 slots) · detect magic, mage armor, magic missile, shield",
-              "Level 2 (3 slots) · misty step, suggestion",
-              "Level 3 (3 slots) · counterspell, fireball, fly",
-              "Level 4 (3 slots) · greater invisibility, ice storm",
-              "Level 5 (1 slots) · cone of cold"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20all%20abilities_psi",
-              "Priest (creature) · https://5e.tools/bestiary.html#priest_mm",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Thaumaturgy (spell) · https://5e.tools/spells.html#thaumaturgy_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Guiding bolt (spell) · https://5e.tools/spells.html#guiding%20bolt_phb",
-              "Sanctuary (spell) · https://5e.tools/spells.html#sanctuary_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Spiritual weapon (spell) · https://5e.tools/spells.html#spiritual%20weapon_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Spirit guardians (spell) · https://5e.tools/spells.html#spirit%20guardians_phb",
-              "Mage (creature) · https://5e.tools/bestiary.html#mage_mm",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20all%20abilities_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-charm",
-    "name": "Elder Vampire: Charm",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-964711dad527ec14e2cfc2ec",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Claws, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence",
-              "Charm · DC 17 Wisdom save · within 30 feet · 24 hours · Charmed"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20charm_psi",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20charm_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-flight",
-    "name": "Elder Vampire: Flight",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-de7cb73413d7603eef1c4f14",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft., fly 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Claws, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20flight_psi",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20flight_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-gorger",
-    "name": "Elder Vampire: Gorger",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-8f7f6dc92eb8326dade9dc9f",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Gorger, Claws."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)", "Gorger"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20gorger_psi",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20gorger_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-shapechanger",
-    "name": "Elder Vampire: Shapechanger",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-14dc29c724f076d3dbba4593",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Creature tags · shapechanger",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Shapechanger, Claws."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)", "Shapechanger"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20shapechanger_psi",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20shapechanger_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-spellcastingcleric",
-    "name": "Elder Vampire: Spellcasting—Cleric",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-97dc99319b564beff0a1ab4e",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Claws, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Wisdom · DC 13 · +5 to hit · Priest · Light · Sacred flame · Thaumaturgy · Cure wounds · Guiding bolt · Sanctuary · Lesser restoration · Spiritual weapon · Dispel magic · Spirit guardians",
-              "Cantrips · light, sacred flame, thaumaturgy",
-              "Level 1 (4 slots) · cure wounds, guiding bolt, sanctuary",
-              "Level 2 (3 slots) · lesser restoration, spiritual weapon",
-              "Level 3 (2 slots) · dispel magic, spirit guardians"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20spellcasting%E2%80%94cleric_psi",
-              "Priest (creature) · https://5e.tools/bestiary.html#priest_mm",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Sacred flame (spell) · https://5e.tools/spells.html#sacred%20flame_phb",
-              "Thaumaturgy (spell) · https://5e.tools/spells.html#thaumaturgy_phb",
-              "Cure wounds (spell) · https://5e.tools/spells.html#cure%20wounds_phb",
-              "Guiding bolt (spell) · https://5e.tools/spells.html#guiding%20bolt_phb",
-              "Sanctuary (spell) · https://5e.tools/spells.html#sanctuary_phb",
-              "Lesser restoration (spell) · https://5e.tools/spells.html#lesser%20restoration_phb",
-              "Spiritual weapon (spell) · https://5e.tools/spells.html#spiritual%20weapon_phb",
-              "Dispel magic (spell) · https://5e.tools/spells.html#dispel%20magic_phb",
-              "Spirit guardians (spell) · https://5e.tools/spells.html#spirit%20guardians_phb",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20spellcasting%e2%80%94cleric_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-vampire-spellcastingwizard",
-    "name": "Elder Vampire: Spellcasting—Wizard",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-d76b52bc13b7b3233b64ba70",
-        "label": "Plane Shift: Innistrad",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 82",
-              "Hit dice · 11d8 + 33",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 13",
-              "Strength · 16",
-              "Dexterity · 16",
-              "Constitution · 16",
-              "Intelligence · 11",
-              "Wisdom · 10",
-              "Charisma · 12",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium undead with challenge rating 5. Named abilities include Regeneration, Claws, Bite."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +6", "Wis +3", "Dexterity +6, Wisdom +3"]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 2d4 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 1d6 + 3 piercing · 2d6 necrotic"
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Source variant of Vampire Neonate. Check the variant rules for changes to actions and traits."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3, Stealth +6"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": [
-              "necrotic, bludgeoning, piercing, slashing from nonmagical attacks not made with living wood weapons"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Regeneration · 10 hit points · Holy Water (Flask)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Claws · Melee attack · +6 to hit · 2d4 + 3 slashing damage · Escape DC 13 · reach 5 ft.",
-              "Bite · Melee attack · +6 to hit · 1d6 + 3 piercing damage · 2d6 necrotic damage · reach 5 ft. · Grappled · Incapacitated · Restrained",
-              "Vampiric Glamer · DC 20 · Perception",
-              "Aura of Silence · Silence"
-            ]
-          },
-          {
-            "title": "Spellcasting reference",
-            "lines": [
-              "Spellcasting · Intelligence · DC 14 · +6 to hit · Mage · Fire bolt · Light · Mage hand · Prestidigitation · Detect magic · Mage armor · Magic missile · Shield · Misty step · Suggestion · Counterspell · Fireball · Fly · Greater invisibility · Ice storm · Cone of cold",
-              "Cantrips · fire bolt, light, mage hand, prestidigitation",
-              "Level 1 (4 slots) · detect magic, mage armor, magic missile, shield",
-              "Level 2 (3 slots) · misty step, suggestion",
-              "Level 3 (3 slots) · counterspell, fireball, fly",
-              "Level 4 (3 slots) · greater invisibility, ice storm",
-              "Level 5 (1 slots) · cone of cold"
-            ]
-          },
-          {
-            "title": "Base profile",
-            "lines": ["Vampire Neonate"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Plane Shift: Innistrad, p. 17 · https://5e.tools/bestiary.html#elder%20vampire%3A%20spellcasting%E2%80%94wizard_psi",
-              "Mage (creature) · https://5e.tools/bestiary.html#mage_mm",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Light (spell) · https://5e.tools/spells.html#light_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Prestidigitation (spell) · https://5e.tools/spells.html#prestidigitation_phb",
-              "Detect magic (spell) · https://5e.tools/spells.html#detect%20magic_phb",
-              "Mage armor (spell) · https://5e.tools/spells.html#mage%20armor_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Fly (spell) · https://5e.tools/spells.html#fly_phb",
-              "Greater invisibility (spell) · https://5e.tools/spells.html#greater%20invisibility_phb",
-              "Ice storm (spell) · https://5e.tools/spells.html#ice%20storm_phb",
-              "Cone of cold (spell) · https://5e.tools/spells.html#cone%20of%20cold_phb",
-              "Holy Water (Flask) (item) · https://5e.tools/items.html#holy%20water%20(flask)_phb",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Silence (spell) · https://5e.tools/spells.html#silence_phb",
-              "Vampire Neonate (creature) · https://5e.tools/bestiary.html#vampire%20neonate_psi"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#elder%20vampire%3a%20spellcasting%e2%80%94wizard_psi"
-      }
-    ],
-    "groups": ["Undead"]
   },
   {
     "type": "monsters",

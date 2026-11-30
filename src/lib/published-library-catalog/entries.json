@@ -11832,105 +11832,6 @@
   },
   {
     "type": "monsters",
-    "slug": "diseased-giant-rat",
-    "name": "Diseased Giant Rat",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-f12f41f52b6dc8b40792f43c",
-        "label": "Monster Manual (2014)",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 7",
-              "Hit dice · 2d6",
-              "Challenge · 1/8",
-              "Size · Small",
-              "Type · Beast",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "Initiative · 2",
-              "XP · 25",
-              "Str · 7",
-              "Dex · 15",
-              "Con · 11",
-              "Int · 2",
-              "Wis · 10",
-              "Cha · 4"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Underdark", "Forest", "Swamp", "Urban", "Sewers"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A large brown-gray rat with a coarse coat, rounded ears, pink feet, and a long bare tail."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Darkvision 60 ft. Passive Perception 10. No listed skills or languages."]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Wizards of the Coast, Monster Manual (2014), Appendix A, p. 327, Giant Rat and Variant: Diseased Giant Rats. https://online.anyflip.com/pqhqn/sezy/files/basic-html/page328.html\nThe Bite attack uses the published errata."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Keen Smell. Gain advantage on Wisdom (Perception) checks based on smell.\nPack Tactics. Gain advantage on an attack roll against a creature if an ally of the rat is within 5 ft. of the target and is not incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Bite. +4 to hit in melee, reach 5 ft., one target. On a hit, deal 4 (1d4 + 2) piercing damage. A creature hit must succeed on a DC 10 Constitution save or contract the disease. While the disease persists, the creature can recover HP only by magic and loses 3 (1d6) from its HP maximum every 24 hours. It dies if that reduction brings its HP maximum to 0."
-            ]
-          },
-          {
-            "title": "Variant rules",
-            "lines": [
-              "Keep the Giant Rat’s statistics and traits. Use the sidebar’s replacement Bite with the errata’s attack and damage numbers."
-            ]
-          },
-          {
-            "title": "Giant Rat Disease",
-            "lines": [
-              "A bite hit requires a DC 10 Constitution save. On failure, only magic can restore the victim’s hit points, and its maximum falls by 1d6 every 24 hours. It dies if the maximum reaches zero. Cure the disease to end the reduction."
-            ]
-          },
-          {
-            "title": "Base profiles",
-            "lines": ["Giant Rat"]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "source": "https://www.dndbeyond.com/monsters/288142-diseased-giant-rat",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/5634/469/1000/1000/636886889297359232.jpeg",
-        "status": "Stat block",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/giant-rat-5b455816adf4.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ]
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
     "slug": "dog",
     "name": "Dog",
     "group": "Beast",
@@ -21446,6 +21347,96 @@
           }
         },
         "variantName": "Diseased"
+      },
+      {
+        "id": "printing-f12f41f52b6dc8b40792f43c",
+        "label": "Monster Manual (2014)",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 12",
+              "Hit points · 7",
+              "Hit dice · 2d6",
+              "Challenge · 1/8",
+              "Size · Small",
+              "Type · Beast",
+              "Speed · 30 ft.",
+              "Passive Perception · 10",
+              "Initiative · 2",
+              "XP · 25",
+              "Str · 7",
+              "Dex · 15",
+              "Con · 11",
+              "Int · 2",
+              "Wis · 10",
+              "Cha · 4"
+            ]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["Underdark", "Forest", "Swamp", "Urban", "Sewers"]
+          },
+          {
+            "title": "Appearance",
+            "lines": [
+              "A large brown-gray rat with a coarse coat, rounded ears, pink feet, and a long bare tail."
+            ]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Small Beast, unaligned"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": ["Darkvision 60 ft. Passive Perception 10. No listed skills or languages."]
+          },
+          {
+            "title": "Printed source",
+            "lines": [
+              "Wizards of the Coast, Monster Manual (2014), Appendix A, p. 327, Giant Rat and Variant: Diseased Giant Rats. https://online.anyflip.com/pqhqn/sezy/files/basic-html/page328.html\nThe Bite attack uses the published errata."
+            ]
+          },
+          {
+            "title": "Traits",
+            "lines": [
+              "Keen Smell. Gain advantage on Wisdom (Perception) checks based on smell.\nPack Tactics. Gain advantage on an attack roll against a creature if an ally of the rat is within 5 ft. of the target and is not incapacitated."
+            ]
+          },
+          {
+            "title": "Actions",
+            "lines": [
+              "Bite. +4 to hit in melee, reach 5 ft., one target. On a hit, deal 4 (1d4 + 2) piercing damage. A creature hit must succeed on a DC 10 Constitution save or contract the disease. While the disease persists, the creature can recover HP only by magic and loses 3 (1d6) from its HP maximum every 24 hours. It dies if that reduction brings its HP maximum to 0."
+            ]
+          },
+          {
+            "title": "Variant rules",
+            "lines": [
+              "Keep the Giant Rat’s statistics and traits. Use the sidebar’s replacement Bite with the errata’s attack and damage numbers."
+            ]
+          },
+          {
+            "title": "Giant Rat Disease",
+            "lines": [
+              "A bite hit requires a DC 10 Constitution save. On failure, only magic can restore the victim’s hit points, and its maximum falls by 1d6 every 24 hours. It dies if the maximum reaches zero. Cure the disease to end the reduction."
+            ]
+          },
+          {
+            "title": "Base profiles",
+            "lines": ["Giant Rat"]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "source": "https://www.dndbeyond.com/monsters/288142-diseased-giant-rat",
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/5634/469/1000/1000/636886889297359232.jpeg",
+        "status": "Stat block",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/giant-rat-5b455816adf4.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "variantName": "Diseased Giant Rat"
       }
     ],
     "art": [
