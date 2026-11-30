@@ -65047,5 +65047,10 @@
     "id": "library-7bbd030a4e6f52826016",
     "logicalSource": "/assets/library/creatures/otto-belview.webp",
     "repositoryPath": "assets/images/content/library-release/creatures/otto-belview.webp"
+  },
+  {
+    "id": "library-900784b10461406bfe55",
+    "logicalSource": "/assets/library/items/crossbow-heavy.webp",
+    "repositoryPath": "assets/images/content/library-release/items/crossbow-heavy.webp"
   }
 ]

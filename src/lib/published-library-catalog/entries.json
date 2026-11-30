@@ -271812,6 +271812,12 @@
         ],
         "gm": []
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/crossbow-heavy.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
