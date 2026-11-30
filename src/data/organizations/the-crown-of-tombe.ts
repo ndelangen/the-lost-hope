@@ -23,5 +23,8 @@ export default createOrganization({
     [
       'There are processes, procedures and hearings for someone who is indispensable to their community or family. Anyone can offer themselves in another’s place. Prisoners are more likely to be picked.',
     ],
+    [
+      'Almost nobody runs, even when death is a month away. Leaving breaks the pact, and someone else is chosen in your place, so the social pressure not to let your family pay your tribute is immense. There is nowhere to go. There are many stories of ships that left and came back with everyone aboard dead, and stories of the Tyrant coming to collect those who leave. As in Bostrom’s fable, the people simply accept this way of life.',
+    ],
   ],
 })
