@@ -96509,6 +96509,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/flame-dragon-wyrmling.webp",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -97285,6 +97291,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/adult-flame-dragon.webp",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
