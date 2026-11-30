@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiKrakenTentacle',
   type: 'wilderness',
   parent: refs.locations.the_marshal_s_waters,
-  at: [525, 600],
+  at: [1050, 1200],
   notes: [
     [
       'The seabed far below ',

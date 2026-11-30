@@ -7,8 +7,8 @@ export default createLocation({
   icon: 'gi/GiDrakkar',
   type: 'region',
   parent: refs.locations.hekra,
-  at: [584, 484],
-  map: { url: '/assets/maps/hekragoth.jpg', width: 1536, height: 1024 },
+  at: [1168, 968],
+  map: { url: '/assets/maps/hekragoth.jpg', width: 3072, height: 2048 },
   notes: [['A realm ruled by one of the twelve marshals.']],
   background: [['Naming: Norse and Icelandic sounds.']],
 })
