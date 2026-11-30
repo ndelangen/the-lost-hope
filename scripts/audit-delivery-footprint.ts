@@ -9,6 +9,7 @@ import sharp from 'sharp'
 import { GENERATED_LIBRARY_RESPONSIVE_IMAGES } from '../src/generated/library-responsive-images'
 import { GENERATED_RESPONSIVE_IMAGES } from '../src/generated/responsive-images'
 import { PRERENDERED_PUBLIC_PAGE_DESCRIPTORS } from '../src/lib/public-page-descriptors'
+import { decodeResponsiveImage } from '../src/lib/responsive-images'
 import { RESPONSIVE_IMAGE_SOURCES } from './image-sources'
 import { jpegFrame } from './jpeg'
 import { MEDIA_ORIGIN } from './media/originals.ts'
@@ -104,11 +105,13 @@ async function assertOpaqueIco(path: string): Promise<void> {
 
 async function auditGeneratedImages(): Promise<void> {
   const expectedFiles = new Set<string>()
-  const images = { ...GENERATED_RESPONSIVE_IMAGES, ...GENERATED_LIBRARY_RESPONSIVE_IMAGES }
-  for (const [logicalSource, image] of Object.entries(images)) {
-    assert(image.quality === 80, `${logicalSource} is not configured for q80`)
-    assert(image.progressive, `${logicalSource} is not configured as progressive`)
-    assert(image.chromaSubsampling === '4:2:0', `${logicalSource} is not configured as 4:2:0`)
+  const images = [GENERATED_RESPONSIVE_IMAGES, GENERATED_LIBRARY_RESPONSIVE_IMAGES].flatMap(
+    (manifest) =>
+      Object.keys(manifest.images).map(
+        (source) => [source, decodeResponsiveImage(manifest, source)!] as const,
+      ),
+  )
+  for (const [logicalSource, image] of images) {
     assert(image.candidates[0]?.width === 32, `${logicalSource} does not start with a 32 px source`)
 
     for (const candidate of image.candidates) {

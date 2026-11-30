@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowLeft, BookOpen, ImageOff } from 'lucide-react'
+import { BookOpen, ImageOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { LibraryImage } from '#/components/library/library-image'
+import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
 import {
   libraryBrowseTypes,
@@ -34,9 +35,10 @@ export function LibraryBrowse({
   type?: LibraryType
   group?: string
   page?: number
-  /** The page of results the route's loader built, without printed-text matches. */
+  /** The results the route's loader built, without printed-text matches. */
   view: LibraryBrowseView
   onSearch: (query: string | undefined, group: string | undefined) => void
+  /** Show results through page `page`, as the reader nears the end of the list. */
   onPage: (page: number) => void
 }) {
   // The page hydrates from the results its loader built, so it needs no library index first. A
@@ -58,6 +60,7 @@ export function LibraryBrowse({
   }, [loadedView, dm, q, type, group, page])
   const view = q && widened?.for === loadedView ? widened.view : loadedView
   const { sections, total, pageCount, currentPage, pending, groups } = view
+  const shown = sections.reduce((count, section) => count + section.entries.length, 0)
   const availableTypes = libraryBrowseTypes(Boolean(dm))
 
   return (
@@ -185,7 +188,7 @@ export function LibraryBrowse({
         ) : (
           <>
             {total.toLocaleString()} {total === 1 ? 'entry' : 'entries'}
-            {pageCount > 1 && ` · Page ${currentPage} of ${pageCount}`}
+            {shown < total && ` · showing ${shown.toLocaleString()}`}
           </>
         )}
       </output>
@@ -240,21 +243,8 @@ export function LibraryBrowse({
           </ul>
         </section>
       ))}
-      {pageCount > 1 && (
-        <nav aria-label="Library results" className="flex items-center justify-between gap-3">
-          {currentPage > 1 ? (
-            <button type="button" onClick={() => onPage(currentPage - 1)} className={control}>
-              <ArrowLeft aria-hidden="true" className="size-4" /> Previous
-            </button>
-          ) : (
-            <span />
-          )}
-          {currentPage < pageCount && (
-            <button type="button" onClick={() => onPage(currentPage + 1)} className={control}>
-              Next
-            </button>
-          )}
-        </nav>
+      {currentPage < pageCount && (
+        <LoadMore label="Show more" shown={shown} onMore={() => onPage(currentPage + 1)} />
       )}
       <LibraryAttribution versions={['srd-5-1', 'srd-5-2-1']} />
     </div>

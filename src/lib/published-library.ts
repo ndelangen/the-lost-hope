@@ -199,7 +199,7 @@ export function getLibraryEntry(type: LibraryType, slug: string, dm: boolean, ve
   }
 }
 
-/** How many entries one page of library results shows. */
+/** How many more library results the browse page shows each time the reader nears the end. */
 const RESULTS_PER_PAGE = 36
 
 export type LibraryBrowseEntry = ReturnType<typeof browseLibrary>[number]
@@ -213,9 +213,10 @@ export type LibraryBrowseQuery = {
 }
 
 /**
- * One page of library results as the browse page shows it, grouped under headings. Load the
- * types it reads first: `type`, or every type when it is unset. `printedText` widens a search to
- * printed text once `loadLibrarySearch` has run.
+ * The library results the browse page shows, grouped under headings: the first `page` pages of
+ * them, since the page grows as the reader scrolls. Load the types it reads first: `type`, or
+ * every type when it is unset. `printedText` widens a search to printed text once
+ * `loadLibrarySearch` has run.
  */
 export function libraryBrowseView(
   { dm, q, type, group, page }: LibraryBrowseQuery,
@@ -227,9 +228,8 @@ export function libraryBrowseView(
   // count back rather than show a number that is about to change.
   const pending = Boolean(q) && !printedText
   const currentPage = pending ? (page ?? 1) : Math.min(page ?? 1, pageCount)
-  const start = (currentPage - 1) * RESULTS_PER_PAGE
   const sections: { label: string; entries: LibraryBrowseEntry[] }[] = []
-  for (const entry of entries.slice(start, start + RESULTS_PER_PAGE)) {
+  for (const entry of entries.slice(0, currentPage * RESULTS_PER_PAGE)) {
     const label = type ? (group ?? entry.group) : libraryTypes[entry.type]
     const section = sections.find((candidate) => candidate.label === label)
     if (section) section.entries.push(entry)

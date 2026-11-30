@@ -1,21 +1,18 @@
 import { DEFAULT_AVATAR } from '#/definitions/media'
 import { GENERATED_PUBLIC_ASSET_PATHS } from '#/generated/public-asset-paths'
 import { GENERATED_RESPONSIVE_IMAGES } from '#/generated/responsive-images'
+import { decodeResponsiveImage, type ResponsiveImage } from '#/lib/responsive-images'
 
 const PUBLIC_ASSET_PATHS = new Set<string>(GENERATED_PUBLIC_ASSET_PATHS)
-const RESPONSIVE_IMAGES = GENERATED_RESPONSIVE_IMAGES as Readonly<
-  Record<
-    string,
-    {
-      width: number
-      height: number
-      candidates: ReadonlyArray<{ src: string; width: number; height: number; bytes: number }>
-    }
-  >
->
+const RESPONSIVE_IMAGES = new Map(
+  Object.keys(GENERATED_RESPONSIVE_IMAGES.images).map((source) => [
+    source,
+    decodeResponsiveImage(GENERATED_RESPONSIVE_IMAGES, source)!,
+  ]),
+)
 
-export function responsiveImageFor(source: string) {
-  return RESPONSIVE_IMAGES[source]
+export function responsiveImageFor(source: string): ResponsiveImage | undefined {
+  return RESPONSIVE_IMAGES.get(source)
 }
 
 export function hasPublicAsset(source: string): boolean {

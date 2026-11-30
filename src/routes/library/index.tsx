@@ -33,7 +33,12 @@ function LibraryPage() {
       page={page}
       view={view}
       onPage={(nextPage) =>
-        void navigate({ search: { dm, q, page: nextPage === 1 ? undefined : nextPage } })
+        // Growing the list keeps the reader's place and adds no history step.
+        void navigate({
+          search: { dm, q, page: nextPage === 1 ? undefined : nextPage },
+          replace: true,
+          resetScroll: false,
+        })
       }
       onSearch={(query) => void navigate({ search: { dm, q: query } })}
     />

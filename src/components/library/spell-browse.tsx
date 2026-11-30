@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowLeft, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 
+import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
 import { SPELL_SCHOOLS } from '#/definitions/library'
 import { publicationOf } from '#/lib/library-publications'
@@ -28,7 +29,8 @@ export function SpellBrowse({
   const { classes, books } = spellFacets()
   const pageCount = Math.max(1, Math.ceil(results.length / resultsPerPage))
   const currentPage = Math.min(page ?? 1, pageCount)
-  const shown = results.slice((currentPage - 1) * resultsPerPage, currentPage * resultsPerPage)
+  // The list grows as the reader scrolls: it shows the first `page` pages of spells.
+  const shown = results.slice(0, currentPage * resultsPerPage)
   const select = (name: keyof SpellFilters, value: string) =>
     onChange({
       ...filters,
@@ -136,7 +138,7 @@ export function SpellBrowse({
       </search>
       <output className="text-muted-foreground text-sm">
         {results.length.toLocaleString()} {results.length === 1 ? 'spell' : 'spells'}
-        {pageCount > 1 && ` · Page ${currentPage} of ${pageCount}`}
+        {shown.length < results.length && ` · showing ${shown.length.toLocaleString()}`}
       </output>
       <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {shown.map(({ key, spell }) => (
@@ -155,29 +157,12 @@ export function SpellBrowse({
           </li>
         ))}
       </ul>
-      {pageCount > 1 && (
-        <nav aria-label="Spell results" className="flex items-center justify-between gap-3">
-          {currentPage > 1 ? (
-            <button
-              type="button"
-              className={control}
-              onClick={() => onChange(filters, currentPage - 1)}
-            >
-              <ArrowLeft aria-hidden="true" className="size-4" /> Previous
-            </button>
-          ) : (
-            <span />
-          )}
-          {currentPage < pageCount && (
-            <button
-              type="button"
-              className={control}
-              onClick={() => onChange(filters, currentPage + 1)}
-            >
-              Next
-            </button>
-          )}
-        </nav>
+      {currentPage < pageCount && (
+        <LoadMore
+          label="Show more"
+          shown={shown.length}
+          onMore={() => onChange(filters, currentPage + 1)}
+        />
       )}
       <p className="text-muted-foreground text-xs">
         Spell text is used under each book’s open license; see{' '}
