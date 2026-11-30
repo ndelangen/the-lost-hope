@@ -34,89 +34,13 @@ export default createPublicationMonsters({
         scores: { str: 14, dex: 18, con: 12, int: 3, wis: 10, cha: 3 },
         skills: { perception: 'proficient' },
         senses: { blindsight: 10 },
-        abilities: [
+        options: [
           {
-            key: 'two-heads',
-            name: 'Two Heads',
-            timing: 'trait',
-            icon: 'gi/GiPaw',
-            text: [
-              'It rolls Wisdom (Perception) checks with Advantage, as well as saves against ',
-              rules.blinded,
-              ', ',
-              rules.charmed,
-              ', ',
-              rules.deafened,
-              ', ',
-              rules.frightened,
-              ', ',
-              rules.stunned,
-              ' and being knocked ',
-              rules.unconscious,
-              '.',
-            ],
-            effects: [],
-          },
-          {
-            key: 'multiattack',
-            name: 'Multiattack',
-            timing: 'action',
-            icon: 'gi/GiPaw',
-            text: ['Make two ', { ability: 'bite' }, ' attacks.'],
-          },
-          {
-            key: 'bite',
-            name: 'Bite',
-            timing: 'action',
-            icon: 'gi/GiFangs',
-            intent: 'damage',
-            attack: {
-              kind: 'melee',
-              ability: 'dex',
-              reach: 5,
-              damage: [{ dice: '1d4', type: rules.piercing, addModifier: true }],
-            },
-            save: {
-              ability: 'con',
-              dc: 'con',
-              target: { creatures: 1, range: 5, which: 'it hits' },
-              onFail: {
-                damage: [{ dice: '1d6', type: rules.poison }],
-              },
-            },
-            text: ['On failure or half on success.'],
-            effects: [],
+            key: 'monstrosity',
+            name: 'Monstrosity',
+            abilities: [],
           },
         ],
-      },
-    },
-    amphisbaena_monstrosity: {
-      name: 'Amphisbaena (Monstrosity)',
-      alignment: 'unaligned',
-      languages: [],
-      habitats: ['Coastal wetlands around Dunwater', 'where the adventure places it'],
-      appearance: [
-        [
-          'A snake-shaped creature with a venomous head at each end. It can grasp its other neck to roll like a hoop.',
-        ],
-      ],
-      tableNotes: [
-        ['Rules source: Ghosts of Saltmarsh, p. 230.'],
-        [
-          'Amphisbaena and Amphisbaena (Monstrosity) are two catalog labels for the same Saltmarsh printing.',
-        ],
-        ['Also indexed as Amphisbaena.'],
-      ],
-      stats: {
-        size: 'medium',
-        type: 'monstrosity',
-        cr: '1/2',
-        ac: 14,
-        hitDice: '2d8',
-        speed: { walk: 30, swim: 30 },
-        scores: { str: 14, dex: 18, con: 12, int: 3, wis: 10, cha: 3 },
-        skills: { perception: 'proficient' },
-        senses: { blindsight: 10 },
         abilities: [
           {
             key: 'two-heads',
