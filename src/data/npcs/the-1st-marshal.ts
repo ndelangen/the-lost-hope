@@ -74,7 +74,7 @@ export default createNPC({
       ' stops writing, Tombe barely notices.',
     ],
     [
-      'Anything that approaches Tombe by air or by sea, she sees and destroys before it arrives. She allows ',
+      'Anything that approaches Tombe by air or by sea, she sees and destroys before it arrives. She does not stop anyone from leaving: the Charter’s ban and the stories of her collecting runaways are the Crown’s, not hers. She allows ',
       refs.items.the_twin_caskets,
       ' because they carry only objects.',
     ],
