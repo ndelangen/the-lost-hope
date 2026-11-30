@@ -1928,17 +1928,7 @@
         "label": "Denizens of Darkness",
         "gm": [],
         "edition": "3.0 edition"
-      }
-    ],
-    "groups": ["Unclassified", "Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "geist-horrifying-visage",
-    "name": "Geist: Horrifying Visage",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-4c53b1c7aaace97b440d8bf9",
         "label": "Plane Shift: Innistrad",
@@ -2031,18 +2021,9 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#geist%3a%20horrifying%20visage_psi"
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "geist-intangible-virtue",
-    "name": "Geist: Intangible Virtue",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#geist%3a%20horrifying%20visage_psi",
+        "variantName": "Horrifying Visage"
+      },
       {
         "id": "printing-4eb9d01083c092881b0b159f",
         "label": "Plane Shift: Innistrad",
@@ -2137,10 +2118,11 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#geist%3a%20intangible%20virtue_psi"
+        "source": "https://5e.tools/bestiary.html#geist%3a%20intangible%20virtue_psi",
+        "variantName": "Intangible Virtue"
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Unclassified", "Undead"]
   },
   {
     "type": "monsters",
@@ -2301,22 +2283,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/gelatinous-cube.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "gelatinous-cube-giant-ooze-variant",
-    "name": "Gelatinous Cube (Giant Ooze variant)",
-    "summary": "",
-    "group": "Ooze",
-    "printings": [
+      },
       {
         "id": "printing-cd759d08abad9744ced71643",
         "label": "Waterdeep: Dungeon of the Mad Mage",
@@ -2330,13 +2297,19 @@
             "ref": "publication",
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        }
+        },
+        "variantName": "Giant Ooze",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/gelatinous-cube-giant-ooze-variant-7eb763ed6334f23d.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Ooze"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gelatinous-cube-giant-ooze-variant-7eb763ed6334f23d.png",
+        "file": "/assets/library/monsters/gelatinous-cube.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -2854,17 +2827,7 @@
             "key": "mordenkainen_s_tome_of_foes"
           }
         }
-      }
-    ],
-    "groups": ["Fiend"]
-  },
-  {
-    "type": "monsters",
-    "slug": "geryon-variant",
-    "name": "Geryon (Variant)",
-    "summary": "",
-    "group": "Fiend",
-    "printings": [
+      },
       {
         "id": "printing-3da342834006cf945ed17448",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -2879,7 +2842,14 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Variant",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/geryon-variant-fdcf9b0ecc815aab.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Fiend"],
@@ -3546,22 +3516,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/ghost.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ghost-isabella",
-    "name": "Ghost (Isabella)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-9b604c0db8ea935b07840f90",
         "label": "DDAL04-04 - The Marionette",
@@ -3574,10 +3529,16 @@
             "ref": "publication",
             "key": "ddal04_04_the_marionette"
           }
-        }
+        },
+        "variantName": "Isabella",
+        "art": [
+          {
+            "file": "/assets/library/monsters/ghost.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Undead"],
     "art": [
       {
         "file": "/assets/library/monsters/ghost.png",
@@ -3874,22 +3835,7 @@
         ],
         "edition": "Black Flag Roleplaying",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/ghoul.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ghoul-mcdm",
-    "name": "Ghoul (MCDM)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-0f94b12bda9f64df2aba1224",
         "label": "Flee, Mortals!",
@@ -3907,7 +3853,12 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/ghoul.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -7862,22 +7813,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/gibbering-mouther.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "gibbering-mouther-mcdm",
-    "name": "Gibbering Mouther (MCDM)",
-    "summary": "",
-    "group": "Aberration",
-    "printings": [
+      },
       {
         "id": "printing-4e8d13aa50c89aa70bc525cd",
         "label": "Flee, Mortals!",
@@ -8022,7 +7958,12 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/397/1000/1000/638512253865260070.png"
       }
     ],
-    "groups": ["Aberration"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/gibbering-mouther.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -8149,23 +8090,7 @@
             "key": "spelljammer_academy"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/giff-29e1c529789cf86b.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "giff-gunpowder-keg-variant",
-    "name": "Giff (Gunpowder Keg Variant)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-518c9f7a4c270ccd65989c50",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -8180,13 +8105,20 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Gunpowder Keg",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/giff-gunpowder-keg-variant-72a8c1bb0203c604.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/giff-gunpowder-keg-variant-72a8c1bb0203c604.png",
+        "file": "/assets/library/worker-art/giff-29e1c529789cf86b.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -9955,6 +9887,28 @@
           }
         ],
         "variantName": "summoner variant"
+      },
+      {
+        "id": "printing-69862c86afbaf74861348e72",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20glabrezu_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_glabrezu"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-glabrezu.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -11868,23 +11822,7 @@
         ],
         "edition": "Black Flag Roleplaying",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/deep-gnome-2b0e3cf232b4eebe.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "gnome-deep-svirfneblin",
-    "name": "Gnome, Deep (Svirfneblin)",
-    "group": "Humanoid",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
@@ -11897,12 +11835,20 @@
             "ref": "publication",
             "key": "srd_5_1"
           }
-        }
+        },
+        "variantName": "Svirfneblin",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
+    "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.png",
+        "file": "/assets/library/worker-art/deep-gnome-2b0e3cf232b4eebe.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -12446,22 +12392,7 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/goblin-boss.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "goblin-boss-variant",
-    "name": "Goblin Boss (Variant)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-df0e68987109e048bc0c995c",
         "label": "Phandelver and Below: The Shattered Obelisk",
@@ -12476,13 +12407,19 @@
             "ref": "publication",
             "key": "phandelver_and_below_the_shattered_obelisk"
           }
-        }
+        },
+        "variantName": "Variant",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/goblin-boss-variant-fd6ca18617bb5bcc.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/goblin-boss-variant-fd6ca18617bb5bcc.png",
+        "file": "/assets/library/monsters/goblin-boss.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -15878,22 +15815,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/gray-ooze.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "gray-ooze-psychic",
-    "name": "Gray Ooze (Psychic)",
-    "summary": "",
-    "group": "Ooze",
-    "printings": [
+      },
       {
         "id": "printing-2f468977a578a0e1c9b7caa5",
         "label": "Monster Manual (2014)",
@@ -15913,10 +15835,38 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Psychic"
+      },
+      {
+        "id": "printing-0136ecb2f287a179f0d57103",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20gray%20ooze_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_gray_ooze"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-gray-ooze.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Ooze"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/gray-ooze.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -17272,22 +17222,7 @@
           }
         ],
         "variantName": "Coven Variant"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/green-hag.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "green-hag-mcdm",
-    "name": "Green Hag (MCDM)",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
+      },
       {
         "id": "printing-8b23060c8a7fd90fe67edec6",
         "label": "Flee, Mortals!",
@@ -17305,7 +17240,12 @@
         }
       }
     ],
-    "groups": ["Fey"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/green-hag.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -18270,17 +18210,7 @@
             "key": "plane_shift_ixalan"
           }
         }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "griffin-type-1",
-    "name": "Griffin (Type 1)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-b341884b92b7180ce0ce99e3",
         "label": "Plane Shift: Zendikar",
@@ -18294,18 +18224,9 @@
             "ref": "publication",
             "key": "plane_shift_zendikar"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "griffin-type-2",
-    "name": "Griffin (Type 2)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Type 1"
+      },
       {
         "id": "printing-33045dac29610a16381a0a9f",
         "label": "Plane Shift: Zendikar",
@@ -18319,7 +18240,8 @@
             "ref": "publication",
             "key": "plane_shift_zendikar"
           }
-        }
+        },
+        "variantName": "Type 2"
       }
     ],
     "groups": ["Monstrosity"]
@@ -18547,6 +18469,50 @@
             "credit": "The Lost Hope"
           }
         ]
+      },
+      {
+        "id": "printing-3b4ff52026eea2a2e267c99b",
+        "label": "Flee, Mortals!",
+        "source": "https://www.dndbeyond.com/monsters/4485871-griffon-mcdm",
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/418/1000/1000/638512253903791353.png",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/griffon-mcdm-7a700ff016a1.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "griffon_mcdm"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
+      },
+      {
+        "id": "printing-257509d9da7f114a72473fe4",
+        "label": "Where Evil Lives",
+        "source": "https://www.dndbeyond.com/monsters/4485871-griffon-mcdm",
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/418/1000/1000/638512253903791353.png",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/griffon-mcdm-7a700ff016a1.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "griffon_mcdm"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "where_evil_lives"
+          }
+        }
       }
     ],
     "art": [
@@ -19884,17 +19850,7 @@
             "key": "volo_s_guide_to_monsters"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-blue",
-    "name": "Grung (Blue)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-97b7a92f0b09f17bf1d1612f",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -19914,7 +19870,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Blue"
       },
       {
         "id": "printing-c8f4b7d448db1c74eb71d492",
@@ -19935,18 +19892,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-gold",
-    "name": "Grung (Gold)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Blue"
+      },
       {
         "id": "printing-e9e1c708effad6d50ac4c77f",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -19966,7 +19914,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Gold"
       },
       {
         "id": "printing-81287c5d5c345bd8376e2728",
@@ -19987,18 +19936,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-green",
-    "name": "Grung (Green)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Gold"
+      },
       {
         "id": "printing-62855de0b0e796fff497ea11",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20018,7 +19958,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Green"
       },
       {
         "id": "printing-7f462fbbf0e191f752d4e8cc",
@@ -20039,18 +19980,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-orange",
-    "name": "Grung (Orange)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Green"
+      },
       {
         "id": "printing-69e83e9966a6c10d02680aa1",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20070,7 +20002,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Orange"
       },
       {
         "id": "printing-1bab6dd04ea1803b7022b11b",
@@ -20091,18 +20024,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-purple",
-    "name": "Grung (Purple)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Orange"
+      },
       {
         "id": "printing-a4818250cf82834620bdfd85",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20122,7 +20046,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Purple"
       },
       {
         "id": "printing-d0deaff884b9d917320b1f41",
@@ -20143,18 +20068,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-red",
-    "name": "Grung (Red)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Purple"
+      },
       {
         "id": "printing-6da79f13b93e1235ecf8f713",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20174,7 +20090,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Red"
       },
       {
         "id": "printing-aeca637507c459b1ea30ce73",
@@ -20195,7 +20112,8 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
+        },
+        "variantName": "Red"
       }
     ],
     "groups": ["Humanoid"]
@@ -20253,23 +20171,7 @@
             "key": "volo_s_guide_to_monsters"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/grung-elite-warrior-306c1649886b14e2.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-elite-warrior-blue",
-    "name": "Grung Elite Warrior (Blue)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-a83155bb52125740c338061b",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20289,7 +20191,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Blue"
       },
       {
         "id": "printing-714f5e59bcb2df4419cf1439",
@@ -20310,18 +20213,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-elite-warrior-gold",
-    "name": "Grung Elite Warrior (Gold)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Blue"
+      },
       {
         "id": "printing-17571c55199c66134435aa6e",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20341,7 +20235,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Gold"
       },
       {
         "id": "printing-cf1d83630105fb276743c37e",
@@ -20362,18 +20257,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-elite-warrior-green",
-    "name": "Grung Elite Warrior (Green)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Gold"
+      },
       {
         "id": "printing-e6153603ca2d8bea61af7492",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20393,7 +20279,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Green"
       },
       {
         "id": "printing-83218471249332116347f8b1",
@@ -20414,18 +20301,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-elite-warrior-orange",
-    "name": "Grung Elite Warrior (Orange)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Green"
+      },
       {
         "id": "printing-a036b53e91bb71797c124031",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20445,7 +20323,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Orange"
       },
       {
         "id": "printing-f9a8ab9eed4522654a3ea826",
@@ -20466,18 +20345,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-elite-warrior-purple",
-    "name": "Grung Elite Warrior (Purple)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Orange"
+      },
       {
         "id": "printing-7fa486d3cb91df0045fbc4ac",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20497,7 +20367,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Purple"
       },
       {
         "id": "printing-2c16692461bc5ebd34bcd28e",
@@ -20518,18 +20389,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-elite-warrior-red",
-    "name": "Grung Elite Warrior (Red)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Purple"
+      },
       {
         "id": "printing-7f8bf97f0ce3d1d8366898d9",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20549,7 +20411,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Red"
       },
       {
         "id": "printing-1df27c52b1c4fbfe0f4125e6",
@@ -20570,10 +20433,17 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
+        },
+        "variantName": "Red"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/grung-elite-warrior-306c1649886b14e2.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -20640,17 +20510,7 @@
             "key": "volo_s_guide_to_monsters"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-wildling-blue",
-    "name": "Grung Wildling (Blue)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-82af85689c8ace81dd8b524c",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20670,7 +20530,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Blue"
       },
       {
         "id": "printing-0d05502d5a652682048497da",
@@ -20691,18 +20552,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-wildling-gold",
-    "name": "Grung Wildling (Gold)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Blue"
+      },
       {
         "id": "printing-c81f2892fc0ab812663958dd",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20722,7 +20574,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Gold"
       },
       {
         "id": "printing-dc558b0e608ebf560cbc3602",
@@ -20743,18 +20596,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-wildling-green",
-    "name": "Grung Wildling (Green)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Gold"
+      },
       {
         "id": "printing-ef578aed2a82b51cc4beb938",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20774,7 +20618,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Green"
       },
       {
         "id": "printing-003603228bb1dac677778d55",
@@ -20795,18 +20640,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-wildling-orange",
-    "name": "Grung Wildling (Orange)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Green"
+      },
       {
         "id": "printing-c3e788a99c18aa186b703e9c",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20826,7 +20662,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Orange"
       },
       {
         "id": "printing-0ed0c9df643e72253f9f0c8b",
@@ -20847,18 +20684,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-wildling-purple",
-    "name": "Grung Wildling (Purple)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Orange"
+      },
       {
         "id": "printing-e5e499c9071b529a46021552",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20878,7 +20706,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Purple"
       },
       {
         "id": "printing-a034970a197bab07c4320d7d",
@@ -20899,18 +20728,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "grung-wildling-red",
-    "name": "Grung Wildling (Red)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Purple"
+      },
       {
         "id": "printing-dcc2fdc4b7828b44079de369",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -20930,7 +20750,8 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "Red"
       },
       {
         "id": "printing-2acb158102497ad7267028f5",
@@ -20951,7 +20772,8 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
+        },
+        "variantName": "Red"
       }
     ],
     "groups": ["Humanoid"]
@@ -21666,23 +21488,7 @@
             "credit": "OpenAI ImageGen"
           }
         ]
-      }
-    ],
-    "groups": ["Dragon"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/guard-drake-6ff8d59ebbe98390.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "guard-drake-black",
-    "name": "Guard Drake (Black)",
-    "summary": "",
-    "group": "Dragon",
-    "printings": [
+      },
       {
         "id": "printing-d7af64f6300ae37a6209c26a",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -21702,18 +21508,9 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
-      }
-    ],
-    "groups": ["Dragon"]
-  },
-  {
-    "type": "monsters",
-    "slug": "guard-drake-blue",
-    "name": "Guard Drake (Blue)",
-    "summary": "",
-    "group": "Dragon",
-    "printings": [
+        },
+        "variantName": "Black"
+      },
       {
         "id": "printing-46b8836f05021f4420370c04",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -21733,18 +21530,9 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
-      }
-    ],
-    "groups": ["Dragon"]
-  },
-  {
-    "type": "monsters",
-    "slug": "guard-drake-green",
-    "name": "Guard Drake (Green)",
-    "summary": "",
-    "group": "Dragon",
-    "printings": [
+        },
+        "variantName": "Blue"
+      },
       {
         "id": "printing-159648cd17bae6ed3603eb97",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -21764,18 +21552,9 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
-      }
-    ],
-    "groups": ["Dragon"]
-  },
-  {
-    "type": "monsters",
-    "slug": "guard-drake-red",
-    "name": "Guard Drake (Red)",
-    "summary": "",
-    "group": "Dragon",
-    "printings": [
+        },
+        "variantName": "Green"
+      },
       {
         "id": "printing-c03260b77e621fbaf17ba516",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -21795,18 +21574,9 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
-      }
-    ],
-    "groups": ["Dragon"]
-  },
-  {
-    "type": "monsters",
-    "slug": "guard-drake-white",
-    "name": "Guard Drake (White)",
-    "summary": "",
-    "group": "Dragon",
-    "printings": [
+        },
+        "variantName": "Red"
+      },
       {
         "id": "printing-a2ae68ca7000212f32fb247e",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
@@ -21826,10 +21596,17 @@
             "ref": "publication",
             "key": "mordenkainen_presents_monsters_of_the_multiverse"
           }
-        }
+        },
+        "variantName": "White"
       }
     ],
-    "groups": ["Dragon"]
+    "groups": ["Dragon"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/guard-drake-6ff8d59ebbe98390.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -23669,23 +23446,7 @@
             "key": "princes_of_the_apocalypse_online_supplement"
           }
         }
-      }
-    ],
-    "groups": ["Giant"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/half-ogre-c854cc4c1f8e3b83.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "half-ogre-ogrillon",
-    "name": "Half-Ogre (Ogrillon)",
-    "summary": "",
-    "group": "Giant",
-    "printings": [
+      },
       {
         "id": "printing-2c470d6e2e3a83d62756",
         "label": "Monster Manual (2014)",
@@ -23699,13 +23460,20 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Ogrillon",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/half-ogre-ogrillon-bf77fd9373c6f45e.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Giant"],
     "art": [
       {
-        "file": "/assets/library/worker-art/half-ogre-ogrillon-bf77fd9373c6f45e.webp",
+        "file": "/assets/library/worker-art/half-ogre-c854cc4c1f8e3b83.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -23737,40 +23505,8 @@
   },
   {
     "type": "monsters",
-    "slug": "half-red-dragon-veteran-8334bf81",
-    "name": "Half-Red Dragon Veteran",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-15a28945cb8622a4b60b4c2e",
-        "label": "Monster Manual (2014)",
-        "source": "https://5e.tools/bestiary.html#half-red%20dragon%20veteran_mm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30788/673/1000/1000/638062178858715934.png",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "half_red_dragon_veteran_8334bf81"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2014"
-          }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/half-red-dragon-veteran-cfd1449df68e1e04.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "half-red-dragon-veteran",
-    "name": "Half-­‐Red Dragon Veteran",
+    "name": "Half--Red Dragon Veteran",
     "group": "Humanoid",
     "summary": "",
     "printings": [
@@ -23801,6 +23537,28 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-15a28945cb8622a4b60b4c2e",
+        "label": "Monster Manual (2014)",
+        "source": "https://5e.tools/bestiary.html#half-red%20dragon%20veteran_mm",
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30788/673/1000/1000/638062178858715934.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "half_red_dragon_veteran_8334bf81"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2014"
+          }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/half-red-dragon-veteran-cfd1449df68e1e04.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -24966,22 +24724,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/harpy.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "harpy-mcdm",
-    "name": "Harpy (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-47789cd3749453fb56f50c48",
         "label": "Flee, Mortals!",
@@ -24999,7 +24742,12 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/harpy.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -26907,17 +26655,7 @@
             "key": "plane_shift_zendikar"
           }
         }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "hellion-huge",
-    "name": "Hellion (Huge)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-d46f19b0c372344fe20315a4",
         "label": "Plane Shift: Kaladesh",
@@ -26931,18 +26669,9 @@
             "ref": "publication",
             "key": "plane_shift_kaladesh"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "hellion-large",
-    "name": "Hellion (Large)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Huge"
+      },
       {
         "id": "printing-c3afd975bcb0ad80ca5a1f72",
         "label": "Plane Shift: Kaladesh",
@@ -26956,7 +26685,8 @@
             "ref": "publication",
             "key": "plane_shift_kaladesh"
           }
-        }
+        },
+        "variantName": "Large"
       }
     ],
     "groups": ["Monstrosity"]
@@ -27245,6 +26975,28 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
+      },
+      {
+        "id": "printing-3ecb99239142386696204562",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20helmed%20horror_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_helmed_horror"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-helmed-horror.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Construct"],
@@ -27860,6 +27612,28 @@
           }
         ],
         "edition": "3.5 edition"
+      },
+      {
+        "id": "printing-ce561166a03cff95824f8c80",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20hezrou_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_hezrou"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-hezrou.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -30670,6 +30444,28 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
+      },
+      {
+        "id": "printing-8f6a44945e8219c1bb9e3711",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20hook%20horror_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_hook_horror"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-hook-horror.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Monstrosity"],
@@ -33862,23 +33658,7 @@
             "key": "phandelver_and_below_the_shattered_obelisk"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/iarno-glasstaff-albrek-80d7f791f6f7c5ca.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "iarno-glasstaff-albrek-97f6b642",
-    "name": "Iarno “Glasstaff” Albrek",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-331e2f114dd09ae22132b8de",
         "label": "Phandelver and Below: The Shattered Obelisk",
@@ -33893,7 +33673,13 @@
             "ref": "publication",
             "key": "phandelver_and_below_the_shattered_obelisk"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/iarno-glasstaff-albrek-80d7f791f6f7c5ca.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Humanoid"],
@@ -34058,22 +33844,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/ice-devil.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ice-devil-spear-variant",
-    "name": "Ice Devil (Spear Variant)",
-    "summary": "",
-    "group": "Fiend",
-    "printings": [
+      },
       {
         "id": "printing-ad8f48a2df65477515dc3abc",
         "label": "Monster Manual (2014)",
@@ -34094,10 +33865,16 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Spear"
       }
     ],
-    "groups": ["Fiend"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/ice-devil.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -34242,22 +34019,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/ice-mephit.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ice-mephit-summoner",
-    "name": "Ice Mephit (Summoner)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+      },
       {
         "id": "printing-97e96c2346044eb09903",
         "label": "Monster Manual (2014)",
@@ -34271,10 +34033,16 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Summoner",
+        "art": [
+          {
+            "file": "/assets/library/monsters/ice-mephit.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Elemental"],
     "art": [
       {
         "file": "/assets/library/monsters/ice-mephit.webp",
@@ -36157,17 +35925,7 @@
             "key": "eberron_rising_from_the_last_war"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"]
-  },
-  {
-    "type": "monsters",
-    "slug": "inspired-hashalaq-variant",
-    "name": "Inspired (Hashalaq variant)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-1a8d963fef0da057b1ad1335",
         "label": "Eberron: Rising from the Last War",
@@ -36182,24 +35940,15 @@
             "ref": "publication",
             "key": "eberron_rising_from_the_last_war"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/inspired-hashalaq-variant-38557a23517ec3a4.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "inspired-kalaraq-variant",
-    "name": "Inspired (Kalaraq variant)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Hashalaq",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/inspired-hashalaq-variant-38557a23517ec3a4.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-e405ea4225fdcc97c230c702",
         "label": "Eberron: Rising from the Last War",
@@ -36214,24 +35963,15 @@
             "ref": "publication",
             "key": "eberron_rising_from_the_last_war"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/inspired-kalaraq-variant-ae6664e8446952ba.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "inspired-tsucora-variant",
-    "name": "Inspired (Tsucora variant)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Kalaraq",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/inspired-kalaraq-variant-ae6664e8446952ba.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-b708d2d558151bfc9dda37bd",
         "label": "Eberron: Rising from the Last War",
@@ -36246,13 +35986,20 @@
             "ref": "publication",
             "key": "eberron_rising_from_the_last_war"
           }
-        }
+        },
+        "variantName": "Tsucora",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/inspired-tsucora-variant-4ba639c11d555f90.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/inspired-tsucora-variant-4ba639c11d555f90.png",
+        "file": "/assets/library/worker-art/inspired-hashalaq-variant-38557a23517ec3a4.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -44920,6 +44667,24 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-930ec7aef57deb0827d0aac0",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 3.0", "Type · Humanoid"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/kobold-swiftblade-c1da56d5aadd78b8.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Small Humanoid"],
@@ -44951,9 +44716,33 @@
             "key": "dragons_of_stormwreck_isle"
           }
         }
+      },
+      {
+        "id": "printing-c65d306e6e63d33e4cc8d758",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 0.5", "Type · Humanoid"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/kobold-tinkerer-759484c95f74eac2.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/kobold-tinkerer-759484c95f74eac2.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -45168,6 +44957,24 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-a03772cee7325a4dd95514f0",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 5.0", "Type · Humanoid"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/kobold-witch-cee87f24660fec94.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Small Humanoid"],
@@ -45284,62 +45091,6 @@
   },
   {
     "type": "monsters",
-    "slug": "kobold-swiftblade-0af6992c",
-    "name": "Kobold, Swiftblade",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-930ec7aef57deb0827d0aac0",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 3.0", "Type · Humanoid"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/kobold-swiftblade-c1da56d5aadd78b8.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "kobold-tinkerer-f567bd5c",
-    "name": "Kobold, Tinkerer",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-c65d306e6e63d33e4cc8d758",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 0.5", "Type · Humanoid"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/kobold-tinkerer-759484c95f74eac2.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "kobold-truescale",
     "name": "Kobold, Truescale",
     "summary": "",
@@ -45362,34 +45113,6 @@
     "art": [
       {
         "file": "/assets/library/worker-art/kobold-truescale-ac6ebe16905e8ca6.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "kobold-witch-0f191848",
-    "name": "Kobold, Witch",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-a03772cee7325a4dd95514f0",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 5.0", "Type · Humanoid"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/kobold-witch-cee87f24660fec94.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -45920,22 +45643,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/kraken.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "kraken-mcdm",
-    "name": "Kraken (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-1543bffdc19605652f467e26",
         "label": "Flee, Mortals!",
@@ -45953,7 +45661,12 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/kraken.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -50676,22 +50389,7 @@
             "key": "princes_of_the_apocalypse_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/lich.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "lich-mcdm",
-    "name": "Lich (MCDM)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-56943e401b8dd6b4048a746e",
         "label": "Flee, Mortals!",
@@ -50779,13 +50477,18 @@
         ],
         "edition": "2014 fifth edition compatible",
         "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485925-lich-mcdm"
+        "source": "https://www.dndbeyond.com/monsters/4485925-lich-mcdm",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/lich-mcdm-c2b690e4e69b536c.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/worker-art/lich-mcdm-c2b690e4e69b536c.webp",
+        "file": "/assets/library/monsters/lich.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -53157,6 +52860,24 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-11064a2df35b28b509106a12",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 4.0", "Type · Humanoid"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/lizardfolk-ruler-d5c1dbb9ee472c07.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Medium Humanoid"],
@@ -53362,6 +53083,24 @@
             "key": "tomb_of_annihilation"
           }
         }
+      },
+      {
+        "id": "printing-cc74bed9ff99f05511a11377",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 2.0", "Type · Humanoid"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/lizardfolk-shaman-6c4d199a2e3a5be5.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Humanoid", "Medium Humanoid"],
@@ -53479,62 +53218,6 @@
       }
     ],
     "groups": ["Elemental"]
-  },
-  {
-    "type": "monsters",
-    "slug": "lizardfolk-ruler-d2776ed3",
-    "name": "Lizardfolk, Ruler",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-11064a2df35b28b509106a12",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 4.0", "Type · Humanoid"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/lizardfolk-ruler-d5c1dbb9ee472c07.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "lizardfolk-shaman-0b62606a",
-    "name": "Lizardfolk, Shaman",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-cc74bed9ff99f05511a11377",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 2.0", "Type · Humanoid"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/lizardfolk-shaman-6c4d199a2e3a5be5.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -57196,22 +56879,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/magma-mephit.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "magma-mephit-summoner",
-    "name": "Magma Mephit (Summoner)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+      },
       {
         "id": "printing-d2a5f2858cc07614eeb7",
         "label": "Monster Manual (2014)",
@@ -57225,10 +56893,16 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Summoner",
+        "art": [
+          {
+            "file": "/assets/library/monsters/magma-mephit.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Elemental"],
     "art": [
       {
         "file": "/assets/library/monsters/magma-mephit.webp",
@@ -58456,26 +58130,7 @@
             "credit": "The Lost Hope"
           }
         ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/manticore.png",
-        "credit": "The Lost Hope"
       },
-      {
-        "file": "/assets/library/monsters/manticore-alternate.png",
-        "credit": "The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "manticore-mcdm",
-    "name": "Manticore (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
       {
         "id": "printing-1c17530d835c8155368570cb",
         "label": "Flee, Mortals!",
@@ -58493,7 +58148,16 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/manticore.png",
+        "credit": "The Lost Hope"
+      },
+      {
+        "file": "/assets/library/monsters/manticore-alternate.png",
+        "credit": "The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -61081,22 +60745,7 @@
             "key": "stranger_things_welcome_to_the_hellfire_club"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/medusa.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "medusa-mcdm",
-    "name": "Medusa (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-7ef086b77f6b16af145571f2",
         "label": "Flee, Mortals!",
@@ -61114,7 +60763,12 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/medusa.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -63751,22 +63405,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/mimic.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "mimic-mcdm",
-    "name": "Mimic (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-89c005f7112c2090d9487276",
         "label": "Flee, Mortals!",
@@ -63806,7 +63445,12 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/mimic.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -64894,22 +64538,7 @@
           }
         ],
         "edition": "3.5 edition"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/minotaur.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "minotaur-mcdm",
-    "name": "Minotaur (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-2ff4754c28507b79fe42149c",
         "label": "Flee, Mortals!",
@@ -64927,7 +64556,12 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/minotaur.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -68801,22 +68435,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/mummy.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "mummy-mcdm",
-    "name": "Mummy (MCDM)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-9b94d7271678b15a2ea278bb",
         "label": "Flee, Mortals!",
@@ -68850,7 +68469,12 @@
         }
       }
     ],
-    "groups": ["Undead"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/mummy.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -69415,6 +69039,24 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-c44f286113198f8fb4650859",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 0.5", "Type · Plant"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/mycolid-commoner-6e8d9325a14d6958.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Small Plant"],
@@ -69453,51 +69095,7 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
-      }
-    ],
-    "groups": ["Medium Plant"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/mycolid-spore-lord-0b84710b241081ac.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "mycolid-commoner-be3fec9a",
-    "name": "Mycolid, Commoner",
-    "summary": "",
-    "group": "Plant",
-    "printings": [
-      {
-        "id": "printing-c44f286113198f8fb4650859",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 0.5", "Type · Plant"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Plant"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/mycolid-commoner-6e8d9325a14d6958.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "mycolid-spore-lord-b8a75999",
-    "name": "Mycolid, Spore Lord",
-    "summary": "",
-    "group": "Plant",
-    "printings": [
+      },
       {
         "id": "printing-51406151a4bc0eb91581e712",
         "label": "Monster Vault",
@@ -69508,10 +69106,16 @@
           }
         ],
         "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/mycolid-spore-lord-0b84710b241081ac.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Plant"],
+    "groups": ["Medium Plant"],
     "art": [
       {
         "file": "/assets/library/worker-art/mycolid-spore-lord-0b84710b241081ac.webp",
@@ -73570,22 +73174,7 @@
         "edition": "2014 fifth edition",
         "status": "Combat summary",
         "variantName": "Coven"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/night-hag.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "night-hag-mcdm",
-    "name": "Night Hag (MCDM)",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
+      },
       {
         "id": "printing-ca60e85b7426f4aced663541",
         "label": "Flee, Mortals!",
@@ -73599,7 +73188,13 @@
             "ref": "publication",
             "key": "flee_mortals"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/night-hag-mcdm-499e827784ce50d3.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       },
       {
         "id": "printing-fa99d416f76cf80152e9d4bd",
@@ -73614,13 +73209,18 @@
             "ref": "publication",
             "key": "where_evil_lives"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/night-hag-mcdm-499e827784ce50d3.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/worker-art/night-hag-mcdm-499e827784ce50d3.webp",
+        "file": "/assets/library/monsters/night-hag.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -76805,6 +76405,28 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-cd2da45df4828f21fe7366be",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20ochre%20jelly_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_ochre_jelly"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-ochre-jelly.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -77318,22 +76940,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/ogre.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ogre-mcdm",
-    "name": "Ogre (MCDM)",
-    "summary": "",
-    "group": "Giant",
-    "printings": [
+      },
       {
         "id": "printing-bee4391eb60e5fc840a92753",
         "label": "Flee, Mortals!",
@@ -77351,7 +76958,12 @@
         }
       }
     ],
-    "groups": ["Giant"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/ogre.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -80339,23 +79951,7 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
-      }
-    ],
-    "groups": ["Medium Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/orc-warlord-2f909525411e38eb.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "orc-warlord-d4816a33",
-    "name": "Orc, Warlord",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-62ff508abb6ab41726115284",
         "label": "Monster Vault",
@@ -80366,10 +79962,16 @@
           }
         ],
         "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/orc-warlord-2f909525411e38eb.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"],
+    "groups": ["Medium Humanoid"],
     "art": [
       {
         "file": "/assets/library/worker-art/orc-warlord-2f909525411e38eb.webp",
@@ -81629,22 +81231,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/otyugh.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "otyugh-mcdm",
-    "name": "Otyugh (MCDM)",
-    "summary": "",
-    "group": "Aberration",
-    "printings": [
+      },
       {
         "id": "printing-90aa60491b1d2c1ed6c1b60b",
         "label": "Flee, Mortals!",
@@ -81660,9 +81247,36 @@
             "key": "flee_mortals"
           }
         }
+      },
+      {
+        "id": "printing-b2600639ae809e87f5ff7498",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20otyugh_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_otyugh"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-otyugh.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Aberration"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/otyugh.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -82081,30 +81695,7 @@
             "credit": "The Lost Hope"
           }
         ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/owlbear.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       },
-      {
-        "file": "/assets/library/monsters/owlbear-alternate.png",
-        "credit": "The Lost Hope"
-      },
-      {
-        "file": "/assets/library/worker-art/owlbear-70f017067244fc28.png",
-        "credit": "The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "owlbear-mcdm",
-    "name": "Owlbear (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
       {
         "id": "printing-79b7bfc5df55933cab234d8b",
         "label": "Flee, Mortals!",
@@ -82142,9 +81733,44 @@
             "key": "where_evil_lives"
           }
         }
+      },
+      {
+        "id": "printing-387fb71c0adc2126aed81274",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20owlbear_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_owlbear"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-owlbear.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/owlbear.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      },
+      {
+        "file": "/assets/library/monsters/owlbear-alternate.png",
+        "credit": "The Lost Hope"
+      },
+      {
+        "file": "/assets/library/worker-art/owlbear-70f017067244fc28.png",
+        "credit": "The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83302,23 +82928,7 @@
             "key": "tomb_of_annihilation"
           }
         }
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/pentadrone-7a15775d49c0a106.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "pentadrone-rogue",
-    "name": "Pentadrone (Rogue)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+      },
       {
         "id": "printing-fc698ba5c476fb2494a53ac1",
         "label": "Monster Manual (2014)",
@@ -83338,10 +82948,17 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Rogue"
       }
     ],
-    "groups": ["Construct"]
+    "groups": ["Construct"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/pentadrone-7a15775d49c0a106.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -83640,6 +83257,28 @@
             "key": "the_wild_beyond_the_witchlight"
           }
         }
+      },
+      {
+        "id": "printing-f8bcd8046dc0bd24f124828a",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20peryton_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_peryton"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-peryton.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Monstrosity"],
@@ -84215,17 +83854,7 @@
             "key": "ddal04_14_the_darklord"
           }
         }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "phantom-warrior-archer",
-    "name": "Phantom Warrior (Archer)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-7e2de58649b18f5d152f318e",
         "label": "Curse of Strahd",
@@ -84239,7 +83868,8 @@
             "ref": "publication",
             "key": "curse_of_strahd"
           }
-        }
+        },
+        "variantName": "Archer"
       }
     ],
     "groups": ["Undead"]
@@ -86197,17 +85827,7 @@
             "key": "morte_s_planar_parade"
           }
         }
-      }
-    ],
-    "groups": ["Celestial / Fiend"]
-  },
-  {
-    "type": "monsters",
-    "slug": "planar-incarnate-celestial-form",
-    "name": "Planar Incarnate (Celestial Form)",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
+      },
       {
         "id": "printing-c91bb5445e19d12e7888b4e9",
         "label": "Planescape: Adventures in the Multiverse",
@@ -86222,24 +85842,15 @@
             "ref": "publication",
             "key": "planescape_adventures_in_the_multiverse"
           }
-        }
-      }
-    ],
-    "groups": ["Celestial"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/planar-incarnate-celestial-form-451e2e936c5d27d1.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "planar-incarnate-fiend-form",
-    "name": "Planar Incarnate (Fiend Form)",
-    "summary": "",
-    "group": "Fiend",
-    "printings": [
+        },
+        "variantName": "Celestial Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/planar-incarnate-celestial-form-451e2e936c5d27d1.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-6e5983c49146b01aeb516e11",
         "label": "Planescape: Adventures in the Multiverse",
@@ -86254,13 +85865,20 @@
             "ref": "publication",
             "key": "planescape_adventures_in_the_multiverse"
           }
-        }
+        },
+        "variantName": "Fiend Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/planar-incarnate-fiend-form-acbbfc8523315352.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Fiend"],
+    "groups": ["Celestial / Fiend"],
     "art": [
       {
-        "file": "/assets/library/worker-art/planar-incarnate-fiend-form-acbbfc8523315352.png",
+        "file": "/assets/library/worker-art/planar-incarnate-celestial-form-451e2e936c5d27d1.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -90773,6 +90391,162 @@
             "key": "tome_of_beasts_2"
           }
         }
+      },
+      {
+        "id": "printing-8d8ed2ec887c5c96c31766db",
+        "label": "The Land Beyond the Magic Mirror",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 5",
+              "Hit dice · 4+2",
+              "Speed · 12″ ground, 30″ fly",
+              "Movement · 12, fly 30",
+              "Attacks per round · 1 or 2",
+              "Damage per attack · 2–8 or 1–4"
+            ]
+          },
+          {
+            "title": "Hit point rule",
+            "lines": ["Roll 4d8 + 2. EX2 prints no fixed HP."]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["Honey bee hives"]
+          },
+          {
+            "title": "Appearance",
+            "lines": [
+              "Giant striped honey bee. The selected soldier portrait shows a pointed abdomen and a prominent sting."
+            ]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Medium insect, neutral, Low intelligence"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": [
+              "Descending armor class. Use the AD&D 1e monster attack matrix for the applicable Hit Dice. Very rare. One appearing outside the lair; 90% in lair. No treasure or psionics. Standard magic resistance, with no special defenses listed. Monster Level IV, 200 + 5 XP per HP."
+            ]
+          },
+          {
+            "title": "Printed source",
+            "lines": [
+              "Gary Gygax, The Land Beyond the Magic Mirror (TSR Hobbies, 1983), EX2, p. 27. New Monsters, Bee, Giant, Honey soldier column. https://device.report/m/ea082f82df7b66d6277283b8a1178539dfd94f1cc20e1e7409641c7c12becb29"
+            ]
+          },
+          {
+            "title": "Attacks",
+            "lines": [
+              "The table lists one or two attacks and one sting. Use the first damage entry of 2–8 for the ordinary attack and the second entry of 1–4 for the sting. The sting can be used only once. On a sting hit, save vs. Poison at −1. The poison procedure gives 2–8 damage on a success and 5–20 on a failure plus 1 for poison intensity. For play, resolve the listed sting’s physical damage separately from the poison result. The appendix does not expressly settle whether its poison result includes the wound damage."
+            ]
+          },
+          {
+            "title": "Hive",
+            "lines": [
+              "A hive contains 20 times the worker die roll, plus 3–12 soldiers, a noncombatant queen, and 2–5 drones. The bees store honey in proportion to the colony’s size. Bee bread can stand in for iron rations. Royal jelly is present on a 20% chance and provides the equivalent of 2–5 potions of extra-healing, each with an added cure disease effect."
+            ]
+          },
+          {
+            "title": "Morale",
+            "lines": ["EX2 gives no numeric morale for soldiers."]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "The table does not name the 2–8 damage attack. The second damage entry is assigned to the sting based on the layout and the attack-count note. No later bee rules are imported."
+            ]
+          }
+        ],
+        "edition": "AD&D 1st edition",
+        "status": "Stat block",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/giant-honey-bee-soldier-2d0979e50c5a30cc.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "variantName": "Soldier"
+      },
+      {
+        "id": "printing-52bd2ed0f8b0dcaf63a80ea0",
+        "label": "The Land Beyond the Magic Mirror",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 6",
+              "Hit dice · 3+1",
+              "Speed · 9″ ground, 30″ fly",
+              "Movement · 9, fly 30",
+              "Attacks per round · 1",
+              "Damage per attack · 1–3"
+            ]
+          },
+          {
+            "title": "Hit point rule",
+            "lines": ["Roll 3d8 + 1. EX2 prints no fixed HP."]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["Honey bee hives"]
+          },
+          {
+            "title": "Appearance",
+            "lines": [
+              "Giant striped honey bee. The selected worker portrait shows enlarged, rounded pollen-carrying areas on the hind legs."
+            ]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Medium insect, neutral, Low intelligence"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": [
+              "Descending armor class. Use the AD&D 1e monster attack matrix for the applicable Hit Dice. Rare. 1–10 appearing outside the lair; 20% in lair. No treasure or psionics. Standard magic resistance, with no special defenses listed. Monster Level III, 150 + 4 XP per HP."
+            ]
+          },
+          {
+            "title": "Printed source",
+            "lines": [
+              "Gary Gygax, The Land Beyond the Magic Mirror (TSR Hobbies, 1983), EX2, p. 27. New Monsters, Bee, Giant, Honey worker column. https://device.report/m/ea082f82df7b66d6277283b8a1178539dfd94f1cc20e1e7409641c7c12becb29"
+            ]
+          },
+          {
+            "title": "Sting",
+            "lines": [
+              "One sting, 1–3 damage on a hit. It can be used only once. On a sting hit, save vs. Poison with no numerical penalty. The poison procedure gives 2–8 damage on a success and 5–20 damage on a failure. For play, resolve the listed sting’s physical damage separately from the poison result. The appendix does not expressly settle whether its poison result includes the wound damage."
+            ]
+          },
+          {
+            "title": "Hive",
+            "lines": [
+              "A hive contains 20 times the worker die roll, plus 3–12 soldiers, a noncombatant queen, and 2–5 drones. The bees store honey in proportion to the colony’s size. Bee bread can stand in for iron rations. Royal jelly is present on a 20% chance and provides the equivalent of 2–5 potions of extra-healing, each with an added cure disease effect."
+            ]
+          },
+          {
+            "title": "Morale",
+            "lines": ["EX2 gives no numeric morale for workers."]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "The table’s attack-count parenthesis says “string”; the following “Sting once” and poison text identify the attack as a sting."
+            ]
+          }
+        ],
+        "edition": "AD&D 1st edition",
+        "status": "Stat block",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/giant-honey-bee-worker-bc425a102cb8b838.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ],
+        "variantName": "Worker"
       }
     ],
     "art": [

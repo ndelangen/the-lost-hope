@@ -208,68 +208,6 @@
   },
   {
     "type": "monsters",
-    "slug": "aerosaur-large",
-    "name": "Aerosaur (Large)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-8b02ff337b27850359255a77",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#aerosaur%20(large)_psx",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/aerosaur-large-9094c2520aae.png",
-            "credit": "Original portrait generated with built-in OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "aerosaur_large"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "aerosaur-small",
-    "name": "Aerosaur (Small)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-ca2da1ec6ca465d18b83527a",
-        "label": "Plane Shift: Ixalan",
-        "source": "https://5e.tools/bestiary.html#aerosaur%20(small)_psx",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/aerosaur-large-9094c2520aae.png",
-            "credit": "Original portrait generated with built-in OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "aerosaur_small"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "plane_shift_ixalan"
-          }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
     "slug": "alligator",
     "name": "Alligator",
     "group": "Beast",
@@ -6126,23 +6064,7 @@
             "credit": "OpenAI ImageGen"
           }
         ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/beasts/camel.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "camel-mcdm",
-    "name": "Camel (MCDM)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "printing-bdd7df0664679c50c7f4bc69",
         "label": "Flee, Mortals!",
@@ -6186,6 +6108,12 @@
             "key": "where_evil_lives"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/beasts/camel.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
     "groups": ["Beast"]
@@ -19700,192 +19628,6 @@
   },
   {
     "type": "monsters",
-    "slug": "giant-honey-bee-soldier",
-    "name": "Giant Honey Bee (Soldier)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-8d8ed2ec887c5c96c31766db",
-        "label": "The Land Beyond the Magic Mirror",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 5",
-              "Hit dice · 4+2",
-              "Speed · 12″ ground, 30″ fly",
-              "Movement · 12, fly 30",
-              "Attacks per round · 1 or 2",
-              "Damage per attack · 2–8 or 1–4"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": ["Roll 4d8 + 2. EX2 prints no fixed HP."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Honey bee hives"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "Giant striped honey bee. The selected soldier portrait shows a pointed abdomen and a prominent sting."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium insect, neutral, Low intelligence"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Descending armor class. Use the AD&D 1e monster attack matrix for the applicable Hit Dice. Very rare. One appearing outside the lair; 90% in lair. No treasure or psionics. Standard magic resistance, with no special defenses listed. Monster Level IV, 200 + 5 XP per HP."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Gary Gygax, The Land Beyond the Magic Mirror (TSR Hobbies, 1983), EX2, p. 27. New Monsters, Bee, Giant, Honey soldier column. https://device.report/m/ea082f82df7b66d6277283b8a1178539dfd94f1cc20e1e7409641c7c12becb29"
-            ]
-          },
-          {
-            "title": "Attacks",
-            "lines": [
-              "The table lists one or two attacks and one sting. Use the first damage entry of 2–8 for the ordinary attack and the second entry of 1–4 for the sting. The sting can be used only once. On a sting hit, save vs. Poison at −1. The poison procedure gives 2–8 damage on a success and 5–20 on a failure plus 1 for poison intensity. For play, resolve the listed sting’s physical damage separately from the poison result. The appendix does not expressly settle whether its poison result includes the wound damage."
-            ]
-          },
-          {
-            "title": "Hive",
-            "lines": [
-              "A hive contains 20 times the worker die roll, plus 3–12 soldiers, a noncombatant queen, and 2–5 drones. The bees store honey in proportion to the colony’s size. Bee bread can stand in for iron rations. Royal jelly is present on a 20% chance and provides the equivalent of 2–5 potions of extra-healing, each with an added cure disease effect."
-            ]
-          },
-          {
-            "title": "Morale",
-            "lines": ["EX2 gives no numeric morale for soldiers."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The table does not name the 2–8 damage attack. The second damage entry is assigned to the sting based on the layout and the attack-count note. No later bee rules are imported."
-            ]
-          }
-        ],
-        "edition": "AD&D 1st edition",
-        "status": "Stat block",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/giant-honey-bee-soldier-2d0979e50c5a30cc.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/giant-honey-bee-soldier-2d0979e50c5a30cc.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "giant-honey-bee-worker",
-    "name": "Giant Honey Bee (Worker)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-52bd2ed0f8b0dcaf63a80ea0",
-        "label": "The Land Beyond the Magic Mirror",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 6",
-              "Hit dice · 3+1",
-              "Speed · 9″ ground, 30″ fly",
-              "Movement · 9, fly 30",
-              "Attacks per round · 1",
-              "Damage per attack · 1–3"
-            ]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": ["Roll 3d8 + 1. EX2 prints no fixed HP."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Honey bee hives"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "Giant striped honey bee. The selected worker portrait shows enlarged, rounded pollen-carrying areas on the hind legs."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium insect, neutral, Low intelligence"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Descending armor class. Use the AD&D 1e monster attack matrix for the applicable Hit Dice. Rare. 1–10 appearing outside the lair; 20% in lair. No treasure or psionics. Standard magic resistance, with no special defenses listed. Monster Level III, 150 + 4 XP per HP."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Gary Gygax, The Land Beyond the Magic Mirror (TSR Hobbies, 1983), EX2, p. 27. New Monsters, Bee, Giant, Honey worker column. https://device.report/m/ea082f82df7b66d6277283b8a1178539dfd94f1cc20e1e7409641c7c12becb29"
-            ]
-          },
-          {
-            "title": "Sting",
-            "lines": [
-              "One sting, 1–3 damage on a hit. It can be used only once. On a sting hit, save vs. Poison with no numerical penalty. The poison procedure gives 2–8 damage on a success and 5–20 damage on a failure. For play, resolve the listed sting’s physical damage separately from the poison result. The appendix does not expressly settle whether its poison result includes the wound damage."
-            ]
-          },
-          {
-            "title": "Hive",
-            "lines": [
-              "A hive contains 20 times the worker die roll, plus 3–12 soldiers, a noncombatant queen, and 2–5 drones. The bees store honey in proportion to the colony’s size. Bee bread can stand in for iron rations. Royal jelly is present on a 20% chance and provides the equivalent of 2–5 potions of extra-healing, each with an added cure disease effect."
-            ]
-          },
-          {
-            "title": "Morale",
-            "lines": ["EX2 gives no numeric morale for workers."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The table’s attack-count parenthesis says “string”; the following “Sting once” and poison text identify the attack as a sting."
-            ]
-          }
-        ],
-        "edition": "AD&D 1st edition",
-        "status": "Stat block",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/giant-honey-bee-worker-bc425a102cb8b838.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/giant-honey-bee-worker-bc425a102cb8b838.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
     "slug": "giant-hyena",
     "name": "Giant Hyena",
     "group": "Beast",
@@ -20463,23 +20205,7 @@
         ],
         "edition": "AD&D 2nd edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/beasts/staged/giant-lizard-e104c2d92ea6.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "giant-lizard-hold-breath-and-spider-climb",
-    "name": "Giant Lizard (Hold Breath and Spider Climb)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "printing-8ab4aace72c9dee0b4dc8ebf",
         "label": "Monster Manual (2014)",
@@ -20499,18 +20225,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "giant-lizard-variant",
-    "name": "Giant Lizard (variant)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Hold Breath and Spider Climb"
+      },
       {
         "id": "printing-664e5a963587a56ad70f6e68",
         "label": "Monster Manual (2014)",
@@ -20530,7 +20247,8 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Variant"
       },
       {
         "id": "printing-c1cd0ac6ae21a944272a940b",
@@ -20551,13 +20269,14 @@
             "ref": "publication",
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        }
+        },
+        "variantName": "Variant"
       }
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/giant-lizard-variant-4a7ce3a8045bcda7.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
+        "file": "/assets/library/beasts/staged/giant-lizard-e104c2d92ea6.webp",
+        "credit": "OpenAI ImageGen"
       }
     ],
     "groups": ["Beast"]
@@ -21812,23 +21531,7 @@
         ],
         "edition": "AD&D 2nd edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/beasts/staged/giant-rat-3e30f432990d.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "giant-rat-diseased",
-    "name": "Giant Rat (Diseased)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "printing-d386f0059a08f092c868e081",
         "label": "Monster Manual (2014)",
@@ -21848,7 +21551,14 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Diseased"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/beasts/staged/giant-rat-3e30f432990d.webp",
+        "credit": "OpenAI ImageGen"
       }
     ],
     "groups": ["Beast"]
@@ -24984,60 +24694,6 @@
           "publication": {
             "ref": "publication",
             "key": "plane_shift_kaladesh"
-          }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "griffon-mcdm",
-    "name": "Griffon (MCDM)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-3b4ff52026eea2a2e267c99b",
-        "label": "Flee, Mortals!",
-        "source": "https://www.dndbeyond.com/monsters/4485871-griffon-mcdm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/418/1000/1000/638512253903791353.png",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/griffon-mcdm-7a700ff016a1.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "griffon_mcdm"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "flee_mortals"
-          }
-        }
-      },
-      {
-        "id": "printing-257509d9da7f114a72473fe4",
-        "label": "Where Evil Lives",
-        "source": "https://www.dndbeyond.com/monsters/4485871-griffon-mcdm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/418/1000/1000/638512253903791353.png",
-        "art": [
-          {
-            "file": "/assets/library/beasts/staged/griffon-mcdm-7a700ff016a1.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "griffon_mcdm"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "where_evil_lives"
           }
         }
       }
@@ -42937,23 +42593,7 @@
             "credit": "OpenAI ImageGen"
           }
         ]
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/beasts/staged/saber-toothed-tiger-aaa36d1e4f31.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "saber-toothed-tiger-77a042eb",
-    "name": "Saber-­‐Toothed Tiger",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "srd-5-1",
         "label": "SRD 5.1",
@@ -42966,7 +42606,13 @@
             "ref": "publication",
             "key": "srd_5_1"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/saber-toothed-tiger-2ee63efb99220d6f.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       },
       {
         "id": "printing-f0c5f39d30d8aa9364158e9f",
@@ -43079,8 +42725,8 @@
     ],
     "art": [
       {
-        "file": "/assets/library/worker-art/saber-toothed-tiger-2ee63efb99220d6f.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
+        "file": "/assets/library/beasts/staged/saber-toothed-tiger-aaa36d1e4f31.webp",
+        "credit": "OpenAI ImageGen"
       }
     ],
     "groups": ["Beast"]
@@ -45604,23 +45250,7 @@
             "key": "flee_mortals"
           }
         }
-      }
-    ],
-    "groups": ["Beast"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/snowfox-5d134845562f9550.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "snowfox-familiar-variant",
-    "name": "Snowfox (Familiar Variant)",
-    "summary": "",
-    "group": "Beast",
-    "printings": [
+      },
       {
         "id": "printing-87e8b28b5a16d20ba6428c8a",
         "label": "Flee, Mortals!",
@@ -45634,13 +45264,20 @@
             "ref": "publication",
             "key": "flee_mortals"
           }
-        }
+        },
+        "variantName": "Familiar",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/snowfox-familiar-variant-80f84235832de887.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Beast"],
     "art": [
       {
-        "file": "/assets/library/worker-art/snowfox-familiar-variant-80f84235832de887.png",
+        "file": "/assets/library/worker-art/snowfox-5d134845562f9550.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -47449,231 +47086,6 @@
   },
   {
     "type": "monsters",
-    "slug": "swarm-of-insects-beetles",
-    "name": "Swarm of Insects (Beetles)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-8b6554c5a7e35587263bcbd4",
-        "label": "Monster Manual (2014)",
-        "source": "https://www.dndbeyond.com/monsters/301407-swarm-of-insects-beetles",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/swarm-of-insects-beetles-fa2db9557273768b.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_beetles"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2014"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/swarm-of-insects-beetles-fa2db9557273768b.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "swarm-of-insects-bullet-ants",
-    "name": "Swarm of Insects (Bullet Ants)",
-    "summary": "",
-    "group": "Beast",
-    "printings": [
-      {
-        "id": "printing-876a08e74ec00fb06ef05a39",
-        "label": "Flee, Mortals!",
-        "source": "https://www.dndbeyond.com/monsters/4486012-swarm-of-insects-bullet-ants",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_bullet_ants"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "flee_mortals"
-          }
-        }
-      }
-    ],
-    "groups": ["Beast"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/swarm-of-insects-bullet-ants-7fa74a5bbfed15ba.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "swarm-of-insects-centipedes",
-    "name": "Swarm of Insects (Centipedes)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-4f1dfce9eb882c70650a2081",
-        "label": "Monster Manual (2014)",
-        "source": "https://www.dndbeyond.com/monsters/301411-swarm-of-insects-centipedes",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/swarm-of-insects-centipedes-c8d27a997750f79e.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_centipedes"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2014"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/swarm-of-insects-centipedes-c8d27a997750f79e.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "swarm-of-insects-mcdm",
-    "name": "Swarm of Insects (MCDM)",
-    "summary": "",
-    "group": "Beast",
-    "printings": [
-      {
-        "id": "printing-cac06503cb583db838bdfbe9",
-        "label": "Flee, Mortals!",
-        "source": "https://www.dndbeyond.com/monsters/4486013-swarm-of-insects-mcdm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_mcdm"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "flee_mortals"
-          }
-        }
-      }
-    ],
-    "groups": ["Beast"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/swarm-of-insects-mcdm-136d58ed0646450a.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "swarm-of-insects-spiders",
-    "name": "Swarm of Insects (Spiders)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-6b1882af3bf6e44175ba143f",
-        "label": "Monster Manual (2014)",
-        "source": "https://www.dndbeyond.com/monsters/301414-swarm-of-insects-spiders",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/swarm-of-insects-spiders-3e5604dc0ca63eae.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_spiders"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2014"
-          }
-        }
-      },
-      {
-        "id": "printing-c7cf25de2da317b2fa4c6b85",
-        "label": "Ghosts of Saltmarsh",
-        "source": "https://www.dndbeyond.com/monsters/301414-swarm-of-insects-spiders",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_spiders"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "ghosts_of_saltmarsh"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/swarm-of-insects-spiders-3e5604dc0ca63eae.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "swarm-of-insects-wasps",
-    "name": "Swarm of Insects (Wasps)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
-      {
-        "id": "printing-b2b123410bd6c097a3e3b0dd",
-        "label": "Monster Manual (2014)",
-        "source": "https://www.dndbeyond.com/monsters/301415-swarm-of-insects-wasps",
-        "art": [
-          {
-            "file": "/assets/library/worker-art/swarm-of-insects-wasps-de7cca62bce3de6f.png",
-            "credit": "OpenAI ImageGen"
-          }
-        ],
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "swarm_of_insects_wasps"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2014"
-          }
-        }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/swarm-of-insects-wasps-de7cca62bce3de6f.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
     "slug": "swarm-of-maggots",
     "name": "Swarm of Maggots",
     "group": "Beast",
@@ -48007,17 +47419,7 @@
             "key": "monster_manual_2014"
           }
         }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "swarm-of-spiders-mcdm",
-    "name": "Swarm of Spiders (MCDM)",
-    "summary": "",
-    "group": "Beast",
-    "printings": [
+      },
       {
         "id": "printing-0bf3f450e3b278753d13141e",
         "label": "Flee, Mortals!",
@@ -48032,7 +47434,13 @@
             "ref": "publication",
             "key": "flee_mortals"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/swarm-of-spiders-mcdm-0b86f9ebb46a6325.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       },
       {
         "id": "printing-965b0d6e5170d01475127bd5",
@@ -48048,7 +47456,13 @@
             "ref": "publication",
             "key": "where_evil_lives"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/swarm-of-spiders-mcdm-0b86f9ebb46a6325.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Beast"],
@@ -49272,17 +48686,7 @@
             "key": "plane_shift_ixalan"
           }
         }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "trilobite-giant",
-    "name": "Trilobite (Giant)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "printing-c0c9f327e54e317a69eba6b9",
         "label": "Plane Shift: Ixalan",
@@ -49302,7 +48706,8 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
+        },
+        "variantName": "Giant"
       }
     ],
     "groups": ["Beast"]
@@ -51284,23 +50689,7 @@
             "key": "monster_manual_2024"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/beasts/warhorse.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-chain-mail-barding",
-    "name": "Warhorse (Chain Mail Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "printing-3dde2143791b2bad9d043b25",
         "label": "Monster Manual (2014)",
@@ -51320,18 +50709,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-leather-barding",
-    "name": "Warhorse (Leather Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Chain Mail Barding"
+      },
       {
         "id": "printing-c8f86ee8f12ff60cbc38ce3c",
         "label": "Monster Manual (2014)",
@@ -51351,18 +50731,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-plate-barding",
-    "name": "Warhorse (Plate Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Leather Barding"
+      },
       {
         "id": "printing-803748a632a1c1185bdc6882",
         "label": "Monster Manual (2014)",
@@ -51382,18 +50753,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-ring-mail-barding",
-    "name": "Warhorse (Ring Mail Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Plate Barding"
+      },
       {
         "id": "printing-eef809d5883ee522956b5057",
         "label": "Monster Manual (2014)",
@@ -51413,18 +50775,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-scale-mail-barding",
-    "name": "Warhorse (Scale Mail Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Ring Mail Barding"
+      },
       {
         "id": "printing-2a42929bf9bf14b4ce240439",
         "label": "Monster Manual (2014)",
@@ -51444,18 +50797,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-splint-barding",
-    "name": "Warhorse (Splint Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Scale Mail Barding"
+      },
       {
         "id": "printing-e0fa4f9f918ed9793d0969d1",
         "label": "Monster Manual (2014)",
@@ -51475,18 +50819,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "warhorse-studded-leather-barding",
-    "name": "Warhorse (Studded Leather Barding)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+        },
+        "variantName": "Splint Barding"
+      },
       {
         "id": "printing-23cc137dfc7a3b00d8c3cad4",
         "label": "Monster Manual (2014)",
@@ -51506,7 +50841,14 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Studded Leather Barding"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/beasts/warhorse.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ],
     "groups": ["Beast"]
@@ -53320,17 +52662,7 @@
             "key": "princes_of_the_apocalypse"
           }
         }
-      }
-    ],
-    "groups": ["Beast"]
-  },
-  {
-    "type": "monsters",
-    "slug": "young-bulette-rhinoceros",
-    "name": "Young Bulette (Rhinoceros)",
-    "group": "Beast",
-    "summary": "",
-    "printings": [
+      },
       {
         "id": "printing-cdd5b88309913d296e34e104",
         "label": "DDEP2 - Mulmaster Undone V2",
@@ -53349,16 +52681,17 @@
             "ref": "publication",
             "key": "ddep2_mulmaster_undone_v2"
           }
-        }
+        },
+        "variantName": "Rhinoceros"
       }
     ],
+    "groups": ["Beast"],
     "art": [
       {
         "file": "/assets/library/monsters/bulette.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
-    ],
-    "groups": ["Beast"]
+    ]
   },
   {
     "type": "monsters",

@@ -478,23 +478,7 @@
             "key": "phandelver_and_below_the_shattered_obelisk"
           }
         }
-      }
-    ],
-    "groups": ["Aberration"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/aberrant-zealot.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "aberrant-zealot-variant",
-    "name": "Aberrant Zealot (Variant)",
-    "summary": "",
-    "group": "Aberration",
-    "printings": [
+      },
       {
         "id": "printing-d70731a65c29ca6abe945abe",
         "label": "Phandelver and Below: The Shattered Obelisk",
@@ -508,14 +492,21 @@
             "ref": "publication",
             "key": "phandelver_and_below_the_shattered_obelisk"
           }
-        }
+        },
+        "variantName": "Variant",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/aberrant-zealot-variant-3e0801d8fc40563f.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Aberration"],
     "art": [
       {
-        "file": "/assets/library/worker-art/aberrant-zealot-variant-3e0801d8fc40563f.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
+        "file": "/assets/library/creatures/aberrant-zealot.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -862,6 +853,28 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-d9158f5c8172b782fd7fc4eb",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20aboleth_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_aboleth"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-aboleth.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -1153,23 +1166,7 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
-      }
-    ],
-    "groups": ["Monstrosity"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/abominable-yeti-1411f7a7c25ea657.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "abominable-yeti-allowak-variant",
-    "name": "Abominable Yeti (Allowak variant)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-a445d822c53d1576ef80135c",
         "label": "Explorer's Guide to Wildemount",
@@ -1183,13 +1180,20 @@
             "ref": "publication",
             "key": "explorer_s_guide_to_wildemount"
           }
-        }
+        },
+        "variantName": "Allowak",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/abominable-yeti-allowak-variant-c7b33cb8a502fb8d.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/worker-art/abominable-yeti-allowak-variant-c7b33cb8a502fb8d.png",
+        "file": "/assets/library/worker-art/abominable-yeti-1411f7a7c25ea657.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -3944,6 +3948,50 @@
             "key": "bigby_presents_glory_of_the_giants"
           }
         }
+      },
+      {
+        "id": "printing-8b02ff337b27850359255a77",
+        "label": "Plane Shift: Ixalan",
+        "source": "https://5e.tools/bestiary.html#aerosaur%20(large)_psx",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/aerosaur-large-9094c2520aae.png",
+            "credit": "Original portrait generated with built-in OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "aerosaur_large"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_ixalan"
+          }
+        },
+        "variantName": "Large"
+      },
+      {
+        "id": "printing-ca2da1ec6ca465d18b83527a",
+        "label": "Plane Shift: Ixalan",
+        "source": "https://5e.tools/bestiary.html#aerosaur%20(small)_psx",
+        "art": [
+          {
+            "file": "/assets/library/beasts/staged/aerosaur-large-9094c2520aae.png",
+            "credit": "Original portrait generated with built-in OpenAI ImageGen"
+          }
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "aerosaur_small"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "plane_shift_ixalan"
+          }
+        },
+        "variantName": "Small"
       }
     ],
     "groups": ["Monstrosity"]
@@ -7265,17 +7313,7 @@
             "key": "tales_from_the_yawning_portal"
           }
         }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "amphisbaena-monstrosity",
-    "name": "Amphisbaena (Monstrosity)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-b60e13f363067ee7ee8ed999",
         "label": "Ghosts of Saltmarsh",
@@ -7290,7 +7328,14 @@
             "ref": "publication",
             "key": "ghosts_of_saltmarsh"
           }
-        }
+        },
+        "variantName": "Monstrosity",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/amphisbaena-monstrosity-05356f75bbe9e841.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Monstrosity"],
@@ -11266,17 +11311,7 @@
             "key": "monster_manual_2024"
           }
         }
-      }
-    ],
-    "groups": ["Celestial"]
-  },
-  {
-    "type": "monsters",
-    "slug": "animal-lord-forager",
-    "name": "Animal Lord (Forager)",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
+      },
       {
         "id": "printing-d206cd3c7c9461d44bc4e462",
         "label": "Monster Manual (2024)",
@@ -11297,18 +11332,31 @@
             "ref": "publication",
             "key": "monster_manual_2024"
           }
-        }
-      }
-    ],
-    "groups": ["Celestial"]
-  },
-  {
-    "type": "monsters",
-    "slug": "animal-lord-hunter",
-    "name": "Animal Lord (Hunter)",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
+        },
+        "variantName": "Forager"
+      },
+      {
+        "id": "printing-9027673ca286f11e0fe7",
+        "label": "Monster Manual (2025)",
+        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20forager_xmm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "animal_lord_forager"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2025"
+          }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animal-lord-forager-f625602b33969702.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ],
+        "variantName": "Forager"
+      },
       {
         "id": "printing-c2eeeca86a524c23d91941ee",
         "label": "Monster Manual (2024)",
@@ -11329,18 +11377,31 @@
             "ref": "publication",
             "key": "monster_manual_2024"
           }
-        }
-      }
-    ],
-    "groups": ["Celestial"]
-  },
-  {
-    "type": "monsters",
-    "slug": "animal-lord-sage",
-    "name": "Animal Lord (Sage)",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
+        },
+        "variantName": "Hunter"
+      },
+      {
+        "id": "printing-b7bb2ea5f92ff4dd4dd6",
+        "label": "Monster Manual (2025)",
+        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20hunter_xmm",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "animal_lord_hunter"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "monster_manual_2025"
+          }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animal-lord-hunter-08db0e9c088840b3.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ],
+        "variantName": "Hunter"
+      },
       {
         "id": "printing-417f14bb48bbc96bbb2b4937",
         "label": "Monster Manual (2024)",
@@ -11361,80 +11422,9 @@
             "ref": "publication",
             "key": "monster_manual_2024"
           }
-        }
-      }
-    ],
-    "groups": ["Celestial"]
-  },
-  {
-    "type": "monsters",
-    "slug": "animal-lord-forager-4650093e",
-    "name": "Animal Lord; Forager",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
-      {
-        "id": "printing-9027673ca286f11e0fe7",
-        "label": "Monster Manual (2025)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20forager_xmm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_forager"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2025"
-          }
-        }
-      }
-    ],
-    "groups": ["Celestial"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/animal-lord-forager-f625602b33969702.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animal-lord-hunter-9eafe6f2",
-    "name": "Animal Lord; Hunter",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
-      {
-        "id": "printing-b7bb2ea5f92ff4dd4dd6",
-        "label": "Monster Manual (2025)",
-        "source": "https://5e.tools/bestiary.html#animal%20lord%3B%20hunter_xmm",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "animal_lord_hunter"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "monster_manual_2025"
-          }
-        }
-      }
-    ],
-    "groups": ["Celestial"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/animal-lord-hunter-08db0e9c088840b3.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animal-lord-sage-f618be16",
-    "name": "Animal Lord; Sage",
-    "summary": "",
-    "group": "Celestial",
-    "printings": [
+        },
+        "variantName": "Sage"
+      },
       {
         "id": "printing-d378276947ce7c3a4bcf",
         "label": "Monster Manual (2025)",
@@ -11448,13 +11438,20 @@
             "ref": "publication",
             "key": "monster_manual_2025"
           }
-        }
+        },
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animal-lord-sage-1a0398d2d0174323.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ],
+        "variantName": "Sage"
       }
     ],
     "groups": ["Celestial"],
     "art": [
       {
-        "file": "/assets/library/worker-art/animal-lord-sage-1a0398d2d0174323.png",
+        "file": "/assets/library/worker-art/animal-lord-forager-f625602b33969702.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -11808,17 +11805,7 @@
             "key": "fizban_s_treasury_of_dragons"
           }
         }
-      }
-    ],
-    "groups": ["Elemental"]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-breath-acid-form",
-    "name": "Animated Breath (Acid Form)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+      },
       {
         "id": "printing-e9659686c96eb5241589dd5e",
         "label": "Fizban's Treasury of Dragons",
@@ -11833,24 +11820,15 @@
             "ref": "publication",
             "key": "fizban_s_treasury_of_dragons"
           }
-        }
-      }
-    ],
-    "groups": ["Elemental"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/animated-breath-acid-form-4a4031d908c00819.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-breath-cold-form",
-    "name": "Animated Breath (Cold Form)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+        },
+        "variantName": "Acid Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animated-breath-acid-form-4a4031d908c00819.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-388870a4ea59a50fa84ad1d6",
         "label": "Fizban's Treasury of Dragons",
@@ -11865,24 +11843,15 @@
             "ref": "publication",
             "key": "fizban_s_treasury_of_dragons"
           }
-        }
-      }
-    ],
-    "groups": ["Elemental"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/animated-breath-cold-form-58fb32b795c50cf9.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-breath-fire-form",
-    "name": "Animated Breath (Fire Form)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+        },
+        "variantName": "Cold Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animated-breath-cold-form-58fb32b795c50cf9.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-ca4929d000ea68e3f059e6d5",
         "label": "Fizban's Treasury of Dragons",
@@ -11897,24 +11866,15 @@
             "ref": "publication",
             "key": "fizban_s_treasury_of_dragons"
           }
-        }
-      }
-    ],
-    "groups": ["Elemental"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/animated-breath-fire-form-721b63f5134c1ec0.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-breath-lightning-form",
-    "name": "Animated Breath (Lightning Form)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+        },
+        "variantName": "Fire Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animated-breath-fire-form-721b63f5134c1ec0.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-a57cc950b605824b11ca3ac5",
         "label": "Fizban's Treasury of Dragons",
@@ -11929,24 +11889,15 @@
             "ref": "publication",
             "key": "fizban_s_treasury_of_dragons"
           }
-        }
-      }
-    ],
-    "groups": ["Elemental"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/animated-breath-lightning-form-b809a72b970dd3b5.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-breath-poison-form",
-    "name": "Animated Breath (Poison Form)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+        },
+        "variantName": "Lightning Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animated-breath-lightning-form-b809a72b970dd3b5.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
+      },
       {
         "id": "printing-8e78ab11f77b089b756fdec3",
         "label": "Fizban's Treasury of Dragons",
@@ -11961,13 +11912,20 @@
             "ref": "publication",
             "key": "fizban_s_treasury_of_dragons"
           }
-        }
+        },
+        "variantName": "Poison Form",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/animated-breath-poison-form-d5cd9b5468d30a4b.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Elemental"],
     "art": [
       {
-        "file": "/assets/library/worker-art/animated-breath-poison-form-d5cd9b5468d30a4b.png",
+        "file": "/assets/library/worker-art/animated-breath-acid-form-4a4031d908c00819.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -12525,22 +12483,7 @@
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#animated%20object%20(huge)_phb"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/creatures/animated-object.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-object-medium",
-    "name": "Animated Object (Medium)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+      },
       {
         "id": "printing-26dfccc0d80ba321ad8d6650",
         "label": "Player's Handbook (2014)",
@@ -12597,24 +12540,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#animated%20object%20(medium)_phb"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/animated-object-medium.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-object-small",
-    "name": "Animated Object (Small)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#animated%20object%20(medium)_phb",
+        "variantName": "Medium",
+        "art": [
+          {
+            "file": "/assets/library/creatures/animated-object-medium.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-66c9186e0503b12c0dc9b404",
         "label": "Player's Handbook (2014)",
@@ -12671,24 +12605,15 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#animated%20object%20(small)_phb"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/animated-object-small.png",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-object-tiny",
-    "name": "Animated Object (Tiny)",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
+        "source": "https://5e.tools/bestiary.html#animated%20object%20(small)_phb",
+        "variantName": "Small",
+        "art": [
+          {
+            "file": "/assets/library/creatures/animated-object-small.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
       {
         "id": "printing-70011fdf095c01c305341a38",
         "label": "Player's Handbook (2014)",
@@ -12745,13 +12670,19 @@
         ],
         "edition": "2014 fifth edition",
         "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#animated%20object%20(tiny)_phb"
+        "source": "https://5e.tools/bestiary.html#animated%20object%20(tiny)_phb",
+        "variantName": "Tiny",
+        "art": [
+          {
+            "file": "/assets/library/creatures/animated-object-tiny.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Construct"],
     "art": [
       {
-        "file": "/assets/library/creatures/animated-object-tiny.png",
+        "file": "/assets/library/creatures/animated-object.png",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -13727,22 +13658,7 @@
             "key": "stranger_things_welcome_to_the_hellfire_club"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/ankheg.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ankheg-mcdm",
-    "name": "Ankheg (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-47a6b8cae90a819972324ba9",
         "label": "Flee, Mortals!",
@@ -13832,10 +13748,9 @@
         ]
       }
     ],
-    "groups": ["Monstrosity"],
     "art": [
       {
-        "file": "/assets/library/worker-art/ankheg-mcdm-b40b005dbe5de2f5.webp",
+        "file": "/assets/library/monsters/ankheg.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -14108,17 +14023,7 @@
             "key": "volo_s_guide_to_monsters"
           }
         }
-      }
-    ],
-    "groups": ["Fey"]
-  },
-  {
-    "type": "monsters",
-    "slug": "annis-hag-coven",
-    "name": "Annis Hag (Coven)",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
+      },
       {
         "id": "printing-3f5a7e69fdffef8f1aeae3e8",
         "label": "Volo's Guide to Monsters",
@@ -14138,18 +14043,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Fey"]
-  },
-  {
-    "type": "monsters",
-    "slug": "annis-hag-coven-death",
-    "name": "Annis Hag (Coven; Death)",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
+        },
+        "variantName": "Coven"
+      },
       {
         "id": "printing-d21759a30e5f353dba472daf",
         "label": "Volo's Guide to Monsters",
@@ -14169,18 +14065,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Fey"]
-  },
-  {
-    "type": "monsters",
-    "slug": "annis-hag-coven-nature",
-    "name": "Annis Hag (Coven; Nature)",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
+        },
+        "variantName": "Coven; Death"
+      },
       {
         "id": "printing-d0907d38a5f835d6061f08e1",
         "label": "Volo's Guide to Monsters",
@@ -14200,18 +14087,9 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
-      }
-    ],
-    "groups": ["Fey"]
-  },
-  {
-    "type": "monsters",
-    "slug": "annis-hag-coven-prophecy",
-    "name": "Annis Hag (Coven; Prophecy)",
-    "summary": "",
-    "group": "Fey",
-    "printings": [
+        },
+        "variantName": "Coven; Nature"
+      },
       {
         "id": "printing-ab741988301c170e0ac5f2b9",
         "label": "Volo's Guide to Monsters",
@@ -14231,7 +14109,8 @@
             "ref": "publication",
             "key": "volo_s_guide_to_monsters"
           }
-        }
+        },
+        "variantName": "Coven; Prophecy"
       }
     ],
     "groups": ["Fey"]
@@ -25532,22 +25411,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/basilisk.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "basilisk-mcdm",
-    "name": "Basilisk (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-a18fba4a83ed4b9db00fe822",
         "label": "Flee, Mortals!",
@@ -25585,9 +25449,36 @@
             "key": "where_evil_lives"
           }
         }
+      },
+      {
+        "id": "printing-d394de1cf93f2f395ff85ecf",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20basilisk_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_basilisk"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-basilisk.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/basilisk.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -27267,6 +27158,28 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-2ec6bc0307132647a2c32cae",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20behir_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_behir"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-behir.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -27572,6 +27485,28 @@
         "status": "Encounter reference",
         "source": "https://5e.tools/bestiary.html#beholder%20(variant%20abilities)_vgm",
         "variantName": "Variant Abilities"
+      },
+      {
+        "id": "printing-45d349e0267df856b78da3ae",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20beholder_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_beholder"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-beholder.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Aberration"],
@@ -30399,6 +30334,28 @@
           }
         ],
         "edition": "3.5 edition"
+      },
+      {
+        "id": "printing-9885762c6c9e4f363c95bf3f",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20black%20pudding_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_black_pudding"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-black-pudding.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -33543,22 +33500,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/bone-devil.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "bone-devil-polearm-variant",
-    "name": "Bone Devil (Polearm Variant)",
-    "summary": "",
-    "group": "Fiend",
-    "printings": [
+      },
       {
         "id": "printing-9fae6cd84f160b5f15152bdd",
         "label": "Monster Manual (2014)",
@@ -33573,7 +33515,14 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Polearm",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/bone-devil-polearm-819cb7adad4c4dbc.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       },
       {
         "id": "printing-c527818c18db626c6cecb728",
@@ -33589,13 +33538,19 @@
             "ref": "publication",
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        }
+        },
+        "variantName": "Polearm",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/bone-devil-polearm-819cb7adad4c4dbc.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Fiend"],
     "art": [
       {
-        "file": "/assets/library/worker-art/bone-devil-polearm-819cb7adad4c4dbc.png",
+        "file": "/assets/library/monsters/bone-devil.png",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -33878,23 +33833,7 @@
             "key": "tomb_of_annihilation"
           }
         }
-      }
-    ],
-    "groups": ["Undead"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/bone-naga-92814364699f8943.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "bone-naga-guardian",
-    "name": "Bone Naga (Guardian)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-5175e0eef9a0fa83cdec8afe",
         "label": "Monster Manual (2014)",
@@ -33914,18 +33853,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "bone-naga-spirit",
-    "name": "Bone Naga (Spirit)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+        },
+        "variantName": "Guardian"
+      },
       {
         "id": "printing-95658a632394ec7ba9ef753c",
         "label": "Monster Manual (2014)",
@@ -33945,10 +33875,17 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Spirit"
       }
     ],
-    "groups": ["Undead"]
+    "groups": ["Undead"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/bone-naga-92814364699f8943.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -40269,6 +40206,28 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
+      },
+      {
+        "id": "printing-d542c1b780d4c2686eeaaa87",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20carrion%20crawler_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_carrion_crawler"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-carrion-crawler.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Monstrosity"],
@@ -44312,26 +44271,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/chimera.png",
-        "credit": "The Lost Hope"
       },
-      {
-        "file": "/assets/library/monsters/chimera-alternate.png",
-        "credit": "The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "chimera-mcdm",
-    "name": "Chimera (MCDM)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
       {
         "id": "printing-aa5955eb32691f8e63448a7f",
         "label": "Flee, Mortals!",
@@ -44371,7 +44311,16 @@
         }
       }
     ],
-    "groups": ["Monstrosity"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/chimera.png",
+        "credit": "The Lost Hope"
+      },
+      {
+        "file": "/assets/library/monsters/chimera-alternate.png",
+        "credit": "The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -46149,6 +46098,28 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-8207eaaa378e277dffdf184c",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20clay%20golem_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_clay_golem"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-clay-golem.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -48178,6 +48149,20 @@
         "edition": "Black Flag Roleplaying",
         "status": "Stat block",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+      },
+      {
+        "id": "open5e-tob2_collais",
+        "label": "Tome of Beasts 2",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "coll_is"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tome_of_beasts_2"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"],
@@ -51149,23 +51134,7 @@
             "key": "waterdeep_dragon_heist"
           }
         }
-      }
-    ],
-    "groups": ["Undead"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/crawling-claw-1ca94d7cbaacc886.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "crawling-claw-mcdm",
-    "name": "Crawling Claw (MCDM)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-2db8ec2034f890cd689c09bc",
         "label": "Flee, Mortals!",
@@ -51217,14 +51186,20 @@
         "edition": "2014 fifth edition compatible",
         "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485810-crawling-claw-mcdm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/340/1000/1000/638512253766668756.png"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/340/1000/1000/638512253766668756.png",
+        "art": [
+          {
+            "file": "/assets/library/creatures/crawling-claw-mcdm.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Undead"],
     "art": [
       {
-        "file": "/assets/library/creatures/crawling-claw-mcdm.png",
-        "credit": "OpenAI ImageGen"
+        "file": "/assets/library/worker-art/crawling-claw-1ca94d7cbaacc886.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -52836,22 +52811,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/cult-fanatic.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "cult-fanatic-knights-of-the-black-sword",
-    "name": "Cult Fanatic (Knights of the Black Sword)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-00ed690b7b2eb706e84aa92d",
         "label": "Icewind Dale: Rime of the Frostmaiden",
@@ -52865,10 +52825,16 @@
             "ref": "publication",
             "key": "icewind_dale_rime_of_the_frostmaiden"
           }
-        }
+        },
+        "variantName": "Knights of the Black Sword",
+        "art": [
+          {
+            "file": "/assets/library/monsters/cult-fanatic.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"],
     "art": [
       {
         "file": "/assets/library/monsters/cult-fanatic.png",
@@ -53116,22 +53082,7 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/cultist.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "cultist-knights-of-the-black-sword",
-    "name": "Cultist (Knights of the Black Sword)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-e7d6a7481471860cb4c746a7",
         "label": "Icewind Dale: Rime of the Frostmaiden",
@@ -53145,10 +53096,16 @@
             "ref": "publication",
             "key": "icewind_dale_rime_of_the_frostmaiden"
           }
-        }
+        },
+        "variantName": "Knights of the Black Sword",
+        "art": [
+          {
+            "file": "/assets/library/monsters/cultist.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"],
     "art": [
       {
         "file": "/assets/library/monsters/cultist.png",
@@ -53198,6 +53155,24 @@
             "key": "monster_manual_2024"
           }
         }
+      },
+      {
+        "id": "printing-17800effee74b24bc34b8aab",
+        "label": "Monster Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 2.0", "Type · Humanoid (Any Lineage)"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/cultist-fanatic-2440350be953e6a0.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -53360,34 +53335,6 @@
       {
         "file": "/assets/library/creatures/cultist-of-myrkul.png",
         "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "cultist-fanatic-b655d752",
-    "name": "Cultist, Fanatic",
-    "summary": "",
-    "group": "Humanoid (Any Lineage)",
-    "printings": [
-      {
-        "id": "printing-17800effee74b24bc34b8aab",
-        "label": "Monster Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 2.0", "Type · Humanoid (Any Lineage)"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Humanoid (Any Lineage)"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/cultist-fanatic-2440350be953e6a0.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -55172,6 +55119,28 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-89508057d489b10692ddb4d0",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20darkmantle_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_darkmantle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-darkmantle.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -56215,9 +56184,88 @@
             "key": "ravenloft_the_horrors_within"
           }
         }
+      },
+      {
+        "id": "printing-f0d0f8deb5f5f166a6292f89",
+        "label": "Denizens of Dread",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 21",
+              "Hit points · 95",
+              "Hit dice · 10d8 + 50",
+              "Challenge · 9",
+              "Speed · 0 ft.",
+              "Str · 28",
+              "Dex · 9",
+              "Con · 21",
+              "Wis · 12",
+              "Cha · 10"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "Head-shaped fruit moan from the branches of a willow, drawing rescuers into range. When the heads ripen, they break away and drift in search of hosts."
+            ]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Huge Plant"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": [
+              "Temperate plains, forests, hills, or marshes. Solitary or grove of 2–12. Always neutral evil. No treasure. Advancement 11–16 HD (Huge, 4d6 heads), 17–22 HD (Gargantuan, 6d8 heads)."
+            ]
+          },
+          {
+            "title": "Combat statistics",
+            "lines": [
+              "Initiative −1. Trunk AC 21 (−2 size, +13 natural), touch 8, printed flat-footed 19. Attached heads AC 12 (+2 size), touch and flat-footed 12. Base attack +7, grapple +16. Space 10 ft., reach 15 ft. Fort +12, Will +4. Reflex is unlisted. Plant traits, DR 10/bludgeoning or slashing, fire resistance 20, SR 11."
+            ]
+          },
+          {
+            "title": "Actions",
+            "lines": [
+              "Attack. Bite +13 melee (1d2 plus implant) or spit seed +4 ranged (1 damage plus implant).\nFull attack. 4d4 bites at +16 melee, or 4d4 spit seeds at +4 ranged. Use the actual head count once established. Each head has 1d6 seeds. Spit seeds have a maximum range of 30 ft. and no range increment.\nImplant Seeds (Ex). A bite or spit hit plants a seed. DC 15 Spot notices the numbed wound. DC 10 Heal removes the seed during the first 24 hours. After that it takes root in a humanoid and deals cumulative damage of 1d4 on day one, 2d4 on day two, and so on to 10d4 per day. A rooted seed requires DC 15 + days since rooting to remove with Heal. Every attempt deals half that day’s damage, even on a failure. If the victim dies with an implanted seed, a new tree grows from the body."
+            ]
+          },
+          {
+            "title": "Detached Death’s Head",
+            "lines": [
+              "Tiny Undead, CR 1/6, 6 HP (1d12), initiative +0. Fly 10 ft. (perfect) as a free action, with personal feather fall continuously. AC 11 (+2 size, −1 Dex), touch 11, flat-footed 12. Base attack +0, grapple −8. Attack or full attack: spit seed +0 ranged (1 damage plus implant). Space 2½ ft., reach 0 ft. Fort +0, Ref +0, Will +2. Str 2, Dex 9, Wis 10, Cha 1. Listen +3, Spot +3, Weapon Focus (spit). SR 11 and undead traits. Always neutral, no treasure. A head may roam up to 20 miles and dies after using its last seed. Encounters are solitary or a harvest of 2–6."
+            ]
+          },
+          {
+            "title": "Printed source",
+            "lines": ["pp. 163–164"]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "The printing gives a higher bonus to the tree’s full-attack bites than to its single bite and a different flat-footed AC from its listed trunk modifiers. The printed values are retained."
+            ]
+          }
+        ],
+        "edition": "3.5 edition",
+        "status": "Stat block",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/deaths-head-tree-1acf3125a8a69abf.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Plant"]
+    "groups": ["Plant"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/deaths-head-tree-1acf3125a8a69abf.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -56348,17 +56396,7 @@
             "key": "mordenkainen_s_tome_of_foes"
           }
         }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deathlock-archfey-patron",
-    "name": "Deathlock (Archfey Patron)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-12d80963fcb3aaf805b62ee5",
         "label": "Mordenkainen’s Tome of Foes",
@@ -56378,18 +56416,9 @@
             "ref": "publication",
             "key": "mordenkainen_s_tome_of_foes"
           }
-        }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deathlock-fiend-patron",
-    "name": "Deathlock (Fiend Patron)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+        },
+        "variantName": "Archfey Patron"
+      },
       {
         "id": "printing-2ee17d39dfe9ea31e4d00da5",
         "label": "Mordenkainen’s Tome of Foes",
@@ -56409,18 +56438,9 @@
             "ref": "publication",
             "key": "mordenkainen_s_tome_of_foes"
           }
-        }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deathlock-great-old-one-patron",
-    "name": "Deathlock (Great Old One Patron)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+        },
+        "variantName": "Fiend Patron"
+      },
       {
         "id": "printing-261c124d3cf82943627a2e6f",
         "label": "Mordenkainen’s Tome of Foes",
@@ -56440,7 +56460,8 @@
             "ref": "publication",
             "key": "mordenkainen_s_tome_of_foes"
           }
-        }
+        },
+        "variantName": "Great Old One Patron"
       }
     ],
     "groups": ["Undead"]
@@ -56495,17 +56516,7 @@
             "key": "mordenkainen_s_tome_of_foes"
           }
         }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deathlock-mastermind-archfey-patron",
-    "name": "Deathlock Mastermind (Archfey Patron)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-a20c2006e1622066190a9d21",
         "label": "Mordenkainen’s Tome of Foes",
@@ -56525,18 +56536,9 @@
             "ref": "publication",
             "key": "mordenkainen_s_tome_of_foes"
           }
-        }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deathlock-mastermind-fiend-patron",
-    "name": "Deathlock Mastermind (Fiend Patron)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+        },
+        "variantName": "Archfey Patron"
+      },
       {
         "id": "printing-454f7fae8e4feda0d55aa199",
         "label": "Mordenkainen’s Tome of Foes",
@@ -56556,18 +56558,9 @@
             "ref": "publication",
             "key": "mordenkainen_s_tome_of_foes"
           }
-        }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deathlock-mastermind-great-old-one-patron",
-    "name": "Deathlock Mastermind (Great Old One Patron)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+        },
+        "variantName": "Fiend Patron"
+      },
       {
         "id": "printing-99b38a570b2ae2e7b0d1e4a8",
         "label": "Mordenkainen’s Tome of Foes",
@@ -56587,7 +56580,8 @@
             "ref": "publication",
             "key": "mordenkainen_s_tome_of_foes"
           }
-        }
+        },
+        "variantName": "Great Old One Patron"
       }
     ],
     "groups": ["Undead"]
@@ -56787,89 +56781,6 @@
       }
     ],
     "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "deaths-head-tree-32dc9b0f",
-    "name": "Death’s-Head Tree",
-    "summary": "",
-    "group": "Unclassified",
-    "printings": [
-      {
-        "id": "printing-f0d0f8deb5f5f166a6292f89",
-        "label": "Denizens of Dread",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 95",
-              "Hit dice · 10d8 + 50",
-              "Challenge · 9",
-              "Speed · 0 ft.",
-              "Str · 28",
-              "Dex · 9",
-              "Con · 21",
-              "Wis · 12",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "Head-shaped fruit moan from the branches of a willow, drawing rescuers into range. When the heads ripen, they break away and drift in search of hosts."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge Plant"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Temperate plains, forests, hills, or marshes. Solitary or grove of 2–12. Always neutral evil. No treasure. Advancement 11–16 HD (Huge, 4d6 heads), 17–22 HD (Gargantuan, 6d8 heads)."
-            ]
-          },
-          {
-            "title": "Combat statistics",
-            "lines": [
-              "Initiative −1. Trunk AC 21 (−2 size, +13 natural), touch 8, printed flat-footed 19. Attached heads AC 12 (+2 size), touch and flat-footed 12. Base attack +7, grapple +16. Space 10 ft., reach 15 ft. Fort +12, Will +4. Reflex is unlisted. Plant traits, DR 10/bludgeoning or slashing, fire resistance 20, SR 11."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Attack. Bite +13 melee (1d2 plus implant) or spit seed +4 ranged (1 damage plus implant).\nFull attack. 4d4 bites at +16 melee, or 4d4 spit seeds at +4 ranged. Use the actual head count once established. Each head has 1d6 seeds. Spit seeds have a maximum range of 30 ft. and no range increment.\nImplant Seeds (Ex). A bite or spit hit plants a seed. DC 15 Spot notices the numbed wound. DC 10 Heal removes the seed during the first 24 hours. After that it takes root in a humanoid and deals cumulative damage of 1d4 on day one, 2d4 on day two, and so on to 10d4 per day. A rooted seed requires DC 15 + days since rooting to remove with Heal. Every attempt deals half that day’s damage, even on a failure. If the victim dies with an implanted seed, a new tree grows from the body."
-            ]
-          },
-          {
-            "title": "Detached Death’s Head",
-            "lines": [
-              "Tiny Undead, CR 1/6, 6 HP (1d12), initiative +0. Fly 10 ft. (perfect) as a free action, with personal feather fall continuously. AC 11 (+2 size, −1 Dex), touch 11, flat-footed 12. Base attack +0, grapple −8. Attack or full attack: spit seed +0 ranged (1 damage plus implant). Space 2½ ft., reach 0 ft. Fort +0, Ref +0, Will +2. Str 2, Dex 9, Wis 10, Cha 1. Listen +3, Spot +3, Weapon Focus (spit). SR 11 and undead traits. Always neutral, no treasure. A head may roam up to 20 miles and dies after using its last seed. Encounters are solitary or a harvest of 2–6."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["pp. 163–164"]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The printing gives a higher bonus to the tree’s full-attack bites than to its single bite and a different flat-footed AC from its listed trunk modifiers. The printed values are retained."
-            ]
-          }
-        ],
-        "edition": "3.5 edition",
-        "status": "Stat block"
-      }
-    ],
-    "groups": ["Unclassified"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/deaths-head-tree-1acf3125a8a69abf.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -57287,23 +57198,7 @@
         ],
         "edition": "Black Flag Roleplaying",
         "status": "Combat summary"
-      }
-    ],
-    "groups": ["Small Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/deep-gnome-2b0e3cf232b4eebe.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "deep-gnome-svirfneblin",
-    "name": "Deep Gnome (Svirfneblin)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-7aa40666a5f24790ec1f73bc",
         "label": "Monster Manual (2014)",
@@ -57318,7 +57213,14 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Svirfneblin",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       },
       {
         "id": "printing-fcad413d00dc6b1c4c793bb1",
@@ -57332,13 +57234,20 @@
             "ref": "publication",
             "key": "princes_of_the_apocalypse_online_supplement"
           }
-        }
+        },
+        "variantName": "Svirfneblin",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Humanoid"],
+    "groups": ["Small Humanoid"],
     "art": [
       {
-        "file": "/assets/library/worker-art/gnome-deep-svirfneblin-dbdb4bd56cd2c4fd.png",
+        "file": "/assets/library/worker-art/deep-gnome-2b0e3cf232b4eebe.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -60111,9 +60020,33 @@
             "key": "where_evil_lives"
           }
         }
+      },
+      {
+        "id": "printing-2bbde0de57f737fb3a000c62",
+        "label": "Monster Vault 2",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": ["Challenge · 13.0", "Type · Fiend (Devil)"]
+          }
+        ],
+        "edition": "Black Flag Roleplaying",
+        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/devil-jurist-51dc6c08c6e60537.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Fiend"]
+    "groups": ["Fiend"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/devil-jurist-51dc6c08c6e60537.webp",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -60684,34 +60617,6 @@
     "art": [
       {
         "file": "/assets/library/worker-art/devil-imp-a0bbeba278f8027f.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "devil-jurist-1bb40925",
-    "name": "Devil, Jurist",
-    "summary": "",
-    "group": "Fiend (Devil)",
-    "printings": [
-      {
-        "id": "printing-2bbde0de57f737fb3a000c62",
-        "label": "Monster Vault 2",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": ["Challenge · 13.0", "Type · Fiend (Devil)"]
-          }
-        ],
-        "edition": "Black Flag Roleplaying",
-        "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
-      }
-    ],
-    "groups": ["Fiend (Devil)"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/devil-jurist-51dc6c08c6e60537.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -62075,6 +61980,28 @@
             "key": "waterdeep_dragon_heist"
           }
         }
+      },
+      {
+        "id": "printing-ccc9e981f895dcc6ac5a753f",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20displacer%20beast_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_displacer_beast"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-displacer-beast.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "groups": ["Monstrosity"],
@@ -63909,17 +63836,7 @@
             "key": "monster_manual_2024"
           }
         }
-      }
-    ],
-    "groups": ["Undead"]
-  },
-  {
-    "type": "monsters",
-    "slug": "dracolich-gargantuan",
-    "name": "Dracolich (Gargantuan)",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
+      },
       {
         "id": "printing-fc382f323c4b3c983f8abab3",
         "label": "Monster Manual (2024)",
@@ -63934,7 +63851,14 @@
             "ref": "publication",
             "key": "monster_manual_2024"
           }
-        }
+        },
+        "variantName": "Gargantuan",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/dracolich-gargantuan-e16360ec463020e6.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "groups": ["Undead"],
@@ -64757,6 +64681,28 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-7c82567e3d9d0a15a07aba70",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20dragon%20turtle_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_dragon_turtle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-dragon-turtle.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -69737,22 +69683,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/drider.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "drider-variant",
-    "name": "Drider (variant)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-034766f7e5246359cdbc03d5",
         "label": "Monster Manual (2014)",
@@ -69767,7 +69698,14 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Variant",
+        "art": [
+          {
+            "file": "/assets/library/monsters/drider.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       },
       {
         "id": "printing-54a458dc4b6ae5a10fe48ab3",
@@ -69783,10 +69721,16 @@
             "ref": "publication",
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        }
+        },
+        "variantName": "Variant",
+        "art": [
+          {
+            "file": "/assets/library/monsters/drider.png",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Monstrosity"],
     "art": [
       {
         "file": "/assets/library/monsters/drider.png",
@@ -71396,23 +71340,7 @@
             "key": "waterdeep_dungeon_of_the_mad_mage"
           }
         }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/drow-priestess-5b39ea2fa589b975.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "drow-priestess-of-lolth-magic-equipment",
-    "name": "Drow Priestess of Lolth (Magic Equipment)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+      },
       {
         "id": "printing-07f1b83a083756a13e423ff2",
         "label": "Monster Manual (2014)",
@@ -71432,10 +71360,17 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Magic Equipment"
       }
     ],
-    "groups": ["Humanoid"]
+    "groups": ["Humanoid"],
+    "art": [
+      {
+        "file": "/assets/library/worker-art/drow-priestess-5b39ea2fa589b975.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -73926,22 +73861,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/dust-mephit.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "dust-mephit-summoner",
-    "name": "Dust Mephit (Summoner)",
-    "summary": "",
-    "group": "Elemental",
-    "printings": [
+      },
       {
         "id": "printing-0ea5b590315d6f1bdb76",
         "label": "Monster Manual (2014)",
@@ -73955,10 +73875,16 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Summoner",
+        "art": [
+          {
+            "file": "/assets/library/monsters/dust-mephit.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
-    "groups": ["Elemental"],
     "art": [
       {
         "file": "/assets/library/monsters/dust-mephit.webp",
@@ -76000,17 +75926,7 @@
             "key": "plane_shift_ixalan"
           }
         }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-dinosaur-etali-primal-storm",
-    "name": "Elder Dinosaur (Etali, Primal Storm)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+      },
       {
         "id": "printing-d3978c2d1e4fd9fa5bc8048e",
         "label": "Plane Shift: Ixalan",
@@ -76024,18 +75940,9 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-dinosaur-ghalta-primal-hunger",
-    "name": "Elder Dinosaur (Ghalta, Primal Hunger)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Etali, Primal Storm"
+      },
       {
         "id": "printing-58c5e451b00b62f34f9fdec7",
         "label": "Plane Shift: Ixalan",
@@ -76049,18 +75956,9 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-dinosaur-nezahal-primal-tide",
-    "name": "Elder Dinosaur (Nezahal, Primal Tide)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Ghalta, Primal Hunger"
+      },
       {
         "id": "printing-99e20afda965fde840b26c18",
         "label": "Plane Shift: Ixalan",
@@ -76074,18 +75972,9 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-dinosaur-tetzimoc-primal-death",
-    "name": "Elder Dinosaur (Tetzimoc, Primal Death)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Nezahal, Primal Tide"
+      },
       {
         "id": "printing-f1ea002e49ce169f45f8bc29",
         "label": "Plane Shift: Ixalan",
@@ -76099,18 +75988,9 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-dinosaur-zacama-primal-calamity",
-    "name": "Elder Dinosaur (Zacama, Primal Calamity)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Tetzimoc, Primal Death"
+      },
       {
         "id": "printing-329b35c933c4844de215a628",
         "label": "Plane Shift: Ixalan",
@@ -76124,18 +76004,9 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
-      }
-    ],
-    "groups": ["Monstrosity"]
-  },
-  {
-    "type": "monsters",
-    "slug": "elder-dinosaur-zetalpa-primal-dawn",
-    "name": "Elder Dinosaur (Zetalpa, Primal Dawn)",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
+        },
+        "variantName": "Zacama, Primal Calamity"
+      },
       {
         "id": "printing-f4254d40c504049a73b7b291",
         "label": "Plane Shift: Ixalan",
@@ -76149,7 +76020,8 @@
             "ref": "publication",
             "key": "plane_shift_ixalan"
           }
-        }
+        },
+        "variantName": "Zetalpa, Primal Dawn"
       }
     ],
     "groups": ["Monstrosity"]
@@ -80694,22 +80566,7 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
-      }
-    ],
-    "art": [
-      {
-        "file": "/assets/library/monsters/erinyes.png",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "erinyes-rope-of-entanglement",
-    "name": "Erinyes (Rope of Entanglement)",
-    "summary": "",
-    "group": "Fiend",
-    "printings": [
+      },
       {
         "id": "printing-a47d2185c28e76a6cb4eda46",
         "label": "Monster Manual (2014)",
@@ -80729,18 +80586,9 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
-      }
-    ],
-    "groups": ["Fiend"]
-  },
-  {
-    "type": "monsters",
-    "slug": "erinyes-rope-variant",
-    "name": "Erinyes (Rope Variant)",
-    "summary": "",
-    "group": "Fiend",
-    "printings": [
+        },
+        "variantName": "Rope of Entanglement"
+      },
       {
         "id": "printing-ca4f42dbce54499d8a475bcd",
         "label": "Monster Manual (2014)",
@@ -80761,10 +80609,16 @@
             "ref": "publication",
             "key": "monster_manual_2014"
           }
-        }
+        },
+        "variantName": "Rope"
       }
     ],
-    "groups": ["Fiend"]
+    "art": [
+      {
+        "file": "/assets/library/monsters/erinyes.png",
+        "credit": "OpenAI ImageGen · The Lost Hope"
+      }
+    ]
   },
   {
     "type": "monsters",
@@ -81604,6 +81458,28 @@
           }
         ],
         "variantName": "variant"
+      },
+      {
+        "id": "printing-a69e9301ae77bdaad24ebe50",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20ettercap_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_ettercap"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-ettercap.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -88224,6 +88100,28 @@
         ],
         "edition": "3.5 edition",
         "status": "Combat summary"
+      },
+      {
+        "id": "printing-3a6ad0049322a92c84e9b689",
+        "label": "Tales from the Yawning Portal",
+        "source": "https://5e.tools/bestiary.html#reduced-threat%20flesh%20golem_tftyp",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "reduced_threat_flesh_golem"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tales_from_the_yawning_portal"
+          }
+        },
+        "variantName": "Reduced threat",
+        "art": [
+          {
+            "file": "/assets/library/creatures/reduced-threat-flesh-golem.png",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -97913,29 +97811,6 @@
           "monster": {
             "ref": "monster",
             "key": "cherufe"
-          },
-          "publication": {
-            "ref": "publication",
-            "key": "tome_of_beasts_2"
-          }
-        }
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "coll-is",
-    "name": "Colláis",
-    "summary": "",
-    "group": "Monstrosity",
-    "printings": [
-      {
-        "id": "open5e-tob2_collais",
-        "label": "Tome of Beasts 2",
-        "typed": {
-          "monster": {
-            "ref": "monster",
-            "key": "coll_is"
           },
           "publication": {
             "ref": "publication",
