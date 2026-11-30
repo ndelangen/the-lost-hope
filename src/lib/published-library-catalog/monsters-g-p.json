@@ -25664,7 +25664,7 @@
         "variantName": "Stone Guardian",
         "art": [
           {
-            "file": "/assets/library/creatures/stone-guardian-helmed-horror.png",
+            "file": "/assets/library/creatures/stone-guardian-helmed-horror.webp",
             "credit": "OpenAI ImageGen"
           }
         ]

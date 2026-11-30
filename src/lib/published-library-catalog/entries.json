@@ -169192,7 +169192,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/grung.png",
+        "file": "/assets/library/species/grung.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169474,7 +169474,7 @@
     "groups": ["2014 fifth edition", "3.5 edition", "AD&D 2nd edition", "3.0 edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf.png",
+        "file": "/assets/library/species/half-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169510,7 +169510,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-aquatic-elf-descent.png",
+        "file": "/assets/library/species/half-elf-variant-aquatic-elf-descent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169546,7 +169546,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-aquatic-elf-descent-skill-versatility.png",
+        "file": "/assets/library/species/half-elf-variant-aquatic-elf-descent-skill-versatility.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169582,7 +169582,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-aquatic-elf-descent-swim-speed.png",
+        "file": "/assets/library/species/half-elf-variant-aquatic-elf-descent-swim-speed.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169618,7 +169618,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-drow-descent.png",
+        "file": "/assets/library/species/half-elf-variant-drow-descent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169654,7 +169654,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-drow-descent-drow-magic.png",
+        "file": "/assets/library/species/half-elf-variant-drow-descent-drow-magic.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169690,7 +169690,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-drow-descent-skill-versatility.png",
+        "file": "/assets/library/species/half-elf-variant-drow-descent-skill-versatility.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169726,7 +169726,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-mark-of-detection.png",
+        "file": "/assets/library/species/half-elf-variant-mark-of-detection.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169763,7 +169763,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-mark-of-storm.png",
+        "file": "/assets/library/species/half-elf-variant-mark-of-storm.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169799,7 +169799,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent.png",
+        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169835,7 +169835,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-cantrip.png",
+        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-cantrip.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169871,7 +169871,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-elf-weapon-training.png",
+        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-elf-weapon-training.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169907,7 +169907,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-skill-versatility.png",
+        "file": "/assets/library/species/half-elf-variant-moon-elf-or-sun-elf-descent-skill-versatility.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169943,7 +169943,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-wood-elf-descent.png",
+        "file": "/assets/library/species/half-elf-variant-wood-elf-descent.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -169979,7 +169979,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-elf-weapon-training.png",
+        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-elf-weapon-training.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170015,7 +170015,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-fleet-of-foot.png",
+        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-fleet-of-foot.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170051,7 +170051,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-mask-of-the-wild.png",
+        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-mask-of-the-wild.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170087,7 +170087,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-skill-versatility.png",
+        "file": "/assets/library/species/half-elf-variant-wood-elf-descent-skill-versatility.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170293,7 +170293,7 @@
     "groups": ["2014 fifth edition", "3.5 edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-orc.png",
+        "file": "/assets/library/species/half-orc.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170329,7 +170329,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-orc-variant-mark-of-finding.png",
+        "file": "/assets/library/species/half-orc-variant-mark-of-finding.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170385,7 +170385,7 @@
     "groups": ["AD&D 2nd edition", "3.0 edition"],
     "art": [
       {
-        "file": "/assets/library/species/half-vistani.png",
+        "file": "/assets/library/species/half-vistani.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170794,7 +170794,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/halfling-mark-of-healing.png",
+        "file": "/assets/library/species/halfling-mark-of-healing.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170829,7 +170829,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/halfling-mark-of-hospitality.png",
+        "file": "/assets/library/species/halfling-mark-of-hospitality.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -170939,7 +170939,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/haranir.png",
+        "file": "/assets/library/species/haranir.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171023,7 +171023,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/harengon.png",
+        "file": "/assets/library/species/harengon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171160,7 +171160,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/hellfire-tiefling.png",
+        "file": "/assets/library/species/hellfire-tiefling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171770,7 +171770,7 @@
     "groups": ["2024 fifth edition", "2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/hexblood.png",
+        "file": "/assets/library/species/hexblood.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171828,7 +171828,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/high-elf.png",
+        "file": "/assets/library/species/high-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171863,7 +171863,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/high-half-elf.png",
+        "file": "/assets/library/species/high-half-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171910,7 +171910,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/hill-dwarf.png",
+        "file": "/assets/library/species/hill-dwarf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -171936,7 +171936,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/hill-goliath.png",
+        "file": "/assets/library/species/hill-goliath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172518,7 +172518,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-amonkhet.png",
+        "file": "/assets/library/species/human-amonkhet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172566,7 +172566,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-innistrad.png",
+        "file": "/assets/library/species/human-innistrad.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172601,7 +172601,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-innistrad-gavony.png",
+        "file": "/assets/library/species/human-innistrad-gavony.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172636,7 +172636,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-innistrad-kessig.png",
+        "file": "/assets/library/species/human-innistrad-kessig.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172671,7 +172671,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-innistrad-nephalia.png",
+        "file": "/assets/library/species/human-innistrad-nephalia.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172706,7 +172706,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-innistrad-stensia.png",
+        "file": "/assets/library/species/human-innistrad-stensia.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172746,7 +172746,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-ixalan.png",
+        "file": "/assets/library/species/human-ixalan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172786,7 +172786,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-kaladesh.png",
+        "file": "/assets/library/species/human-kaladesh.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172821,7 +172821,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-keldon.png",
+        "file": "/assets/library/species/human-keldon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172856,7 +172856,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-mark-of-handling.png",
+        "file": "/assets/library/species/human-mark-of-handling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172891,7 +172891,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-mark-of-making.png",
+        "file": "/assets/library/species/human-mark-of-making.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172926,7 +172926,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-mark-of-passage.png",
+        "file": "/assets/library/species/human-mark-of-passage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172961,7 +172961,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-mark-of-sentinel.png",
+        "file": "/assets/library/species/human-mark-of-sentinel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -172997,7 +172997,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-variant-mark-of-finding.png",
+        "file": "/assets/library/species/human-variant-mark-of-finding.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173037,7 +173037,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/human-zendikar.png",
+        "file": "/assets/library/species/human-zendikar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173062,7 +173062,7 @@
     "groups": ["Fifth edition compatible"],
     "art": [
       {
-        "file": "/assets/library/species/ice-elf.png",
+        "file": "/assets/library/species/ice-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173224,7 +173224,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/infernal-tiefling.png",
+        "file": "/assets/library/species/infernal-tiefling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173642,7 +173642,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kender.png",
+        "file": "/assets/library/species/kender.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173731,7 +173731,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kenku.png",
+        "file": "/assets/library/species/kenku.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173790,7 +173790,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/khenra.png",
+        "file": "/assets/library/species/khenra.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -173850,7 +173850,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/khoravar.png",
+        "file": "/assets/library/species/khoravar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174148,7 +174148,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kithkin.png",
+        "file": "/assets/library/species/kithkin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174187,7 +174187,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kithkin-lorwyn.png",
+        "file": "/assets/library/species/kithkin-lorwyn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174226,7 +174226,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kithkin-shadowmoor.png",
+        "file": "/assets/library/species/kithkin-shadowmoor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174395,7 +174395,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kobold-craftiness.png",
+        "file": "/assets/library/species/kobold-craftiness.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174430,7 +174430,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kobold-defiance.png",
+        "file": "/assets/library/species/kobold-defiance.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174465,7 +174465,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kobold-draconic-sorcery.png",
+        "file": "/assets/library/species/kobold-draconic-sorcery.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174525,7 +174525,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/kor.png",
+        "file": "/assets/library/species/kor.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174882,7 +174882,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/leonin.png",
+        "file": "/assets/library/species/leonin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -174929,7 +174929,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/lightfoot-halfling.png",
+        "file": "/assets/library/species/lightfoot-halfling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -175201,7 +175201,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/locathah.png",
+        "file": "/assets/library/species/locathah.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -175254,7 +175254,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/lorwyn-changeling.png",
+        "file": "/assets/library/species/lorwyn-changeling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -175279,7 +175279,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/lorwyn-shadowmoor-elf.png",
+        "file": "/assets/library/species/lorwyn-shadowmoor-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -175329,7 +175329,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/lotusden-halfling.png",
+        "file": "/assets/library/species/lotusden-halfling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -175393,7 +175393,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/loxodon.png",
+        "file": "/assets/library/species/loxodon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -175868,7 +175868,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/mechagnome.png",
+        "file": "/assets/library/species/mechagnome.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176055,7 +176055,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/merfolk.png",
+        "file": "/assets/library/species/merfolk.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176090,7 +176090,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/merfolk-ixalan-blue.png",
+        "file": "/assets/library/species/merfolk-ixalan-blue.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176125,7 +176125,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/merfolk-ixalan-green.png",
+        "file": "/assets/library/species/merfolk-ixalan-green.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176160,7 +176160,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/merfolk-zendikar-cosi-creed.png",
+        "file": "/assets/library/species/merfolk-zendikar-cosi-creed.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176195,7 +176195,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/merfolk-zendikar-emeria-creed.png",
+        "file": "/assets/library/species/merfolk-zendikar-emeria-creed.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176230,7 +176230,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/merfolk-zendikar-ula-creed.png",
+        "file": "/assets/library/species/merfolk-zendikar-ula-creed.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176509,7 +176509,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/minotaur-amonkhet.png",
+        "file": "/assets/library/species/minotaur-amonkhet.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176546,7 +176546,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/minotaur-krynn-playtest.png",
+        "file": "/assets/library/species/minotaur-krynn-playtest.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176644,7 +176644,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/mountain-dwarf.png",
+        "file": "/assets/library/species/mountain-dwarf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -176809,7 +176809,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/naga.png",
+        "file": "/assets/library/species/naga.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -177551,7 +177551,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/orc-ixalan.png",
+        "file": "/assets/library/species/orc-ixalan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -177601,7 +177601,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/orc-of-exandria.png",
+        "file": "/assets/library/species/orc-of-exandria.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -177717,7 +177717,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/owlin.png",
+        "file": "/assets/library/species/owlin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -177768,7 +177768,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/pallid-elf.png",
+        "file": "/assets/library/species/pallid-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -177819,7 +177819,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/pandaren.png",
+        "file": "/assets/library/species/pandaren.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -178037,7 +178037,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/plasmoid.png",
+        "file": "/assets/library/species/plasmoid.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -178581,7 +178581,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/ravenite-dragonborn.png",
+        "file": "/assets/library/species/ravenite-dragonborn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -178672,7 +178672,7 @@
     "groups": ["2024 fifth edition", "2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/reborn.png",
+        "file": "/assets/library/species/reborn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -178698,7 +178698,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/red-dragonborn.png",
+        "file": "/assets/library/species/red-dragonborn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -178873,7 +178873,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/rimekin.png",
+        "file": "/assets/library/species/rimekin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -178931,7 +178931,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/rock-gnome.png",
+        "file": "/assets/library/species/rock-gnome.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -179228,7 +179228,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/sea-elf.png",
+        "file": "/assets/library/species/sea-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -179407,7 +179407,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/seacliff-dwarf.png",
+        "file": "/assets/library/species/seacliff-dwarf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180049,7 +180049,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-beasthide.png",
+        "file": "/assets/library/species/shifter-beasthide.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180085,7 +180085,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-longtooth.png",
+        "file": "/assets/library/species/shifter-longtooth.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180121,7 +180121,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-swiftstride.png",
+        "file": "/assets/library/species/shifter-swiftstride.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180157,7 +180157,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-wildhunt.png",
+        "file": "/assets/library/species/shifter-wildhunt.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180215,7 +180215,7 @@
     "groups": ["2024 fifth edition", "2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-beasthide-094ced37.png",
+        "file": "/assets/library/species/shifter-beasthide-094ced37.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180273,7 +180273,7 @@
     "groups": ["2024 fifth edition", "2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-longtooth-d73de2dc.png",
+        "file": "/assets/library/species/shifter-longtooth-d73de2dc.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180331,7 +180331,7 @@
     "groups": ["2024 fifth edition", "2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-swiftstride-dd62ad3f.png",
+        "file": "/assets/library/species/shifter-swiftstride-dd62ad3f.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180389,7 +180389,7 @@
     "groups": ["2024 fifth edition", "2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/shifter-wildhunt-af386ff7.png",
+        "file": "/assets/library/species/shifter-wildhunt-af386ff7.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180451,7 +180451,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/shoal-halfling.png",
+        "file": "/assets/library/species/shoal-halfling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180477,7 +180477,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/silver-dragonborn.png",
+        "file": "/assets/library/species/silver-dragonborn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180528,7 +180528,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/simic-hybrid.png",
+        "file": "/assets/library/species/simic-hybrid.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180579,7 +180579,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/siren.png",
+        "file": "/assets/library/species/siren.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -180741,7 +180741,7 @@
     "groups": ["Black Flag Roleplaying"],
     "art": [
       {
-        "file": "/assets/library/species/smallfolk.png",
+        "file": "/assets/library/species/smallfolk.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181025,7 +181025,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/stone-goliath.png",
+        "file": "/assets/library/species/stone-goliath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181121,7 +181121,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/storm-goliath.png",
+        "file": "/assets/library/species/storm-goliath.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181158,7 +181158,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/stout-halfling.png",
+        "file": "/assets/library/species/stout-halfling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181361,7 +181361,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tabaxi.png",
+        "file": "/assets/library/species/tabaxi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181480,7 +181480,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tauren.png",
+        "file": "/assets/library/species/tauren.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181518,7 +181518,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tauren-highmountain-lineage.png",
+        "file": "/assets/library/species/tauren-highmountain-lineage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181595,7 +181595,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tauren-taunka-lineage.png",
+        "file": "/assets/library/species/tauren-taunka-lineage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -181620,7 +181620,7 @@
     "groups": ["Fifth edition compatible"],
     "art": [
       {
-        "file": "/assets/library/species/the-disembodied.png",
+        "file": "/assets/library/species/the-disembodied.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182018,7 +182018,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-asmodeus.png",
+        "file": "/assets/library/species/tiefling-asmodeus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182055,7 +182055,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-baalzebul.png",
+        "file": "/assets/library/species/tiefling-baalzebul.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182092,7 +182092,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-dispater.png",
+        "file": "/assets/library/species/tiefling-dispater.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182129,7 +182129,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-fierna.png",
+        "file": "/assets/library/species/tiefling-fierna.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182166,7 +182166,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-glasya.png",
+        "file": "/assets/library/species/tiefling-glasya.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182203,7 +182203,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-levistus.png",
+        "file": "/assets/library/species/tiefling-levistus.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182240,7 +182240,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-mammon.png",
+        "file": "/assets/library/species/tiefling-mammon.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182277,7 +182277,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-mephistopheles.png",
+        "file": "/assets/library/species/tiefling-mephistopheles.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182314,7 +182314,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-variant-infernal-legacy.png",
+        "file": "/assets/library/species/tiefling-variant-infernal-legacy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182351,7 +182351,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-zariel.png",
+        "file": "/assets/library/species/tiefling-zariel.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182391,7 +182391,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-abyssal-legacy.png",
+        "file": "/assets/library/species/tiefling-abyssal-legacy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182431,7 +182431,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-chthonic-legacy.png",
+        "file": "/assets/library/species/tiefling-chthonic-legacy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182471,7 +182471,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/tiefling-infernal-legacy.png",
+        "file": "/assets/library/species/tiefling-infernal-legacy.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182783,7 +182783,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/triton.png",
+        "file": "/assets/library/species/triton.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182900,7 +182900,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/troll.png",
+        "file": "/assets/library/species/troll.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182939,7 +182939,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/troll-amani-lineage.png",
+        "file": "/assets/library/species/troll-amani-lineage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -182978,7 +182978,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/troll-darkspear-lineage.png",
+        "file": "/assets/library/species/troll-darkspear-lineage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183017,7 +183017,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/troll-zandalari-lineage.png",
+        "file": "/assets/library/species/troll-zandalari-lineage.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183224,7 +183224,7 @@
     "groups": ["Fifth edition compatible"],
     "art": [
       {
-        "file": "/assets/library/species/umbral-human.png",
+        "file": "/assets/library/species/umbral-human.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183349,7 +183349,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/vampire.png",
+        "file": "/assets/library/species/vampire.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183386,7 +183386,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/vampire-ixalan.png",
+        "file": "/assets/library/species/vampire-ixalan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183423,7 +183423,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/vampire-zendikar.png",
+        "file": "/assets/library/species/vampire-zendikar.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183516,7 +183516,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/variant-human.png",
+        "file": "/assets/library/species/variant-human.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183552,7 +183552,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/variant-gifted-aetherborn.png",
+        "file": "/assets/library/species/variant-gifted-aetherborn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183649,7 +183649,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/vedalken.png",
+        "file": "/assets/library/species/vedalken.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183708,7 +183708,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/verdan.png",
+        "file": "/assets/library/species/verdan.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -183879,7 +183879,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/vulpera.png",
+        "file": "/assets/library/species/vulpera.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184236,7 +184236,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/water-genasi.png",
+        "file": "/assets/library/species/water-genasi.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184395,7 +184395,7 @@
     "groups": ["Fifth edition compatible"],
     "art": [
       {
-        "file": "/assets/library/species/werekin.png",
+        "file": "/assets/library/species/werekin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184487,7 +184487,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/white-dragonborn.png",
+        "file": "/assets/library/species/white-dragonborn.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184636,7 +184636,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/winged-tiefling.png",
+        "file": "/assets/library/species/winged-tiefling.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184683,7 +184683,7 @@
     ],
     "art": [
       {
-        "file": "/assets/library/species/wood-elf.png",
+        "file": "/assets/library/species/wood-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184718,7 +184718,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/wood-half-elf.png",
+        "file": "/assets/library/species/wood-half-elf.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184769,7 +184769,7 @@
     "groups": ["2024 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/worgen.png",
+        "file": "/assets/library/species/worgen.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184921,7 +184921,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/yuan-ti.png",
+        "file": "/assets/library/species/yuan-ti.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -184983,7 +184983,7 @@
     "groups": ["2014 fifth edition"],
     "art": [
       {
-        "file": "/assets/library/species/yuan-ti-pureblood.png",
+        "file": "/assets/library/species/yuan-ti-pureblood.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
