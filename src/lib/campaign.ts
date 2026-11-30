@@ -58,6 +58,24 @@ export const COLLECTIONS: readonly EntityKind[] = [
   'game',
 ]
 
+/** Kinds with an index page of their own. Cards are listed on the game played with their deck. */
+export type IndexedKind = Exclude<EntityKind, 'card'>
+
+export const INDEXED_COLLECTIONS: readonly IndexedKind[] = COLLECTIONS.filter(
+  (kind): kind is IndexedKind => kind !== 'card',
+)
+
+/** The cards players have met from the deck a game is played with. */
+export function cardsOfGame(game: { playedWith?: EntityRef<'item'> }): EntityOf<'card'>[] {
+  const deck = game.playedWith
+  return deck ? allEntities('card').filter((card) => card.data.deck.key === deck.key) : []
+}
+
+/** The game played with a card's deck, which lists the card. */
+export function gameOfCard(card: { deck: EntityRef<'item'> }): EntityOf<'game'> | undefined {
+  return allEntities('game').find((game) => game.data.playedWith?.key === card.deck.key)
+}
+
 export const COLLECTION_LABELS: Record<EntityKind, string> = {
   session: 'Sessions',
   event: 'Events',
@@ -295,7 +313,6 @@ type CollectionTo =
   | '/organizations'
   | '/items'
   | '/effects'
-  | '/cards'
   | '/games'
 
 const ENTITY_TO: Record<EntityKind, EntityTo> = {
@@ -313,7 +330,7 @@ const ENTITY_TO: Record<EntityKind, EntityTo> = {
   game: '/games/detail/$slug',
 }
 
-const COLLECTION_TO: Record<EntityKind, CollectionTo> = {
+const COLLECTION_TO: Record<IndexedKind, CollectionTo> = {
   pc: '/pcs',
   npc: '/npcs',
   location: '/locations',
@@ -324,7 +341,6 @@ const COLLECTION_TO: Record<EntityKind, CollectionTo> = {
   organization: '/organizations',
   item: '/items',
   effect: '/effects',
-  card: '/cards',
   game: '/games',
 }
 
@@ -337,7 +353,7 @@ export function entityLink(
 }
 
 /** Typed `to` for an entity kind's collection/index page. */
-export function collectionTo(kind: EntityKind): CollectionTo {
+export function collectionTo(kind: IndexedKind): CollectionTo {
   return COLLECTION_TO[kind]
 }
 

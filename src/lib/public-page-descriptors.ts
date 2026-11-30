@@ -3,6 +3,7 @@ import { DEFAULT_LOCATION_ILLUSTRATION } from '#/definitions/media'
 import {
   COLLECTIONS,
   COLLECTION_LABELS,
+  INDEXED_COLLECTIONS,
   allEntities,
   campaign,
   contentToText,
@@ -19,6 +20,7 @@ import {
   sessionSlugForEvent,
   type Entity,
   type EventMarkVisual,
+  type IndexedKind,
 } from '#/lib/campaign'
 
 export const SOCIAL_PREVIEW_VERSION = 'world-window-v2'
@@ -78,7 +80,7 @@ const KIND_LABELS: Record<EntityKind, string> = {
   game: 'Betting game',
 }
 
-const COLLECTION_DESCRIPTIONS: Record<EntityKind, string> = {
+const COLLECTION_DESCRIPTIONS: Record<IndexedKind, string> = {
   session: 'Catch up on every recorded play session in The Lost Hope campaign.',
   event: 'Follow The Lost Hope campaign story through its complete linked event timeline.',
   location: 'Explore every known place, route, settlement, and realm in The Lost Hope.',
@@ -89,7 +91,6 @@ const COLLECTION_DESCRIPTIONS: Record<EntityKind, string> = {
   organization: 'Explore the groups, guilds, and allegiances shaping the campaign.',
   item: 'Browse notable equipment, artifacts, and possessions from the campaign.',
   effect: 'Check the curses, boons, and bargains that shape the party.',
-  card: 'Read every card in the Deck of Many Things and who drew it.',
   game: 'Learn the rules of the betting games the party has played.',
 }
 
@@ -152,7 +153,7 @@ const STATIC_PAGES: readonly PublicPageDescriptor[] = [
     accent: '#64748b',
     softAccent: '#e2e8f0',
   },
-  ...COLLECTIONS.filter((kind) => kind !== 'location').map((kind) =>
+  ...INDEXED_COLLECTIONS.filter((kind) => kind !== 'location').map((kind) =>
     Object.assign(
       {
         path: `/${collectionPath(kind)}`,
@@ -328,8 +329,8 @@ export function validatePublicPageDescriptors(): string[] {
     if (!page.title.trim()) errors.push(`Missing title: ${page.path}`)
     if (!page.description.trim()) errors.push(`Missing description: ${page.path}`)
   }
-  if (PUBLIC_PAGE_DESCRIPTORS.length !== 598) {
-    errors.push(`Expected 598 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
+  if (PUBLIC_PAGE_DESCRIPTORS.length !== 597) {
+    errors.push(`Expected 597 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
   }
   return errors
 }

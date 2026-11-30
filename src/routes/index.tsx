@@ -21,7 +21,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#/com
 import { Grid, Inline, Stack, SwitchLayout } from '#/components/ui/layout'
 import { Pill } from '#/components/ui/pill'
 import {
-  COLLECTIONS,
+  INDEXED_COLLECTIONS,
+  type IndexedKind,
   COLLECTION_LABELS,
   activePcs,
   allEntities,
@@ -56,9 +57,8 @@ const collectionDescriptions = {
   organization: 'Understand groups and allegiances',
   item: 'Browse notable equipment and artifacts',
   effect: 'Check curses, boons, and bargains',
-  card: 'Read the Deck of Many Things',
   game: 'Learn the table games',
-} as const
+} as const satisfies Record<IndexedKind, string>
 
 function HomePage() {
   const [query, setQuery] = useState('')
@@ -256,7 +256,7 @@ function HomePage() {
           </p>
         </Stack>
         <Grid gap="md" smTemplate={2} xlTemplate={4}>
-          {COLLECTIONS.map((kind) => {
+          {INDEXED_COLLECTIONS.map((kind) => {
             const visual = ENTITY_KIND_VISUALS[kind]
             const Icon = visual.icon
             return (

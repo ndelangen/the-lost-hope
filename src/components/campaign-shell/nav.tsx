@@ -7,7 +7,7 @@ import { EntityKindPill } from '#/components/entity-kind-pill'
 import { EntityReference } from '#/components/entity-reference'
 import { Avatar } from '#/components/ui/avatar'
 import { Inline, Stack } from '#/components/ui/layout'
-import { COLLECTION_LABELS, collectionTo, type EntityKind } from '#/lib/campaign'
+import { COLLECTION_LABELS, collectionTo, type EntityKind, type IndexedKind } from '#/lib/campaign'
 import { cn } from '#/lib/utils'
 
 import type { SidebarCollection } from './sidebar-data'
@@ -201,7 +201,7 @@ export function EntityNavCollection({
 }
 
 type SectionHeaderProps = {
-  kind: EntityKind
+  kind: IndexedKind
   icon: LucideIcon
   count?: number
   sticky?: boolean

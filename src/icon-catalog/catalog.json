@@ -265039,7 +265039,6 @@
         "src/components/dm/encounter/dm-screen.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/home-action-card.test.tsx",
-        "src/components/library/library-browse.tsx",
         "src/routes/index.tsx"
       ]
     },
@@ -312742,7 +312741,6 @@
         "src/components/dm/shop/stock-list.tsx",
         "src/components/dm/stat-block-sheet.tsx",
         "src/components/foretold-list.tsx",
-        "src/components/library/spell-browse.tsx",
         "src/lib/condition-icons.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/lib/location-icons.tsx",
@@ -318732,7 +318730,6 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/square-stack",
       "usedIn": [
-        "src/components/campaign-shell/sidebar-data.ts",
         "src/lib/entity-kind-visuals.ts"
       ]
     },

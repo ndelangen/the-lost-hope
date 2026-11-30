@@ -1,15 +1,4 @@
-import {
-  Building2,
-  Dices,
-  Dog,
-  MapPin,
-  Package,
-  Scroll,
-  Sparkles,
-  SquareStack,
-  User,
-  Users,
-} from 'lucide-react'
+import { Building2, Dices, Dog, MapPin, Package, Scroll, Sparkles, User, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import {
@@ -29,10 +18,11 @@ import {
   type Entity,
   type EntityOf,
   type EntityKind,
+  type IndexedKind,
 } from '#/lib/campaign'
 
 type StoryEntityKind = 'session' | 'event'
-export type SidebarCollectionKind = Exclude<EntityKind, StoryEntityKind>
+export type SidebarCollectionKind = Exclude<IndexedKind, StoryEntityKind>
 
 type SidebarNavItem = {
   slug: string
@@ -147,7 +137,6 @@ const collectionDefinitions: SidebarCollectionDefinition[] = [
       ]
     },
   },
-  { kind: 'card', icon: SquareStack },
   { kind: 'game', icon: Dices },
   { kind: 'beast', icon: Dog },
 ]

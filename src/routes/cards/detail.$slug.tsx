@@ -9,7 +9,7 @@ import { EntityDetail } from '#/components/entity-page'
 import { EntityReference } from '#/components/entity-reference'
 import { Stack } from '#/components/ui/layout'
 import { CARD_TONE_LABELS } from '#/definitions/card'
-import { cards, effects, events, getEntity, refLink } from '#/lib/campaign'
+import { cards, effects, events, gameOfCard, getEntity, refLink } from '#/lib/campaign'
 import { CardSuitIcon } from '#/lib/card-icons'
 import { buildDeckCards } from '#/lib/deck'
 import { entityContextData } from '#/lib/entity-context-data'
@@ -31,12 +31,14 @@ function CardPage() {
   const [key] = Object.entries(cards).find(([, record]) => record.slug === entity.slug) ?? []
   const draws = key ? (buildDeckCards({ [key]: card }, events, effects)[0]?.draws ?? []) : []
   const deck = refLink(card.deck)
+  const game = gameOfCard(card)
 
   return (
     <EntityDetail
       kind="card"
       title={card.name}
       visual={{ variant: 'icon', content: <CardSuitIcon suit={card.suit} className="size-10" /> }}
+      back={game ? { kind: 'game', slug: game.slug, name: game.data.name } : undefined}
       dm={<DmFields kind="card" slug={entity.slug} />}
       correction={<EntityCorrectionSubmission entity={entity} />}
       context={
