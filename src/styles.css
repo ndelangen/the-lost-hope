@@ -495,3 +495,49 @@
     transform: translateY(0);
   }
 }
+
+/* Shuffling the deck: it splits in two halves that fan out and riffle back together. */
+.deck-riffle {
+  animation: 1300ms cubic-bezier(0.45, 0, 0.25, 1) both;
+  animation-delay: calc(var(--riffle, 0) * 35ms);
+}
+
+.deck-riffle-left {
+  animation-name: deck-riffle-left;
+}
+
+.deck-riffle-right {
+  animation-name: deck-riffle-right;
+}
+
+@keyframes deck-riffle-left {
+  0% {
+    transform: none;
+  }
+  30%,
+  45% {
+    transform: translate(-52%, calc(var(--riffle, 0) * -3px)) rotate(-14deg);
+  }
+  80% {
+    transform: translate(-6%, calc(var(--riffle, 0) * -2px)) rotate(-3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes deck-riffle-right {
+  0% {
+    transform: none;
+  }
+  30%,
+  45% {
+    transform: translate(52%, calc(var(--riffle, 0) * -3px)) rotate(14deg);
+  }
+  80% {
+    transform: translate(6%, calc(var(--riffle, 0) * -2px)) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}

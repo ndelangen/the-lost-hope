@@ -91,10 +91,18 @@ export function DeckCardFace({
 }
 
 /** The back every card of the deck shares: the deck's own artwork, or a drawn pattern until then. */
-export function DeckCardBack({ image, className }: { image?: string; className?: string }) {
+export function DeckCardBack({
+  image,
+  className,
+  style,
+}: {
+  image?: string
+  className?: string
+  style?: CSSProperties
+}) {
   if (image)
     return (
-      <div className={cn(cardShape, className)} aria-hidden>
+      <div className={cn(cardShape, className)} style={style} aria-hidden>
         <div className={cn(cardBody, 'ring-[0.9cqw] ring-amber-200/60 ring-inset')}>
           <ResponsiveImage
             src={image}
@@ -107,7 +115,7 @@ export function DeckCardBack({ image, className }: { image?: string; className?:
       </div>
     )
   return (
-    <div className={cn(cardShape, className)} aria-hidden>
+    <div className={cn(cardShape, className)} style={style} aria-hidden>
       <div
         className={cn(
           cardBody,

@@ -3,7 +3,16 @@ import { describe, expect, it } from 'vitest'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { gameDeckCards } from '#/lib/games'
 
-import { type DeckCard, buildDeck, cardStatus, drawCards, shuffle } from './deck'
+import {
+  type DeckCard,
+  type Seat,
+  afterDraw,
+  buildDeck,
+  cardStatus,
+  drawCards,
+  owed,
+  shuffle,
+} from './deck'
 
 /** Every card of the deck the Fiddler's Draw is played with, as the DM's deck table reads them. */
 const deckCards = gameDeckCards(SOURCE_REGISTRIES.game.the_fiddler_s_draw, SOURCE_REGISTRIES)
@@ -128,5 +137,29 @@ describe('cardStatus', () => {
     expect(cardStatus('a', ['b'], ['a'])).toBe('drawn')
     expect(cardStatus('b', ['b'], ['a'])).toBe('in-deck')
     expect(cardStatus('c', ['b'], ['a'])).toBe('left-out')
+  })
+})
+
+const seat = (key: string, declared: number, taken = 0): Seat => ({
+  who: { ref: 'pc', key },
+  declared,
+  taken,
+})
+
+describe('turns at the table', () => {
+  it('keeps the turn until the seat has drawn all it declared', () => {
+    const { seats, turn } = afterDraw([seat('jim', 3), seat('devan', 1)], 0, 1)
+    expect(turn).toBe(0)
+    expect(owed(seats[0])).toBe(2)
+  })
+
+  it('passes the turn round the table to the next seat that still owes cards', () => {
+    const table = [seat('jim', 1), seat('devan', 2, 2), seat('swift', 1)]
+    expect(afterDraw(table, 0, 1).turn).toBe(2)
+    expect(afterDraw([seat('jim', 1), seat('devan', 1)], 1, 1).turn).toBe(0)
+  })
+
+  it('stays put once everyone has drawn', () => {
+    expect(afterDraw([seat('jim', 1, 1), seat('devan', 1)], 1, 1).turn).toBe(1)
   })
 })

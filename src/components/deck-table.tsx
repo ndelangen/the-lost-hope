@@ -1,18 +1,31 @@
-import { Minus, Plus, RotateCcw, ThumbsDown, ThumbsUp, X } from 'lucide-react'
+import {
+  ChevronRight,
+  Minus,
+  Plus,
+  RotateCcw,
+  ThumbsDown,
+  ThumbsUp,
+  UserPlus,
+  X,
+} from 'lucide-react'
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { GiCardDraw } from 'react-icons/gi'
 
 import { DECK_TONES, DeckCardBack, DeckCardFace, DeckCardFlip } from '#/components/deck-card-face'
 import { EntityReference } from '#/components/entity-reference'
-import { refLink } from '#/lib/campaign'
+import type { EntityRef } from '#/definitions/kind'
+import { activePcs, cardAnchor, entityRefForSlug, refLink } from '#/lib/campaign'
 import {
   type CardTone,
   type DeckCard,
   type DeckMode,
+  type Seat,
   DECK_MODES,
+  afterDraw,
   buildDeck,
   cardStatus,
   drawCards,
+  owed,
 } from '#/lib/deck'
 import { cn } from '#/lib/utils'
 
@@ -31,10 +44,13 @@ const chipClass = (active: boolean) =>
     active ? 'bg-foreground text-background' : 'hover:bg-muted',
   )
 
-/** The element id of a card on the deck table, which a link to the card opens. */
-export function deckCardAnchor(slug: string) {
-  return `card-${slug}`
-}
+/** How long the shuffle plays before the deck can be drawn from again. */
+const SHUFFLE_MS = 1300
+/** Card backs that riffle in the shuffle, half from each side. */
+const RIFFLE_CARDS = 8
+
+type Drawer = EntityRef<'pc' | 'npc'>
+const sameDrawer = (a: Drawer, b: Drawer) => a.ref === b.ref && a.key === b.key
 
 /**
  * A card-drawing game's table: every card face to open and read, and, for the DM, the draw tool
@@ -58,7 +74,29 @@ export function DeckTable({
   )
   const [remaining, setRemaining] = useState(() => buildDeck(deckCards, 'full'))
   // Newest first. Each card keeps the delay it was dealt with, so it never flips twice.
-  const [drawn, setDrawn] = useState<{ key: string; delay: number }[]>([])
+  const [drawn, setDrawn] = useState<{ key: string; delay: number; by?: Drawer }[]>([])
+  // Who is at the table, in turn order, and whose turn it is.
+  const [seats, setSeats] = useState<Seat[]>([])
+  const [turn, setTurn] = useState(0)
+  const [shuffling, setShuffling] = useState(0)
+  useEffect(() => {
+    if (!shuffling) return
+    const done = setTimeout(() => setShuffling(0), SHUFFLE_MS)
+    return () => clearTimeout(done)
+  }, [shuffling])
+  // The party, then anyone else who has drawn from this deck in the campaign.
+  const candidates = useMemo(() => {
+    const people: Drawer[] = activePcs().flatMap((pc) => entityRefForSlug('pc', pc.slug) ?? [])
+    for (const card of deckCards)
+      for (const draw of card.draws)
+        if (!people.some((person) => sameDrawer(person, draw.by))) people.push(draw.by)
+    return people.flatMap((who) => {
+      const link = refLink(who)
+      return link ? [{ who, name: link.name }] : []
+    })
+  }, [deckCards])
+  const nameOf = (who: Drawer) =>
+    candidates.find((candidate) => sameDrawer(candidate.who, who))?.name ?? who.key
   const [count, setCount] = useState(1)
   const [toneFilter, setToneFilter] = useState<CardTone | undefined>()
   const [opened, setOpened] = useState<string | undefined>()
@@ -77,7 +115,23 @@ export function DeckTable({
   const reset = (nextMode = mode, nextCustom = custom) => {
     setRemaining(buildDeck(deckCards, nextMode, nextCustom))
     setDrawn([])
+    setSeats((current) => current.map((seat) => ({ ...seat, taken: 0 })))
+    setTurn(0)
+    setShuffling((current) => current + 1)
   }
+  const toggleSeat = (who: Drawer) => {
+    const index = seats.findIndex((seat) => sameDrawer(seat.who, who))
+    if (index === -1) {
+      setSeats([...seats, { who, declared: 1, taken: 0 }])
+      return
+    }
+    setSeats(seats.filter((_, other) => other !== index))
+    setTurn((current) =>
+      index < current ? current - 1 : current >= seats.length - 1 ? 0 : current,
+    )
+  }
+  const declare = (index: number, declared: number) =>
+    setSeats(seats.map((seat, other) => (other === index ? { ...seat, declared } : seat)))
   const pickMode = (next: DeckMode) => {
     setMode(next)
     reset(next)
@@ -89,14 +143,25 @@ export function DeckTable({
     setCustom(next)
     reset('custom', next)
   }
-  const drawCount = Math.min(count, remaining.length)
+  const seat = seats[turn]
+  const drawCount = Math.min(seat ? owed(seat) : count, remaining.length)
   const draw = () => {
+    if (drawCount === 0 || shuffling) return
     const result = drawCards(remaining, drawCount)
     setRemaining(result.remaining)
     setDrawn([
-      ...result.drawn.map((key, index) => ({ key, delay: index * FLIP_STAGGER_MS })),
+      ...result.drawn.map((key, index) => ({
+        key,
+        delay: index * FLIP_STAGGER_MS,
+        ...(seat ? { by: seat.who } : {}),
+      })),
       ...drawn,
     ])
+    if (seat) {
+      const next = afterDraw(seats, turn, result.drawn.length)
+      setSeats(next.seats)
+      setTurn(next.turn)
+    }
   }
 
   const drawnKeys = useMemo(() => drawn.map((entry) => entry.key), [drawn])
@@ -148,10 +213,30 @@ export function DeckTable({
             <button
               type="button"
               onClick={draw}
-              disabled={remaining.length === 0}
+              disabled={remaining.length === 0 || drawCount === 0 || shuffling > 0}
               aria-label={`Draw ${drawCount} from the deck`}
               className="group relative w-24 rounded-lg outline-offset-4 disabled:cursor-not-allowed sm:w-32"
             >
+              {shuffling ? (
+                // Riffle: the deck splits in two and the halves fall back together.
+                <span
+                  key={shuffling}
+                  className="pointer-events-none absolute inset-0 z-10"
+                  aria-hidden
+                >
+                  {Array.from({ length: RIFFLE_CARDS }, (_, index) => (
+                    <DeckCardBack
+                      key={index}
+                      image={back}
+                      className={cn(
+                        'deck-riffle absolute inset-0',
+                        index % 2 ? 'deck-riffle-right' : 'deck-riffle-left',
+                      )}
+                      style={{ '--riffle': Math.floor(index / 2) } as CSSProperties}
+                    />
+                  ))}
+                </span>
+              ) : null}
               {remaining.length > 0 ? (
                 <>
                   {remaining.length > 2 ? (
@@ -189,39 +274,42 @@ export function DeckTable({
                 of {deckSize} cards left
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <fieldset
-                  aria-label="Cards to draw"
-                  className="border-border flex items-center rounded-md border"
-                >
-                  <button
-                    type="button"
-                    aria-label="One card fewer"
-                    disabled={count <= 1}
-                    onClick={() => setCount(count - 1)}
-                    className="hover:bg-muted grid size-9 place-items-center rounded-l-md disabled:opacity-40"
+                {seat ? null : (
+                  <fieldset
+                    aria-label="Cards to draw"
+                    className="border-border flex items-center rounded-md border"
                   >
-                    <Minus className="size-4" />
-                  </button>
-                  <span className="w-8 text-center text-base font-semibold tabular-nums">
-                    {count}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="One card more"
-                    disabled={count >= remaining.length}
-                    onClick={() => setCount(count + 1)}
-                    className="hover:bg-muted grid size-9 place-items-center rounded-r-md disabled:opacity-40"
-                  >
-                    <Plus className="size-4" />
-                  </button>
-                </fieldset>
+                    <button
+                      type="button"
+                      aria-label="One card fewer"
+                      disabled={count <= 1}
+                      onClick={() => setCount(count - 1)}
+                      className="hover:bg-muted grid size-9 place-items-center rounded-l-md disabled:opacity-40"
+                    >
+                      <Minus className="size-4" />
+                    </button>
+                    <span className="w-8 text-center text-base font-semibold tabular-nums">
+                      {count}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="One card more"
+                      disabled={count >= remaining.length}
+                      onClick={() => setCount(count + 1)}
+                      className="hover:bg-muted grid size-9 place-items-center rounded-r-md disabled:opacity-40"
+                    >
+                      <Plus className="size-4" />
+                    </button>
+                  </fieldset>
+                )}
                 <button
                   type="button"
                   onClick={draw}
-                  disabled={remaining.length === 0}
+                  disabled={remaining.length === 0 || drawCount === 0 || shuffling > 0}
                   className="bg-foreground text-background flex h-9 items-center gap-1.5 rounded-md px-3 font-medium disabled:opacity-40"
                 >
                   <GiCardDraw className="size-5" /> Draw {drawCount}
+                  {seat ? ` for ${nameOf(seat.who)}` : ''}
                 </button>
               </div>
               <button
@@ -233,6 +321,86 @@ export function DeckTable({
               </button>
             </div>
           </div>
+
+          <div className="border-border grid gap-3 border-t pt-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-semibold">Turns</h3>
+              <span className="text-muted-foreground">Who is drawing, in turn order:</span>
+              {candidates.map(({ who, name }) => {
+                const seated = seats.some((other) => sameDrawer(other.who, who))
+                return (
+                  <button
+                    key={`${who.ref}:${who.key}`}
+                    type="button"
+                    aria-pressed={seated}
+                    onClick={() => toggleSeat(who)}
+                    className={cn(chipClass(seated), 'flex items-center gap-1')}
+                  >
+                    {seated ? null : <UserPlus className="size-3.5" />}
+                    {name}
+                  </button>
+                )
+              })}
+            </div>
+            {seats.length ? (
+              <ol className="grid gap-2">
+                {seats.map((other, index) => {
+                  const current = index === turn
+                  return (
+                    <li
+                      key={`${other.who.ref}:${other.who.key}`}
+                      className={cn(
+                        'flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2',
+                        current ? 'border-foreground bg-muted' : 'border-border',
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setTurn(index)}
+                        aria-current={current ? 'step' : undefined}
+                        className="flex min-w-32 items-center gap-1.5 font-medium"
+                      >
+                        <ChevronRight
+                          className={cn('size-4', current ? 'opacity-100' : 'opacity-0')}
+                          aria-hidden
+                        />
+                        {nameOf(other.who)}
+                      </button>
+                      <span className="text-muted-foreground">declared</span>
+                      <fieldset
+                        aria-label={`Cards ${nameOf(other.who)} declared`}
+                        className="border-border flex items-center rounded-md border"
+                      >
+                        <button
+                          type="button"
+                          aria-label="One card fewer"
+                          disabled={other.declared <= Math.max(1, other.taken)}
+                          onClick={() => declare(index, other.declared - 1)}
+                          className="hover:bg-muted grid size-7 place-items-center rounded-l-md disabled:opacity-40"
+                        >
+                          <Minus className="size-3.5" />
+                        </button>
+                        <span className="w-7 text-center font-semibold tabular-nums">
+                          {other.declared}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="One card more"
+                          onClick={() => declare(index, other.declared + 1)}
+                          className="hover:bg-muted grid size-7 place-items-center rounded-r-md"
+                        >
+                          <Plus className="size-3.5" />
+                        </button>
+                      </fieldset>
+                      <span className="text-muted-foreground tabular-nums">
+                        drawn {other.taken} of {other.declared}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ol>
+            ) : null}
+          </div>
         </section>
       ) : null}
 
@@ -240,7 +408,7 @@ export function DeckTable({
         <section className="grid gap-3">
           <h2 className="text-xl font-semibold">Drawn</h2>
           <ol className="grid gap-4">
-            {drawn.map(({ key, delay }, index) => {
+            {drawn.map(({ key, delay, by }, index) => {
               const card = byKey.get(key)!
               return (
                 <li
@@ -263,6 +431,7 @@ export function DeckTable({
                   >
                     <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                       Draw {drawn.length - index}
+                      {by ? ` · ${nameOf(by)}` : ''}
                     </p>
                     <CardReading card={card} />
                   </div>
@@ -300,7 +469,7 @@ export function DeckTable({
           {listed.map((card) => {
             const status = cardStatus(card.key, remaining, drawnKeys)
             return (
-              <li key={card.key} id={deckCardAnchor(card.slug)} className="relative scroll-mt-20">
+              <li key={card.key} id={cardAnchor(card.slug)} className="relative scroll-mt-20">
                 <button
                   type="button"
                   onClick={() => setOpened(card.key)}
