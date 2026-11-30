@@ -41182,91 +41182,23 @@
       {
         "id": "printing-679eeacab67ec42659dabb63",
         "label": "Strixhaven: A Curriculum of Chaos",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 76",
-              "Hit dice · 8d12 + 24",
-              "Challenge · 2",
-              "Size · Huge",
-              "Type · Beast",
-              "Speed · 20 ft., climb 20 ft.",
-              "Passive Perception · 13",
-              "XP · 450",
-              "Str · 20",
-              "Dex · 9",
-              "Con · 17",
-              "Int · 2",
-              "Wis · 12",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Ruins"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A hulking, shaggy gray-brown beast with a long neck, strong forelimbs and inward-curving sickle claws."
-            ]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +3"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge Beast, unaligned"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Proficiency bonus +2. Perception +3. Passive Perception 13. No languages."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Wizards of the Coast, Strixhaven: A Curriculum of Chaos, first printing, November 2021, chapter 7, Friends and Foes, p. 210. https://online.anyflip.com/usqxr/xjis/files/large/4b4ebc7af65997f4196bafa5ebd13056.webp"
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Claws. Melee weapon attack, +7 to hit, reach 10 ft., one target. On a hit, deal 14 (2d8 + 5) slashing damage and grapple the target (escape DC 15). The sloth can hold up to two targets at once."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Slow but Sturdy. When something would force the sloth out of its space or knock it prone, it can use its reaction to stay in place and upright."
-            ]
-          },
-          {
-            "title": "Encounter ecology",
-            "lines": [
-              "Lorehold mages use relic sloths to carry gear and artifacts. Their slow, deliberate movement suits unstable ruins, and their long foreclaws help them climb."
-            ]
-          },
-          {
-            "title": "Source notes",
-            "lines": [
-              "Slow but Sturdy is a reaction. Claws is one attack against one target, with a maximum of two simultaneous grapples."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
         "source": "https://5e.tools/bestiary.html#relic%20sloth_scc",
-        "status": "Stat block",
         "art": [
           {
             "file": "/assets/library/beasts/staged/relic-sloth-87cb1fa8a400.png",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "relic_sloth"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "strixhaven_a_curriculum_of_chaos"
+          }
+        }
       }
     ],
     "groups": ["Beast"]

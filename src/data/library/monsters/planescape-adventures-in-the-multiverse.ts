@@ -2918,6 +2918,77 @@ export default createPublicationMonsters({
         ],
       },
     },
+    mercykiller_bloodhound: {
+      name: 'Mercykiller Bloodhound',
+      alignment: 'any alignment',
+      languages: ['Common plus one more language'],
+      habitats: ['Sigil', 'Outer Planes'],
+      appearance: [['A black-armored tracker whose spiked gauntlets end in steel claws.']],
+      tableNotes: [
+        [
+          "This is the base Morte's Planar Parade creature. See the source entry for complete traits and actions and the adventure for encounter-specific changes.",
+        ],
+      ],
+      stats: {
+        size: 'small',
+        type: 'humanoid',
+        cr: '7',
+        ac: 18,
+        armor: 'plate armor',
+        hitDice: '16d8',
+        printed: { hitPoints: 104 },
+        speed: { walk: 40 },
+        scores: { str: 17, dex: 12, con: 16, int: 12, wis: 15, cha: 8 },
+        skills: { perception: 'expert', survival: 'expert' },
+        abilities: [
+          {
+            key: 'portal-sense',
+            name: 'Portal Sense',
+            timing: 'trait',
+            icon: 'gi/GiPaw',
+            text: [
+              'The bloodhound can sense the presence of portals within 30 feet of itself, including inactive portals, and instinctively knows the destination of each portal.',
+            ],
+          },
+          {
+            key: 'multiattack',
+            name: 'Multiattack',
+            timing: 'action',
+            icon: 'gi/GiPaw',
+            text: ['The bloodhound makes three ', { ability: 'clawed-gauntlet' }, ' attacks.'],
+          },
+          {
+            key: 'clawed-gauntlet',
+            name: 'Clawed Gauntlet',
+            timing: 'action',
+            icon: 'gi/GiClaws',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 5,
+              damage: [
+                { dice: '1d8', type: rules.slashing, addModifier: true },
+                { dice: '3d6', type: rules.necrotic },
+              ],
+            },
+          },
+          {
+            key: 'marked-for-pursuit',
+            name: 'Marked for Pursuit',
+            timing: 'bonus action',
+            icon: 'gi/GiMagicSwirl',
+            text: [
+              'The bloodhound attempts to place a magical mark on a creature it can see within 30 feet of itself. The target must succeed on a ',
+              { dc: 'wis', save: 'cha' },
+              " Charisma saving throw or become cursed for 24 hours. A creature missing any of its hit points has disadvantage on this saving throw. While cursed in this way, the bloodhound can sense the direction and distance to the target as long as the two are on the same plane of existence. If the target isn't on the same plane, the bloodhound knows what plane the target is on.",
+            ],
+            uses: 3,
+            recharge: 'Long rest',
+          },
+        ],
+      },
+    },
     minds_eye_matter_smith: {
       name: "Mind's Eye Matter Smith",
       alignment: 'any alignment',
