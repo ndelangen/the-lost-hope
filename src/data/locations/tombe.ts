@@ -20,7 +20,7 @@ export default createLocation({
       ', which is also the most dangerous.',
     ],
     [
-      'Life on Tombe is wonderful: beautiful, fun and fulfilling. Under the Tyrant’s protection no invader or marshal has ever touched it, and without Arcane Dust its people kept inventing. It has grown into a semi-industrial society that keeps making life better.',
+      'Life on Tombe is wonderful: beautiful, fun and fulfilling. Under the Tyrant’s protection no invader or marshal has ever touched it, and without Arcane Dust its people kept inventing. It has grown into a semi-industrial society that keeps making life better. Not all of the island is settled: parts of it are kept as preserved nature.',
     ],
     [
       'Every improvement has a price. Whatever lets people live longer, or pollutes more, raises the monthly tribute.',
