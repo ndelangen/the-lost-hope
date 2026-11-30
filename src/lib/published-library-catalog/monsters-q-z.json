@@ -5716,7 +5716,7 @@
         "variantName": "Madcap",
         "art": [
           {
-            "file": "/assets/library/worker-art/madcap-78460e8be56bb7be.png",
+            "file": "/assets/library/worker-art/madcap-78460e8be56bb7be.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -5725,7 +5725,7 @@
     "groups": ["Fey"],
     "art": [
       {
-        "file": "/assets/library/worker-art/madcap-78460e8be56bb7be.png",
+        "file": "/assets/library/worker-art/madcap-78460e8be56bb7be.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -7311,7 +7311,7 @@
         "variantName": "Luca the Revenant",
         "art": [
           {
-            "file": "/assets/library/worker-art/luca-the-revenant-revenant-33e25dbf4e60117b.png",
+            "file": "/assets/library/worker-art/luca-the-revenant-revenant-33e25dbf4e60117b.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -18515,7 +18515,7 @@
     "groups": ["Dragon"],
     "art": [
       {
-        "file": "/assets/library/worker-art/messanth-shadow-dragon-1371e12ef4cfab93.png",
+        "file": "/assets/library/worker-art/messanth-shadow-dragon-1371e12ef4cfab93.webp",
         "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
@@ -42588,7 +42588,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/271/432/1000/1000/636598964319848897.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/hungry-sorrowsworn-e8c5ae28cc59e6dd.png",
+            "file": "/assets/library/worker-art/hungry-sorrowsworn-e8c5ae28cc59e6dd.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -42651,7 +42651,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/271/445/1000/1000/636598968951394854.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/lonely-sorrowsworn-388a9d47e4253c01.png",
+            "file": "/assets/library/worker-art/lonely-sorrowsworn-388a9d47e4253c01.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -42715,7 +42715,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/271/452/1000/1000/636598975524321125.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/lost-sorrowsworn-169b6a975279660c.png",
+            "file": "/assets/library/worker-art/lost-sorrowsworn-169b6a975279660c.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -55691,7 +55691,7 @@
         "variantName": "Lela",
         "art": [
           {
-            "file": "/assets/library/worker-art/lela-vampire-spawn-a5ea90f57e89175f.png",
+            "file": "/assets/library/worker-art/lela-vampire-spawn-a5ea90f57e89175f.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
@@ -74835,7 +74835,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/779/1000/1000/637880558196780520.jpeg",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.png",
+            "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
@@ -74857,7 +74857,7 @@
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/281/230/1000/1000/636603640946714598.png",
         "art": [
           {
-            "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.png",
+            "file": "/assets/library/worker-art/kruthik-young-f12a0e45cb2608b8.webp",
             "credit": "OpenAI ImageGen"
           }
         ],
