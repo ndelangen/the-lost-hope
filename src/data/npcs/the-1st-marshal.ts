@@ -46,6 +46,11 @@ export default createNPC({
       'She has unlearned Common and the language her people speak now, because all they say in them is insults, hatred and begging for mercy. To talk with her, use Celestial or Draconic.',
     ],
     [
+      'She sends no message when the quota must rise. When the tribute falls short of what the island can bear, she comes to collect the difference herself, from the nearest town. ',
+      refs.organizations.the_crown_of_tombe,
+      ' has learned to read the signs and raise the number before she comes.',
+    ],
+    [
       'She needs no food. The tribute was never hunger: it is the pact’s limit on how many people the island can hold.',
     ],
     [
