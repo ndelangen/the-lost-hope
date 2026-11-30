@@ -15776,7 +15776,7 @@
         "variantName": "Valtagar Steelshadow",
         "art": [
           {
-            "file": "/assets/library/creatures/valtagar-steelshadow.png",
+            "file": "/assets/library/creatures/valtagar-steelshadow.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -25947,7 +25947,7 @@
         "variantName": "Thopter",
         "art": [
           {
-            "file": "/assets/library/creatures/thopter-bat.png",
+            "file": "/assets/library/creatures/thopter-bat.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
