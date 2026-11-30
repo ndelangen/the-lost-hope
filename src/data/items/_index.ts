@@ -59,6 +59,7 @@ import steve_the_interrogation_rock from './steve-the-interrogation-rock.ts'
 import swifts_silver_container from './swifts-silver-container.ts'
 import symphony_of_destruction from './symphony-of-destruction.ts'
 import the_hand_s_directive_on_jim from './the-hand-s-directive-on-jim.ts'
+import the_twin_caskets from './the-twin-caskets.ts'
 import uprising from './uprising.ts'
 import wild_eyes from './wild-eyes.ts'
 import will_of_the_people from './will-of-the-people.ts'
@@ -129,4 +130,5 @@ export default {
   swifts_silver_container,
   ring_of_hunger,
   caves_of_steel_subship,
+  the_twin_caskets,
 }

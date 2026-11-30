@@ -1,0 +1,32 @@
+import { refs } from '#/data/generated/refs.ts'
+import { create as createLocation } from '#/definitions/location.ts'
+
+export default createLocation({
+  name: 'Tombe',
+  publicMapLandmark: true,
+  icon: 'gi/GiPalmTree',
+  type: 'region',
+  parent: refs.locations.world,
+  at: [1470, 390],
+  notes: [['An island realm in the northern ocean, ruled by one of the twelve marshals.']],
+  background: [
+    [
+      'The whole realm of ',
+      refs.npcs.the_1st_marshal,
+      ': one island, with ',
+      refs.locations.cendree,
+      ' beside it. The nearest land is the ',
+      refs.locations.continent_of_the_dead,
+      ', which is also the most dangerous.',
+    ],
+    [
+      'Life on Tombe is wonderful: beautiful, fun and fulfilling. Under the Tyrant’s protection no invader or marshal has ever touched it, and without Arcane Dust its people kept inventing. It has grown into a semi-industrial society that keeps making life better.',
+    ],
+    [
+      'Every improvement has a price. Whatever lets people live longer, or pollutes more, raises the monthly tribute.',
+    ],
+    [
+      'Naming: Channel Islands sounds (Norman French of Jersey and Guernsey: bailiffs, states, parishes).',
+    ],
+  ],
+})

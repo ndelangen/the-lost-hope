@@ -359,6 +359,7 @@ export const refs = {
     grisk: ref('npc', 'grisk'),
     brakka: ref('npc', 'brakka'),
     vesk: ref('npc', 'vesk'),
+    the_1st_marshal: ref('npc', 'the_1st_marshal'),
   },
   pcs: {
     cassian_veyl: ref('pc', 'cassian_veyl'),
@@ -542,6 +543,8 @@ export const refs = {
     the_abyss: ref('location', 'the_abyss'),
     the_grand_hall: ref('location', 'the_grand_hall'),
     the_caves_of_steel_generator_room: ref('location', 'the_caves_of_steel_generator_room'),
+    tombe: ref('location', 'tombe'),
+    cendree: ref('location', 'cendree'),
   },
   quests: {
     recover_ride_the_lightning: ref('quest', 'recover_ride_the_lightning'),
@@ -599,6 +602,8 @@ export const refs = {
     starblade_family: ref('organization', 'starblade_family'),
     the_eyeless_hand: ref('organization', 'the_eyeless_hand'),
     scam: ref('organization', 'scam'),
+    the_crown_of_tombe: ref('organization', 'the_crown_of_tombe'),
+    les_echappes: ref('organization', 'les_echappes'),
   },
   items: {
     nimbus_casino_vip_card: ref('item', 'nimbus_casino_vip_card'),
@@ -665,6 +670,7 @@ export const refs = {
     swifts_silver_container: ref('item', 'swifts_silver_container'),
     ring_of_hunger: ref('item', 'ring_of_hunger'),
     caves_of_steel_subship: ref('item', 'caves_of_steel_subship'),
+    the_twin_caskets: ref('item', 'the_twin_caskets'),
   },
   effects: {
     severed_bond_with_jim: ref('effect', 'severed_bond_with_jim'),
@@ -773,6 +779,7 @@ export const refs = {
     the_weapon_that_woke_up: ref('arc', 'the_weapon_that_woke_up'),
     wolfie_after_the_ring: ref('arc', 'wolfie_after_the_ring'),
     the_three_laws: ref('arc', 'the_three_laws'),
+    the_tyrant_of_tombe: ref('arc', 'the_tyrant_of_tombe'),
   },
   scenes: {
     borris_shutters_the_casino: ref('scene', 'borris_shutters_the_casino'),

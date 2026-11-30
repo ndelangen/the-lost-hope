@@ -58,10 +58,12 @@ export default createNPC({
       ' easier. He warns every party at the start of a meeting that the conversation has a price they are not paying. He keeps no secrets from a recruited party, so he says who pays as soon as they ask directly: what he is always writing, or what happens while he is not writing.',
     ],
     [
-      'He produces Arcane Dust and supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand.',
+      'He produces Arcane Dust and supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand. Only ',
+      refs.npcs.the_1st_marshal,
+      ' refuses its share.',
     ],
     [
-      'The twelve fuel their war machines with it and fight each other. They see him as a thing that has to go on but must never grow too strong. He may not go wherever he wants, and their use of the Dust floods him with more records than he can keep.',
+      'The rest fuel their war machines with it and fight each other. They see him as a thing that has to go on but must never grow too strong. He may not go wherever he wants, and their use of the Dust floods him with more records than he can keep.',
     ],
     [
       'He is not allowed to hold land. After the invasion his land was taken from him in plain view, and the public believes all of it is gone. In truth he keeps one small sliver, ',

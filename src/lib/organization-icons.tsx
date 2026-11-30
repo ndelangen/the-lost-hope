@@ -9,6 +9,8 @@ import {
   GiHand,
   GiJusticeStar,
   GiMagicPalm,
+  GiCrenelCrown,
+  GiRunningNinja,
 } from 'react-icons/gi'
 
 import { cn } from '#/lib/utils'
@@ -31,6 +33,8 @@ export const ORGANIZATION_ICONS: Record<string, IconType> = {
   'gi/GiHand': GiHand,
   'gi/GiJusticeStar': GiJusticeStar,
   'gi/GiMagicPalm': GiMagicPalm,
+  'gi/GiCrenelCrown': GiCrenelCrown,
+  'gi/GiRunningNinja': GiRunningNinja,
   [ORGANIZATION_ICON_PLACEHOLDER]: FaBuilding,
 }
 
