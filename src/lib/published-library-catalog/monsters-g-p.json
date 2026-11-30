@@ -92526,6 +92526,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ghoulsteed.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92548,6 +92554,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-shark-bowl.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92618,6 +92630,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ijiraq.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92640,6 +92658,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/jinmenju.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92664,6 +92688,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/junk-shaman.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92686,6 +92716,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/knight-of-the-road.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92710,6 +92746,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/k-lmking.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92732,6 +92774,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lady-in-white.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92756,6 +92804,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/laestrigonian-giant.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92778,6 +92832,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lost-minotaur.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92802,6 +92862,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/philosophers-ghost.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92824,6 +92890,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/preta.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92848,6 +92920,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-leech.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92870,6 +92948,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-water-scorpion.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92894,6 +92978,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/graveyard-dragon.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92916,6 +93006,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greed-swarm.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92940,6 +93036,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hooden-horse.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -92962,6 +93064,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ice-bogie.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -92986,6 +93094,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/khodumodumo.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93008,6 +93122,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lambent-witchfyre.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93032,6 +93152,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/leech-swarm.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93054,6 +93180,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lymarien-swarm.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93078,6 +93210,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/magnetic-elemental.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93100,6 +93238,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/marsh-dire.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93124,6 +93268,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mydnari.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93146,6 +93296,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nharyth.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93170,6 +93326,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ogrepede.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93192,6 +93354,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pal-rai-yuk.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93216,6 +93384,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pestilence-swarm.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93238,6 +93412,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pustulent-shambler.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93262,6 +93442,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-flea-swarm.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93284,6 +93470,12 @@
             "key": "tome_of_beasts_3"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ice-urchin.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93308,6 +93500,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ion-slime.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93330,6 +93528,12 @@
             "key": "tome_of_beasts_3"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/leashed-lesion.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93354,6 +93558,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mindshard.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93377,6 +93587,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/npc-atavist.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93399,6 +93615,12 @@
             "key": "tome_of_beasts_3"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/npc-frost-afflicted.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93452,6 +93674,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ooze-manure.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93474,6 +93702,12 @@
             "key": "tome_of_beasts_3"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pyrrhic-podthrower.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93498,6 +93732,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gearforged-templar.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93520,6 +93760,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ghost-knight.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93544,6 +93790,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/glass-gator.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93566,6 +93818,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gnoll-havoc-runner.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93604,6 +93862,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/greater-death-butterfly-swarm.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93626,6 +93890,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hound-of-the-night.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93650,6 +93920,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/idolic-deity.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93672,6 +93948,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kobold-alchemist.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93696,6 +93978,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/krake-spawn.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93718,6 +94006,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/malakbel.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93742,6 +94036,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/manabane-scarab-swarm.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93764,6 +94064,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mask-wight.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93817,6 +94123,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mordant-snare.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93839,6 +94151,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/morphoi.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93863,6 +94181,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ngobou.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93885,6 +94209,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/night-scorpion.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93938,6 +94268,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pombero.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -93960,6 +94296,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/prismatic-beetle-swarm.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -93984,6 +94326,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/grave-behemoth.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94006,6 +94354,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gugalanna.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94030,6 +94384,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/heavy-cavalry.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94052,6 +94412,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/iron-sphere.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94076,6 +94442,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/light-cavalry.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94098,6 +94470,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/light-dragon-wyrmling.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94350,6 +94728,12 @@
         "source": "https://5e.tools/bestiary.html#living%20star%20(psychic)_bmt",
         "variantName": "Psychic"
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/living-star.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94372,6 +94756,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mountain-giant.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94396,6 +94786,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/one-headed-clockwork-dragon.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94418,6 +94814,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ophanim.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94442,6 +94844,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ouroboros.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94464,6 +94872,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/phantom.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94488,6 +94902,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/living-wick.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94510,6 +94930,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/galidroo.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94534,6 +94960,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/giant-snow-beetle.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94556,6 +94988,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/glacier-behemoth.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94580,6 +95018,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gorao-ka.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94603,6 +95047,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/heggarna.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94625,6 +95075,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/herald-of-the-void.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94678,6 +95134,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hodag.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94700,6 +95162,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/huecambra.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94724,6 +95192,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hverhuldra.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94746,6 +95220,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/illhveli-kembingur.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94770,6 +95250,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/illhveli-nauthveli.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94792,6 +95278,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/imperial-dragon-wyrmling.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94816,6 +95308,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/infernal-centaur.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94838,6 +95336,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/keelbreaker-crab.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94862,6 +95366,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lazavik.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94884,6 +95394,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/magma-octopus.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94908,6 +95424,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mead-archon.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94930,6 +95452,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/murgrik.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -94954,6 +95482,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ortifex.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -94976,6 +95510,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pale-screamer.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95000,6 +95540,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/peat-mammoth.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95022,6 +95568,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pine-doom.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95046,6 +95598,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pixies-umbrella.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95068,6 +95626,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lamassu.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95092,6 +95656,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/moon-nymph.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95114,6 +95684,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/korrigan.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95138,6 +95714,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mandrake.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95160,6 +95742,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hraesvelgr-the-corpse-swallower.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95184,6 +95772,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gaki.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95206,6 +95800,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gargoctopus.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95230,6 +95830,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gloomflower.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95252,6 +95858,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/gulon.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95276,6 +95888,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/incinis.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95298,6 +95916,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kallikantzaros.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95345,6 +95969,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mold-zombie.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95367,6 +95997,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/monkey-king.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95391,6 +96027,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/neophron.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95413,6 +96055,12 @@
             "key": "creature_codex"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/peluda-drake.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95437,6 +96085,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/pillar-of-the-lost-magocracy.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95459,6 +96113,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/graknork.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95483,6 +96143,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/helashruu.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95505,6 +96171,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/hoarfrost-drake.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95529,6 +96201,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ichor-ooze.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95551,6 +96229,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ikuchi.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95575,6 +96259,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kelp-drake.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95597,6 +96287,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kezai.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95621,6 +96317,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/kirikari.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95643,6 +96345,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lava-keeper.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95667,6 +96375,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/luck-leech.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95689,6 +96403,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/lunarian.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95713,6 +96433,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/major-malleable.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95735,6 +96461,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/massive-malleable.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95759,6 +96491,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mei-jiao-shou.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95781,6 +96519,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mineral-ooze.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95805,6 +96549,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/minor-malleable.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95827,6 +96577,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/moderate-malleable.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95851,6 +96607,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/nyctli-swarm.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95873,6 +96635,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ophinix.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95897,6 +96665,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ophio-fungus.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95919,6 +96693,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/orniraptor.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95943,6 +96723,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/orphan-of-the-black.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -95965,6 +96751,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/phase-giant.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -95989,6 +96781,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/primal-oozer.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -96011,6 +96809,12 @@
             "key": "tome_of_beasts_2"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/psychic-vampire.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   },
@@ -96035,6 +96839,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ghoul-darakhul.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -96058,6 +96868,12 @@
           }
         }
       }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/mindrot-thrall.png",
+        "credit": "OpenAI ImageGen"
+      }
     ]
   },
   {
@@ -96080,6 +96896,12 @@
             "key": "tome_of_beasts"
           }
         }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/creatures/ostinato.png",
+        "credit": "OpenAI ImageGen"
       }
     ]
   }
