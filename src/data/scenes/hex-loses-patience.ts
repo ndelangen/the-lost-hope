@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Hex loses patience',
-  location: refs.locations.rustmoor_guildhall,
+  location: refs.locations.rustmoor_guildhall_main_hall,
   illustrations: ['/assets/scenes/hex-loses-patience.webp'],
   npcs: [refs.npcs.hex, refs.npcs.sneeve],
   setup: [

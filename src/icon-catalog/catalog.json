@@ -102117,6 +102117,7 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/bunk-beds.html",
       "usedIn": [
+        "src/data/locations/rustmoor-guildhall-bunk-room.ts",
         "src/data/locations/skynet-s-second-best-inn.ts",
         "src/lib/location-icons.tsx"
       ]
@@ -109785,6 +109786,7 @@
       "sourceUrl": "https://game-icons.net/1x1/darkzaitzev/cauldron.html",
       "usedIn": [
         "src/data/locations/penelope-s-underground-workshop.ts",
+        "src/data/locations/rustmoor-guildhall-kitchen.ts",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -125213,6 +125215,7 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/desk.html",
       "usedIn": [
+        "src/data/locations/rustmoor-guildhall-office.ts",
         "src/data/locations/serpent-eclipse-reception-hall.ts",
         "src/lib/location-icons.tsx"
       ]
@@ -145009,7 +145012,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/folded-paper.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/rustmoor-guildhall-job-board.ts"
+      ]
     },
     {
       "id": "gi/GiFomorian",
@@ -165131,7 +165136,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ionic-column.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/rustmoor-guildhall-main-hall.ts"
+      ]
     },
     {
       "id": "gi/GiIraq",
@@ -226976,7 +226983,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/stairs.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/rustmoor-guildhall-gallery.ts"
+      ]
     },
     {
       "id": "gi/GiStairsCake",
@@ -230914,7 +230923,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/strongbox.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/rustmoor-guildhall-strongroom.ts"
+      ]
     },
     {
       "id": "gi/GiStrongMan",
@@ -236419,6 +236430,7 @@
         "src/data/library/monsters/volo-s-guide-to-monsters.ts",
         "src/data/library/monsters/where-evil-lives.ts",
         "src/data/library/monsters/world-of-warcraft-icecrown-citadel.ts",
+        "src/data/locations/rustmoor-guildhall-booth.ts",
         "src/data/npcs/bob-the-merchant.ts",
         "src/data/npcs/giggles.ts",
         "src/data/npcs/hand-spellbinder.ts",
@@ -255371,6 +255383,7 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/wooden-crate.html",
       "usedIn": [
+        "src/data/locations/rustmoor-guildhall-storeroom.ts",
         "src/data/locations/sylvaranth-trade-landing.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
