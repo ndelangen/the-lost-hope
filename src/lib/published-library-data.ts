@@ -1,7 +1,8 @@
 import {
   detailLoaders,
   indexLoaders,
-  loadSearch,
+  loadDmWords,
+  loadPlayerWords,
   playerTypes,
   rules,
   types,
@@ -145,16 +146,30 @@ export async function loadLibraryDetail(type: LibraryType, slug: string) {
 /** The words each entry's printed text holds, by `type/slug`, once `loadLibrarySearch` ran. */
 export const searchWords = new Map<string, { player: string; gm: string }>()
 
-/** Whether search can match printed text yet. */
-export function libraryTextSearchLoaded() {
-  return searchWords.size > 0
+let loadedWords: 'player' | 'dm' | undefined
+
+/** Whether search can match printed text yet: players' text, and the DM's too for a DM. */
+export function libraryTextSearchLoaded(dm = false) {
+  return loadedWords === 'dm' || (!dm && loadedWords === 'player')
 }
 
-/** Load what search matches in printed text; browsing without a query does not need it. */
-export async function loadLibrarySearch() {
-  if (searchWords.size) return
-  const { default: search } = await loadSearch()
-  for (const [path, player, gm] of search) searchWords.set(path, { player, gm })
+/**
+ * Load what search matches in printed text; browsing without a query does not need it. A player
+ * never downloads the DM's text.
+ */
+export async function loadLibrarySearch(dm = false) {
+  if (libraryTextSearchLoaded(dm)) return
+  const [{ default: player }, dmWords] = await Promise.all([
+    loadPlayerWords(),
+    dm ? loadDmWords() : undefined,
+  ])
+  for (const [path, words] of player) searchWords.set(path, { player: words, gm: '' })
+  for (const [path, words] of dmWords?.default ?? []) {
+    const entry = searchWords.get(path)
+    if (entry) entry.gm = words
+    else searchWords.set(path, { player: '', gm: words })
+  }
+  loadedWords = dm ? 'dm' : (loadedWords ?? 'player')
 }
 
 /** Load every entry and its printed text, for tests and scripts that read the whole catalog. */

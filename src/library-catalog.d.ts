@@ -13,8 +13,13 @@ declare module 'virtual:library-index' {
   export const detailLoaders: Readonly<
     Record<string, () => Promise<{ default: Readonly<Record<string, unknown>> }>>
   >
-  /** `[type/slug, player words, DM words]` for every entry but the rules. */
-  export const loadSearch: () => Promise<{ default: readonly [string, string, string][] }>
+  /**
+   * `[type/slug, words]` for every entry but the rules: the words of its printed text players
+   * read, and what it is filed under (groups, books, variants).
+   */
+  export const loadPlayerWords: () => Promise<{ default: readonly [string, string][] }>
+  /** `[type/slug, words]` of the printed text only the DM sees, for entries that have any. */
+  export const loadDmWords: () => Promise<{ default: readonly [string, string][] }>
 }
 
 declare module 'virtual:library-names' {

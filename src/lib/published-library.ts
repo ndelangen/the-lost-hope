@@ -34,7 +34,7 @@ let typedMonsterPrinting: typeof MonsterPrinting | undefined
 
 /** Whether `loadLibrarySearch` has run for this kind of search. */
 export function libraryTextSearchLoaded(dm: boolean) {
-  return printedTextLoaded() && (!dm || typedMonsterPrinting !== undefined)
+  return printedTextLoaded(dm) && (!dm || typedMonsterPrinting !== undefined)
 }
 
 /**
@@ -43,7 +43,7 @@ export function libraryTextSearchLoaded(dm: boolean) {
  */
 export async function loadLibrarySearch(dm: boolean) {
   await Promise.all([
-    loadPrintedText(),
+    loadPrintedText(dm),
     dm && !typedMonsterPrinting
       ? import('./library-monsters').then(({ monsterPrinting }) => {
           typedMonsterPrinting = monsterPrinting
@@ -165,21 +165,51 @@ function indexedEntry(record: LibraryIndexRecord, dm: boolean, printedText: bool
   }
 }
 
+/** Which index serves a search: the types it holds, the reader, and how much text had loaded. */
+function browseIndexKey(types: readonly LibraryType[], dm: boolean, printedText: boolean) {
+  const withText = printedText && printedTextLoaded(dm)
+  return [types.join(','), dm, withText, dm && typedMonsterPrinting !== undefined].join('|')
+}
+
+function browseEntries(types: readonly LibraryType[], dm: boolean, printedText: boolean) {
+  return libraryRecords(types)
+    .filter((record) => dm || !record.gmOnly)
+    .map((record) => indexedEntry(record, dm, printedText))
+}
+
 /** The ranked search over some types' entries, built once for each state of loaded text. */
 function browseIndex(types: readonly LibraryType[], dm: boolean, printedText: boolean) {
-  const withText = printedText && printedTextLoaded()
-  const key = [types.join(','), dm, withText, dm && typedMonsterPrinting !== undefined].join('|')
+  const key = browseIndexKey(types, dm, printedText)
   let index = browseIndexes.get(key)
   if (!index) {
     index = createSearchIndex<IndexedEntry>(['name', 'filed', 'summary', 'body', 'gm'])
-    index.addAll(
-      libraryRecords(types)
-        .filter((record) => dm || !record.gmOnly)
-        .map((record) => indexedEntry(record, dm, printedText)),
-    )
+    index.addAll(browseEntries(types, dm, printedText))
     browseIndexes.set(key, index)
   }
   return index
+}
+
+const warming = new Map<string, Promise<void>>()
+
+/**
+ * Build a list's search index ahead of the first search, in small steps so the page never
+ * freezes: when the list opens, and again once printed text has loaded. Load the list's types
+ * with `loadLibraryIndex` first.
+ */
+export function warmLibraryBrowse(type: LibraryType | undefined, dm: boolean): Promise<void> {
+  const types = type ? [type] : [...libraryCatalogTypes]
+  const key = browseIndexKey(types, dm, true)
+  if (browseIndexes.has(key)) return Promise.resolve()
+  let pending = warming.get(key)
+  if (!pending) {
+    const index = createSearchIndex<IndexedEntry>(['name', 'filed', 'summary', 'body', 'gm'])
+    pending = index.addAllAsync(browseEntries(types, dm, true), { chunkSize: 500 }).then(() => {
+      if (!browseIndexes.has(key)) browseIndexes.set(key, index)
+      warming.delete(key)
+    })
+    warming.set(key, pending)
+  }
+  return pending
 }
 
 /**

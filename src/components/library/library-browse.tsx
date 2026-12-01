@@ -18,6 +18,7 @@ import {
   libraryBrowseView,
   loadLibraryIndex,
   loadLibrarySearch,
+  warmLibraryBrowse,
   type LibraryBrowseView,
   type LibraryFilters,
 } from '#/lib/published-library'
@@ -60,16 +61,22 @@ export function LibraryBrowse({
   // The page hydrates from the results its loader built, so it needs no library index first. A
   // search then widens to matches inside printed text once the index and search words load.
   const [widened, setWidened] = useState<{ for: LibraryBrowseView; view: LibraryBrowseView }>()
+  // The list's search index builds while the reader looks, so the first letter typed is instant.
+  useEffect(() => {
+    void loadLibraryIndex(type ? [type] : undefined).then(() =>
+      warmLibraryBrowse(type, Boolean(dm)),
+    )
+  }, [type, dm])
   useEffect(() => {
     if (!q) return
     let current = true
     const query = { dm: Boolean(dm), q, type, page, group, creatureType, habitat, sort }
-    void Promise.all([
-      loadLibraryIndex(type ? [type] : undefined),
-      loadLibrarySearch(Boolean(dm)),
-    ]).then(() => {
-      if (current) setWidened({ for: loadedView, view: libraryBrowseView(query, true) })
-    })
+    void Promise.all([loadLibraryIndex(type ? [type] : undefined), loadLibrarySearch(Boolean(dm))])
+      // Built in small steps first, so widening the search never freezes the page.
+      .then(() => warmLibraryBrowse(type, Boolean(dm)))
+      .then(() => {
+        if (current) setWidened({ for: loadedView, view: libraryBrowseView(query, true) })
+      })
     return () => {
       current = false
     }
