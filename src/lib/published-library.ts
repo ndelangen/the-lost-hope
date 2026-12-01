@@ -204,13 +204,13 @@ export function browseLibrary(
             const [kind = '', slug = ''] = id.split('/')
             return libraryRecord(kind as LibraryType, slug)?.name
           },
-        }).results.map(({ id, score }) => [id as string, score]),
+        }).results.map(({ id, score, terms }) => [id as string, { score, terms }]),
       )
     : undefined
   const entries = libraryRecords(types).flatMap((record) => {
     if (!dm && record.gmOnly) return []
-    const score = scores?.get(record.type + '/' + record.slug)
-    if (scores && score === undefined) return []
+    const match = scores?.get(record.type + '/' + record.slug)
+    if (scores && match === undefined) return []
     const { name, slug, summary, group: printedGroup, price, art } = record
     const listedIn = groupsOf(record)
     if (group && !listedIn.includes(group)) return []
@@ -230,7 +230,9 @@ export function browseLibrary(
         price,
         // Bulk painting put some pictures on a later printing (often the older book's).
         art: art?.[0] ?? record.printings.find((printing) => printing.art?.length)?.art?.[0],
-        score: score ?? 0,
+        score: match?.score ?? 0,
+        /** The indexed words a search matched, for `highlightRanges`. */
+        terms: match?.terms ?? [],
       },
     ]
   })

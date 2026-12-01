@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { Sparkles } from 'lucide-react'
 
 import { Highlighted } from '#/components/search/highlighted'
-import { queryRanges } from '#/components/search/query-ranges'
 import {
   ListFilter,
   ListFind,
@@ -20,6 +19,7 @@ import {
   spellLevelLabel,
   type SpellFilters,
 } from '#/lib/library-spells'
+import { highlightRanges } from '#/lib/search/engine'
 
 const resultsPerPage = 60
 
@@ -111,7 +111,7 @@ export function SpellBrowse({
       </ListStatus>
       {!results.length && <p>Try another search or filter.</p>}
       <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map(({ key, spell }) => (
+        {shown.map(({ key, spell, terms }) => (
           <li key={key}>
             <Link
               to="/library/spells/$key"
@@ -120,7 +120,7 @@ export function SpellBrowse({
               className="border-border bg-card hover:border-primary grid gap-0.5 rounded-lg border p-3"
             >
               <span className={filters.q ? 'font-normal' : 'font-semibold'}>
-                <Highlighted text={spell.name} ranges={queryRanges(spell.name, filters.q ?? '')} />
+                <Highlighted text={spell.name} ranges={highlightRanges(spell.name, terms)} />
               </span>
               <span className="text-muted-foreground text-xs">
                 {spellLevelLabel(spell)} · {publicationOf(spell.publication).name}

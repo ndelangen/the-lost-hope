@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 
 import { LibraryImage } from '#/components/library/library-image'
 import { Highlighted } from '#/components/search/highlighted'
-import { queryRanges } from '#/components/search/query-ranges'
 import {
   ListFilter,
   ListFind,
@@ -23,6 +22,7 @@ import {
   type LibraryFilters,
 } from '#/lib/published-library'
 import { isLibraryType, libraryTypes, type LibraryType } from '#/lib/published-library-routing'
+import { highlightRanges } from '#/lib/search/engine'
 import { cn } from '#/lib/utils'
 
 import { LibraryAttribution } from './library-attribution'
@@ -234,7 +234,10 @@ export function LibraryBrowse({
                   ) : null}
                   <div className="grid gap-1 p-3">
                     <h3 className={cn('text-sm break-words', q ? 'font-normal' : 'font-semibold')}>
-                      <Highlighted text={entry.name} ranges={queryRanges(entry.name, q ?? '')} />
+                      <Highlighted
+                        text={entry.name}
+                        ranges={highlightRanges(entry.name, entry.terms)}
+                      />
                     </h3>
                     {entry.price && (
                       <span className="text-muted-foreground text-xs">{entry.price}</span>
@@ -243,7 +246,7 @@ export function LibraryBrowse({
                       <p className="text-muted-foreground line-clamp-3 text-xs">
                         <Highlighted
                           text={entry.summary}
-                          ranges={queryRanges(entry.summary, q ?? '')}
+                          ranges={highlightRanges(entry.summary, entry.terms)}
                         />
                       </p>
                     )}

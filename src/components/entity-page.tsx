@@ -4,7 +4,6 @@ import { useId, type ComponentType, type ReactNode } from 'react'
 
 import { EntityReference } from '#/components/entity-reference'
 import { Highlighted } from '#/components/search/highlighted'
-import { queryRanges } from '#/components/search/query-ranges'
 import { Avatar } from '#/components/ui/avatar'
 import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card'
 import { Grid, Inline, Stack, SwitchLayout } from '#/components/ui/layout'
@@ -13,7 +12,7 @@ import { COLLECTION_LABELS, collectionTo, entityLink, type EntityKind } from '#/
 import { COLLECTION_ORDERS, type CollectionOrder } from '#/lib/collection-order'
 import { ENTITY_KIND_VISUALS } from '#/lib/entity-kind-visuals'
 import type { EntityCardItem } from '#/lib/entity-page-data'
-import type { MatchRanges } from '#/lib/search/engine'
+import { highlightRanges } from '#/lib/search/engine'
 import { cn } from '#/lib/utils'
 
 type CollectionIcon = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
@@ -30,7 +29,7 @@ type EntityDetailVisual = {
 export function EntityCollection({
   label,
   items,
-  nameMatches,
+  matchedTerms,
   total,
   query,
   onQueryChange,
@@ -41,7 +40,7 @@ export function EntityCollection({
   label: string
   items: EntityCardItem[]
   /** Where a search matched each item's name, for highlighting. */
-  nameMatches?: ReadonlyMap<EntityCardItem, MatchRanges>
+  matchedTerms?: ReadonlyMap<EntityCardItem, readonly string[]>
   /** Entries in the list before any search. */
   total: number
   query: string
@@ -91,7 +90,7 @@ export function EntityCollection({
         <EntityCardGrid
           items={items}
           query={query}
-          nameMatches={nameMatches}
+          matchedTerms={matchedTerms}
           iconForItem={iconForItem}
         />
       ) : (
@@ -110,12 +109,12 @@ function lowerLabel(label: string) {
 function EntityCardGrid({
   items,
   query,
-  nameMatches,
+  matchedTerms,
   iconForItem,
 }: {
   items: EntityCardItem[]
   query: string
-  nameMatches?: ReadonlyMap<EntityCardItem, MatchRanges>
+  matchedTerms?: ReadonlyMap<EntityCardItem, readonly string[]>
   iconForItem?: (item: EntityCardItem) => CollectionIcon
 }) {
   return (
@@ -163,7 +162,10 @@ function EntityCardGrid({
                     <Stack gap="xs" className="min-w-0">
                       {/* Lighter while searching, so the bold matched words stand out. */}
                       <CardTitle className={cn('text-base', query.trim() && 'font-normal')}>
-                        <Highlighted text={item.name} ranges={nameMatches?.get(item) ?? []} />
+                        <Highlighted
+                          text={item.name}
+                          ranges={highlightRanges(item.name, matchedTerms?.get(item) ?? [])}
+                        />
                       </CardTitle>
                       {item.meta ? (
                         <Inline as="p" gap="xs" className="text-muted-foreground text-xs">
@@ -175,7 +177,10 @@ function EntityCardGrid({
                         <CardDescription className="line-clamp-2">
                           <Highlighted
                             text={item.description}
-                            ranges={queryRanges(item.description, query)}
+                            ranges={highlightRanges(
+                              item.description,
+                              matchedTerms?.get(item) ?? [],
+                            )}
                           />
                         </CardDescription>
                       ) : null}

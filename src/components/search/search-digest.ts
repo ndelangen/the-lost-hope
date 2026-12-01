@@ -1,8 +1,13 @@
-import type { SiteGroup, SiteGroupResult, SiteHit } from '#/lib/search/site-search'
+import {
+  pickTopHit,
+  type SiteGroup,
+  type SiteGroupResult,
+  type SiteHit,
+} from '#/lib/search/site-search'
 
 /** A search cut down to what fits a glance: one top hit, a few kinds, a few hits of each. */
 export type SearchDigest = {
-  /** The best campaign hit, or failing one the best library hit. */
+  /** The hit the search leads with (see `pickTopHit`). */
   top?: SiteHit
   sections: SiteGroupResult[]
   /** Kinds with hits that did not fit, for "See all". */
@@ -19,10 +24,10 @@ export const DIGEST_LIMITS = { groups: 6, perGroup: 3, libraryGroups: 2 } as con
 export function digestSearch(
   campaign: readonly SiteGroupResult[],
   library: readonly SiteGroupResult[],
+  query: string,
   limits: { groups: number; perGroup: number; libraryGroups: number } = DIGEST_LIMITS,
 ): SearchDigest {
-  // Campaign first: its best hit leads, and the library's only when the campaign has none.
-  const top = campaign[0]?.hits[0] ?? library[0]?.hits[0]
+  const top = pickTopHit(campaign, library, query)
 
   const libraryKept = Math.min(library.length, limits.libraryGroups)
   const campaignShown = campaign.slice(0, Math.max(limits.groups - libraryKept, 0))
