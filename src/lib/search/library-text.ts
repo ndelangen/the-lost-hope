@@ -9,7 +9,7 @@ import {
   searchWords,
 } from '#/lib/published-library-data'
 
-import { createSearchIndex, rankSearch } from './engine'
+import { createSearchIndex, highlightRanges, rankSearch } from './engine'
 import { siteGroup, type SiteGroupKey, type SiteGroupResult, type SiteHit } from './site-search'
 
 /**
@@ -126,6 +126,10 @@ export async function searchLibraryText(query: string, options: LibraryTextOptio
       detail: doc.summary,
       href: doc.href,
       score: result.score,
+      matched: {
+        name: highlightRanges(doc.name, result.terms),
+        detail: highlightRanges(doc.summary, result.terms),
+      },
     })
     grouped.set(doc.group, hits)
   }
