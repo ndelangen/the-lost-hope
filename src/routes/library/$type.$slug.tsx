@@ -161,6 +161,7 @@ function LibraryEntryPage() {
               group: search.group,
               creatureType: search.creatureType,
               habitat: search.habitat,
+              sort: search.sort,
               page: search.page,
             }}
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2"

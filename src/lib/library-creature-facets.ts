@@ -121,11 +121,28 @@ export function creatureHabitats({ creature }: FacetedCreature) {
 
 const CATCH_ALLS = [NO_CR, OTHER_TYPE, NO_HABITAT, OTHER_HABITAT]
 
-/** Facet values in reading order: challenge ratings low to high, catch-alls last. */
-export function compareCreatureFacets(left: string, right: string) {
+/**
+ * Facet values in reading order: challenge ratings low to high (or high to low when
+ * `descending`), catch-alls last either way.
+ */
+export function compareCreatureFacets(left: string, right: string, descending = false) {
   const rank = (value: string) => CATCH_ALLS.indexOf(value) + 1
   if (rank(left) || rank(right)) return rank(left) - rank(right)
+  const order = descending ? -1 : 1
   if (left.startsWith('CR ') && right.startsWith('CR '))
-    return crValue(left.slice(3)) - crValue(right.slice(3))
-  return left.localeCompare(right)
+    return order * (crValue(left.slice(3)) - crValue(right.slice(3)))
+  return order * left.localeCompare(right)
+}
+
+/** How the creature list can be sorted: by challenge rating either way, or by name. */
+export const creatureSorts = {
+  cr: 'Challenge rating, low to high',
+  'cr-desc': 'Challenge rating, high to low',
+  name: 'Name, A to Z',
+} as const
+
+export type CreatureSort = keyof typeof creatureSorts
+
+export function isCreatureSort(value: unknown): value is CreatureSort {
+  return typeof value === 'string' && Object.hasOwn(creatureSorts, value)
 }
