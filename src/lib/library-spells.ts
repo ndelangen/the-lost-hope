@@ -60,25 +60,28 @@ export function browseSpells({ q, sort, level, school, spellClass, book }: Spell
         rankSearch(spellSearch(), q, {
           boost: { name: 6, filed: 2, text: 1 },
           nameOf: (key) => spells[key]?.name,
-        }).results.map(({ id, score }) => [id as string, score]),
+        }).results.map(({ id, score, terms }) => [id as string, { score, terms }]),
       )
     : undefined
-  return Object.entries(spells)
-    .filter(([key, spell]) => {
-      if (scores && !scores.has(key)) return false
-      if (level !== undefined && spell.level !== level) return false
-      if (school && spell.school !== school) return false
-      if (spellClass && !spell.classes.includes(spellClass)) return false
-      if (book && spell.publication.key !== book) return false
-      return true
-    })
-    .map(([key, spell]) => ({ key, spell }))
-    .toSorted(
-      (left, right) =>
-        (scores ? scores.get(right.key)! - scores.get(left.key)! : 0) ||
-        (sort === 'name' ? 0 : left.spell.level - right.spell.level) ||
-        left.spell.name.localeCompare(right.spell.name),
-    )
+  return (
+    Object.entries(spells)
+      .filter(([key, spell]) => {
+        if (scores && !scores.has(key)) return false
+        if (level !== undefined && spell.level !== level) return false
+        if (school && spell.school !== school) return false
+        if (spellClass && !spell.classes.includes(spellClass)) return false
+        if (book && spell.publication.key !== book) return false
+        return true
+      })
+      // `terms`: the indexed words a search matched, for `highlightRanges`.
+      .map(([key, spell]) => ({ key, spell, terms: scores?.get(key)?.terms ?? [] }))
+      .toSorted(
+        (left, right) =>
+          (scores ? scores.get(right.key)!.score - scores.get(left.key)!.score : 0) ||
+          (sort === 'name' ? 0 : left.spell.level - right.spell.level) ||
+          left.spell.name.localeCompare(right.spell.name),
+      )
+  )
 }
 
 /** The values each spell filter can take, for the filter menus. */

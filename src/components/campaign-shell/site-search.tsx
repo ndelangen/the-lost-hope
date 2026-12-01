@@ -114,7 +114,7 @@ export function SiteSearch({
 
   const current = found.query === term ? found : { query: term }
   const libraryPending = current.library === undefined
-  const digest = digestSearch(current.campaign ?? [], current.library ?? [])
+  const digest = digestSearch(current.campaign ?? [], current.library ?? [], term)
   const hasRecent = recent.queries.length + recent.opened.length > 0
   const showing = open && (term ? true : hasRecent)
 

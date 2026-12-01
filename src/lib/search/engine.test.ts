@@ -24,4 +24,8 @@ describe('search engine', () => {
     expect(first?.item).toBe('Dagger of the Zodiac Signs')
     expect(pick(first!.item, first!.name)).toEqual(['Dagger', 'Zodiac'])
   })
+  it('keeps a list while the last word is one letter in', () => {
+    const names = ['Fire Bolt', 'Fireball', 'Fire Shield']
+    expect(rankList(names, 'fire b', (name) => name)).toEqual(['Fire Bolt'])
+  })
 })

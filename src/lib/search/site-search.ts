@@ -14,7 +14,13 @@ import {
 import type { Entity, EntityKind } from '#/lib/campaign'
 import { libraryTypes, type LibraryType } from '#/lib/published-library-routing'
 
-import { createSearchIndex, highlightRanges, rankSearch, type MatchRanges } from './engine'
+import {
+  createSearchIndex,
+  highlightRanges,
+  normalizeSearchText,
+  rankSearch,
+  type MatchRanges,
+} from './engine'
 import { recordText } from './record-text'
 
 /**
@@ -246,4 +252,32 @@ export async function searchSite(query: string, options: SiteSearchOptions): Pro
     total: campaign.total + library.total,
     partial: campaign.partial || library.partial,
   }
+}
+
+/**
+ * The one hit a search leads with. A campaign record whose name starts with the words wins, even
+ * over an exact library name (the DM's choice). Failing that, a library entry whose name starts
+ * with them beats a campaign record that only mentions them ("beholder" leads with the Beholder,
+ * not an event about one). Otherwise the best campaign hit, then the best library hit.
+ */
+export function pickTopHit(
+  campaign: readonly SiteGroupResult[],
+  library: readonly SiteGroupResult[],
+  query: string,
+): SiteHit | undefined {
+  const term = normalizeSearchText(query.trim())
+  const best = (groups: readonly SiteGroupResult[]) =>
+    groups
+      .flatMap(({ hits }) => hits)
+      .reduce<SiteHit | undefined>(
+        (top, hit) => (!top || hit.score > top.score ? hit : top),
+        undefined,
+      )
+  const named = (hit: SiteHit | undefined) =>
+    hit !== undefined && term !== '' && normalizeSearchText(hit.name).startsWith(term)
+  const fromCampaign = best(campaign)
+  const fromLibrary = best(library)
+  if (named(fromCampaign)) return fromCampaign
+  if (named(fromLibrary)) return fromLibrary
+  return fromCampaign ?? fromLibrary
 }

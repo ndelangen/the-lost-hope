@@ -118,7 +118,7 @@ function SearchPage() {
   const loadingText = current.libraryText === undefined
   const picked = all.find(({ group }) => group.key === only)
   // The top hit leads the page until one kind is picked.
-  const top = picked ? undefined : digestSearch(campaign, library).top
+  const top = picked ? undefined : digestSearch(campaign, library, term).top
 
   const update = (next: Partial<z.infer<typeof searchSchema>>) =>
     void navigate({ search: (prev) => ({ ...prev, ...next }), replace: true })

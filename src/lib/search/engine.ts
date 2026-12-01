@@ -71,7 +71,9 @@ export function rankSearch(index: MiniSearch, query: string, options: RankOption
       fields: Object.keys(boost),
       boost: { ...boost },
       combineWith,
-      prefix: (word, at, words) => at === words.length - 1 && word.length > 1,
+      // The last word may be half typed. A lone letter after other words is a prefix too, so
+      // "fire b" keeps its list while the next letter comes.
+      prefix: (word, at, words) => at === words.length - 1 && (word.length > 1 || at > 0),
       fuzzy: forgive ? (word) => (word.length > 4 ? 0.2 : word.length > 3 ? 1 : false) : false,
       weights: { fuzzy: 0.45, prefix: 0.6 },
       filter: filter ? (result) => filter(result.id as string) : undefined,
@@ -153,15 +155,16 @@ export function highlightRanges(text: string, terms: Iterable<string>): MatchRan
 }
 
 /**
- * `rankList`, with the character ranges each item's name matched, for lists that highlight.
+ * `rankList`, with the character ranges each item's name matched and the indexed words it
+ * matched (for `highlightRanges` on any other text of it), for lists that highlight.
  */
 export function rankListMatches<Item>(
   items: readonly Item[],
   query: string,
   nameOf: (item: Item) => string,
   textOf: (item: Item) => string = () => '',
-): { item: Item; name: MatchRanges }[] {
-  if (!query.trim()) return items.map((item) => ({ item, name: [] }))
+): { item: Item; name: MatchRanges; terms: readonly string[] }[] {
+  if (!query.trim()) return items.map((item) => ({ item, name: [], terms: [] }))
   rankList(items, query, nameOf, textOf)
   const list = listIndexes.get(items)!
   return rankSearch(list.index, query, {
@@ -170,5 +173,6 @@ export function rankListMatches<Item>(
   }).results.map(({ id, terms }) => ({
     item: items[Number(id)]!,
     name: highlightRanges(list.names[Number(id)]!, terms),
+    terms,
   }))
 }

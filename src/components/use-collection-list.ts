@@ -41,9 +41,9 @@ export function useCollectionList(kind: EntityCollectionKind) {
     [ordered, query],
   )
   const items = useMemo(() => matches.map(({ item }) => item), [matches])
-  /** Where the search matched each name, for highlighting. */
-  const nameMatches = useMemo(
-    () => new Map(matches.map(({ item, name }) => [item, name])),
+  /** The indexed words the search matched in each item, for highlighting. */
+  const matchedTerms = useMemo(
+    () => new Map(matches.map(({ item, terms }) => [item, terms])),
     [matches],
   )
 
@@ -58,7 +58,7 @@ export function useCollectionList(kind: EntityCollectionKind) {
 
   return {
     items,
-    nameMatches,
+    matchedTerms,
     total: ordered.length,
     query,
     onQueryChange: setQuery,
