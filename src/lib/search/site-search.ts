@@ -4,7 +4,7 @@ import { COLLECTION_LABELS, COLLECTIONS, allEntities, entityHref, resolveRef } f
 import type { EntityKind } from '#/lib/campaign'
 import { libraryTypes, type LibraryType } from '#/lib/published-library-routing'
 
-import { createSearchIndex, rankSearch } from './engine'
+import { createSearchIndex, highlightRanges, rankSearch, type MatchRanges } from './engine'
 import { recordText } from './record-text'
 
 /**
@@ -37,7 +37,11 @@ export type SiteDoc = {
   body: string
 }
 
-export type SiteHit = Omit<SiteDoc, 'body'> & { score: number }
+export type SiteHit = Omit<SiteDoc, 'body'> & {
+  score: number
+  /** Where the search matched the name and the detail line, for highlighting. */
+  matched: { name: MatchRanges; detail: MatchRanges }
+}
 
 export type SiteGroupResult = { group: SiteGroup; hits: SiteHit[]; total: number }
 
@@ -160,7 +164,14 @@ function rankIn(source: Source, query: string, options: SiteSearchOptions) {
     if (!doc) continue
     const { body: _, ...hit } = doc
     const hits = grouped.get(doc.group) ?? []
-    hits.push({ ...hit, score: result.score })
+    hits.push({
+      ...hit,
+      score: result.score,
+      matched: {
+        name: highlightRanges(doc.name, result.terms),
+        detail: doc.detail ? highlightRanges(doc.detail, result.terms) : [],
+      },
+    })
     grouped.set(doc.group, hits)
   }
   // Groups keep the order of their best hit.

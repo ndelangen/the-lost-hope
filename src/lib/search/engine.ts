@@ -110,3 +110,51 @@ export function rankList<Item>(
     nameOf: (id) => names[Number(id)],
   }).results.map(({ id }) => items[Number(id)]!)
 }
+
+/** Where a search matched inside a piece of text: `[start, end)` character ranges. */
+export type MatchRanges = readonly (readonly [number, number])[]
+
+/**
+ * The words of `text` a search matched, as character ranges for highlighting. `terms` are the
+ * indexed words a result matched (after typo forgiveness and prefixes), as the engine returns
+ * them; a word of the text matches when it normalizes to one of them.
+ */
+export function highlightRanges(text: string, terms: Iterable<string>): MatchRanges {
+  const wanted = new Set(terms)
+  if (!wanted.size) return []
+  const ranges: [number, number][] = []
+  for (const word of text.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)) {
+    if (wanted.has(normalizeSearchText(word[0])))
+      ranges.push([word.index, word.index + word[0].length])
+    else {
+      // MiniSearch's tokenizer splits on apostrophes too, so "Jim’s" is indexed as "jim" and "s".
+      let at = word.index
+      for (const part of word[0].split(/['’]/u)) {
+        if (part && wanted.has(normalizeSearchText(part))) ranges.push([at, at + part.length])
+        at += part.length + 1
+      }
+    }
+  }
+  return ranges
+}
+
+/**
+ * `rankList`, with the character ranges each item's name matched, for lists that highlight.
+ */
+export function rankListMatches<Item>(
+  items: readonly Item[],
+  query: string,
+  nameOf: (item: Item) => string,
+  textOf: (item: Item) => string = () => '',
+): { item: Item; name: MatchRanges }[] {
+  if (!query.trim()) return items.map((item) => ({ item, name: [] }))
+  rankList(items, query, nameOf, textOf)
+  const list = listIndexes.get(items)!
+  return rankSearch(list.index, query, {
+    boost: { name: 3, text: 1 },
+    nameOf: (id) => list.names[Number(id)],
+  }).results.map(({ id, terms }) => ({
+    item: items[Number(id)]!,
+    name: highlightRanges(list.names[Number(id)]!, terms),
+  }))
+}
