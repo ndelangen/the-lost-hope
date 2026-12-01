@@ -9,6 +9,8 @@ const CATALOG_FILES = ['entries', 'monsters-a-f', 'monsters-g-p', 'monsters-q-z'
   path.join(CATALOG_DIR, `${name}.json`),
 )
 
+const MONSTER_DIR = path.join(ROOT, 'src/data/library/monsters')
+
 const INDEX = 'virtual:library-index'
 const TYPE_INDEX = 'virtual:library-type/'
 const DETAIL = 'virtual:library-detail/'
@@ -59,6 +61,46 @@ function typedWords(folder: string) {
   return found
 }
 
+/** What the monster list groups a creature by: its challenge rating, type and habitats. */
+type CreatureFacets = { cr?: string; type?: string; habitats?: string[] }
+
+/**
+ * Each typed monster's facets, by `publication/key`, read from the monster books' source text
+ * (a reprint shares its book's facets), so the list can group creatures without loading the
+ * 27 MB of stat blocks.
+ */
+function monsterFacets() {
+  const found = new Map<string, CreatureFacets>()
+  for (const file of readdirSync(MONSTER_DIR).filter(
+    (name) => name.endsWith('.ts') && name !== '_index.ts',
+  )) {
+    const source = readFileSync(path.join(MONSTER_DIR, file), 'utf8')
+    const publication = /^ {2}publication: refs\.publications\.([a-z0-9_]+),$/mu.exec(source)?.[1]
+    if (!publication) continue
+    const keys = [...source.matchAll(/^ {4}([a-z][a-z0-9_]*): \{$/gmu)]
+    keys.forEach((match, index) => {
+      const block = source.slice(match.index, keys[index + 1]?.index ?? source.length)
+      const habitats = /^ {6}habitats: \[([^\]]*)\]/mu.exec(block)?.[1]
+      const facets: CreatureFacets = {
+        cr: /^ {8}cr: '([^']+)'/mu.exec(block)?.[1],
+        type: /^ {8}type: '([a-z]+)'/mu.exec(block)?.[1],
+        habitats: habitats
+          ? [...habitats.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/gu)].map(
+              (quoted) => quoted[1] ?? quoted[2] ?? '',
+            )
+          : undefined,
+      }
+      const reprints = /^ {6}reprintedIn: \[([^\]]*)\]/mu.exec(block)?.[1] ?? ''
+      for (const holder of [
+        publication,
+        ...[...reprints.matchAll(/refs\.publications\.([a-z0-9_]+)/gu)].map(([, key]) => key),
+      ])
+        found.set(`${holder}/${match[1]}`, facets)
+    })
+  }
+  return found
+}
+
 const sectionText = (sections: Section[] = []) =>
   sections.flatMap(({ title, lines }) => [title, ...lines])
 
@@ -70,6 +112,15 @@ function build() {
   const search: [string, string, string][] = []
   const typedItems = typedWords('magic-items')
   const typedEquipment = typedWords('equipment')
+  const facets = monsterFacets()
+  const creatureOf = (printings: Printing[]) => {
+    for (const { typed } of printings) {
+      const ref = typed as { monster?: { key: string }; publication: { key: string } } | undefined
+      const found = ref?.monster && facets.get(`${ref.publication.key}/${ref.monster.key}`)
+      if (found) return found
+    }
+    return undefined
+  }
   const typedText = (printings: Printing[]) =>
     printings.flatMap(({ typed }) => {
       const ref = typed as { magicItem?: { key: string }; equipment?: { key: string } } | undefined
@@ -95,8 +146,10 @@ function build() {
       ]),
       words(record.printings.flatMap(({ gm }) => sectionText(gm))),
     ])
+    const creature = record.type === 'monsters' ? creatureOf(record.printings) : undefined
     return {
       ...record,
+      ...(creature && { creature }),
       printings: record.printings.map(({ gm: _, player: __, ...printing }) => printing),
     }
   })
@@ -149,6 +202,10 @@ export function libraryCatalogPlugin(): Plugin {
       if (id.startsWith('\0' + TYPE_INDEX)) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)
         const type = id.slice(TYPE_INDEX.length + 1)
+        // The creature list groups by facets read from the monster books.
+        if (type === 'monsters')
+          for (const file of readdirSync(MONSTER_DIR))
+            this.addWatchFile(path.join(MONSTER_DIR, file))
         const records = catalog().index.filter((record) => record.type === type)
         return `export default ${JSON.stringify(records)}\n`
       }
@@ -164,7 +221,7 @@ export function libraryCatalogPlugin(): Plugin {
       return undefined
     },
     watchChange(id) {
-      if (CATALOG_FILES.includes(id)) cache = undefined
+      if (CATALOG_FILES.includes(id) || id.startsWith(MONSTER_DIR + path.sep)) cache = undefined
     },
   }
 }

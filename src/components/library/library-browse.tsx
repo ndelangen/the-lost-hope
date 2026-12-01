@@ -11,6 +11,7 @@ import {
   loadLibraryIndex,
   loadLibrarySearch,
   type LibraryBrowseView,
+  type LibraryFilters,
 } from '#/lib/published-library'
 import { isLibraryType, libraryTypes, type LibraryType } from '#/lib/published-library-routing'
 
@@ -24,7 +25,7 @@ export function LibraryBrowse({
   dm,
   q,
   type,
-  group,
+  filters,
   page,
   view: loadedView,
   onSearch,
@@ -33,21 +34,23 @@ export function LibraryBrowse({
   dm?: true
   q?: string
   type?: LibraryType
-  group?: string
+  /** The group, and for creatures the type and habitat, the list is narrowed to. */
+  filters?: LibraryFilters
   page?: number
   /** The results the route's loader built, without printed-text matches. */
   view: LibraryBrowseView
-  onSearch: (query: string | undefined, group: string | undefined) => void
+  onSearch: (query: string | undefined, filters: LibraryFilters) => void
   /** Show results through page `page`, as the reader nears the end of the list. */
   onPage: (page: number) => void
 }) {
+  const { group, creatureType, habitat } = filters ?? {}
   // The page hydrates from the results its loader built, so it needs no library index first. A
   // search then widens to matches inside printed text once the index and search words load.
   const [widened, setWidened] = useState<{ for: LibraryBrowseView; view: LibraryBrowseView }>()
   useEffect(() => {
     if (!q) return
     let current = true
-    const query = { dm: Boolean(dm), q, type, group, page }
+    const query = { dm: Boolean(dm), q, type, page, group, creatureType, habitat }
     void Promise.all([
       loadLibraryIndex(type ? [type] : undefined),
       loadLibrarySearch(Boolean(dm)),
@@ -57,9 +60,9 @@ export function LibraryBrowse({
     return () => {
       current = false
     }
-  }, [loadedView, dm, q, type, group, page])
+  }, [loadedView, dm, q, type, page, group, creatureType, habitat])
   const view = q && widened?.for === loadedView ? widened.view : loadedView
-  const { sections, total, pageCount, currentPage, pending, groups } = view
+  const { sections, total, pageCount, currentPage, pending, groups, creatureFilters } = view
   const shown = sections.reduce((count, section) => count + section.entries.length, 0)
   const availableTypes = libraryBrowseTypes(Boolean(dm))
 
@@ -122,12 +125,15 @@ export function LibraryBrowse({
           onSubmit={(event) => {
             event.preventDefault()
             const form = new FormData(event.currentTarget)
-            const query = form.get('q')
-            const selectedGroup = form.get('group')
-            onSearch(
-              typeof query === 'string' ? query.trim() || undefined : undefined,
-              typeof selectedGroup === 'string' ? selectedGroup || undefined : undefined,
-            )
+            const field = (name: string) => {
+              const value = form.get(name)
+              return typeof value === 'string' ? value.trim() || undefined : undefined
+            }
+            onSearch(field('q'), {
+              group: field('group'),
+              creatureType: field('creatureType'),
+              habitat: field('habitat'),
+            })
           }}
         >
           <div className="grid min-w-48 flex-1 gap-1.5">
@@ -146,39 +152,38 @@ export function LibraryBrowse({
             Search
           </button>
           {q && (
-            <button type="button" className={control} onClick={() => onSearch(undefined, group)}>
+            <button type="button" className={control} onClick={() => onSearch(undefined, { group, creatureType, habitat })}>
               Clear search
             </button>
           )}
           {groups.length > 1 && (
-            <div className="grid gap-1.5">
-              <label htmlFor="library-group" className="text-sm font-medium">
-                {type === 'items' ? 'Shop type' : 'Group'}
-              </label>
-              <select
-                id="library-group"
-                name="group"
-                key={group ?? ''}
-                defaultValue={group ?? ''}
-                onChange={(event) => {
-                  const form = event.target.form
-                  const query = form && new FormData(form).get('q')
-                  onSearch(
-                    typeof query === 'string' ? query.trim() || undefined : q,
-                    event.target.value || undefined,
-                  )
-                }}
-                className={control + ' max-w-56'}
-              >
-                <option value="">{type === 'items' ? 'All shops' : 'All groups'}</option>
-                {group && !groups.includes(group) && <option value={group}>{group}</option>}
-                {groups.map((label) => (
-                  <option key={label} value={label}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <FilterSelect
+              name="group"
+              label={
+                type === 'items' ? 'Shop type' : creatureFilters ? 'Challenge rating' : 'Group'
+              }
+              all={type === 'items' ? 'All shops' : creatureFilters ? 'Any' : 'All groups'}
+              value={group}
+              options={groups}
+            />
+          )}
+          {creatureFilters && (
+            <>
+              <FilterSelect
+                name="creatureType"
+                label="Creature type"
+                all="Any"
+                value={creatureType}
+                options={creatureFilters.types}
+              />
+              <FilterSelect
+                name="habitat"
+                label="Habitat"
+                all="Any"
+                value={habitat}
+                options={creatureFilters.habitats}
+              />
+            </>
           )}
         </form>
       </search>
@@ -192,7 +197,7 @@ export function LibraryBrowse({
           </>
         )}
       </output>
-      {!total && !pending && <p>Try another search or group.</p>}
+      {!total && !pending && <p>Try another search or filter.</p>}
       {sections.map(({ label, entries: cards }) => (
         <section key={label} className="grid gap-3">
           <h2 className="text-xl font-semibold">{label}</h2>
@@ -206,6 +211,8 @@ export function LibraryBrowse({
                     dm,
                     q,
                     group,
+                    creatureType,
+                    habitat,
                     page: currentPage > 1 ? currentPage : undefined,
                     from: type ? undefined : 'all',
                   }}
@@ -247,6 +254,47 @@ export function LibraryBrowse({
         <LoadMore label="Show more" shown={shown} onMore={() => onPage(currentPage + 1)} />
       )}
       <LibraryAttribution versions={['srd-5-1', 'srd-5-2-1']} />
+    </div>
+  )
+}
+
+/** A dropdown that narrows the list, applying the search form as soon as it changes. */
+function FilterSelect({
+  name,
+  label,
+  all,
+  value,
+  options,
+}: {
+  name: string
+  label: string
+  /** The choice that narrows nothing. */
+  all: string
+  value?: string
+  options: readonly string[]
+}) {
+  const id = 'library-' + name
+  return (
+    <div className="grid gap-1.5">
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+      <select
+        id={id}
+        name={name}
+        key={value ?? ''}
+        defaultValue={value ?? ''}
+        onChange={(event) => event.target.form?.requestSubmit()}
+        className={control + ' max-w-56'}
+      >
+        <option value="">{all}</option>
+        {value && !options.includes(value) && <option value={value}>{value}</option>}
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
     </div>
   )
 }
