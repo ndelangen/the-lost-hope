@@ -911,6 +911,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/fajanet.png',
   },
   {
+    id: 'location-map-badesh',
+    role: 'map',
+    logicalSource: '/assets/maps/badesh.jpg',
+    repositoryPath: 'assets/images/maps/badesh.png',
+  },
+  {
     id: 'location-map-fairhaven',
     role: 'map',
     logicalSource: '/assets/maps/fairhaven.jpg',
