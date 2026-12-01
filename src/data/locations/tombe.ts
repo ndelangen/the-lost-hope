@@ -8,6 +8,7 @@ export default createLocation({
   type: 'region',
   parent: refs.locations.world,
   at: [1480, 390],
+  map: { url: '/assets/maps/tombe.jpg', width: 1536, height: 1024 },
   notes: [['An island realm in the northern ocean, ruled by one of the twelve marshals.']],
   background: [
     [
