@@ -8,10 +8,10 @@ import { campaign } from '#/lib/campaign'
 import type { UiPreferences } from '#/lib/ui-preferences'
 import { cn } from '#/lib/utils'
 
-import { CampaignSearch } from './campaign-shell/campaign-search'
 import { DmControls } from './campaign-shell/dm-controls'
 import { CampaignShellLayout } from './campaign-shell/layout'
 import { Sidebar } from './campaign-shell/sidebar'
+import { SiteSearch } from './campaign-shell/site-search'
 import { useTheme } from './campaign-shell/theme'
 import { ThemeToggle } from './campaign-shell/theme-toggle'
 import { useUiPreferences } from './campaign-shell/ui-preferences'
@@ -104,7 +104,7 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
         </Link>
       </Inline>
       <Inline gap="sm" justify="end" className="min-w-0 flex-1">
-        <CampaignSearch
+        <SiteSearch
           query={query}
           onQueryChange={setQuery}
           className="relative hidden w-full max-w-xs sm:block"
@@ -120,7 +120,7 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
   const navigation = (
     <Stack gap="lg">
       {drawerOpen ? (
-        <CampaignSearch query={query} onQueryChange={setQuery} onNavigate={closeDrawer} />
+        <SiteSearch query={query} onQueryChange={setQuery} onNavigate={closeDrawer} />
       ) : null}
       <Sidebar collapsed={drawerOpen ? false : navigationCollapsed} onNavigate={closeDrawer} />
     </Stack>
@@ -136,8 +136,9 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
   )
     return <Outlet />
 
+  // The header's search reads DM mode too: it finds DM-only records while it is on.
   return (
-    <>
+    <DmModeContext value={dmMode}>
       <CampaignShellLayout
         header={header}
         navigation={navigation}
@@ -148,23 +149,21 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
         focused={focused}
         onDismissNavigation={closeDrawer}
       >
-        <DmModeContext value={dmMode}>
-          {/* Room below the page so its last lines can scroll clear of the player-screen dock. */}
-          <div className={PlayerScreenDock ? 'pb-24' : undefined}>
-            {DevReloadNotice ? (
-              <Suspense fallback={null}>
-                <DevReloadNotice />
-              </Suspense>
-            ) : null}
-            <Outlet />
-          </div>
-        </DmModeContext>
+        {/* Room below the page so its last lines can scroll clear of the player-screen dock. */}
+        <div className={PlayerScreenDock ? 'pb-24' : undefined}>
+          {DevReloadNotice ? (
+            <Suspense fallback={null}>
+              <DevReloadNotice />
+            </Suspense>
+          ) : null}
+          <Outlet />
+        </div>
         {PlayerScreenDock ? (
           <Suspense fallback={null}>
             <PlayerScreenDock />
           </Suspense>
         ) : null}
       </CampaignShellLayout>
-    </>
+    </DmModeContext>
   )
 }

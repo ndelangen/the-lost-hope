@@ -38,7 +38,8 @@ export function CampaignShellLayout({
 
   return (
     <div className="bg-background text-foreground min-h-screen">
-      <header className="border-border bg-background/90 sticky top-0 z-30 border-b backdrop-blur">
+      {/* Above page content that stacks itself, such as the timeline, so search results show. */}
+      <header className="border-border bg-background/90 sticky top-0 z-[60] border-b backdrop-blur">
         <Center maxWidth="7xl" className="px-4 sm:px-6">
           {header}
         </Center>

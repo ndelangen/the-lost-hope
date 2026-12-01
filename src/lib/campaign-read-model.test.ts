@@ -12,7 +12,6 @@ import {
   questProgress,
   resolveRef,
   reverseLinks,
-  searchEntities,
   sessionDays,
   sessionEvents,
   sessionSlugForEvent,
@@ -70,7 +69,7 @@ describe('campaign read model', () => {
     expect(sessionSlugForEvent(event.slug)).toBe(session.slug)
   })
 
-  it('keeps reverse links and reference-aware search in one index', () => {
+  it('keeps reverse links in one index', () => {
     const light = resolveRef(refs.npcs.light_13th_marshal)
     expect(light?.kind).toBe('npc')
     if (!light || light.kind !== 'npc') return
@@ -79,20 +78,5 @@ describe('campaign read model', () => {
     expect(incoming.length).toBeGreaterThan(0)
     expect(reverseLinks(light.kind, light.slug)).toBe(incoming)
     expect(Object.isFrozen(incoming)).toBe(true)
-
-    const resultKeys = new Set(
-      searchEntities(light.data.name, 100).map((entity) => `${entity.kind}:${entity.slug}`),
-    )
-    const source = incoming[0]!.entity
-    expect(source).toBeDefined()
-    expect(resultKeys).toContain(`${source.kind}:${source.slug}`)
-  })
-
-  it('ranks whole-word name matches before incidental substring matches', () => {
-    const visibleResults = searchEntities('ring', 20)
-
-    expect(visibleResults.map((entity) => `${entity.kind}:${entity.slug}`)).toContain(
-      'item:ring-of-hunger',
-    )
   })
 })

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 
-import { CampaignSearch } from '#/components/campaign-shell/campaign-search'
+import { SiteSearch } from '#/components/campaign-shell/site-search'
 import { EntityKindPill } from '#/components/entity-kind-pill'
 import { EventReference } from '#/components/event-reference'
 import { HomeActionCard } from '#/components/home-action-card'
@@ -80,7 +80,7 @@ function HomePage() {
             Catch up on the story, follow an open mystery, or jump straight to any person, place,
             quest, or session.
           </p>
-          <CampaignSearch
+          <SiteSearch
             query={query}
             onQueryChange={setQuery}
             className="w-full max-w-2xl"
