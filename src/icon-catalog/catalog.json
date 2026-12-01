@@ -309450,7 +309450,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/search",
       "usedIn": [
-        "src/components/ui/search-input.tsx"
+        "src/components/ui/search-input.tsx",
+        "src/routes/search.tsx"
       ]
     },
     {
