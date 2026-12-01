@@ -20,6 +20,8 @@ type SiteSearchProps = {
   onNavigate?: () => void
   className?: string
   inputClassName?: string
+  /** Where the results open, such as wider than a narrow header box. Full width by default. */
+  panelClassName?: string
 }
 
 const PLACEHOLDERS = [
@@ -51,10 +53,13 @@ export function SiteSearch({
   onNavigate,
   className,
   inputClassName,
+  panelClassName,
 }: SiteSearchProps) {
   const navigate = useNavigate()
   const dm = useDmMode()
   const inputRef = useRef<HTMLInputElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const [panelHeight, setPanelHeight] = useState<number>()
   const [open, setOpen] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [placeholderIndex, setPlaceholderIndex] = useState(0)
@@ -102,6 +107,28 @@ export function SiteSearch({
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  const showing = open && Boolean(term)
+  // The results end above the bottom of the window, wherever the box sits on the page.
+  useEffect(() => {
+    if (!showing) return
+    const fit = () => {
+      const bottom = inputRef.current?.getBoundingClientRect().bottom ?? 0
+      setPanelHeight(
+        Math.max(160, Math.min(window.innerHeight * 0.7, window.innerHeight - bottom - 16)),
+      )
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [showing])
+
+  // Keep the row the arrow keys reached in view.
+  useEffect(() => {
+    panelRef.current
+      ?.querySelector(`[data-row="${selectedIndex}"]`)
+      ?.scrollIntoView({ block: 'nearest' })
+  }, [selectedIndex])
 
   const current = found.query === term ? found : { query: term }
   const rows = rowsOf(current)
@@ -152,9 +179,10 @@ export function SiteSearch({
       <li key={hit.id}>
         <button
           type="button"
+          data-row={index}
           aria-label={`Open ${hit.name}`}
           className={cn(
-            'w-full px-3 py-2 text-left text-sm transition-colors',
+            'w-full scroll-mt-8 px-3 py-2 text-left text-sm transition-colors',
             index === selectedIndex ? 'bg-accent text-accent-foreground' : 'hover:bg-muted',
           )}
           onMouseDown={(event) => event.preventDefault()}
@@ -202,11 +230,18 @@ export function SiteSearch({
         aria-label="Search the campaign and the library"
         className={cn('bg-card', inputClassName)}
       />
-      {open && term ? (
-        <div className="border-border bg-card absolute top-[calc(100%+0.25rem)] right-0 left-0 z-50 max-h-[70vh] min-w-72 overflow-y-auto rounded-lg border shadow-lg">
+      {showing ? (
+        <div
+          ref={panelRef}
+          style={{ maxHeight: panelHeight }}
+          className={cn(
+            'border-border bg-card absolute top-[calc(100%+0.25rem)] right-0 left-0 z-50 max-h-[70vh] overflow-y-auto rounded-lg border shadow-lg',
+            panelClassName,
+          )}
+        >
           {groups.map(({ group, hits, total: inGroup }) => (
             <div key={group.key}>
-              <p className="text-muted-foreground bg-muted/50 sticky top-0 flex justify-between px-3 py-1.5 text-[11px] font-semibold tracking-wide uppercase">
+              <p className="text-muted-foreground bg-muted sticky top-0 z-10 flex justify-between px-3 py-1.5 text-[11px] font-semibold tracking-wide uppercase">
                 <span>{group.label}</span>
                 {inGroup > hits.length ? <span>{inGroup}</span> : null}
               </p>
@@ -221,8 +256,9 @@ export function SiteSearch({
           ) : null}
           <button
             type="button"
+            data-row={rows.length}
             className={cn(
-              'border-border w-full border-t px-3 py-2 text-left text-sm font-medium transition-colors',
+              'border-border bg-card sticky bottom-0 z-10 w-full border-t px-3 py-2 text-left text-sm font-medium transition-colors',
               selectedIndex === rows.length ? 'bg-accent text-accent-foreground' : 'hover:bg-muted',
             )}
             onMouseDown={(event) => event.preventDefault()}

@@ -108,6 +108,7 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
           query={query}
           onQueryChange={setQuery}
           className="relative hidden w-full max-w-xs sm:block"
+          panelClassName="left-auto w-[min(28rem,calc(100vw-2rem))]"
         />
         {DM_MODE_AVAILABLE ? (
           <DmControls dmMode={dmMode} onToggleDmMode={() => setPreference('dmMode', !dmMode)} />

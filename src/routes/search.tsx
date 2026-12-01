@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { EyeOff, Search as SearchIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 
 import { useDmMode } from '#/components/dm-mode'
@@ -53,6 +53,13 @@ function SearchPage() {
 
   useEffect(() => setInput(q), [q])
 
+  // A page opened without a search is only for typing into.
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [arrivedEmpty] = useState(!q)
+  useEffect(() => {
+    if (arrivedEmpty) inputRef.current?.focus()
+  }, [arrivedEmpty])
+
   useEffect(() => {
     setExpanded(new Set())
     if (!term) return
@@ -81,7 +88,7 @@ function SearchPage() {
     void navigate({ search: (prev) => ({ ...prev, ...next }), replace: true })
 
   return (
-    <div className="grid min-w-0 gap-5">
+    <div className="grid min-w-0 grid-cols-1 gap-5">
       <header className="grid gap-3">
         <h1 className="flex items-center gap-3 text-3xl font-bold">
           <SearchIcon aria-hidden="true" className="text-muted-foreground size-7" />
@@ -90,6 +97,7 @@ function SearchPage() {
         <SearchInput
           aria-label="Search the campaign and the library"
           value={input}
+          ref={inputRef}
           placeholder="Search events, NPCs, places, creatures, spells, items…"
           onChange={(event) => {
             setInput(event.target.value)
@@ -157,9 +165,9 @@ function SearchPage() {
                 {count.toLocaleString()}
               </span>
             </h2>
-            <ol className="grid gap-1 sm:grid-cols-2">
+            <ol className="grid grid-cols-1 gap-1 sm:grid-cols-2">
               {visible.map((hit) => (
-                <li key={hit.id}>
+                <li key={hit.id} className="min-w-0">
                   <SiteHitLink
                     href={hit.href}
                     className="border-border hover:bg-muted flex h-full flex-col gap-0.5 rounded-md border px-3 py-2"
