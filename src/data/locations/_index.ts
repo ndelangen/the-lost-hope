@@ -1,5 +1,14 @@
 import aetherion from './aetherion.ts'
+import badesh_butcher from './badesh-butcher.ts'
+import badesh_church from './badesh-church.ts'
+import badesh_dock from './badesh-dock.ts'
 import badesh_forest from './badesh-forest.ts'
+import badesh_guardhouse from './badesh-guardhouse.ts'
+import badesh_inn from './badesh-inn.ts'
+import badesh_sawmill from './badesh-sawmill.ts'
+import badesh_shrine from './badesh-shrine.ts'
+import badesh_square from './badesh-square.ts'
+import badesh_well from './badesh-well.ts'
 import badesh from './badesh.ts'
 import bessy_s_nimbus_stall from './bessy-s-nimbus-stall.ts'
 import blackstone_stables from './blackstone-stables.ts'
@@ -9,6 +18,7 @@ import cendree from './cendree.ts'
 import continent_of_the_dead from './continent-of-the-dead.ts'
 import dining_room_at_skynet_s_second_best_inn from './dining-room-at-skynet-s-second-best-inn.ts'
 import drakemoor from './drakemoor.ts'
+import dranzig_family_home from './dranzig-family-home.ts'
 import ehoz from './ehoz.ts'
 import elven_standard from './elven-standard.ts'
 import ethium from './ethium.ts'
@@ -196,6 +206,16 @@ export default {
   ethium,
   badesh,
   badesh_forest,
+  badesh_butcher,
+  badesh_church,
+  badesh_dock,
+  badesh_guardhouse,
+  badesh_inn,
+  badesh_sawmill,
+  badesh_shrine,
+  badesh_square,
+  badesh_well,
+  dranzig_family_home,
   blackstone_stables,
   bob_s_stall,
   fairhaven,

@@ -113607,7 +113607,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/circular-sawblade.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/badesh-sawmill.ts"
+      ]
     },
     {
       "id": "gi/GiCityCar",
@@ -120767,7 +120769,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/crossroad.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/badesh-square.ts"
+      ]
     },
     {
       "id": "gi/GiCrossShield",
@@ -121961,7 +121965,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/crystal-shrine.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/badesh-shrine.ts"
+      ]
     },
     {
       "id": "gi/GiCrystalWand",
@@ -153003,7 +153009,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/guarded-tower.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/badesh-guardhouse.ts"
+      ]
     },
     {
       "id": "gi/GiGuards",
@@ -155181,6 +155189,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/harbor-dock.html",
       "usedIn": [
+        "src/data/locations/badesh-dock.ts",
         "src/data/locations/fairhaven-harbor.ts",
         "src/lib/location-icons.tsx"
       ]
@@ -161818,7 +161827,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/hut.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/dranzig-family-home.ts"
+      ]
     },
     {
       "id": "gi/GiHutsVillage",
@@ -178685,7 +178696,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/meat-cleaver.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/badesh-butcher.ts"
+      ]
     },
     {
       "id": "gi/GiMeatHook",
@@ -235596,6 +235609,7 @@
         "src/data/events/n2-e005.ts",
         "src/data/events/n2-e118.ts",
         "src/data/events/n2-e184.ts",
+        "src/data/locations/badesh-inn.ts",
         "src/lib/event-icons.tsx"
       ]
     },
@@ -252130,7 +252144,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/well.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/badesh-well.ts"
+      ]
     },
     {
       "id": "gi/GiWerewolf",

@@ -13511,6 +13511,7 @@
   "assets/images/handouts/gamora-stone-sw-front.webp": {"sha256":"d2f902a1fd5adcede05fe39a64660c31c1848d445b21be5486ff80e8ae89eed4","bytes":135186},
   "assets/images/handouts/gamora-stones-dm-key.webp": {"sha256":"95686397e489b09354a0aa4fd0020fc16fffa841b00e69f4dc5fad557c80cb32","bytes":82958},
   "assets/images/maps/aetherion.png": {"sha256":"0e071ca45c57e66622c915853dea0006d4a3b2202eb6d60755bd1ba8584f5a38","bytes":9419552},
+  "assets/images/maps/badesh.png": {"sha256":"0db5b74863f57ad514f723419d99921f4f0f90a41e556eaebb9224434a3106c8","bytes":13446400},
   "assets/images/maps/beasts-and-dwarf-s-airship.png": {"sha256":"3a7fb607ce668fd5d27e5bee26a69039360061cbcded1d6824349a5b4385cd9b","bytes":2435407},
   "assets/images/maps/borris-s-gambling-den.png": {"sha256":"45b9359917e92a2a320561ab5402222d68f53ba89dc887b0158d2d52de78f02a","bytes":3856665},
   "assets/images/maps/continent-of-the-dead.png": {"sha256":"47aefbcdaf1c633132ca5de4c8f51f7cead6d2e0629e3098d01c5ff8939122fe","bytes":7098826},
