@@ -905,6 +905,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/rustmoor.png',
   },
   {
+    id: 'location-map-fajanet',
+    role: 'map',
+    logicalSource: '/assets/maps/fajanet.jpg',
+    repositoryPath: 'assets/images/maps/fajanet.png',
+  },
+  {
     id: 'location-map-tombe',
     role: 'map',
     logicalSource: '/assets/maps/tombe.jpg',

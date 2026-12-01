@@ -13517,6 +13517,7 @@
   "assets/images/maps/drakemoor.png": {"sha256":"b7da2a8297e81f968ac60a97193bd973712d252fe50c1c70d42f0728d6f389fd","bytes":10905321},
   "assets/images/maps/ehoz.png": {"sha256":"bfce44cc98931c8597be25cbd63af4d0318eeabd07970bd28939208792eb60f3","bytes":9223408},
   "assets/images/maps/ethium.png": {"sha256":"fd415ad51aa1a7c1001b7715b61cf6cb5b56ed30e16bdc351b3ea74dd4d95231","bytes":9736689},
+  "assets/images/maps/fajanet.png": {"sha256":"ff39f8b0759075dfd6862424651732d41dc98ac35ee363b698efc54205c864fa","bytes":10915356},
   "assets/images/maps/gruumsh-temple-blood-hall.png": {"sha256":"ceec534794cc371d9e7abbcae9153b1d93ea997eb18b92498c597159e338b363","bytes":2917880},
   "assets/images/maps/gruumsh-temple-library.png": {"sha256":"a202b5a85a3fc28662e3ffcdaa6c9f1f49a4e249d735c275099c72047635dbc8","bytes":2479523},
   "assets/images/maps/gruumsh-temple-main-hall.png": {"sha256":"8532e3c449be44c2f9a40c6e477fd866acae4ba52131d545a483f0b3caf42caa","bytes":2426535},
