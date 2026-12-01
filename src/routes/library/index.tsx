@@ -40,7 +40,10 @@ function LibraryPage() {
           resetScroll: false,
         })
       }
-      onSearch={(query) => void navigate({ search: { dm, q: query } })}
+      onSearch={(query) =>
+        // The list narrows as you type, so a change replaces the address instead of adding steps.
+        void navigate({ search: { dm, q: query }, replace: true, resetScroll: false })
+      }
     />
   )
 }

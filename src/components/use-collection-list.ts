@@ -8,7 +8,7 @@ import {
   type CollectionOrder,
 } from '#/lib/collection-order'
 import type { EntityCollectionKind } from '#/lib/entity-page-data'
-import { rankList } from '#/lib/search/engine'
+import { rankListMatches } from '#/lib/search/engine'
 
 /**
  * A campaign list's state: what it is narrowed to, and its order, which the browser remembers
@@ -30,17 +30,21 @@ export function useCollectionList(kind: EntityCollectionKind) {
   }, [kind, fallback])
 
   const ordered = useMemo(() => collectionItems(kind, order), [kind, order])
-  const items = useMemo(
+  const matches = useMemo(
     () =>
-      query.trim()
-        ? rankList(
-            ordered,
-            query,
-            (item) => item.name,
-            (item) => item.description ?? '',
-          )
-        : ordered,
+      rankListMatches(
+        ordered,
+        query,
+        (item) => item.name,
+        (item) => item.description ?? '',
+      ),
     [ordered, query],
+  )
+  const items = useMemo(() => matches.map(({ item }) => item), [matches])
+  /** Where the search matched each name, for highlighting. */
+  const nameMatches = useMemo(
+    () => new Map(matches.map(({ item, name }) => [item, name])),
+    [matches],
   )
 
   function changeOrder(value: CollectionOrder) {
@@ -54,6 +58,7 @@ export function useCollectionList(kind: EntityCollectionKind) {
 
   return {
     items,
+    nameMatches,
     total: ordered.length,
     query,
     onQueryChange: setQuery,

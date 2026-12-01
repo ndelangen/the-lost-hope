@@ -63,7 +63,10 @@ function LibraryTypePage() {
       filters={{ group, creatureType, habitat, sort }}
       page={page}
       view={view}
-      onSearch={(query, filters) => void navigate({ search: { dm, q: query, ...filters } })}
+      onSearch={(query, filters) =>
+        // The list narrows as you type, so a change replaces the address instead of adding steps.
+        void navigate({ search: { dm, q: query, ...filters }, replace: true, resetScroll: false })
+      }
       onPage={(nextPage) =>
         // Growing the list keeps the reader's place and adds no history step.
         void navigate({

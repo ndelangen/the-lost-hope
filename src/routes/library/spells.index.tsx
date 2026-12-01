@@ -54,11 +54,12 @@ function SpellsPage() {
       page={page}
       dm={dm}
       onChange={(next, nextPage) =>
-        // Growing the list keeps the reader's place and adds no history step.
+        // The list narrows as you type and grows as you scroll: neither adds a history step, and
+        // both keep the reader's place.
         void navigate({
           search: { dm, ...next, page: nextPage },
-          replace: nextPage !== undefined,
-          resetScroll: nextPage === undefined,
+          replace: true,
+          resetScroll: false,
         })
       }
     />

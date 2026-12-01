@@ -3,11 +3,16 @@ import { BookOpen, ImageOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { LibraryImage } from '#/components/library/library-image'
-import { Button } from '#/components/ui/button'
-import { ListSort } from '#/components/ui/list-sort'
+import { Highlighted } from '#/components/search/highlighted'
+import { queryRanges } from '#/components/search/query-ranges'
+import {
+  ListFilter,
+  ListFind,
+  ListSort,
+  ListStatus,
+  ListToolbar,
+} from '#/components/ui/list-toolbar'
 import { LoadMore } from '#/components/ui/load-more'
-import { SearchInput } from '#/components/ui/search-input'
-import { Select } from '#/components/ui/select'
 import { creatureSorts } from '#/lib/library-creature-facets'
 import {
   libraryBrowseTypes,
@@ -18,8 +23,12 @@ import {
   type LibraryFilters,
 } from '#/lib/published-library'
 import { isLibraryType, libraryTypes, type LibraryType } from '#/lib/published-library-routing'
+import { cn } from '#/lib/utils'
 
 import { LibraryAttribution } from './library-attribution'
+
+/** How long typing pauses before the list narrows: each change rebuilds the page's results. */
+const TYPING_PAUSE = 250
 
 const control =
   'border-border bg-background hover:bg-muted inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm'
@@ -69,6 +78,9 @@ export function LibraryBrowse({
   const { sections, total, pageCount, currentPage, pending, groups, creatureFilters } = view
   const shown = sections.reduce((count, section) => count + section.entries.length, 0)
   const availableTypes = libraryBrowseTypes(Boolean(dm))
+  /** Change some filters, keeping the search and the rest. */
+  const narrow = (next: LibraryFilters) =>
+    onSearch(q, { group, creatureType, habitat, sort, ...next })
 
   return (
     <div className="grid min-w-0 gap-5">
@@ -123,101 +135,64 @@ export function LibraryBrowse({
           Spells
         </Link>
       </nav>
-      <search>
-        <form
-          className="flex flex-wrap items-end gap-3"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const form = new FormData(event.currentTarget)
-            const field = (name: string) => {
-              const value = form.get(name)
-              return typeof value === 'string' ? value.trim() || undefined : undefined
-            }
-            onSearch(field('q'), {
-              group: field('group'),
-              creatureType: field('creatureType'),
-              habitat: field('habitat'),
-              sort,
-            })
-          }}
-        >
-          <div className="grid min-w-48 flex-1 gap-1.5">
-            <label htmlFor="library-query" className="text-sm font-medium">
-              Search the library
-            </label>
-            <SearchInput
-              id="library-query"
-              key={q ?? ''}
-              name="q"
-              maxLength={200}
-              defaultValue={q ?? ''}
-              className="h-10"
+      <ListToolbar>
+        <ListFind
+          label={type ? `Find in ${libraryTypes[type]}` : 'Find in the library'}
+          placeholder={
+            type ? `Find in ${libraryTypes[type].toLowerCase()}…` : 'Find in the library…'
+          }
+          value={q ?? ''}
+          debounce={TYPING_PAUSE}
+          onChange={(text) =>
+            onSearch(text.trim() || undefined, { group, creatureType, habitat, sort })
+          }
+        />
+        {groups.length > 1 && (
+          <ListFilter
+            label={type === 'items' ? 'Shop type' : creatureFilters ? 'Challenge rating' : 'Group'}
+            all={type === 'items' ? 'All shops' : creatureFilters ? 'Any' : 'All groups'}
+            value={group}
+            options={groups}
+            onChange={(next) => narrow({ group: next })}
+          />
+        )}
+        {creatureFilters && (
+          <>
+            <ListFilter
+              label="Creature type"
+              all="Any"
+              value={creatureType}
+              options={creatureFilters.types}
+              onChange={(next) => narrow({ creatureType: next })}
             />
-          </div>
-          <Button type="submit">Search</Button>
-          {q && (
-            <Button
-              variant="ghost"
-              onClick={() => onSearch(undefined, { group, creatureType, habitat, sort })}
-            >
-              Clear search
-            </Button>
-          )}
-          {groups.length > 1 && (
-            <FilterSelect
-              name="group"
-              label={
-                type === 'items' ? 'Shop type' : creatureFilters ? 'Challenge rating' : 'Group'
-              }
-              all={type === 'items' ? 'All shops' : creatureFilters ? 'Any' : 'All groups'}
-              value={group}
-              options={groups}
+            <ListFilter
+              label="Habitat"
+              all="Any"
+              value={habitat}
+              options={creatureFilters.habitats}
+              onChange={(next) => narrow({ habitat: next })}
             />
-          )}
-          {creatureFilters && (
-            <>
-              <FilterSelect
-                name="creatureType"
-                label="Creature type"
-                all="Any"
-                value={creatureType}
-                options={creatureFilters.types}
-              />
-              <FilterSelect
-                name="habitat"
-                label="Habitat"
-                all="Any"
-                value={habitat}
-                options={creatureFilters.habitats}
-              />
-              <ListSort
-                value={sort ?? 'cr'}
-                options={creatureSorts}
-                searching={Boolean(q)}
-                onChange={(next) =>
-                  // Low to high is the default, so the address leaves it out.
-                  onSearch(q, {
-                    group,
-                    creatureType,
-                    habitat,
-                    sort: next === 'cr' ? undefined : next,
-                  })
-                }
-              />
-            </>
-          )}
-        </form>
-      </search>
-      <output className="text-muted-foreground text-sm">
+            <ListSort
+              value={sort ?? 'cr'}
+              options={creatureSorts}
+              searching={Boolean(q)}
+              // Low to high is the default, so the address leaves it out.
+              onChange={(next) => narrow({ sort: next === 'cr' ? undefined : next })}
+            />
+          </>
+        )}
+      </ListToolbar>
+      <ListStatus>
         {pending ? (
           'Searching…'
         ) : (
           <>
             {total.toLocaleString()} {total === 1 ? 'entry' : 'entries'}
+            {q ? ', best match first' : ''}
             {shown < total && ` · showing ${shown.toLocaleString()}`}
           </>
         )}
-      </output>
+      </ListStatus>
       {!total && !pending && <p>Try another search or filter.</p>}
       {sections.map(({ label, entries: cards }) => (
         <section key={label} className="grid gap-3">
@@ -258,12 +233,19 @@ export function LibraryBrowse({
                     </div>
                   ) : null}
                   <div className="grid gap-1 p-3">
-                    <h3 className="text-sm font-semibold break-words">{entry.name}</h3>
+                    <h3 className={cn('text-sm break-words', q ? 'font-normal' : 'font-semibold')}>
+                      <Highlighted text={entry.name} ranges={queryRanges(entry.name, q ?? '')} />
+                    </h3>
                     {entry.price && (
                       <span className="text-muted-foreground text-xs">{entry.price}</span>
                     )}
                     {entry.summary && (
-                      <p className="text-muted-foreground line-clamp-3 text-xs">{entry.summary}</p>
+                      <p className="text-muted-foreground line-clamp-3 text-xs">
+                        <Highlighted
+                          text={entry.summary}
+                          ranges={queryRanges(entry.summary, q ?? '')}
+                        />
+                      </p>
                     )}
                   </div>
                 </Link>
@@ -276,47 +258,6 @@ export function LibraryBrowse({
         <LoadMore label="Show more" shown={shown} onMore={() => onPage(currentPage + 1)} />
       )}
       <LibraryAttribution versions={['srd-5-1', 'srd-5-2-1']} />
-    </div>
-  )
-}
-
-/** A dropdown that narrows the list, applying the search form as soon as it changes. */
-function FilterSelect({
-  name,
-  label,
-  all,
-  value,
-  options,
-}: {
-  name: string
-  label: string
-  /** The choice that narrows nothing. */
-  all: string
-  value?: string
-  options: readonly string[]
-}) {
-  const id = 'library-' + name
-  return (
-    <div className="grid min-w-36 flex-1 gap-1.5 sm:flex-none">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
-      <Select
-        id={id}
-        name={name}
-        key={value ?? ''}
-        defaultValue={value ?? ''}
-        onChange={(event) => event.target.form?.requestSubmit()}
-        containerClassName="sm:w-44"
-      >
-        <option value="">{all}</option>
-        {value && !options.includes(value) && <option value={value}>{value}</option>}
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </Select>
     </div>
   )
 }
