@@ -6,6 +6,7 @@ export default createLocation({
   icon: 'gi/GiSmokingVolcano',
   type: 'wilderness',
   parent: refs.locations.tombe,
+  at: [1040, 750],
   notes: [['A tiny volcanic island beside Tombe.']],
   background: [
     [
