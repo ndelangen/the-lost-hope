@@ -20,36 +20,15 @@ function result(key: SiteGroupKey, names: string[], total = names.length): SiteG
 }
 
 describe('digestSearch', () => {
-  it('puts a record named exactly as typed on top, even from the library', () => {
-    const digest = digestSearch(
-      'Beholder',
-      [result('event', ['The beholder attacks', 'After'])],
-      [result('library:monsters', ['Beholder', 'Beholder Zombie'])],
-    )
-    expect(digest.top?.id).toBe('library:monsters/Beholder')
+  it('leads with the best campaign hit, and the library only without one', () => {
+    const library = [result('library:monsters', ['Beholder', 'Beholder Zombie'])]
+    const digest = digestSearch([result('event', ['The beholder attacks', 'After'])], library)
+    expect(digest.top?.id).toBe('event/The beholder attacks')
     expect(digest.sections.map(({ hits }) => hits.map(({ name }) => name))).toEqual([
-      ['The beholder attacks', 'After'],
-      ['Beholder Zombie'],
+      ['After'],
+      ['Beholder', 'Beholder Zombie'],
     ])
-  })
-
-  it('keeps a campaign record that starts as typed above the library', () => {
-    const library = [result('library:monsters', ['Dragon'])]
-    expect(
-      digestSearch('dragon', [result('npc', ['Dragon of the Mountain'])], library).top?.id,
-    ).toBe('npc/Dragon of the Mountain')
-    expect(digestSearch('dragon', [result('npc', ['Misha'])], library).top?.id).toBe(
-      'library:monsters/Dragon',
-    )
-    expect(digestSearch('drag', [result('npc', ['Misha'])], library).top?.id).toBe('npc/Misha')
-    expect(
-      digestSearch(
-        'light',
-        [result('item', ["Light's Unidentified Drops"]), result('npc', ['Light 13th Marshal'])],
-        [],
-      ).top?.id,
-    ).toBe('npc/Light 13th Marshal')
-    expect(digestSearch('drag', [], library).top?.id).toBe('library:monsters/Dragon')
+    expect(digestSearch([], library).top?.id).toBe('library:monsters/Beholder')
   })
 
   it('keeps six kinds of three hits, two of them from the library', () => {
@@ -59,7 +38,7 @@ describe('digestSearch', () => {
     const library = (['library:monsters', 'library:spells', 'library:rules'] as const).map((key) =>
       result(key, ['f', 'g', 'h', 'i']),
     )
-    const digest = digestSearch('zzz', campaign, library)
+    const digest = digestSearch(campaign, library)
     expect(digest.sections.map(({ group }) => group.key)).toEqual([
       'npc',
       'event',
@@ -77,6 +56,6 @@ describe('digestSearch', () => {
     const library = (['library:monsters', 'library:spells', 'library:rules'] as const).map((key) =>
       result(key, ['f', 'g']),
     )
-    expect(digestSearch('zzz', [result('npc', ['a', 'b'])], library).sections).toHaveLength(4)
+    expect(digestSearch([result('npc', ['a', 'b'])], library).sections).toHaveLength(4)
   })
 })
