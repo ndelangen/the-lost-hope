@@ -28,6 +28,7 @@ import { Route as LettersJimRouteImport } from './routes/letters/jim'
 import { Route as LettersStillAliveRouteImport } from './routes/letters/still-alive'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibraryLicensesRouteImport } from './routes/library/licenses'
+import { Route as LibrarySearchRouteImport } from './routes/library/search'
 import { Route as LocationsIndexRouteImport } from './routes/locations/index'
 import { Route as LocationsListRouteImport } from './routes/locations/list'
 import { Route as LocationsMapRouteImport } from './routes/locations/map'
@@ -159,6 +160,11 @@ const LibraryIndexRoute = LibraryIndexRouteImport.update({
 const LibraryLicensesRoute = LibraryLicensesRouteImport.update({
   id: '/library/licenses',
   path: '/library/licenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibrarySearchRoute = LibrarySearchRouteImport.update({
+  id: '/library/search',
+  path: '/library/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
@@ -360,6 +366,7 @@ export interface FileRoutesByFullPath {
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
+  '/library/search': typeof LibrarySearchRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
@@ -417,6 +424,7 @@ export interface FileRoutesByTo {
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
+  '/library/search': typeof LibrarySearchRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts': typeof BeastsIndexRoute
@@ -476,6 +484,7 @@ export interface FileRoutesById {
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
+  '/library/search': typeof LibrarySearchRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
@@ -536,6 +545,7 @@ export interface FileRouteTypes {
     | '/letters/jim'
     | '/letters/still-alive'
     | '/library/licenses'
+    | '/library/search'
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
@@ -593,6 +603,7 @@ export interface FileRouteTypes {
     | '/letters/jim'
     | '/letters/still-alive'
     | '/library/licenses'
+    | '/library/search'
     | '/locations/list'
     | '/locations/map'
     | '/beasts'
@@ -651,6 +662,7 @@ export interface FileRouteTypes {
     | '/letters/jim'
     | '/letters/still-alive'
     | '/library/licenses'
+    | '/library/search'
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
@@ -709,6 +721,7 @@ export interface RootRouteChildren {
   LettersJimRoute: typeof LettersJimRoute
   LettersStillAliveRoute: typeof LettersStillAliveRoute
   LibraryLicensesRoute: typeof LibraryLicensesRoute
+  LibrarySearchRoute: typeof LibrarySearchRoute
   LocationsListRoute: typeof LocationsListRoute
   LocationsMapRoute: typeof LocationsMapRoute
   BeastsIndexRoute: typeof BeastsIndexRoute
@@ -876,6 +889,13 @@ declare module '@tanstack/react-router' {
       path: '/library/licenses'
       fullPath: '/library/licenses'
       preLoaderRoute: typeof LibraryLicensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/search': {
+      id: '/library/search'
+      path: '/library/search'
+      fullPath: '/library/search'
+      preLoaderRoute: typeof LibrarySearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -1187,6 +1207,7 @@ const rootRouteChildren: RootRouteChildren = {
   LettersJimRoute: LettersJimRoute,
   LettersStillAliveRoute: LettersStillAliveRoute,
   LibraryLicensesRoute: LibraryLicensesRoute,
+  LibrarySearchRoute: LibrarySearchRoute,
   LocationsListRoute: LocationsListRoute,
   LocationsMapRoute: LocationsMapRoute,
   BeastsIndexRoute: BeastsIndexRoute,
