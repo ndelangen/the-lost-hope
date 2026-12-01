@@ -16,11 +16,11 @@ describe('site search', () => {
   })
 
   it('gives each hit a line, a picture and a day where it has them', async () => {
-    const hits = (await searchCampaign('jim', { dm: false })).groups.flatMap(({ hits }) => hits)
-    const jim = hits.find(({ id }) => id === 'pc/jim')!
+    const found = (await searchCampaign('jim', { dm: false })).groups.flatMap((group) => group.hits)
+    const jim = found.find(({ id }) => id === 'pc/jim')!
     expect(jim.detail).toBeTruthy()
     expect(jim.picture).toMatch(/\S/)
-    expect(hits.find(({ group }) => group === 'event')?.when).toMatch(/^Day \d+$/)
+    expect(found.find(({ group }) => group === 'event')?.when).toMatch(/^Day \d+$/)
   })
 
   it('forgives a typo', async () => {
