@@ -1,11 +1,18 @@
 import { Link } from '@tanstack/react-router'
 import { Sparkles } from 'lucide-react'
 
+import { ListSort } from '#/components/ui/list-sort'
 import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
 import { SPELL_SCHOOLS } from '#/definitions/library'
 import { publicationOf } from '#/lib/library-publications'
-import { browseSpells, spellFacets, spellLevelLabel, type SpellFilters } from '#/lib/library-spells'
+import {
+  browseSpells,
+  SPELL_SORTS,
+  spellFacets,
+  spellLevelLabel,
+  type SpellFilters,
+} from '#/lib/library-spells'
 
 const resultsPerPage = 60
 const control =
@@ -134,6 +141,14 @@ export function SpellBrowse({
               ))}
             </select>
           </label>
+          <ListSort
+            value={filters.sort ?? 'level'}
+            options={SPELL_SORTS}
+            searching={Boolean(filters.q)}
+            onChange={(sort) =>
+              onChange({ ...filters, sort: sort === 'name' ? 'name' : undefined })
+            }
+          />
         </form>
       </search>
       <output className="text-muted-foreground text-sm">

@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { EntityCollection } from '#/components/entity-page'
+import { useCollectionList } from '#/components/use-collection-list'
 import { allEntities, COLLECTION_LABELS } from '#/lib/campaign'
-import { entityCollectionItems } from '#/lib/entity-page-data'
 import { resolveOrganizationIcon } from '#/lib/organization-icons'
 import { publicPageHeadForPath } from '#/lib/public-page-metadata'
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute('/organizations/')({
 })
 
 function OrganizationsPage() {
-  const items = entityCollectionItems('organization')
+  const list = useCollectionList('organization')
   const icons = new Map(
     allEntities('organization').map((organization) => [organization.slug, organization.data.icon]),
   )
@@ -20,7 +20,7 @@ function OrganizationsPage() {
   return (
     <EntityCollection
       label={COLLECTION_LABELS.organization}
-      items={items}
+      {...list}
       iconForItem={(item) => resolveOrganizationIcon(icons.get(item.slug))}
     />
   )

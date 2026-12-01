@@ -1,12 +1,15 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Clock3 } from 'lucide-react'
-import type { ComponentType, ReactNode } from 'react'
+import { useId, type ComponentType, type ReactNode } from 'react'
 
 import { EntityReference } from '#/components/entity-reference'
 import { Avatar } from '#/components/ui/avatar'
 import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card'
 import { Grid, Inline, Stack, SwitchLayout } from '#/components/ui/layout'
+import { ListSort } from '#/components/ui/list-sort'
+import { SearchInput } from '#/components/ui/search-input'
 import { COLLECTION_LABELS, collectionTo, entityLink, type EntityKind } from '#/lib/campaign'
+import { COLLECTION_ORDERS, type CollectionOrder } from '#/lib/collection-order'
 import { ENTITY_KIND_VISUALS } from '#/lib/entity-kind-visuals'
 import type { EntityCardItem } from '#/lib/entity-page-data'
 import { cn } from '#/lib/utils'
@@ -18,17 +21,32 @@ type EntityDetailVisual = {
   content: ReactNode
 }
 
+/**
+ * A campaign list: its cards, a box that narrows them, and the shared "Sort by" menu. The route
+ * owns the list's state (see `useCollectionList`).
+ */
 export function EntityCollection({
   label,
   items,
+  total,
+  query,
+  onQueryChange,
+  order,
+  onOrderChange,
   iconForItem,
-  controls,
 }: {
   label: string
   items: EntityCardItem[]
+  /** Entries in the list before any search. */
+  total: number
+  query: string
+  onQueryChange: (query: string) => void
+  order: CollectionOrder
+  onOrderChange: (order: CollectionOrder) => void
   iconForItem?: (item: EntityCardItem) => CollectionIcon
-  controls?: ReactNode
 }) {
+  const searching = Boolean(query.trim())
+  const descriptionId = useId()
   return (
     <Stack gap="xl">
       <Stack as="header" gap="sm">
@@ -36,11 +54,38 @@ export function EntityCollection({
           {label}
         </p>
         <h1 className="text-3xl font-bold tracking-tight">{label}</h1>
-        <p className="text-muted-foreground">{items.length} entries in the campaign log.</p>
-        {controls}
+        <p className="text-muted-foreground">{total} entries in the campaign log.</p>
+        <SwitchLayout rowJustify="between" rowAlign="end" columnAlign="stretch" className="pt-3">
+          <Stack gap="xs" className="min-w-0 flex-1 sm:max-w-sm">
+            <SearchInput
+              value={query}
+              onChange={(event) => onQueryChange(event.target.value)}
+              placeholder={`Find in ${label.toLowerCase()}…`}
+              aria-label={`Find in ${label}`}
+            />
+            <p id={descriptionId} className="text-muted-foreground text-sm">
+              {searching
+                ? `${items.length} of ${total}, best match first.`
+                : order === 'appearance'
+                  ? 'In order of first mention in session events; those never mentioned come last.'
+                  : 'In alphabetical order.'}
+            </p>
+          </Stack>
+          <ListSort
+            value={order}
+            options={COLLECTION_ORDERS}
+            onChange={onOrderChange}
+            searching={searching}
+            describedBy={descriptionId}
+          />
+        </SwitchLayout>
       </Stack>
 
-      <EntityCardGrid items={items} iconForItem={iconForItem} />
+      {items.length ? (
+        <EntityCardGrid items={items} iconForItem={iconForItem} />
+      ) : (
+        <p className="text-muted-foreground">Nothing here matches “{query.trim()}”.</p>
+      )}
     </Stack>
   )
 }

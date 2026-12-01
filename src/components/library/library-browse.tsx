@@ -3,9 +3,10 @@ import { BookOpen, ImageOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { LibraryImage } from '#/components/library/library-image'
+import { ListSort } from '#/components/ui/list-sort'
 import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
-import { creatureSorts, isCreatureSort } from '#/lib/library-creature-facets'
+import { creatureSorts } from '#/lib/library-creature-facets'
 import {
   libraryBrowseTypes,
   libraryBrowseView,
@@ -130,13 +131,11 @@ export function LibraryBrowse({
               const value = form.get(name)
               return typeof value === 'string' ? value.trim() || undefined : undefined
             }
-            const sortBy = field('sort')
             onSearch(field('q'), {
               group: field('group'),
               creatureType: field('creatureType'),
               habitat: field('habitat'),
-              // Low to high is the default, so the address leaves it out.
-              sort: sortBy !== 'cr' && isCreatureSort(sortBy) ? sortBy : undefined,
+              sort,
             })
           }}
         >
@@ -191,25 +190,20 @@ export function LibraryBrowse({
                 value={habitat}
                 options={creatureFilters.habitats}
               />
-              <div className="grid gap-1.5">
-                <label htmlFor="library-sort" className="text-sm font-medium">
-                  Sort by
-                </label>
-                <select
-                  id="library-sort"
-                  name="sort"
-                  key={sort ?? ''}
-                  defaultValue={sort ?? 'cr'}
-                  onChange={(event) => event.target.form?.requestSubmit()}
-                  className={control + ' max-w-64'}
-                >
-                  {Object.entries(creatureSorts).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <ListSort
+                value={sort ?? 'cr'}
+                options={creatureSorts}
+                searching={Boolean(q)}
+                onChange={(next) =>
+                  // Low to high is the default, so the address leaves it out.
+                  onSearch(q, {
+                    group,
+                    creatureType,
+                    habitat,
+                    sort: next === 'cr' ? undefined : next,
+                  })
+                }
+              />
             </>
           )}
         </form>

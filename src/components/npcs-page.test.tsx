@@ -6,10 +6,11 @@ import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { NPC_SORT_STORAGE_KEY } from '#/lib/npc-collection-data'
+import { collectionOrderStorageKey } from '#/lib/collection-order'
 import { Route } from '#/routes/npcs/index'
 
 const NpcsPage = Route.options.component!
+const NPC_SORT_STORAGE_KEY = collectionOrderStorageKey('npc')
 
 vi.mock('#/components/entity-reference', () => ({
   EntityReference: ({ slug, children }: { slug: string; children: () => ReactNode }) => (
@@ -30,7 +31,7 @@ afterEach(() => {
 describe('NPC sorting preference', () => {
   it('defaults to first appearance and saves both choices across visits', () => {
     const view = render(<NpcsPage />)
-    const select = screen.getByRole('combobox', { name: 'Sort NPCs' })
+    const select = screen.getByRole('combobox', { name: 'Sort by' })
     expect((select as HTMLSelectElement).value).toBe('appearance')
     expect(firstNpcName()).toBe('Light 13th Marshal')
 
@@ -41,7 +42,7 @@ describe('NPC sorting preference', () => {
 
     const next = render(<NpcsPage />)
     expect(firstNpcName()).toBe('The 12th Marshal')
-    fireEvent.change(screen.getByRole('combobox', { name: 'Sort NPCs' }), {
+    fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), {
       target: { value: 'appearance' },
     })
     expect(localStorage.getItem(NPC_SORT_STORAGE_KEY)).toBe('appearance')
@@ -67,7 +68,7 @@ describe('NPC sorting preference', () => {
     render(<NpcsPage />)
     expect(firstNpcName()).toBe('Light 13th Marshal')
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'Sort NPCs' }), {
+    fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), {
       target: { value: 'name' },
     })
     expect(firstNpcName()).toBe('The 12th Marshal')
@@ -89,5 +90,16 @@ describe('NPC sorting preference', () => {
     expect(recoverable).not.toHaveBeenCalled()
     await act(async () => root!.unmount())
     container.remove()
+  })
+
+  it('narrows the list by a search, best match first, and says the order waits', () => {
+    render(<NpcsPage />)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Find in NPCs' }), {
+      target: { value: 'ligt marshal' },
+    })
+    expect(firstNpcName()).toBe('Light 13th Marshal')
+    const sort = screen.getByRole('combobox', { name: 'Sort by' }) as HTMLSelectElement
+    expect(sort.disabled).toBe(true)
+    expect(sort.selectedOptions[0]?.textContent).toBe('Best match')
   })
 })
