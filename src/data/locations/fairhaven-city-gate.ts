@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiOpenGate',
   type: 'landmark',
   parent: refs.locations.fairhaven,
-  at: [120, 400],
+  at: [2170, 920],
   notes: [['The guarded entrance to ', refs.locations.fairhaven, '.']],
 })

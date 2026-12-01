@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/mortimer-s-shop-illustration.webp',
   type: 'building',
   parent: refs.locations.fairhaven,
-  at: [840, 230],
+  at: [1950, 760],
   notes: [
     [
       'An exceptionally high-end potion brewery and shop operated by ',
