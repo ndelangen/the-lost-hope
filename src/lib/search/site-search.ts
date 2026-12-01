@@ -8,6 +8,7 @@ import {
   entityHref,
   entityTeaser,
   resolveRef,
+  reverseLinks,
   sessionDays,
 } from '#/lib/campaign'
 import type { Entity, EntityKind } from '#/lib/campaign'
@@ -36,6 +37,8 @@ export type SiteGroup = {
 
 export type SiteDoc = {
   id: string
+  /** How much it matters in the story: records many others point at rank higher. */
+  weight?: number
   group: SiteGroupKey
   name: string
   /** A short line under the name: a record's teaser, a spell's level and book. */
@@ -97,6 +100,11 @@ function buildSource(docs: readonly SiteDoc[]): Source {
   return { index, docs: new Map(docs.map((doc) => [doc.id, doc])) }
 }
 
+/** A record many others point at is central to the story: Light outranks what is named after her. */
+export function storyWeight(backlinks: number) {
+  return 1 + 0.2 * Math.log1p(backlinks)
+}
+
 /** A record's own square picture, leaving out the placeholder every character starts with. */
 export function ownPicture(data: object): string | undefined {
   const avatar = 'avatar' in data && typeof data.avatar === 'string' ? data.avatar : undefined
@@ -124,6 +132,7 @@ function playerCampaignDocs(): SiteDoc[] {
       picture: ownPicture(entity.data),
       when: whenOf(entity),
       href: entityHref(kind, entity.slug),
+      weight: storyWeight(reverseLinks(kind, entity.slug).length),
       body: recordText(entity.data, (ref) => resolveRef(ref)?.data.name, new Set(['name'])),
     })),
   )
@@ -188,13 +197,14 @@ function rankIn(source: Source, query: string, options: SiteSearchOptions) {
     fuzzy: options.fuzzy,
     filter: options.groups ? (id) => options.groups!.has(source.docs.get(id)!.group) : undefined,
     nameOf: (id) => source.docs.get(id)?.name,
+    weightOf: (id) => source.docs.get(id)?.weight ?? 1,
     anyWord: true,
   })
   const grouped = new Map<SiteGroupKey, SiteHit[]>()
   for (const result of results) {
     const doc = source.docs.get(result.id as string)
     if (!doc) continue
-    const { body: _, ...hit } = doc
+    const { body: _, weight: __, ...hit } = doc
     const hits = grouped.get(doc.group) ?? []
     hits.push({
       ...hit,
