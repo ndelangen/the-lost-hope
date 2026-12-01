@@ -10,6 +10,8 @@ import {
   type LocationTreeNode,
 } from '#/lib/campaign'
 
+import { rankList } from './search/engine'
+
 const MAP_WIDTH = 1050
 const MAP_HEIGHT = 700
 const MAP_PADDING = 48
@@ -133,18 +135,26 @@ export function filterLocationDirectory(
   query: string,
   activeTypes: Set<LocationType>,
 ): LocationDirectoryNode[] {
-  const normalizedQuery = query.trim().toLowerCase()
-
-  return nodes.flatMap((node) => {
-    const typeLabel = node.type ? LOCATION_TYPE_LABELS[node.type] : ''
-    const typeMatch = node.type ? activeTypes.has(node.type) : true
-    const textMatch =
-      !normalizedQuery ||
-      node.name.toLowerCase().includes(normalizedQuery) ||
-      node.teaser.toLowerCase().includes(normalizedQuery) ||
-      typeLabel.toLowerCase().includes(normalizedQuery)
-    const children = filterLocationDirectory(node.children, query, activeTypes)
-
-    return (typeMatch && textMatch) || children.length > 0 ? [{ ...node, children }] : []
-  })
+  const flat = (list: LocationDirectoryNode[]): LocationDirectoryNode[] =>
+    list.flatMap((node) => [node, ...flat(node.children)])
+  // Matched the way every search matches: ranked words, forgiving a typo when they find little.
+  const matched = query.trim()
+    ? new Set(
+        rankList(
+          flat(nodes),
+          query,
+          (node) => node.name,
+          (node) => `${node.teaser} ${node.type ? LOCATION_TYPE_LABELS[node.type] : ''}`,
+        ),
+      )
+    : undefined
+  const keep = (list: LocationDirectoryNode[]): LocationDirectoryNode[] =>
+    list.flatMap((node) => {
+      const typeMatch = node.type ? activeTypes.has(node.type) : true
+      const children = keep(node.children)
+      return (typeMatch && (!matched || matched.has(node))) || children.length > 0
+        ? [{ ...node, children }]
+        : []
+    })
+  return keep(nodes)
 }

@@ -152,6 +152,7 @@ function rankIn(source: Source, query: string, options: SiteSearchOptions) {
     fuzzy: options.fuzzy,
     filter: options.groups ? (id) => options.groups!.has(source.docs.get(id)!.group) : undefined,
     nameOf: (id) => source.docs.get(id)?.name,
+    anyWord: true,
   })
   const grouped = new Map<SiteGroupKey, SiteHit[]>()
   for (const result of results) {

@@ -12,6 +12,8 @@ import {
 } from '#/lib/player-screen-state'
 import { hasPublicAsset } from '#/lib/public-media'
 
+import { rankList } from './search/engine'
+
 export type PlayerScreenGroup =
   | 'Handouts'
   | 'Fleets'
@@ -242,12 +244,12 @@ export function filterPlayerScreenOptions(
   options: readonly PlayerScreenOption[],
   query: string,
 ): readonly PlayerScreenOption[] {
-  const words = query.toLowerCase().split(/\s+/u).filter(Boolean)
-  if (words.length === 0) return options
-  return options.filter((option) => {
-    const haystack = `${option.name} ${option.group}`.toLowerCase()
-    return words.every((word) => haystack.includes(word))
-  })
+  return rankList(
+    options,
+    query,
+    (option) => option.name,
+    (option) => option.group,
+  )
 }
 
 const PAGE_KINDS: ReadonlyArray<

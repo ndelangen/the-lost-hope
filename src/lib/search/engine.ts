@@ -31,6 +31,11 @@ export type RankOptions = {
   filter?: (id: string) => boolean
   /** The searchable name of an entry, so an exact or leading name match ranks first. */
   nameOf?: (id: string) => string | undefined
+  /**
+   * When no entry holds every word, list those holding some of them, marked `partial`. Only for
+   * a results page that says so; a list would show them as if they matched.
+   */
+  anyWord?: boolean
 }
 
 export type Ranked = {
@@ -42,11 +47,11 @@ export type Ranked = {
 /** Below this many hits for the words as typed, search also forgives typos. */
 const FEW = 5
 
-/** Entries matching every word, best first; failing that, entries matching any of them. */
+/** Entries matching every word, best first; failing that, if asked, those matching any of them. */
 export function rankSearch(index: MiniSearch, query: string, options: RankOptions): Ranked {
   const term = normalizeSearchText(query.trim())
   if (!term) return { results: [], partial: false }
-  const { boost, fuzzy = true, filter, nameOf } = options
+  const { boost, fuzzy = true, filter, nameOf, anyWord = false } = options
   const run = (combineWith: 'AND' | 'OR', forgive: boolean) =>
     index.search(term, {
       fields: Object.keys(boost),
@@ -68,6 +73,40 @@ export function rankSearch(index: MiniSearch, query: string, options: RankOption
   const exact = run('AND', false)
   if (!fuzzy || exact.length >= FEW) return { results: exact, partial: false }
   const results = run('AND', true)
-  if (results.length || !term.includes(' ')) return { results, partial: false }
+  if (results.length || !anyWord || !term.includes(' ')) return { results, partial: false }
   return { results: run('OR', fuzzy), partial: true }
+}
+
+type ListIndex = { index: MiniSearch<{ id: string; name: string; text: string }>; names: string[] }
+
+/** Indexes of the short lists pickers search, kept while the list itself is. */
+const listIndexes = new WeakMap<readonly unknown[], ListIndex>()
+
+/**
+ * A short list's items matching a query, best first, the way every other search ranks: for the
+ * pickers that find one thing by name, such as a shop's stock or an encounter's enemies. `textOf`
+ * adds words that should find an item without being its name.
+ */
+export function rankList<Item>(
+  items: readonly Item[],
+  query: string,
+  nameOf: (item: Item) => string,
+  textOf: (item: Item) => string = () => '',
+): Item[] {
+  if (!query.trim()) return [...items]
+  let list = listIndexes.get(items)
+  if (!list) {
+    const index = createSearchIndex<{ id: string; name: string; text: string }>(['name', 'text'])
+    const names = items.map(nameOf)
+    index.addAll(
+      items.map((item, at) => ({ id: String(at), name: names[at]!, text: textOf(item) })),
+    )
+    list = { index, names }
+    listIndexes.set(items, list)
+  }
+  const { names } = list
+  return rankSearch(list.index, query, {
+    boost: { name: 3, text: 1 },
+    nameOf: (id) => names[Number(id)],
+  }).results.map(({ id }) => items[Number(id)]!)
 }
