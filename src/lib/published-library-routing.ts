@@ -1,3 +1,5 @@
+import { isCreatureSort, type CreatureSort } from './library-creature-facets'
+
 export const libraryTypes = {
   items: 'Items',
   monsters: 'Creatures',
@@ -24,6 +26,7 @@ type LibrarySearch = {
   /** The creature list's type and habitat filters. */
   creatureType?: string
   habitat?: string
+  sort?: CreatureSort
   page?: number
   version?: string
 }
@@ -41,6 +44,7 @@ export function librarySearch(input: Record<string, unknown>): LibrarySearch {
         : undefined,
     habitat:
       typeof input.habitat === 'string' ? input.habitat.slice(0, 60) || undefined : undefined,
+    sort: isCreatureSort(input.sort) ? input.sort : undefined,
     page: Number.isSafeInteger(page) && page > 1 ? page : undefined,
     version: typeof input.version === 'string' ? input.version.slice(0, 80) : undefined,
   }

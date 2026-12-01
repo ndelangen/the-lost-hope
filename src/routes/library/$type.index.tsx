@@ -21,12 +21,13 @@ export const Route = createFileRoute('/library/$type/')({
     if (!isLibraryType(type) || !libraryBrowseTypes(Boolean(search.dm)).has(type)) throw notFound()
     return { libraryType: type }
   },
-  loaderDeps: ({ search: { dm, q, group, creatureType, habitat, page } }) => ({
+  loaderDeps: ({ search: { dm, q, group, creatureType, habitat, sort, page } }) => ({
     dm,
     q,
     group,
     creatureType,
     habitat,
+    sort,
     page,
   }),
   // The page's results are built here, so the browser hydrates without the type's whole index.
@@ -52,14 +53,14 @@ export const Route = createFileRoute('/library/$type/')({
 function LibraryTypePage() {
   const { libraryType } = Route.useRouteContext()
   const { view } = Route.useLoaderData()
-  const { dm, q, group, creatureType, habitat, page } = Route.useSearch()
+  const { dm, q, group, creatureType, habitat, sort, page } = Route.useSearch()
   const navigate = Route.useNavigate()
   return (
     <LibraryBrowse
       type={libraryType}
       dm={dm}
       q={q}
-      filters={{ group, creatureType, habitat }}
+      filters={{ group, creatureType, habitat, sort }}
       page={page}
       view={view}
       onSearch={(query, filters) => void navigate({ search: { dm, q: query, ...filters } })}
@@ -72,6 +73,7 @@ function LibraryTypePage() {
             group,
             creatureType,
             habitat,
+            sort,
             page: nextPage === 1 ? undefined : nextPage,
           },
           replace: true,

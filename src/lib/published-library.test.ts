@@ -152,3 +152,13 @@ test('groups creatures by challenge rating and narrows them by type and habitat'
   expect(all[0]?.group).toBe('CR 0')
   expect(all.at(-1)?.group).toBe('No challenge rating')
 })
+
+test('sorts creatures by challenge rating either way, or by name under initials', () => {
+  const descending = browseLibrary(true, undefined, 'monsters', { sort: 'cr-desc' })
+  expect(descending[0]?.group).toBe('CR 30')
+  expect(descending.at(-1)?.group).toBe('No challenge rating')
+  const named = browseLibrary(true, undefined, 'monsters', { sort: 'name' })
+  const names = named.map(({ name }) => name)
+  expect(names).toEqual(names.toSorted((left, right) => left.localeCompare(right)))
+  expect(named.find(({ slug }) => slug === 'wolf')?.group).toBe('W')
+})

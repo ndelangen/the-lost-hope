@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { LibraryImage } from '#/components/library/library-image'
 import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
+import { creatureSorts, isCreatureSort } from '#/lib/library-creature-facets'
 import {
   libraryBrowseTypes,
   libraryBrowseView,
@@ -43,14 +44,14 @@ export function LibraryBrowse({
   /** Show results through page `page`, as the reader nears the end of the list. */
   onPage: (page: number) => void
 }) {
-  const { group, creatureType, habitat } = filters ?? {}
+  const { group, creatureType, habitat, sort } = filters ?? {}
   // The page hydrates from the results its loader built, so it needs no library index first. A
   // search then widens to matches inside printed text once the index and search words load.
   const [widened, setWidened] = useState<{ for: LibraryBrowseView; view: LibraryBrowseView }>()
   useEffect(() => {
     if (!q) return
     let current = true
-    const query = { dm: Boolean(dm), q, type, page, group, creatureType, habitat }
+    const query = { dm: Boolean(dm), q, type, page, group, creatureType, habitat, sort }
     void Promise.all([
       loadLibraryIndex(type ? [type] : undefined),
       loadLibrarySearch(Boolean(dm)),
@@ -60,7 +61,7 @@ export function LibraryBrowse({
     return () => {
       current = false
     }
-  }, [loadedView, dm, q, type, page, group, creatureType, habitat])
+  }, [loadedView, dm, q, type, page, group, creatureType, habitat, sort])
   const view = q && widened?.for === loadedView ? widened.view : loadedView
   const { sections, total, pageCount, currentPage, pending, groups, creatureFilters } = view
   const shown = sections.reduce((count, section) => count + section.entries.length, 0)
@@ -129,10 +130,13 @@ export function LibraryBrowse({
               const value = form.get(name)
               return typeof value === 'string' ? value.trim() || undefined : undefined
             }
+            const sortBy = field('sort')
             onSearch(field('q'), {
               group: field('group'),
               creatureType: field('creatureType'),
               habitat: field('habitat'),
+              // Low to high is the default, so the address leaves it out.
+              sort: sortBy !== 'cr' && isCreatureSort(sortBy) ? sortBy : undefined,
             })
           }}
         >
@@ -152,7 +156,11 @@ export function LibraryBrowse({
             Search
           </button>
           {q && (
-            <button type="button" className={control} onClick={() => onSearch(undefined, { group, creatureType, habitat })}>
+            <button
+              type="button"
+              className={control}
+              onClick={() => onSearch(undefined, { group, creatureType, habitat, sort })}
+            >
               Clear search
             </button>
           )}
@@ -183,6 +191,25 @@ export function LibraryBrowse({
                 value={habitat}
                 options={creatureFilters.habitats}
               />
+              <div className="grid gap-1.5">
+                <label htmlFor="library-sort" className="text-sm font-medium">
+                  Sort by
+                </label>
+                <select
+                  id="library-sort"
+                  name="sort"
+                  key={sort ?? ''}
+                  defaultValue={sort ?? 'cr'}
+                  onChange={(event) => event.target.form?.requestSubmit()}
+                  className={control + ' max-w-64'}
+                >
+                  {Object.entries(creatureSorts).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </>
           )}
         </form>
@@ -213,6 +240,7 @@ export function LibraryBrowse({
                     group,
                     creatureType,
                     habitat,
+                    sort,
                     page: currentPage > 1 ? currentPage : undefined,
                     from: type ? undefined : 'all',
                   }}

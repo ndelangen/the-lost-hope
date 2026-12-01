@@ -3,6 +3,7 @@ import {
   creatureCr,
   creatureHabitats,
   creatureType,
+  type CreatureSort,
 } from './library-creature-facets'
 import type { monsterPrinting as MonsterPrinting } from './library-monsters'
 import {
@@ -86,7 +87,19 @@ function creatureFilterOptions(dm: boolean) {
 }
 
 /** What narrows a list beyond search: its group, and for creatures their type and habitat. */
-export type LibraryFilters = { group?: string; creatureType?: string; habitat?: string }
+export type LibraryFilters = {
+  group?: string
+  creatureType?: string
+  habitat?: string
+  /** How creatures are sorted: by challenge rating (the default) or by name. */
+  sort?: CreatureSort
+}
+
+/** The letter a name files under in an A-to-Z list, or "#" for a name that starts otherwise. */
+function initial(name: string) {
+  const letter = normalize(name).charAt(0)
+  return /\p{L}/u.test(letter) ? letter.toUpperCase() : '#'
+}
 
 function normalize(text: string) {
   return text.normalize('NFKD').replaceAll(/\p{M}/gu, '').toLowerCase()
@@ -100,7 +113,7 @@ export function browseLibrary(
   dm: boolean,
   query?: string,
   type?: LibraryType,
-  { group, creatureType: wantedType, habitat }: LibraryFilters = {},
+  { group, creatureType: wantedType, habitat, sort }: LibraryFilters = {},
   printedText = true,
 ) {
   const term = normalize(query?.trim() ?? '')
@@ -148,7 +161,11 @@ export function browseLibrary(
         name,
         slug,
         summary,
-        group: listedIn[0] ?? printedGroup,
+        // Creatures listed by name file under their initial instead of their challenge rating.
+        group:
+          record.type === 'monsters' && sort === 'name'
+            ? initial(name)
+            : (listedIn[0] ?? printedGroup),
         type: record.type,
         price,
         // Bulk painting put some pictures on a later printing (often the older book's).
@@ -173,7 +190,9 @@ export function browseLibrary(
     : entries.toSorted(
         (left, right) =>
           (type === 'monsters'
-            ? compareCreatureFacets(left.group, right.group)
+            ? sort === 'name'
+              ? 0
+              : compareCreatureFacets(left.group, right.group, sort === 'cr-desc')
             : type
               ? left.group.localeCompare(right.group)
               : 0) || left.name.localeCompare(right.name),
