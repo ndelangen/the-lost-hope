@@ -7,5 +7,6 @@ export default createLocation({
   type: 'region',
   parent: refs.locations.the_sundered_march,
   at: [1628, 553],
+  map: { url: '/assets/maps/reve.jpg', width: 3072, height: 2048 },
   notes: [['A region of ', refs.locations.ethium, '. Its name is not a hidden clue.']],
 })

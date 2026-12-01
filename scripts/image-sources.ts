@@ -785,6 +785,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/the-sundered-march.png',
   },
   {
+    id: 'location-map-reve',
+    role: 'map',
+    logicalSource: '/assets/maps/reve.jpg',
+    repositoryPath: 'assets/images/maps/reve.png',
+  },
+  {
     id: 'location-map-selane',
     role: 'map',
     logicalSource: '/assets/maps/selane.jpg',

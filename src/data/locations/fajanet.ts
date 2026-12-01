@@ -8,7 +8,7 @@ export default createLocation({
   type: 'settlement',
   size: 'city',
   parent: refs.locations.reve,
-  at: [210, 105],
+  at: [1190, 560],
   notes: [
     [
       'A small, secret settlement beside the mountains at the edge of the known world, governed by its guildmaster ',

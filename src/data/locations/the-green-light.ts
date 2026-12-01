@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiGlowingArtifact',
   type: 'wilderness',
   parent: refs.locations.reve,
-  at: [420, 105],
+  at: [1220, 1010],
   notes: [
     [
       'A meeting point near the mountain named in the warning sent to ',

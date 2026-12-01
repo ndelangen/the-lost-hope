@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiByzantinTemple',
   type: 'landmark',
   parent: refs.locations.reve,
-  at: [546, 210],
+  at: [1600, 1300],
   notes: [
     [
       'The holy site represents the domain of ',

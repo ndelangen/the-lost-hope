@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiMountaintop',
   type: 'landmark',
   parent: refs.locations.reve,
-  at: [840, 140],
+  at: [2060, 1170],
   notes: [
     [
       'The mountain summit, home of ',

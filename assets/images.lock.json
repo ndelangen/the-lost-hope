@@ -13541,6 +13541,7 @@
   "assets/images/maps/nimbus-sky-bridge-landing.png": {"sha256":"eb1bd59b93f59a8658ead131119bacf9411cd10c79bd8e42c4731997286c891f","bytes":3202390},
   "assets/images/maps/nimbus.png": {"sha256":"f077da94b3f86ee06b0ba8d58c22085149b77e4acdb789f2d6791548505fff86","bytes":3648604},
   "assets/images/maps/onana-tempest-s-estate.png": {"sha256":"b3ba8cfb8b2e1371a9a1e65ec6199d60e5ec2d6bd0c7901be5bcd8ba1f1d0fd7","bytes":3851763},
+  "assets/images/maps/reve.png": {"sha256":"1aa726c57c3377e6d1a7f0f96eb215e278b35ce08b04b9766d39e396618276d9","bytes":8276514},
   "assets/images/maps/ride-the-lightning-gun-deck.png": {"sha256":"585a0874d079b1b7f754503d5c65054abf133ddb5a9f454c83a1c9ca7174159d","bytes":5256985},
   "assets/images/maps/ride-the-lightning-main-deck.png": {"sha256":"9005d5f4e9aabcdd95cc0fddb034d55f1bbc982501ea1e87307dffc6f7784baf","bytes":2147358},
   "assets/images/maps/rustmoor.png": {"sha256":"d14d27abebde2aaca0b09c47227c9db8f9504ea87d58b5db7e7fbe2e0b379f6e","bytes":4146367},
