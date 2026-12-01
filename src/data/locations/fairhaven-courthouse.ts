@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'lucide/Gavel',
   type: 'building',
   parent: refs.locations.fairhaven,
-  at: [600, 210],
+  at: [1640, 700],
   notes: [
     [
       'A courthouse in ',

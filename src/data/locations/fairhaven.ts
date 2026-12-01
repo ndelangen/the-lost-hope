@@ -40,5 +40,5 @@ export default createLocation({
       ' hates the attack.',
     ],
   ],
-  map: { url: '/assets/locations/fairhaven.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/fairhaven.jpg', width: 3072, height: 2048 },
 })

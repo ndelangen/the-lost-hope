@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'lucide/FlaskConical',
   type: 'building',
   parent: refs.locations.fairhaven,
-  at: [1030, 620],
+  at: [1560, 870],
   notes: [['The alchemy shop owned by ', refs.npcs.penelope, '.']],
 })

@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiMedievalBarracks',
   type: 'building',
   parent: refs.locations.fairhaven,
-  at: [380, 230],
+  at: [1330, 540],
   notes: [
     ['A hall of the ', refs.organizations.adventurers_guild, ' in ', refs.locations.fairhaven, '.'],
   ],

@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'fa/FaDice',
   type: 'building',
   parent: refs.locations.fairhaven,
-  at: [300, 570],
+  at: [1360, 830],
   notes: [['A gambling and drugs den in ', refs.locations.fairhaven, '.']],
 })

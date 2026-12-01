@@ -8,7 +8,7 @@ export default createLocation({
   aliases: ['Gadgets and Giggles'],
   type: 'building',
   parent: refs.locations.fairhaven,
-  at: [810, 530],
+  at: [1700, 1300],
   notes: [
     [
       'A shop selling all kinds of mechanisms, including flying brooms. Its name occasionally switches the order of its two title words.',

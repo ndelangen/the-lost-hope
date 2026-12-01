@@ -911,6 +911,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/fajanet.png',
   },
   {
+    id: 'location-map-fairhaven',
+    role: 'map',
+    logicalSource: '/assets/maps/fairhaven.jpg',
+    repositoryPath: 'assets/images/maps/fairhaven.png',
+  },
+  {
     id: 'location-map-tombe',
     role: 'map',
     logicalSource: '/assets/maps/tombe.jpg',
@@ -1404,6 +1410,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     role: 'illustration',
     logicalSource: '/assets/locations/fairhaven-illustration.webp',
     repositoryPath: 'assets/images/content/locations/fairhaven-illustration.webp',
+  },
+  {
+    id: 'scenes-fairhaven-crater-from-above',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/fairhaven-crater-from-above.webp',
+    repositoryPath: 'assets/images/content/scenes/fairhaven-crater-from-above.webp',
   },
   {
     id: 'serpent-eclipse-flooded-cavern',
