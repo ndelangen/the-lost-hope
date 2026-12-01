@@ -9,7 +9,7 @@ import {
   type EntityKind,
 } from '#/lib/campaign'
 
-type EntityCollectionKind = Exclude<EntityKind, 'quest'>
+export type EntityCollectionKind = Exclude<EntityKind, 'quest'>
 
 export type EntityCardItem = {
   kind: EntityKind

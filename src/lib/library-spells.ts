@@ -15,8 +15,15 @@ export function spellOf(ref: EntityRef<'spell'>): Spell {
 
 export { spellLevelLabel } from './spell-level-label'
 
+/** How the spell list is ordered when nobody is searching it. */
+export const SPELL_SORTS = { level: 'Level, then name', name: 'Name, A to Z' } as const
+
+export type SpellSort = keyof typeof SPELL_SORTS
+
 export type SpellFilters = {
   q?: string
+  /** Leave it out for level order. */
+  sort?: 'name'
   level?: number
   school?: string
   spellClass?: string
@@ -46,8 +53,8 @@ function spellSearch() {
   return spellIndex
 }
 
-/** Spells matching a search, best match first, or by level then name without one. */
-export function browseSpells({ q, level, school, spellClass, book }: SpellFilters) {
+/** Spells matching a search, best match first, or in the chosen order without one. */
+export function browseSpells({ q, sort, level, school, spellClass, book }: SpellFilters) {
   const scores = q?.trim()
     ? new Map(
         rankSearch(spellSearch(), q, {
@@ -69,7 +76,7 @@ export function browseSpells({ q, level, school, spellClass, book }: SpellFilter
     .toSorted(
       (left, right) =>
         (scores ? scores.get(right.key)! - scores.get(left.key)! : 0) ||
-        left.spell.level - right.spell.level ||
+        (sort === 'name' ? 0 : left.spell.level - right.spell.level) ||
         left.spell.name.localeCompare(right.spell.name),
     )
 }

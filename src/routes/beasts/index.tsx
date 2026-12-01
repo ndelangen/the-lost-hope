@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { EntityCollection } from '#/components/entity-page'
+import { useCollectionList } from '#/components/use-collection-list'
 import { COLLECTION_LABELS } from '#/lib/campaign'
-import { entityCollectionItems } from '#/lib/entity-page-data'
 import { publicPageHeadForPath } from '#/lib/public-page-metadata'
 
 export const Route = createFileRoute('/beasts/')({
@@ -11,6 +11,6 @@ export const Route = createFileRoute('/beasts/')({
 })
 
 function BeastsPage() {
-  const items = entityCollectionItems('beast')
-  return <EntityCollection label={COLLECTION_LABELS.beast} items={items} />
+  const list = useCollectionList('beast')
+  return <EntityCollection label={COLLECTION_LABELS.beast} {...list} />
 }

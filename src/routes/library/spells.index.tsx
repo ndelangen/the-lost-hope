@@ -5,6 +5,7 @@ import { SpellBrowse } from '#/components/library/spell-browse'
 type SpellSearch = {
   dm?: true
   q?: string
+  sort?: 'name'
   level?: number
   school?: string
   spellClass?: string
@@ -21,6 +22,7 @@ function spellSearch(input: Record<string, unknown>): SpellSearch {
   return {
     dm: input.dm === '' || input.dm === true ? true : undefined,
     q: text(input.q),
+    sort: input.sort === 'name' ? 'name' : undefined,
     level:
       Number.isInteger(level) &&
       level >= 0 &&
