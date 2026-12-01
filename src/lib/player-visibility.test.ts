@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { refs } from '#/data/generated/refs'
 import type { EntityKind } from '#/definitions/kind'
-import { getEntity, resolveRef, searchEntities } from '#/lib/campaign'
+import { getEntity, resolveRef } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 
 import { DM_FIELDS, playerVisibleKeys, stripDmFields } from './player-visibility'
@@ -113,11 +113,6 @@ describe('player campaign', () => {
     expect(getEntity('npc', 'knukkles')).toBeUndefined()
     expect(getEntity('location', 'night-mothers-church')).toBeUndefined()
     expect(getEntity('location', 'temple-of-the-watchers')).toBeUndefined()
-    expect(searchEntities('knukkles')).toEqual([])
-  })
-
-  it('does not find DM-only text through search', () => {
-    expect(searchEntities('actively hunting him')).toEqual([])
   })
 })
 

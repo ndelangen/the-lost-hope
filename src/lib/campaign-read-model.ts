@@ -45,7 +45,6 @@ type CampaignReadModel = {
   entities: EntityIndexes
   groups: CampaignEntityGroups
   reverseLinksByEntity: ReadonlyMap<Entity, readonly ReverseLink[]>
-  searchTextByEntity: ReadonlyMap<Entity, string>
   chronology: CampaignChronology
 }
 
@@ -113,29 +112,21 @@ function resolveIndexedRef(indexes: EntityIndexes, ref: EntityRef): Entity | und
 
 function createReferenceIndexes(indexes: EntityIndexes, collectionOrder: readonly EntityKind[]) {
   const mutableReverseLinks = new Map<Entity, ReverseLink[]>()
-  const searchTextByEntity = new Map<Entity, string>()
 
   for (const kind of collectionOrder) {
     for (const entity of indexes[kind].all) {
       const references = Object.freeze(collectReferences(entity.data))
 
-      const referencedNames: string[] = []
       const linkedTargets = new Set<Entity>()
       for (const ref of references) {
         const target = resolveIndexedRef(indexes, ref)
         if (!target) continue
-        referencedNames.push(target.data.name)
         if (target === entity || linkedTargets.has(target)) continue
         linkedTargets.add(target)
         const links = mutableReverseLinks.get(target) ?? []
         links.push({ entity })
         mutableReverseLinks.set(target, links)
       }
-
-      searchTextByEntity.set(
-        entity,
-        [JSON.stringify(entity.data), ...referencedNames].join(' ').toLowerCase(),
-      )
     }
   }
 
@@ -143,7 +134,7 @@ function createReferenceIndexes(indexes: EntityIndexes, collectionOrder: readonl
     [...mutableReverseLinks].map(([entity, links]) => [entity, Object.freeze(links)] as const),
   )
 
-  return { reverseLinksByEntity, searchTextByEntity }
+  return { reverseLinksByEntity }
 }
 
 function createEntityGroups(indexes: EntityIndexes): CampaignEntityGroups {

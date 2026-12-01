@@ -16,3 +16,18 @@ declare module 'virtual:library-index' {
   /** `[type/slug, player words, DM words]` for every entry but the rules. */
   export const loadSearch: () => Promise<{ default: readonly [string, string, string][] }>
 }
+
+declare module 'virtual:library-names' {
+  /**
+   * `[type, slug, name, summary, DM only]` for every library entry and spell: what the site-wide
+   * search lists before any printed text loads.
+   */
+  const names: readonly [string, string, string, string, 0 | 1][]
+  export default names
+}
+
+declare module 'virtual:library-spell-words' {
+  /** `[spell key, words]`: what site-wide search matches in each spell's text. */
+  const words: readonly [string, string][]
+  export default words
+}

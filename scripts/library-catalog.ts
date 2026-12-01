@@ -15,6 +15,10 @@ const INDEX = 'virtual:library-index'
 const TYPE_INDEX = 'virtual:library-type/'
 const DETAIL = 'virtual:library-detail/'
 const SEARCH = 'virtual:library-search'
+const NAMES = 'virtual:library-names'
+const SPELL_WORDS = 'virtual:library-spell-words'
+
+const SPELL_DIR = path.join(ROOT, 'src/data/library/spells')
 
 type Section = { title: string; lines: string[] }
 type Printing = { id: string; gm?: Section[]; player?: Section[]; [field: string]: unknown }
@@ -101,6 +105,49 @@ function monsterFacets() {
   return found
 }
 
+/** A library entry as the site-wide search lists it: `[type, slug, name, summary, DM only]`. */
+type NameRow = [string, string, string, string, 0 | 1]
+type Listed = { name: string; summary?: string; gmOnly?: boolean }
+
+/** Each publication's short name by key: "SRD 5.2.1" rather than "System Reference Document 5.2.1". */
+function publicationNames() {
+  const source = readFileSync(path.join(ROOT, 'src/data/library/publications.ts'), 'utf8')
+  return new Map(
+    [...source.matchAll(/^ {2}([a-z0-9_]+): \{\n {4}name: '((?:[^'\\]|\\.)*)'/gmu)].map(
+      ([, key = '', name = '']) => [
+        key,
+        name.replaceAll(/\\(.)/gu, '$1').replace('System Reference Document', 'SRD'),
+      ],
+    ),
+  )
+}
+
+/** Each spell's key, name and "level, school, book" line, read from the spell books' source. */
+function spellNames(): NameRow[] {
+  const books = publicationNames()
+  const rows: NameRow[] = []
+  for (const file of readdirSync(SPELL_DIR).filter(
+    (name) => name.endsWith('.ts') && name !== '_index.ts',
+  )) {
+    const source = readFileSync(path.join(SPELL_DIR, file), 'utf8')
+    const publication = /^ {4}publication: refs\.publications\.([a-z0-9_]+),$/mu.exec(source)?.[1]
+    const book = (publication && books.get(publication)) ?? ''
+    for (const [, key = '', single, double, level, school] of source.matchAll(
+      /^ {2}([a-z0-9_]+): \{\n {4}name: (?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"),\n {4}level: (\d+),\n {4}school: '([a-z]+)'/gmu,
+    ))
+      rows.push([
+        'spells',
+        key,
+        (single ?? double ?? '').replaceAll(/\\(.)/gu, '$1'),
+        [`${level === '0' ? 'Cantrip' : `Level ${level}`} ${school}`, book]
+          .filter(Boolean)
+          .join(' · '),
+        0,
+      ])
+  }
+  return rows
+}
+
 const sectionText = (sections: Section[] = []) =>
   sections.flatMap(({ title, lines }) => [title, ...lines])
 
@@ -169,7 +216,12 @@ export function libraryCatalogPlugin(): Plugin {
   return {
     name: 'library-catalog',
     resolveId(id) {
-      return id === INDEX || id === SEARCH || id.startsWith(DETAIL) || id.startsWith(TYPE_INDEX)
+      return id === INDEX ||
+        id === SEARCH ||
+        id === NAMES ||
+        id === SPELL_WORDS ||
+        id.startsWith(DETAIL) ||
+        id.startsWith(TYPE_INDEX)
         ? '\0' + id
         : undefined
     },
@@ -209,6 +261,20 @@ export function libraryCatalogPlugin(): Plugin {
         const records = catalog().index.filter((record) => record.type === type)
         return `export default ${JSON.stringify(records)}\n`
       }
+      if (id === '\0' + SPELL_WORDS) {
+        for (const file of readdirSync(SPELL_DIR)) this.addWatchFile(path.join(SPELL_DIR, file))
+        const rows = [...typedWords('spells')].map(([key, strings]) => [key, words(strings)])
+        return `export default ${JSON.stringify(rows)}\n`
+      }
+      if (id === '\0' + NAMES) {
+        for (const file of CATALOG_FILES) this.addWatchFile(file)
+        for (const file of readdirSync(SPELL_DIR)) this.addWatchFile(path.join(SPELL_DIR, file))
+        const rows = catalog().index.map((record): NameRow => {
+          const { name, summary, gmOnly } = record as unknown as Listed
+          return [record.type, record.slug, name, summary ?? '', gmOnly ? 1 : 0]
+        })
+        return `export default ${JSON.stringify([...rows, ...spellNames()])}\n`
+      }
       if (id === '\0' + SEARCH) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)
         return `export default ${JSON.stringify(catalog().search)}\n`
@@ -222,6 +288,7 @@ export function libraryCatalogPlugin(): Plugin {
     },
     watchChange(id) {
       if (CATALOG_FILES.includes(id) || id.startsWith(MONSTER_DIR + path.sep)) cache = undefined
+      // Spell names and words are read fresh on each load, so a spell change needs no reset.
     },
   }
 }

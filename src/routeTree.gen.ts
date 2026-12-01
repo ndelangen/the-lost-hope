@@ -16,6 +16,7 @@ import { Route as DmRouteRouteImport } from './routes/dm/route'
 import { Route as IntroRouteImport } from './routes/intro'
 import { Route as NovelRouteImport } from './routes/novel'
 import { Route as QuestionsRouteImport } from './routes/questions'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as BeastsIndexRouteImport } from './routes/beasts/index'
 import { Route as DmIndexRouteImport } from './routes/dm/index'
 import { Route as DmNowRouteImport } from './routes/dm/now'
@@ -28,7 +29,6 @@ import { Route as LettersJimRouteImport } from './routes/letters/jim'
 import { Route as LettersStillAliveRouteImport } from './routes/letters/still-alive'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibraryLicensesRouteImport } from './routes/library/licenses'
-import { Route as LibrarySearchRouteImport } from './routes/library/search'
 import { Route as LocationsIndexRouteImport } from './routes/locations/index'
 import { Route as LocationsListRouteImport } from './routes/locations/list'
 import { Route as LocationsMapRouteImport } from './routes/locations/map'
@@ -102,6 +102,11 @@ const QuestionsRoute = QuestionsRouteImport.update({
   path: '/questions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeastsIndexRoute = BeastsIndexRouteImport.update({
   id: '/beasts/',
   path: '/beasts/',
@@ -160,11 +165,6 @@ const LibraryIndexRoute = LibraryIndexRouteImport.update({
 const LibraryLicensesRoute = LibraryLicensesRouteImport.update({
   id: '/library/licenses',
   path: '/library/licenses',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LibrarySearchRoute = LibrarySearchRouteImport.update({
-  id: '/library/search',
-  path: '/library/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
@@ -361,12 +361,12 @@ export interface FileRoutesByFullPath {
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
   '/questions': typeof QuestionsRoute
+  '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
-  '/library/search': typeof LibrarySearchRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
@@ -419,12 +419,12 @@ export interface FileRoutesByTo {
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
   '/questions': typeof QuestionsRoute
+  '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
-  '/library/search': typeof LibrarySearchRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts': typeof BeastsIndexRoute
@@ -479,12 +479,12 @@ export interface FileRoutesById {
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
   '/questions': typeof QuestionsRoute
+  '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
   '/library/licenses': typeof LibraryLicensesRoute
-  '/library/search': typeof LibrarySearchRoute
   '/locations/list': typeof LocationsListRoute
   '/locations/map': typeof LocationsMapRoute
   '/beasts/': typeof BeastsIndexRoute
@@ -540,12 +540,12 @@ export interface FileRouteTypes {
     | '/intro'
     | '/novel'
     | '/questions'
+    | '/search'
     | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
     | '/letters/still-alive'
     | '/library/licenses'
-    | '/library/search'
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
@@ -598,12 +598,12 @@ export interface FileRouteTypes {
     | '/intro'
     | '/novel'
     | '/questions'
+    | '/search'
     | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
     | '/letters/still-alive'
     | '/library/licenses'
-    | '/library/search'
     | '/locations/list'
     | '/locations/map'
     | '/beasts'
@@ -657,12 +657,12 @@ export interface FileRouteTypes {
     | '/intro'
     | '/novel'
     | '/questions'
+    | '/search'
     | '/dm/now'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
     | '/letters/still-alive'
     | '/library/licenses'
-    | '/library/search'
     | '/locations/list'
     | '/locations/map'
     | '/beasts/'
@@ -717,11 +717,11 @@ export interface RootRouteChildren {
   IntroRoute: typeof IntroRoute
   NovelRoute: typeof NovelRoute
   QuestionsRoute: typeof QuestionsRoute
+  SearchRoute: typeof SearchRoute
   LettersBookOfGruumshRoute: typeof LettersBookOfGruumshRoute
   LettersJimRoute: typeof LettersJimRoute
   LettersStillAliveRoute: typeof LettersStillAliveRoute
   LibraryLicensesRoute: typeof LibraryLicensesRoute
-  LibrarySearchRoute: typeof LibrarySearchRoute
   LocationsListRoute: typeof LocationsListRoute
   LocationsMapRoute: typeof LocationsMapRoute
   BeastsIndexRoute: typeof BeastsIndexRoute
@@ -807,6 +807,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuestionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beasts/': {
       id: '/beasts/'
       path: '/beasts'
@@ -889,13 +896,6 @@ declare module '@tanstack/react-router' {
       path: '/library/licenses'
       fullPath: '/library/licenses'
       preLoaderRoute: typeof LibraryLicensesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/library/search': {
-      id: '/library/search'
-      path: '/library/search'
-      fullPath: '/library/search'
-      preLoaderRoute: typeof LibrarySearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -1203,11 +1203,11 @@ const rootRouteChildren: RootRouteChildren = {
   IntroRoute: IntroRoute,
   NovelRoute: NovelRoute,
   QuestionsRoute: QuestionsRoute,
+  SearchRoute: SearchRoute,
   LettersBookOfGruumshRoute: LettersBookOfGruumshRoute,
   LettersJimRoute: LettersJimRoute,
   LettersStillAliveRoute: LettersStillAliveRoute,
   LibraryLicensesRoute: LibraryLicensesRoute,
-  LibrarySearchRoute: LibrarySearchRoute,
   LocationsListRoute: LocationsListRoute,
   LocationsMapRoute: LocationsMapRoute,
   BeastsIndexRoute: BeastsIndexRoute,
