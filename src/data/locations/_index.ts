@@ -86,6 +86,18 @@ import rare_animal_dealer_s_premises from './rare-animal-dealer-s-premises.ts'
 import reve from './reve.ts'
 import ride_the_lightning_gun_deck from './ride-the-lightning-gun-deck.ts'
 import ride_the_lightning_main_deck from './ride-the-lightning-main-deck.ts'
+import rustmoor_guildhall_booth from './rustmoor-guildhall-booth.ts'
+import rustmoor_guildhall_bunk_room from './rustmoor-guildhall-bunk-room.ts'
+import rustmoor_guildhall_common_room from './rustmoor-guildhall-common-room.ts'
+import rustmoor_guildhall_gallery from './rustmoor-guildhall-gallery.ts'
+import rustmoor_guildhall_job_board from './rustmoor-guildhall-job-board.ts'
+import rustmoor_guildhall_kitchen from './rustmoor-guildhall-kitchen.ts'
+import rustmoor_guildhall_main_hall from './rustmoor-guildhall-main-hall.ts'
+import rustmoor_guildhall_office from './rustmoor-guildhall-office.ts'
+import rustmoor_guildhall_records_room from './rustmoor-guildhall-records-room.ts'
+import rustmoor_guildhall_storeroom from './rustmoor-guildhall-storeroom.ts'
+import rustmoor_guildhall_strongroom from './rustmoor-guildhall-strongroom.ts'
+import rustmoor_guildhall_workshop from './rustmoor-guildhall-workshop.ts'
 import rustmoor_guildhall from './rustmoor-guildhall.ts'
 import rustmoor from './rustmoor.ts'
 import saltmere from './saltmere.ts'
@@ -258,6 +270,18 @@ export default {
   foundry_nine,
   rustmoor,
   rustmoor_guildhall,
+  rustmoor_guildhall_booth,
+  rustmoor_guildhall_bunk_room,
+  rustmoor_guildhall_common_room,
+  rustmoor_guildhall_gallery,
+  rustmoor_guildhall_job_board,
+  rustmoor_guildhall_kitchen,
+  rustmoor_guildhall_main_hall,
+  rustmoor_guildhall_office,
+  rustmoor_guildhall_records_room,
+  rustmoor_guildhall_storeroom,
+  rustmoor_guildhall_strongroom,
+  rustmoor_guildhall_workshop,
   the_old_battlefield,
   the_old_crystal_mine,
   thornwall_maze,

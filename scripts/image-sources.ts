@@ -911,6 +911,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/verdant-haven.png',
   },
   {
+    id: 'location-map-rustmoor-guildhall',
+    role: 'map',
+    logicalSource: '/assets/maps/rustmoor-guildhall.jpg',
+    repositoryPath: 'assets/images/maps/rustmoor-guildhall.png',
+  },
+  {
     id: 'location-map-rustmoor',
     role: 'map',
     logicalSource: '/assets/maps/rustmoor.jpg',

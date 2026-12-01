@@ -13544,6 +13544,7 @@
   "assets/images/maps/reve.png": {"sha256":"1aa726c57c3377e6d1a7f0f96eb215e278b35ce08b04b9766d39e396618276d9","bytes":8276514},
   "assets/images/maps/ride-the-lightning-gun-deck.png": {"sha256":"585a0874d079b1b7f754503d5c65054abf133ddb5a9f454c83a1c9ca7174159d","bytes":5256985},
   "assets/images/maps/ride-the-lightning-main-deck.png": {"sha256":"9005d5f4e9aabcdd95cc0fddb034d55f1bbc982501ea1e87307dffc6f7784baf","bytes":2147358},
+  "assets/images/maps/rustmoor-guildhall.png": {"sha256":"0cb4b00bf99cef9f199127a65793a6fe2ac0084384c83a34d08e60b124baee5d","bytes":2668204},
   "assets/images/maps/rustmoor.png": {"sha256":"d14d27abebde2aaca0b09c47227c9db8f9504ea87d58b5db7e7fbe2e0b379f6e","bytes":4146367},
   "assets/images/maps/selane.png": {"sha256":"072dd3586303c262eca88f31bb04823a4f51e18fe4e6b0ef98aa1bfd9de5384d","bytes":11284056},
   "assets/images/maps/serpent-eclipse-crystal-oasis.png": {"sha256":"028edb9fbe7e3a3e7622d86d37c7f8d5ae6cb015f66e2c6eb01caf06d13ee59e","bytes":3098804},

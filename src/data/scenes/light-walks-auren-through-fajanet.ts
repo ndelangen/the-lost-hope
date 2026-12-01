@@ -129,7 +129,9 @@ export default createScene({
               '.',
             ],
             [
-              'The booth is lit: ',
+              'The ',
+              refs.locations.rustmoor_guildhall_booth,
+              ' is lit: ',
               refs.npcs.light_13th_marshal,
               ' has opened it for one person. ',
               refs.pcs.auren,

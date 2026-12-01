@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The Rustmoor job board',
-  location: refs.locations.rustmoor_guildhall,
+  location: refs.locations.rustmoor_guildhall_job_board,
   illustrations: ['/assets/scenes/the-rustmoor-job-board.webp'],
   npcs: [refs.npcs.hex],
   setup: [
