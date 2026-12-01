@@ -1,5 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import type { ComponentPropsWithoutRef } from 'react'
 
 /**
  * A link to a search hit's page. Hits carry plain paths because they span every kind of page;
@@ -7,22 +7,24 @@ import type { ReactNode } from 'react'
  */
 export function SiteHitLink({
   href,
-  className,
+  onOpen,
   children,
-}: {
+  ...props
+}: Omit<ComponentPropsWithoutRef<'a'>, 'onClick'> & {
   href: string
-  className?: string
-  children: ReactNode
+  /** Runs when a plain click opens the hit here, not in a new tab. */
+  onOpen?: () => void
 }) {
   const navigate = useNavigate()
   return (
     <a
+      {...props}
       href={href}
-      className={className}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return
         event.preventDefault()
         void navigate({ href })
+        onOpen?.()
       }}
     >
       {children}
