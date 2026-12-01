@@ -1,9 +1,16 @@
-import { COLLECTIONS, entityHref, entityTeaser, getEntity, type EntityKind } from '#/lib/campaign'
+import {
+  COLLECTIONS,
+  entityHref,
+  entityTeaser,
+  getEntity,
+  reverseLinks,
+  type EntityKind,
+} from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { arcs, resolveSourceRef, scenes } from '#/lib/dm-campaign'
 
 import { recordText } from './record-text'
-import { ownPicture, type SiteDoc } from './site-search'
+import { ownPicture, storyWeight, type SiteDoc } from './site-search'
 
 /** The DM pages of records the party has not met yet; other unmet kinds have none. */
 const UNMET_PAGES: Partial<Record<EntityKind, string>> = {
@@ -44,6 +51,8 @@ export function dmCampaignDocs(): SiteDoc[] {
               ? `Day ${record.day}`
               : undefined,
           href: met ? page : page + record.slug,
+          // Players' links only: unmet records are weighed plainly.
+          weight: met ? storyWeight(reverseLinks(kind, record.slug).length) : 1,
           unmet: !met,
           body: recordText(record, nameOf, new Set(['name'])),
         },

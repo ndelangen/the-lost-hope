@@ -23,6 +23,12 @@ describe('site search', () => {
     expect(found.find(({ group }) => group === 'event')?.when).toMatch(/^Day \d+$/)
   })
 
+  it('puts the thing itself before what is named after it', async () => {
+    const found = await searchCampaign('light', { dm: false })
+    const best = found.groups.toSorted((a, b) => b.hits[0]!.score - a.hits[0]!.score)[0]!.hits[0]
+    expect(best?.id).toBe('npc/light-13th-marshal')
+  })
+
   it('forgives a typo', async () => {
     expect(ids(await searchCampaign('rustmor', { dm: false }))).toContain('location/rustmoor')
     expect(ids(await searchCampaign('rustmor', { dm: false, fuzzy: false }))).not.toContain(

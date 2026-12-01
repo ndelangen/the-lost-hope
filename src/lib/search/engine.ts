@@ -31,6 +31,8 @@ export type RankOptions = {
   filter?: (id: string) => boolean
   /** The searchable name of an entry, so an exact or leading name match ranks first. */
   nameOf?: (id: string) => string | undefined
+  /** How much an entry matters on its own, such as how often the story points at it; 1 is plain. */
+  weightOf?: (id: string) => number
   /**
    * When no entry holds every word, list those holding some of them, marked `partial`. Only for
    * a results page that says so; a list would show them as if they matched.
@@ -44,6 +46,18 @@ export type Ranked = {
   partial: boolean
 }
 
+/**
+ * How much an entry's name lifts it: most for the name itself, then a name that starts with the
+ * words as a whole word ("Light 13th Marshal" over "Light's Unidentified Drops"), shorter names
+ * first, so the thing itself beats what is named after it.
+ */
+export function nameBoost(name: string, term: string) {
+  if (name === term) return 3
+  if (!name.startsWith(term)) return 1
+  const wholeWord = /^[\s,(:-]/u.test(name.slice(term.length))
+  return (wholeWord ? 1.9 : 1.6) * (1 + (0.3 * term.length) / name.length)
+}
+
 /** Below this many hits for the words as typed, search also forgives typos. */
 const FEW = 5
 
@@ -51,7 +65,7 @@ const FEW = 5
 export function rankSearch(index: MiniSearch, query: string, options: RankOptions): Ranked {
   const term = normalizeSearchText(query.trim())
   if (!term) return { results: [], partial: false }
-  const { boost, fuzzy = true, filter, nameOf, anyWord = false } = options
+  const { boost, fuzzy = true, filter, nameOf, weightOf, anyWord = false } = options
   const run = (combineWith: 'AND' | 'OR', forgive: boolean) =>
     index.search(term, {
       fields: Object.keys(boost),
@@ -61,12 +75,12 @@ export function rankSearch(index: MiniSearch, query: string, options: RankOption
       fuzzy: forgive ? (word) => (word.length > 4 ? 0.2 : word.length > 3 ? 1 : false) : false,
       weights: { fuzzy: 0.45, prefix: 0.6 },
       filter: filter ? (result) => filter(result.id as string) : undefined,
-      boostDocument: nameOf
-        ? (id) => {
-            const name = normalizeSearchText(nameOf(id as string) ?? '')
-            return name === term ? 3 : name.startsWith(term) ? 1.6 : 1
-          }
-        : undefined,
+      boostDocument:
+        nameOf || weightOf
+          ? (id) =>
+              (nameOf ? nameBoost(normalizeSearchText(nameOf(id as string) ?? ''), term) : 1) *
+              (weightOf?.(id as string) ?? 1)
+          : undefined,
     })
   // Typos are forgiven only when the words as typed find little: "troll" should not also find
   // every "roll" in the rules text, but "beholdr" should find the beholder.
