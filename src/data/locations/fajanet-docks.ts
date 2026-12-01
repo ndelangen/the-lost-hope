@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'lucide/Dock',
   type: 'district',
   parent: refs.locations.fajanet,
-  at: [1080, 600],
+  at: [2483, 1114],
   notes: [['The docks serving ', refs.locations.fajanet, '.']],
 })

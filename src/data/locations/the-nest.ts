@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-nest-illustration.webp',
   type: 'building',
   parent: refs.locations.fajanet,
-  at: [570, 350],
+  at: [1843, 1075],
   notes: [
     ['A working-class tavern.'],
     ['A ground-floor common room with second-floor rooms for travelers.'],

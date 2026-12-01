@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/fajanet-guildhall-illustration.webp',
   type: 'building',
   parent: refs.locations.fajanet,
-  at: [330, 230],
+  at: [1122, 570],
   notes: [
     ["The party's new home base."],
     [
