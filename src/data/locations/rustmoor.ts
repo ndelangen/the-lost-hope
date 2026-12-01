@@ -15,7 +15,7 @@ export default createLocation({
     [
       'A city of scavengers at the edge of ',
       refs.locations.the_old_battlefield,
-      '. Its people recycle the useful parts of the wrecks and trade them.',
+      '. Its people recycle the useful parts of the wrecks and trade them. Some thirty to forty thousand people live there.',
     ],
   ],
   background: [
