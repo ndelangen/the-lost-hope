@@ -119,6 +119,9 @@ type BrowseIndex = ReturnType<typeof createSearchIndex<IndexedEntry>>
 /** Search indexes by the types they hold, the reader, and how much text had loaded. */
 const browseIndexes = new Map<string, BrowseIndex>()
 
+const sectionLines = (sections: readonly { title: string; lines: readonly string[] }[] = []) =>
+  sections.flatMap(({ title, lines }) => [title, ...lines])
+
 /** The words of a record search matches: printed text once loaded; rules always carry theirs. */
 function indexedEntry(record: LibraryIndexRecord, dm: boolean, printedText: boolean): IndexedEntry {
   const { name, summary, group, groups = [group], price } = record
@@ -132,12 +135,10 @@ function indexedEntry(record: LibraryIndexRecord, dm: boolean, printedText: bool
   }
   for (const printing of record.printings) {
     filed.push(printing.label, printing.edition ?? '', printing.variantName ?? '')
-    const text = (sections: readonly { title: string; lines: readonly string[] }[] = []) =>
-      sections.flatMap(({ title, lines }) => [title, ...lines])
     // Rules always carry their text; other entries' text may be loaded on the server only.
     if (!printed && (printedText || record.type === 'rules')) {
-      body.push(...text(printing.player))
-      if (dm) gm.push(...text(printing.gm))
+      body.push(...sectionLines(printing.player))
+      if (dm) gm.push(...sectionLines(printing.gm))
     }
     const typed =
       dm &&

@@ -130,13 +130,14 @@ export function locationDirectoryTree(): LocationDirectoryNode[] {
   return locationTree().map(directoryNode)
 }
 
+const flat = (list: LocationDirectoryNode[]): LocationDirectoryNode[] =>
+  list.flatMap((node) => [node, ...flat(node.children)])
+
 export function filterLocationDirectory(
   nodes: LocationDirectoryNode[],
   query: string,
   activeTypes: Set<LocationType>,
 ): LocationDirectoryNode[] {
-  const flat = (list: LocationDirectoryNode[]): LocationDirectoryNode[] =>
-    list.flatMap((node) => [node, ...flat(node.children)])
   // Matched the way every search matches: ranked words, forgiving a typo when they find little.
   const matched = query.trim()
     ? new Set(
