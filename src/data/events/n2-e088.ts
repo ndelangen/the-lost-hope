@@ -4,7 +4,7 @@ import { create as createEvent } from '#/definitions/event.ts'
 export default createEvent({
   name: 'The cursed sword decays Verdant Haven forest',
   day: 15,
-  location: refs.locations.verdant_haven_forest,
+  location: refs.locations.the_rotting_grove,
   mark: { type: 'avatar', of: refs.pcs.jim },
   notes: [
     [

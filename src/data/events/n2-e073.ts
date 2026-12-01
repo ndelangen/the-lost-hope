@@ -4,7 +4,7 @@ import { create as createEvent } from '#/definitions/event.ts'
 export default createEvent({
   name: 'The party rescues Roberto from a faceless shadow',
   day: 15,
-  location: refs.locations.verdant_haven_forest,
+  location: refs.locations.the_northern_trail,
   mark: { type: 'icon', name: 'gi/GiShadowFollower' },
   notes: [
     [

@@ -158,6 +158,10 @@ import {
   GiWreckingBall,
   GiPalmTree,
   GiSmokingVolcano,
+  GiBeachBucket,
+  GiDeadWood,
+  GiHastyGrave,
+  GiPathDistance,
 } from 'react-icons/gi'
 
 import { LOCATION_TYPE_LABELS, type LocationType } from '#/definitions/location.ts'
@@ -294,6 +298,10 @@ export const LOCATION_ICONS: Record<string, LocationGlyph> = {
   'gi/GiHarborDock': GiHarborDock,
   'gi/GiHole': GiHole,
   'gi/GiHidden': GiHidden,
+  'gi/GiBeachBucket': GiBeachBucket,
+  'gi/GiDeadWood': GiDeadWood,
+  'gi/GiHastyGrave': GiHastyGrave,
+  'gi/GiPathDistance': GiPathDistance,
   'gi/GiHutsVillage': GiHutsVillage,
   'gi/GiIsland': GiIsland,
   'gi/GiKrakenTentacle': GiKrakenTentacle,
