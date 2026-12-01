@@ -4,7 +4,7 @@ import { create as createEvent } from '#/definitions/event.ts'
 export default createEvent({
   name: 'Devan interrogates and kills Roberto',
   day: 15,
-  location: refs.locations.verdant_haven_forest,
+  location: refs.locations.the_misty_hollow,
   mark: { type: 'avatar', of: refs.pcs.devan },
   notes: [
     [

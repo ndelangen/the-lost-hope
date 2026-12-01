@@ -138,11 +138,14 @@ import the_grand_hall from './the-grand-hall.ts'
 import the_green_light from './the-green-light.ts'
 import the_marshal_s_deep from './the-marshal-s-deep.ts'
 import the_marshal_s_waters from './the-marshal-s-waters.ts'
+import the_misty_hollow from './the-misty-hollow.ts'
 import the_nest from './the-nest.ts'
 import the_northern_sea from './the-northern-sea.ts'
+import the_northern_trail from './the-northern-trail.ts'
 import the_old_battlefield from './the-old-battlefield.ts'
 import the_old_crystal_mine from './the-old-crystal-mine.ts'
 import the_patient_heron from './the-patient-heron.ts'
+import the_rotting_grove from './the-rotting-grove.ts'
 import the_southern_ocean from './the-southern-ocean.ts'
 import the_sullen_monk from './the-sullen-monk.ts'
 import the_sundered_march from './the-sundered-march.ts'
@@ -154,6 +157,7 @@ import trapdoor from './trapdoor.ts'
 import unidentified_floating_island from './unidentified-floating-island.ts'
 import verdant_haven_church from './verdant-haven-church.ts'
 import verdant_haven_forest from './verdant-haven-forest.ts'
+import verdant_haven_landing from './verdant-haven-landing.ts'
 import verdant_haven from './verdant-haven.ts'
 import vharza from './vharza.ts'
 import vharzakar from './vharzakar.ts'
@@ -161,7 +165,6 @@ import wargol from './wargol.ts'
 import world from './world.ts'
 
 export default {
-  ride_the_lightning_main_deck,
   hekra,
   vharza,
   korga,
@@ -180,6 +183,7 @@ export default {
   the_eastern_gulf,
   the_southern_ocean,
   sylvaranth,
+  ride_the_lightning_main_deck,
   master_of_puppets_main_deck,
   ride_the_lightning_gun_deck,
   master_of_puppets_commanders_office,
@@ -309,6 +313,10 @@ export default {
   verdant_haven,
   verdant_haven_church,
   verdant_haven_forest,
+  verdant_haven_landing,
+  the_northern_trail,
+  the_misty_hollow,
+  the_rotting_grove,
   greenhollow,
   the_patient_heron,
   the_briar_queen,

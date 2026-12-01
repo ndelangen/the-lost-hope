@@ -91917,7 +91917,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/beach-bucket.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/verdant-haven-landing.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBeamSatellite",
@@ -123998,7 +124001,9 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/dead-wood.html",
       "usedIn": [
         "src/data/effects/blight.ts",
-        "src/lib/effect-icons.tsx"
+        "src/data/locations/the-rotting-grove.ts",
+        "src/lib/effect-icons.tsx",
+        "src/lib/location-icons.tsx"
       ]
     },
     {
@@ -155462,7 +155467,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/skoll/hasty-grave.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-misty-hollow.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiHatchet",
@@ -192469,6 +192477,7 @@
         "src/data/events/n2-e027.ts",
         "src/data/events/n2-e120.ts",
         "src/data/events/n2-e218.ts",
+        "src/data/locations/the-northern-trail.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/hex-loses-patience.ts",
@@ -192476,6 +192485,7 @@
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/lib/event-icons.tsx",
+        "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
     },

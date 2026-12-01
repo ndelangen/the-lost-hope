@@ -18,7 +18,7 @@ describe('public page descriptors', () => {
       (count, kind) => count + allEntities(kind).length,
       0,
     )
-    expect(detailCount).toBe(554)
+    expect(detailCount).toBe(558)
     expect(PUBLIC_PAGE_DESCRIPTORS).toHaveLength(17 + detailCount)
     expect(validatePublicPageDescriptors()).toEqual([])
   })
