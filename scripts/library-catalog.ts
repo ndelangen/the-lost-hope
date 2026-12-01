@@ -14,7 +14,8 @@ const MONSTER_DIR = path.join(ROOT, 'src/data/library/monsters')
 const INDEX = 'virtual:library-index'
 const TYPE_INDEX = 'virtual:library-type/'
 const DETAIL = 'virtual:library-detail/'
-const SEARCH = 'virtual:library-search'
+/** Printed-text words, one module for what players read and one for the DM's extra text. */
+const WORDS = 'virtual:library-words/'
 const NAMES = 'virtual:library-names'
 const SPELL_WORDS = 'virtual:library-spell-words'
 
@@ -156,7 +157,7 @@ function build() {
     (file) => JSON.parse(readFileSync(file, 'utf8')) as Record[],
   )
   const details = new Map<string, Map<string, unknown>>()
-  const search: [string, string, string][] = []
+  const search: { player: [string, string][]; dm: [string, string][] } = { player: [], dm: [] }
   const typedItems = typedWords('magic-items')
   const typedEquipment = typedWords('equipment')
   const facets = monsterFacets()
@@ -185,14 +186,26 @@ function build() {
       Object.fromEntries(record.printings.map(({ id, gm, player }) => [id, { gm, player }])),
     )
     details.set(bucket, sections)
-    search.push([
-      `${record.type}/${record.slug}`,
+    const entryPath = `${record.type}/${record.slug}`
+    // What the entry is filed under travels with its words, so full-text search needs no
+    // browsing index: its groups and its printings' books and variants.
+    const filed = [
+      ...((record.groups as string[] | undefined) ?? [record.group as string]),
+      ...record.printings.flatMap(({ label, variantName }) => [
+        label as string,
+        (variantName as string | undefined) ?? '',
+      ]),
+    ]
+    search.player.push([
+      entryPath,
       words([
+        ...filed,
         ...record.printings.flatMap(({ player }) => sectionText(player)),
         ...typedText(record.printings),
       ]),
-      words(record.printings.flatMap(({ gm }) => sectionText(gm))),
     ])
+    const gm = words(record.printings.flatMap(({ gm: text }) => sectionText(text)))
+    if (gm) search.dm.push([entryPath, gm])
     const creature = record.type === 'monsters' ? creatureOf(record.printings) : undefined
     return {
       ...record,
@@ -217,7 +230,7 @@ export function libraryCatalogPlugin(): Plugin {
     name: 'library-catalog',
     resolveId(id) {
       return id === INDEX ||
-        id === SEARCH ||
+        id.startsWith(WORDS) ||
         id === NAMES ||
         id === SPELL_WORDS ||
         id.startsWith(DETAIL) ||
@@ -247,7 +260,8 @@ export function libraryCatalogPlugin(): Plugin {
           `export const rules = ${JSON.stringify(rules)}`,
           `export const indexLoaders = {\n${typeLoaders.join('\n')}\n}`,
           `export const detailLoaders = {\n${loaders.join('\n')}\n}`,
-          `export const loadSearch = () => import('${SEARCH}')`,
+          `export const loadPlayerWords = () => import('${WORDS}player')`,
+          `export const loadDmWords = () => import('${WORDS}dm')`,
           '',
         ].join('\n')
       }
@@ -275,9 +289,10 @@ export function libraryCatalogPlugin(): Plugin {
         })
         return `export default ${JSON.stringify([...rows, ...spellNames()])}\n`
       }
-      if (id === '\0' + SEARCH) {
+      if (id.startsWith('\0' + WORDS)) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)
-        return `export default ${JSON.stringify(catalog().search)}\n`
+        const audience = id.slice(WORDS.length + 1) === 'dm' ? 'dm' : 'player'
+        return `export default ${JSON.stringify(catalog().search[audience])}\n`
       }
       if (id.startsWith('\0' + DETAIL)) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)

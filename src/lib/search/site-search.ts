@@ -147,7 +147,7 @@ function playerCampaignDocs(): SiteDoc[] {
 let player: Source | undefined
 let dm: Promise<Source> | undefined
 let libraryRows: Promise<(typeof import('virtual:library-names'))['default']> | undefined
-const librarySources = new Map<boolean, Source>()
+const librarySources = new Map<boolean, Promise<Source>>()
 
 /** The campaign records search reads: what players see, or in DM mode the whole source. */
 async function campaignSource(dmMode: boolean): Promise<Source> {
@@ -156,13 +156,13 @@ async function campaignSource(dmMode: boolean): Promise<Source> {
   return dm
 }
 
-async function librarySource(dmMode: boolean): Promise<Source> {
-  libraryRows ??= import('virtual:library-names').then(({ default: rows }) => rows)
-  const rows = await libraryRows
+/** The library's names index, built in small steps so the first search never freezes the page. */
+function librarySource(dmMode: boolean): Promise<Source> {
   let source = librarySources.get(dmMode)
   if (!source) {
-    source = buildSource(
-      rows.flatMap(([type, slug, name, summary, gmOnly]) =>
+    libraryRows ??= import('virtual:library-names').then(({ default: rows }) => rows)
+    source = libraryRows.then(async (rows) => {
+      const docs = rows.flatMap(([type, slug, name, summary, gmOnly]): SiteDoc[] =>
         gmOnly && !dmMode
           ? []
           : [
@@ -175,8 +175,11 @@ async function librarySource(dmMode: boolean): Promise<Source> {
                 body: '',
               },
             ],
-      ),
-    )
+      )
+      const index = createSearchIndex<SiteDoc>(['name', 'detail', 'body'])
+      await index.addAllAsync(docs, { chunkSize: 1000 })
+      return { index, docs: new Map(docs.map((doc) => [doc.id, doc])) }
+    })
     librarySources.set(dmMode, source)
   }
   return source
