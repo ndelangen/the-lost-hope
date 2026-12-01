@@ -1,9 +1,9 @@
-import { COLLECTIONS, entityHref, getEntity, type EntityKind } from '#/lib/campaign'
+import { COLLECTIONS, entityHref, entityTeaser, getEntity, type EntityKind } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { arcs, resolveSourceRef, scenes } from '#/lib/dm-campaign'
 
 import { recordText } from './record-text'
-import type { SiteDoc } from './site-search'
+import { ownPicture, type SiteDoc } from './site-search'
 
 /** The DM pages of records the party has not met yet; other unmet kinds have none. */
 const UNMET_PAGES: Partial<Record<EntityKind, string>> = {
@@ -27,7 +27,8 @@ export function dmCampaignDocs(): SiteDoc[] {
     Object.values(
       SOURCE_REGISTRIES[kind] as Record<string, { slug: string; name: string }>,
     ).flatMap((record): SiteDoc[] => {
-      const met = getEntity(kind, record.slug) !== undefined
+      const entity = getEntity(kind, record.slug)
+      const met = entity !== undefined
       const page = met ? entityHref(kind, record.slug) : UNMET_PAGES[kind]
       if (!page) return []
       return [
@@ -35,6 +36,13 @@ export function dmCampaignDocs(): SiteDoc[] {
           id: `${kind}/${record.slug}`,
           group: kind,
           name: record.name,
+          // A met record's teaser is what players see; an unmet one's notes may be DM prose.
+          detail: entity ? entityTeaser(entity) || undefined : undefined,
+          picture: ownPicture(record),
+          when:
+            kind === 'event' && 'day' in record && typeof record.day === 'number'
+              ? `Day ${record.day}`
+              : undefined,
           href: met ? page : page + record.slug,
           unmet: !met,
           body: recordText(record, nameOf, new Set(['name'])),
