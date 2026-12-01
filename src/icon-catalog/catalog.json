@@ -265179,7 +265179,8 @@
       "sourceUrl": "https://lucide.dev/icons/book-open-text",
       "usedIn": [
         "src/components/campaign-shell/sidebar-rail.tsx",
-        "src/components/campaign-shell/sidebar.tsx"
+        "src/components/campaign-shell/sidebar.tsx",
+        "src/components/search/site-group-visual.ts"
       ]
     },
     {
@@ -274043,7 +274044,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/clapperboard",
-      "usedIn": []
+      "usedIn": [
+        "src/components/search/site-group-visual.ts"
+      ]
     },
     {
       "id": "lucide/ClefAlto",
@@ -274945,6 +274948,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/clock-3",
       "usedIn": [
+        "src/components/campaign-shell/site-search.tsx",
         "src/components/entity-page.tsx",
         "src/components/quest-catalogue.tsx",
         "src/routes/index.tsx"
@@ -277541,7 +277545,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/corner-down-left",
-      "usedIn": []
+      "usedIn": [
+        "src/components/campaign-shell/site-search.tsx"
+      ]
     },
     {
       "id": "lucide/CornerDownRight",
@@ -279587,7 +279593,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/dna",
-      "usedIn": []
+      "usedIn": [
+        "src/components/search/site-group-visual.ts"
+      ]
     },
     {
       "id": "lucide/DnaOff",
@@ -281170,6 +281178,7 @@
       "usedIn": [
         "src/components/campaign-shell/dm-controls.tsx",
         "src/components/dm/dm-item-brief.tsx",
+        "src/components/search/site-hit-meta.tsx",
         "src/lib/condition-icons.tsx",
         "src/routes/dm/locations/$slug.tsx"
       ]
@@ -286949,7 +286958,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/gem",
-      "usedIn": []
+      "usedIn": [
+        "src/components/search/site-group-visual.ts"
+      ]
     },
     {
       "id": "lucide/GeorgianLari",
@@ -294015,7 +294026,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/lightbulb",
-      "usedIn": []
+      "usedIn": [
+        "src/components/search/site-group-visual.ts"
+      ]
     },
     {
       "id": "lucide/LightbulbOff",
@@ -309450,8 +309463,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/search",
       "usedIn": [
-        "src/components/ui/search-input.tsx",
-        "src/routes/search.tsx"
+        "src/components/ui/search-input.tsx"
       ]
     },
     {
@@ -324999,7 +325011,8 @@
       "usedIn": [
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/initiative-rail.tsx",
-        "src/components/player-screen/turn-order-on-screen.tsx"
+        "src/components/player-screen/turn-order-on-screen.tsx",
+        "src/components/search/site-group-visual.ts"
       ]
     },
     {
@@ -327000,7 +327013,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/wand-sparkles",
-      "usedIn": []
+      "usedIn": [
+        "src/components/search/site-group-visual.ts"
+      ]
     },
     {
       "id": "lucide/Warehouse",
@@ -327271,7 +327286,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/waypoints",
-      "usedIn": []
+      "usedIn": [
+        "src/components/search/site-group-visual.ts"
+      ]
     },
     {
       "id": "lucide/Webcam",
