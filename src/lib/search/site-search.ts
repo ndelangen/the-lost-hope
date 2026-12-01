@@ -1,7 +1,16 @@
 import type MiniSearch from 'minisearch'
 
-import { COLLECTION_LABELS, COLLECTIONS, allEntities, entityHref, resolveRef } from '#/lib/campaign'
-import type { EntityKind } from '#/lib/campaign'
+import { DEFAULT_AVATAR } from '#/definitions/media'
+import {
+  COLLECTION_LABELS,
+  COLLECTIONS,
+  allEntities,
+  entityHref,
+  entityTeaser,
+  resolveRef,
+  sessionDays,
+} from '#/lib/campaign'
+import type { Entity, EntityKind } from '#/lib/campaign'
 import { libraryTypes, type LibraryType } from '#/lib/published-library-routing'
 
 import { createSearchIndex, highlightRanges, rankSearch, type MatchRanges } from './engine'
@@ -29,8 +38,12 @@ export type SiteDoc = {
   id: string
   group: SiteGroupKey
   name: string
-  /** A short line under the name, such as a spell's level. */
+  /** A short line under the name: a record's teaser, a spell's level and book. */
   detail?: string
+  /** A square picture of it, when it has its own (not the placeholder). */
+  picture?: string
+  /** When it happened, for events and sessions: "Day 12". */
+  when?: string
   href: string
   /** A DM-only record the party has not met yet. */
   unmet?: boolean
@@ -84,6 +97,22 @@ function buildSource(docs: readonly SiteDoc[]): Source {
   return { index, docs: new Map(docs.map((doc) => [doc.id, doc])) }
 }
 
+/** A record's own square picture, leaving out the placeholder every character starts with. */
+export function ownPicture(data: object): string | undefined {
+  const avatar = 'avatar' in data && typeof data.avatar === 'string' ? data.avatar : undefined
+  return avatar && avatar !== DEFAULT_AVATAR ? avatar : undefined
+}
+
+/** When an event or session happened, as the timeline says it. */
+function whenOf(entity: Entity): string | undefined {
+  if (entity.kind === 'event') return `Day ${entity.data.day}`
+  if (entity.kind !== 'session') return undefined
+  const days = sessionDays(entity.data).map(({ day }) => day)
+  if (!days.length) return undefined
+  const [first, last] = [Math.min(...days), Math.max(...days)]
+  return first === last ? `Day ${first}` : `Days ${first}–${last}`
+}
+
 /** Every campaign record a player may see, with the names of what it points at. */
 function playerCampaignDocs(): SiteDoc[] {
   return COLLECTIONS.flatMap((kind) =>
@@ -91,6 +120,9 @@ function playerCampaignDocs(): SiteDoc[] {
       id: `${kind}/${entity.slug}`,
       group: kind,
       name: entity.data.name,
+      detail: entityTeaser(entity) || undefined,
+      picture: ownPicture(entity.data),
+      when: whenOf(entity),
       href: entityHref(kind, entity.slug),
       body: recordText(entity.data, (ref) => resolveRef(ref)?.data.name, new Set(['name'])),
     })),

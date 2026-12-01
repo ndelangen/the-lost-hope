@@ -15,6 +15,14 @@ describe('site search', () => {
     expect(found.groups[0]?.hits[0]?.id).toBe('item/ring-of-hunger')
   })
 
+  it('gives each hit a line, a picture and a day where it has them', async () => {
+    const hits = (await searchCampaign('jim', { dm: false })).groups.flatMap(({ hits }) => hits)
+    const jim = hits.find(({ id }) => id === 'pc/jim')!
+    expect(jim.detail).toBeTruthy()
+    expect(jim.picture).toMatch(/\S/)
+    expect(hits.find(({ group }) => group === 'event')?.when).toMatch(/^Day \d+$/)
+  })
+
   it('forgives a typo', async () => {
     expect(ids(await searchCampaign('rustmor', { dm: false }))).toContain('location/rustmoor')
     expect(ids(await searchCampaign('rustmor', { dm: false, fuzzy: false }))).not.toContain(
