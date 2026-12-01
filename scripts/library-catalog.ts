@@ -149,6 +149,13 @@ function spellNames(): NameRow[] {
   return rows
 }
 
+/**
+ * A module whose default export is `value`. Large data parses much faster through `JSON.parse`
+ * than as a JavaScript literal, which matters on phones for these megabyte-sized modules.
+ */
+const jsonModule = (value: unknown) =>
+  `export default JSON.parse(${JSON.stringify(JSON.stringify(value))})\n`
+
 const sectionText = (sections: Section[] = []) =>
   sections.flatMap(({ title, lines }) => [title, ...lines])
 
@@ -273,12 +280,12 @@ export function libraryCatalogPlugin(): Plugin {
           for (const file of readdirSync(MONSTER_DIR))
             this.addWatchFile(path.join(MONSTER_DIR, file))
         const records = catalog().index.filter((record) => record.type === type)
-        return `export default ${JSON.stringify(records)}\n`
+        return jsonModule(records)
       }
       if (id === '\0' + SPELL_WORDS) {
         for (const file of readdirSync(SPELL_DIR)) this.addWatchFile(path.join(SPELL_DIR, file))
         const rows = [...typedWords('spells')].map(([key, strings]) => [key, words(strings)])
-        return `export default ${JSON.stringify(rows)}\n`
+        return jsonModule(rows)
       }
       if (id === '\0' + NAMES) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)
@@ -287,17 +294,17 @@ export function libraryCatalogPlugin(): Plugin {
           const { name, summary, gmOnly } = record as unknown as Listed
           return [record.type, record.slug, name, summary ?? '', gmOnly ? 1 : 0]
         })
-        return `export default ${JSON.stringify([...rows, ...spellNames()])}\n`
+        return jsonModule([...rows, ...spellNames()])
       }
       if (id.startsWith('\0' + WORDS)) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)
         const audience = id.slice(WORDS.length + 1) === 'dm' ? 'dm' : 'player'
-        return `export default ${JSON.stringify(catalog().search[audience])}\n`
+        return jsonModule(catalog().search[audience])
       }
       if (id.startsWith('\0' + DETAIL)) {
         for (const file of CATALOG_FILES) this.addWatchFile(file)
         const bucket = id.slice(DETAIL.length + 1)
-        return `export default ${JSON.stringify(Object.fromEntries(catalog().details.get(bucket) ?? []))}\n`
+        return jsonModule(Object.fromEntries(catalog().details.get(bucket) ?? []))
       }
       return undefined
     },
