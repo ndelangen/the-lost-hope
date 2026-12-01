@@ -1,6 +1,7 @@
 import { useId } from 'react'
 
 import { Stack } from './layout'
+import { Select } from './select'
 
 /**
  * The "Sort by" menu every list shares. While a search is active the list shows its best matches
@@ -21,17 +22,18 @@ export function ListSort<Value extends string>({
 }) {
   const id = useId()
   return (
-    <Stack gap="xs" className="shrink-0">
+    <Stack gap="xs" className="min-w-36 flex-1 sm:flex-none">
       <label htmlFor={id} className="text-sm font-medium">
         Sort by
       </label>
-      <select
+      <Select
         id={id}
         value={searching ? '' : value}
         disabled={searching}
         onChange={(event) => onChange(event.target.value as Value)}
         aria-describedby={describedBy}
-        className="border-input bg-background focus-visible:ring-ring min-h-10 w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 disabled:opacity-70 sm:w-56"
+        containerClassName="sm:w-64"
+        className="disabled:opacity-70"
       >
         {searching ? <option value="">Best match</option> : null}
         {(Object.entries(options) as [Value, string][]).map(([key, label]) => (
@@ -39,7 +41,7 @@ export function ListSort<Value extends string>({
             {label}
           </option>
         ))}
-      </select>
+      </Select>
     </Stack>
   )
 }

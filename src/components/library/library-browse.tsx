@@ -3,9 +3,11 @@ import { BookOpen, ImageOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { LibraryImage } from '#/components/library/library-image'
+import { Button } from '#/components/ui/button'
 import { ListSort } from '#/components/ui/list-sort'
 import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
+import { Select } from '#/components/ui/select'
 import { creatureSorts } from '#/lib/library-creature-facets'
 import {
   libraryBrowseTypes,
@@ -149,19 +151,17 @@ export function LibraryBrowse({
               name="q"
               maxLength={200}
               defaultValue={q ?? ''}
+              className="h-10"
             />
           </div>
-          <button type="submit" className={control}>
-            Search
-          </button>
+          <Button type="submit">Search</Button>
           {q && (
-            <button
-              type="button"
-              className={control}
+            <Button
+              variant="ghost"
               onClick={() => onSearch(undefined, { group, creatureType, habitat, sort })}
             >
               Clear search
-            </button>
+            </Button>
           )}
           {groups.length > 1 && (
             <FilterSelect
@@ -297,17 +297,17 @@ function FilterSelect({
 }) {
   const id = 'library-' + name
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-36 flex-1 gap-1.5 sm:flex-none">
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
-      <select
+      <Select
         id={id}
         name={name}
         key={value ?? ''}
         defaultValue={value ?? ''}
         onChange={(event) => event.target.form?.requestSubmit()}
-        className={control + ' max-w-56'}
+        containerClassName="sm:w-44"
       >
         <option value="">{all}</option>
         {value && !options.includes(value) && <option value={value}>{value}</option>}
@@ -316,7 +316,7 @@ function FilterSelect({
             {option}
           </option>
         ))}
-      </select>
+      </Select>
     </div>
   )
 }

@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { Sparkles } from 'lucide-react'
 
+import { Button } from '#/components/ui/button'
 import { ListSort } from '#/components/ui/list-sort'
 import { LoadMore } from '#/components/ui/load-more'
 import { SearchInput } from '#/components/ui/search-input'
+import { Select } from '#/components/ui/select'
 import { SPELL_SCHOOLS } from '#/definitions/library'
 import { publicationOf } from '#/lib/library-publications'
 import {
@@ -15,8 +17,6 @@ import {
 } from '#/lib/library-spells'
 
 const resultsPerPage = 60
-const control =
-  'border-border bg-background hover:bg-muted inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm'
 
 const LEVELS = ['Cantrip', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 
@@ -76,15 +76,14 @@ export function SpellBrowse({
               key={filters.q ?? ''}
               name="q"
               defaultValue={filters.q ?? ''}
+              className="h-10"
             />
           </div>
-          <button type="submit" className={control}>
-            Search
-          </button>
-          <label className="grid gap-1.5 text-sm font-medium">
+          <Button type="submit">Search</Button>
+          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
             Level
-            <select
-              className={control}
+            <Select
+              containerClassName="sm:w-44"
               value={filters.level ?? ''}
               onChange={(event) => select('level', event.target.value)}
             >
@@ -94,12 +93,12 @@ export function SpellBrowse({
                   {label}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
-          <label className="grid gap-1.5 text-sm font-medium">
+          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
             School
-            <select
-              className={control}
+            <Select
+              containerClassName="sm:w-44"
               value={filters.school ?? ''}
               onChange={(event) => select('school', event.target.value)}
             >
@@ -109,12 +108,12 @@ export function SpellBrowse({
                   {school.charAt(0).toUpperCase() + school.slice(1)}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
-          <label className="grid gap-1.5 text-sm font-medium">
+          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
             Class
-            <select
-              className={control}
+            <Select
+              containerClassName="sm:w-44"
               value={filters.spellClass ?? ''}
               onChange={(event) => select('spellClass', event.target.value)}
             >
@@ -124,12 +123,12 @@ export function SpellBrowse({
                   {name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
-          <label className="grid gap-1.5 text-sm font-medium">
+          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
             Book
-            <select
-              className={control + ' max-w-56'}
+            <Select
+              containerClassName="sm:w-56"
               value={filters.book ?? ''}
               onChange={(event) => select('book', event.target.value)}
             >
@@ -139,7 +138,7 @@ export function SpellBrowse({
                   {publicationOf({ ref: 'publication', key }).name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <ListSort
             value={filters.sort ?? 'level'}

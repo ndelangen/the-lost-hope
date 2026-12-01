@@ -55,30 +55,33 @@ export function EntityCollection({
         </p>
         <h1 className="text-3xl font-bold tracking-tight">{label}</h1>
         <p className="text-muted-foreground">{total} entries in the campaign log.</p>
-        <SwitchLayout rowJustify="between" rowAlign="end" columnAlign="stretch" className="pt-3">
-          <Stack gap="xs" className="min-w-0 flex-1 sm:max-w-sm">
+        <Stack gap="xs" className="pt-3">
+          <SwitchLayout rowJustify="between" rowAlign="end" columnAlign="stretch">
             <SearchInput
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
-              placeholder={`Find in ${label.toLowerCase()}…`}
+              placeholder={`Find in ${lowerLabel(label)}…`}
               aria-label={`Find in ${label}`}
+              aria-describedby={descriptionId}
+              className="h-10"
+              containerClassName="min-w-0 flex-1 sm:max-w-sm"
             />
-            <p id={descriptionId} className="text-muted-foreground text-sm">
-              {searching
-                ? `${items.length} of ${total}, best match first.`
-                : order === 'appearance'
-                  ? 'In order of first mention in session events; those never mentioned come last.'
-                  : 'In alphabetical order.'}
-            </p>
-          </Stack>
-          <ListSort
-            value={order}
-            options={COLLECTION_ORDERS}
-            onChange={onOrderChange}
-            searching={searching}
-            describedBy={descriptionId}
-          />
-        </SwitchLayout>
+            <ListSort
+              value={order}
+              options={COLLECTION_ORDERS}
+              onChange={onOrderChange}
+              searching={searching}
+              describedBy={descriptionId}
+            />
+          </SwitchLayout>
+          <p id={descriptionId} className="text-muted-foreground text-sm">
+            {searching
+              ? `${items.length} of ${total}, best match first.`
+              : order === 'appearance'
+                ? 'In order of first mention in session events; those never mentioned come last.'
+                : 'In alphabetical order.'}
+          </p>
+        </Stack>
       </Stack>
 
       {items.length ? (
@@ -88,6 +91,11 @@ export function EntityCollection({
       )}
     </Stack>
   )
+}
+
+/** A list's name inside a sentence: "Events" reads "events", but "NPCs" stays "NPCs". */
+function lowerLabel(label: string) {
+  return /^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label
 }
 
 /** A grid of entity cards that link to their pages, each with its kind's icon or its own. */
