@@ -3,15 +3,17 @@ import { ArrowLeft, Clock3 } from 'lucide-react'
 import { useId, type ComponentType, type ReactNode } from 'react'
 
 import { EntityReference } from '#/components/entity-reference'
+import { Highlighted } from '#/components/search/highlighted'
+import { queryRanges } from '#/components/search/query-ranges'
 import { Avatar } from '#/components/ui/avatar'
 import { Card, CardDescription, CardHeader, CardTitle } from '#/components/ui/card'
 import { Grid, Inline, Stack, SwitchLayout } from '#/components/ui/layout'
-import { ListSort } from '#/components/ui/list-sort'
-import { SearchInput } from '#/components/ui/search-input'
+import { ListFind, ListSort, ListStatus, ListToolbar } from '#/components/ui/list-toolbar'
 import { COLLECTION_LABELS, collectionTo, entityLink, type EntityKind } from '#/lib/campaign'
 import { COLLECTION_ORDERS, type CollectionOrder } from '#/lib/collection-order'
 import { ENTITY_KIND_VISUALS } from '#/lib/entity-kind-visuals'
 import type { EntityCardItem } from '#/lib/entity-page-data'
+import type { MatchRanges } from '#/lib/search/engine'
 import { cn } from '#/lib/utils'
 
 type CollectionIcon = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
@@ -28,6 +30,7 @@ type EntityDetailVisual = {
 export function EntityCollection({
   label,
   items,
+  nameMatches,
   total,
   query,
   onQueryChange,
@@ -37,6 +40,8 @@ export function EntityCollection({
 }: {
   label: string
   items: EntityCardItem[]
+  /** Where a search matched each item's name, for highlighting. */
+  nameMatches?: ReadonlyMap<EntityCardItem, MatchRanges>
   /** Entries in the list before any search. */
   total: number
   query: string
@@ -56,15 +61,13 @@ export function EntityCollection({
         <h1 className="text-3xl font-bold tracking-tight">{label}</h1>
         <p className="text-muted-foreground">{total} entries in the campaign log.</p>
         <Stack gap="xs" className="pt-3">
-          <SwitchLayout rowJustify="between" rowAlign="end" columnAlign="stretch">
-            <SearchInput
-              value={query}
-              onChange={(event) => onQueryChange(event.target.value)}
+          <ListToolbar>
+            <ListFind
+              label={`Find in ${label}`}
               placeholder={`Find in ${lowerLabel(label)}…`}
-              aria-label={`Find in ${label}`}
-              aria-describedby={descriptionId}
-              className="h-10"
-              containerClassName="min-w-0 flex-1 sm:max-w-sm"
+              value={query}
+              onChange={onQueryChange}
+              describedBy={descriptionId}
             />
             <ListSort
               value={order}
@@ -73,19 +76,24 @@ export function EntityCollection({
               searching={searching}
               describedBy={descriptionId}
             />
-          </SwitchLayout>
-          <p id={descriptionId} className="text-muted-foreground text-sm">
+          </ListToolbar>
+          <ListStatus id={descriptionId}>
             {searching
               ? `${items.length} of ${total}, best match first.`
               : order === 'appearance'
                 ? 'In order of first mention in session events; those never mentioned come last.'
                 : 'In alphabetical order.'}
-          </p>
+          </ListStatus>
         </Stack>
       </Stack>
 
       {items.length ? (
-        <EntityCardGrid items={items} iconForItem={iconForItem} />
+        <EntityCardGrid
+          items={items}
+          query={query}
+          nameMatches={nameMatches}
+          iconForItem={iconForItem}
+        />
       ) : (
         <p className="text-muted-foreground">Nothing here matches “{query.trim()}”.</p>
       )}
@@ -101,9 +109,13 @@ function lowerLabel(label: string) {
 /** A grid of entity cards that link to their pages, each with its kind's icon or its own. */
 function EntityCardGrid({
   items,
+  query,
+  nameMatches,
   iconForItem,
 }: {
   items: EntityCardItem[]
+  query: string
+  nameMatches?: ReadonlyMap<EntityCardItem, MatchRanges>
   iconForItem?: (item: EntityCardItem) => CollectionIcon
 }) {
   return (
@@ -149,7 +161,10 @@ function EntityCardGrid({
                       />
                     )}
                     <Stack gap="xs" className="min-w-0">
-                      <CardTitle className="text-base">{item.name}</CardTitle>
+                      {/* Lighter while searching, so the bold matched words stand out. */}
+                      <CardTitle className={cn('text-base', query.trim() && 'font-normal')}>
+                        <Highlighted text={item.name} ranges={nameMatches?.get(item) ?? []} />
+                      </CardTitle>
                       {item.meta ? (
                         <Inline as="p" gap="xs" className="text-muted-foreground text-xs">
                           <Clock3 className="size-3.5" />
@@ -158,7 +173,10 @@ function EntityCardGrid({
                       ) : null}
                       {item.description ? (
                         <CardDescription className="line-clamp-2">
-                          {item.description}
+                          <Highlighted
+                            text={item.description}
+                            ranges={queryRanges(item.description, query)}
+                          />
                         </CardDescription>
                       ) : null}
                     </Stack>

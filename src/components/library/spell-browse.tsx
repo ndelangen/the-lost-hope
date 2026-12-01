@@ -1,11 +1,16 @@
 import { Link } from '@tanstack/react-router'
 import { Sparkles } from 'lucide-react'
 
-import { Button } from '#/components/ui/button'
-import { ListSort } from '#/components/ui/list-sort'
+import { Highlighted } from '#/components/search/highlighted'
+import { queryRanges } from '#/components/search/query-ranges'
+import {
+  ListFilter,
+  ListFind,
+  ListSort,
+  ListStatus,
+  ListToolbar,
+} from '#/components/ui/list-toolbar'
 import { LoadMore } from '#/components/ui/load-more'
-import { SearchInput } from '#/components/ui/search-input'
-import { Select } from '#/components/ui/select'
 import { SPELL_SCHOOLS } from '#/definitions/library'
 import { publicationOf } from '#/lib/library-publications'
 import {
@@ -38,11 +43,6 @@ export function SpellBrowse({
   const currentPage = Math.min(page ?? 1, pageCount)
   // The list grows as the reader scrolls: it shows the first `page` pages of spells.
   const shown = results.slice(0, currentPage * resultsPerPage)
-  const select = (name: keyof SpellFilters, value: string) =>
-    onChange({
-      ...filters,
-      [name]: value === '' ? undefined : name === 'level' ? Number(value) : value,
-    })
 
   return (
     <div className="grid min-w-0 gap-5">
@@ -55,105 +55,61 @@ export function SpellBrowse({
           Back to the library
         </Link>
       </header>
-      <search>
-        <form
-          className="flex flex-wrap items-end gap-3"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const query = new FormData(event.currentTarget).get('q')
-            onChange({
-              ...filters,
-              q: typeof query === 'string' ? query.trim() || undefined : undefined,
-            })
-          }}
-        >
-          <div className="grid min-w-48 flex-1 gap-1.5">
-            <label htmlFor="spell-query" className="text-sm font-medium">
-              Search spells
-            </label>
-            <SearchInput
-              id="spell-query"
-              key={filters.q ?? ''}
-              name="q"
-              defaultValue={filters.q ?? ''}
-              className="h-10"
-            />
-          </div>
-          <Button type="submit">Search</Button>
-          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
-            Level
-            <Select
-              containerClassName="sm:w-44"
-              value={filters.level ?? ''}
-              onChange={(event) => select('level', event.target.value)}
-            >
-              <option value="">Any level</option>
-              {LEVELS.map((label, level) => (
-                <option key={label} value={level}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
-            School
-            <Select
-              containerClassName="sm:w-44"
-              value={filters.school ?? ''}
-              onChange={(event) => select('school', event.target.value)}
-            >
-              <option value="">Any school</option>
-              {SPELL_SCHOOLS.map((school) => (
-                <option key={school} value={school}>
-                  {school.charAt(0).toUpperCase() + school.slice(1)}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
-            Class
-            <Select
-              containerClassName="sm:w-44"
-              value={filters.spellClass ?? ''}
-              onChange={(event) => select('spellClass', event.target.value)}
-            >
-              <option value="">Any class</option>
-              {classes.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <label className="grid min-w-36 flex-1 gap-1.5 text-sm font-medium sm:flex-none">
-            Book
-            <Select
-              containerClassName="sm:w-56"
-              value={filters.book ?? ''}
-              onChange={(event) => select('book', event.target.value)}
-            >
-              <option value="">Any book</option>
-              {books.map((key) => (
-                <option key={key} value={key}>
-                  {publicationOf({ ref: 'publication', key }).name}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <ListSort
-            value={filters.sort ?? 'level'}
-            options={SPELL_SORTS}
-            searching={Boolean(filters.q)}
-            onChange={(sort) =>
-              onChange({ ...filters, sort: sort === 'name' ? 'name' : undefined })
-            }
-          />
-        </form>
-      </search>
-      <output className="text-muted-foreground text-sm">
+      <ListToolbar>
+        <ListFind
+          label="Find in spells"
+          value={filters.q ?? ''}
+          debounce={150}
+          onChange={(text) => onChange({ ...filters, q: text.trim() || undefined })}
+        />
+        <ListFilter
+          label="Level"
+          all="Any level"
+          value={filters.level?.toString()}
+          options={LEVELS.map((label, level) => ({ value: String(level), label }))}
+          onChange={(level) => onChange({ ...filters, level: level ? Number(level) : undefined })}
+        />
+        <ListFilter
+          label="School"
+          all="Any school"
+          value={filters.school}
+          options={SPELL_SCHOOLS.map((school) => ({
+            value: school,
+            label: school.charAt(0).toUpperCase() + school.slice(1),
+          }))}
+          onChange={(school) => onChange({ ...filters, school })}
+        />
+        <ListFilter
+          label="Class"
+          all="Any class"
+          value={filters.spellClass}
+          options={classes}
+          onChange={(spellClass) => onChange({ ...filters, spellClass })}
+        />
+        <ListFilter
+          label="Book"
+          all="Any book"
+          wide
+          value={filters.book}
+          options={books.map((key) => ({
+            value: key,
+            label: publicationOf({ ref: 'publication', key }).name,
+          }))}
+          onChange={(book) => onChange({ ...filters, book })}
+        />
+        <ListSort
+          value={filters.sort ?? 'level'}
+          options={SPELL_SORTS}
+          searching={Boolean(filters.q)}
+          onChange={(sort) => onChange({ ...filters, sort: sort === 'name' ? 'name' : undefined })}
+        />
+      </ListToolbar>
+      <ListStatus>
         {results.length.toLocaleString()} {results.length === 1 ? 'spell' : 'spells'}
+        {filters.q ? ', best match first' : ''}
         {shown.length < results.length && ` · showing ${shown.length.toLocaleString()}`}
-      </output>
+      </ListStatus>
+      {!results.length && <p>Try another search or filter.</p>}
       <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {shown.map(({ key, spell }) => (
           <li key={key}>
@@ -163,7 +119,9 @@ export function SpellBrowse({
               search={{ dm }}
               className="border-border bg-card hover:border-primary grid gap-0.5 rounded-lg border p-3"
             >
-              <span className="font-semibold">{spell.name}</span>
+              <span className={filters.q ? 'font-normal' : 'font-semibold'}>
+                <Highlighted text={spell.name} ranges={queryRanges(spell.name, filters.q ?? '')} />
+              </span>
               <span className="text-muted-foreground text-xs">
                 {spellLevelLabel(spell)} · {publicationOf(spell.publication).name}
               </span>
