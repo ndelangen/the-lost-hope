@@ -22,7 +22,7 @@ type Doc = {
   slug: string
   name: string
   summary: string
-  /** Groups, creature type and printing labels: what an entry is filed under. */
+  /** Groups and printing labels: what an entry is filed under. */
   filed: string
   /** Printed text a player may read. */
   body: string
@@ -86,7 +86,6 @@ async function build(dm: boolean): Promise<Built> {
       summary: record.summary,
       filed: [
         ...groups,
-        record.creature?.type ?? '',
         ...record.printings.flatMap(({ label, variantName }) => [label, variantName ?? '']),
       ].join(' '),
       // Rules carry their text in the index; every other type's comes from the search words.
