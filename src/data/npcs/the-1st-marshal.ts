@@ -42,7 +42,7 @@ export default createNPC({
       'She disagrees with Light’s plan. She has seen what unlimited progress does and believes it cannot be sustained. But she does not oppose him: the rest of the world may find peace and advance, and she will let it be.',
     ],
     [
-      'What she wants is a way for Tombe to no longer need protection, and she cannot see one. Maybe, just maybe, Light will find it somehow. That is why she supports him, somewhat.',
+      'What she wants is a way for Tombe to no longer need protection, and she cannot see one. Maybe, just maybe, Light will find it somehow. That is why she supports him, somewhat. If Light could somehow break her oath, it might even work to his advantage, but no one can really know.',
     ],
   ],
   background: [
