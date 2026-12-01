@@ -1,3 +1,9 @@
+import {
+  compareCreatureFacets,
+  creatureCr,
+  creatureHabitats,
+  creatureType,
+} from './library-creature-facets'
 import type { monsterPrinting as MonsterPrinting } from './library-monsters'
 import {
   libraryTextSearchLoaded as printedTextLoaded,
@@ -7,6 +13,7 @@ import {
   libraryRecords,
   loadLibrarySearch as loadPrintedText,
   searchWords,
+  type LibraryIndexRecord,
   type LibraryType,
 } from './published-library-data'
 import { libraryTypes } from './published-library-routing'
@@ -47,16 +54,39 @@ export function libraryBrowseTypes(dm: boolean) {
   return new Set(dm ? libraryCatalogTypes : libraryPlayerTypes)
 }
 
+/** The groups an entry sits in: a creature's challenge rating, any other entry's own groups. */
+function groupsOf(record: LibraryIndexRecord) {
+  return record.type === 'monsters' ? [creatureCr(record)] : (record.groups ?? [record.group])
+}
+
+/** Distinct values in reading order: creature facets by their own order, others A to Z. */
+function sortedValues(type: LibraryType, values: Iterable<string>) {
+  return [...new Set(values)].toSorted((left, right) =>
+    type === 'monsters' ? compareCreatureFacets(left, right) : left.localeCompare(right),
+  )
+}
+
 export function libraryGroups(dm: boolean, type?: LibraryType) {
   if (!type) return []
-  return [
-    ...new Set(
-      libraryRecords([type])
-        .filter((entry) => dm || !entry.gmOnly)
-        .flatMap((entry) => entry.groups ?? [entry.group]),
-    ),
-  ].toSorted((left, right) => left.localeCompare(right))
+  return sortedValues(
+    type,
+    libraryRecords([type])
+      .filter((entry) => dm || !entry.gmOnly)
+      .flatMap(groupsOf),
+  )
 }
+
+/** The creature types and habitats the creature list can be narrowed to. */
+function creatureFilterOptions(dm: boolean) {
+  const creatures = libraryRecords(['monsters']).filter((entry) => dm || !entry.gmOnly)
+  return {
+    types: sortedValues('monsters', creatures.map(creatureType)),
+    habitats: sortedValues('monsters', creatures.flatMap(creatureHabitats)),
+  }
+}
+
+/** What narrows a list beyond search: its group, and for creatures their type and habitat. */
+export type LibraryFilters = { group?: string; creatureType?: string; habitat?: string }
 
 function normalize(text: string) {
   return text.normalize('NFKD').replaceAll(/\p{M}/gu, '').toLowerCase()
@@ -70,7 +100,7 @@ export function browseLibrary(
   dm: boolean,
   query?: string,
   type?: LibraryType,
-  group?: string,
+  { group, creatureType: wantedType, habitat }: LibraryFilters = {},
   printedText = true,
 ) {
   const term = normalize(query?.trim() ?? '')
@@ -78,10 +108,14 @@ export function browseLibrary(
   const words = term.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
   const entries = libraryRecords(type ? [type] : undefined).flatMap((record) => {
     if (!dm && record.gmOnly) return []
-    const { name, slug, summary, group: mainGroup, groups = [mainGroup], price, art } = record
-    if (group && !groups.includes(group)) return []
+    const { name, slug, summary, group: printedGroup, groups = [printedGroup], price, art } = record
+    const listedIn = groupsOf(record)
+    if (group && !listedIn.includes(group)) return []
+    const creature = record.type === 'monsters' ? creatureType(record) : undefined
+    if (wantedType && creature !== wantedType) return []
+    if (habitat && !creatureHabitats(record).includes(habitat)) return []
     if (words.length) {
-      const searchable = [name, summary, ...groups, price ?? '']
+      const searchable = [name, summary, ...groups, creature ?? '', price ?? '']
       // Printed words come from the search module; rules arrive with their text.
       const printed = printedText ? searchWords.get(record.type + '/' + record.slug) : undefined
       if (printed) searchable.push(printed.player, dm ? printed.gm : '')
@@ -114,7 +148,7 @@ export function browseLibrary(
         name,
         slug,
         summary,
-        group: mainGroup,
+        group: listedIn[0] ?? printedGroup,
         type: record.type,
         price,
         // Bulk painting put some pictures on a later printing (often the older book's).
@@ -138,7 +172,11 @@ export function browseLibrary(
       )
     : entries.toSorted(
         (left, right) =>
-          (type ? left.group.localeCompare(right.group) : 0) || left.name.localeCompare(right.name),
+          (type === 'monsters'
+            ? compareCreatureFacets(left.group, right.group)
+            : type
+              ? left.group.localeCompare(right.group)
+              : 0) || left.name.localeCompare(right.name),
       )
 }
 
@@ -208,11 +246,10 @@ const RESULTS_PER_PAGE = 36
 
 export type LibraryBrowseEntry = ReturnType<typeof browseLibrary>[number]
 
-export type LibraryBrowseQuery = {
+export type LibraryBrowseQuery = LibraryFilters & {
   dm: boolean
   q?: string
   type?: LibraryType
-  group?: string
   page?: number
 }
 
@@ -223,10 +260,11 @@ export type LibraryBrowseQuery = {
  * `loadLibrarySearch` has run.
  */
 export function libraryBrowseView(
-  { dm, q, type, group, page }: LibraryBrowseQuery,
+  { dm, q, type, page, ...filters }: LibraryBrowseQuery,
   printedText: boolean,
 ) {
-  const entries = browseLibrary(dm, q, type, group, printedText)
+  const { group } = filters
+  const entries = browseLibrary(dm, q, type, filters, printedText)
   const pageCount = Math.max(1, Math.ceil(entries.length / RESULTS_PER_PAGE))
   // Until printed-text matches load, the list is partial: keep the requested page and hold the
   // count back rather than show a number that is about to change.
@@ -246,6 +284,7 @@ export function libraryBrowseView(
     currentPage,
     pending,
     groups: libraryGroups(dm, type),
+    creatureFilters: type === 'monsters' ? creatureFilterOptions(dm) : undefined,
   }
 }
 

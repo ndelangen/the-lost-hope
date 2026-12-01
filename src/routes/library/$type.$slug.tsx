@@ -155,7 +155,14 @@ function LibraryEntryPage() {
           <Link
             to="/library/$type"
             params={{ type }}
-            search={{ dm: search.dm, q: search.q, group: search.group, page: search.page }}
+            search={{
+              dm: search.dm,
+              q: search.q,
+              group: search.group,
+              creatureType: search.creatureType,
+              habitat: search.habitat,
+              page: search.page,
+            }}
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />

@@ -21,7 +21,14 @@ export const Route = createFileRoute('/library/$type/')({
     if (!isLibraryType(type) || !libraryBrowseTypes(Boolean(search.dm)).has(type)) throw notFound()
     return { libraryType: type }
   },
-  loaderDeps: ({ search: { dm, q, group, page } }) => ({ dm, q, group, page }),
+  loaderDeps: ({ search: { dm, q, group, creatureType, habitat, page } }) => ({
+    dm,
+    q,
+    group,
+    creatureType,
+    habitat,
+    page,
+  }),
   // The page's results are built here, so the browser hydrates without the type's whole index.
   loader: async ({ context: { libraryType }, deps }) => {
     const library = await import('#/lib/published-library')
@@ -45,21 +52,28 @@ export const Route = createFileRoute('/library/$type/')({
 function LibraryTypePage() {
   const { libraryType } = Route.useRouteContext()
   const { view } = Route.useLoaderData()
-  const { dm, q, group, page } = Route.useSearch()
+  const { dm, q, group, creatureType, habitat, page } = Route.useSearch()
   const navigate = Route.useNavigate()
   return (
     <LibraryBrowse
       type={libraryType}
       dm={dm}
       q={q}
-      group={group}
+      filters={{ group, creatureType, habitat }}
       page={page}
       view={view}
-      onSearch={(query, nextGroup) => void navigate({ search: { dm, q: query, group: nextGroup } })}
+      onSearch={(query, filters) => void navigate({ search: { dm, q: query, ...filters } })}
       onPage={(nextPage) =>
         // Growing the list keeps the reader's place and adds no history step.
         void navigate({
-          search: { dm, q, group, page: nextPage === 1 ? undefined : nextPage },
+          search: {
+            dm,
+            q,
+            group,
+            creatureType,
+            habitat,
+            page: nextPage === 1 ? undefined : nextPage,
+          },
           replace: true,
           resetScroll: false,
         })

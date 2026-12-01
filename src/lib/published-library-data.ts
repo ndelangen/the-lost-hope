@@ -50,6 +50,8 @@ type LibraryRecord = {
   rating?: { cool: number; useful: number }
   art?: readonly LibraryArt[]
   gmOnly?: boolean
+  /** A typed creature's facets the creature list groups by, read from its stat block. */
+  creature?: { cr?: string; type?: string; habitats?: readonly string[] }
   printings: readonly [LibraryPrinting, ...LibraryPrinting[]]
 }
 

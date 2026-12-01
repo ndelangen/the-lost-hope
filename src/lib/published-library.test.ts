@@ -44,10 +44,10 @@ test('DM search finds hidden text and the selected printing controls the mechani
 
 test('name search favors exact matches and stock can be filtered by shop', () => {
   expect(browseLibrary(false, 'torch', 'items')[0]?.slug).toBe('torch')
-  expect(browseLibrary(false, 'torch', 'items', 'General store')[0]?.slug).toBe('torch')
-  expect(browseLibrary(false, 'torch', 'items', 'Emporium').map(({ slug }) => slug)).not.toContain(
-    'torch',
-  )
+  expect(browseLibrary(false, 'torch', 'items', { group: 'General store' })[0]?.slug).toBe('torch')
+  expect(
+    browseLibrary(false, 'torch', 'items', { group: 'Emporium' }).map(({ slug }) => slug),
+  ).not.toContain('torch')
   expect(getLibraryEntry('items', 'torch', false)?.price).toBe('1 cp')
 })
 
@@ -138,4 +138,17 @@ test('retains incomplete printings with their status, hold notes, and existing a
   const player = getLibraryEntry('monsters', 'axolotl-giant', false)!
   expect(player.selected.status).toBeUndefined()
   expect(player.sections).toEqual([])
+})
+
+test('groups creatures by challenge rating and narrows them by type and habitat', () => {
+  const swampUndead = browseLibrary(true, undefined, 'monsters', {
+    group: 'CR 1',
+    creatureType: 'Undead',
+    habitat: 'Swamp',
+  })
+  expect(swampUndead.length).toBeGreaterThan(0)
+  expect(new Set(swampUndead.map(({ group }) => group))).toEqual(new Set(['CR 1']))
+  const all = browseLibrary(true, undefined, 'monsters')
+  expect(all[0]?.group).toBe('CR 0')
+  expect(all.at(-1)?.group).toBe('No challenge rating')
 })
