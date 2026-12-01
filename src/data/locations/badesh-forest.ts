@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiForest',
   type: 'wilderness',
   parent: refs.locations.reve,
-  at: [578, 455],
+  at: [1300, 1700],
   notes: [
     [
       'A forest between the ',

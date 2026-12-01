@@ -7,7 +7,7 @@ export default createLocation({
   type: 'settlement',
   size: 'town',
   parent: refs.locations.reve,
-  at: [262, 560],
+  at: [720, 1500],
   notes: [
     [
       'A rugged forest town of about 2,000 people in a cove at the foot of the mountains, hometown of ',
