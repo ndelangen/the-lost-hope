@@ -126,6 +126,11 @@ import stables_at_skynet_s_second_best_inn from './stables-at-skynet-s-second-be
 import stefanio_s_magic_shop from './stefanio-s-magic-shop.ts'
 import swallowed_war_machine from './swallowed-war-machine.ts'
 import swift_s_room_at_skynet_s_second_best_inn from './swift-s-room-at-skynet-s-second-best-inn.ts'
+import sylvaranth_bunker from './sylvaranth-bunker.ts'
+import sylvaranth_council_tree from './sylvaranth-council-tree.ts'
+import sylvaranth_runestones from './sylvaranth-runestones.ts'
+import sylvaranth_trade_landing from './sylvaranth-trade-landing.ts'
+import sylvaranth_war_memorial from './sylvaranth-war-memorial.ts'
 import sylvaranth from './sylvaranth.ts'
 import sylvia_s_quarters from './sylvia-s-quarters.ts'
 import tempest_secret_shipyard from './tempest-secret-shipyard.ts'
@@ -193,6 +198,11 @@ export default {
   the_eastern_gulf,
   the_southern_ocean,
   sylvaranth,
+  sylvaranth_bunker,
+  sylvaranth_council_tree,
+  sylvaranth_runestones,
+  sylvaranth_trade_landing,
+  sylvaranth_war_memorial,
   ride_the_lightning_main_deck,
   master_of_puppets_main_deck,
   ride_the_lightning_gun_deck,

@@ -16,8 +16,10 @@ export default createItem({
       ' on ',
       refs.locations.cendree,
       ', the other in ',
+      refs.locations.sylvaranth_bunker,
+      ', an old bunker in the cliff at ',
       refs.locations.sylvaranth,
-      '. They link only to each other. Nobody knows why one sits there; perhaps it stands in an ancient ruin.',
+      '. They link only to each other. Nobody knows why one sits there.',
     ],
     [
       'They carry only objects, never a living creature. A corpse is an object, so the dead can cross. ',

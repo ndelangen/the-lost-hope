@@ -109884,6 +109884,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/cave-entrance.html",
       "usedIn": [
         "src/data/locations/fajanet-tunnels.ts",
+        "src/data/locations/sylvaranth-bunker.ts",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -128044,7 +128045,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/dolmen.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/sylvaranth-war-memorial.ts"
+      ]
     },
     {
       "id": "gi/GiDolphin",
@@ -208652,7 +208655,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/rune-stone.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/sylvaranth-runestones.ts"
+      ]
     },
     {
       "id": "gi/GiRuneSword",
@@ -242520,7 +242525,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/caro-asercion/treehouse.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/sylvaranth-council-tree.ts"
+      ]
     },
     {
       "id": "gi/GiTreeRoots",
@@ -255364,6 +255371,7 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/wooden-crate.html",
       "usedIn": [
+        "src/data/locations/sylvaranth-trade-landing.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/the-clogged-mill.ts",

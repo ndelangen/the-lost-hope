@@ -13569,6 +13569,7 @@
   "assets/images/maps/skynet.png": {"sha256":"d6bd408bbf57c0fffc300afed99f68e2448012c3c0a17c123a95a0006bf9e10e","bytes":3063690},
   "assets/images/maps/stables-at-skynet-s-second-best-inn.png": {"sha256":"ecb76d913b22253241302dff030cfe3b16b8b26dbc32a6ce18f68bb192465197","bytes":2874355},
   "assets/images/maps/swift-s-room-at-skynet-s-second-best-inn.png": {"sha256":"edaa30d18f5f59316340afc8331fdb40bb3dd7a075ae34c8c50fb9b1c8406e6a","bytes":2696815},
+  "assets/images/maps/sylvaranth.png": {"sha256":"1917e872ea89adafe81048c34a48d189df801ccc81b4fef72a62510de94154a7","bytes":4396071},
   "assets/images/maps/tempest.png": {"sha256":"980aaa254ac11dc39b223dae6d0fff6bd4af29a9ccd58685338568e58d334b45","bytes":3211151},
   "assets/images/maps/temple-of-the-serpent-eclipse.png": {"sha256":"d602a07677a8eceeae6368ba290ee05bfbb561427954a8f67ffd54c90f14864c","bytes":2857540},
   "assets/images/maps/temple-of-the-watchers.png": {"sha256":"1fd23cf7245269b2b0e8633be9a532808a1ac0cf26ff9402ed31c5e440c0acbe","bytes":4163097},

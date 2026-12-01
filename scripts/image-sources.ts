@@ -797,6 +797,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/selane.png',
   },
   {
+    id: 'location-map-sylvaranth',
+    role: 'map',
+    logicalSource: '/assets/maps/sylvaranth.jpg',
+    repositoryPath: 'assets/images/maps/sylvaranth.png',
+  },
+  {
     id: 'location-map-silencio',
     role: 'map',
     logicalSource: '/assets/maps/silencio.jpg',
