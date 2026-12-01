@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiPowerGenerator',
   type: 'building',
   parent: refs.locations.the_caves_of_steel,
-  at: [800, 450],
+  at: [2036, 1440],
   notes: [
     [
       'The generator that powers ',

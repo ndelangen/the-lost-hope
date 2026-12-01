@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-abyss-illustration.webp',
   type: 'landmark',
   parent: refs.locations.the_caves_of_steel,
-  at: [525, 620],
+  at: [1484, 1266],
   notes: [
     [
       'A great shaft that runs the length of ',
