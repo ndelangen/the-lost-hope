@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiAquarium',
   type: 'building',
   parent: refs.locations.the_caves_of_steel,
-  at: [300, 450],
+  at: [1448, 744],
   notes: [
     [
       'Holding rooms where the fleet keeps its sentient catch alive: creatures of the sea, caged in water and waiting.',

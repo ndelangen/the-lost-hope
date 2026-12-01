@@ -8,6 +8,7 @@ export default createLocation({
   type: 'settlement',
   parent: refs.locations.the_marshal_s_waters,
   at: [1520, 1222],
+  map: { url: '/assets/maps/the-caves-of-steel.jpg', width: 3072, height: 2048 },
   notes: [
     [
       'A whole nation living in a giant cave of steel beneath the surface of ',

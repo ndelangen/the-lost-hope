@@ -7,7 +7,7 @@ export default createLocation({
   illustration: '/assets/locations/the-grand-hall-illustration.webp',
   type: 'building',
   parent: refs.locations.the_caves_of_steel,
-  at: [525, 400],
+  at: [1600, 500],
   notes: [
     [
       'The great common hall of ',

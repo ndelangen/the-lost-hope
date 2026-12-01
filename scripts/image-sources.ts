@@ -911,6 +911,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/tombe.png',
   },
   {
+    id: 'location-map-the-caves-of-steel',
+    role: 'map',
+    logicalSource: '/assets/maps/the-caves-of-steel.jpg',
+    repositoryPath: 'assets/images/maps/the-caves-of-steel.png',
+  },
+  {
     id: 'location-map-onana-tempest-s-estate',
     role: 'map',
     logicalSource: '/assets/maps/onana-tempest-s-estate.jpg',
