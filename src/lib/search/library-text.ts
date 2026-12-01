@@ -112,6 +112,7 @@ export async function searchLibraryText(query: string, options: LibraryTextOptio
     fuzzy: options.fuzzy,
     filter: options.groups ? (id) => options.groups!.has(docs.get(id)!.group) : undefined,
     nameOf: (id) => docs.get(id)?.name,
+    anyWord: true,
   })
   const grouped = new Map<SiteGroupKey, SiteHit[]>()
   for (const result of results) {

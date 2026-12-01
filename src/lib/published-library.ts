@@ -18,6 +18,7 @@ import {
   type LibraryType,
 } from './published-library-data'
 import { libraryTypes } from './published-library-routing'
+import { createSearchIndex, normalizeSearchText, rankSearch } from './search/engine'
 import { allAbilities } from './stat-block'
 
 export {
@@ -97,17 +98,93 @@ export type LibraryFilters = {
 
 /** The letter a name files under in an A-to-Z list, or "#" for a name that starts otherwise. */
 function initial(name: string) {
-  const letter = normalize(name).charAt(0)
+  const letter = normalizeSearchText(name).charAt(0)
   return /\p{L}/u.test(letter) ? letter.toUpperCase() : '#'
 }
 
-function normalize(text: string) {
-  return text.normalize('NFKD').replaceAll(/\p{M}/gu, '').toLowerCase()
+type IndexedEntry = {
+  id: string
+  name: string
+  /** Groups, creature type, printing labels and price: what an entry is filed under. */
+  filed: string
+  summary: string
+  /** Printed text a player may read, and a DM search's typed ability names. */
+  body: string
+  /** Printed text only the DM sees. */
+  gm: string
+}
+
+type BrowseIndex = ReturnType<typeof createSearchIndex<IndexedEntry>>
+
+/** Search indexes by the types they hold, the reader, and how much text had loaded. */
+const browseIndexes = new Map<string, BrowseIndex>()
+
+/** The words of a record search matches: printed text once loaded; rules always carry theirs. */
+function indexedEntry(record: LibraryIndexRecord, dm: boolean, printedText: boolean): IndexedEntry {
+  const { name, summary, group, groups = [group], price } = record
+  const filed = [...groups, record.type === 'monsters' ? creatureType(record) : '', price ?? '']
+  const body: string[] = []
+  const gm: string[] = []
+  const printed = printedText ? searchWords.get(record.type + '/' + record.slug) : undefined
+  if (printed) {
+    body.push(printed.player)
+    if (dm) gm.push(printed.gm)
+  }
+  for (const printing of record.printings) {
+    filed.push(printing.label, printing.edition ?? '', printing.variantName ?? '')
+    const text = (sections: readonly { title: string; lines: readonly string[] }[] = []) =>
+      sections.flatMap(({ title, lines }) => [title, ...lines])
+    // Rules always carry their text; other entries' text may be loaded on the server only.
+    if (!printed && (printedText || record.type === 'rules')) {
+      body.push(...text(printing.player))
+      if (dm) gm.push(...text(printing.gm))
+    }
+    const typed =
+      dm &&
+      printing.typed &&
+      'monster' in printing.typed &&
+      typedMonsterPrinting?.(printing.typed.monster, printing.typed.publication)
+    if (typed)
+      body.push(
+        ...allAbilities(typed.printing.stats).map((ability) => ability.name),
+        // Its optional abilities too, such as Summoner and its Summon Demon action.
+        ...(typed.printing.stats.options ?? []).flatMap((option) => [
+          option.name,
+          ...option.abilities.map((ability) => ability.name),
+        ]),
+      )
+  }
+  return {
+    id: record.type + '/' + record.slug,
+    name,
+    filed: filed.join(' '),
+    summary,
+    body: body.join(' '),
+    gm: gm.join(' '),
+  }
+}
+
+/** The ranked search over some types' entries, built once for each state of loaded text. */
+function browseIndex(types: readonly LibraryType[], dm: boolean, printedText: boolean) {
+  const withText = printedText && printedTextLoaded()
+  const key = [types.join(','), dm, withText, dm && typedMonsterPrinting !== undefined].join('|')
+  let index = browseIndexes.get(key)
+  if (!index) {
+    index = createSearchIndex<IndexedEntry>(['name', 'filed', 'summary', 'body', 'gm'])
+    index.addAll(
+      libraryRecords(types)
+        .filter((record) => dm || !record.gmOnly)
+        .map((record) => indexedEntry(record, dm, printedText)),
+    )
+    browseIndexes.set(key, index)
+  }
+  return index
 }
 
 /**
- * Entries matching a search. `printedText` also matches words inside printed text, once
- * `loadLibrarySearch` has run; leave it off for a render that must match the server's.
+ * Entries matching a search, best match first, or every entry in list order without one.
+ * `printedText` also matches words inside printed text, once `loadLibrarySearch` has run; leave
+ * it off for a render that must match the server's.
  */
 export function browseLibrary(
   dm: boolean,
@@ -116,46 +193,28 @@ export function browseLibrary(
   { group, creatureType: wantedType, habitat, sort }: LibraryFilters = {},
   printedText = true,
 ) {
-  const term = normalize(query?.trim() ?? '')
-  // Split like the search index does, so "half-orc" finds printed "half-orc".
-  const words = term.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
-  const entries = libraryRecords(type ? [type] : undefined).flatMap((record) => {
+  const types = type ? [type] : [...libraryCatalogTypes]
+  const term = query?.trim() ?? ''
+  const scores = term
+    ? new Map(
+        rankSearch(browseIndex(types, dm, printedText), term, {
+          boost: { name: 6, filed: 2, summary: 1.5, body: 1, ...(dm && { gm: 0.8 }) },
+          nameOf: (id) => {
+            const [kind = '', slug = ''] = id.split('/')
+            return libraryRecord(kind as LibraryType, slug)?.name
+          },
+        }).results.map(({ id, score }) => [id as string, score]),
+      )
+    : undefined
+  const entries = libraryRecords(types).flatMap((record) => {
     if (!dm && record.gmOnly) return []
-    const { name, slug, summary, group: printedGroup, groups = [printedGroup], price, art } = record
+    const score = scores?.get(record.type + '/' + record.slug)
+    if (scores && score === undefined) return []
+    const { name, slug, summary, group: printedGroup, price, art } = record
     const listedIn = groupsOf(record)
     if (group && !listedIn.includes(group)) return []
-    const creature = record.type === 'monsters' ? creatureType(record) : undefined
-    if (wantedType && creature !== wantedType) return []
+    if (wantedType && record.type === 'monsters' && creatureType(record) !== wantedType) return []
     if (habitat && !creatureHabitats(record).includes(habitat)) return []
-    if (words.length) {
-      const searchable = [name, summary, ...groups, creature ?? '', price ?? '']
-      // Printed words come from the search module; rules arrive with their text.
-      const printed = printedText ? searchWords.get(record.type + '/' + record.slug) : undefined
-      if (printed) searchable.push(printed.player, dm ? printed.gm : '')
-      for (const printing of record.printings) {
-        searchable.push(printing.label, printing.edition ?? '', printing.variantName ?? '')
-        const sections = [...(printing.player ?? []), ...(dm ? (printing.gm ?? []) : [])]
-        // Rules always carry their text; other entries' text may be loaded on the server only.
-        if (!printed && (printedText || record.type === 'rules'))
-          searchable.push(...sections.flatMap(({ title, lines }) => [title, ...lines]))
-        const typed =
-          dm &&
-          printing.typed &&
-          'monster' in printing.typed &&
-          typedMonsterPrinting?.(printing.typed.monster, printing.typed.publication)
-        if (typed)
-          searchable.push(
-            ...allAbilities(typed.printing.stats).map(({ name }) => name),
-            // Its optional abilities too, such as Summoner and its Summon Demon action.
-            ...(typed.printing.stats.options ?? []).flatMap((option) => [
-              option.name,
-              ...option.abilities.map((ability) => ability.name),
-            ]),
-          )
-      }
-      const text = normalize(searchable.join(' '))
-      if (!words.every((word) => text.includes(word))) return []
-    }
     return [
       {
         name,
@@ -170,22 +229,13 @@ export function browseLibrary(
         price,
         // Bulk painting put some pictures on a later printing (often the older book's).
         art: art?.[0] ?? record.printings.find((printing) => printing.art?.length)?.art?.[0],
+        score: score ?? 0,
       },
     ]
   })
-  function rank(name: string) {
-    const normalized = normalize(name)
-    return normalized === term
-      ? 0
-      : normalized.startsWith(term)
-        ? 1
-        : normalized.includes(term)
-          ? 2
-          : 3
-  }
-  return term
+  return scores
     ? entries.toSorted(
-        (left, right) => rank(left.name) - rank(right.name) || left.name.localeCompare(right.name),
+        (left, right) => right.score - left.score || left.name.localeCompare(right.name),
       )
     : entries.toSorted(
         (left, right) =>
@@ -291,7 +341,8 @@ export function libraryBrowseView(
   const currentPage = pending ? (page ?? 1) : Math.min(page ?? 1, pageCount)
   const sections: { label: string; entries: LibraryBrowseEntry[] }[] = []
   for (const entry of entries.slice(0, currentPage * RESULTS_PER_PAGE)) {
-    const label = type ? (group ?? entry.group) : libraryTypes[entry.type]
+    // A search lists one type's matches best first, rather than scattered under its groups.
+    const label = !type ? libraryTypes[entry.type] : q ? 'Best matches' : (group ?? entry.group)
     const section = sections.find((candidate) => candidate.label === label)
     if (section) section.entries.push(entry)
     else sections.push({ label, entries: [entry] })

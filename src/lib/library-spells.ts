@@ -2,6 +2,8 @@ import books from '#/data/library/spells/_index'
 import type { EntityRef } from '#/definitions/kind'
 import type { Spell } from '#/definitions/library'
 
+import { createSearchIndex, rankSearch } from './search/engine'
+
 /** Every spell the library holds, by spell key. */
 export const spells: Readonly<Record<string, Spell>> = Object.assign({}, ...books)
 
@@ -21,35 +23,54 @@ export type SpellFilters = {
   book?: string
 }
 
-function normalize(text: string) {
-  return text.normalize('NFKD').replaceAll(/\p{M}/gu, '').toLowerCase()
+type IndexedSpell = { id: string; name: string; filed: string; text: string }
+
+let spellIndex: ReturnType<typeof createSearchIndex<IndexedSpell>> | undefined
+
+/** The ranked search over every spell: its name, school and classes, and its text. */
+function spellSearch() {
+  if (!spellIndex) {
+    spellIndex = createSearchIndex<IndexedSpell>(['name', 'filed', 'text'])
+    spellIndex.addAll(
+      Object.entries(spells).map(([key, spell]) => ({
+        id: key,
+        name: spell.name,
+        filed: [spell.school, ...spell.classes].join(' '),
+        text: spell.text
+          .flat()
+          .map((part) => (typeof part === 'string' ? part : ''))
+          .join(' '),
+      })),
+    )
+  }
+  return spellIndex
 }
 
-/** Spells matching a search, by level then name, with their keys. */
+/** Spells matching a search, best match first, or by level then name without one. */
 export function browseSpells({ q, level, school, spellClass, book }: SpellFilters) {
-  const words = normalize(q ?? '')
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean)
+  const scores = q?.trim()
+    ? new Map(
+        rankSearch(spellSearch(), q, {
+          boost: { name: 6, filed: 2, text: 1 },
+          nameOf: (key) => spells[key]?.name,
+        }).results.map(({ id, score }) => [id as string, score]),
+      )
+    : undefined
   return Object.entries(spells)
-    .filter(([, spell]) => {
+    .filter(([key, spell]) => {
+      if (scores && !scores.has(key)) return false
       if (level !== undefined && spell.level !== level) return false
       if (school && spell.school !== school) return false
       if (spellClass && !spell.classes.includes(spellClass)) return false
       if (book && spell.publication.key !== book) return false
-      if (!words.length) return true
-      const text = normalize(
-        [
-          spell.name,
-          ...spell.text.flat().map((part) => (typeof part === 'string' ? part : '')),
-        ].join(' '),
-      )
-      const name = normalize(spell.name)
-      return words.every((word) => text.includes(word) || name.includes(word))
+      return true
     })
     .map(([key, spell]) => ({ key, spell }))
     .toSorted(
       (left, right) =>
-        left.spell.level - right.spell.level || left.spell.name.localeCompare(right.spell.name),
+        (scores ? scores.get(right.key)! - scores.get(left.key)! : 0) ||
+        left.spell.level - right.spell.level ||
+        left.spell.name.localeCompare(right.spell.name),
     )
 }
 

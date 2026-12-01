@@ -13,6 +13,7 @@ import {
   type DifficultyBand,
   type DifficultyBudget,
 } from '#/lib/encounter-difficulty'
+import { rankList } from '#/lib/search/engine'
 import { cn } from '#/lib/utils'
 
 import { ActionButton, IconButton } from './icon-button'
@@ -106,10 +107,7 @@ export function AddEnemiesSheet({
     })
   const addedXp = picks.reduce((sum, { option, count }) => sum + xpForCr(option.cr) * count, 0)
 
-  const needle = query.trim().toLocaleLowerCase()
-  const matches = needle
-    ? candidates.filter((candidate) => candidate.name.toLocaleLowerCase().includes(needle))
-    : []
+  const matches = query.trim() ? rankList(candidates, query, (candidate) => candidate.name) : []
 
   return (
     <aside
@@ -278,7 +276,7 @@ export function AddEnemiesSheet({
                     </li>
                   ))}
                 </ul>
-              ) : needle ? (
+              ) : query.trim() ? (
                 <p className="text-muted-foreground text-sm">No NPC or beast by that name.</p>
               ) : null}
             </section>

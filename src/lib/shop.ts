@@ -3,6 +3,8 @@ import type { Equipment, ITEM_CATEGORIES, ITEM_RARITIES, MagicItem } from '#/def
 import type { Price } from '#/definitions/price'
 import type { Shop, ShopType, StockItem, StockLine } from '#/definitions/shop'
 
+import { rankList } from './search/engine'
+
 type Rarity = (typeof ITEM_RARITIES)[number]
 type Category = (typeof ITEM_CATEGORIES)[number]
 
@@ -325,31 +327,19 @@ export function withShopPrice(
   return { ...rest, price }
 }
 
-/**
- * Items matching a search, best first: names that start with the words, then names with a word
- * that starts with them, then any other name containing them. Items already in stock are left out.
- */
+/** Items matching a search, best first, as every search ranks. Items already in stock are left out. */
 export function searchStockItems<Entry extends { item: StockItem; name: string }>(
   query: string,
   entries: readonly Entry[],
   stock: readonly StockLine[],
   limit: number,
 ): { matches: Entry[]; more: number } {
-  const words = query.trim().toLowerCase()
-  if (words.length < 2) return { matches: [], more: 0 }
+  if (query.trim().length < 2) return { matches: [], more: 0 }
   const listed = new Set(stock.map(stockLineKey))
-  const ranked = entries.flatMap((entry) => {
-    if (listed.has(stockLineKey(entry))) return []
-    const name = entry.name.toLowerCase()
-    const at = name.indexOf(words)
-    if (at === -1) return []
-    return [{ entry, rank: at === 0 ? 0 : /[\s(-]/.test(name[at - 1]!) ? 1 : 2 }]
-  })
-  ranked.sort((a, b) => a.rank - b.rank || a.entry.name.localeCompare(b.entry.name))
-  return {
-    matches: ranked.slice(0, limit).map(({ entry }) => entry),
-    more: Math.max(0, ranked.length - limit),
-  }
+  const ranked = rankList(entries, query, (entry) => entry.name).filter(
+    (entry) => !listed.has(stockLineKey(entry)),
+  )
+  return { matches: ranked.slice(0, limit), more: Math.max(0, ranked.length - limit) }
 }
 
 /**
