@@ -186355,13 +186355,7 @@
         ]
       }
     ],
-    "groups": ["Fifth edition compatible"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/tosculi-library-94a8c87ecff98cd6.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
+    "groups": ["Fifth edition compatible"]
   },
   {
     "type": "species",
