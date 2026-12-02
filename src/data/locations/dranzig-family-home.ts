@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Dranzig Family Home',
+  illustration: '/assets/locations/dranzig-family-home-illustration.webp',
   icon: 'gi/GiHut',
   type: 'building',
   parent: refs.locations.badesh,

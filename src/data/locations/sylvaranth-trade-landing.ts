@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvaranth Trade Landing',
+  illustration: '/assets/locations/sylvaranth-trade-landing-illustration.webp',
   icon: 'gi/GiWoodenCrate',
   type: 'building',
   parent: refs.locations.sylvaranth,

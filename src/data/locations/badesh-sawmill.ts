@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Sawmill',
+  illustration: '/assets/locations/badesh-sawmill-illustration.webp',
   icon: 'gi/GiCircularSawblade',
   type: 'building',
   parent: refs.locations.badesh,

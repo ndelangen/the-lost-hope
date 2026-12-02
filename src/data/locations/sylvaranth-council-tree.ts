@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvaranth Council Tree',
+  illustration: '/assets/locations/sylvaranth-council-tree-illustration.webp',
   icon: 'gi/GiTreehouse',
   type: 'building',
   parent: refs.locations.sylvaranth,

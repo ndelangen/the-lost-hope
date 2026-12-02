@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvaranth Bunker',
+  illustration: '/assets/locations/sylvaranth-bunker-illustration.webp',
   icon: 'gi/GiCaveEntrance',
   type: 'landmark',
   parent: refs.locations.sylvaranth,

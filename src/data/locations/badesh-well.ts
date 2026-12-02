@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Well',
+  illustration: '/assets/locations/badesh-well-illustration.webp',
   icon: 'gi/GiWell',
   type: 'landmark',
   parent: refs.locations.badesh,

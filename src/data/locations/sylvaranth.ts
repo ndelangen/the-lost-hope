@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvaranth',
+  illustration: '/assets/locations/sylvaranth-illustration.webp',
   icon: 'gi/GiElfEar',
   type: 'region',
   parent: refs.locations.selane,

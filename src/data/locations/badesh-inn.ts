@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Inn',
+  illustration: '/assets/locations/badesh-inn-illustration.webp',
   icon: 'gi/GiTavernSign',
   type: 'building',
   parent: refs.locations.badesh,

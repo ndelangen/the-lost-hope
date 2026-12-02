@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Square',
+  illustration: '/assets/locations/badesh-square-illustration.webp',
   icon: 'gi/GiCrossroad',
   type: 'landmark',
   parent: refs.locations.badesh,

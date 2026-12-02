@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Guardhouse',
+  illustration: '/assets/locations/badesh-guardhouse-illustration.webp',
   icon: 'gi/GiGuardedTower',
   type: 'building',
   parent: refs.locations.badesh,

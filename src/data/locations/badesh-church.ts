@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Church',
+  illustration: '/assets/locations/badesh-church-illustration.webp',
   icon: 'lucide/Church',
   type: 'building',
   parent: refs.locations.badesh,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Forest Near Badesh',
+  illustration: '/assets/locations/badesh-forest-illustration.webp',
   icon: 'gi/GiForest',
   type: 'wilderness',
   parent: refs.locations.reve,
