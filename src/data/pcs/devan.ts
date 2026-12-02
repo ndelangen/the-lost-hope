@@ -14,6 +14,7 @@ export default createPC({
   ],
   status: 'active',
   species: 'Half-Orc',
+  height: 2.1,
   class: 'Paladin',
   level: 5,
   stats: {

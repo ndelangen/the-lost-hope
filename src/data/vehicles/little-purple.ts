@@ -6,6 +6,7 @@ export default createVehicle({
   icon: 'gi/GiShipBow',
   class: 'airship',
   travels: ['air', 'sea'],
+  size: { length: 34, beam: 9, decks: 2 },
   armament: [{ count: 2, weapon: 'cannon' }],
   owner: refs.organizations.beasts_and_dwarf,
   notes: [
