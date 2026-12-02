@@ -3,14 +3,15 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The crew that never left',
-  location: refs.locations.the_old_battlefield,
+  location: refs.locations.the_crashed_battleship,
+  battleMaps: [refs.locations.the_crashed_battleship, refs.locations.the_crashed_battleship_hold],
   illustrations: ['/assets/scenes/the-crew-that-never-left.webp'],
   setup: [
     [
       'A job from ',
       refs.scenes.the_rustmoor_job_board,
-      ': a scrap dealer sent two men into the hold of a crashed battleship on ',
-      refs.locations.the_old_battlefield,
+      ': a scrap dealer sent two men into the hold of ',
+      refs.locations.the_crashed_battleship,
       ', and they did not come back. Clear it. 120 gp, and first pick of whatever is down there.',
     ],
     [
@@ -19,12 +20,14 @@ export default createScene({
   ],
   beats: [
     {
-      title: 'Down the hatch',
+      title: 'Through the deck',
       lines: [
         {
           do: [
             [
-              'A dark, tilted hold. Torn hammocks, scattered gnawed bones, and the dealer’s two men, or what is left of them. Something scrapes in the dark.',
+              'The hatch is choked with rubble. The rotten planks in the middle of the deck give way, and the party drops into ',
+              refs.locations.the_crashed_battleship_crew_berth,
+              ', in pitch dark. Torn hammocks, scattered gnawed bones, and the dealer’s two men, or what is left of them. Something scrapes in the dark.',
             ],
           ],
         },
@@ -53,7 +56,9 @@ export default createScene({
         {
           do: [
             [
-              'At the end of the hold, a cabin door hangs open. Inside, a figure in a rotted officer’s coat stands over a chart table, as if still plotting a course. The stench hits first.',
+              'At the stern end of the hold, the door of ',
+              refs.locations.the_crashed_battleship_captain_s_cabin,
+              ' hangs open. Inside, a figure in a rotted officer’s coat stands over a chart table, as if still plotting a course. The stench hits first.',
             ],
           ],
         },

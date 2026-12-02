@@ -486,6 +486,13 @@ export const refs = {
     scrapwheel_mill_yard: ref('location', 'scrapwheel_mill_yard'),
     the_rustmoor_midden: ref('location', 'the_rustmoor_midden'),
     the_old_battlefield: ref('location', 'the_old_battlefield'),
+    the_crashed_battleship: ref('location', 'the_crashed_battleship'),
+    the_crashed_battleship_hold: ref('location', 'the_crashed_battleship_hold'),
+    the_crashed_battleship_crew_berth: ref('location', 'the_crashed_battleship_crew_berth'),
+    the_crashed_battleship_captain_s_cabin: ref(
+      'location',
+      'the_crashed_battleship_captain_s_cabin',
+    ),
     the_old_crystal_mine: ref('location', 'the_old_crystal_mine'),
     thornwall_maze: ref('location', 'thornwall_maze'),
     elven_standard: ref('location', 'elven_standard'),
