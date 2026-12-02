@@ -3,6 +3,7 @@ import { create as createVehicle } from '#/definitions/vehicle.ts'
 
 export default createVehicle({
   name: 'Little Purple',
+  avatar: '/assets/vehicles/little-purple.webp',
   icon: 'gi/GiShipBow',
   class: 'airship',
   travels: ['air', 'sea'],
