@@ -3348,19 +3348,22 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-rustmoor-guildhall-strongroom',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-strongroom-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-strongroom-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-strongroom-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-storeroom',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-storeroom-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-storeroom-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-storeroom-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-records-room',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-records-room-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-records-room-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-records-room-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-office',
@@ -3372,7 +3375,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-rustmoor-guildhall-main-hall',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-main-hall-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-main-hall-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-main-hall-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-kitchen',
@@ -3384,7 +3388,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-rustmoor-guildhall-job-board',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-job-board-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-job-board-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-job-board-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-gallery',
@@ -3396,13 +3401,15 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-rustmoor-guildhall-common-room',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-common-room-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-common-room-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-common-room-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-bunk-room',
     role: 'illustration',
     logicalSource: '/assets/locations/rustmoor-guildhall-bunk-room-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-bunk-room-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rustmoor-guildhall-bunk-room-illustration.webp',
   },
   {
     id: 'location-illustration-rustmoor-guildhall-booth',
@@ -3426,7 +3433,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-mortimer-s-underground-workshop',
     role: 'illustration',
     logicalSource: '/assets/locations/mortimer-s-underground-workshop-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/mortimer-s-underground-workshop-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/mortimer-s-underground-workshop-illustration.webp',
   },
   {
     id: 'location-illustration-the-boat-to-fajanet-celesta',
@@ -3450,7 +3458,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-rare-animal-dealer-s-premises',
     role: 'illustration',
     logicalSource: '/assets/locations/rare-animal-dealer-s-premises-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/rare-animal-dealer-s-premises-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/rare-animal-dealer-s-premises-illustration.webp',
   },
   {
     id: 'location-illustration-fajanet-guildhall-bathroom',
@@ -3462,13 +3471,15 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-fajanet-tunnel-phoenix-offshoot',
     role: 'illustration',
     logicalSource: '/assets/locations/fajanet-tunnel-phoenix-offshoot-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/fajanet-tunnel-phoenix-offshoot-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/fajanet-tunnel-phoenix-offshoot-illustration.webp',
   },
   {
     id: 'location-illustration-fajanet-tunnel-phoenix-cocoon-chamber',
     role: 'illustration',
     logicalSource: '/assets/locations/fajanet-tunnel-phoenix-cocoon-chamber-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/fajanet-tunnel-phoenix-cocoon-chamber-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/fajanet-tunnel-phoenix-cocoon-chamber-illustration.webp',
   },
   {
     id: 'location-illustration-fajanet-tunnels',
@@ -3492,7 +3503,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-penelope-s-underground-workshop',
     role: 'illustration',
     logicalSource: '/assets/locations/penelope-s-underground-workshop-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/penelope-s-underground-workshop-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/penelope-s-underground-workshop-illustration.webp',
   },
   {
     id: 'location-illustration-penelope-s-alchemy-shop',
@@ -3738,7 +3750,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-shadowpeak-residential-district',
     role: 'illustration',
     logicalSource: '/assets/locations/shadowpeak-residential-district-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/shadowpeak-residential-district-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/shadowpeak-residential-district-illustration.webp',
   },
   {
     id: 'location-illustration-shadowpeak',
@@ -3810,7 +3823,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-unidentified-floating-island',
     role: 'illustration',
     logicalSource: '/assets/locations/unidentified-floating-island-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/unidentified-floating-island-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/unidentified-floating-island-illustration.webp',
   },
   {
     id: 'location-illustration-snowy-mountains',
@@ -3828,13 +3842,15 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-the-caves-of-steel-generator-room',
     role: 'illustration',
     logicalSource: '/assets/locations/the-caves-of-steel-generator-room-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/the-caves-of-steel-generator-room-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/the-caves-of-steel-generator-room-illustration.webp',
   },
   {
     id: 'location-illustration-the-caves-of-steel-holding-area',
     role: 'illustration',
     logicalSource: '/assets/locations/the-caves-of-steel-holding-area-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/the-caves-of-steel-holding-area-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/the-caves-of-steel-holding-area-illustration.webp',
   },
   {
     id: 'location-illustration-the-marshal-s-deep',
@@ -4086,13 +4102,15 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-the-crashed-battleship-captain-s-cabin',
     role: 'illustration',
     logicalSource: '/assets/locations/the-crashed-battleship-captain-s-cabin-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/the-crashed-battleship-captain-s-cabin-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/the-crashed-battleship-captain-s-cabin-illustration.webp',
   },
   {
     id: 'location-illustration-the-crashed-battleship-crew-berth',
     role: 'illustration',
     logicalSource: '/assets/locations/the-crashed-battleship-crew-berth-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/the-crashed-battleship-crew-berth-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/the-crashed-battleship-crew-berth-illustration.webp',
   },
   {
     id: 'location-illustration-the-crashed-battleship-hold',
@@ -4140,7 +4158,8 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     id: 'location-illustration-scrapwheel-mill-miller-s-hut',
     role: 'illustration',
     logicalSource: '/assets/locations/scrapwheel-mill-miller-s-hut-illustration.webp',
-    repositoryPath: 'assets/images/content/locations/scrapwheel-mill-miller-s-hut-illustration.webp',
+    repositoryPath:
+      'assets/images/content/locations/scrapwheel-mill-miller-s-hut-illustration.webp',
   },
   {
     id: 'location-illustration-scrapwheel-mill-junk-dam',
