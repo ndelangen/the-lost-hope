@@ -26,6 +26,11 @@ export default createVehicle({
       { name: 'Helm', escapePods: false },
     ],
   },
+  notes: [
+    [
+      'It has two masts, which hinge down and lie folded along the top deck in flight, with the sails furled.',
+    ],
+  ],
   background: [
     ['It is the cruiser the party is asked to take back.'],
     [
