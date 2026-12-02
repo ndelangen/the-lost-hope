@@ -8,6 +8,7 @@ export default createLocation({
   icon: 'gi/GiWaves',
   type: 'region',
   parent: refs.locations.world,
+  map: { url: '/assets/maps/sea-of-unknown.jpg', width: 3072, height: 2048 },
   at: [1382, 1065],
   notes: [
     ['A sea separating ', refs.locations.verdant_haven, ' from ', refs.locations.fairhaven, '.'],
