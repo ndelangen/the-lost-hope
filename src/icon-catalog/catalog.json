@@ -270848,7 +270848,8 @@
         "src/components/locations-index.tsx",
         "src/components/novel/novel-reader.tsx",
         "src/components/player-screen/dock/parts.tsx",
-        "src/components/questions-page.tsx"
+        "src/components/questions-page.tsx",
+        "src/routes/dm/locations/$slug.tsx"
       ]
     },
     {
@@ -285537,7 +285538,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/folder-input",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/location-parent-picker.tsx"
+      ]
     },
     {
       "id": "lucide/FolderKanban",
@@ -309541,6 +309544,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/search",
       "usedIn": [
+        "src/components/dm/location-parent-picker.tsx",
         "src/components/ui/search-input.tsx"
       ]
     },
@@ -328319,6 +328323,7 @@
         "src/components/dm/encounter/preset-buttons.tsx",
         "src/components/dm/encounter/status-layout.tsx",
         "src/components/dm/encounter/turn-card.tsx",
+        "src/components/dm/location-parent-picker.tsx",
         "src/components/dm/pending-moves-bar.tsx",
         "src/components/dm/shop/stock-list.tsx",
         "src/components/image-viewer.tsx",
