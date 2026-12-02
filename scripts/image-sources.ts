@@ -911,6 +911,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/verdant-haven.png',
   },
   {
+    id: 'location-map-the-flying-whale',
+    role: 'map',
+    logicalSource: '/assets/maps/the-flying-whale.jpg',
+    repositoryPath: 'assets/images/maps/the-flying-whale.png',
+  },
+  {
     id: 'location-map-rustmoor-guildhall',
     role: 'map',
     logicalSource: '/assets/maps/rustmoor-guildhall.jpg',

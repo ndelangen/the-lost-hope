@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiAnvilImpact',
   type: 'district',
   parent: refs.locations.the_flying_whale,
-  at: [725, 150],
+  at: [2780, 1170],
   notes: [['A crafting area aboard ', refs.locations.the_flying_whale, '.']],
 })

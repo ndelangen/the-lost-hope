@@ -114,7 +114,7 @@ export default create({
       'Sky islands float on a sea of sunlit clouds; streets, roofs and landmarks are crisp enough to pin.',
       'Warm terracotta roofs, pale stone and green gardens under golden daylight.',
       'A settlement map follows its size: a village draws every building, field and path; a town draws houses as a dense varied texture with its streets, walls and landmark buildings; a city is a plan-like overview of districts, main roads, walls and rivers, each district a pin opening its own town-style map.',
-      'Airships are flying wooden ship hulls with masts and sails, never balloons (Ride the Lightning, the Flying Whale). Everything stays to scale: people and horses tiny next to doors.',
+      'Airships are flying wooden ship hulls, never balloons (Ride the Lightning, the Flying Whale). Most carry masts and sails; the Flying Whale has none, only market awnings and the spires of its stern castle. Everything stays to scale: people and horses tiny next to doors.',
       'Ground towns sit in their terrain and colours (Shadowpeak: slate roofs, terraced up a gigantic mountain). Walls follow the terrain and step with terraces; every street, stair and rail joins two places.',
       'Before showing, remove AI tells: stamped copies of one house, walls or tracks that end in the air or loop with nothing behind them, white streak smoke, rows of identical glowing dots, blobby figures.',
       'Leave clear landmarks for every child location the map will hold.',

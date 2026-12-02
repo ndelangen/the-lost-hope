@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiCaptainHatProfile',
   type: 'district',
   parent: refs.locations.the_flying_whale,
-  at: [725, 550],
+  at: [330, 680],
   notes: [['The private room of ', refs.npcs.sylvia, ' aboard her flying bazaar.']],
 })
