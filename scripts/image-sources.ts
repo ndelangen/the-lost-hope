@@ -40,6 +40,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       : {}),
   })),
   {
+    id: 'vehicles-the-flying-whale',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/the-flying-whale.webp',
+    repositoryPath: 'assets/images/content/vehicles/the-flying-whale.webp',
+  },
+  {
+    id: 'vehicles-caves-of-steel-subship',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/caves-of-steel-subship.webp',
+    repositoryPath: 'assets/images/content/vehicles/caves-of-steel-subship.webp',
+  },
+  {
     id: 'vehicles-ride-the-lightning',
     role: 'avatar',
     logicalSource: '/assets/vehicles/ride-the-lightning.webp',
