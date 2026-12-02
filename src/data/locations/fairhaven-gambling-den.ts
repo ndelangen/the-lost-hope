@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Fairhaven Gambling Den',
+  illustration: '/assets/locations/fairhaven-gambling-den-illustration.webp',
   icon: 'fa/FaDice',
   type: 'building',
   parent: refs.locations.fairhaven,

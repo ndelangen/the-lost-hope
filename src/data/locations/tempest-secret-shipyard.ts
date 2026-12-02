@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Tempest Secret Shipyard',
+  illustration: '/assets/locations/tempest-secret-shipyard-illustration.webp',
   icon: 'gi/GiCrane',
   type: 'district',
   parent: refs.locations.tempest,

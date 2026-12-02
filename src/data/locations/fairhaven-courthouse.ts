@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Fairhaven Courthouse',
+  illustration: '/assets/locations/fairhaven-courthouse-illustration.webp',
   icon: 'lucide/Gavel',
   type: 'building',
   parent: refs.locations.fairhaven,

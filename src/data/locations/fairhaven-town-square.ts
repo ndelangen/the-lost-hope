@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Fairhaven Town Square',
+  illustration: '/assets/locations/fairhaven-town-square-illustration.webp',
   icon: 'gi/GiWaterFountain',
   type: 'landmark',
   parent: refs.locations.fairhaven,

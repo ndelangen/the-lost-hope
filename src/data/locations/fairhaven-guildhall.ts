@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: "Fairhaven Adventurers' Guildhall",
+  illustration: '/assets/locations/fairhaven-guildhall-illustration.webp',
   icon: 'gi/GiMedievalBarracks',
   type: 'building',
   parent: refs.locations.fairhaven,

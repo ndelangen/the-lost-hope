@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Fajanet Tunnel Phoenix Cocoon Chamber',
+  illustration: '/assets/locations/fajanet-tunnel-phoenix-cocoon-chamber-illustration.webp',
   icon: 'gi/GiAlienEgg',
   type: 'dungeon',
   parent: refs.locations.fajanet_tunnels,

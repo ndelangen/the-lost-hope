@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Fajanet Tunnels',
+  illustration: '/assets/locations/fajanet-tunnels-illustration.webp',
   icon: 'gi/GiCaveEntrance',
   type: 'dungeon',
   parent: refs.locations.fajanet,
