@@ -57,7 +57,7 @@ export default createScene({
           do: [
             [
               refs.npcs.tobin_reedwhistle,
-              ' unfolds a small pipe, lights it, and smiles at the party over the bowl. Something in the bowl glitters silver, and the smoke smells sweet and faintly of metal.',
+              ' unfolds a small pipe, lights it, and looks the party over above the bowl without much interest. Something in the bowl glitters silver, and the smoke smells sweet and faintly of metal.',
             ],
           ],
         },
@@ -72,16 +72,30 @@ export default createScene({
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
             [
-              'I’ve a new one. It came to me in the night, all at once, and I wrote it down before it could leave.',
+              'Got a new one. Came in the night, all of it, and I wrote it down before it could leave.',
             ],
-            ['It’s very fresh. It may need a little tweaking still.'],
-            ['One silver piece, and you’ll be the first to hear it.'],
+            ['Everything leaves.'],
+            [
+              'A silver piece and you can be the first to hear it. Won’t be the last thing you forget.',
+            ],
           ],
         },
         {
           note: [
             [
               'If nobody pays, another table does, and the party hears it anyway. The song must be sung.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiConversation',
+          when: [['They ask him about the glassy-eyed people around the tavern.']],
+          response: [
+            [
+              refs.npcs.tobin_reedwhistle,
+              ': “Them? They’re the only honest people in Rustmoor. Stopped pretending any of it was going somewhere.”',
             ],
           ],
         },
@@ -145,11 +159,9 @@ export default createScene({
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['Well? Be honest with me.'],
-            [
-              'I know the ends of the verses don’t sit right yet. Those four words were simply there when I woke.',
-            ],
-            ['How would you improve it?'],
+            ['Well? Go on, be honest, nobody here remembers being lied to.'],
+            ['The ends don’t sit right. Four words, there when I woke, and I can’t shift them.'],
+            ['How would you fix it?'],
           ],
         },
         {
@@ -163,14 +175,17 @@ export default createScene({
         {
           speaker: refs.npcs.tobin_reedwhistle,
           say: [
-            ['No, no, don’t tell me now. Sleep on it.'],
-            ['Find me at breakfast and tell me what you’d change.'],
+            ['No. Not now. Sleep on it.'],
+            [
+              'If it’s still in your head in the morning, it’s worth something. Most things aren’t.',
+            ],
+            ['Breakfast.'],
           ],
         },
         {
           note: [
             [
-              'Hand the players the “Still Alive” sheet now. Do not let them solve it here: if someone calls out a rhyme, he grins and says to tell him in the morning. They work on it at the table during ',
+              'Hand the players the “Still Alive” sheet now. Do not let them solve it here: if someone calls out a rhyme, he waves it off and says to tell him in the morning. They work on it at the table during ',
               refs.scenes.light_walks_auren_through_fajanet,
               ', and the best moment, when they supply the rhymes themselves, comes at breakfast on their second day in ',
               refs.locations.rustmoor,
@@ -186,7 +201,7 @@ export default createScene({
           response: [
             [
               refs.npcs.tobin_reedwhistle,
-              ' is delighted, writes them in, and sings the last lines again with the new words. He thanks them and has no idea what he has just said.',
+              ' writes them in and sings the last lines again with the new words, and for a moment he sounds like a man who cares. Then he stops: “Huh. Sounds like it means something now.” He does not like that, and reaches for his pipe. He thanks them, gruffly, and has no idea what he has just said.',
             ],
           ],
         },
@@ -215,7 +230,7 @@ export default createScene({
           when: [['They press him hard, or insist the song is not his.']],
           response: [
             [
-              'He grows confused and hurt, rubs his temples, and packs up his pipe. He wrote “Still Alive” all by himself, and he will say so to anyone.',
+              'At first he shrugs: “Mine, yours, who cares whose.” Pushed further, the bitterness slips: “It’s the only thing I’ve written in years I didn’t want to forget. Leave it alone.” He rubs his temples, packs up his pipe and walks out. He wrote “Still Alive” all by himself, and he will say so to anyone.',
             ],
           ],
         },
@@ -245,6 +260,17 @@ export default createScene({
               'Who they are is in the background of ',
               refs.locations.rustmoor,
               ': they have always kept logbooks, they do not know why it helps, and they take Arcane Dust to dim the pain of the mates they lost. Let them tell how those mates lost interest in shipping and drifted here.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'If ',
+              refs.npcs.hagel_boos,
+              ' brings out his logbook, ',
+              refs.npcs.tobin_reedwhistle,
+              ' calls across the room: “Still writing it all down, Boos? The ink fades too.”',
             ],
           ],
         },
