@@ -101,6 +101,16 @@ import rustmoor_guildhall_workshop from './rustmoor-guildhall-workshop.ts'
 import rustmoor_guildhall from './rustmoor-guildhall.ts'
 import rustmoor from './rustmoor.ts'
 import saltmere from './saltmere.ts'
+import scrapwheel_mill_boardwalk from './scrapwheel-mill-boardwalk.ts'
+import scrapwheel_mill_footbridge from './scrapwheel-mill-footbridge.ts'
+import scrapwheel_mill_house from './scrapwheel-mill-house.ts'
+import scrapwheel_mill_junk_dam from './scrapwheel-mill-junk-dam.ts'
+import scrapwheel_mill_miller_s_hut from './scrapwheel-mill-miller-s-hut.ts'
+import scrapwheel_mill_sack_shed from './scrapwheel-mill-sack-shed.ts'
+import scrapwheel_mill_sludge_pool from './scrapwheel-mill-sludge-pool.ts'
+import scrapwheel_mill_wheel from './scrapwheel-mill-wheel.ts'
+import scrapwheel_mill_yard from './scrapwheel-mill-yard.ts'
+import scrapwheel_mill from './scrapwheel-mill.ts'
 import sea_of_unknown from './sea-of-unknown.ts'
 import selane from './selane.ts'
 import serpent_eclipse_crystal_oasis from './serpent-eclipse-crystal-oasis.ts'
@@ -173,6 +183,7 @@ import the_old_battlefield from './the-old-battlefield.ts'
 import the_old_crystal_mine from './the-old-crystal-mine.ts'
 import the_patient_heron from './the-patient-heron.ts'
 import the_rotting_grove from './the-rotting-grove.ts'
+import the_rustmoor_midden from './the-rustmoor-midden.ts'
 import the_southern_ocean from './the-southern-ocean.ts'
 import the_sullen_monk from './the-sullen-monk.ts'
 import the_sundered_march from './the-sundered-march.ts'
@@ -282,6 +293,17 @@ export default {
   rustmoor_guildhall_storeroom,
   rustmoor_guildhall_strongroom,
   rustmoor_guildhall_workshop,
+  scrapwheel_mill,
+  scrapwheel_mill_boardwalk,
+  scrapwheel_mill_footbridge,
+  scrapwheel_mill_house,
+  scrapwheel_mill_junk_dam,
+  scrapwheel_mill_miller_s_hut,
+  scrapwheel_mill_sack_shed,
+  scrapwheel_mill_sludge_pool,
+  scrapwheel_mill_wheel,
+  scrapwheel_mill_yard,
+  the_rustmoor_midden,
   the_old_battlefield,
   the_old_crystal_mine,
   thornwall_maze,

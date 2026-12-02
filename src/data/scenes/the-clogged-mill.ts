@@ -3,7 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The clogged mill',
-  location: refs.locations.rustmoor,
+  location: refs.locations.scrapwheel_mill_junk_dam,
   illustrations: ['/assets/scenes/the-clogged-mill.webp'],
   setup: [
     [

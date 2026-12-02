@@ -19481,7 +19481,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://fontawesome.com/v5/icons/dumpster-fire",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-rustmoor-midden.ts"
+      ]
     },
     {
       "id": "fa/FaDungeon",
@@ -89931,6 +89933,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/barn.html",
       "usedIn": [
         "src/data/locations/blackstone-stables.ts",
+        "src/data/locations/scrapwheel-mill-house.ts",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -99992,6 +99995,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/bridge.html",
       "usedIn": [
         "src/data/events/n2-e091.ts",
+        "src/data/locations/scrapwheel-mill-footbridge.ts",
         "src/data/locations/the-crater-bridge.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx"
@@ -128331,7 +128335,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/door.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/scrapwheel-mill-boardwalk.ts"
+      ]
     },
     {
       "id": "gi/GiDoorHandle",
@@ -161836,7 +161842,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/hut.html",
       "usedIn": [
-        "src/data/locations/dranzig-family-home.ts"
+        "src/data/locations/dranzig-family-home.ts",
+        "src/data/locations/scrapwheel-mill-miller-s-hut.ts"
       ]
     },
     {
@@ -168170,6 +168177,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/knapsack.html",
       "usedIn": [
         "src/data/items/cassian-s-replacement-bag-of-holding.ts",
+        "src/data/locations/scrapwheel-mill-yard.ts",
         "src/lib/item-icons.tsx"
       ]
     },
@@ -232804,7 +232812,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/swamp.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/scrapwheel-mill-sludge-pool.ts"
+      ]
     },
     {
       "id": "gi/GiSwampBat",
@@ -251128,7 +251138,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/caro-asercion/water-mill.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/scrapwheel-mill-wheel.ts",
+        "src/data/locations/scrapwheel-mill.ts"
+      ]
     },
     {
       "id": "gi/GiWaterPolo",
