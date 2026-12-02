@@ -3291,6 +3291,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/locations/the-old-battlefield-illustration.webp',
   },
   {
+    id: 'location-illustration-scam-yard',
+    role: 'illustration',
+    logicalSource: '/assets/locations/scam-yard-illustration.webp',
+    repositoryPath: 'assets/images/content/locations/scam-yard-illustration.webp',
+  },
+  {
     id: 'scenes-hex-loses-patience',
     role: 'illustration',
     logicalSource: '/assets/scenes/hex-loses-patience.webp',
