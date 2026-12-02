@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvaranth Runestones',
+  illustration: '/assets/locations/sylvaranth-runestones-illustration.webp',
   icon: 'gi/GiRuneStone',
   type: 'landmark',
   parent: refs.locations.sylvaranth,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Mountain Top',
+  illustration: '/assets/locations/mountain-top-illustration.webp',
   icon: 'gi/GiMountaintop',
   type: 'landmark',
   parent: refs.locations.reve,

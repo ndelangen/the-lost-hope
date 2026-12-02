@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvaranth War Memorial',
+  illustration: '/assets/locations/sylvaranth-war-memorial-illustration.webp',
   icon: 'gi/GiDolmen',
   type: 'landmark',
   parent: refs.locations.sylvaranth,

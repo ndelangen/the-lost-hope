@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Green Light',
+  illustration: '/assets/locations/the-green-light-illustration.webp',
   icon: 'gi/GiGlowingArtifact',
   type: 'wilderness',
   parent: refs.locations.reve,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Dock',
+  illustration: '/assets/locations/badesh-dock-illustration.webp',
   icon: 'gi/GiHarborDock',
   type: 'landmark',
   parent: refs.locations.badesh,

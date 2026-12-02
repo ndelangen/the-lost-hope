@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh Shrine',
+  illustration: '/assets/locations/badesh-shrine-illustration.webp',
   icon: 'gi/GiCrystalShrine',
   type: 'landmark',
   parent: refs.locations.badesh,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Badesh',
+  illustration: '/assets/locations/badesh-illustration.webp',
   icon: 'gi/GiHutsVillage',
   type: 'settlement',
   size: 'town',
