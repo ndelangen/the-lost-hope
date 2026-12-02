@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Skipper Gubb',
+  avatar: '/assets/npcs/skipper-gubb-portrait.webp',
   location: refs.locations.the_caves_of_steel,
   species: 'Human, changed by the aboleth',
   notes: [

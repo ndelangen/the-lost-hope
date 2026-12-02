@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Flyn Etchersen',
+  avatar: '/assets/npcs/flyn-etchersen-portrait.webp',
   location: refs.locations.rustmoor,
   species: 'Half-Elf',
   notes: [

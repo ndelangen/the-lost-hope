@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Thorn Creeper',
+  avatar: '/assets/beasts/thorn-creeper-portrait.webp',
   location: refs.locations.thornwall_maze,
   species: 'Thorn creeper',
   notes: [['A knot of thorny vines that pulls itself out of a hedge and drags people in.']],

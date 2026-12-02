@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Ghoul',
+  avatar: '/assets/library/monsters/ghoul.webp',
   location: refs.locations.the_crashed_battleship,
   species: 'Ghoul',
   notes: [['A grey, starved-looking corpse that hunts the living and eats them.']],

@@ -4,6 +4,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'The 1st Marshal',
+  avatar: '/assets/npcs/the-1st-marshal-portrait.webp',
   location: refs.locations.tombe,
   species: 'Topaz dragon',
   languages: ['Celestial', 'Draconic'],

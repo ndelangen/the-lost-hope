@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Silverspore Puffball',
+  avatar: '/assets/beasts/silverspore-puffball-portrait.webp',
   location: refs.locations.thornwall_maze,
   species: 'Puffball',
   notes: [

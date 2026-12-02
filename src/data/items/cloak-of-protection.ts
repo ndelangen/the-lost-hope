@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Cloak of Protection',
+  avatar: '/assets/library/items/cloak-of-protection.webp',
   icon: 'gi/GiCloak',
   library: libraryRefs.magicItems.cloak_of_protection,
   currentOwner: null,

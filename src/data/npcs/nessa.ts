@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Nessa',
+  avatar: '/assets/npcs/nessa-portrait.webp',
   location: refs.locations.the_grand_hall,
   species: 'Human, changed by the aboleth',
   notes: [

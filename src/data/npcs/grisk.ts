@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Grisk',
+  avatar: '/assets/npcs/grisk-portrait.webp',
   location: refs.locations.scam_yard,
   species: 'Human',
   memberships: [{ organization: refs.organizations.scam, status: 'active', rank: 'Arbiter' }],

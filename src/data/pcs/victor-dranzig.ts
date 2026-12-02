@@ -3,6 +3,7 @@ import { create as createPC } from '#/definitions/pc.ts'
 
 export default createPC({
   name: 'Victor Dranzig',
+  avatar: '/assets/pcs/victor-dranzig-portrait.webp',
   player: 'Ryan',
   url: 'https://www.dndbeyond.com/characters/162336996',
   status: 'retired',

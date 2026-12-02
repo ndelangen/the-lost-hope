@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'The 11th Marshal',
+  avatar: '/assets/npcs/the-11th-marshal-portrait.webp',
   location: refs.locations.the_marshal_s_deep,
   species: 'Aboleth',
   languages: ['Deep Speech'],

@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Rust Monster',
+  avatar: '/assets/library/monsters/rust-monster.webp',
   location: refs.locations.the_old_battlefield,
   species: 'Rust monster',
   notes: [

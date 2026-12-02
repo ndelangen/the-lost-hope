@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Jake “Boozy” Kinner',
+  avatar: '/assets/npcs/jake-kinner-portrait.webp',
   location: refs.locations.rustmoor,
   species: 'Human',
   notes: [

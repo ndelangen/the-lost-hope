@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Ring of Spell Storing',
+  avatar: '/assets/library/items/ring-of-spell-storing.webp',
   icon: 'gi/GiRing',
   library: libraryRefs.magicItems.ring_of_spell_storing,
   currentOwner: null,

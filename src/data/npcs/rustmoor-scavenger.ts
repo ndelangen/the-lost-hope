@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Rustmoor Scavenger',
+  avatar: '/assets/npcs/rustmoor-scavenger-portrait.webp',
   notes: [
     [
       'One of the scavengers of ',

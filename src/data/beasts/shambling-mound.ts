@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Shambling Mound',
+  avatar: '/assets/library/monsters/shambling-mound.webp',
   location: refs.locations.thornwall_maze,
   species: 'Shambling mound',
   notes: [['A walking heap of rotting vines, moss and fungus that swallows whatever it catches.']],

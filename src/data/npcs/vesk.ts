@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Vesk',
+  avatar: '/assets/npcs/vesk-portrait.webp',
   location: refs.locations.rustmoor,
   species: 'Tiefling',
   notes: [
