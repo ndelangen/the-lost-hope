@@ -11,9 +11,9 @@ export default createVehicle({
   armament: [
     { count: 40, weapon: 'cannon', deck: refs.locations.master_of_puppets_gun_deck },
     {
-      count: 6,
-      weapon: 'heavy gun',
-      mount: 'main deck, in round side mounts, three a side',
+      count: 1,
+      weapon: 'man-cannon',
+      mount: 'a boarding torpedo tube firing from a hatch in the bottom of the hull',
     },
   ],
   notes: [['The flagship of ', refs.npcs.onana_tempest, '.']],
