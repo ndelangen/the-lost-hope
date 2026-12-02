@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiPokerHand',
   type: 'district',
   parent: refs.locations.the_flying_whale,
-  at: [725, 350],
+  at: [2420, 1310],
   notes: [
     [
       'The casino area aboard ',

@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiKitchenKnives',
   type: 'district',
   parent: refs.locations.the_flying_whale,
-  at: [275, 350],
+  at: [1960, 1230],
   notes: [['The kitchen aboard ', refs.locations.the_flying_whale, '.']],
 })

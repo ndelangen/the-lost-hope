@@ -6,7 +6,7 @@ export default createLocation({
   icon: 'gi/GiShop',
   type: 'building',
   parent: refs.locations.the_flying_whale,
-  at: [275, 150],
+  at: [1700, 940],
   notes: [
     [
       'A market stall operated by ',

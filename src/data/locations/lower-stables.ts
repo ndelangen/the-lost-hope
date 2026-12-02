@@ -6,6 +6,6 @@ export default createLocation({
   icon: 'gi/GiStable',
   type: 'district',
   parent: refs.locations.the_flying_whale,
-  at: [275, 550],
+  at: [700, 1000],
   notes: [['The lowest stable area aboard ', refs.locations.the_flying_whale, '.']],
 })
