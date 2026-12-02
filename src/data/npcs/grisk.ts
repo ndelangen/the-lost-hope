@@ -3,7 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Grisk',
-  location: refs.locations.rustmoor,
+  location: refs.locations.scam_yard,
   species: 'Human',
   memberships: [{ organization: refs.organizations.scam, status: 'active', rank: 'Arbiter' }],
   notes: [

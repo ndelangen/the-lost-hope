@@ -923,6 +923,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/rustmoor-guildhall.png',
   },
   {
+    id: 'location-map-scam-yard',
+    role: 'map',
+    logicalSource: '/assets/maps/scam-yard.jpg',
+    repositoryPath: 'assets/images/maps/scam-yard.png',
+  },
+  {
     id: 'location-map-scrapwheel-mill',
     role: 'map',
     logicalSource: '/assets/maps/scrapwheel-mill.jpg',

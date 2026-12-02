@@ -101,6 +101,15 @@ import rustmoor_guildhall_workshop from './rustmoor-guildhall-workshop.ts'
 import rustmoor_guildhall from './rustmoor-guildhall.ts'
 import rustmoor from './rustmoor.ts'
 import saltmere from './saltmere.ts'
+import scam_yard_cart_gate from './scam-yard-cart-gate.ts'
+import scam_yard_claim_floor from './scam-yard-claim-floor.ts'
+import scam_yard_foot_gate from './scam-yard-foot-gate.ts'
+import scam_yard_hoist from './scam-yard-hoist.ts'
+import scam_yard_hull_plates from './scam-yard-hull-plates.ts'
+import scam_yard_office from './scam-yard-office.ts'
+import scam_yard_tagged_lots from './scam-yard-tagged-lots.ts'
+import scam_yard_wheel_stack from './scam-yard-wheel-stack.ts'
+import scam_yard from './scam-yard.ts'
 import scrapwheel_mill_boardwalk from './scrapwheel-mill-boardwalk.ts'
 import scrapwheel_mill_footbridge from './scrapwheel-mill-footbridge.ts'
 import scrapwheel_mill_house from './scrapwheel-mill-house.ts'
@@ -294,6 +303,15 @@ export default {
   rustmoor_guildhall_strongroom,
   rustmoor_guildhall_workshop,
   scrapwheel_mill,
+  scam_yard_cart_gate,
+  scam_yard_claim_floor,
+  scam_yard_foot_gate,
+  scam_yard_hoist,
+  scam_yard_hull_plates,
+  scam_yard_office,
+  scam_yard_tagged_lots,
+  scam_yard_wheel_stack,
+  scam_yard,
   scrapwheel_mill_boardwalk,
   scrapwheel_mill_footbridge,
   scrapwheel_mill_house,
