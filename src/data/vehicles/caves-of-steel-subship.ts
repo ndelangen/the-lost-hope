@@ -3,6 +3,7 @@ import { create as createVehicle } from '#/definitions/vehicle.ts'
 
 export default createVehicle({
   name: 'Caves of Steel Subship',
+  avatar: '/assets/vehicles/caves-of-steel-subship.webp',
   icon: 'gi/GiSubmarine',
   class: 'subship',
   travels: ['sea', 'underwater'],

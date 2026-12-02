@@ -3,6 +3,7 @@ import { create as createVehicle } from '#/definitions/vehicle.ts'
 
 export default createVehicle({
   name: 'The Flying Whale',
+  avatar: '/assets/vehicles/the-flying-whale.webp',
   icon: 'gi/GiCargoShip',
   class: 'flying-warship',
   travels: ['air'],
