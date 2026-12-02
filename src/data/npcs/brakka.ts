@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Brakka',
+  avatar: '/assets/npcs/brakka-portrait.webp',
   location: refs.locations.rustmoor,
   species: 'Half-orc',
   notes: [

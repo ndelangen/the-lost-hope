@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Ghast',
+  avatar: '/assets/library/monsters/ghast.webp',
   location: refs.locations.the_crashed_battleship,
   species: 'Ghast',
   notes: [['A ghoul grown stronger and fouler, wrapped in a stench that turns the stomach.']],

@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Hagel Boos',
+  avatar: '/assets/npcs/hagel-boos-portrait.webp',
   location: refs.locations.rustmoor,
   species: 'Human',
   notes: [

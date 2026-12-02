@@ -4,7 +4,7 @@ export default createPC({
   name: 'Mr. Peace',
   player: 'unknown',
   url: '',
-  avatar: '/assets/pcs/placeholder.svg',
+  avatar: '/assets/pcs/mr-peace-portrait.webp',
   status: 'occasional',
   species: 'Celestial (exact species unknown)',
   class: 'unknown',

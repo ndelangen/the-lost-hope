@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Shrieker Fungus',
+  avatar: '/assets/library/monsters/shrieker-fungus.webp',
   location: refs.locations.thornwall_maze,
   species: 'Shrieker',
   notes: [['A man-sized mushroom that screams when anything comes near it.']],

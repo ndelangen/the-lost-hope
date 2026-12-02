@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Otyugh',
+  avatar: '/assets/library/monsters/otyugh.webp',
   location: refs.locations.rustmoor,
   species: 'Otyugh',
   notes: [

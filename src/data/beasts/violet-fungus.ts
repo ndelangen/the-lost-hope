@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Violet Fungus',
+  avatar: '/assets/library/monsters/violet-fungus.webp',
   location: refs.locations.thornwall_maze,
   species: 'Violet fungus',
   notes: [['A purple mushroom that lashes out with rotting tendrils.']],
