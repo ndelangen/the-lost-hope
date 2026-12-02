@@ -40,6 +40,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       : {}),
   })),
   {
+    id: 'vehicles-ride-the-lightning',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/ride-the-lightning.webp',
+    repositoryPath: 'assets/images/content/vehicles/ride-the-lightning.webp',
+  },
+  {
     id: 'vehicles-master-of-puppets',
     role: 'avatar',
     logicalSource: '/assets/vehicles/master-of-puppets.webp',
