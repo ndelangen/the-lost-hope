@@ -18,7 +18,7 @@ export default createNPC({
     [
       refs.organizations.the_eyeless_hand,
       ' fed the crew of ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       ' Arcane Dust until they lost themselves. They follow the voice of ',
       refs.npcs.ilsa_corrow,
       ', and they are victims as much as enemies.',

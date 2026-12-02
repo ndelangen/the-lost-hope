@@ -21,6 +21,7 @@ const EXPECTED_ENTITY_COLORS = {
   effect: 'indigo',
   card: 'yellow',
   game: 'lime',
+  vehicle: 'sky',
 } as const satisfies Record<EntityKind, EntityKindColor>
 
 const COLOR_CLASS_PROPERTIES = [

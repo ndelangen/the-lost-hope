@@ -7,7 +7,7 @@ export default createQuest({
   type: 'mission',
   status: 'open',
   notes: [
-    ['Recover ', refs.items.ride_the_lightning, ' intact for ', refs.npcs.onana_tempest, '.'],
+    ['Recover ', refs.vehicles.ride_the_lightning, ' intact for ', refs.npcs.onana_tempest, '.'],
   ],
   clues: [
     [

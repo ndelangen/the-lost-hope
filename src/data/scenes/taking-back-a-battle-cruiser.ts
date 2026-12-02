@@ -29,7 +29,7 @@ export default createScene({
       ' fire on each other. ',
       refs.npcs.onana_tempest,
       ' points out the nearest one shooting at its own side: ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       '.',
     ],
     [
@@ -117,7 +117,7 @@ export default createScene({
           do: [
             [
               'The loyal cruisers keep firing at ',
-              refs.items.ride_the_lightning,
+              refs.vehicles.ride_the_lightning,
               ' while the party fights aboard it. That is colour, not a rule: now and then, describe a cannonball slamming into the hull, the deck shuddering underfoot, smoke drifting through a hatch. Nobody is hurt by it and nothing is tracked.',
             ],
           ],
@@ -126,7 +126,7 @@ export default createScene({
           note: [
             [
               'Escape pods: the deck plan of ',
-              refs.items.ride_the_lightning,
+              refs.vehicles.ride_the_lightning,
               ' shows which rooms have them. Climbing in and launching costs an action, and that character is out of the fight.',
             ],
           ],
@@ -577,7 +577,7 @@ export default createScene({
           note: [
             [
               'What is going on is in the background of ',
-              refs.items.ride_the_lightning,
+              refs.vehicles.ride_the_lightning,
               '. Do not explain it. The clues are not obvious on purpose: the players have to investigate, and work out the rest for themselves.',
             ],
           ],
@@ -786,9 +786,9 @@ export default createScene({
       response: [
         [
           'The ship loses its lift and starts to fall. Everyone aboard has three rounds to reach an escape pod or ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           '. ',
-          refs.items.ride_the_lightning,
+          refs.vehicles.ride_the_lightning,
           ' is lost, but ',
           refs.organizations.the_eyeless_hand,
           ' loses it too.',
@@ -801,7 +801,7 @@ export default createScene({
       response: [
         [
           'The pods drift down to the sea, and ',
-          refs.items.master_of_puppets,
+          refs.vehicles.master_of_puppets,
           ' collects them. The cruiser keeps fighting until it breaks up.',
         ],
       ],
@@ -850,12 +850,12 @@ export default createScene({
     ],
     exits: [
       [
-        refs.items.little_purple,
+        refs.vehicles.little_purple,
         ' alongside, the escape pods in the sectors of ',
-        refs.items.ride_the_lightning,
+        refs.vehicles.ride_the_lightning,
         ' that have them, or bringing the ship down by its crystal.',
       ],
     ],
   },
-  aboard: refs.items.ride_the_lightning,
+  aboard: refs.vehicles.ride_the_lightning,
 })

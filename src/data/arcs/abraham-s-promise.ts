@@ -53,7 +53,7 @@ export default createArc({
           ' wandered away on ',
           refs.locations.skynet,
           ' after the pulse. He did not board ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           '; his exact whereabouts are unknown.',
         ],
       ],

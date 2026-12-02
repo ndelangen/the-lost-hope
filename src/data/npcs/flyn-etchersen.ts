@@ -24,7 +24,7 @@ export default createNPC({
     ],
     [
       'He had family on ',
-      refs.locations.the_patient_heron,
+      refs.vehicles.the_patient_heron,
       ', the ship ',
       refs.pcs.swift_starblade,
       ' worked on as a boy. That backstory belongs to ',

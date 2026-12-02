@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 
 import { useFleetRoster } from '#/components/player-screen/use-fleet-roster'
 import { Avatar } from '#/components/ui/avatar'
-import { ITEM_STATUS_LABELS } from '#/definitions/item'
+import { VEHICLE_STATUS_LABELS } from '#/definitions/vehicle'
 import { type FleetMarker, type FleetRoster } from '#/lib/fleet-roster'
 import {
   FLEET_TIMING,
@@ -13,9 +13,9 @@ import {
   type FleetFrame,
   type FleetShipEntry,
 } from '#/lib/fleet-sequence'
-import { ItemIcon } from '#/lib/item-icons'
 import { OrganizationIcon } from '#/lib/organization-icons'
 import { cn } from '#/lib/utils'
+import { VehicleIcon } from '#/lib/vehicle-icons'
 
 type Tone = { text: string; bar: string; ring: string; glow: string }
 
@@ -189,11 +189,11 @@ function FleetRosterSequence({ roster }: { roster: FleetRoster }) {
         >
           <span className="flex items-center gap-[0.8vw] font-semibold text-amber-300">
             <Construction className="size-[1.2em]" aria-hidden />
-            {ITEM_STATUS_LABELS['under-construction']}
+            {VEHICLE_STATUS_LABELS['under-construction']}
           </span>
           {roster.building.map((ship) => (
             <span key={ship.key} className="flex items-center gap-[0.6vw]">
-              <ItemIcon icon={ship.icon} className="size-[1.1em] text-amber-200" />
+              <VehicleIcon icon={ship.icon} className="size-[1.1em] text-amber-200" />
               {ship.name}
             </span>
           ))}
@@ -235,7 +235,7 @@ function FleetShipRow({
         phase === 'exploding' && 'fleet-explode',
       )}
     >
-      <ItemIcon
+      <VehicleIcon
         icon={ship.icon}
         className={cn('size-[1.2em]', lost ? 'text-white/30' : tone.text)}
       />
@@ -248,7 +248,7 @@ function FleetShipRow({
       {lost ? (
         <span className="fleet-lost flex shrink-0 items-center gap-[0.4vw] text-[0.7em] tracking-wider uppercase">
           <Skull className="size-[1.1em]" aria-hidden />
-          {ITEM_STATUS_LABELS.destroyed}
+          {VEHICLE_STATUS_LABELS.destroyed}
         </span>
       ) : null}
     </li>

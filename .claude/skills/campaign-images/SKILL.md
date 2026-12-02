@@ -50,7 +50,7 @@ To change a style, edit its record: references are refs to the record that owns 
    - avatar: square, cropped so the face reads in a circular thumbnail; never stretch.
    - map: 3:2 landscape, new art at 1536 by 1024; store real dimensions in the location's `map`.
    - illustration: whatever the scene needs.
-3. Save it at `assets/images/content/<kind>/<slug>.webp` (kinds: `npcs`, `pcs`, `beasts`,
+3. Save it at `assets/images/content/<kind>/<slug>.webp` (kinds: `npcs`, `pcs`, `beasts`, `vehicles`,
    `locations`, `scenes`, `items`) or `assets/images/maps/<slug>.png`. Maps stay lossless PNG;
    every other original is WebP at quality 85 (`ART_WEBP_QUALITY` in
    `scripts/image-sources.ts`), for example

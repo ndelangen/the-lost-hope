@@ -10,7 +10,7 @@ export default createQuest({
       'Fulfill the two favors owed to ',
       refs.npcs.esia,
       ' as part of the price of ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       '.',
     ],
   ],
@@ -18,7 +18,7 @@ export default createQuest({
     [
       refs.events.n2_e213,
       ' records early delivery of ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       '. In ',
       refs.events.n2_e220,
       ', ',

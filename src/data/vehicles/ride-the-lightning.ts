@@ -1,14 +1,14 @@
 import { refs } from '#/data/generated/refs.ts'
-import { create as createItem } from '#/definitions/item.ts'
+import { create as createVehicle } from '#/definitions/vehicle.ts'
 
-export default createItem({
+export default createVehicle({
   name: 'Ride the Lightning',
   icon: 'gi/GiGalleon',
-  category: 'Mount or Vehicle',
-  currentOwner: refs.organizations.tempest_family,
-  carriedBy: null,
-  craftedBy: null,
-  vessel: 'battle-cruiser',
+  owner: refs.organizations.tempest_family,
+  class: 'battle-cruiser',
+  travels: ['air'],
+  size: { length: 76, beam: 19, decks: 3 },
+  armament: [{ count: 40, weapon: 'cannon', mount: 'gun deck, twenty a side' }],
   controlledBy: refs.organizations.the_eyeless_hand,
   hull: {
     // Matches the deck maps, bow to the left: the helm's wheel is at the starboard stern, the

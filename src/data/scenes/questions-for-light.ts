@@ -71,13 +71,13 @@ export default createScene({
     },
     {
       title: 'Your ship came ahead of you',
-      onlyIf: [['The party ran off with ', refs.items.ride_the_lightning, '.']],
+      onlyIf: [['The party ran off with ', refs.vehicles.ride_the_lightning, '.']],
       lines: [
         {
           note: [
             [
               'Until now they have no idea where ',
-              refs.items.little_purple,
+              refs.vehicles.little_purple,
               ' went. ',
               refs.npcs.onana_tempest,
               ' sent her here to ',
@@ -163,7 +163,7 @@ export default createScene({
       outcomes: [
         {
           icon: 'gi/GiShipWheel',
-          when: [['They decide to bring ', refs.items.ride_the_lightning, ' back.']],
+          when: [['They decide to bring ', refs.vehicles.ride_the_lightning, ' back.']],
           response: [[refs.npcs.onana_tempest, ' keeps his word: they are welcome again.']],
         },
         {

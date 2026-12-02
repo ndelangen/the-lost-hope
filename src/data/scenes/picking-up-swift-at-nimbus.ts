@@ -10,7 +10,7 @@ export default createScene({
   npcs: [refs.npcs.captain_garran, refs.npcs.tempest_soldier],
   setup: [
     [
-      refs.items.master_of_puppets,
+      refs.vehicles.master_of_puppets,
       ' carries ',
       refs.pcs.cassian_veyl,
       ', ',
@@ -32,7 +32,7 @@ export default createScene({
           do: [
             [
               'The party stands on the top deck of ',
-              refs.items.master_of_puppets,
+              refs.vehicles.master_of_puppets,
               ', with their own vessel in tow behind it. They can see the damage done to ',
               refs.locations.nimbus,
               ' closer now: destruction in many parts of the island, including the harbour.',

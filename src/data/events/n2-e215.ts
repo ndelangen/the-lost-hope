@@ -12,7 +12,7 @@ export default createEvent({
   ],
   notes: [
     [
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ' reached ',
       refs.pcs.swift_starblade,
       ' at the damaged harbor. He told ',

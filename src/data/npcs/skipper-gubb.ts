@@ -9,7 +9,7 @@ export default createNPC({
   notes: [
     [
       'Skipper of the ',
-      refs.items.caves_of_steel_subship,
+      refs.vehicles.caves_of_steel_subship,
       ' that comes alongside the party. Loud, proud, and dying to show off the harpoons.',
     ],
   ],

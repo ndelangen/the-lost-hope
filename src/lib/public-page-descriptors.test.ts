@@ -13,13 +13,13 @@ import {
 import { canonicalUrl, publicPageHead, socialImagePath } from '#/lib/public-page-metadata'
 
 describe('public page descriptors', () => {
-  it('exhaustively projects 17 non-entity pages and every record with a page of its own', () => {
+  it('exhaustively projects 18 non-entity pages and every record with a page of its own', () => {
     const detailCount = INDEXED_COLLECTIONS.reduce(
       (count, kind) => count + allEntities(kind).length,
       0,
     )
-    expect(detailCount).toBe(558)
-    expect(PUBLIC_PAGE_DESCRIPTORS).toHaveLength(17 + detailCount)
+    expect(detailCount).toBe(562)
+    expect(PUBLIC_PAGE_DESCRIPTORS).toHaveLength(18 + detailCount)
     expect(validatePublicPageDescriptors()).toEqual([])
   })
 

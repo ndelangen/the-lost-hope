@@ -160,6 +160,25 @@ export default create({
       refs.events.n2_e142,
     ],
   },
+  vehicle: {
+    name: 'Vehicle',
+    use: 'The square picture of a ship, airship or boat: its vehicle page, links and the fleet roster.',
+    shows: 'illustration',
+    canvas: { width: 1254, height: 1254 },
+    guide: [
+      'The whole vessel in its own element (sky, sea or under the waves), three-quarter view from slightly above so deck and hull side both show.',
+      'Painterly cinematic finish like the scene illustrations, golden-hour or dramatic light; never on parchment.',
+      'Its decks, masts, gun ports and turrets match its deck maps and the size, decks and armament on its record.',
+      'Tiny crew at the rails and clouds or waves around it show its real size.',
+      'The vessel fills most of the square and still reads as a small thumbnail.',
+      'No text, labels, frames or watermarks.',
+    ],
+    references: [
+      refs.scenes.boarded_by_the_battle_cruiser,
+      refs.scenes.taking_back_a_battle_cruiser,
+      refs.scenes.a_fleet_on_an_empty_sea,
+    ],
+  },
   item: {
     name: 'Item',
     use: 'Library and shop item pictures: one object shown in a list, a shop shelf and the item page.',

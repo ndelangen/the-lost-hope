@@ -19,7 +19,7 @@ export default createScene({
   npcs: [refs.npcs.onana_tempest, refs.npcs.captain_garran],
   setup: [
     [
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       ' is firing on its own side, and its guns cover every approach. The party has to get aboard. However they do it, they come in at the bow, on the port or the starboard side.',
     ],
   ],
@@ -32,7 +32,7 @@ export default createScene({
             [
               refs.npcs.captain_garran,
               ' shows them an experimental boarding torpedo: a narrow iron shell fired from the gun deck of ',
-              refs.items.master_of_puppets,
+              refs.vehicles.master_of_puppets,
               ' that punches through a ship’s bow and opens like a flower. It holds one person, and the launcher fires one at a time.',
             ],
           ],
@@ -43,7 +43,7 @@ export default createScene({
           do: [
             [
               'He lets them see the layout of ',
-              refs.items.ride_the_lightning,
+              refs.vehicles.ride_the_lightning,
               '. Put ',
               refs.locations.ride_the_lightning_main_deck,
               ' or ',
@@ -161,7 +161,7 @@ export default createScene({
           do: [
             [
               'Another way in: ',
-              refs.items.little_purple,
+              refs.vehicles.little_purple,
               ' can run in under the guns to the bow. The pilot makes a DC 15 ',
               refs.rules.dex,
               ' check; on a failure the airship takes a hit on the way, but they still reach the bow. ',
@@ -191,7 +191,7 @@ export default createScene({
           ' reminds them of their promise. If they still refuse, ',
           refs.npcs.captain_garran,
           ' sends his own boarders, and ',
-          refs.items.ride_the_lightning,
+          refs.vehicles.ride_the_lightning,
           ' tears them apart.',
         ],
       ],

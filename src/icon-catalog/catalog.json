@@ -92305,8 +92305,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/beast-eye.html",
       "usedIn": [
-        "src/data/items/wild-eyes.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/wild-eyes.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -95029,8 +95029,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/bleeding-wound.html",
       "usedIn": [
-        "src/data/items/raining-blood.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/raining-blood.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -101563,7 +101563,6 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/bull.html",
       "usedIn": [
-        "src/data/items/bulls-on-parade.ts",
         "src/data/library/monsters/acquisitions-incorporated.ts",
         "src/data/library/monsters/adventures-in-the-forgotten-realms-from-cyan-depths.ts",
         "src/data/library/monsters/adventures-in-the-forgotten-realms-in-scarlet-flames.ts",
@@ -101656,8 +101655,9 @@
         "src/data/library/monsters/where-evil-lives.ts",
         "src/data/library/monsters/world-of-warcraft-icecrown-citadel.ts",
         "src/data/npcs/bessy.ts",
+        "src/data/vehicles/bulls-on-parade.ts",
         "src/lib/ability-icons.tsx",
-        "src/lib/item-icons.tsx"
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -102010,8 +102010,8 @@
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/skoll/bullseye.html",
       "usedIn": [
-        "src/data/items/seek-and-destroy.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/seek-and-destroy.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -105776,7 +105776,9 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/caravel.html",
       "usedIn": [
         "src/data/locations/the-boat-to-fajanet-celesta.ts",
-        "src/lib/location-icons.tsx"
+        "src/data/vehicles/celesta.ts",
+        "src/lib/location-icons.tsx",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -108782,9 +108784,12 @@
         "src/data/events/n2-e221.ts",
         "src/data/locations/the-flying-whale.ts",
         "src/data/sessions/the-flying-bazaar.ts",
+        "src/data/vehicles/the-flying-whale.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
-        "src/lib/session-icons.tsx"
+        "src/lib/session-icons.tsx",
+        "src/lib/vehicle-icons.tsx",
+        "src/lib/vehicle-view.test.ts"
       ]
     },
     {
@@ -132272,8 +132277,8 @@
       "duplicateOf": "lucide/Eclipse",
       "sourceUrl": "https://game-icons.net/1x1/lorc/eclipse.html",
       "usedIn": [
-        "src/data/items/fade-to-black.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/fade-to-black.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -136107,8 +136112,8 @@
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/exploding-planet.html",
       "usedIn": [
-        "src/data/items/apocalypse-please.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/apocalypse-please.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -137516,8 +137521,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/falling-star.html",
       "usedIn": [
-        "src/data/items/starlight.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/starlight.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -147962,10 +147967,10 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/galleon.html",
       "usedIn": [
-        "src/data/items/ride-the-lightning.ts",
         "src/data/quests/recover-ride-the-lightning.ts",
-        "src/lib/item-icons.tsx",
-        "src/lib/quest-icons.tsx"
+        "src/data/vehicles/ride-the-lightning.ts",
+        "src/lib/quest-icons.tsx",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -152809,8 +152814,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/grim-reaper.html",
       "usedIn": [
-        "src/data/items/creeping-death.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/creeping-death.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -157480,8 +157485,8 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/heaven-gate.html",
       "usedIn": [
-        "src/data/items/heaven-and-hell.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/heaven-and-hell.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -169350,8 +169355,8 @@
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/lantern-flame.html",
       "usedIn": [
-        "src/data/items/rainbow-in-the-dark.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/rainbow-in-the-dark.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -173050,10 +173055,10 @@
         "src/data/events/n2-e106.ts",
         "src/data/events/n2-e196.ts",
         "src/data/events/n2-e210.ts",
-        "src/data/items/blood-and-thunder.ts",
+        "src/data/vehicles/blood-and-thunder.ts",
         "src/lib/effect-icons.tsx",
         "src/lib/event-icons.tsx",
-        "src/lib/item-icons.tsx"
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -185070,8 +185075,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/musical-score.html",
       "usedIn": [
-        "src/data/items/symphony-of-destruction.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/symphony-of-destruction.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -196386,7 +196391,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/pirate-flag.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/vehicles/the-briar-queen.ts",
+        "src/lib/vehicle-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiPirateGrave",
@@ -201573,8 +201581,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/public-speaker.html",
       "usedIn": [
-        "src/data/items/will-of-the-people.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/will-of-the-people.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -202086,8 +202094,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/puppet.html",
       "usedIn": [
-        "src/data/items/master-of-puppets.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/master-of-puppets.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -209545,9 +209553,11 @@
         "src/data/events/n2-e214.ts",
         "src/data/locations/the-boat-to-fairhaven.ts",
         "src/data/sessions/from-fajanet-to-fairhaven.ts",
+        "src/data/vehicles/the-fairhaven-boat.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
-        "src/lib/session-icons.tsx"
+        "src/lib/session-icons.tsx",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -211697,9 +211707,9 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/screaming.html",
       "usedIn": [
-        "src/data/items/screaming-for-vengeance.ts",
         "src/data/library/monsters/tasha-s-cauldron-of-everything.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/screaming-for-vengeance.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -215600,14 +215610,14 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ship-bow.html",
       "usedIn": [
-        "src/data/items/little-purple.ts",
         "src/data/locations/tempest-sky-bridge-landing.ts",
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
-        "src/lib/item-icons.tsx",
+        "src/data/vehicles/little-purple.ts",
         "src/lib/location-icons.tsx",
-        "src/lib/outcome-icons.tsx"
+        "src/lib/outcome-icons.tsx",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -217987,12 +217997,12 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/skull-crossed-bones.html",
       "usedIn": [
-        "src/data/items/kill-em-all.ts",
         "src/data/npcs/blackbeard.ts",
         "src/data/npcs/grimgor-the-bloody.ts",
         "src/data/npcs/lord-malachar.ts",
+        "src/data/vehicles/kill-em-all.ts",
         "src/lib/ability-icons.tsx",
-        "src/lib/item-icons.tsx"
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -228638,8 +228648,8 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/steam-blast.html",
       "usedIn": [
-        "src/data/items/steambreather.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/steambreather.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -231110,8 +231120,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/submarine.html",
       "usedIn": [
-        "src/data/items/caves-of-steel-subship.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/caves-of-steel-subship.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -240801,12 +240811,12 @@
       "duplicateOf": "lucide/Tornado",
       "sourceUrl": "https://game-icons.net/1x1/lorc/tornado.html",
       "usedIn": [
-        "src/data/items/butterflies-and-hurricanes.ts",
         "src/data/npcs/onana-tempest.ts",
         "src/data/npcs/tempest-patriarch.ts",
         "src/data/npcs/the-1st-marshal.ts",
+        "src/data/vehicles/butterflies-and-hurricanes.ts",
         "src/lib/ability-icons.tsx",
-        "src/lib/item-icons.tsx"
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -246965,8 +246975,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/uprising.html",
       "usedIn": [
-        "src/data/items/uprising.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/uprising.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -256368,8 +256378,8 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/yin-yang.html",
       "usedIn": [
-        "src/data/items/origin-of-symmetry.ts",
-        "src/lib/item-icons.tsx"
+        "src/data/vehicles/origin-of-symmetry.ts",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -311359,8 +311369,11 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/ship",
       "usedIn": [
+        "src/components/campaign-shell/sidebar-data.ts",
         "src/components/player-screen/dock/parts.tsx",
-        "src/lib/location-icons.tsx"
+        "src/lib/entity-kind-visuals.ts",
+        "src/lib/location-icons.tsx",
+        "src/lib/vehicle-icons.tsx"
       ]
     },
     {
@@ -311405,7 +311418,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/ship-cargo",
-      "usedIn": []
+      "usedIn": [
+        "src/lib/vehicle-icons.tsx"
+      ]
     },
     {
       "id": "lucide/ShipWheel",

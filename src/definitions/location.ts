@@ -63,13 +63,6 @@ const LocationIllustrationUrl = MediaUrl.refine(
   },
 )
 
-/** A map that shows a deck of a vessel, so the vessel's room board can switch to it. */
-export const LocationDeck = z.strictObject({
-  vessel: entityRefOf('item').describe('The vessel, whose record has a hull'),
-})
-
-export type LocationDeck = z.infer<typeof LocationDeck>
-
 const locationFields = {
   name: z.string(),
   publicMapLandmark: z
@@ -122,9 +115,9 @@ const locationFields = {
       width: 1050,
       height: 700,
     }),
-  deck: LocationDeck.optional().describe(
-    'For a deck map of a vessel: which vessel, so its room board offers this deck',
-  ),
+  aboard: entityRefOf('vehicle')
+    .optional()
+    .describe('For a deck or room of a ship: the vehicle it is aboard'),
   shop: Shop.optional().describe('When the location sells things: its kind, keeper and stock'),
 }
 

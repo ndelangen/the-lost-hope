@@ -26,7 +26,7 @@ export default createLocation({
     ],
     [
       'Arcane Dust use as a drug is high in Rustmoor. Users are easy to spot once you know the look, the same as the Dust-lost sailors on ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       ': silver glitter sits in their glassy eyes, and those eyes never really look at another person. They are emotionally and intellectually absent, almost like zombies, but they are not dead.',
     ],
     [

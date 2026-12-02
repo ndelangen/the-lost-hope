@@ -17,6 +17,7 @@ import {
   COLLECTIONS,
   events,
   items,
+  vehicles,
   locationParent,
   locations,
   npcs,
@@ -42,6 +43,7 @@ import { OUTCOME_ICONS } from '#/lib/outcome-icons.tsx'
 import { QUEST_ICONS } from '#/lib/quest-icons.tsx'
 import { SESSION_ICONS } from '#/lib/session-icons.tsx'
 import { allAbilities } from '#/lib/stat-block'
+import { VEHICLE_ICONS } from '#/lib/vehicle-icons.tsx'
 
 const REF_NAMESPACE = {
   beast: 'beasts',
@@ -56,6 +58,7 @@ const REF_NAMESPACE = {
   effect: 'effects',
   card: 'cards',
   game: 'games',
+  vehicle: 'vehicles',
 } as const satisfies Record<(typeof ENTITY_KINDS)[number], keyof typeof refs>
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -274,6 +277,22 @@ describe('player-character status', () => {
   })
 })
 
+describe('vehicles', () => {
+  it('gives every vehicle a unique icon', () => {
+    const icons = Object.values(SOURCE_REGISTRIES.vehicle).map((vehicle) => vehicle.icon)
+
+    expect(new Set(icons).size).toBe(icons.length)
+    expect(icons.every((icon) => icon in VEHICLE_ICONS)).toBe(true)
+  })
+
+  it('puts every deck aboard a vehicle that exists', () => {
+    for (const location of Object.values(SOURCE_REGISTRIES.location)) {
+      if (!('aboard' in location) || !location.aboard) continue
+      expect(Object.keys(SOURCE_REGISTRIES.vehicle)).toContain(location.aboard.key)
+    }
+  })
+})
+
 describe('items', () => {
   it('gives every item a unique icon', () => {
     const icons = Object.values(items).map((item) => item.icon)
@@ -283,25 +302,25 @@ describe('items', () => {
   })
 
   it('splits the Tempest battle-cruisers evenly with the Eyeless Hand', () => {
-    const controlled = Object.values(SOURCE_REGISTRIES.item).filter(
-      (item) => item.controlledBy?.key === refs.organizations.the_eyeless_hand.key,
+    const controlled = Object.values(SOURCE_REGISTRIES.vehicle).filter(
+      (vehicle) => vehicle.controlledBy?.key === refs.organizations.the_eyeless_hand.key,
     )
 
     expect(controlled).toHaveLength(10)
     expect(
-      controlled.every((item) => item.currentOwner?.key === refs.organizations.tempest_family.key),
+      controlled.every((vehicle) => vehicle.owner?.key === refs.organizations.tempest_family.key),
     ).toBe(true)
   })
 
   it('records six cruisers lost on each side of the fleet war', () => {
-    const cruisers = Object.values(SOURCE_REGISTRIES.item).filter(
-      (item) => item.vessel === 'battle-cruiser',
+    const cruisers = Object.values(SOURCE_REGISTRIES.vehicle).filter(
+      (vehicle) => vehicle.class === 'battle-cruiser',
     )
-    const lost = cruisers.filter((item) => item.status === 'destroyed')
+    const lost = cruisers.filter((vehicle) => vehicle.status === 'destroyed')
 
     expect(cruisers).toHaveLength(21)
-    expect(lost.filter((item) => item.controlledBy)).toHaveLength(6)
-    expect(lost.filter((item) => !item.controlledBy)).toHaveLength(6)
+    expect(lost.filter((vehicle) => vehicle.controlledBy)).toHaveLength(6)
+    expect(lost.filter((vehicle) => !vehicle.controlledBy)).toHaveLength(6)
   })
 
   it('derives owned and carried PC items from item relationships', () => {
@@ -325,7 +344,7 @@ describe('items', () => {
       items.swifts_silver_container.slug,
     ])
     expect(itemsOwnedBy('pc', pcs.jim.slug)).toEqual([])
-    expect(itemsOwnedBy('item', items.little_purple.slug).map((item) => item.slug)).toEqual([
+    expect(itemsOwnedBy('vehicle', vehicles.little_purple.slug).map((item) => item.slug)).toEqual([
       items.obsidian_green_rod.slug,
     ])
     expect(itemsCarriedBy('pc', pcs.swift_starblade.slug).map((item) => item.slug)).toEqual([
@@ -353,11 +372,7 @@ describe('items', () => {
     ])
     expect(
       itemsOwnedBy('organization', organizations.beasts_and_dwarf.slug).map((item) => item.slug),
-    ).toEqual([
-      items.little_purple.slug,
-      items.nimbus_dungeon_stamp_card.slug,
-      items.serpent_eclipse_trial_disk.slug,
-    ])
+    ).toEqual([items.nimbus_dungeon_stamp_card.slug, items.serpent_eclipse_trial_disk.slug])
     expect(items.nimbus_dungeon_stamp_card.carriedBy).toBeNull()
     expect(items.nimbus_dungeon_stamp_card.quantity).toBe(1)
     expect(items.purple_dragon_horn.currentOwner).toBeNull()

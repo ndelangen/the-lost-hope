@@ -1,5 +1,5 @@
-import type { Item, ItemStatus } from '#/definitions/item'
 import type { EntityRef } from '#/definitions/kind'
+import type { Vehicle, VehicleStatus } from '#/definitions/vehicle'
 
 import { collectReferences } from './campaign-read-model'
 
@@ -15,14 +15,14 @@ export type FleetShip = {
   key: string
   name: string
   icon: string
-  status?: ItemStatus
+  status?: VehicleStatus
   aboard: FleetMarker[]
 }
 
 /** Where a tracked party or character was last seen, as a location key. */
 export type FleetSighting = FleetMarker & { location: string }
 
-type PlaceOnBoard = { deck?: { vessel: EntityRef }; parent?: EntityRef }
+type PlaceOnBoard = { aboard?: EntityRef<'vehicle'>; parent?: EntityRef }
 
 /** The vessel a place is on: its own deck's vessel, or the nearest enclosing place's. */
 export function vesselAt(
@@ -34,7 +34,7 @@ export function vesselAt(
   while (key && !seen.has(key) && Object.hasOwn(locations, key)) {
     seen.add(key)
     const place: PlaceOnBoard = locations[key]!
-    if (place.deck) return place.deck.vessel.key
+    if (place.aboard) return place.aboard.key
     key = place.parent?.ref === 'location' ? place.parent.key : undefined
   }
   return undefined
@@ -69,37 +69,34 @@ export type ResolveNamed = (ref: EntityRef) => Named | undefined
  */
 export function fleetRoster(
   ownerKey: string,
-  items: Readonly<Record<string, Item>>,
+  vehicles: Readonly<Record<string, Vehicle>>,
   resolve: ResolveNamed,
   aboard: ReadonlyMap<string, FleetMarker[]> = new Map(),
 ): FleetRoster | undefined {
   const owner = resolve({ ref: 'organization', key: ownerKey })
   if (!owner) return undefined
 
-  const owned = Object.entries(items).filter(
-    ([, item]) =>
-      item.vessel &&
-      item.currentOwner?.ref === 'organization' &&
-      item.currentOwner.key === ownerKey,
+  const owned = Object.entries(vehicles).filter(
+    ([, vehicle]) => vehicle.owner?.ref === 'organization' && vehicle.owner.key === ownerKey,
   )
   const building: FleetShip[] = []
   const sides = new Map<string, FleetSide>()
   const ownSideId = `organization:${ownerKey}`
   sides.set(ownSideId, side(ownerKey, owner))
 
-  for (const [key, item] of owned) {
+  for (const [key, vehicle] of owned) {
     const ship: FleetShip = {
       key,
-      name: item.name,
-      icon: item.icon,
-      status: item.status,
+      name: vehicle.name,
+      icon: vehicle.icon,
+      status: vehicle.status,
       aboard: aboard.get(key) ?? [],
     }
-    if (item.status === 'under-construction') {
+    if (vehicle.status === 'under-construction') {
       building.push(ship)
       continue
     }
-    const controller = item.controlledBy ?? { ref: 'organization', key: ownerKey }
+    const controller = vehicle.controlledBy ?? { ref: 'organization', key: ownerKey }
     const id = `${controller.ref}:${controller.key}`
     if (!sides.has(id)) {
       const named = resolve(controller)
@@ -108,7 +105,7 @@ export function fleetRoster(
     }
     const entry = sides.get(id)!
     entry.ships.push(ship)
-    if (item.status === 'destroyed') entry.lost += 1
+    if (vehicle.status === 'destroyed') entry.lost += 1
     else entry.inService += 1
   }
 
@@ -151,11 +148,11 @@ export function lastSeenAt(
 }
 
 /** Organizations with a fleet worth a roster: they own more than one vessel. */
-export function fleetOwners(items: Readonly<Record<string, Item>>): string[] {
+export function fleetOwners(vehicles: Readonly<Record<string, Vehicle>>): string[] {
   const counts = new Map<string, number>()
-  for (const item of Object.values(items)) {
-    if (!item.vessel || item.currentOwner?.ref !== 'organization') continue
-    counts.set(item.currentOwner.key, (counts.get(item.currentOwner.key) ?? 0) + 1)
+  for (const vehicle of Object.values(vehicles)) {
+    if (vehicle.owner?.ref !== 'organization') continue
+    counts.set(vehicle.owner.key, (counts.get(vehicle.owner.key) ?? 0) + 1)
   }
   return [...counts].filter(([, count]) => count > 1).map(([key]) => key)
 }

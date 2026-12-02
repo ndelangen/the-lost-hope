@@ -39,9 +39,9 @@ export default createScene({
     ],
     [
       'This is what happens next once the party leaves the sky islands, however they leave. Usually that is aboard ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ', or aboard ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       ' if they ran off with her: dusk, bearings lost, and the ship drifts out over open sea. If they leave some other way, they still end up flying over this ocean.',
     ],
     [
@@ -83,7 +83,7 @@ export default createScene({
               '. This is the hook: after the question of ',
               refs.npcs.onana_tempest,
               ' about Arcane Dust, the players should want a closer look. It works even when the crystal of ',
-              refs.items.little_purple,
+              refs.vehicles.little_purple,
               ' is fully charged.',
             ],
             [
@@ -156,7 +156,7 @@ export default createScene({
           response: [
             [
               'The magical crystal of ',
-              refs.items.little_purple,
+              refs.vehicles.little_purple,
               ' overheats, or whatever drives the ship they are on breaks down. They have to set down on the water to let it cool, right beside the fleet.',
             ],
           ],
@@ -188,7 +188,7 @@ export default createScene({
           note: [
             [
               'Their welcome is sincere. Every ship here is a ',
-              refs.items.caves_of_steel_subship,
+              refs.vehicles.caves_of_steel_subship,
               ', and the only way into the Caves is underwater, so the airship has to stay behind.',
             ],
           ],
@@ -229,7 +229,7 @@ export default createScene({
           do: [
             [
               'The crew gladly shows the party how the harpoons of their ',
-              refs.items.caves_of_steel_subship,
+              refs.vehicles.caves_of_steel_subship,
               ' work, and lets anyone who wants have a go.',
             ],
           ],

@@ -15,10 +15,11 @@ export const DM_FIELDS = {
   session: [],
   quest: ['background'],
   organization: ['background'],
-  item: ['status', 'background'],
+  item: ['background'],
   effect: ['background'],
   card: ['background'],
   game: ['houseEdge', 'dealing', 'background'],
+  vehicle: ['status', 'background'],
 } as const satisfies Record<EntityKind, readonly string[]>
 
 export type DmField<K extends EntityKind> = (typeof DM_FIELDS)[K][number]
@@ -55,7 +56,7 @@ type PlayerVisibleKeys = {
  * - Any other record is visible once a visible event references it outside its DM fields. That
  *   event is the record's first recorded appearance.
  * - Confirmed landmarks on the public maps can be visible before an event references them.
- * - A visible location makes its parent locations visible.
+ * - A visible location makes its parent locations visible, and the vehicle it is aboard.
  */
 export function playerVisibleKeys(registries: SourceRegistries): PlayerVisibleKeys {
   const visible = Object.fromEntries(
@@ -91,6 +92,11 @@ export function playerVisibleKeys(registries: SourceRegistries): PlayerVisibleKe
       visible.location.add(parent.key)
       parent = (registries.location[parent.key] as { parent?: { key: string } } | undefined)?.parent
     }
+  }
+
+  for (const key of visible.location) {
+    const aboard = (registries.location[key] as { aboard?: { key: string } }).aboard
+    if (aboard && Object.hasOwn(registries.vehicle, aboard.key)) visible.vehicle.add(aboard.key)
   }
 
   return visible

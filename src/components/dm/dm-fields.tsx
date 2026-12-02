@@ -12,10 +12,10 @@ import { RuleTerm } from '#/components/rule-term'
 import { Pill } from '#/components/ui/pill'
 import { refs } from '#/data/generated/refs'
 import type { Content } from '#/definitions/content'
-import { ITEM_STATUS_LABELS, type ItemStatus } from '#/definitions/item'
 import type { EntityKind } from '#/definitions/kind'
 import type { Membership } from '#/definitions/organization'
 import type { OwnOrSharedStatBlock, PcStatBlock } from '#/definitions/stat-block'
+import { VEHICLE_STATUS_LABELS, type VehicleStatus } from '#/definitions/vehicle'
 import { refLink } from '#/lib/campaign'
 import { sourceRecordBySlug } from '#/lib/dm-campaign'
 import { houseEdgeText } from '#/lib/games'
@@ -29,7 +29,7 @@ type DmFieldValues = {
   stats?: OwnOrSharedStatBlock | PcStatBlock
   level?: number
   secretMemberships?: Membership[]
-  status?: ItemStatus
+  status?: VehicleStatus
   houseEdge?: number
   dealing?: Content
 }
@@ -122,7 +122,7 @@ function DmFieldValue({ field, values }: { field: DmFieldName; values: DmFieldVa
       ) : null
     case 'status':
       return values.status ? (
-        <p className="font-medium">{ITEM_STATUS_LABELS[values.status]}</p>
+        <p className="font-medium">{VEHICLE_STATUS_LABELS[values.status]}</p>
       ) : null
     case 'houseEdge':
       return values.houseEdge === undefined ? null : (

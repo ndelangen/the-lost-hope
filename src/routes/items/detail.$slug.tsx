@@ -9,7 +9,6 @@ import { EntityReference } from '#/components/entity-reference'
 import { ForetoldList } from '#/components/foretold-list'
 import { ImageViewer } from '#/components/image-viewer'
 import { Grid, Stack } from '#/components/ui/layout'
-import { VESSEL_CLASS_LABELS } from '#/definitions/item'
 import { getEntity, refLink } from '#/lib/campaign'
 import { entityContextData } from '#/lib/entity-context-data'
 import { ItemIcon } from '#/lib/item-icons'
@@ -35,7 +34,6 @@ function ItemPage() {
   const owner = item.currentOwner ? refLink(item.currentOwner) : undefined
   const carrier = item.carriedBy ? refLink(item.carriedBy) : undefined
   const crafter = item.craftedBy ? refLink(item.craftedBy) : undefined
-  const controller = item.controlledBy ? refLink(item.controlledBy) : undefined
 
   return (
     <EntityDetail
@@ -70,10 +68,8 @@ function ItemPage() {
         <Attribute label="Category" value={facts.category} />
         {facts.price ? <Attribute label="Worth" value={formatItemPrice(facts.price)} /> : null}
         <Relationship label="Current owner" relationship={owner} />
-        {controller ? <Relationship label="Controlled by" relationship={controller} /> : null}
         <Relationship label="Carried by" relationship={carrier} />
         {crafter ? <Relationship label="Crafted by" relationship={crafter} /> : null}
-        {item.vessel ? <Attribute label="Vessel" value={VESSEL_CLASS_LABELS[item.vessel]} /> : null}
         {item.quantity ? <Attribute label="Quantity" value={String(item.quantity)} /> : null}
       </Grid>
 

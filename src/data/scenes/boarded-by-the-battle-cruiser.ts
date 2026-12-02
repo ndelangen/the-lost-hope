@@ -21,7 +21,7 @@ export default createScene({
       ' and ',
       refs.pcs.auren,
       ' are the ones on the ship. ',
-      refs.items.master_of_puppets,
+      refs.vehicles.master_of_puppets,
       ' has caught it. ',
       refs.npcs.captain_garran,
       ' impounds the vessel, questions them where they stand, and takes them aboard.',
@@ -35,9 +35,9 @@ export default createScene({
           do: [
             [
               'Wherever the chase ended, in the air on ',
-              refs.items.little_purple,
+              refs.vehicles.little_purple,
               ', on the ferry, or with the ship still on the slip at the shipyard, ',
-              refs.items.master_of_puppets,
+              refs.vehicles.master_of_puppets,
               ', a battle-cruiser of the ',
               refs.organizations.tempest_family,
               ', lies alongside and blots out the sky. Boarding planks slam down, and soldiers drop onto the deck. At least forty more stand at the cruiser’s rail.',

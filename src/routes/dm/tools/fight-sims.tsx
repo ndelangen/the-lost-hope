@@ -29,7 +29,7 @@ export const Route = createFileRoute('/dm/tools/fight-sims')({
   component: FightSimsPage,
 })
 
-const ship = refLink(refs.items.ride_the_lightning)
+const ship = refLink(refs.vehicles.ride_the_lightning)
 
 /** Status colours: a win, a fight still going after 20 rounds, and a party knocked out. */
 const OUTCOMES = [

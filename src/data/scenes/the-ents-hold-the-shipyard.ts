@@ -69,7 +69,7 @@ export default createScene({
           do: [
             [
               'On the slip sits ',
-              refs.items.little_purple,
+              refs.vehicles.little_purple,
               ', nearly finished. The crystal is not fully charged and the cannons are not installed.',
             ],
             [

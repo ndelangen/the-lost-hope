@@ -73,7 +73,7 @@ export default createArc({
       hook: [
         [
           'The crystal of ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           ' was never fully charged. That gives the party a reason to visit ',
           refs.locations.the_old_crystal_mine,
           ' when they reach ',

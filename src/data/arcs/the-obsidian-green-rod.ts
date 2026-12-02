@@ -35,7 +35,7 @@ export default createArc({
           ' kept the lightning off ',
           refs.pcs.jim,
           ' once. It now belongs to ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           '. What else does it protect against, and where are its limits?',
         ],
       ],

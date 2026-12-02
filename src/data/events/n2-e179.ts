@@ -11,7 +11,7 @@ export default createEvent({
       'At the shipyard, ',
       refs.npcs.esia,
       ' helped the party choose the design of ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       '. They chose crystal power over coal and requested a mast, discussing a place for the ',
       refs.items.obsidian_green_rod,
       ' at its highest point.',
@@ -22,7 +22,7 @@ export default createEvent({
     [
       refs.pcs.cassian_veyl,
       ' paid the 3,950 gold. ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ' was built with the mast, and the ',
       refs.items.obsidian_green_rod,
       ' was installed at its top.',
@@ -30,7 +30,7 @@ export default createEvent({
   ],
   foretold: [
     {
-      what: [[refs.items.little_purple, ' is finished.']],
+      what: [[refs.vehicles.little_purple, ' is finished.']],
       when: { type: 'within', span: { days: 3 } },
     },
   ],
