@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Crashed Battleship Captain’s Cabin',
+  illustration: '/assets/locations/the-crashed-battleship-captain-s-cabin-illustration.webp',
   icon: 'gi/GiTreasureMap',
   type: 'dungeon',
   parent: refs.locations.the_crashed_battleship_hold,

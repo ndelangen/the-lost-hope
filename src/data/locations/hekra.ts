@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Hekra',
+  illustration: '/assets/locations/hekra-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiSnowflake1',
   type: 'continent',

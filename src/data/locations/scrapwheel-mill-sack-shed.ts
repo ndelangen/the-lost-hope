@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Scrapwheel Mill Sack Shed',
+  illustration: '/assets/locations/scrapwheel-mill-sack-shed-illustration.webp',
   icon: 'lucide/Barrel',
   type: 'building',
   parent: refs.locations.scrapwheel_mill,

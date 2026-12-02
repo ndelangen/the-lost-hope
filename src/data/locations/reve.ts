@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Reve',
+  illustration: '/assets/locations/reve-illustration.webp',
   icon: 'gi/GiMountains',
   type: 'region',
   parent: refs.locations.the_sundered_march,

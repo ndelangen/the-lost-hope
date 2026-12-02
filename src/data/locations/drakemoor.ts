@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Drakemoor',
+  illustration: '/assets/locations/drakemoor-illustration.webp',
   publicMapLandmark: true,
   icon: 'fa/FaDragon',
   type: 'region',

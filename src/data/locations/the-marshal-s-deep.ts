@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Marshal’s Deep',
+  illustration: '/assets/locations/the-marshal-s-deep-illustration.webp',
   icon: 'gi/GiKrakenTentacle',
   type: 'wilderness',
   parent: refs.locations.the_marshal_s_waters,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Caves of Steel Generator Room',
+  illustration: '/assets/locations/the-caves-of-steel-generator-room-illustration.webp',
   icon: 'gi/GiPowerGenerator',
   type: 'building',
   parent: refs.locations.the_caves_of_steel,

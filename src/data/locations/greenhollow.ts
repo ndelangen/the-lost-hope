@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Greenhollow',
+  illustration: '/assets/locations/greenhollow-illustration.webp',
   type: 'settlement',
   size: 'village',
   parent: refs.locations.khardum,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Unidentified Floating Island',
+  illustration: '/assets/locations/unidentified-floating-island-illustration.webp',
   icon: 'gi/GiFloatingPlatforms',
   type: 'landmark',
   parent: refs.locations.snowy_mountains,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Aetherion',
+  illustration: '/assets/locations/aetherion-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiGreekTemple',
   type: 'region',

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Tombe',
+  illustration: '/assets/locations/tombe-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiPalmTree',
   type: 'region',

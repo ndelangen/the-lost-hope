@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Eastern Gulf',
+  illustration: '/assets/locations/the-eastern-gulf-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiWaveStrike',
   type: 'region',

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Rustmoor Midden',
+  illustration: '/assets/locations/the-rustmoor-midden-illustration.webp',
   icon: 'fa/FaDumpsterFire',
   type: 'landmark',
   parent: refs.locations.scrapwheel_mill,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Wargol',
+  illustration: '/assets/locations/wargol-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiVerticalBanner',
   type: 'region',

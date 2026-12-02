@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Selane',
+  illustration: '/assets/locations/selane-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiAncientColumns',
   type: 'region',

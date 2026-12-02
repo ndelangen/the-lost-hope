@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Saltmere',
+  illustration: '/assets/locations/saltmere-illustration.webp',
   type: 'settlement',
   size: 'city',
   parent: refs.locations.ehoz,
