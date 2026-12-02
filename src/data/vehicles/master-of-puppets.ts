@@ -3,6 +3,7 @@ import { create as createVehicle } from '#/definitions/vehicle.ts'
 
 export default createVehicle({
   name: 'Master of Puppets',
+  avatar: '/assets/vehicles/master-of-puppets.webp',
   icon: 'gi/GiPuppet',
   owner: refs.organizations.tempest_family,
   class: 'battle-cruiser',

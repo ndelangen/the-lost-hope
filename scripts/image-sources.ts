@@ -40,6 +40,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       : {}),
   })),
   {
+    id: 'vehicles-master-of-puppets',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/master-of-puppets.webp',
+    repositoryPath: 'assets/images/content/vehicles/master-of-puppets.webp',
+  },
+  {
     id: 'scenes-boozy-asks-cassian-about-the-dead',
     role: 'illustration',
     logicalSource: '/assets/scenes/boozy-asks-cassian-about-the-dead.webp',
