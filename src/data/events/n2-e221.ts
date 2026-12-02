@@ -19,7 +19,7 @@ export default createEvent({
       ', ',
       refs.npcs.captain_garran,
       ' fired the party in individual boarding capsules into ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       '. They arrived in the order ',
       refs.pcs.swift_starblade,
       ', ',

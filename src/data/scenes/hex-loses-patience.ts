@@ -23,7 +23,7 @@ export default createScene({
       ' yet: establishing the portal is something only ',
       refs.npcs.light_13th_marshal,
       ' can do, and he is a very, very busy person. ',
-      refs.locations.the_flying_whale,
+      refs.vehicles.the_flying_whale,
       ', the ship of ',
       refs.npcs.sylvia,
       ', is in ',

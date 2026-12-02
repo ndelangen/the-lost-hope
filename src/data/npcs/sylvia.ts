@@ -12,7 +12,7 @@ export default createNPC({
   notes: [
     [
       'A red-haired pirate captain known as the Crimson Blood, commanding ',
-      refs.locations.the_flying_whale,
+      refs.vehicles.the_flying_whale,
       '. She enforces declared protection aboard her vessel and forbids ',
       refs.pcs.swift_starblade,
       ' from gambling there.',

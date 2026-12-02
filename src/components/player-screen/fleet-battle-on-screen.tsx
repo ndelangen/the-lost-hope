@@ -33,9 +33,9 @@ import {
   type Vec,
 } from '#/lib/fleet-battle'
 import type { FleetRoster } from '#/lib/fleet-roster'
-import { ItemIcon, resolveItemIcon } from '#/lib/item-icons'
 import { publicAssetUrl } from '#/lib/public-media'
 import { cn } from '#/lib/utils'
+import { resolveVehicleIcon, VehicleIcon } from '#/lib/vehicle-icons'
 
 /**
  * The battle is drawn as a schematic radar over the sky islands, in the pixels of the Three Sky
@@ -250,7 +250,7 @@ function LegendShip({
         {row.exploding ? (
           <Skull className="fleet-legend-skull size-[1.05em]" aria-hidden />
         ) : (
-          <ItemIcon icon={row.icon} className="size-[1.05em]" />
+          <VehicleIcon icon={row.icon} className="size-[1.05em]" />
         )}
       </span>
       <span
@@ -355,7 +355,7 @@ function IconSprites({
 }
 
 function SpriteIcon({ icon }: { icon: string }) {
-  const Icon = resolveItemIcon(icon)
+  const Icon = resolveVehicleIcon(icon)
   return <Icon data-icon={icon} />
 }
 

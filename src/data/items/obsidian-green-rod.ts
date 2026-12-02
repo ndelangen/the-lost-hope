@@ -6,7 +6,7 @@ export default createItem({
   avatar: '/assets/items/obsidian-green-rod.webp',
   icon: 'gi/GiCrystalWand',
   category: 'Rod',
-  currentOwner: refs.items.little_purple,
+  currentOwner: refs.vehicles.little_purple,
   carriedBy: null,
   craftedBy: null,
   notes: [

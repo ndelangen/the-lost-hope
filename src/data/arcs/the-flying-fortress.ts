@@ -23,7 +23,7 @@ export default createArc({
         [
           refs.pcs.jim,
           ' has disappeared and the others now have ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           '. Can they reach the flying fortress?',
         ],
       ],

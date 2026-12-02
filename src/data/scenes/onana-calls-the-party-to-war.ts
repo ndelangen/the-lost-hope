@@ -16,7 +16,7 @@ export default createScene({
       ' brings the whole party to ',
       refs.npcs.onana_tempest,
       ' in his office aboard his battle-cruiser, ',
-      refs.items.master_of_puppets,
+      refs.vehicles.master_of_puppets,
       ', docked at ',
       refs.locations.nimbus,
       '. He talks fast and does not sit down.',
@@ -58,7 +58,7 @@ export default createScene({
             [
               refs.organizations.beasts_and_dwarf,
               ', welcome to my battle-cruiser, ',
-              refs.items.master_of_puppets,
+              refs.vehicles.master_of_puppets,
               '.',
             ],
           ],
@@ -285,7 +285,7 @@ export default createScene({
           icon: 'gi/GiShakingHands',
           when: [['They promise to help.']],
           response: [
-            ['He gives ', refs.items.little_purple, ' back. Then play the next beat.'],
+            ['He gives ', refs.vehicles.little_purple, ' back. Then play the next beat.'],
             [
               'He also has ',
               refs.npcs.captain_garran,
@@ -328,7 +328,7 @@ export default createScene({
           do: [
             [
               'He points out ',
-              refs.items.ride_the_lightning,
+              refs.vehicles.ride_the_lightning,
               ', the nearest cruiser firing on its own side.',
             ],
           ],
@@ -370,7 +370,7 @@ export default createScene({
           '’s presence and hiding brought this war to the sky islands. ',
           refs.npcs.onana_tempest,
           ' needs every blade today, so the offer stands. Once the war is over he sends them away with ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           ': ',
           refs.pcs.jim,
           '’s final departing gift.',

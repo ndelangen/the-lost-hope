@@ -48,7 +48,7 @@ export default createScene({
           do: [
             [
               'Around the tavern sit several people with the same look as the Dust-lost sailors on ',
-              refs.items.ride_the_lightning,
+              refs.vehicles.ride_the_lightning,
               ': silver glitter in glassy eyes that never really look at anyone, absent, almost like zombies, but alive.',
             ],
           ],

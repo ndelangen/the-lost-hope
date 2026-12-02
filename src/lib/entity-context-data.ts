@@ -125,7 +125,12 @@ function structuredConnections(focus: ContextEntity): ContextConnection[] {
           add(source, source.data.currentOwner, 'Owned by', 'Owns')
           add(source, source.data.carriedBy, 'Carried by', 'Carries')
           add(source, source.data.craftedBy, 'Crafted by', 'Crafted')
-          add(source, source.data.controlledBy, 'Controlled by', 'Controls')
+          break
+        case 'vehicle':
+          add(source, source.data.captain, 'Captained by', 'Captain of')
+          add(source, source.data.owner, 'Owned by', 'Owns')
+          add(source, source.data.controlledBy, 'Held by', 'Holds')
+          add(source, source.data.builtBy, 'Built by', 'Built')
           break
         case 'location':
           if ('parent' in source.data) add(source, source.data.parent, 'Within', 'Contains')

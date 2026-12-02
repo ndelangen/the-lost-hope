@@ -259,6 +259,7 @@ const ENTITY_DETAIL_LABELS: Record<EntityKind, string> = {
   effect: 'Effect',
   card: 'Card',
   game: 'Game',
+  vehicle: 'Vehicle',
 }
 
 export function EntityDetailHeader({

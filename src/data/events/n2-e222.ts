@@ -16,7 +16,7 @@ export default createEvent({
       ', and ',
       refs.pcs.devan,
       ' fought through the two bow compartments of ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       '. ',
       refs.pcs.devan,
       ' advanced into the adjoining fight and ',

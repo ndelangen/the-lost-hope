@@ -25,6 +25,7 @@ import {
   events,
   games,
   items,
+  vehicles,
   locations,
   npcs,
   organizations,
@@ -56,6 +57,7 @@ export const COLLECTIONS: readonly EntityKind[] = [
   'effect',
   'card',
   'game',
+  'vehicle',
 ]
 
 /**
@@ -86,6 +88,7 @@ export const COLLECTION_LABELS: Record<EntityKind, string> = {
   effect: 'Effects',
   card: 'Cards',
   game: 'Games',
+  vehicle: 'Vehicles',
 }
 
 const COLLECTION_PATH: Record<EntityKind, string> = {
@@ -101,6 +104,7 @@ const COLLECTION_PATH: Record<EntityKind, string> = {
   effect: 'effects',
   card: 'cards',
   game: 'games',
+  vehicle: 'vehicles',
 }
 
 const campaignModel = createCampaignReadModel({
@@ -123,6 +127,7 @@ export {
   pcs,
   quests,
   sessions,
+  vehicles,
 }
 
 export function resolveRef(ref: EntityRef): Entity | undefined {
@@ -296,6 +301,7 @@ type EntityTo =
   | '/items/detail/$slug'
   | '/effects/detail/$slug'
   | '/games/detail/$slug'
+  | '/vehicles/detail/$slug'
 
 /** Route pattern for an entity kind's collection/index page. */
 type CollectionTo =
@@ -310,6 +316,7 @@ type CollectionTo =
   | '/items'
   | '/effects'
   | '/games'
+  | '/vehicles'
 
 const ENTITY_TO: Record<IndexedKind, EntityTo> = {
   pc: '/pcs/detail/$slug',
@@ -323,6 +330,7 @@ const ENTITY_TO: Record<IndexedKind, EntityTo> = {
   item: '/items/detail/$slug',
   effect: '/effects/detail/$slug',
   game: '/games/detail/$slug',
+  vehicle: '/vehicles/detail/$slug',
 }
 
 const COLLECTION_TO: Record<IndexedKind, CollectionTo> = {
@@ -337,6 +345,7 @@ const COLLECTION_TO: Record<IndexedKind, CollectionTo> = {
   item: '/items',
   effect: '/effects',
   game: '/games',
+  vehicle: '/vehicles',
 }
 
 /** Where a card sits on its game's deck table: the element a link to the card opens. */

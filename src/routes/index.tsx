@@ -58,6 +58,7 @@ const collectionDescriptions = {
   item: 'Browse notable equipment and artifacts',
   effect: 'Check curses, boons, and bargains',
   game: 'Learn the table games',
+  vehicle: 'See the ships and airships',
 } as const satisfies Record<IndexedKind, string>
 
 function HomePage() {

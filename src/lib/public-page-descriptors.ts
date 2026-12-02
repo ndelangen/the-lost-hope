@@ -1,5 +1,6 @@
 import type { EntityKind } from '#/definitions/kind'
 import { DEFAULT_LOCATION_ILLUSTRATION } from '#/definitions/media'
+import { VEHICLE_CLASS_LABELS } from '#/definitions/vehicle'
 import {
   COLLECTION_LABELS,
   INDEXED_COLLECTIONS,
@@ -62,6 +63,7 @@ const KIND_COLORS: Record<EntityKind, { accent: string; softAccent: string }> = 
   effect: { accent: '#4f46e5', softAccent: '#e0e7ff' },
   card: { accent: '#b45309', softAccent: '#fef3c7' },
   game: { accent: '#4d7c0f', softAccent: '#ecfccb' },
+  vehicle: { accent: '#0369a1', softAccent: '#e0f2fe' },
 }
 
 const KIND_LABELS: Record<EntityKind, string> = {
@@ -77,6 +79,7 @@ const KIND_LABELS: Record<EntityKind, string> = {
   effect: 'Lasting effect',
   card: 'Card',
   game: 'Betting game',
+  vehicle: 'Vehicle',
 }
 
 const COLLECTION_DESCRIPTIONS: Record<IndexedKind, string> = {
@@ -91,6 +94,7 @@ const COLLECTION_DESCRIPTIONS: Record<IndexedKind, string> = {
   item: 'Browse notable equipment, artifacts, and possessions from the campaign.',
   effect: 'Check the curses, boons, and bargains that shape the party.',
   game: 'Learn the rules of the betting games the party has played.',
+  vehicle: 'See the ships and airships of the campaign: their size, guns and crews.',
 }
 
 const STATIC_PAGES: readonly PublicPageDescriptor[] = [
@@ -259,6 +263,8 @@ function entityDescription(entity: Entity): string {
         entity.data.summary,
         `${entity.data.name}, a betting game in The Lost Hope campaign.`,
       )
+    case 'vehicle':
+      return `${entity.data.name}, a ${VEHICLE_CLASS_LABELS[entity.data.class].toLowerCase()} in The Lost Hope campaign.`
   }
 }
 
@@ -328,8 +334,8 @@ export function validatePublicPageDescriptors(): string[] {
     if (!page.title.trim()) errors.push(`Missing title: ${page.path}`)
     if (!page.description.trim()) errors.push(`Missing description: ${page.path}`)
   }
-  if (PUBLIC_PAGE_DESCRIPTORS.length !== 575) {
-    errors.push(`Expected 575 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
+  if (PUBLIC_PAGE_DESCRIPTORS.length !== 580) {
+    errors.push(`Expected 580 public pages, found ${PUBLIC_PAGE_DESCRIPTORS.length}`)
   }
   return errors
 }

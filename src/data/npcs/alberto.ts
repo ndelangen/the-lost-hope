@@ -12,7 +12,7 @@ export default createNPC({
     ],
     [
       'He now works as a bartender and information broker aboard ',
-      refs.locations.the_flying_whale,
+      refs.vehicles.the_flying_whale,
       ', keeping ten percent of his sales arrangement with ',
       refs.npcs.sylvia,
       '.',

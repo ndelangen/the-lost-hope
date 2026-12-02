@@ -23,6 +23,7 @@ const SCHEMA_ENTITY_TYPES: Record<EntityKind, string> = {
   effect: 'Thing',
   card: 'Thing',
   game: 'Game',
+  vehicle: 'Vehicle',
 }
 
 export function canonicalUrl(path: string): string {

@@ -7,7 +7,6 @@ import { DmReference } from '#/components/dm/dm-reference'
 import { EntityReference } from '#/components/entity-reference'
 import { ForetoldList } from '#/components/foretold-list'
 import { LibraryImage } from '#/components/library/library-image'
-import { ITEM_STATUS_LABELS, VESSEL_CLASS_LABELS } from '#/definitions/item'
 import type { EntityRef } from '#/definitions/kind'
 import { refLink, reverseLinks } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
@@ -43,13 +42,10 @@ function DmItemRoute() {
     ['Owned by', item.currentOwner],
     ['Carried by', item.carriedBy],
     ['Made by', item.craftedBy],
-    ...(item.controlledBy ? ([['Controlled by', item.controlledBy]] as const) : []),
   ] as const
   const chips = [
     facts.price ? ['Worth', formatItemPrice(facts.price)] : undefined,
     item.quantity ? ['Quantity', String(item.quantity)] : undefined,
-    item.vessel ? ['Vessel', VESSEL_CLASS_LABELS[item.vessel]] : undefined,
-    item.status ? ['Status', ITEM_STATUS_LABELS[item.status]] : undefined,
   ].filter((fact): fact is [string, string] => fact !== undefined)
   const scenes = scenesMentioningItem(key)
   const events = reverseLinks('item', item.slug).filter((link) => link.entity.kind === 'event')

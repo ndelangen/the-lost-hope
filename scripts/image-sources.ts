@@ -52,12 +52,6 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/four-stomps-under-the-moon.webp',
   },
   {
-    id: 'items-caves-of-steel-subship',
-    role: 'avatar',
-    logicalSource: '/assets/items/caves-of-steel-subship.webp',
-    repositoryPath: 'assets/images/content/items/caves-of-steel-subship.webp',
-  },
-  {
     id: 'items-the-twin-caskets',
     role: 'avatar',
     logicalSource: '/assets/items/the-twin-caskets.webp',

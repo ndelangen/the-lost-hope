@@ -5,6 +5,6 @@ export default createLocation({
   name: 'Ride the Lightning Gun Deck',
   illustration: '/assets/locations/ride-the-lightning-gun-deck-illustration.webp',
   map: { url: '/assets/maps/ride-the-lightning-gun-deck.jpg', width: 2172, height: 1448 },
-  deck: { vessel: refs.items.ride_the_lightning },
-  notes: [['Aboard ', refs.items.ride_the_lightning, '.']],
+  aboard: refs.vehicles.ride_the_lightning,
+  notes: [['Aboard ', refs.vehicles.ride_the_lightning, '.']],
 })

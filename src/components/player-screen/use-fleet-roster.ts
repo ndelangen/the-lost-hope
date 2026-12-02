@@ -80,7 +80,7 @@ export function useFleetRoster(owner: string): FleetRoster | undefined {
     () =>
       fleetRoster(
         owner,
-        SOURCE_REGISTRIES.item,
+        SOURCE_REGISTRIES.vehicle,
         resolveNamed,
         markersAboard(fleetSightings(), SOURCE_REGISTRIES.location),
       ),

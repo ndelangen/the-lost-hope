@@ -25,6 +25,7 @@ const COLLECTIONS = [
   { kind: 'effect', plural: 'effects', typeName: 'EffectKey' },
   { kind: 'card', plural: 'cards', typeName: 'CardKey' },
   { kind: 'game', plural: 'games', typeName: 'GameKey' },
+  { kind: 'vehicle', plural: 'vehicles', typeName: 'VehicleKey' },
   { kind: 'arc', plural: 'arcs', typeName: 'ArcKey' },
   { kind: 'scene', plural: 'scenes', typeName: 'SceneKey' },
   { kind: 'creature', plural: 'creatures', typeName: 'CreatureKey' },

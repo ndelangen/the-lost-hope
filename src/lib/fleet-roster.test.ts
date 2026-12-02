@@ -1,24 +1,24 @@
 import { describe, expect, it } from 'vitest'
 
-import type { Item } from '#/definitions/item'
 import type { EntityRef } from '#/definitions/kind'
+import type { Vehicle } from '#/definitions/vehicle'
 
 import { fleetOwners, fleetRoster, lastSeenAt, markersAboard, vesselAt } from './fleet-roster'
 
 const navy: EntityRef = { ref: 'organization', key: 'navy' }
 const rebels: EntityRef = { ref: 'organization', key: 'rebels' }
 
-function ship(name: string, extra: Partial<Item> = {}): Item {
+function ship(name: string, extra: Partial<Vehicle> = {}): Vehicle {
   return {
     name,
     slug: name.toLowerCase(),
     icon: `gi/${name}`,
-    currentOwner: navy,
-    carriedBy: null,
-    craftedBy: null,
-    vessel: 'battle-cruiser',
+    class: 'battle-cruiser',
+    travels: ['air'],
+    armament: [],
+    owner: navy,
     ...extra,
-  } as Item
+  } as Vehicle
 }
 
 const names: Record<string, { name: string; icon?: string }> = {
@@ -34,7 +34,7 @@ describe('fleetRoster', () => {
     seized: ship('Seized', { controlledBy: rebels }),
     sunk: ship('Sunk', { controlledBy: rebels, status: 'destroyed' }),
     keel: ship('Keel', { status: 'under-construction' }),
-    sword: ship('Sword', { vessel: undefined }),
+    merchant: ship('Merchant', { owner: rebels }),
   }
 
   it('groups ships by controller, owner first, with losses counted and listed last', () => {
@@ -74,9 +74,9 @@ describe('fleetRoster', () => {
 })
 
 describe('whereabouts', () => {
-  const seized = { ref: 'item', key: 'seized' } as const
+  const seized = { ref: 'vehicle', key: 'seized' } as const
   const locations = {
-    deck: { deck: { vessel: seized } },
+    deck: { aboard: seized },
     cabin: { parent: { ref: 'location', key: 'deck' } as EntityRef },
     harbour: {},
   }

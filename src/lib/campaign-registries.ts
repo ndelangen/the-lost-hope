@@ -10,6 +10,7 @@ import organizationRecords from '#/data/organizations/_index'
 import pcRecords from '#/data/pcs/_index'
 import questRecords from '#/data/quests/_index'
 import sessionRecords from '#/data/sessions/_index'
+import vehicleRecords from '#/data/vehicles/_index'
 import type { EntityKind } from '#/definitions/kind'
 
 import {
@@ -38,6 +39,7 @@ export const SOURCE_REGISTRIES = {
   effect: effectRecords,
   card: cardRecords,
   game: gameRecords,
+  vehicle: vehicleRecords,
 } as const satisfies Record<EntityKind, RegistryRecord>
 
 type SourceRegistries = typeof SOURCE_REGISTRIES
@@ -75,6 +77,7 @@ export const REGISTRIES = {
   effect: player('effect'),
   card: player('card'),
   game: player('game'),
+  vehicle: player('vehicle'),
 } as const satisfies Record<EntityKind, RegistryRecord>
 
 type Registries = typeof REGISTRIES
@@ -104,6 +107,7 @@ export const {
   item: items,
   location: locations,
   npc: npcs,
+  vehicle: vehicles,
   organization: organizations,
   pc: pcs,
   quest: quests,

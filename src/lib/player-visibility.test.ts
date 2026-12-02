@@ -20,6 +20,7 @@ const EMPTY = {
   effect: {},
   card: {},
   game: {},
+  vehicle: {},
 } satisfies Record<EntityKind, Record<string, object>>
 
 const ref = <K extends EntityKind>(kind: K, key: string) => ({ ref: kind, key })
@@ -40,10 +41,11 @@ describe('player visibility', () => {
       offscreen: { name: 'Off-screen', notes: [['', ref('npc', 'villain'), ' moves.']] },
     },
     npc: { met: {}, watcher: {}, villain: {}, unmet: {} },
+    vehicle: { ferry: {}, galleon: {} },
     location: {
       world: {},
       city: { parent: ref('location', 'world') },
-      tavern: { parent: ref('location', 'city') },
+      tavern: { parent: ref('location', 'city'), aboard: ref('vehicle', 'ferry') },
       elsewhere: { parent: ref('location', 'world') },
     },
   }
@@ -83,6 +85,10 @@ describe('player visibility', () => {
 
   it('shows the parents of a visible location', () => {
     expect([...visible.location].toSorted()).toEqual(['city', 'tavern', 'world'])
+  })
+
+  it('shows the vehicle a visible location is aboard', () => {
+    expect([...visible.vehicle]).toEqual(['ferry'])
   })
 
   it('removes the DM fields of each kind', () => {

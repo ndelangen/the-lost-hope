@@ -37,6 +37,7 @@ import { Route as OrganizationsIndexRouteImport } from './routes/organizations/i
 import { Route as PcsIndexRouteImport } from './routes/pcs/index'
 import { Route as QuestsIndexRouteImport } from './routes/quests/index'
 import { Route as SessionsIndexRouteImport } from './routes/sessions/index'
+import { Route as VehiclesIndexRouteImport } from './routes/vehicles/index'
 import { Route as BeastsDetailSlugRouteImport } from './routes/beasts/detail.$slug'
 import { Route as DmArcsIndexRouteImport } from './routes/dm/arcs/index'
 import { Route as DmArcsSlugRouteImport } from './routes/dm/arcs/$slug'
@@ -49,6 +50,7 @@ import { Route as DmScenesIndexRouteImport } from './routes/dm/scenes/index'
 import { Route as DmScenesSlugRouteImport } from './routes/dm/scenes/$slug'
 import { Route as DmToolsArtStylesRouteImport } from './routes/dm/tools/art-styles'
 import { Route as DmToolsFightSimsRouteImport } from './routes/dm/tools/fight-sims'
+import { Route as DmVehiclesSlugRouteImport } from './routes/dm/vehicles/$slug'
 import { Route as EffectsDetailSlugRouteImport } from './routes/effects/detail.$slug'
 import { Route as EventsDetailSlugRouteImport } from './routes/events/detail.$slug'
 import { Route as EventsReplaySlugRouteImport } from './routes/events/replay.$slug'
@@ -64,6 +66,7 @@ import { Route as OrganizationsDetailSlugRouteImport } from './routes/organizati
 import { Route as PcsDetailSlugRouteImport } from './routes/pcs/detail.$slug'
 import { Route as QuestsDetailSlugRouteImport } from './routes/quests/detail.$slug'
 import { Route as SessionsDetailSlugRouteImport } from './routes/sessions/detail.$slug'
+import { Route as VehiclesDetailSlugRouteImport } from './routes/vehicles/detail.$slug'
 import { Route as PcsDetailSlugPlayRouteImport } from './routes/pcs/detail.$slug_.play'
 import { Route as PcsDetailJimConnectionsRouteImport } from './routes/pcs/detail.jim.connections'
 
@@ -207,6 +210,11 @@ const SessionsIndexRoute = SessionsIndexRouteImport.update({
   path: '/sessions/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehiclesIndexRoute = VehiclesIndexRouteImport.update({
+  id: '/vehicles/',
+  path: '/vehicles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeastsDetailSlugRoute = BeastsDetailSlugRouteImport.update({
   id: '/beasts/detail/$slug',
   path: '/beasts/detail/$slug',
@@ -265,6 +273,11 @@ const DmToolsArtStylesRoute = DmToolsArtStylesRouteImport.update({
 const DmToolsFightSimsRoute = DmToolsFightSimsRouteImport.update({
   id: '/tools/fight-sims',
   path: '/tools/fight-sims',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmVehiclesSlugRoute = DmVehiclesSlugRouteImport.update({
+  id: '/vehicles/$slug',
+  path: '/vehicles/$slug',
   getParentRoute: () => DmRouteRoute,
 } as any)
 const EffectsDetailSlugRoute = EffectsDetailSlugRouteImport.update({
@@ -342,6 +355,11 @@ const SessionsDetailSlugRoute = SessionsDetailSlugRouteImport.update({
   path: '/sessions/detail/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehiclesDetailSlugRoute = VehiclesDetailSlugRouteImport.update({
+  id: '/vehicles/detail/$slug',
+  path: '/vehicles/detail/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PcsDetailSlugPlayRoute = PcsDetailSlugPlayRouteImport.update({
   id: '/pcs/detail/$slug_/play',
   path: '/pcs/detail/$slug/play',
@@ -382,6 +400,7 @@ export interface FileRoutesByFullPath {
   '/pcs/': typeof PcsIndexRoute
   '/quests/': typeof QuestsIndexRoute
   '/sessions/': typeof SessionsIndexRoute
+  '/vehicles/': typeof VehiclesIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
   '/dm/games/$slug': typeof DmGamesSlugRoute
@@ -392,6 +411,7 @@ export interface FileRoutesByFullPath {
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
   '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
   '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
+  '/dm/vehicles/$slug': typeof DmVehiclesSlugRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
@@ -405,6 +425,7 @@ export interface FileRoutesByFullPath {
   '/pcs/detail/$slug': typeof PcsDetailSlugRoute
   '/quests/detail/$slug': typeof QuestsDetailSlugRoute
   '/sessions/detail/$slug': typeof SessionsDetailSlugRoute
+  '/vehicles/detail/$slug': typeof VehiclesDetailSlugRoute
   '/dm/arcs/': typeof DmArcsIndexRoute
   '/dm/scenes/': typeof DmScenesIndexRoute
   '/library/$type/': typeof LibraryTypeIndexRoute
@@ -440,6 +461,7 @@ export interface FileRoutesByTo {
   '/pcs': typeof PcsIndexRoute
   '/quests': typeof QuestsIndexRoute
   '/sessions': typeof SessionsIndexRoute
+  '/vehicles': typeof VehiclesIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
   '/dm/games/$slug': typeof DmGamesSlugRoute
@@ -450,6 +472,7 @@ export interface FileRoutesByTo {
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
   '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
   '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
+  '/dm/vehicles/$slug': typeof DmVehiclesSlugRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
@@ -463,6 +486,7 @@ export interface FileRoutesByTo {
   '/pcs/detail/$slug': typeof PcsDetailSlugRoute
   '/quests/detail/$slug': typeof QuestsDetailSlugRoute
   '/sessions/detail/$slug': typeof SessionsDetailSlugRoute
+  '/vehicles/detail/$slug': typeof VehiclesDetailSlugRoute
   '/dm/arcs': typeof DmArcsIndexRoute
   '/dm/scenes': typeof DmScenesIndexRoute
   '/library/$type': typeof LibraryTypeIndexRoute
@@ -500,6 +524,7 @@ export interface FileRoutesById {
   '/pcs/': typeof PcsIndexRoute
   '/quests/': typeof QuestsIndexRoute
   '/sessions/': typeof SessionsIndexRoute
+  '/vehicles/': typeof VehiclesIndexRoute
   '/beasts/detail/$slug': typeof BeastsDetailSlugRoute
   '/dm/arcs/$slug': typeof DmArcsSlugRoute
   '/dm/games/$slug': typeof DmGamesSlugRoute
@@ -510,6 +535,7 @@ export interface FileRoutesById {
   '/dm/scenes/$slug': typeof DmScenesSlugRoute
   '/dm/tools/art-styles': typeof DmToolsArtStylesRoute
   '/dm/tools/fight-sims': typeof DmToolsFightSimsRoute
+  '/dm/vehicles/$slug': typeof DmVehiclesSlugRoute
   '/effects/detail/$slug': typeof EffectsDetailSlugRoute
   '/events/detail/$slug': typeof EventsDetailSlugRoute
   '/events/replay/$slug': typeof EventsReplaySlugRoute
@@ -523,6 +549,7 @@ export interface FileRoutesById {
   '/pcs/detail/$slug': typeof PcsDetailSlugRoute
   '/quests/detail/$slug': typeof QuestsDetailSlugRoute
   '/sessions/detail/$slug': typeof SessionsDetailSlugRoute
+  '/vehicles/detail/$slug': typeof VehiclesDetailSlugRoute
   '/dm/arcs/': typeof DmArcsIndexRoute
   '/dm/scenes/': typeof DmScenesIndexRoute
   '/library/$type/': typeof LibraryTypeIndexRoute
@@ -561,6 +588,7 @@ export interface FileRouteTypes {
     | '/pcs/'
     | '/quests/'
     | '/sessions/'
+    | '/vehicles/'
     | '/beasts/detail/$slug'
     | '/dm/arcs/$slug'
     | '/dm/games/$slug'
@@ -571,6 +599,7 @@ export interface FileRouteTypes {
     | '/dm/scenes/$slug'
     | '/dm/tools/art-styles'
     | '/dm/tools/fight-sims'
+    | '/dm/vehicles/$slug'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
@@ -584,6 +613,7 @@ export interface FileRouteTypes {
     | '/pcs/detail/$slug'
     | '/quests/detail/$slug'
     | '/sessions/detail/$slug'
+    | '/vehicles/detail/$slug'
     | '/dm/arcs/'
     | '/dm/scenes/'
     | '/library/$type/'
@@ -619,6 +649,7 @@ export interface FileRouteTypes {
     | '/pcs'
     | '/quests'
     | '/sessions'
+    | '/vehicles'
     | '/beasts/detail/$slug'
     | '/dm/arcs/$slug'
     | '/dm/games/$slug'
@@ -629,6 +660,7 @@ export interface FileRouteTypes {
     | '/dm/scenes/$slug'
     | '/dm/tools/art-styles'
     | '/dm/tools/fight-sims'
+    | '/dm/vehicles/$slug'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
@@ -642,6 +674,7 @@ export interface FileRouteTypes {
     | '/pcs/detail/$slug'
     | '/quests/detail/$slug'
     | '/sessions/detail/$slug'
+    | '/vehicles/detail/$slug'
     | '/dm/arcs'
     | '/dm/scenes'
     | '/library/$type'
@@ -678,6 +711,7 @@ export interface FileRouteTypes {
     | '/pcs/'
     | '/quests/'
     | '/sessions/'
+    | '/vehicles/'
     | '/beasts/detail/$slug'
     | '/dm/arcs/$slug'
     | '/dm/games/$slug'
@@ -688,6 +722,7 @@ export interface FileRouteTypes {
     | '/dm/scenes/$slug'
     | '/dm/tools/art-styles'
     | '/dm/tools/fight-sims'
+    | '/dm/vehicles/$slug'
     | '/effects/detail/$slug'
     | '/events/detail/$slug'
     | '/events/replay/$slug'
@@ -701,6 +736,7 @@ export interface FileRouteTypes {
     | '/pcs/detail/$slug'
     | '/quests/detail/$slug'
     | '/sessions/detail/$slug'
+    | '/vehicles/detail/$slug'
     | '/dm/arcs/'
     | '/dm/scenes/'
     | '/library/$type/'
@@ -736,6 +772,7 @@ export interface RootRouteChildren {
   PcsIndexRoute: typeof PcsIndexRoute
   QuestsIndexRoute: typeof QuestsIndexRoute
   SessionsIndexRoute: typeof SessionsIndexRoute
+  VehiclesIndexRoute: typeof VehiclesIndexRoute
   BeastsDetailSlugRoute: typeof BeastsDetailSlugRoute
   EffectsDetailSlugRoute: typeof EffectsDetailSlugRoute
   EventsDetailSlugRoute: typeof EventsDetailSlugRoute
@@ -750,6 +787,7 @@ export interface RootRouteChildren {
   PcsDetailSlugRoute: typeof PcsDetailSlugRoute
   QuestsDetailSlugRoute: typeof QuestsDetailSlugRoute
   SessionsDetailSlugRoute: typeof SessionsDetailSlugRoute
+  VehiclesDetailSlugRoute: typeof VehiclesDetailSlugRoute
   LibraryTypeIndexRoute: typeof LibraryTypeIndexRoute
   LibrarySpellsIndexRoute: typeof LibrarySpellsIndexRoute
   PcsDetailSlugPlayRoute: typeof PcsDetailSlugPlayRoute
@@ -954,6 +992,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SessionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vehicles/': {
+      id: '/vehicles/'
+      path: '/vehicles'
+      fullPath: '/vehicles/'
+      preLoaderRoute: typeof VehiclesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beasts/detail/$slug': {
       id: '/beasts/detail/$slug'
       path: '/beasts/detail/$slug'
@@ -1036,6 +1081,13 @@ declare module '@tanstack/react-router' {
       path: '/tools/fight-sims'
       fullPath: '/dm/tools/fight-sims'
       preLoaderRoute: typeof DmToolsFightSimsRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/vehicles/$slug': {
+      id: '/dm/vehicles/$slug'
+      path: '/vehicles/$slug'
+      fullPath: '/dm/vehicles/$slug'
+      preLoaderRoute: typeof DmVehiclesSlugRouteImport
       parentRoute: typeof DmRouteRoute
     }
     '/effects/detail/$slug': {
@@ -1143,6 +1195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SessionsDetailSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vehicles/detail/$slug': {
+      id: '/vehicles/detail/$slug'
+      path: '/vehicles/detail/$slug'
+      fullPath: '/vehicles/detail/$slug'
+      preLoaderRoute: typeof VehiclesDetailSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pcs/detail/$slug_/play': {
       id: '/pcs/detail/$slug_/play'
       path: '/pcs/detail/$slug/play'
@@ -1172,6 +1231,7 @@ interface DmRouteRouteChildren {
   DmScenesSlugRoute: typeof DmScenesSlugRoute
   DmToolsArtStylesRoute: typeof DmToolsArtStylesRoute
   DmToolsFightSimsRoute: typeof DmToolsFightSimsRoute
+  DmVehiclesSlugRoute: typeof DmVehiclesSlugRoute
   DmArcsIndexRoute: typeof DmArcsIndexRoute
   DmScenesIndexRoute: typeof DmScenesIndexRoute
 }
@@ -1188,6 +1248,7 @@ const DmRouteRouteChildren: DmRouteRouteChildren = {
   DmScenesSlugRoute: DmScenesSlugRoute,
   DmToolsArtStylesRoute: DmToolsArtStylesRoute,
   DmToolsFightSimsRoute: DmToolsFightSimsRoute,
+  DmVehiclesSlugRoute: DmVehiclesSlugRoute,
   DmArcsIndexRoute: DmArcsIndexRoute,
   DmScenesIndexRoute: DmScenesIndexRoute,
 }
@@ -1222,6 +1283,7 @@ const rootRouteChildren: RootRouteChildren = {
   PcsIndexRoute: PcsIndexRoute,
   QuestsIndexRoute: QuestsIndexRoute,
   SessionsIndexRoute: SessionsIndexRoute,
+  VehiclesIndexRoute: VehiclesIndexRoute,
   BeastsDetailSlugRoute: BeastsDetailSlugRoute,
   EffectsDetailSlugRoute: EffectsDetailSlugRoute,
   EventsDetailSlugRoute: EventsDetailSlugRoute,
@@ -1236,6 +1298,7 @@ const rootRouteChildren: RootRouteChildren = {
   PcsDetailSlugRoute: PcsDetailSlugRoute,
   QuestsDetailSlugRoute: QuestsDetailSlugRoute,
   SessionsDetailSlugRoute: SessionsDetailSlugRoute,
+  VehiclesDetailSlugRoute: VehiclesDetailSlugRoute,
   LibraryTypeIndexRoute: LibraryTypeIndexRoute,
   LibrarySpellsIndexRoute: LibrarySpellsIndexRoute,
   PcsDetailSlugPlayRoute: PcsDetailSlugPlayRoute,

@@ -11,7 +11,7 @@ export default createEvent({
     [
       refs.pcs.auren,
       ' arrived aboard ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ', the party’s commissioned airship, and said that ',
       refs.npcs.esia,
       ' had sent him to deliver it. He wanted passage and offered to pilot it. The vessel was unfinished and its crystal was not fully charged.',
@@ -35,7 +35,7 @@ export default createEvent({
     [
       refs.pcs.auren,
       ' flew ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ' toward ',
       refs.locations.nimbus,
       ' with ',

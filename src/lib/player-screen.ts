@@ -191,7 +191,7 @@ export function playerScreenOptions(): PlayerScreenOption[] {
       image: 'handout',
       ref: { ref: 'handout', key },
     })),
-    ...fleetOwners(SOURCE_REGISTRIES.item).flatMap((key): PlayerScreenImage[] => [
+    ...fleetOwners(SOURCE_REGISTRIES.vehicle).flatMap((key): PlayerScreenImage[] => [
       { image: 'fleet', ref: { ref: 'organization', key } },
       { image: 'fleet-battle', ref: { ref: 'organization', key } },
     ]),

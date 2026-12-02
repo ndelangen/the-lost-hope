@@ -54,7 +54,7 @@ export default createArc({
         [
           refs.pcs.auren,
           ' delivered and piloted ',
-          refs.items.little_purple,
+          refs.vehicles.little_purple,
           ', joined the expedition, and said he had followed stolen Hand records to ',
           refs.pcs.jim,
           '. His unrevealed backstory remains private.',

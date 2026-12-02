@@ -9,6 +9,7 @@ import {
   Sparkles,
   SquareStack,
   ScrollText,
+  Ship,
   User,
   Users,
 } from 'lucide-react'
@@ -29,6 +30,7 @@ export type EntityKindColor =
   | 'indigo'
   | 'yellow'
   | 'lime'
+  | 'sky'
 
 export type EntityKindVisual = {
   color: EntityKindColor
@@ -173,5 +175,16 @@ export const ENTITY_KIND_VISUALS: Record<EntityKind, EntityKindVisual> = {
     ringClassName: 'ring-lime-500/40',
     hoverClassName:
       'hover:border-lime-300 hover:bg-lime-50/70 focus-visible:ring-lime-500/40 dark:hover:border-lime-800 dark:hover:bg-lime-950/20',
+  },
+  vehicle: {
+    color: 'sky',
+    icon: Ship,
+    accentClassName: 'text-sky-700 dark:text-sky-300',
+    pillClassName: 'bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300',
+    borderClassName: 'border-sky-300/80 dark:border-sky-800',
+    surfaceClassName: 'bg-sky-50/60 dark:bg-sky-950/20',
+    ringClassName: 'ring-sky-500/40',
+    hoverClassName:
+      'hover:border-sky-300 hover:bg-sky-50/70 focus-visible:ring-sky-500/40 dark:hover:border-sky-800 dark:hover:bg-sky-950/20',
   },
 }

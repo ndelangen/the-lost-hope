@@ -9,7 +9,7 @@ export default createEvent({
   notes: [
     [
       'While discussing the two favors owed for ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ', ',
       refs.npcs.esia,
       ' raised grievances against ',

@@ -1,0 +1,16 @@
+import { refs } from '#/data/generated/refs.ts'
+import { create as createVehicle } from '#/definitions/vehicle.ts'
+
+export default createVehicle({
+  name: 'Little Purple',
+  icon: 'gi/GiShipBow',
+  class: 'airship',
+  travels: ['air', 'sea'],
+  armament: [{ count: 2, weapon: 'cannon' }],
+  owner: refs.organizations.beasts_and_dwarf,
+  notes: [
+    [
+      'A commissioned airship intended for a small crew, with eight rooms, a kitchen and cargo space. Its agreed design uses a rechargeable magical crystal and a retractable four-metre mast.',
+    ],
+  ],
+})

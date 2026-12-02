@@ -17,7 +17,7 @@ export default createEvent({
     ],
     [
       'A much larger battle-cruiser intercepted ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       '. Its first shots were warnings; it then closed to board the smaller ship.',
     ],
     [
@@ -26,7 +26,7 @@ export default createEvent({
       '’s direction, ',
       refs.pcs.devan,
       ' pulled out a power crystal so ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ' dropped below the cruiser. ',
       refs.pcs.auren,
       ' put it back, but the rough recovery hurt him. When grappling hooks caught their ship, ',

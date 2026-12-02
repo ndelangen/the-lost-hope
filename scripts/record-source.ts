@@ -32,6 +32,7 @@ const CAMPAIGN_PLURALS: Readonly<Record<string, string>> = {
   effects: 'effect',
   cards: 'card',
   games: 'game',
+  vehicles: 'vehicle',
   arcs: 'arc',
   scenes: 'scene',
   creatures: 'creature',

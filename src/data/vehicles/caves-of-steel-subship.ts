@@ -1,14 +1,12 @@
 import { refs } from '#/data/generated/refs.ts'
-import { create as createItem } from '#/definitions/item.ts'
+import { create as createVehicle } from '#/definitions/vehicle.ts'
 
-export default createItem({
+export default createVehicle({
   name: 'Caves of Steel Subship',
-  avatar: '/assets/items/caves-of-steel-subship.webp',
   icon: 'gi/GiSubmarine',
-  category: 'Mount or Vehicle',
-  currentOwner: refs.npcs.the_11th_marshal,
-  carriedBy: null,
-  craftedBy: null,
+  class: 'subship',
+  travels: ['sea', 'underwater'],
+  owner: refs.npcs.the_11th_marshal,
   notes: [
     [
       'A riveted iron ship of ',

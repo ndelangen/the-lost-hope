@@ -17,7 +17,7 @@ export default createNPC({
   motivations: [
     [
       'The ones freed aboard ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       ' fight to retake her if the party heals them. Once the party takes the ship for themselves, they stop helping. They want to go home, but they are no match for the party and sabotage would be suicide, so they neither help nor oppose. Left alone on the ship, they take it home, so the party has to tie them up again or compel them somehow. That is the party’s problem to solve when they are invited into ',
       refs.locations.the_caves_of_steel,
       '.',

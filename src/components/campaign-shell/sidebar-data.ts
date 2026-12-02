@@ -1,4 +1,15 @@
-import { Building2, Dices, Dog, MapPin, Package, Scroll, Sparkles, User, Users } from 'lucide-react'
+import {
+  Building2,
+  Dices,
+  Dog,
+  MapPin,
+  Package,
+  Scroll,
+  Ship,
+  Sparkles,
+  User,
+  Users,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import {
@@ -138,6 +149,7 @@ const collectionDefinitions: SidebarCollectionDefinition[] = [
     },
   },
   { kind: 'game', icon: Dices },
+  { kind: 'vehicle', icon: Ship },
   { kind: 'beast', icon: Dog },
 ]
 

@@ -11,7 +11,7 @@ export default createNPC({
   motivations: [
     [
       'Hold ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       ' for ',
       refs.npcs.the_father,
       ' and keep it firing on the ',
@@ -24,7 +24,7 @@ export default createNPC({
       'The Finger of ',
       refs.organizations.the_eyeless_hand,
       ' who holds the helm of ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       '. She took the cruiser by feeding its crew Arcane Dust until they lost themselves, and now she steers them with her voice.',
     ],
   ],

@@ -19,6 +19,7 @@ const kinds = [
   'quest',
   'organization',
   'item',
+  'vehicle',
   'effect',
   'arc',
   'scene',

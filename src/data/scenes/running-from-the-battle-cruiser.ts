@@ -12,7 +12,7 @@ export default createScene({
       'Halfway across to ',
       refs.locations.nimbus,
       ', a shadow slides over the deck. ',
-      refs.items.master_of_puppets,
+      refs.vehicles.master_of_puppets,
       ', a battle-cruiser of the ',
       refs.organizations.tempest_family,
       ' many times their size, has turned out of the cloud and is coming straight for them. A horn sounds, and its signal lamps flash one order: heave to. It does not wait for an answer.',
@@ -135,7 +135,7 @@ export default createScene({
                   ' is there, and the party is whole again.',
                 ],
                 [
-                  refs.items.master_of_puppets,
+                  refs.vehicles.master_of_puppets,
                   ' pursues and simply docks next to them. ',
                   refs.npcs.captain_garran,
                   ' walks down the gangway, more impressed than annoyed, recognises them, and orders all of them aboard without saying who is waiting. His soldiers ring their vessel on the quay.',

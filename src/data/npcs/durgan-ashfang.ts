@@ -35,7 +35,7 @@ export default createNPC({
       ' at all. ',
       refs.organizations.the_eyeless_hand,
       ' keeps him dosed and uses him as muscle aboard ',
-      refs.items.ride_the_lightning,
+      refs.vehicles.ride_the_lightning,
       '.',
     ],
     [

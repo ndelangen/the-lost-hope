@@ -203,7 +203,7 @@ export const Scene = deriveSlug(
           'The starting roster of the encounter run from this scene. Whoever joins later belongs to the `fight` of a beat',
         ),
       combat: SceneCombatNotes.optional(),
-      aboard: entityRefOf('item').optional().describe('The vessel the scene is fought aboard'),
+      aboard: entityRefOf('vehicle').optional().describe('The vehicle the scene is fought aboard'),
     })
     .superRefine((scene, context) => {
       scene.beats.forEach((beat, index) => {

@@ -23,9 +23,9 @@ export default createEvent({
       ', and ',
       refs.pcs.devan,
       ' aboard ',
-      refs.items.master_of_puppets,
+      refs.vehicles.master_of_puppets,
       ', where ',
-      refs.items.little_purple,
+      refs.vehicles.little_purple,
       ' was held.',
     ],
     [

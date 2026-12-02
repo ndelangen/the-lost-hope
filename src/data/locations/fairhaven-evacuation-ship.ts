@@ -2,10 +2,10 @@ import { refs } from '#/data/generated/refs.ts'
 import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
-  name: 'Fairhaven Evacuation Ship',
+  name: 'Aboard the Fairhaven Evacuation Ship',
+  aboard: refs.vehicles.fairhaven_evacuation_ship,
   illustration: '/assets/locations/fairhaven-evacuation-ship-illustration.webp',
   icon: 'lucide/Ship',
   type: 'route',
   parent: refs.locations.sea_of_unknown,
-  notes: [['An otherwise unnamed civilian transport vessel from ', refs.locations.fairhaven, '.']],
 })

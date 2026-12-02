@@ -19,6 +19,7 @@ import type { PreviewSide } from '#/components/ui/hover-preview'
 import { Inline } from '#/components/ui/layout'
 import { CARD_TONE_LABELS } from '#/definitions/card'
 import { DEFAULT_AVATAR } from '#/definitions/media'
+import { VEHICLE_CLASS_LABELS } from '#/definitions/vehicle'
 import {
   contentToText,
   effectEntry,
@@ -41,6 +42,7 @@ import {
 } from '#/lib/campaign'
 import { EFFECT_STATUS_LABELS } from '#/lib/effects'
 import { formatSessionDate } from '#/lib/session-date'
+import { VehicleIcon } from '#/lib/vehicle-icons'
 
 export type EntityReferenceRenderData = {
   label: string
@@ -287,6 +289,26 @@ function referencePresentation(
             <span className="text-muted-foreground">Item</span>
             <span className="text-muted-foreground">Owner: {owner?.name ?? 'Unknown'}</span>
             <span className="text-muted-foreground">Carried by: {carrier?.name ?? 'Unknown'}</span>
+          </ReferencePreviewHeader>
+        ),
+      }
+    }
+    case 'vehicle': {
+      const vehicle = getEntity('vehicle', slug)?.data
+      const name = label ?? vehicle?.name ?? slug
+      const icon = vehicle?.avatar ? (
+        <Avatar src={vehicle.avatar} sizes="14px" maxWidth={32} className="size-3.5" />
+      ) : (
+        vehicle && <VehicleIcon icon={vehicle.icon} className="size-3.5" />
+      )
+      return {
+        label: name,
+        icon,
+        preview: (
+          <ReferencePreviewHeader icon={icon} name={name}>
+            <span className="text-muted-foreground">
+              {vehicle ? VEHICLE_CLASS_LABELS[vehicle.class] : 'Vehicle'}
+            </span>
           </ReferencePreviewHeader>
         ),
       }

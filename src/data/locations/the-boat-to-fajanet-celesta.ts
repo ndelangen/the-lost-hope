@@ -2,14 +2,15 @@ import { refs } from '#/data/generated/refs.ts'
 import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
-  name: 'The boat to Fajanet: Celesta',
+  name: 'Aboard Celesta',
+  aboard: refs.vehicles.celesta,
   illustration: '/assets/locations/the-boat-to-fajanet-celesta-illustration.webp',
   icon: 'gi/GiCaravel',
   type: 'route',
   parent: refs.locations.the_sundered_march,
   notes: [
     [
-      'The vessel Celesta, which carried ',
+      'The voyage that carried ',
       refs.pcs.jim,
       ', ',
       refs.pcs.william_greenhove,

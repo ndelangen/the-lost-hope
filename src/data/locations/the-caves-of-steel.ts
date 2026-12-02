@@ -51,7 +51,7 @@ export default createLocation({
     ],
     [
       'Its ',
-      refs.items.caves_of_steel_subship,
+      refs.vehicles.caves_of_steel_subship,
       ' fleet, the power from its ',
       refs.locations.the_caves_of_steel_generator_room,
       ' and plenty of its machines and works run on Arcane Dust, so the Caves take deliveries of it regularly. It is sent by ',
