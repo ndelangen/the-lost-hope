@@ -58,6 +58,8 @@ describe('public page descriptors', () => {
     expect(publicEntityPageDescriptor('location', 'fairhaven')?.imageCandidate).toBe(
       '/assets/locations/fairhaven-illustration.webp',
     )
-    expect(publicEntityPageDescriptor('location', 'world')?.imageCandidate).toBeUndefined()
+    expect(publicEntityPageDescriptor('location', 'world')?.imageCandidate).toBe(
+      '/assets/locations/world-illustration.webp',
+    )
   })
 })
