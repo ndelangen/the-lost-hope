@@ -71,6 +71,7 @@ function PcPage() {
               {pcStatusLabel(pc.status)}
             </Pill>
             {pc.species ? <Pill variant="secondary">{pc.species}</Pill> : null}
+            {pc.height ? <Pill variant="outline">{pc.height} m tall</Pill> : null}
             {pc.class ? <Pill variant="outline">{pc.class}</Pill> : null}
             {pc.subclass ? <Pill variant="outline">{pc.subclass}</Pill> : null}
             {pc.level ? <Pill variant="outline">Level {pc.level}</Pill> : null}

@@ -70,6 +70,7 @@ export const PC = deriveSlug(
     status: z.enum(PC_STATUSES).describe('The status of the PC'),
     // Mechanical facts (source of truth) — never restated in prose; stat line derives from these.
     species: z.string().optional().describe('Species/ancestry, e.g. "Human"'),
+    height: z.number().positive().optional().describe('How tall they stand, in metres'),
     class: z.string().optional().describe('Class, e.g. "Warlock"'),
     subclass: z.string().optional().describe('Subclass / archetype, e.g. "Great Old One Patron"'),
     level: z.number().int().positive().optional().describe('Character level'),
