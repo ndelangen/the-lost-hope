@@ -1250,6 +1250,30 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/the-marshal-s-waters.png',
   },
   {
+    id: 'location-map-the-northern-sea',
+    role: 'map',
+    logicalSource: '/assets/maps/the-northern-sea.jpg',
+    repositoryPath: 'assets/images/maps/the-northern-sea.png',
+  },
+  {
+    id: 'location-map-sea-of-unknown',
+    role: 'map',
+    logicalSource: '/assets/maps/sea-of-unknown.jpg',
+    repositoryPath: 'assets/images/maps/sea-of-unknown.png',
+  },
+  {
+    id: 'location-map-the-eastern-gulf',
+    role: 'map',
+    logicalSource: '/assets/maps/the-eastern-gulf.jpg',
+    repositoryPath: 'assets/images/maps/the-eastern-gulf.png',
+  },
+  {
+    id: 'location-map-the-southern-ocean',
+    role: 'map',
+    logicalSource: '/assets/maps/the-southern-ocean.jpg',
+    repositoryPath: 'assets/images/maps/the-southern-ocean.png',
+  },
+  {
     id: 'location-map-the-old-battlefield',
     role: 'map',
     logicalSource: '/assets/maps/the-old-battlefield.jpg',

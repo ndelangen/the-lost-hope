@@ -8,6 +8,7 @@ export default createLocation({
   icon: 'gi/GiWaveStrike',
   type: 'region',
   parent: refs.locations.world,
+  map: { url: '/assets/maps/the-eastern-gulf.jpg', width: 3072, height: 2048 },
   at: [2150, 778],
   notes: [['The gulf between Ethium and Korga.']],
 })

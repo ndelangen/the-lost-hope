@@ -8,6 +8,7 @@ export default createLocation({
   icon: 'gi/GiWaveCrest',
   type: 'region',
   parent: refs.locations.world,
+  map: { url: '/assets/maps/the-northern-sea.jpg', width: 3072, height: 2048 },
   at: [1536, 246],
   notes: [['The open ocean of the north.']],
 })
