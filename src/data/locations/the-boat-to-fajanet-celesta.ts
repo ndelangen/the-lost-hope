@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The boat to Fajanet: Celesta',
+  illustration: '/assets/locations/the-boat-to-fajanet-celesta-illustration.webp',
   icon: 'gi/GiCaravel',
   type: 'route',
   parent: refs.locations.the_sundered_march,

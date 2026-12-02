@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Tempest Sky Bridge Landing',
+  illustration: '/assets/locations/tempest-sky-bridge-landing-illustration.webp',
   icon: 'gi/GiShipBow',
   type: 'landmark',
   parent: refs.locations.tempest,

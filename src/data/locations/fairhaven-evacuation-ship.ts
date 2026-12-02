@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Fairhaven Evacuation Ship',
+  illustration: '/assets/locations/fairhaven-evacuation-ship-illustration.webp',
   icon: 'lucide/Ship',
   type: 'route',
   parent: refs.locations.sea_of_unknown,
