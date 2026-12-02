@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Rustmoor Guildhall Bunk Room',
+  illustration: '/assets/locations/rustmoor-guildhall-bunk-room-illustration.webp',
   icon: 'gi/GiBunkBeds',
   type: 'district',
   parent: refs.locations.rustmoor_guildhall,

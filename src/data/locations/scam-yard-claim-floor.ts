@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'SCAM Yard Claim Floor',
+  illustration: '/assets/locations/scam-yard-claim-floor-illustration.webp',
   icon: 'gi/GiCrystalCluster',
   type: 'landmark',
   parent: refs.locations.scam_yard,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Rustmoor Guildhall Kitchen',
+  illustration: '/assets/locations/rustmoor-guildhall-kitchen-illustration.webp',
   icon: 'gi/GiCauldron',
   type: 'district',
   parent: refs.locations.rustmoor_guildhall,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'SCAM Yard Wheel Stack',
+  illustration: '/assets/locations/scam-yard-wheel-stack-illustration.webp',
   icon: 'lucide/Cog',
   type: 'landmark',
   parent: refs.locations.scam_yard,

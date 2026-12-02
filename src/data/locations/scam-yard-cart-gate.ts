@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'SCAM Yard Cart Gate',
+  illustration: '/assets/locations/scam-yard-cart-gate-illustration.webp',
   icon: 'gi/GiGate',
   type: 'landmark',
   parent: refs.locations.scam_yard,
