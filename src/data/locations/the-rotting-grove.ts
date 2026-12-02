@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Rotting Grove',
+  illustration: '/assets/locations/the-rotting-grove-illustration.webp',
   icon: 'gi/GiDeadWood',
   type: 'wilderness',
   parent: refs.locations.verdant_haven,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Northern Trail',
+  illustration: '/assets/locations/the-northern-trail-illustration.webp',
   icon: 'gi/GiPathDistance',
   type: 'wilderness',
   parent: refs.locations.verdant_haven,

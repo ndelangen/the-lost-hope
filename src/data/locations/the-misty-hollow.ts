@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Misty Hollow',
+  illustration: '/assets/locations/the-misty-hollow-illustration.webp',
   icon: 'gi/GiHastyGrave',
   type: 'wilderness',
   parent: refs.locations.verdant_haven,

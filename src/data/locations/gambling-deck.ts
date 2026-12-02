@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Gambling Deck',
+  illustration: '/assets/locations/gambling-deck-illustration.webp',
   icon: 'gi/GiPokerHand',
   type: 'district',
   parent: refs.locations.the_flying_whale,
