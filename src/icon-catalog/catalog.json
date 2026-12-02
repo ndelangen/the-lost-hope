@@ -108697,7 +108697,8 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/cargo-crane.html",
       "usedIn": [
-        "src/data/locations/nimbus-harbour-ferry-quay.ts"
+        "src/data/locations/nimbus-harbour-ferry-quay.ts",
+        "src/data/locations/scam-yard-hoist.ts"
       ]
     },
     {
@@ -121719,7 +121720,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/crystal-cluster.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/scam-yard-claim-floor.ts"
+      ]
     },
     {
       "id": "gi/GiCrystalEarrings",
@@ -125220,6 +125223,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/desk.html",
       "usedIn": [
         "src/data/locations/rustmoor-guildhall-office.ts",
+        "src/data/locations/scam-yard-office.ts",
         "src/data/locations/serpent-eclipse-reception-hall.ts",
         "src/lib/location-icons.tsx"
       ]
@@ -148528,6 +148532,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/gate.html",
       "usedIn": [
         "src/data/locations/fajanet-city-gate.ts",
+        "src/data/locations/scam-yard-cart-gate.ts",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -255397,6 +255402,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/wooden-crate.html",
       "usedIn": [
         "src/data/locations/rustmoor-guildhall-storeroom.ts",
+        "src/data/locations/scam-yard-tagged-lots.ts",
         "src/data/locations/sylvaranth-trade-landing.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
@@ -255460,7 +255466,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/wooden-door.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/scam-yard-foot-gate.ts"
+      ]
     },
     {
       "id": "gi/GiWoodenFence",
@@ -255494,7 +255502,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/wooden-fence.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/scam-yard.ts"
+      ]
     },
     {
       "id": "gi/GiWoodenHelmet",
@@ -256146,6 +256156,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/wrecking-ball.html",
       "usedIn": [
         "src/data/locations/rustmoor.ts",
+        "src/data/locations/scam-yard-hull-plates.ts",
         "src/lib/location-icons.tsx"
       ]
     },
