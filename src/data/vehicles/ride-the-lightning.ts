@@ -3,6 +3,7 @@ import { create as createVehicle } from '#/definitions/vehicle.ts'
 
 export default createVehicle({
   name: 'Ride the Lightning',
+  avatar: '/assets/vehicles/ride-the-lightning.webp',
   icon: 'gi/GiGalleon',
   owner: refs.organizations.tempest_family,
   class: 'battle-cruiser',
