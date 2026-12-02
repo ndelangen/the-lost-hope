@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'ShadowPeak',
+  illustration: '/assets/locations/shadowpeak-illustration.webp',
   icon: 'gi/GiVillage',
   type: 'settlement',
   size: 'town',

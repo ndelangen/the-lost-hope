@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Verdant Haven',
+  illustration: '/assets/locations/verdant-haven-illustration.webp',
   icon: 'gi/GiHidden',
   type: 'settlement',
   size: 'village',

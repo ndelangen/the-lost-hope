@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Blackstone Stables',
+  illustration: '/assets/locations/blackstone-stables-illustration.webp',
   icon: 'gi/GiBarn',
   type: 'district',
   parent: refs.locations.the_blackstone,

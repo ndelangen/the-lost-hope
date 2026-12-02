@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Lower Stables',
+  illustration: '/assets/locations/lower-stables-illustration.webp',
   icon: 'gi/GiStable',
   type: 'district',
   parent: refs.locations.the_flying_whale,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Verdant Haven Landing',
+  illustration: '/assets/locations/verdant-haven-landing-illustration.webp',
   icon: 'gi/GiBeachBucket',
   type: 'landmark',
   parent: refs.locations.verdant_haven,

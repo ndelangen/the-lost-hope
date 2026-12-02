@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Sullen Monk',
+  illustration: '/assets/locations/the-sullen-monk-illustration.webp',
   icon: 'gi/GiBeerStein',
   type: 'building',
   parent: refs.locations.shadowpeak_residential_district,

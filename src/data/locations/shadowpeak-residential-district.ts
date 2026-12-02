@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'ShadowPeak Residential District',
+  illustration: '/assets/locations/shadowpeak-residential-district-illustration.webp',
   icon: 'gi/GiFamilyHouse',
   type: 'district',
   parent: refs.locations.shadowpeak,

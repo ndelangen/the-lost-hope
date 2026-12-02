@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sylvia’s Quarters',
+  illustration: '/assets/locations/sylvia-s-quarters-illustration.webp',
   icon: 'gi/GiCaptainHatProfile',
   type: 'district',
   parent: refs.locations.the_flying_whale,
