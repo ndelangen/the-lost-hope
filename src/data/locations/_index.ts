@@ -177,6 +177,10 @@ import the_briar_queen from './the-briar-queen.ts'
 import the_caves_of_steel_generator_room from './the-caves-of-steel-generator-room.ts'
 import the_caves_of_steel_holding_area from './the-caves-of-steel-holding-area.ts'
 import the_caves_of_steel from './the-caves-of-steel.ts'
+import the_crashed_battleship_captain_s_cabin from './the-crashed-battleship-captain-s-cabin.ts'
+import the_crashed_battleship_crew_berth from './the-crashed-battleship-crew-berth.ts'
+import the_crashed_battleship_hold from './the-crashed-battleship-hold.ts'
+import the_crashed_battleship from './the-crashed-battleship.ts'
 import the_crater_bridge from './the-crater-bridge.ts'
 import the_eastern_gulf from './the-eastern-gulf.ts'
 import the_flying_whale from './the-flying-whale.ts'
@@ -323,6 +327,10 @@ export default {
   scrapwheel_mill_yard,
   the_rustmoor_midden,
   the_old_battlefield,
+  the_crashed_battleship,
+  the_crashed_battleship_hold,
+  the_crashed_battleship_crew_berth,
+  the_crashed_battleship_captain_s_cabin,
   the_old_crystal_mine,
   thornwall_maze,
   elven_standard,

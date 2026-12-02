@@ -90093,7 +90093,9 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "duplicateOf": "lucide/Barrel",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/barrel.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-crashed-battleship-hold.ts"
+      ]
     },
     {
       "id": "gi/GiBarrelLeak",
@@ -120164,7 +120166,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/crossed-bones.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-crashed-battleship-crew-berth.ts"
+      ]
     },
     {
       "id": "gi/GiCrossedChains",
@@ -215725,6 +215729,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ship-wreck.html",
       "usedIn": [
+        "src/data/locations/the-crashed-battleship.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -242181,7 +242186,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/treasure-map.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-crashed-battleship-captain-s-cabin.ts"
+      ]
     },
     {
       "id": "gi/GiTrebuchet",

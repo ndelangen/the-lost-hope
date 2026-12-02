@@ -935,6 +935,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/scrapwheel-mill.png',
   },
   {
+    id: 'location-map-the-crashed-battleship',
+    role: 'map',
+    logicalSource: '/assets/maps/the-crashed-battleship.jpg',
+    repositoryPath: 'assets/images/maps/the-crashed-battleship.png',
+  },
+  {
+    id: 'location-map-the-crashed-battleship-hold',
+    role: 'map',
+    logicalSource: '/assets/maps/the-crashed-battleship-hold.jpg',
+    repositoryPath: 'assets/images/maps/the-crashed-battleship-hold.png',
+  },
+  {
     id: 'location-map-rustmoor',
     role: 'map',
     logicalSource: '/assets/maps/rustmoor.jpg',

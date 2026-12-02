@@ -3,13 +3,13 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Ghoul',
-  location: refs.locations.the_old_battlefield,
+  location: refs.locations.the_crashed_battleship,
   species: 'Ghoul',
   notes: [['A grey, starved-looking corpse that hunts the living and eats them.']],
   background: [
     [
-      'The crew of a battleship that crashed on ',
-      refs.locations.the_old_battlefield,
+      'The crew of ',
+      refs.locations.the_crashed_battleship,
       ' never left it. They rose as ghouls in the dark of its hold.',
     ],
   ],

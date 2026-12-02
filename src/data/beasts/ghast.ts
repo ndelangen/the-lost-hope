@@ -3,12 +3,14 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Ghast',
-  location: refs.locations.the_old_battlefield,
+  location: refs.locations.the_crashed_battleship,
   species: 'Ghast',
   notes: [['A ghoul grown stronger and fouler, wrapped in a stench that turns the stomach.']],
   background: [
     [
-      'The captain of the crashed battleship whose crew became ghouls. Still in his rotted uniform, still giving orders.',
+      'The captain of ',
+      refs.locations.the_crashed_battleship,
+      ', whose crew became ghouls. Still in his rotted uniform, still giving orders.',
     ],
   ],
   stats: {
