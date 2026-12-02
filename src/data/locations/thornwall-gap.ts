@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Thornwall Gap',
+  illustration: '/assets/locations/thornwall-gap-illustration.webp',
   type: 'landmark',
   parent: refs.locations.thornwall_maze,
   at: [790, 70],

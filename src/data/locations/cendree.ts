@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Cendrée',
+  illustration: '/assets/locations/cendree-illustration.webp',
   icon: 'gi/GiSmokingVolcano',
   type: 'wilderness',
   parent: refs.locations.tombe,

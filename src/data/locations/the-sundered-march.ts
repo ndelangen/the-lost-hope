@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Sundered March',
+  illustration: '/assets/locations/the-sundered-march-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiTatteredBanner',
   type: 'region',

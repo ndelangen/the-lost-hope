@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Caves of Steel Holding Area',
+  illustration: '/assets/locations/the-caves-of-steel-holding-area-illustration.webp',
   icon: 'gi/GiAquarium',
   type: 'building',
   parent: refs.locations.the_caves_of_steel,

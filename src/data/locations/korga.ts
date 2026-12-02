@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Korga',
+  illustration: '/assets/locations/korga-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiBellows',
   type: 'continent',

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Ehoz',
+  illustration: '/assets/locations/ehoz-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiKnightBanner',
   type: 'region',

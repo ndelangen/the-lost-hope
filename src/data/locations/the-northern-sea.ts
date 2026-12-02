@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Northern Sea',
+  illustration: '/assets/locations/the-northern-sea-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiWaveCrest',
   type: 'region',

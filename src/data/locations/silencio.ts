@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Silencio',
+  illustration: '/assets/locations/silencio-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiColumnVase',
   type: 'region',

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Old Crystal Mine',
+  illustration: '/assets/locations/the-old-crystal-mine-illustration.webp',
   icon: 'gi/GiMinerals',
   type: 'dungeon',
   parent: refs.locations.the_old_battlefield,

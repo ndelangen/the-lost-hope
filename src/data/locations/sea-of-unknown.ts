@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Sea of Unknown',
+  illustration: '/assets/locations/sea-of-unknown-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiWaves',
   type: 'region',

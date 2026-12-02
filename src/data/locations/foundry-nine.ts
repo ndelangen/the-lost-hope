@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Foundry Nine',
+  illustration: '/assets/locations/foundry-nine-illustration.webp',
   type: 'building',
   parent: refs.locations.korgar,
   at: [2474, 850],

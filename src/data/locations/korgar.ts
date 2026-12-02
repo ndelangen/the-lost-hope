@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Korgar',
+  illustration: '/assets/locations/korgar-illustration.webp',
   publicMapLandmark: true,
   icon: 'gi/GiBlacksmith',
   type: 'region',

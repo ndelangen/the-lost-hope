@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Scrapwheel Mill Boardwalk',
+  illustration: '/assets/locations/scrapwheel-mill-boardwalk-illustration.webp',
   icon: 'gi/GiDoor',
   type: 'landmark',
   parent: refs.locations.scrapwheel_mill,

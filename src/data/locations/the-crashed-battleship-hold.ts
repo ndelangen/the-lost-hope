@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Crashed Battleship Hold',
+  illustration: '/assets/locations/the-crashed-battleship-hold-illustration.webp',
   icon: 'gi/GiBarrel',
   type: 'dungeon',
   parent: refs.locations.the_crashed_battleship,

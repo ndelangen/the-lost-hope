@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Scrapwheel Mill Junk Dam',
+  illustration: '/assets/locations/scrapwheel-mill-junk-dam-illustration.webp',
   icon: 'lucide/Dam',
   type: 'landmark',
   parent: refs.locations.scrapwheel_mill,

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Feywild',
+  illustration: '/assets/locations/feywild-illustration.webp',
   icon: 'gi/GiFairyWand',
   notes: [
     [

@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Moonlit Clearing',
+  illustration: '/assets/locations/moonlit-clearing-illustration.webp',
   type: 'landmark',
   parent: refs.locations.thornwall_maze,
   at: [760, 600],

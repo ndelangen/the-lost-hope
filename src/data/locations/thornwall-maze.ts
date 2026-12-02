@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Thornwall Maze',
+  illustration: '/assets/locations/thornwall-maze-illustration.webp',
   icon: 'gi/GiThornyVine',
   type: 'wilderness',
   parent: refs.locations.the_old_battlefield,
