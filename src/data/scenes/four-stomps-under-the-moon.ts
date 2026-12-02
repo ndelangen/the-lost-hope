@@ -3,6 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Four stomps under the moon',
+  illustrations: ['/assets/scenes/four-stomps-under-the-moon.webp'],
   location: refs.locations.thornwall_maze,
   alternateLocations: [refs.locations.the_old_battlefield],
   battleMaps: [refs.locations.thornwall_maze],

@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Serpent Eclipse Trial Disk',
+  avatar: '/assets/items/serpent-eclipse-trial-disk.webp',
   icon: 'gi/GiMetalDisc',
   category: 'Other',
   currentOwner: refs.organizations.beasts_and_dwarf,

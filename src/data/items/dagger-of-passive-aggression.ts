@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Dagger of Passive Aggression',
+  avatar: '/assets/items/dagger-of-passive-aggression.webp',
   icon: 'gi/GiDaggerRose',
   category: 'Weapon',
   currentOwner: refs.pcs.swift_starblade,

@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Jaded Amulet',
+  avatar: '/assets/items/jaded-amulet.webp',
   icon: 'gi/GiEmeraldNecklace',
   category: 'Wondrous Item',
   currentOwner: null,

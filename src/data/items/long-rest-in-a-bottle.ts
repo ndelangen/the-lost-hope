@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Long Rest in a Bottle',
+  avatar: '/assets/items/long-rest-in-a-bottle.webp',
   icon: 'gi/GiPotionBall',
   category: 'Potion',
   currentOwner: refs.npcs.onana_tempest,

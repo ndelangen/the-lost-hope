@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'The Twin Caskets',
+  avatar: '/assets/items/the-twin-caskets.webp',
   icon: 'gi/GiSarcophagus',
   category: 'Wondrous Item',
   currentOwner: refs.organizations.les_echappes,

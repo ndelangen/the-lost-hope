@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Roberto’s Map Pages',
+  avatar: '/assets/items/roberto-s-map-pages.webp',
   icon: 'fa/FaAtlas',
   category: 'Other',
   currentOwner: refs.pcs.swift_starblade,

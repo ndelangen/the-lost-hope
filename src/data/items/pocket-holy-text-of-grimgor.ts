@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Pocket Holy Text of Grimgor',
+  avatar: '/assets/items/pocket-holy-text-of-grimgor.webp',
   icon: 'gi/GiBookmarklet',
   category: 'Other',
   currentOwner: refs.pcs.swift_starblade,

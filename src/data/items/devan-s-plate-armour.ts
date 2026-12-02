@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: "Devan's Plate Armour",
+  avatar: '/assets/items/devan-s-plate-armour.webp',
   icon: 'gi/GiBreastplate',
   category: 'Armor',
   currentOwner: refs.pcs.devan,

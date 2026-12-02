@@ -179,16 +179,37 @@ async function generateOpaqueAppIcons(): Promise<void> {
   ])
 }
 
+/**
+ * Library pictures a campaign record uses directly, such as a beast's avatar taken from its
+ * library creature. Campaign pages resolve sizes from the campaign manifest only, so these are
+ * listed there as well as in the library manifest.
+ */
+async function libraryPicturesUsedByCampaign(): Promise<Set<string>> {
+  const dataDirectory = join(ROOT, 'src/data')
+  const files = (await readdir(dataDirectory, { recursive: true })).filter(
+    (file) =>
+      file.endsWith('.ts') && !file.startsWith('library/') && !file.startsWith('generated/'),
+  )
+  const used = new Set<string>()
+  for (const file of files) {
+    // oxlint-disable-next-line no-await-in-loop -- small files, read once per generation
+    const text = await readFile(join(dataDirectory, file), 'utf8')
+    for (const match of text.matchAll(/'(\/assets\/library\/[^']+)'/gu)) used.add(match[1]!)
+  }
+  return used
+}
+
 async function generate(): Promise<void> {
   const startedAt = performance.now()
   const generated = await generateContentImages()
+  const usedByCampaign = await libraryPicturesUsedByCampaign()
   await generateOpaqueAppIcons()
   await mkdir(dirname(GENERATED_MODULE), { recursive: true })
   const campaign: Record<string, GeneratedImage> = {}
   const library: Record<string, GeneratedImage> = {}
   for (const [path, image] of Object.entries(generated)) {
-    const target = path.startsWith('/assets/library/') ? library : campaign
-    target[path] = image
+    if (!path.startsWith('/assets/library/') || usedByCampaign.has(path)) campaign[path] = image
+    if (path.startsWith('/assets/library/')) library[path] = image
   }
   await Promise.all([
     writeFile(GENERATED_MODULE, manifestModule('GENERATED_RESPONSIVE_IMAGES', campaign)),

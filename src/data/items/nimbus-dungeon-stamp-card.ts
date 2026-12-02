@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Nimbus Dungeon Stamp Card',
+  avatar: '/assets/items/nimbus-dungeon-stamp-card.webp',
   icon: 'gi/GiPassport',
   category: 'Other',
   currentOwner: refs.organizations.beasts_and_dwarf,

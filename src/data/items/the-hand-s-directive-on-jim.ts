@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'The Hand’s Directive on Jim',
+  avatar: '/assets/items/the-hand-s-directive-on-jim.webp',
   icon: 'gi/GiTiedScroll',
   category: 'Other',
   currentOwner: null,

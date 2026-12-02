@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: "Grimgor's Skull Breaker",
+  avatar: '/assets/items/grimgor-s-skull-breaker.webp',
   icon: 'gi/GiMagicAxe',
   category: 'Weapon',
   currentOwner: refs.npcs.sarogarth,

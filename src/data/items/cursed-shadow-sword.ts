@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Cursed Shadow Sword',
+  avatar: '/assets/items/cursed-shadow-sword.webp',
   icon: 'gi/GiSwordWound',
   category: 'Weapon',
   currentOwner: null,
