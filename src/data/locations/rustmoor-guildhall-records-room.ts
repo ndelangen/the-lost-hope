@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Rustmoor Guildhall Records Room',
+  illustration: '/assets/locations/rustmoor-guildhall-records-room-illustration.webp',
   icon: 'lucide/BookOpen',
   type: 'district',
   parent: refs.locations.rustmoor_guildhall,

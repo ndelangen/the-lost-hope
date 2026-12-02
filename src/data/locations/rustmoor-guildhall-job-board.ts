@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Rustmoor Guildhall Job Board',
+  illustration: '/assets/locations/rustmoor-guildhall-job-board-illustration.webp',
   icon: 'gi/GiFoldedPaper',
   type: 'landmark',
   parent: refs.locations.rustmoor_guildhall,

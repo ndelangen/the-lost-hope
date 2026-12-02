@@ -3,6 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'Rustmoor Guildhall Gallery',
+  illustration: '/assets/locations/rustmoor-guildhall-gallery-illustration.webp',
   icon: 'gi/GiStairs',
   type: 'district',
   parent: refs.locations.rustmoor_guildhall,
