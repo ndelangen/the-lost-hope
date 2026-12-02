@@ -16,5 +16,8 @@ export default createVehicle({
       mount: 'a boarding torpedo tube firing from a hatch in the bottom of the hull',
     },
   ],
-  notes: [['The flagship of ', refs.npcs.onana_tempest, '.']],
+  notes: [
+    ['The flagship of ', refs.npcs.onana_tempest, '.'],
+    ['Its masts hinge down and lie folded along the top deck in flight, with the sails furled.'],
+  ],
 })
