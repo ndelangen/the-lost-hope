@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Letter from the Father',
+  avatar: '/assets/items/letter-from-the-father.webp',
   icon: 'gi/GiWaxSeal',
   category: 'Other',
   currentOwner: null,

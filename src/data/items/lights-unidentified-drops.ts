@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Light’s Unidentified Drops',
+  avatar: '/assets/items/light-s-unidentified-drops.webp',
   icon: 'fa/FaPrescriptionBottleAlt',
   category: 'Potion',
   currentOwner: null,

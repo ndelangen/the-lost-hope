@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: "Devan's Corrected Holy Text",
+  avatar: '/assets/items/devan-s-corrected-holy-text.webp',
   icon: 'gi/GiSecretBook',
   category: 'Other',
   currentOwner: refs.pcs.devan,

@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Dagger of the Zodiac Signs',
+  avatar: '/assets/items/dagger-of-the-zodiac-signs.webp',
   icon: 'gi/GiBroadDagger',
   category: 'Weapon',
   currentOwner: refs.pcs.auren,

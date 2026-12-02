@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Ring of Hunger',
+  avatar: '/assets/items/ring-of-hunger.webp',
   icon: 'fa/FaRing',
   category: 'Ring',
   currentOwner: refs.pcs.cassian_veyl,

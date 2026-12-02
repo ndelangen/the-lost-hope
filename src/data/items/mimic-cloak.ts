@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Mimic Cloak',
+  avatar: '/assets/items/mimic-cloak.webp',
   icon: 'gi/GiCape',
   category: 'Wondrous Item',
   currentOwner: refs.pcs.swift_starblade,

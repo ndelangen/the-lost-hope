@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Steve, Mace of Returning',
+  avatar: '/assets/items/steve-mace-of-returning.webp',
   icon: 'gi/GiMaceHead',
   category: 'Weapon',
   currentOwner: refs.pcs.devan,

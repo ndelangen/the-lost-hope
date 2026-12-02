@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Purple Dragon Horn',
+  avatar: '/assets/items/purple-dragon-horn.webp',
   icon: 'gi/GiHornInternal',
   category: 'Trade Good',
   currentOwner: null,

@@ -3,6 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Boozy asks Cassian about the dead',
+  illustrations: ['/assets/scenes/boozy-asks-cassian-about-the-dead.webp'],
   location: refs.locations.little_purple_decks,
   setup: [
     [

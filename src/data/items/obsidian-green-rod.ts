@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Obsidian Green Rod',
+  avatar: '/assets/items/obsidian-green-rod.webp',
   icon: 'gi/GiCrystalWand',
   category: 'Rod',
   currentOwner: refs.items.little_purple,

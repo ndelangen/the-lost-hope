@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Caves of Steel Subship',
+  avatar: '/assets/items/caves-of-steel-subship.webp',
   icon: 'gi/GiSubmarine',
   category: 'Mount or Vehicle',
   currentOwner: refs.npcs.the_11th_marshal,

@@ -4,6 +4,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Bag of Holding',
+  avatar: '/assets/items/bag-of-holding.webp',
   icon: 'gi/GiBackpack',
   library: libraryRefs.magicItems.bag_of_holding,
   currentOwner: null,

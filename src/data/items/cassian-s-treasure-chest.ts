@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: "Cassian's Treasure Chest",
+  avatar: '/assets/items/cassian-s-treasure-chest.webp',
   icon: 'gi/GiChest',
   category: 'Wondrous Item',
   currentOwner: refs.pcs.cassian_veyl,

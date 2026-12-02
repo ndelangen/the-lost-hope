@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: "Grimgor's Sacred Necklace",
+  avatar: '/assets/items/grimgor-s-sacred-necklace.webp',
   icon: 'gi/GiTribalPendant',
   category: 'Wondrous Item',
   currentOwner: refs.organizations.church_of_gruumsh,

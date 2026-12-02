@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Swift’s Silver Container',
+  avatar: '/assets/items/swift-s-silver-container.webp',
   icon: 'gi/GiLockedChest',
   category: 'Wondrous Item',
   currentOwner: refs.pcs.swift_starblade,

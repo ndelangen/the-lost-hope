@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Nimbus Casino VIP Card',
+  avatar: '/assets/items/nimbus-casino-vip-card.webp',
   icon: 'gi/GiToken',
   category: 'Other',
   currentOwner: refs.pcs.cassian_veyl,
