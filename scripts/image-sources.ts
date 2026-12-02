@@ -40,6 +40,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       : {}),
   })),
   {
+    id: 'vehicles-little-purple',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/little-purple.webp',
+    repositoryPath: 'assets/images/content/vehicles/little-purple.webp',
+  },
+  {
     id: 'vehicles-the-flying-whale',
     role: 'avatar',
     logicalSource: '/assets/vehicles/the-flying-whale.webp',
