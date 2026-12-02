@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'Thornwall Gate Tree',
+  avatar: '/assets/library/monsters/awakened-tree.webp',
   location: refs.locations.thornwall_maze,
   species: 'Awakened tree',
   notes: [['An old, gnarled tree grown into a thorn wall, where the path seems to end.']],

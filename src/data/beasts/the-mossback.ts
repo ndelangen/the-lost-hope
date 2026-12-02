@@ -3,6 +3,7 @@ import { create as createBeast } from '#/definitions/beast.ts'
 
 export default createBeast({
   name: 'The Mossback',
+  avatar: '/assets/library/monsters/bulette.webp',
   location: refs.locations.thornwall_maze,
   species: 'Bulette',
   notes: [['A huge old bulette, its armoured back grown over with moss and fungus.']],
