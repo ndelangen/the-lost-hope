@@ -83,7 +83,7 @@ export default createScene({
         {
           note: [
             [
-              'If nobody pays, another table does, and the party hears it anyway. The song must be sung.',
+              'If nobody pays, the people at the table behind them do, and the party hears it anyway. The song must be sung.',
             ],
           ],
         },
