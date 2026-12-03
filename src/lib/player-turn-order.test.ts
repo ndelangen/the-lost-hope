@@ -37,7 +37,7 @@ describe('playerTurnOrder', () => {
     expect(rows.map(({ label }) => label)).toEqual(['Devan', 'A', 'Ilsa Corrow', 'C'])
     // A met enemy keeps its letter beside its name.
     expect(rows.map(({ letter }) => letter)).toEqual([undefined, undefined, 'B', undefined])
-    expect(rows[1]).toMatchObject({ current: true, avatar: undefined })
+    expect(rows[1]).toMatchObject({ current: true, avatar: '/s.png' })
     expect(rows[2]?.avatar).toBe('/i.png')
     expect(rows.map(({ bloodied }) => bloodied)).toEqual([false, false, false, true])
   })

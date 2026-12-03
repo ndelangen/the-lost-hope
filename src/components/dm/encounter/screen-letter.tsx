@@ -1,6 +1,6 @@
 /**
  * The letter every enemy carries, here and on the player screen, so the DM and players can say
- * "B is down". Enemies the party hasn't met show players only this letter.
+ * "B is down". Enemies the party hasn't met show players their picture and this letter, never a name.
  */
 export function ScreenLetter({ letter }: { letter: string | undefined }) {
   if (!letter) return null

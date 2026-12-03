@@ -1,7 +1,7 @@
 /**
  * The running fight's turn order as the players may see it: who acts in which order and whose turn
  * it is. Every enemy has a letter, so the table can say "B is down"; enemies the party has not met
- * show only their letter, never a name. Nobody's HP is shown beyond an enemy being bloodied.
+ * show their picture and letter, never a name. Nobody's HP is shown beyond an enemy being bloodied.
  * Enemies out of the fight leave the list.
  */
 
@@ -57,7 +57,7 @@ export function playerTurnOrder(
         side: combatant.side,
         label: hidden && letter ? letter : combatant.name,
         ...(letter && !hidden ? { letter } : {}),
-        avatar: hidden ? undefined : combatant.avatar,
+        avatar: combatant.avatar,
         current: combatant.id === active,
         bloodied:
           combatant.side === 'enemy' &&
