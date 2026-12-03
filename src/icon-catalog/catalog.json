@@ -96461,7 +96461,9 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/bolt-shield.html",
       "usedIn": [
         "src/data/quests/understand-the-obsidian-green-rod.ts",
-        "src/lib/quest-icons.tsx"
+        "src/data/sessions/aboard-ride-the-lightning.ts",
+        "src/lib/quest-icons.tsx",
+        "src/lib/session-icons.tsx"
       ]
     },
     {
@@ -100805,6 +100807,7 @@
       "usedIn": [
         "src/data/events/n2-e074.ts",
         "src/data/events/n2-e197.ts",
+        "src/data/events/n2-e223.ts",
         "src/lib/event-icons.tsx"
       ]
     },
@@ -294486,6 +294489,7 @@
       "sourceUrl": "https://lucide.dev/icons/list",
       "usedIn": [
         "src/components/locations-index.tsx",
+        "src/components/player-screen/player-screen-dock.tsx",
         "src/routes/sessions/detail.$slug.tsx"
       ]
     },
@@ -296538,6 +296542,7 @@
       "usedIn": [
         "src/components/campaign-shell/sidebar-data.ts",
         "src/components/dm/new-place-on-map.tsx",
+        "src/components/player-screen/player-screen-dock.tsx",
         "src/components/session-journal.tsx",
         "src/lib/entity-kind-visuals.ts"
       ]
@@ -299743,7 +299748,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/minimize-2",
-      "usedIn": []
+      "usedIn": [
+        "src/routes/locations/detail.$slug.tsx"
+      ]
     },
     {
       "id": "lucide/Minus",

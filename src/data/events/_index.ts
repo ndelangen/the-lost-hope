@@ -220,8 +220,10 @@ import n2_e219 from './n2-e219.ts'
 import n2_e220 from './n2-e220.ts'
 import n2_e221 from './n2-e221.ts'
 import n2_e222 from './n2-e222.ts'
+import n2_e223 from './n2-e223.ts'
 
 export default {
+  n2_e223,
   n2_e222,
   n2_e221,
   n2_e220,

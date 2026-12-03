@@ -35,6 +35,7 @@ export const refs = {
     ghast: ref('beast', 'ghast'),
   },
   events: {
+    n2_e223: ref('event', 'n2_e223'),
     n2_e222: ref('event', 'n2_e222'),
     n2_e221: ref('event', 'n2_e221'),
     n2_e220: ref('event', 'n2_e220'),
@@ -631,6 +632,7 @@ export const refs = {
     who_is_light: ref('quest', 'who_is_light'),
   },
   sessions: {
+    aboard_ride_the_lightning: ref('session', 'aboard_ride_the_lightning'),
     the_pulse_and_the_boarding: ref('session', 'the_pulse_and_the_boarding'),
     the_ghost_and_the_gambler: ref('session', 'the_ghost_and_the_gambler'),
     the_tempest_bargain: ref('session', 'the_tempest_bargain'),

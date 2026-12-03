@@ -1097,6 +1097,6 @@ describe('campaign chronology', () => {
   })
 
   it('returns the latest event first', () => {
-    expect(sortedEvents()[0]?.data).toBe(events.n2_e222)
+    expect(sortedEvents()[0]?.data).toBe(events.n2_e223)
   })
 })

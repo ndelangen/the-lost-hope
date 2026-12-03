@@ -145,5 +145,6 @@ export default createCampaign({
     sessions.the_tempest_bargain,
     sessions.the_ghost_and_the_gambler,
     sessions.the_pulse_and_the_boarding,
+    sessions.aboard_ride_the_lightning,
   ],
 })

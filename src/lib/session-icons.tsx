@@ -2,6 +2,7 @@ import type { IconType } from 'react-icons'
 import {
   GiGhostAlly,
   GiBlast,
+  GiBoltShield,
   GiShipWheel,
   GiCardRandom,
   GiCastleRuins,
@@ -27,6 +28,7 @@ const SESSION_ICON_PLACEHOLDER = 'gi/GiJourney'
 
 export const SESSION_ICONS = {
   'gi/GiBlast': GiBlast,
+  'gi/GiBoltShield': GiBoltShield,
   'gi/GiGhostAlly': GiGhostAlly,
 
   'gi/GiShipWheel': GiShipWheel,
