@@ -36,7 +36,7 @@ PARTY = [
 MISTAKES = ['0', '0.1', '0.2']
 ROOM_LABEL = {'Batteries': 'The batteries', 'Barracks': 'The Barracks', 'Lower deck': 'The lower deck',
               'Collins': 'Sergeant Collins, just before the bridge', 'Helm': 'The Helm'}
-PCS = {'devan', 'auren', 'cassian-veyl', 'swift-starblade'}
+PCS = {'devan', 'auren', 'cassian-veyl', 'swift-starblade', 'jim'}
 
 
 def ref_of(slug):
