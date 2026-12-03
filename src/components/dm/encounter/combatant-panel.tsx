@@ -20,6 +20,7 @@ import { CombatantPlan } from './combatant-plan'
 import { useDensity } from './density'
 import { EditableNumber, HpControl } from './hp-control'
 import { IconButton } from './icon-button'
+import { LetterControl } from './letter-control'
 import { SavingThrows, StatBlockHeadline, StatFacts, StatSource } from './stat-block-sections'
 
 export type UseActions = {
@@ -48,6 +49,7 @@ export function CombatantPanel({
   status,
   applyEffects,
   addStatus,
+  letter,
 }: {
   combatant: CombatantView
   isActive: boolean
@@ -61,6 +63,12 @@ export function CombatantPanel({
   applyEffects?: ApplyEffectActions
   /** Starting a condition or concentration by hand, from the panel's actions. */
   addStatus?: Pick<CombatStatusActions, 'addCondition' | 'setConcentration'>
+  /** An enemy's letter on the player screen, which the DM may retype. */
+  letter?: {
+    value: string
+    problem: (typed: string) => string | undefined
+    set: (letter: string) => void
+  }
 }) {
   const focus = useDensity() === 'focus'
   const { stats, derived: block } = combatant
@@ -122,12 +130,23 @@ export function CombatantPanel({
       <header className="flex items-start justify-between gap-2">
         <div>
           <p className="text-muted-foreground text-xs font-semibold uppercase">{combatant.kind}</p>
-          <h2
-            id="combatant-heading"
-            className={cn('font-bold tracking-tight', focus ? 'text-2xl' : 'text-xl')}
-          >
-            {combatant.name}
-          </h2>
+          <div className="flex items-center gap-2">
+            {letter ? (
+              <LetterControl
+                key={combatant.id}
+                name={combatant.name}
+                letter={letter.value}
+                problem={letter.problem}
+                onCommit={letter.set}
+              />
+            ) : null}
+            <h2
+              id="combatant-heading"
+              className={cn('font-bold tracking-tight', focus ? 'text-2xl' : 'text-xl')}
+            >
+              {combatant.name}
+            </h2>
+          </div>
           {stats && block ? <StatBlockHeadline stats={stats} block={block} /> : null}
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">

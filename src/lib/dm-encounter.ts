@@ -350,6 +350,7 @@ export function turnOrderInputs(
       id: entry.id,
       side: enemy ? 'enemy' : 'party',
       name: view.name,
+      ...(entry.kind === 'creature' ? { letter: entry.letter } : {}),
       avatar: view.avatar,
       met:
         entry.kind === 'creature'

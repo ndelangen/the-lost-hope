@@ -34,6 +34,11 @@ const RosterEntry = z.discriminatedUnion('kind', [
     kind: z.literal('creature'),
     source: CreatureRef,
     copy: z.number().int().positive(),
+    /**
+     * What the table calls this creature ("B is down"), given when it joins and kept however the
+     * turn order changes. No two creatures in a fight share one.
+     */
+    letter: z.string().regex(/^[A-Z]{1,2}$/),
   }),
   z.strictObject({ id: z.string(), kind: z.literal('pc'), source: PcRef }),
   z.strictObject({ id: z.string(), kind: z.literal('placeholder'), label: z.string().min(1) }),
@@ -104,9 +109,47 @@ function sameSource(entry: RosterEntry, source: CreatureRef) {
   )
 }
 
+/** A, B, … Z, then AA, AB, … for the n-th letter, counted from 0. */
+export function letterAt(index: number): string {
+  const letter = String.fromCharCode(65 + (index % 26))
+  return index < 26 ? letter : letterAt(Math.floor(index / 26) - 1) + letter
+}
+
+/** The creature that already carries a letter in this fight, if any. */
+export function letterHolder(encounter: Encounter, letter: string) {
+  return encounter.roster.find((entry) => entry.kind === 'creature' && entry.letter === letter)
+}
+
+/** The first letter no creature in the fight carries. */
+function freeLetter(encounter: Encounter) {
+  let index = 0
+  while (letterHolder(encounter, letterAt(index))) index += 1
+  return letterAt(index)
+}
+
+/** Why a letter typed for a creature can't be used, or nothing when it can. */
+export function letterProblem(encounter: Encounter, id: string, letter: string) {
+  if (!/^[A-Z]{1,2}$/.test(letter)) return 'One or two letters, A to Z'
+  const holder = letterHolder(encounter, letter)
+  if (holder && holder.id !== id) return `${letter} is taken`
+  return undefined
+}
+
+/** Give a creature another letter by hand. A letter another creature carries is refused. */
+export function setLetter(encounter: Encounter, id: string, typed: string): Encounter {
+  const letter = typed.trim().toUpperCase()
+  if (letterProblem(encounter, id, letter)) return encounter
+  return {
+    ...encounter,
+    roster: encounter.roster.map((entry) =>
+      entry.id === id && entry.kind === 'creature' ? { ...entry, letter } : entry,
+    ),
+  }
+}
+
 /**
- * Add a creature as its own combatant. Copies of one record take the lowest free copy number, so
- * names stay short after a copy is removed.
+ * Add a creature as its own combatant, with the first letter free in the fight. Copies of one
+ * record take the lowest free copy number, so names stay short after a copy is removed.
  */
 export function addCreature(encounter: Encounter, source: CreatureRef): Encounter {
   const taken = new Set(
@@ -121,6 +164,7 @@ export function addCreature(encounter: Encounter, source: CreatureRef): Encounte
     kind: 'creature',
     source: { ref: source.ref, key: source.key },
     copy,
+    letter: freeLetter(encounter),
   })
 }
 

@@ -28,6 +28,7 @@ import {
   emptyEncounter,
   fightKey,
   isRunning,
+  letterProblem,
   loadPreset,
   liveStats,
   markDead,
@@ -42,6 +43,7 @@ import {
   resetEncounter,
   setConcentration,
   setInLair,
+  setLetter,
   setStat,
   setUses,
   spendUse,
@@ -414,6 +416,15 @@ export function LiveFight({
         status={statusFor(row)}
         applyEffects={applyEffects}
         addStatus={combatActionsFor(row.id)}
+        letter={
+          row.letter
+            ? {
+                value: row.letter,
+                problem: (typed) => letterProblem(encounter, row.id, typed),
+                set: (typed) => updateEncounter((current) => setLetter(current, row.id, typed)),
+              }
+            : undefined
+        }
       />
     )
   }

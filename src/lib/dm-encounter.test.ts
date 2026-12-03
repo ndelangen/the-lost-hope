@@ -77,9 +77,9 @@ describe('encounterDifficulty', () => {
   const snatcher = { ref: 'npc', key: 'cloaked_snatcher' } as const
   const roster = [
     { id: 'pc:devan', kind: 'pc', source: { ref: 'pc', key: 'devan' } },
-    { id: 'npc:cloaked_snatcher:1', kind: 'creature', source: snatcher, copy: 1 },
-    { id: 'npc:cloaked_snatcher:2', kind: 'creature', source: snatcher, copy: 2 },
-    { id: 'npc:cloaked_snatcher:3', kind: 'creature', source: snatcher, copy: 3 },
+    { id: 'npc:cloaked_snatcher:1', kind: 'creature', source: snatcher, copy: 1, letter: 'A' },
+    { id: 'npc:cloaked_snatcher:2', kind: 'creature', source: snatcher, copy: 2, letter: 'B' },
+    { id: 'npc:cloaked_snatcher:3', kind: 'creature', source: snatcher, copy: 3, letter: 'C' },
   ] as const
 
   it('weighs the enemies still standing against the PCs in the fight', () => {
