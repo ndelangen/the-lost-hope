@@ -12,7 +12,10 @@ that scripts/sims/export-stats.ts derives from src/data. Tactics follow the scen
 ROUTE=starboard|barracks|lower, FREE=0..4 soldiers woken in the Barracks (they follow the party),
 CRYSTAL=never|early|late|every, FOCUS=scene|devan|soft|spread (who the enemies hit),
 BAIL=early|normal|late|never (when Silas leaves), MISTAKE=0.1 (chance a player misplays a choice),
-CRATE=0 (extra potions each before the Helm), SHORT=0|1 (a short rest before Collins)."""
+CRATE=0 (extra potions each before the Helm), SHORT=0|1 (a short rest before Collins), GRAB=0|1 (Snatchers use Grab: one holds a PC, the
+others Sap; a grabbed PC has disadvantage on attacks against anyone but its grabber), JIM=0|1 (Jim
+joins as a fifth PC, and Snatchers go for him first), DURGAN=0 (leave Durgan out), ILSA_FB=2 (Ilsa's
+Fireballs)."""
 import json, os, random, re, statistics, sys
 from collections import Counter
 
@@ -128,6 +131,8 @@ class Fight:
                 t.res['relentless'] -= 1; t.hp = 1; ev(k='endure', who=t.name)
                 say(f'      {t.name} hits 0 but Relentless Endurance keeps them up at 1 HP'); return
             t.cond.add('down'); t.cond -= {'held', 'prone', 'frightened', 'restrained', 'invisible'}; t.downs += 1
+            for c in s.all():
+                if c.res.get('grab_by') is t: c.cond.discard('grappled'); c.res['grab_by'] = None
             say(f'      ** {t.name} goes DOWN **'); ev(k='down', who=t.name, by=by.name if by else None)
             if was_up and by and by.side == 'pc': s.stats['kill_' + by.name] += 1
             if t.conc: s.end_conc(t)
@@ -162,6 +167,8 @@ class Fight:
         if t.cond & {'prone'}: adv, dis = (adv or melee), (dis or not melee)
         if t.cond & {'held', 'restrained'}: adv = True
         if a.cond & {'restrained', 'frightened', 'prone'}: dis = True
+        if 'grappled' in a.cond and a.res.get('grab_by') is not t: dis = True
+        if 'mocked' in a.cond: a.cond.discard('mocked'); dis = True
         if 'invisible' in t.cond: dis = True
         if 'invisible' in a.cond: adv = True; a.cond.discard('invisible')
         if a.side == 'foe' and a.mark is not None and a.mark.up and a.mark is not t: dis = True  # Auren's gauntlets
@@ -232,6 +239,7 @@ def make_pcs():
         C('cassian-veyl', 'Cassian', 'pc', slot3=2, cunning=1, luck=3, potion=3, bottle=1),
         C('swift-starblade', 'Swift', 'pc', slot1=3, uncanny=1, luck=3, potion=3, bottle=1),
     ]
+    if int(opt('JIM', '0')): pcs.append(C('jim', 'Jim', 'pc', potion=3, bottle=0))
     g = next((p for p in pcs if p.name == give), None)
     if g: g.res['bottle'] += 1; g.full['bottle'] = g.res['bottle']
     for p in pcs: p.full = dict(p.res)
@@ -276,6 +284,8 @@ RANGED_ORDER = ('Spellbinder', 'Ilsa', 'Silas', 'Breaker', 'Collins', 'Durgan', 
 def pc_turn(f, p):
     if not f.live('foe'): return
     if 'held' in p.cond: say(f'  {p.name} is paralysed and does nothing.'); return
+    if 'grappled' in p.cond and not (p.res.get('grab_by') and p.res['grab_by'].up):
+        p.cond.discard('grappled'); p.res['grab_by'] = None
     if 'prone' in p.cond: p.cond.discard('prone'); say(f'  {p.name} stands up (half movement).')
     blunder = None
     m = float(opt('MISTAKE', '0.1'))
@@ -312,6 +322,17 @@ def pc_turn(f, p):
         if focus == 'silas': return ('Silas',) + tuple(x for x in order if x != 'Silas')
         return order
     pick = (lambda order: max(f.live("foe"), key=lambda x: x.hp, default=None)) if bad else (lambda order: foes_near(f, first(order)))
+    gb = p.res.get('grab_by')
+    if 'grappled' in p.cond and gb is not None and gb.up and not bad:
+        pick = lambda order: gb if gb.up else foes_near(f, first(order))
+    if p.name == 'Jim':
+        # Vicious Mockery on whoever hits hardest; the target has disadvantage on its next attack
+        t = pick(('Spellbinder', 'Breaker', 'Collins', 'Durgan', 'Silas', 'Ilsa', 'Snatcher', 'Sailor'))
+        if t:
+            dc = sdc('jim', 'vicious-mockery'); say(f'    Jim: Vicious Mockery on {t.name} (Wis DC {dc})')
+            if not f.save(t, 'wis', dc):
+                f.damage(t, roll('2d6'), src=p, what='Vicious Mockery'); t.cond.add('mocked'); say(f'      {t.tag()}')
+        return
     if p.name == 'Devan':
         dv_down = [c for c in f.pcs if 'down' in c.cond]
         if not bonus_used and p.res['loh'] > 0 and dv_down:
@@ -485,7 +506,18 @@ def foe_turn(f, e):
         return
     if e.slug == 'cloaked-snatcher':
         soft = [c for c in pcs if c.name in ('Swift', 'Cassian')]
-        t = aim(f, min(soft, key=lambda c: c.hp) if soft and R.random() < 0.6 else R.choice(pcs))
+        jim = f.get('Jim')
+        held = next((c for c in pcs if c.res.get('grab_by') is e and 'grappled' in c.cond), None)
+        if held: t = held  # keep hold of the one it has, and sap it
+        elif jim and jim.up and R.random() < 0.7: t = jim  # their job: bring Jim back
+        else: t = aim(f, min(soft, key=lambda c: c.hp) if soft and R.random() < 0.6 else R.choice(pcs))
+        pack = len([x for x in f.live('foe') if x is not e]) > 0
+        if int(opt('GRAB', '0')) and t and not held and 'grappled' not in t.cond:
+            b, d = atk('cloaked-snatcher', 'grab')
+            if f.attack(e, t, b, d, adv=pack, note=' (Grab' + (', Pack Tactics' if pack else '') + ')') and t.up:
+                t.cond.add('grappled'); t.res['grab_by'] = e; f.stats['grabbed_' + t.name] += 1
+                ev(k='cond', who=t.name, what='grappled', by=e.name); say(f'      {t.name} is GRAPPLED')
+            return
         b, d = atk('cloaked-snatcher', 'sap')
         pack = len([x for x in f.live('foe') if x is not e]) > 0
         f.attack(e, t, b, d, adv=pack, note=' (Sap' + (', Pack Tactics' if pack else '') + ')'); return
@@ -736,7 +768,7 @@ def short_rest(pcs, stats):
     stats['short'] += 1
     for p in pcs:
         if p.name == 'Cassian': p.res['slot3'] = 2
-        hd = {'Devan': '2d10+4', 'Auren': '2d8+6', 'Cassian': '2d8+6', 'Swift': '2d8'}[p.name]
+        hd = {'Devan': '2d10+4', 'Auren': '2d8+6', 'Cassian': '2d8+6', 'Swift': '2d8', 'Jim': '2d8+2'}[p.name]
         if p.hp < p.maxhp: p.hp = min(p.maxhp, p.hp + roll(hd)); say(f'  {p.name} spends hit dice: {p.hp}/{p.maxhp}')
         if p.name == 'Auren': p.res['field'] = max(p.res['field'], 1)
 
@@ -754,9 +786,10 @@ def enemies(room):
     if room == 'Collins':
         return [C('sergeant-collins', 'Collins', relentless=1, smite=3, presence=1, command=2, hold=1, loh=40),
                 C('durgan-ashfang', 'Durgan', relentless=1, smite=2, loh=1),
-                C('hand-spellbinder', 'Spellbinder', hold=2, command=2, fireball=1, misty=2)], []
+                C('hand-spellbinder', 'Spellbinder', hold=2, command=2, fireball=1, misty=2)][:3 if int(opt('DURGAN', '1')) else 1] + \
+            ([C('hand-spellbinder', 'Spellbinder', hold=2, command=2, fireball=1, misty=2)] if not int(opt('DURGAN', '1')) else []), []
     if room == 'Helm':
-        return [C('ilsa-corrow', 'Ilsa', shield=2, fireball=2, cone=1, counter=1, misty=3),
+        return [C('ilsa-corrow', 'Ilsa', shield=2, fireball=int(opt('ILSA_FB', '2')), cone=1, counter=1, misty=3),
                 C('silas-wren', 'Silas', sg=0, hold=2, command=2, hw=2, mhw=1),
                 C('dust-lost-sailor', 'Sailor1', bolt=1), C('dust-lost-sailor', 'Sailor2', bolt=1)], []
 
@@ -800,7 +833,7 @@ def run_route():
 
 def stats(n, keep=0):
     outs = Counter(); where = Counter(); downs = Counter(); dmg = Counter(); kills = Counter()
-    pot = []; bot = []; fled = 0; rounds = Counter(); held = Counter(); samples = {}; flow = Counter(); crit = Counter(); taken = Counter(); dead = Counter(); anydead = 0; poured = 0
+    pot = []; bot = []; fled = 0; rounds = Counter(); held = Counter(); samples = {}; flow = Counter(); crit = Counter(); taken = Counter(); dead = Counter(); anydead = 0; poured = 0; grabbed = Counter()
     global VERBOSE
     for i in range(n):
         R.seed(1000 + i); VERBOSE = False
@@ -813,9 +846,11 @@ def stats(n, keep=0):
         for room, o, r in res: rounds[room] += r
         for p in pcs:
             if p.downs: downs[p.name] += 1
+        for k in ('Devan', 'Auren', 'Cassian', 'Swift', 'Jim'):
+            grabbed[k] += bool(total['grabbed_' + k])
         for k in ('Devan', 'Auren', 'Cassian', 'Swift'):
             dmg[k] += total['by_' + k]; kills[k] += total['kill_' + k]; held[k] += bool(total['held_' + k])
-        anydead += any(total['dead_' + k] for k in ('Devan', 'Auren', 'Cassian', 'Swift')); poured += total['bottle_poured']
+        anydead += any(total['dead_' + k] for k in ('Devan', 'Auren', 'Cassian', 'Swift', 'Jim')); poured += total['bottle_poured']
         for k, v in total.items():
             if k.startswith('dead_'): dead[k[5:]] += v
             if k.startswith('flow|'): flow[k[5:]] += v
@@ -824,15 +859,17 @@ def stats(n, keep=0):
         pot.append(total['potions']); bot.append(total['bottles']); fled += bool(total['silas_fled'])
         if keep and kind not in samples: samples[kind] = 1000 + i
     tot = sum(dmg.values()) or 1
+    names = ('Devan', 'Auren', 'Cassian', 'Swift') + (('Jim',) if int(opt('JIM', '0')) else ())
     return {
         'runs': n, 'win': outs['win'] / n, 'tpk': outs['tpk'] / n, 'stall': outs['stall'] / n,
         'lostAt': {k: v / n for k, v in where.items()},
-        'down': {k: downs[k] / n for k in ('Devan', 'Auren', 'Cassian', 'Swift')},
+        'down': {k: downs[k] / n for k in names},
+        'grabbed': {k: grabbed[k] / n for k in names},
         'held': {k: held[k] / n for k in ('Devan', 'Auren', 'Cassian', 'Swift')},
         'damageShare': {k: dmg[k] / tot for k in ('Devan', 'Auren', 'Cassian', 'Swift')},
         'kills': {k: kills[k] / n for k in ('Devan', 'Auren', 'Cassian', 'Swift')},
         'potions': statistics.mean(pot), 'bottles': statistics.mean(bot), 'silasFled': fled / n,
-        'dead': {k: dead[k] / n for k in ('Devan', 'Auren', 'Cassian', 'Swift')},
+        'dead': {k: dead[k] / n for k in names},
         'anyDead': anydead / n, 'bottlesPoured': poured / n,
         'crits': {k: crit[k] / n for k in ('pc', 'foe')},
         'taken': {k: taken[k] / n for k in ('Devan', 'Auren', 'Cassian', 'Swift')},

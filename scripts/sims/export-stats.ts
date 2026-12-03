@@ -30,6 +30,7 @@ const COMBATANTS: (EntityRef<'npc'> | EntityRef<'pc'>)[] = [
   refs.pcs.auren,
   refs.pcs.cassian_veyl,
   refs.pcs.swift_starblade,
+  refs.pcs.jim,
 ]
 
 function recordOf(ref: EntityRef<'npc'> | EntityRef<'pc'>): { name: string; stats: AnyStatBlock } {
