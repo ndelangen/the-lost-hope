@@ -9,6 +9,8 @@ export type TurnOrderInput = {
   id: string
   side: 'party' | 'enemy'
   name: string
+  /** The letter the creature was given when it joined the fight. */
+  letter?: string
   avatar?: string
   /** Whether the party has met this record, so naming it gives nothing away. */
   met: boolean
@@ -28,19 +30,16 @@ export type TurnOrderRow = {
   bloodied: boolean
 }
 
-/** A, B, … Z, then AA, AB, … for the n-th unnamed enemy, counted from 0. */
-export function enemyLetter(index: number): string {
-  const letter = String.fromCharCode(65 + (index % 26))
-  return index < 26 ? letter : enemyLetter(Math.floor(index / 26) - 1) + letter
-}
-
 /**
- * The letter of each enemy, by combatant id, in turn order, named or not. Letters stay put when an
- * enemy falls, so the table keeps track of which is which.
+ * The letter of each enemy, by combatant id, named or not. Each keeps the letter it joined with,
+ * whatever happens to the turn order, so the table keeps track of which is which.
  */
 export function enemyLetters(combatants: readonly TurnOrderInput[]): ReadonlyMap<string, string> {
-  const enemies = combatants.filter((combatant) => combatant.side === 'enemy')
-  return new Map(enemies.map((combatant, index) => [combatant.id, enemyLetter(index)]))
+  return new Map(
+    combatants.flatMap(({ id, side, letter }) =>
+      side === 'enemy' && letter ? [[id, letter]] : [],
+    ),
+  )
 }
 
 export function playerTurnOrder(

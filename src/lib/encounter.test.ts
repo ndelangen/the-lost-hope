@@ -12,12 +12,15 @@ import {
   emptyEncounter,
   fightKey,
   isRunning,
+  letterHolder,
+  letterProblem,
   loadPreset,
   combatantName,
   liveStats,
   moveCombatant,
   parseEncounter,
   recharge,
+  setLetter,
   removeCombatant,
   resetCombatant,
   resetEncounter,
@@ -44,6 +47,12 @@ function trial(): Encounter {
     joined: {},
   }
   return addPlaceholder(addCreature(addCreature(addCreature(blank, knight), wolf), wolf), 'Devan')
+}
+
+function letters(encounter: Encounter) {
+  return encounter.roster.flatMap((entry) =>
+    entry.kind === 'creature' ? [[entry.id, entry.letter]] : [],
+  )
 }
 
 describe('encounter roster', () => {
@@ -286,5 +295,26 @@ describe('presets', () => {
     expect(
       bringIn(start, [], 'next', [{ ref: 'pc', key: 'swift' }]).roster.map(({ id }) => id),
     ).toEqual(['npc:knight:1', 'beast:wolf:1', 'pc:swift', 'beast:wolf:2', 'placeholder:1'])
+  })
+
+  it('letters each creature as it joins, and keeps the letter when the order changes', () => {
+    const moved = moveCombatant(trial(), 'beast:wolf:2', 0)
+    expect(letters(moved)).toEqual([
+      ['beast:wolf:2', 'C'],
+      ['npc:knight:1', 'A'],
+      ['beast:wolf:1', 'B'],
+    ])
+    // A creature joining mid-fight takes the first letter free, after one has left too.
+    const joined = bringIn(removeCombatant(moved, 'npc:knight:1'), [knight, knight], 'next')
+    expect(letters(joined).map(([, letter]) => letter)).toEqual(['C', 'B', 'A', 'D'])
+  })
+
+  it('takes a letter typed by hand, refusing one another creature carries', () => {
+    const encounter = setLetter(trial(), 'beast:wolf:1', ' x ')
+    expect(letterHolder(encounter, 'X')?.id).toBe('beast:wolf:1')
+    expect(letterProblem(encounter, 'beast:wolf:2', 'X')).toBe('X is taken')
+    expect(letterProblem(encounter, 'beast:wolf:2', 'A1')).toBeDefined()
+    expect(letterProblem(encounter, 'beast:wolf:1', 'X')).toBeUndefined()
+    expect(setLetter(encounter, 'beast:wolf:2', 'x')).toBe(encounter)
   })
 })
