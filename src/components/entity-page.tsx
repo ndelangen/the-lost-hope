@@ -208,6 +208,7 @@ export function EntityDetail({
   correction,
   context,
   back,
+  compact = false,
   children,
 }: {
   kind: EntityKind
@@ -223,8 +224,39 @@ export function EntityDetail({
   context: ReactNode
   /** Where the back link goes when the kind has no index page of its own, such as a card. */
   back?: { kind: EntityKind; slug: string; name: string }
+  /**
+   * A two-line header for pages that need the room: the back link and `headerContext` share the
+   * first line, the title and `headerContent` the second, without the kind label or a visual.
+   */
+  compact?: boolean
   children?: ReactNode
 }) {
+  if (compact)
+    return (
+      <Stack as="article" gap="xl">
+        <Stack as="header" gap="xs">
+          <Inline gap="sm" wrap align="center" className="text-sm">
+            <EntityBackLink kind={kind} back={back} />
+            {headerContext ? (
+              <>
+                <span className="text-muted-foreground opacity-50" aria-hidden>
+                  |
+                </span>
+                {headerContext}
+              </>
+            ) : null}
+          </Inline>
+          <Inline gap="md" wrap align="center">
+            <h1 className="text-3xl font-bold tracking-tight text-balance">{title}</h1>
+            {headerContent}
+          </Inline>
+        </Stack>
+        {dm}
+        {children}
+        {context}
+        {correction}
+      </Stack>
+    )
   return (
     <Stack as="article" gap="2xl">
       <EntityBackLink kind={kind} back={back} />

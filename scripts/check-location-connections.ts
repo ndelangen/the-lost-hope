@@ -45,16 +45,22 @@ try {
       })
       const exploration = page.locator('[data-location-section="destination-map"]')
       const pins = exploration.locator('figure')
+      // A click before the page hydrates does nothing, so retry until the frame shows the map.
+      const showMap = async (name: RegExp) => {
+        const tab = page.getByRole('tab', { name })
+        for (let attempt = 0; attempt < 50; attempt++) {
+          await tab.click()
+          if ((await tab.getAttribute('aria-selected')) === 'true') return
+          await delay(100)
+        }
+        throw new Error(`Tab ${name} never opened`)
+      }
       const assertTempleParent = async () => {
+        await showMap(/^Within Temple of the Serpent Eclipse$/)
         const context = page.locator('[data-location-section="context-map"]')
-        assert.equal(
-          await context
-            .getByRole('heading', { name: 'Within Temple of the Serpent Eclipse', exact: true })
-            .count(),
-          1,
-        )
         assert.equal(await context.locator('[title$="You are here"]').count(), 1)
         assert.equal(await context.getByText('Portal · Travel from this location').count(), 0)
+        await showMap(/^Map of /)
       }
 
       await page.goto(origin + path('three-door-chamber'))
@@ -82,6 +88,7 @@ try {
       await assertTempleParent()
       assert.equal(await pins.locator('a').count(), 6, 'Maze rooms must remain contained locations')
       await page.goto(origin + path('three-door-chamber'))
+      await showMap(/^Map of /)
       await doorI.click()
       await page.waitForURL(`**${path('left-door-passage')}`)
       await page

@@ -21,6 +21,7 @@ import { sourceRecordBySlug } from '#/lib/dm-campaign'
 import { houseEdgeText } from '#/lib/games'
 import { DM_FIELDS } from '#/lib/player-visibility'
 import { allAbilities, deriveStatBlock } from '#/lib/stat-block'
+import { cn } from '#/lib/utils'
 
 /** The values of every field `DM_FIELDS` lists, across all kinds. */
 type DmFieldValues = {
@@ -66,7 +67,10 @@ export function DmFields({ kind, slug }: { kind: EntityKind; slug: string }) {
     <DmReferenceContext value={DmReference}>
       <section
         aria-label="DM only"
-        className="grid gap-4 rounded-xl border border-dashed border-amber-500/60 bg-amber-500/5 p-5"
+        className={cn(
+          'grid rounded-xl border border-dashed border-amber-500/60 bg-amber-500/5',
+          fields.length === 0 ? 'gap-1 px-4 py-2' : 'gap-4 p-5',
+        )}
       >
         <header className="flex flex-wrap items-center justify-between gap-2">
           <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
@@ -83,7 +87,7 @@ export function DmFields({ kind, slug }: { kind: EntityKind; slug: string }) {
           ) : null}
         </header>
         {fields.length === 0 ? (
-          <p className="text-muted-foreground text-sm">No DM-only notes recorded.</p>
+          <p className="text-muted-foreground text-xs">No DM-only notes recorded.</p>
         ) : (
           fields.map((field) => (
             <section key={field} className="grid gap-2">

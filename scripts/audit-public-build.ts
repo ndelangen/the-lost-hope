@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom'
 
 import { DEFAULT_LOCATION_ILLUSTRATION } from '../src/definitions/media'
 import { GENERATED_SOCIAL_IMAGE_PATHS } from '../src/generated/social-image-paths'
-import { getEntity, locationParent } from '../src/lib/campaign'
+import { getEntity } from '../src/lib/campaign'
 import { publicAssetUrl } from '../src/lib/public-media'
 import {
   PRERENDERED_PUBLIC_PAGE_DESCRIPTORS,
@@ -111,11 +111,8 @@ async function audit(): Promise<void> {
       const sectionOrder = [
         ...document.querySelectorAll<HTMLElement>('[data-location-section]'),
       ].map((section) => section.dataset.locationSection)
-      const expectedSectionOrder = ['illustration', 'about']
-      if (locationParent(location.data)) expectedSectionOrder.push('context-map')
-      expectedSectionOrder.push('destination-map')
       assert(
-        sectionOrder.join(',') === expectedSectionOrder.join(','),
+        sectionOrder.slice(0, 3).join(',') === 'overview,illustration,about',
         `Wrong location detail content order: ${page.path}`,
       )
       const illustrationSource = document

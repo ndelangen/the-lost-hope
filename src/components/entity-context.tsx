@@ -16,8 +16,18 @@ import { cn } from '#/lib/utils'
 const controlClass =
   'border-border bg-background rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-ring'
 
-/** Explore a record's sourced history and explicit connections without interpreting its prose. */
-export function EntityContext({ data }: { data: EntityContextData }) {
+/**
+ * Explore a record's sourced history and explicit connections without interpreting its prose.
+ * `compact` shows one line per event and thread, with passages behind a click, for pages that
+ * already show their main facts above.
+ */
+export function EntityContext({
+  data,
+  compact = false,
+}: {
+  data: EntityContextData
+  compact?: boolean
+}) {
   const [selectedPerson, setSelectedPerson] = useState('')
   const [newestFirst, setNewestFirst] = useState(true)
   const [showAll, setShowAll] = useState(false)
@@ -27,13 +37,21 @@ export function EntityContext({ data }: { data: EntityContextData }) {
   )
   const filteredHistory = historyWithPerson(data.history, person)
   const orderedHistory = newestFirst ? filteredHistory.toReversed() : filteredHistory
-  const visibleHistory = showAll ? orderedHistory : orderedHistory.slice(0, 6)
+  const pageSize = compact ? 10 : 6
+  const visibleHistory = showAll ? orderedHistory : orderedHistory.slice(0, pageSize)
+  const showConnections = !compact || data.connections.length > 0
+  const hasAside = showConnections || data.threads.length > 0
   const firstDay = data.history[0]?.day
   const lastDay = data.history.at(-1)?.day
 
   return (
-    <section id="history-and-connections" className="border-border scroll-mt-8 border-t pt-8">
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+    <section
+      id="history-and-connections"
+      className={cn('scroll-mt-8', !compact && 'border-border border-t pt-8')}
+    >
+      <div
+        className={cn('mb-7 flex flex-wrap items-end justify-between gap-3', compact && 'hidden')}
+      >
         <div>
           <p className="text-primary mb-2 text-xs font-semibold tracking-wider uppercase">
             Campaign context
@@ -48,10 +66,19 @@ export function EntityContext({ data }: { data: EntityContextData }) {
         ) : null}
       </div>
 
-      <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className={cn('grid min-w-0 gap-8', hasAside && 'xl:grid-cols-[minmax(0,1fr)_20rem]')}>
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-lg font-semibold">History</h3>
+            {compact ? (
+              <h3 className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
+                History
+                {firstDay !== undefined
+                  ? ` · ${data.history.length} ${data.history.length === 1 ? 'event' : 'events'} · ${firstDay === lastDay ? `Day ${firstDay}` : `Days ${firstDay}–${lastDay}`}`
+                  : ''}
+              </h3>
+            ) : (
+              <h3 className="text-lg font-semibold">History</h3>
+            )}
             {data.history.length > 1 ? (
               <button
                 type="button"
@@ -62,7 +89,7 @@ export function EntityContext({ data }: { data: EntityContextData }) {
               </button>
             ) : null}
           </div>
-          {data.people.length > 0 && data.history.length > 0 ? (
+          {data.people.length > 0 && data.history.length > 0 && !compact ? (
             <div className="bg-muted/40 mb-6 rounded-xl p-4">
               <label htmlFor="context-person" className="mb-2 block text-sm font-medium">
                 Explore shared history
@@ -100,7 +127,13 @@ export function EntityContext({ data }: { data: EntityContextData }) {
                 mentioning <EntityReference {...person} />
               </p>
             ) : null}
-            {visibleHistory.length ? (
+            {visibleHistory.length && compact ? (
+              <ol className="divide-border divide-y">
+                {visibleHistory.map((entry) => (
+                  <CompactHistoryEntry key={entry.event.slug} entry={entry} />
+                ))}
+              </ol>
+            ) : visibleHistory.length ? (
               <ol className="border-border ml-2 space-y-7 border-l pl-6">
                 {visibleHistory.map((entry) => (
                   <HistoryEntry key={entry.event.slug} entry={entry} />
@@ -114,17 +147,31 @@ export function EntityContext({ data }: { data: EntityContextData }) {
               </p>
             )}
           </div>
-          {orderedHistory.length > 6 ? (
+          {orderedHistory.length > pageSize ? (
             <button
               type="button"
-              className={`${controlClass} mt-6 w-full`}
+              className={`${controlClass} ${compact ? 'mt-3' : 'mt-6'} w-full`}
               onClick={() => setShowAll(!showAll)}
             >
               {showAll ? 'Show fewer events' : `Show all ${orderedHistory.length} events`}
             </button>
           ) : null}
 
-          {data.sources.length ? (
+          {data.sources.length && compact ? (
+            <details className="mt-6">
+              <summary className="cursor-pointer text-sm font-semibold">
+                Elsewhere in the archive ({data.sources.length})
+              </summary>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {data.sources.map((source) => (
+                  <EntityContextSource
+                    key={`${source.entity.kind}:${source.entity.slug}`}
+                    source={source}
+                  />
+                ))}
+              </div>
+            </details>
+          ) : data.sources.length ? (
             <section className="mt-9">
               <h3 className="mb-2 text-lg font-semibold">Elsewhere in the archive</h3>
               <p className="text-muted-foreground mb-4 text-sm">
@@ -142,76 +189,94 @@ export function EntityContext({ data }: { data: EntityContextData }) {
           ) : null}
         </div>
 
-        <aside className="min-w-0 space-y-8">
-          <section className="border-border bg-card rounded-xl border p-5">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-lg font-semibold">Connections</h3>
-              {data.connections.length ? (
-                <div
-                  className="border-border inline-flex rounded-lg border p-0.5"
-                  aria-label="Connection display"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={!map}
-                    className={cn(
-                      'rounded-md px-2.5 py-1.5 text-xs',
-                      !map && 'bg-primary text-primary-foreground',
-                    )}
-                    onClick={() => setMap(false)}
+        <aside className={cn('min-w-0 space-y-8', !hasAside && 'hidden')}>
+          {showConnections ? (
+            <section className="border-border bg-card rounded-xl border p-5">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold">Connections</h3>
+                {data.connections.length ? (
+                  <div
+                    className="border-border inline-flex rounded-lg border p-0.5"
+                    aria-label="Connection display"
                   >
-                    List
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={map}
-                    className={cn(
-                      'rounded-md px-2.5 py-1.5 text-xs',
-                      map && 'bg-primary text-primary-foreground',
-                    )}
-                    onClick={() => setMap(true)}
-                  >
-                    Map
-                  </button>
-                </div>
-              ) : null}
-            </div>
-            <p className="text-muted-foreground mb-5 text-xs leading-relaxed">
-              Relationships recorded in memberships, locations and item records.
-            </p>
-            {map && data.connections.length ? (
-              <fieldset className="mb-0" aria-label={`Connection map for ${data.entity.name}`}>
-                <div className="bg-primary/10 border-primary/20 mb-0 rounded-lg border px-3 py-3 text-sm font-medium">
-                  {data.entity.name}
-                </div>
-                <ul className="border-border ml-4 space-y-4 border-l pt-5 pl-5">
-                  {data.connections.map((connection) => (
-                    <li
-                      key={connection.id}
-                      className="before:bg-border relative before:absolute before:top-5 before:-left-5 before:h-px before:w-5"
+                    <button
+                      type="button"
+                      aria-pressed={!map}
+                      className={cn(
+                        'rounded-md px-2.5 py-1.5 text-xs',
+                        !map && 'bg-primary text-primary-foreground',
+                      )}
+                      onClick={() => setMap(false)}
                     >
+                      List
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={map}
+                      className={cn(
+                        'rounded-md px-2.5 py-1.5 text-xs',
+                        map && 'bg-primary text-primary-foreground',
+                      )}
+                      onClick={() => setMap(true)}
+                    >
+                      Map
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+              <p className="text-muted-foreground mb-5 text-xs leading-relaxed">
+                Relationships recorded in memberships, locations and item records.
+              </p>
+              {map && data.connections.length ? (
+                <fieldset className="mb-0" aria-label={`Connection map for ${data.entity.name}`}>
+                  <div className="bg-primary/10 border-primary/20 mb-0 rounded-lg border px-3 py-3 text-sm font-medium">
+                    {data.entity.name}
+                  </div>
+                  <ul className="border-border ml-4 space-y-4 border-l pt-5 pl-5">
+                    {data.connections.map((connection) => (
+                      <li
+                        key={connection.id}
+                        className="before:bg-border relative before:absolute before:top-5 before:-left-5 before:h-px before:w-5"
+                      >
+                        <Connection connection={connection} />
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
+              ) : data.connections.length ? (
+                <ul className="space-y-4">
+                  {data.connections.map((connection) => (
+                    <li key={connection.id}>
                       <Connection connection={connection} />
                     </li>
                   ))}
                 </ul>
-              </fieldset>
-            ) : data.connections.length ? (
-              <ul className="space-y-4">
-                {data.connections.map((connection) => (
-                  <li key={connection.id}>
-                    <Connection connection={connection} />
+              ) : (
+                <p className="text-muted-foreground text-sm">
+                  No structured relationships recorded. Prose mentions appear in the history and
+                  source passages.
+                </p>
+              )}
+            </section>
+          ) : null}
+
+          {data.threads.length && compact ? (
+            <section>
+              <h3 className="mb-2 text-lg font-semibold">Story threads</h3>
+              <ul className="space-y-1.5">
+                {data.threads.map((source) => (
+                  <li key={source.entity.slug} className="flex items-center gap-2 text-sm">
+                    {source.quest ? (
+                      <Pill variant={source.quest.status === 'open' ? 'warning' : 'success'}>
+                        {source.quest.status}
+                      </Pill>
+                    ) : null}
+                    <EntityReference {...source.entity} />
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-muted-foreground text-sm">
-                No structured relationships recorded. Prose mentions appear in the history and
-                source passages.
-              </p>
-            )}
-          </section>
-
-          {data.threads.length ? (
+            </section>
+          ) : data.threads.length ? (
             <section>
               <h3 className="mb-2 text-lg font-semibold">Story threads</h3>
               <p className="text-muted-foreground mb-4 text-xs leading-relaxed">
@@ -227,6 +292,40 @@ export function EntityContext({ data }: { data: EntityContextData }) {
         </aside>
       </div>
     </section>
+  )
+}
+
+/** One line per event: day, session and title, with its passages behind a click. */
+function CompactHistoryEntry({ entry }: { entry: ContextHistoryEntry }) {
+  return (
+    <li className="min-w-0">
+      <details className="group py-2">
+        <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-primary w-14 shrink-0 text-xs font-semibold">Day {entry.day}</span>
+          <span className="min-w-0 flex-1 text-sm font-medium">
+            <EntityReference {...entry.event} unstyled className="hover:text-primary" />
+          </span>
+          {entry.session ? (
+            <span className="text-muted-foreground text-xs">
+              <EntityReference
+                kind="session"
+                slug={entry.session.slug}
+                label={`Session ${entry.session.number ?? ''}`}
+              />
+            </span>
+          ) : null}
+          <span
+            className="text-muted-foreground text-xs transition-transform group-open:rotate-90"
+            aria-hidden
+          >
+            ›
+          </span>
+        </summary>
+        <div className="mt-2 ml-[4.25rem] text-sm">
+          <ContentRenderer content={entry.passages} />
+        </div>
+      </details>
+    </li>
   )
 }
 
