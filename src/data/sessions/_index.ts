@@ -1,3 +1,4 @@
+import aboard_ride_the_lightning from './aboard-ride-the-lightning.ts'
 import arrival_in_fajanet from './arrival-in-fajanet.ts'
 import escape_from_shadowpeak from './escape-from-shadowpeak.ts'
 import fairhaven_fallout from './fairhaven-fallout.ts'
@@ -18,6 +19,7 @@ import the_tempest_bargain from './the-tempest-bargain.ts'
 import verdant_haven_to_shadowpeak from './verdant-haven-to-shadowpeak.ts'
 
 export default {
+  aboard_ride_the_lightning,
   the_pulse_and_the_boarding,
   the_ghost_and_the_gambler,
   the_tempest_bargain,
