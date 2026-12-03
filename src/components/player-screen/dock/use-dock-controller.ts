@@ -73,6 +73,8 @@ export function useDockController() {
       clearHistory: () => update(clearPlayerScreenHistory),
       setCaptions: (captions: boolean) => update((current) => ({ ...current, captions })),
       setTurnOrder: (turnOrder: boolean) => update((current) => ({ ...current, turnOrder })),
+      setMapPlaces: (mapPlaces: boolean) => update((current) => ({ ...current, mapPlaces })),
+      setMapLegend: (mapLegend: boolean) => update((current) => ({ ...current, mapLegend })),
       setRotation: (rotation: PlayerScreenRotation) =>
         update((current) => ({ ...current, rotation })),
       changeGrid: (

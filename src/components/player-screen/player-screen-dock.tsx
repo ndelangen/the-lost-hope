@@ -1,5 +1,7 @@
 import {
   Captions,
+  List as ListIcon,
+  MapPin,
   ChevronUp,
   Crosshair,
   Grid3x3,
@@ -164,6 +166,25 @@ export function PlayerScreenDock() {
                   onClick={() => dock.setTurnOrder(!state.turnOrder)}
                   Icon={ListOrdered}
                   label={state.turnOrder ? 'Turn order on' : 'Turn order off'}
+                />
+              </SettingRow>
+              <SettingRow
+                label="Map places"
+                hint="On a location map, the places the party has met."
+              >
+                <ToggleChip
+                  pressed={state.mapPlaces}
+                  onClick={() => dock.setMapPlaces(!state.mapPlaces)}
+                  Icon={MapPin}
+                  label={state.mapPlaces ? 'Places on' : 'Places off'}
+                />
+              </SettingRow>
+              <SettingRow label="Map legend" hint="On a location map, those places listed by name.">
+                <ToggleChip
+                  pressed={state.mapLegend}
+                  onClick={() => dock.setMapLegend(!state.mapLegend)}
+                  Icon={ListIcon}
+                  label={state.mapLegend ? 'Legend on' : 'Legend off'}
                 />
               </SettingRow>
               <SettingRow label="Turn" hint="Turn the whole screen for a monitor lying sideways.">

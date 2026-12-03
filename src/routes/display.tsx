@@ -16,8 +16,11 @@ import {
 } from '#/components/player-screen/use-player-screen'
 import { ResponsiveImage } from '#/components/responsive-image'
 import { sceneGroupSaves } from '#/lib/group-save'
+import { locationMapPointLabel, type LocationHierarchyMapPoint } from '#/lib/location-hierarchy-map'
+import { LocationIcon } from '#/lib/location-icons'
 import { resolvePlayerScreenImage } from '#/lib/player-screen'
 import { DEFAULT_PLAYER_SCREEN_GRID } from '#/lib/player-screen-grid'
+import { playerScreenMapPlaces } from '#/lib/player-screen-map'
 import {
   playerScreenGridFor,
   playerScreenImageId,
@@ -80,6 +83,8 @@ function PlayerScreenPage() {
   const sceneKey = showing?.ref.ref === 'scene' ? showing.ref.key : undefined
   const groupSaves = useMemo(() => (sceneKey ? sceneGroupSaves(sceneKey) : []), [sceneKey])
   const grid = showing ? playerScreenGridFor(state, showing) : DEFAULT_PLAYER_SCREEN_GRID
+  const mapKey = showing?.image === 'map' ? showing.ref.key : undefined
+  const mapPlaces = useMemo(() => (mapKey ? playerScreenMapPlaces(mapKey) : []), [mapKey])
   const marks = usePlayerScreenPointer(showing ? playerScreenImageId(showing) : undefined)
   const idle = useIdleCursor()
   const fullscreen = useIsFullscreen()
@@ -135,6 +140,7 @@ function PlayerScreenPage() {
                 className="absolute inset-0 size-full"
               />
               {grid.on ? <GridOverlay grid={grid} width={size.width} height={size.height} /> : null}
+              {state.mapPlaces ? <MapPlacesOverlay places={mapPlaces} /> : null}
               <PointerMarksOverlay marks={marks} size="8vmin" />
             </div>
           ) : image.src ? (
@@ -163,6 +169,7 @@ function PlayerScreenPage() {
           ) : null}
         </figure>
       ) : null}
+      {state.mapLegend && mapPlaces.length > 0 ? <MapLegendOnScreen places={mapPlaces} /> : null}
       {state.turnOrder ? <TurnOrderOnScreen /> : null}
       {image
         ? groupSaves.map(({ storageKey, save }) => (
@@ -184,6 +191,39 @@ function PlayerScreenPage() {
         </button>
       )}
     </div>
+  )
+}
+
+/** The places on a location's map, as markers at their spots on the art. */
+function MapPlacesOverlay({ places }: { places: readonly LocationHierarchyMapPoint[] }) {
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden>
+      {places.map((place) => (
+        <span
+          key={place.id}
+          className="animate-in fade-in absolute flex size-[5vmin] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[0.4vmin] border-white bg-black/70 shadow-[0_0.5vmin_2vmin_rgb(0_0_0/0.6)] duration-500"
+          style={{ left: `${place.left}%`, top: `${place.top}%` }}
+        >
+          <LocationIcon icon={place.icon} className="size-[2.6vmin]" />
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** The map's places by name, with the icons their markers use. */
+function MapLegendOnScreen({ places }: { places: readonly LocationHierarchyMapPoint[] }) {
+  return (
+    <ul className="animate-in fade-in absolute top-[3vmin] right-[3vmin] grid max-h-[90dvh] gap-[1vmin] overflow-hidden rounded-[2vmin] bg-black/70 p-[2.5vmin] ring-1 ring-white/20 backdrop-blur duration-500">
+      {places.map((place) => (
+        <li key={place.id} className="flex items-center gap-[1.5vmin] text-[2.4vmin] font-medium">
+          <span className="flex size-[4vmin] shrink-0 items-center justify-center rounded-full border-[0.3vmin] border-white">
+            <LocationIcon icon={place.icon} className="size-[2.2vmin]" />
+          </span>
+          {locationMapPointLabel(place)}
+        </li>
+      ))}
+    </ul>
   )
 }
 

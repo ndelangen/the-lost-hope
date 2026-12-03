@@ -63,6 +63,10 @@ export const PlayerScreenState = z
     grids: z.record(z.string(), PlayerScreenGrid).default({}),
     /** Show the running fight's turn order over whatever picture is up. */
     turnOrder: z.boolean().default(false),
+    /** On a location's map, mark the places in it that the party has met. */
+    mapPlaces: z.boolean().default(false),
+    /** On a location's map, list those places beside it with their icons. */
+    mapLegend: z.boolean().default(false),
   })
   .refine((state) => state.index < state.history.length, { path: ['index'] })
 
@@ -75,6 +79,8 @@ export const EMPTY_PLAYER_SCREEN: PlayerScreenState = {
   rotation: 0,
   grids: {},
   turnOrder: false,
+  mapPlaces: false,
+  mapLegend: false,
 }
 
 export type PlayerScreenRotation = PlayerScreenState['rotation']
