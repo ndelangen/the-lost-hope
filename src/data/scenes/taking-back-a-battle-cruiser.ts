@@ -480,9 +480,17 @@ export default createScene({
         {
           do: [
             [
-              'The party chooses: start the fight straight away, or talk first. If ',
+              'The party chooses: start the fight straight away, or talk first. ',
               refs.pcs.devan,
-              ' gets through to him, the party sets the whole initiative order.',
+              ' can work on both men, and each does something different:',
+            ],
+            [
+              refs.npcs.sergeant_collins,
+              ': pointing out the inconsistencies in his memory, before the fight, is how the party wins the initiative. They set the whole order.',
+            ],
+            [
+              refs.npcs.durgan_ashfang,
+              ': reconnecting with him, before or during the fight, turns him. He switches sides and fights with the party.',
             ],
           ],
         },
@@ -517,6 +525,11 @@ export default createScene({
               ' did leave on a ship, while loading civilians onto it in ',
               refs.events.n2_e069,
               '. Do not explain who changed his memory.',
+            ],
+            [
+              'He is full of anger and hate, and his memories are twisted, but the connection to ',
+              refs.pcs.devan,
+              ' is still there underneath. That is why the gaps can reach him.',
             ],
           ],
         },
@@ -761,14 +774,16 @@ export default createScene({
             [
               'The glitter in his eyes dims, and for the first time he really looks at someone. The Dust loses its hold on him: he stops obeying ',
               refs.npcs.ilsa_corrow,
-              ', lowers his weapon and steps out of the fight. Take him off the roster.',
+              ' and switches sides. He keeps his place in the initiative and fights with the party from his next turn, at ',
+              refs.pcs.devan,
+              '’s side. This can happen in the middle of the fight.',
             ],
             [
               'His memories do not come back. He does not know ',
               refs.pcs.devan,
               ', or the squad, or who he was. But he feels it: a familiarity with ',
               refs.pcs.devan,
-              ' he cannot explain. He chooses to trust the man who called out to him, and stays close to him. They can build the friendship again from there.',
+              ' he cannot explain. He chooses to trust the man who called out to him, and stays close to him after the fight. They can build the friendship again from there.',
             ],
           ],
         },

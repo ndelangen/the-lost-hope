@@ -67,6 +67,11 @@ export default createNPC({
       refs.events.n2_e069,
       '. The edit keeps the ship and cuts the rescue. Who wrote it is deliberately left open.',
     ],
+    [
+      'He is filled with anger and hate, and his memories are twisted, but the connection to ',
+      refs.pcs.devan,
+      ' is still there. Pointing out the gaps in his memory can still reach him.',
+    ],
   ],
   stats: {
     size: 'medium',
