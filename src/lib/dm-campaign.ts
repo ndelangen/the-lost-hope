@@ -36,6 +36,21 @@ export function resolveScene(ref: EntityRef<'scene'>): Scene | undefined {
 }
 
 /**
+ * The scene the Now screen runs: the one its address names, else the running fight's, else the
+ * first scene likely next.
+ */
+export function nowSceneKey(
+  sceneSlug: string | undefined,
+  fightSceneKey: string | undefined,
+): string | undefined {
+  return (
+    Object.entries(scenes).find(([, scene]) => scene.slug === sceneSlug)?.[0] ??
+    fightSceneKey ??
+    table.likely[0]?.key
+  )
+}
+
+/**
  * Every record a scene mentions, in order of first mention: its places, cast and opponents, then
  * whatever its setup, notes, outcomes and fight prep link to.
  */

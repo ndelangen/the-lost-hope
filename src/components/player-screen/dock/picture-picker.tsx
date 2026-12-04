@@ -2,13 +2,18 @@ import { useRouterState } from '@tanstack/react-router'
 import { EyeOff, type LucideIcon } from 'lucide-react'
 import { type ReactNode, useMemo, useState } from 'react'
 
+import { useEncounter } from '#/components/dm/encounter/use-encounter-store'
 import { SearchInput } from '#/components/ui/search-input'
+import { nowSceneKey } from '#/lib/dm-campaign'
+import { fightRecords } from '#/lib/encounter'
 import {
   filterPlayerScreenOptions,
   playerScreenOptions,
+  playerScreenOptionsForNow,
   playerScreenOptionsForPage,
   type PlayerScreenGroup,
   type PlayerScreenOption,
+  type PlayerScreenPageSection,
 } from '#/lib/player-screen'
 import type { PlayerScreenImage } from '#/lib/player-screen-state'
 import { cn } from '#/lib/utils'
@@ -70,10 +75,28 @@ export function PicturePicker({
   const [query, setQuery] = useState('')
   const [chosen, setChosen] = useState<Filter | undefined>(undefined)
   const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const sceneSlug = useRouterState({
+    select: (state) => {
+      const scene = (state.location.search as { scene?: unknown }).scene
+      return typeof scene === 'string' ? scene : undefined
+    },
+  })
+  const [encounter] = useEncounter()
   const options = useMemo(() => playerScreenOptions(), [])
+  // The Now screen's page is the running fight and its scene; other pages show one record.
+  const pageSections = useMemo((): readonly PlayerScreenPageSection[] => {
+    if (pathname === '/dm/now') {
+      return playerScreenOptionsForNow(options, {
+        sceneKey: nowSceneKey(sceneSlug, encounter?.scene?.key),
+        fighters: encounter ? fightRecords(encounter) : [],
+      })
+    }
+    const page = playerScreenOptionsForPage(options, pathname)
+    return page.length > 0 ? [{ title: 'On this page', options: page }] : []
+  }, [options, pathname, sceneSlug, encounter])
   const onThisPage = useMemo(
-    () => playerScreenOptionsForPage(options, pathname),
-    [options, pathname],
+    () => pageSections.flatMap((section) => section.options),
+    [pageSections],
   )
   const matches = useMemo(() => filterPlayerScreenOptions(options, query), [options, query])
   const groups = GROUPS.filter((group) => options.some((option) => option.group === group))
@@ -83,9 +106,9 @@ export function PicturePicker({
   const picked = chosen === 'page' && onThisPage.length === 0 ? fallback : (chosen ?? fallback)
   const filter: Filter = query && picked === 'page' ? 'all' : picked
 
-  const sections: Array<{ title: string; options: readonly PlayerScreenOption[] }> =
+  const sections: readonly PlayerScreenPageSection[] =
     filter === 'page'
-      ? [{ title: 'On this page', options: onThisPage }]
+      ? pageSections
       : (filter === 'all' ? groups : [filter]).map((group) => ({
           title: group,
           options: matches.filter((option) => option.group === group),

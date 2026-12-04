@@ -9,7 +9,7 @@ import { SceneScript } from '#/components/dm/scene-script'
 import { ImageViewer } from '#/components/image-viewer'
 import type { Location } from '#/definitions/location'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
-import { scenes, table } from '#/lib/dm-campaign'
+import { nowSceneKey, scenes } from '#/lib/dm-campaign'
 import { resolvePlayerScreenImage } from '#/lib/player-screen'
 import type { PlayerScreenImage } from '#/lib/player-screen-state'
 import { buildSceneScript } from '#/lib/scene-script'
@@ -39,10 +39,7 @@ export const Route = createFileRoute('/dm/now')({
 function NowRoute() {
   const search = Route.useSearch()
   const [encounter] = useEncounter()
-  const sceneKey =
-    Object.entries(scenes).find(([, scene]) => scene.slug === search.scene)?.[0] ??
-    encounter?.scene?.key ??
-    table.likely[0]?.key
+  const sceneKey = nowSceneKey(search.scene, encounter?.scene?.key)
   const scene = sceneKey ? scenes[sceneKey] : undefined
   const [beatsOpen, setBeatsOpen] = useState(false)
   const [sideHidden, setSideHidden] = useState(false)
