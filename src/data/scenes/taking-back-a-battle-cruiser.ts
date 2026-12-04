@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createScene } from '#/definitions/scene.ts'
 
@@ -15,7 +16,6 @@ export default createScene({
     refs.npcs.sergeant_collins,
     refs.npcs.durgan_ashfang,
     refs.npcs.hand_breaker,
-    refs.npcs.hand_spellbinder,
     refs.npcs.dust_lost_sailor,
     refs.npcs.cloaked_snatcher,
     refs.npcs.tempest_soldier,
@@ -66,8 +66,6 @@ export default createScene({
               refs.npcs.dust_lost_sailor,
               's, and one each for ',
               refs.npcs.ilsa_corrow,
-              ', ',
-              refs.npcs.silas_wren,
               ' and ',
               refs.npcs.sergeant_collins,
               '), so you only track a few turns.',
@@ -90,9 +88,7 @@ export default createScene({
             [
               'The curve is deliberate. The bow is the easy slaughter: let the players enjoy it, and describe every kill big. After that every room hits hard: the ',
               refs.npcs.hand_breaker,
-              's and ',
-              refs.npcs.sergeant_collins,
-              ' are there to drop ',
+              's are there to drop ',
               refs.pcs.devan,
               ' at least once before the bridge, so that he and the party arrive there worn down.',
             ],
@@ -291,7 +287,9 @@ export default createScene({
               refs.npcs.sergeant_collins,
               '’s habits, and that ',
               refs.npcs.silas_wren,
-              ' keeps a window at the bridge as his way out.',
+              ' has been giving orders on the bridge beside ',
+              refs.npcs.ilsa_corrow,
+              '. They believe he is really there.',
             ],
             [refs.npcs.captain_garran, ' hears who saved his crew.'],
           ],
@@ -304,243 +302,6 @@ export default createScene({
               '. That makes keeping the ship for themselves a lot less easy for the party (',
               refs.scenes.garran_comes_for_the_cruiser,
               '). Do not solve that for them: present the problem, and let the players work out how to handle it.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
-      title: 'Sergeant Collins, just before the bridge',
-      fight: {
-        opponents: [
-          {
-            creature: refs.npcs.sergeant_collins,
-            count: 1,
-            plan: [
-              [
-                'Conquering Presence first, then Hold Person on ',
-                refs.pcs.devan,
-                '. While he is held, hit him from 5 ft.: every hit is a critical hit.',
-              ],
-            ],
-          },
-          {
-            creature: refs.npcs.durgan_ashfang,
-            count: 1,
-            plan: [
-              [
-                'Hits ',
-                refs.pcs.devan,
-                ' while he is held. Fights as ',
-                refs.pcs.devan,
-                ' would: shield up, smiting, covering any ally beside him.',
-              ],
-            ],
-          },
-          {
-            creature: refs.npcs.hand_spellbinder,
-            count: 1,
-            plan: [
-              [
-                'Stays behind the orcs. Hold Person on ',
-                refs.pcs.auren,
-                ', then Command if that fails. Fireball only when ',
-                refs.pcs.swift_starblade,
-                ' and ',
-                refs.pcs.cassian_veyl,
-                ' stand together. Misty Step away from anyone who reaches it.',
-              ],
-            ],
-          },
-        ],
-        tactics: [
-          [
-            'A held creature cannot drink a potion: ',
-            refs.pcs.devan,
-            '’s friends have to break the hold.',
-          ],
-          [
-            'Your dial: if ',
-            refs.pcs.devan,
-            ' already went down and drank his bottle in an earlier room, leave ',
-            refs.npcs.durgan_ashfang,
-            ' out.',
-          ],
-        ],
-      },
-      lines: [
-        {
-          do: [
-            [
-              refs.npcs.sergeant_collins,
-              ' is not tied to a room. He meets the party wherever they are, just before they enter the bridge. For example, he comes down the stairs as they want to go up.',
-            ],
-          ],
-        },
-        { do: [['When ', refs.pcs.devan, ' first sees them, read:']] },
-        {
-          say: [
-            [
-              'The orc coming down the stairs is ',
-              refs.npcs.sergeant_collins,
-              ', your old commander, the one who taught you to fight. Behind him walks ',
-              refs.npcs.durgan_ashfang,
-              ', your best mate in the old squad. Durgan’s eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger. The sergeant’s do not. He knows you.',
-            ],
-          ],
-        },
-        {
-          speaker: refs.npcs.sergeant_collins,
-          say: [['Coward. Come meet my hammer, so I may put you out of your disgraceful misery.']],
-        },
-        {
-          do: [
-            [
-              'The party chooses: start the fight straight away, or talk first. If they talk, how the talk goes decides who goes first.',
-            ],
-          ],
-        },
-        {
-          do: [
-            [
-              'If they talk: ',
-              refs.npcs.sergeant_collins,
-              ' is sober and can talk. He blames ',
-              refs.pcs.devan,
-              ' for the squad dying in ',
-              refs.locations.fairhaven,
-              ': ',
-              refs.pcs.devan,
-              ' left to join a guild and never came back to help protect the city. ',
-              refs.npcs.the_father,
-              ' brought him back for a new chance at glory. All he offers ',
-              refs.pcs.devan,
-              ' is an end to his coward’s existence.',
-            ],
-          ],
-        },
-        {
-          speaker: refs.npcs.sergeant_collins,
-          say: [['You fled like a coward, took a ship and sailed as your friends died.']],
-        },
-        {
-          note: [
-            [
-              'He believes every word, because his memory was rewritten to fit. Each piece is close to the truth: ',
-              refs.pcs.devan,
-              ' did leave on a ship, while loading civilians onto it in ',
-              refs.events.n2_e069,
-              '. Do not explain who changed his memory.',
-            ],
-          ],
-        },
-        {
-          do: [
-            [
-              'Catching him out: the way through is for ',
-              refs.pcs.devan,
-              ' to spot the twist in the memory and point it out, by asking questions or by putting the real story against his. Answer the questions as ',
-              refs.npcs.sergeant_collins,
-              ' and let him trip over the gaps. If they catch an inconsistency and point it out, he is confused: see the outcomes.',
-            ],
-          ],
-        },
-        {
-          note: [
-            [
-              'Gaps they can find: he died in the city, so how did he watch the ship sail? He calls it fleeing, but it was the third ship out, full of civilians, while the military had already left on the first. And ',
-              refs.pcs.devan,
-              ' had joined the guild days earlier, in ',
-              refs.locations.fajanet,
-              ', so he cannot have walked out on the squad in the middle of the fight.',
-            ],
-            [
-              'The strongest gap: ',
-              refs.npcs.sergeant_collins,
-              ' himself approved ',
-              refs.pcs.devan,
-              ' leaving the squad, as his commanding officer, in ',
-              refs.events.n2_e026,
-              '. The man calling him a coward is the one who let him go.',
-            ],
-          ],
-        },
-        {
-          do: [
-            [
-              'If they only want to roll: ',
-              refs.pcs.devan,
-              ' rolls ',
-              refs.rules.persuasion,
-              ', DC 15. Another player can help only by making a convincing argument for how they could possibly help, which gives him ',
-              refs.rules.advantage,
-              '. If the roll fails, the fight starts as usual.',
-            ],
-          ],
-        },
-        {
-          do: [
-            [
-              'Reaching ',
-              refs.npcs.durgan_ashfang,
-              ': on his turn, ',
-              refs.pcs.devan,
-              ' can spend his action on a shared memory, an old squad call, or his name. Roll ',
-              refs.rules.persuasion,
-              ', DC 15. A success makes him hesitate, as if at a sound he cannot place: ',
-              refs.npcs.durgan_ashfang,
-              ' loses his next turn. Nothing more comes back, however often it works. Other characters can help with a good line, which gives ',
-              refs.pcs.devan,
-              ' ',
-              refs.rules.advantage,
-              '.',
-            ],
-          ],
-        },
-      ],
-      outcomes: [
-        {
-          icon: 'gi/GiPointing',
-          when: [
-            [
-              refs.pcs.devan,
-              ' catches ',
-              refs.npcs.sergeant_collins,
-              ' on an inconsistency in his memory.',
-            ],
-          ],
-          response: [
-            [
-              'The two memories collide. ',
-              refs.npcs.sergeant_collins,
-              ' hesitates, grabs his head, then breaks into a rage he cannot aim. He reels for the first round and does not act in it.',
-            ],
-            [
-              'The reward: the whole party goes first in this fight, in the order they choose, and has a round to deal with the others before ',
-              refs.npcs.sergeant_collins,
-              ' comes for them.',
-            ],
-          ],
-        },
-        {
-          icon: 'gi/GiConversation',
-          when: [['They only roll ', refs.rules.persuasion, ' and succeed.']],
-          response: [
-            [
-              'His certainty slips for a moment: ',
-              refs.npcs.sergeant_collins,
-              ' takes a −1 on his initiative.',
-            ],
-          ],
-        },
-        {
-          icon: 'gi/GiDeathSkull',
-          when: [['They kill ', refs.npcs.durgan_ashfang, '.']],
-          response: [
-            [
-              'He falls a stranger. His glassy, glittering eyes pass over ',
-              refs.pcs.devan,
-              ' one last time, and there is nothing in them.',
             ],
           ],
         },
@@ -618,18 +379,26 @@ export default createScene({
             ],
           },
           {
-            creature: refs.npcs.silas_wren,
+            creature: refs.npcs.sergeant_collins,
             count: 1,
             plan: [
               [
-                'Spirit Guardians up before the party reaches the stairs. Hold Person on whoever hits hardest; his blade knocks out instead of killing. Healing Word keeps ',
-                refs.npcs.ilsa_corrow,
-                ' on her feet.',
+                'Conquering Presence first, then Hold Person on ',
+                refs.pcs.devan,
+                '. While he is held, hit him from 5 ft.: every hit is a critical hit.',
               ],
+            ],
+          },
+          {
+            creature: refs.npcs.durgan_ashfang,
+            count: 1,
+            plan: [
               [
-                'Leaves the moment he drops below 60% of his hit points (39), or ',
-                refs.npcs.ilsa_corrow,
-                ' drops below 20% of hers (16): Invisibility, out of the window.',
+                'Hits ',
+                refs.pcs.devan,
+                ' while he is held. Fights as ',
+                refs.pcs.devan,
+                ' would: shield up, smiting, covering any ally beside him.',
               ],
             ],
           },
@@ -645,24 +414,168 @@ export default createScene({
             ],
           },
         ],
+        tactics: [
+          [
+            'A held creature cannot drink a potion: ',
+            refs.pcs.devan,
+            '’s friends have to break the hold.',
+          ],
+          [
+            'Your dial: if ',
+            refs.pcs.devan,
+            ' already went down and drank his bottle in an earlier room, leave ',
+            refs.npcs.durgan_ashfang,
+            ' out.',
+          ],
+        ],
       },
       lines: [
         {
           do: [
             [
-              'The Helm, the hardest fight: ',
+              'The Helm, the last fight and the only one left: ',
               refs.npcs.ilsa_corrow,
               ', the Finger of ',
               refs.organizations.the_eyeless_hand,
               ', holds the wheel with the ',
               refs.npcs.dust_lost_sailor,
-              's. She hears the fight start and keeps the guns firing.',
+              's on the stairs. ',
+              refs.npcs.sergeant_collins,
+              ' and ',
+              refs.npcs.durgan_ashfang,
+              ' stand with her. She hears the party coming and keeps the guns firing.',
+            ],
+            [refs.npcs.silas_wren, ' seems to stand beside her, but he is not aboard: see below.'],
+          ],
+        },
+        {
+          note: [
+            [
+              'Pacing: the fight should be over by about the middle of the next session. It can be fast. If the party wants a ',
+              refs.rules.long_rest,
+              ' before they go up, the crystal room gives them one (see the crystal room).',
+            ],
+          ],
+        },
+        { do: [['When ', refs.pcs.devan, ' first sees them, read:']] },
+        {
+          say: [
+            [
+              'Beside the wheel stands ',
+              refs.npcs.sergeant_collins,
+              ', your old commander, the one who taught you to fight. Next to him is ',
+              refs.npcs.durgan_ashfang,
+              ', your best mate in the old squad. Durgan’s eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger. The sergeant’s do not. He knows you.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.sergeant_collins,
+          say: [['Coward. Come meet my hammer, so I may put you out of your disgraceful misery.']],
+        },
+        {
+          do: [
+            [
+              'The party chooses: start the fight straight away, or talk first. If ',
+              refs.pcs.devan,
+              ' gets through to him, the party sets the whole initiative order.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'If they talk: ',
+              refs.npcs.sergeant_collins,
+              ' is sober and can talk. He blames ',
+              refs.pcs.devan,
+              ' for the squad dying in ',
+              refs.locations.fairhaven,
+              ': ',
+              refs.pcs.devan,
+              ' left to join a guild and never came back to help protect the city. ',
+              refs.npcs.the_father,
+              ' brought him back for a new chance at glory. All he offers ',
+              refs.pcs.devan,
+              ' is an end to his coward’s existence.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.sergeant_collins,
+          say: [['You fled like a coward, took a ship and sailed as your friends died.']],
+        },
+        {
+          note: [
+            [
+              'He believes every word, because his memory was rewritten to fit. Each piece is close to the truth: ',
+              refs.pcs.devan,
+              ' did leave on a ship, while loading civilians onto it in ',
+              refs.events.n2_e069,
+              '. Do not explain who changed his memory.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'Catching him out: the way through is for ',
+              refs.pcs.devan,
+              ' to spot the twist in the memory and point it out, by asking questions or by putting the real story against his. Answer the questions as ',
+              refs.npcs.sergeant_collins,
+              ' and let him trip over the gaps. If they catch an inconsistency and point it out, see the outcomes.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Gaps they can find: he died in the city, so how did he watch the ship sail? He calls it fleeing, but it was the third ship out, full of civilians, while the military had already left on the first. And ',
+              refs.pcs.devan,
+              ' had joined the guild days earlier, in ',
+              refs.locations.fajanet,
+              ', so he cannot have walked out on the squad in the middle of the fight.',
             ],
             [
-              refs.npcs.silas_wren,
-              ' is on the bridge with her. Where they stand: the ',
-              refs.npcs.dust_lost_sailor,
-              's hold the stairs, she is at the wheel, and he stands beside her.',
+              'The strongest gap: ',
+              refs.npcs.sergeant_collins,
+              ' himself approved ',
+              refs.pcs.devan,
+              ' leaving the squad, as his commanding officer, in ',
+              refs.events.n2_e026,
+              '. The man calling him a coward is the one who let him go.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'If they only want to roll: ',
+              refs.pcs.devan,
+              ' rolls ',
+              refs.rules.persuasion,
+              ', DC 15. Another player can help only by making a convincing argument for how they could possibly help, which gives him ',
+              refs.rules.advantage,
+              '. If the roll fails, the fight starts as usual.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'Reaching ',
+              refs.npcs.durgan_ashfang,
+              ': on his turn, ',
+              refs.pcs.devan,
+              ' can spend his action on a shared memory, an old squad call, or his name. Roll ',
+              refs.rules.persuasion,
+              ', DC 15. A success makes him hesitate, as if at a sound he cannot place: ',
+              refs.npcs.durgan_ashfang,
+              ' loses his next turn. Nothing more comes back, however often it works. Other characters can help with a good line, which gives ',
+              refs.pcs.devan,
+              ' ',
+              refs.rules.advantage,
+              '.',
             ],
           ],
         },
@@ -670,9 +583,18 @@ export default createScene({
           do: [
             [
               refs.npcs.silas_wren,
-              ' does not stay to the end. When his plan says he leaves, he jumps out of a window. As he leaves, he says to ',
+              ' is not on the bridge. What stands beside ',
               refs.npcs.ilsa_corrow,
-              ':',
+              ' is a ',
+              libraryRefs.spells.project_image,
+              ', cast from somewhere else off a ',
+              libraryRefs.magicItems.spell_scroll_7th_level,
+              '. He made the DC 17 spellcasting check for the scroll beforehand, and it worked.',
+            ],
+            [
+              'He does not fight. He talks: he answers questions as he pleases, and he keeps working on ',
+              refs.pcs.swift_starblade,
+              ', taunting him and trying to win him over.',
             ],
           ],
         },
@@ -680,13 +602,12 @@ export default createScene({
           speaker: refs.npcs.silas_wren,
           say: [
             [
-              'See you on the other side, my dear! Until next time, ',
-              refs.organizations.beasts_and_dwarf,
-              '!',
+              'Still running errands for the ',
+              refs.organizations.tempest_family,
+              ', Starblade? The offer stands: a crew of your own, and your broom back. You only have to stop fighting on the losing side.',
             ],
           ],
         },
-        { do: [['He waves, then turns back to the party on the sill, pleased with himself.']] },
         {
           speaker: refs.npcs.silas_wren,
           say: [
@@ -719,6 +640,64 @@ export default createScene({
           ],
         },
         {
+          note: [
+            ['When the players try something on him:'],
+            [
+              'Anything physical, a weapon, a thrown object or a grab, passes straight through him.',
+            ],
+            [
+              'An ',
+              refs.rules.investigation,
+              ' check against his spell save DC shows he is an illusion. ',
+              libraryRefs.spells.detect_magic,
+              ' shows an aura of illusion magic on him. ',
+              libraryRefs.spells.true_seeing,
+              ' sees straight through him.',
+            ],
+            [
+              libraryRefs.spells.dispel_magic,
+              ' ends the image only on a DC 17 check, or without a check when cast at 7th level. When it fails, he flickers.',
+            ],
+            [libraryRefs.spells.invisibility, ' and ', 'Hunger of Hadar', ' do nothing to him.'],
+          ],
+        },
+        {
+          note: [
+            [
+              'Clues for the table: ',
+              refs.npcs.ilsa_corrow,
+              ' glances at him whenever she reports, as if to a superior, and he flickers under ',
+              libraryRefs.spells.dispel_magic,
+              '.',
+            ],
+            [
+              'The burnt scroll and the statuette the spell needs stay with the real ',
+              refs.npcs.silas_wren,
+              ', wherever he is: a reveal for later. How strong he really is stays open.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'When ',
+              refs.npcs.ilsa_corrow,
+              ' falls, or the image is seen through and ended, he says to her:',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.silas_wren,
+          say: [
+            [
+              'See you on the other side, my dear! Until next time, ',
+              refs.organizations.beasts_and_dwarf,
+              '!',
+            ],
+          ],
+        },
+        { do: [['He waves, pleased with himself, and is gone.']] },
+        {
           do: [
             [refs.npcs.ilsa_corrow, ' does not bail. She goes down with the ship, and says why:'],
           ],
@@ -746,14 +725,46 @@ export default createScene({
       ],
       outcomes: [
         {
+          icon: 'gi/GiPointing',
+          when: [
+            [
+              refs.pcs.devan,
+              ' catches ',
+              refs.npcs.sergeant_collins,
+              ' on an inconsistency in his memory, or succeeds on the ',
+              refs.rules.persuasion,
+              ' roll.',
+            ],
+          ],
+          response: [
+            [
+              'The two memories collide. ',
+              refs.npcs.sergeant_collins,
+              ' hesitates, grabs his head, then breaks into a rage he cannot aim.',
+            ],
+            [
+              'The reward: the party chooses the whole initiative order for this fight, enemies included.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiDeathSkull',
+          when: [['They kill ', refs.npcs.durgan_ashfang, '.']],
+          response: [
+            [
+              'He falls a stranger. His glassy, glittering eyes pass over ',
+              refs.pcs.devan,
+              ' one last time, and there is nothing in them.',
+            ],
+          ],
+        },
+        {
           icon: 'gi/GiShipWheel',
           when: [
             [
               'They take the helm: ',
               refs.npcs.ilsa_corrow,
-              ' is down, ',
-              refs.npcs.silas_wren,
-              ' is down or gone, and one of them holds the wheel.',
+              ' is down and one of them holds the wheel.',
             ],
           ],
           response: [
@@ -840,7 +851,7 @@ export default createScene({
         refs.npcs.ilsa_corrow,
         ' falls, then stop. Below half her hit points, she runs for the crystal room (see the Helm in the script). ',
         refs.npcs.silas_wren,
-        ' does not stay to the end (see the Helm in the script).',
+        ' is only an image and never fights (see the Helm in the script).',
       ],
     ],
     terrain: [
