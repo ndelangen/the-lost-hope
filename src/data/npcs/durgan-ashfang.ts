@@ -39,13 +39,20 @@ export default createNPC({
       '.',
     ],
     [
-      'He is lost forever. What ',
+      'His old self is lost forever. What ',
       refs.pcs.devan,
       ' lost at ',
       refs.npcs.the_fiddler,
       '’s table in ',
       refs.events.n2_e105,
-      ' was his bond with Durgan. With that gone and the dust on top, nothing of their friendship can come back, and there is no redeeming him.',
+      ' was his bond with Durgan. With that gone and the dust on top, nothing of their old friendship can come back.',
+    ],
+    [
+      'He can still be freed from the dust’s hold. A sincere plea from ',
+      refs.pcs.devan,
+      ' can break it, but not bring back his memories: what is left is a stranger who chooses to trust ',
+      refs.pcs.devan,
+      ', and a new friendship to build.',
     ],
   ],
   stats: {
