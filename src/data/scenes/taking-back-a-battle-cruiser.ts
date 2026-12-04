@@ -872,6 +872,15 @@ export default createScene({
         {
           note: [
             [
+              'If ',
+              refs.npcs.durgan_ashfang,
+              ' survived and turned, he can leave in one of the escape pods: the start of his way home (see his background).',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
               'A suggestion for the clock: the loyal fleet, with ',
               refs.vehicles.master_of_puppets,
               ', is closing in. That gives them a few minutes to decide, not a whole evening.',
