@@ -86,6 +86,7 @@ import sylf from './sylf.ts'
 import sylvia_s_brother from './sylvia-s-brother.ts'
 import sylvia from './sylvia.ts'
 import tempest_patriarch from './tempest-patriarch.ts'
+import tempest_sailor from './tempest-sailor.ts'
 import tempest_soldier from './tempest-soldier.ts'
 import the_1st_marshal from './the-1st-marshal.ts'
 import the_11th_marshal from './the-11th-marshal.ts'
@@ -110,6 +111,7 @@ export default {
   shipyard_ent,
   hollin_slowbough,
   silas_wren,
+  tempest_sailor,
   tempest_soldier,
   the_fiddler_s_knight,
   stefanio,

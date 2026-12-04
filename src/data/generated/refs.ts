@@ -269,6 +269,7 @@ export const refs = {
     shipyard_ent: ref('npc', 'shipyard_ent'),
     hollin_slowbough: ref('npc', 'hollin_slowbough'),
     silas_wren: ref('npc', 'silas_wren'),
+    tempest_sailor: ref('npc', 'tempest_sailor'),
     tempest_soldier: ref('npc', 'tempest_soldier'),
     the_fiddler_s_knight: ref('npc', 'the_fiddler_s_knight'),
     stefanio: ref('npc', 'stefanio'),

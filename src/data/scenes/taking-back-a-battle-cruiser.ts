@@ -19,6 +19,7 @@ export default createScene({
     refs.npcs.dust_lost_sailor,
     refs.npcs.cloaked_snatcher,
     refs.npcs.tempest_soldier,
+    refs.npcs.tempest_sailor,
     refs.npcs.onana_tempest,
     refs.npcs.captain_garran,
   ],
@@ -432,10 +433,10 @@ export default createScene({
             ],
             [
               'Behind her, two ',
-              refs.npcs.tempest_soldier,
+              refs.npcs.tempest_sailor,
               's work the wheel and the controls. They are ',
               refs.npcs.onana_tempest,
-              '’s own sailors: loyal to her, clear-headed, with no Arcane Dust in them. They are forced to steer ',
+              '’s own crew: loyal to her, clear-headed, with no Arcane Dust in them. They are forced to steer ',
               refs.vehicles.ride_the_lightning,
               ' on ',
               refs.npcs.ilsa_corrow,
@@ -766,7 +767,7 @@ export default createScene({
           response: [
             [
               'The guns fall silent and the loyal cruisers stop firing. The two ',
-              refs.npcs.tempest_soldier,
+              refs.npcs.tempest_sailor,
               's at the wheel are free, and they steer for the loyal fleet unless the party tells them otherwise.',
             ],
             ['Run ', refs.scenes.garran_comes_for_the_cruiser, '.'],
