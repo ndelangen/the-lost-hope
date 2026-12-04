@@ -564,11 +564,14 @@ export default createScene({
               refs.npcs.durgan_ashfang,
               ': on his turn, ',
               refs.pcs.devan,
-              ' can spend his action on a shared memory, an old squad call, or his name. Roll ',
+              ' can spend his action on a sincere plea to him, something like “I want to be your friend again.” Play it out first: if the player means it and says it in character, it works. If the player would rather roll, ',
               refs.rules.persuasion,
-              ', DC 15. A success makes him hesitate, as if at a sound he cannot place: ',
-              refs.npcs.durgan_ashfang,
-              ' loses his next turn. Nothing more comes back, however often it works. Other characters can help with a good line, which gives ',
+              ', DC 15, and a failure costs nothing but the action, so he can try again on a later turn. See the outcomes.',
+            ],
+            [
+              'Before that, a shared memory, an old squad call or his name only makes him hesitate, as if at a sound he cannot place: on a DC 15 ',
+              refs.rules.persuasion,
+              ' check he loses his next turn. Other characters can help with a good line, which gives ',
               refs.pcs.devan,
               ' ',
               refs.rules.advantage,
@@ -741,6 +744,24 @@ export default createScene({
             ],
             [
               'The reward: the party chooses the whole initiative order for this fight, enemies included.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShakingHands',
+          when: [[refs.pcs.devan, ' reaches ', refs.npcs.durgan_ashfang, ' with a sincere plea.']],
+          response: [
+            [
+              'The glitter in his eyes dims, and for the first time he really looks at someone. The Dust loses its hold on him: he stops obeying ',
+              refs.npcs.ilsa_corrow,
+              ', lowers his weapon and steps out of the fight. Take him off the roster.',
+            ],
+            [
+              'His memories do not come back. He does not know ',
+              refs.pcs.devan,
+              ', or the squad, or who he was. He is a stranger who chooses to trust the man who called out to him, and stays close to ',
+              refs.pcs.devan,
+              '. They can build a new friendship from there.',
             ],
           ],
         },
