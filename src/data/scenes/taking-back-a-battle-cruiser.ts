@@ -62,8 +62,6 @@ export default createScene({
             [
               'The encounter lists every room. When a door opens, bring that room in there, and its enemies join the roster. They roll initiative then, once for each group (the ',
               refs.npcs.cloaked_snatcher,
-              's, the ',
-              refs.npcs.dust_lost_sailor,
               's, and one each for ',
               refs.npcs.ilsa_corrow,
               ' and ',
@@ -402,17 +400,6 @@ export default createScene({
               ],
             ],
           },
-          {
-            creature: refs.npcs.dust_lost_sailor,
-            count: 2,
-            plan: [
-              [
-                'Hold the stairs as a wall for ',
-                refs.npcs.ilsa_corrow,
-                '. Charge the nearest target and never take cover.',
-              ],
-            ],
-          },
         ],
         tactics: [
           [
@@ -437,9 +424,7 @@ export default createScene({
               refs.npcs.ilsa_corrow,
               ', the Finger of ',
               refs.organizations.the_eyeless_hand,
-              ', holds the wheel with the ',
-              refs.npcs.dust_lost_sailor,
-              's on the stairs. ',
+              ', holds the wheel. ',
               refs.npcs.sergeant_collins,
               ' and ',
               refs.npcs.durgan_ashfang,
@@ -768,11 +753,7 @@ export default createScene({
             ],
           ],
           response: [
-            [
-              'The guns fall silent and the loyal cruisers stop firing. The ',
-              refs.npcs.dust_lost_sailor,
-              's drop their weapons and stand there, lost.',
-            ],
+            ['The guns fall silent and the loyal cruisers stop firing.'],
             ['Run ', refs.scenes.garran_comes_for_the_cruiser, '.'],
           ],
         },
@@ -839,17 +820,13 @@ export default createScene({
         'The Hand does not surrender, and the ',
         refs.npcs.hand_breaker,
         's never run. The ',
-        refs.npcs.dust_lost_sailor,
-        's and ',
         refs.npcs.cloaked_snatcher,
         's are the exception: once they are the only enemies left in a room that has escape pods, they Disengage and run for one. When one of them reaches it, the pod pulls them all in and ejects, and every PC in that room hears in their mind “Do you wish to eject?”. Whoever answers yes is pulled in too.',
       ],
       [
-        'The Helm has no escape pods: there the ',
-        refs.npcs.dust_lost_sailor,
-        's fight until ',
+        'The Helm has no escape pods, and ',
         refs.npcs.ilsa_corrow,
-        ' falls, then stop. Below half her hit points, she runs for the crystal room (see the Helm in the script). ',
+        ' does not bail. Below half her hit points, she runs for the crystal room (see the Helm in the script). ',
         refs.npcs.silas_wren,
         ' is only an image and never fights (see the Helm in the script).',
       ],
