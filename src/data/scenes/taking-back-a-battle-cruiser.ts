@@ -417,9 +417,10 @@ export default createScene({
             refs.npcs.sergeant_collins,
             ' (CR 6 each) carry this fight; ',
             refs.npcs.durgan_ashfang,
-            ' (CR 1/2) barely adds to it. Together that is just past High for four level 5 characters. If the party rested in the crystal room and also set the initiative order, it can run soft: then ',
-            refs.npcs.ilsa_corrow,
-            ' uses both Fireballs.',
+            ' (CR 1/2) barely adds to it. Together that is just past High for four level 5 characters.',
+          ],
+          [
+            'An easy, fast Helm is intended: the party already fought through a full session to get here. If they rested in the crystal room and set the initiative order, let it be quick; do not push it harder.',
           ],
         ],
       },
@@ -454,7 +455,7 @@ export default createScene({
         {
           note: [
             [
-              'Pacing: the fight should be over by about the middle of the next session. It can be fast. If the party wants a ',
+              'Pacing: the fight should be over by about the middle of the next session, and an easy, fast fight is fine. If the party wants a ',
               refs.rules.long_rest,
               ' before they go up, the crystal room gives them one (see the crystal room).',
             ],
