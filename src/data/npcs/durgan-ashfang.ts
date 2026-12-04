@@ -59,6 +59,11 @@ export default createNPC({
       refs.pcs.devan,
       ' he cannot explain. He chooses to trust him, and they can build it again.',
     ],
+    [
+      'If he survives, he is meant to go back to where the orcs live, somewhere like ',
+      refs.pcs.devan,
+      '’s home village, and rebuild his life there. Which place that is has not been decided yet.',
+    ],
   ],
   stats: {
     size: 'medium',
