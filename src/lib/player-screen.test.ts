@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import { PLAYER_VISIBLE_KEYS, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
-import { scenes } from '#/lib/dm-campaign'
+import { sceneMentions, scenes } from '#/lib/dm-campaign'
 
 import {
   filterPlayerScreenOptions,
   playerScreenOptions,
+  playerScreenOptionsForNow,
   playerScreenOptionsForPage,
   resolvePlayerScreenImage,
 } from './player-screen'
@@ -93,6 +94,23 @@ describe('player screen', () => {
       npcOptions.some((option) => option.selection.ref.key === npc.key),
     )
     expect(npcsWithArt.filter((npc) => !keys.has(npc.key))).toEqual([])
+  })
+
+  it('offers the Now screen the fight first, then the rest of its scene', () => {
+    const sceneKey = 'taking_back_a_battle_cruiser'
+    const fighter = npcOptions.find((option) =>
+      sceneMentions(scenes[sceneKey]!).some((ref) => ref.key === option.selection.ref.key),
+    )!
+    const sections = playerScreenOptionsForNow(options, {
+      sceneKey,
+      fighters: [{ ref: 'npc', key: fighter.selection.ref.key }],
+    })
+    expect(sections.map((section) => section.title)).toEqual(['In the fight', 'In the scene'])
+    expect(sections[0]!.options[0]?.id).toBe(fighter.id)
+    const ids = sections.flatMap((section) => section.options.map((option) => option.id))
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(sections[1]!.options.some((option) => option.group === 'Maps')).toBe(true)
+    expect(playerScreenOptionsForNow(options, { sceneKey: undefined, fighters: [] })).toEqual([])
   })
 
   it('offers both cruiser decks once and captions only visited maps', () => {

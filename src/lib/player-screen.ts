@@ -264,6 +264,28 @@ const PAGE_KINDS: ReadonlyArray<
   [/^\/dm\/scenes\/([^/]+)$/u, 'scene', 'slug'],
 ]
 
+/** The pictures of these records, in their order, each picture once. */
+function optionsForRefs(
+  options: readonly PlayerScreenOption[],
+  refs: readonly EntityRef<AnyKind>[],
+  seen: Set<string> = new Set(),
+): PlayerScreenOption[] {
+  return refs.flatMap((ref) =>
+    options.filter((option) => {
+      if (option.selection.ref.ref !== ref.ref || option.selection.ref.key !== ref.key) return false
+      if (seen.has(option.id)) return false
+      seen.add(option.id)
+      return true
+    }),
+  )
+}
+
+/** The records of a scene's pictures: the scene, then what it mentions, such as Jim and his ship. */
+function sceneRefs(key: string): EntityRef<AnyKind>[] {
+  const scene = scenes[key]
+  return scene ? [{ ref: 'scene', key }, ...sceneMentions(scene)] : []
+}
+
 /**
  * The pictures of the record on the page the DM is looking at, including maps and other records
  * associated with a scene.
@@ -282,22 +304,27 @@ export function playerScreenOptionsForPage(
         ? id
         : Object.entries(registry).find(([, entry]) => (entry as Named).slug === id)?.[0]
     if (!key) return []
-    const related: EntityRef<AnyKind>[] = [{ ref: kind, key }]
-    if (kind === 'scene') {
-      const scene = scenes[key]
-      // Then the characters and places the scene mentions, such as Jim when the Hand comes for him.
-      if (scene) related.push(...sceneMentions(scene))
-    }
-    const seen = new Set<string>()
-    return related.flatMap((ref) =>
-      options.filter((option) => {
-        if (option.selection.ref.ref !== ref.ref || option.selection.ref.key !== ref.key)
-          return false
-        if (seen.has(option.id)) return false
-        seen.add(option.id)
-        return true
-      }),
-    )
+    return optionsForRefs(options, kind === 'scene' ? sceneRefs(key) : [{ ref: kind, key }])
   }
   return []
+}
+
+export type PlayerScreenPageSection = { title: string; options: readonly PlayerScreenOption[] }
+
+/**
+ * The pictures the Now screen has at hand: everyone in the running fight, in turn order, then the
+ * scene's own pictures, cast and places that are not already in the fight.
+ */
+export function playerScreenOptionsForNow(
+  options: readonly PlayerScreenOption[],
+  { sceneKey, fighters }: { sceneKey: string | undefined; fighters: readonly EntityRef<AnyKind>[] },
+): PlayerScreenPageSection[] {
+  const seen = new Set<string>()
+  return [
+    { title: 'In the fight', options: optionsForRefs(options, fighters, seen) },
+    {
+      title: 'In the scene',
+      options: sceneKey ? optionsForRefs(options, sceneRefs(sceneKey), seen) : [],
+    },
+  ].filter((section) => section.options.length > 0)
 }

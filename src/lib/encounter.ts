@@ -101,6 +101,18 @@ export function isRunning(encounter: Encounter) {
   return encounter.roster.length > 0
 }
 
+/** The records in the fight, in turn order, each once: the PCs and the creatures they face. */
+export function fightRecords(encounter: Encounter): Array<EntityRef<'pc'> | CreatureRef> {
+  const seen = new Set<string>()
+  return encounter.roster.flatMap((entry) => {
+    if (entry.kind === 'placeholder') return []
+    const id = `${entry.source.ref}:${entry.source.key}`
+    if (seen.has(id)) return []
+    seen.add(id)
+    return [entry.source]
+  })
+}
+
 // --- Roster -------------------------------------------------------------------------------------
 
 function sameSource(entry: RosterEntry, source: CreatureRef) {
