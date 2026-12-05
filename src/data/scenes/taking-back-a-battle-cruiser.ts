@@ -341,6 +341,62 @@ export default createScene({
       ],
     },
     {
+      title: 'Collins in the passage',
+      lines: [
+        {
+          do: [
+            [
+              refs.npcs.sergeant_collins,
+              ' is waiting in the passage when the party comes out of the crystal room. If they rested inside, he was already on his way: to him no time has passed. If they skipped the crystal room, he meets them at the door to the Control room instead.',
+            ],
+            [
+              'He comes alone. ',
+              refs.npcs.durgan_ashfang,
+              ' stays on the bridge, so ',
+              refs.pcs.devan,
+              ' first sees him there.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.sergeant_collins,
+          say: [
+            ['Devan. I’d know that stance anywhere. I taught it to you. Coward.'],
+            [
+              'Come meet my hammer, so I may put you out of your disgraceful misery. Not here, in a hole like a rat. Come to the bridge, in front of everyone. I’ll be waiting.',
+            ],
+            [
+              'But don’t dawdle. Every minute you hide, our cannons sink another ship full of your friends. But I guess you know so well how to let friends die, don’t you?',
+            ],
+            ['So come step through the door, boy. Soldiers don’t crawl.'],
+          ],
+        },
+        {
+          do: [
+            [
+              'Then he turns his back on them and walks off to the Helm. He does not stay to talk: the talk about his memory happens on the bridge.',
+            ],
+            [
+              'If they attack him here, the Helm fight starts in this passage, and ',
+              refs.npcs.ilsa_corrow,
+              '’s group comes to him.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'This is why the party cannot surprise the bridge: ',
+              refs.npcs.sergeant_collins,
+              ' told them himself that he is waiting. It also gives ',
+              refs.pcs.devan,
+              ' his first meeting with him in a quiet room, before the noise of the fight.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
       title: 'The Helm',
       fight: {
         opponents: [
@@ -437,21 +493,64 @@ export default createScene({
             ],
           ],
         },
-        { do: [['When ', refs.pcs.devan, ' first sees them, read:']] },
+        {
+          note: [
+            ['The bridge is ready for them, and the party cannot surprise anyone on it.'],
+            [
+              'Cannon soot is spread across the floor inside the door. Anyone invisible leaves footprints in it.',
+            ],
+            [
+              refs.npcs.silas_wren,
+              ' hears them. ',
+              libraryRefs.spells.project_image,
+              ' lets him hear through the image as if he stood there, and being invisible does not make anyone silent: an invisible PC who does not take the Hide action is simply heard. One who hides has to beat his passive Perception of 17 with ',
+              refs.rules.stealth,
+              ', and the soot still gives them away. He calls out where they are, and ',
+              refs.npcs.ilsa_corrow,
+              ' aims there.',
+            ],
+            [
+              'The players already know he wears a blindfold and never misses a step: invisibility is no trick against a man who never needed to see.',
+            ],
+          ],
+        },
+        { do: [['When the party enters the Helm, read:']] },
         {
           say: [
             [
-              'Beside the wheel stands ',
+              'The door to the helm stands open. Soot from the guns covers the floor inside, a grey carpet with no marks in it. Up on the raised helm a woman in a long coat stands at the wheel, with two sailors in Tempest colours steering beside her, their eyes fixed ahead.',
+            ],
+            [
               refs.npcs.sergeant_collins,
-              ', your old commander, the one who taught you to fight. Next to him is ',
+              ' waits at the top of the stairs, his hammer on his shoulder. Beside him is ',
               refs.npcs.durgan_ashfang,
-              ', your best mate in the old squad: the smallest orc you ever knew, shorter than most humans, and the one you always looked out for. Durgan’s eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger. The sergeant’s do not. He knows you.',
+              ', your best mate in the old squad: the smallest orc you ever knew, shorter than most humans, and the one you always looked out for. His eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger.',
+            ],
+            [
+              'At the rail, facing nobody, stands the grey-cloaked man with the black cloth over his eyes.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.silas_wren,
+          say: [
+            [
+              'Starblade, and friends. Do come in. The sergeant has been pacing a groove in the deck.',
+            ],
+          ],
+        },
+        { do: [['If anyone is invisible:']] },
+        {
+          speaker: refs.npcs.silas_wren,
+          say: [
+            [
+              'And you, just inside the door, two steps left, holding your breath. Do breathe. You’re making the sergeant nervous.',
             ],
           ],
         },
         {
           speaker: refs.npcs.sergeant_collins,
-          say: [['Coward. Come meet my hammer, so I may put you out of your disgraceful misery.']],
+          say: [['You came. Good. At least you won’t die a coward.']],
         },
         {
           do: [
