@@ -557,9 +557,11 @@ export default createScene({
         'A closed room under a roof. The ship tilts whenever it is hit. The helm stands aft and raised, with stairs on both sides.',
       ],
       [
-        'The floor is covered in a thin film of blood, about a millimetre deep, and it is slippery. Whoever moves on it, friend or foe, makes a DC 10 ',
+        'The floor is covered in a thin film of blood, about a millimetre deep, and it is slippery. Moving in a straight line needs no roll. Whoever wants to change direction during their move, to go around someone or turn toward the stairs, makes a DC 10 ',
+        refs.rules.acrobatics,
+        ' or ',
         refs.rules.athletics,
-        ' check when they start moving on their turn. On a failure, they can move only in a straight line that turn.',
+        ' check, their choice. On a failure, they slide on in the direction they were going, and their move ends. This goes for friend and foe alike.',
       ],
     ],
   },
