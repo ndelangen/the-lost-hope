@@ -3,10 +3,12 @@ import type { z } from 'zod'
 import pcRecords from '#/data/pcs/_index'
 import type { Spell } from '#/definitions/library'
 import type { PC } from '#/definitions/pc'
-import type { CreatureAbility } from '#/definitions/stat-block'
+import type { CreatureAbility, PcSpell } from '#/definitions/stat-block'
 
 import { contentToText, effectsOn, pcStatLine } from './campaign'
+import type { LibraryCompanion } from './companion'
 import { spells as librarySpells } from './library-spells'
+import { playablePc, preparedLimitOf, proficiencyLines } from './pc-build'
 import type { Limited, PlayRules, PlayState, RulesSpell } from './play-prototype'
 import { freshState } from './play-prototype'
 import {
@@ -105,15 +107,16 @@ export type Sheet = PlayRules & {
   /** Walking speed in feet. */
   speed: number
   senses: { label: string; value: string }[]
-  languages: { list: readonly string[]; sample: boolean }
-  /** SAMPLE: armour, weapon and tool training. */
-  proficiencies: PlaySample['proficiencies']
+  /** Empty when the PC's data lists none. */
+  languages: readonly string[]
+  /** Armour, weapon, tool and vehicle training. */
+  proficiencies: { label: string; value: string }[]
   /** Keys of the spells and abilities that belong outside a fight. */
   outOfCombat: readonly string[]
   /** What the campaign put on the character for good. */
   lasting: readonly LastingEffect[]
-  /** The library creature the companion spell summons, and the form picked. */
-  companionSource?: Pick<NonNullable<PlaySample['companion']>, 'publication' | 'monster' | 'option'>
+  /** The library creature the companion spell summons, and the form picked, when known. */
+  companionSource?: { publication: string; monster: string; option?: string }
 }
 
 const HIGHER_LEVELS = /^Using a Higher-Level Spell Slot\.\s*/
@@ -143,7 +146,7 @@ export const freeCastKey = (spellKey: string) => `free:${spellKey}`
 function sheetSpell(
   key: string,
   entry: Spell,
-  freeCast: boolean,
+  free: PcSpell['free'],
   icon: string | undefined,
   group: ActionGroup | undefined,
 ): SheetSpell {
@@ -154,7 +157,11 @@ function sheetSpell(
     name: entry.name,
     level: entry.level,
     concentration: entry.duration.startsWith('Concentration'),
-    ...(freeCast ? { freeCast: freeCastKey(key) } : {}),
+    ...(free === 'at will'
+      ? { atWill: true as const }
+      : free
+        ? { freeCast: freeCastKey(key) }
+        : {}),
     entry,
     ...(icon ? { icon } : {}),
     time: entry.castingTime.split(',')[0]!,
@@ -188,23 +195,31 @@ export function buildSheet(input: {
     if (!entry) throw new Error(`Play prototype: the library has no spell ${spellKey}`)
     return entry
   }
-  const alwaysPrepared = Object.keys(sample.alwaysPrepared)
+  const buildSpells = stats.spells ?? []
   const sheetSpells = Object.fromEntries(
-    [...alwaysPrepared, ...sample.knownSpells].map((spellKey) => [
-      spellKey,
+    buildSpells.map(({ spell, free, ability }) => [
+      spell.key,
       sheetSpell(
-        spellKey,
-        spellOf(spellKey),
-        (sample.alwaysPrepared[spellKey]?.freeCasts ?? 0) > 0,
-        stats.abilities.find((ability) => ability.name === spellOf(spellKey).name)?.icon,
-        sample.spellGroups[spellKey],
+        spell.key,
+        spellOf(spell.key),
+        free,
+        stats.abilities.find((candidate) => candidate.key === ability)?.icon,
+        sample.spellGroups[spell.key],
       ),
     ]),
   )
+  // Cantrips and spells that are always prepared can be cast any day; the rest are prepared.
+  const isAlways = ({ spell, alwaysPrepared }: PcSpell) =>
+    alwaysPrepared === true || spellOf(spell.key).level === 0
+  const alwaysPrepared = buildSpells.filter(isAlways).map(({ spell }) => spell.key)
+  const known = buildSpells.filter((entry) => !isAlways(entry)).map(({ spell }) => spell.key)
   // A spell the stat block also writes out as an ability is shown once, as the spell.
-  const spellNames = new Set(Object.values(sheetSpells).map((spell) => spell.name))
-  const abilities = stats.abilities.filter((ability) => !spellNames.has(ability.name))
+  const writtenOut = new Set(buildSpells.flatMap(({ ability }) => (ability ? [ability] : [])))
+  const abilities = stats.abilities.filter((ability) => !writtenOut.has(ability.key))
   const limitedAbilities = abilities.filter((ability) => ability.uses)
+  const companion = pc.companions?.find(
+    (candidate): candidate is LibraryCompanion => 'spell' in candidate && !!candidate.spell,
+  )
 
   const limited: Record<string, Limited> = Object.fromEntries([
     ...limitedAbilities.map((ability) => [
@@ -216,12 +231,12 @@ export function buildSheet(input: {
         shortRest: shortRestOf(ability.recharge),
       },
     ]),
-    ...alwaysPrepared.flatMap((spellKey) => {
-      const max = sample.alwaysPrepared[spellKey]!.freeCasts
-      const name = `Free ${sheetSpells[spellKey]!.name}`
-      return max > 0
-        ? [[freeCastKey(spellKey), { key: freeCastKey(spellKey), name, max, shortRest: 'none' }]]
-        : []
+    ...buildSpells.flatMap(({ spell, free }) => {
+      if (!free || free === 'at will') return []
+      const key = freeCastKey(spell.key)
+      const name = `Free ${sheetSpells[spell.key]!.name}`
+      const shortRest = free.recharge === 'Short rest' ? 'all' : 'none'
+      return [[key, { key, name, max: free.uses, shortRest }]]
     }),
   ])
   const pools = abilities.filter((ability) => ability.pool)
@@ -255,13 +270,17 @@ export function buildSheet(input: {
       return { count: count!, die: die! }
     }),
     conModifier: block.modifier.con,
-    ...(sample.companion
+    ...(companion?.spell
       ? {
-          companion: { spell: sample.companion.spell, name: sample.companion.name },
-          companionSource: sample.companion,
+          companion: { spell: companion.spell.key, name: companion.name ?? 'Your companion' },
+          companionSource: {
+            publication: companion.publication.key,
+            monster: companion.creature.key,
+            ...(companion.options?.[0] ? { option: companion.options[0] } : {}),
+          },
         }
       : {}),
-    preparedLimit: sample.preparedLimit,
+    preparedLimit: preparedLimitOf(pc) ?? 0,
     spells: sheetSpells,
     sheetSpells,
     usable: limitedAbilities
@@ -290,7 +309,7 @@ export function buildSheet(input: {
         }
       }),
     alwaysPrepared,
-    known: [...sample.knownSpells],
+    known,
     ...(casting
       ? {
           spellSaveDc: block.saveDc[casting],
@@ -315,17 +334,15 @@ export function buildSheet(input: {
       label: rules[sense].name,
       value: `${feet} ft.`,
     })),
-    languages: pc.languages?.length
-      ? { list: pc.languages, sample: false }
-      : { list: sample.languages, sample: true },
-    proficiencies: sample.proficiencies,
+    languages: pc.languages ?? [],
+    proficiencies: proficiencyLines(stats.proficiencies),
     outOfCombat: sample.outOfCombat,
     lasting: input.lasting ?? [],
   }
 }
 
 /** The lasting effects the campaign has on a PC that are still in force. */
-function lastingEffects(slug: string): LastingEffect[] {
+export function lastingEffects(slug: string): LastingEffect[] {
   return effectsOn('pc', slug)
     .filter((entry) => entry.status === 'active')
     .map((entry) => ({
@@ -348,11 +365,11 @@ export function pickablePcs(all: Readonly<Record<string, PC>>) {
     .toSorted((left, right) => left.name.localeCompare(right.name))
 }
 
-/** The PCs the prototype can play: those with a stat block and a sample entry. */
+/** The PCs the prototype can play: those with a playable build and a sample entry. */
 export function playableKeys(): string[] {
   return Object.keys(PLAY_SAMPLES).filter((key) => {
     const pc = (pcRecords as Readonly<Record<string, PC>>)[key]
-    return Boolean(pc?.stats && pc.level)
+    return Boolean(pc && playablePc(pc))
   })
 }
 
@@ -360,25 +377,28 @@ export function playableKeys(): string[] {
 export function sheetFor(key: string): Sheet | undefined {
   const pc = (pcRecords as Readonly<Record<string, PC>>)[key]
   const sample = PLAY_SAMPLES[key]
-  if (!pc?.stats || !pc.level || !sample) return undefined
+  const stats = pc && playablePc(pc)
+  if (!pc || !stats || !sample) return undefined
   return buildSheet({
     key,
     pc,
-    stats: { ...pc.stats, level: pc.level },
+    stats,
     sample,
     spells: librarySpells,
     lasting: lastingEffects(pc.slug),
   })
 }
 
-/** What the sheet starts from, and what "Reset prototype" returns to: rested, with the samples. */
+/**
+ * What the sheet starts from, and what "Reset prototype" returns to: rested, nothing prepared yet,
+ * with the samples.
+ */
 export function startingState(sheet: Sheet): PlayState {
   const sample = PLAY_SAMPLES[sheet.key]
   const fresh = freshState(sheet)
   if (!sample) return fresh
   return {
     ...fresh,
-    prepared: [...sample.preparedSpells],
     bag: sample.bag.map((entry) => ({ ...entry })),
     coins: { ...sample.coins },
     effects: sample.effects.map((effect, index) => ({ ...effect, id: index + 1 })),

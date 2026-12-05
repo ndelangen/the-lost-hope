@@ -14,7 +14,8 @@ describe('Devan’s steed', () => {
       { ref: 'publication', key: source.publication },
     ))!
     const owned = ownedCreatureOf(printing.owned!.publication, printing.owned!.monster)!
-    const steed = companionBlock(printing.printing.stats, owned, sheet, 2, source.option)
+    // Devan's data doesn't say which form his steed takes; the test picks the celestial one.
+    const steed = companionBlock(printing.printing.stats, owned, sheet, 2, 'celestial')
     expect(steed).toMatchObject({ ac: 12, maxHp: 25, speed: '60 ft.' })
     const slam = steed.abilities.find((ability) => ability.key === 'otherworldly-slam')!
     expect(slam).toMatchObject({ group: 'damage', when: 'Action' })
@@ -23,6 +24,6 @@ describe('Devan’s steed', () => {
       group: 'healing',
       uses: 1,
     })
-    expect(companionBlock(printing.printing.stats, owned, sheet, 3, source.option).maxHp).toBe(35)
+    expect(companionBlock(printing.printing.stats, owned, sheet, 3, undefined).maxHp).toBe(35)
   })
 })

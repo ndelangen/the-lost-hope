@@ -6,6 +6,7 @@ import { refs } from '#/data/generated/refs'
 import type { EntityRef } from '#/definitions/kind'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { resolveStatBlock } from '#/lib/dm-campaign'
+import { playablePc } from '#/lib/pc-build'
 import {
   type AnyStatBlock,
   abilitySummary,
@@ -40,7 +41,8 @@ function recordOf(ref: EntityRef<'npc'> | EntityRef<'pc'>): { name: string; stat
     if (npc && stats) return { name: npc.name, stats }
   } else {
     const pc = SOURCE_REGISTRIES.pc[ref.key as keyof typeof SOURCE_REGISTRIES.pc]
-    if (pc?.stats && pc.level) return { name: pc.name, stats: { ...pc.stats, level: pc.level } }
+    const stats = pc && playablePc(pc)
+    if (pc && stats) return { name: pc.name, stats }
   }
   throw new Error(`No stat block for ${ref.ref}:${ref.key}`)
 }

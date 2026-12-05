@@ -9,6 +9,7 @@ import {
   SKILL_KEYS,
 } from '#/lib/rules'
 
+import { ARMOR_KINDS, ClassKey, WEAPON_KINDS } from './character-class'
 import { entityRefOf } from './kind'
 import { EffectKey, stagedEffectProblems, statusEffectSchemas } from './status-effect'
 
@@ -725,33 +726,80 @@ export type PrintedStatBlock = z.infer<typeof PrintedStatBlock>
 /** How a PC's limited abilities say which rest refills them. */
 export const REST_RECHARGE = /^(Short rest|Long rest(; one comes back on a short rest)?)$/
 
+/** Casting a spell without a slot: whenever you like, or a number of times between rests. */
+const FreeCasts = z.union([
+  z.literal('at will').describe('Without a slot whenever you like, e.g. Armor of Shadows'),
+  z.strictObject({
+    uses: z.number().int().positive(),
+    recharge: z.enum(['Short rest', 'Long rest']).describe('The rest that brings the uses back'),
+  }),
+])
+
+/**
+ * A spell on a PC's build: the library spell, and only the PC's own facts about it. Level,
+ * school, ritual, concentration and text are the library's.
+ */
+export const PcSpell = z.strictObject({
+  spell: entityRefOf('spell').describe('The library spell, e.g. `libraryRefs.spells.hex`'),
+  class: ClassKey.describe(
+    'The class that casts it: its spellcasting ability, and whose slots and prepared list it uses',
+  ),
+  alwaysPrepared: z
+    .literal(true)
+    .optional()
+    .describe(
+      'Prepared without counting against the limit: oath or patron spells, a Book of Shadows',
+    ),
+  free: FreeCasts.optional().describe(
+    'Casts without a spell slot, e.g. Paladin’s Smite: one free Divine Smite per long rest',
+  ),
+  ability: z
+    .string()
+    .optional()
+    .describe('Key of the ability in this block that writes the spell out for the encounter'),
+})
+
+export type PcSpell = z.infer<typeof PcSpell>
+
+/** Armour, weapon, tool and vehicle training. */
+const Proficiencies = z.strictObject({
+  armor: z.array(z.enum(ARMOR_KINDS)).min(1).optional().describe('Armour kinds, shields included'),
+  weapons: z
+    .array(z.union([z.enum(WEAPON_KINDS), entityRefOf('equipment')]))
+    .min(1)
+    .optional()
+    .describe(
+      'Every simple or martial weapon, or single weapons, e.g. `libraryRefs.equipment.rapier`',
+    ),
+  tools: z
+    .array(entityRefOf('equipment'))
+    .min(1)
+    .optional()
+    .describe('Tools from the library, e.g. `libraryRefs.equipment.thieves_tools`'),
+  vehicles: z
+    .array(z.enum(['land', 'water']))
+    .min(1)
+    .optional(),
+})
+
+export type Proficiencies = z.infer<typeof Proficiencies>
+
 /**
  * DM-only statistics for a PC, copied from the player's character sheet: every attack, spell,
- * feature and trait written out as an ability, so the encounter runs a PC like any creature. The
- * PC's level sets the proficiency bonus; bonuses, DCs and passive Perception are derived.
+ * feature and trait written out as an ability, so the encounter runs a PC like any creature, plus
+ * the spells the PC knows and their training. The PC's class levels set the proficiency bonus,
+ * Hit Point Dice and spell slots; bonuses, DCs and passive Perception are derived.
  */
 export const PcStatBlock = z
   .strictObject({
     ...statCore,
     maxHp: z.number().int().positive().describe('Hit point maximum from the character sheet'),
-    hitDice: z
-      .array(z.string().regex(/^\d+d(6|8|10|12)$/, 'Use hit dice like `5d10`'))
+    spells: z
+      .array(PcSpell)
       .min(1)
       .optional()
-      .describe("Hit Point Dice, one entry per die size: `['3d8', '2d6']` for a multiclass"),
-    spellSlots: z
-      .array(z.number().int().nonnegative())
-      .min(1)
-      .max(9)
-      .optional()
-      .describe('Spell slots by level, 1st first: `[4, 2]` is four 1st-level and two 2nd-level'),
-    pactSlots: z
-      .strictObject({
-        level: z.number().int().min(1).max(5),
-        count: z.number().int().positive(),
-      })
-      .optional()
-      .describe('Pact Magic slots, all of one level, back on a short rest'),
+      .describe('The spells the PC knows, or has in a spellbook, cantrips included'),
+    proficiencies: Proficiencies.optional(),
   })
   .superRefine(checkAbilities)
   .superRefine((block, context) => {
@@ -761,6 +809,19 @@ export const PcStatBlock = z
         context.addIssue({
           code: 'custom',
           message: `${ability.name}: a PC's limited ability recharges on \`Short rest\`, \`Long rest\`, or \`Long rest; one comes back on a short rest\``,
+        })
+    }
+    const abilityKeys = new Set(block.abilities.map(({ key }) => key))
+    const spells = new Set<string>()
+    for (const entry of block.spells ?? []) {
+      const id = `${entry.spell.key}:${entry.class}`
+      if (spells.has(id))
+        context.addIssue({ code: 'custom', message: `Duplicate spell: ${entry.spell.key}` })
+      spells.add(id)
+      if (entry.ability && !abilityKeys.has(entry.ability))
+        context.addIssue({
+          code: 'custom',
+          message: `${entry.spell.key} is written out by a missing ability: ${entry.ability}`,
         })
     }
   })

@@ -7,7 +7,6 @@ export default createPC({
   avatar: '/assets/pcs/mr-peace-portrait.webp',
   status: 'occasional',
   species: 'Celestial (exact species unknown)',
-  class: 'unknown',
   notes: [
     ['A guest ally who cannot cause any harm and can conjure flowers by magic.'],
     ['He carried a staff.'],

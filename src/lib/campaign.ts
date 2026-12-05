@@ -39,6 +39,7 @@ import {
 import type { LiveEffect } from './effect-reminders'
 import { effectExpiryDay, effectStatus, type EffectStatus } from './effects'
 import { eventProse, type ForetoldSource } from './foretold'
+import { classLine, subclassesOf } from './pc-build'
 import { isRuleRef, ruleOf, termLabel } from './rules'
 
 export type { EntityKind }
@@ -257,9 +258,8 @@ export function membershipOrg(membership: Membership): Organization | undefined 
  * species/class/level/subclass — data files must never restate these in prose.
  */
 export function pcStatLine(pc: PC): string {
-  const build = [pc.species, pc.class].filter(Boolean).join(' ')
-  const withLevel = pc.level ? `${build} ${pc.level}`.trim() : build
-  return [withLevel, pc.subclass].filter(Boolean).join(' · ')
+  const build = [pc.species, classLine(pc)].filter(Boolean).join(' ')
+  return [build, ...subclassesOf(pc)].filter(Boolean).join(' · ')
 }
 
 const PC_STATUS_LABELS: Record<PC['status'], string> = {

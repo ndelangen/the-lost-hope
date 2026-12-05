@@ -110187,7 +110187,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/skoll/cement-shoes.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/arcs/borris-s-rustmoor-crew.ts",
+        "src/lib/arc-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiCentaur",
@@ -193923,7 +193926,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/skoll/pentacle.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/pcs/cassian-veyl.ts",
+        "src/lib/ability-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiPentagramRose",
@@ -198811,7 +198817,6 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/poker-hand.html",
       "usedIn": [
         "src/data/locations/gambling-deck.ts",
-        "src/data/locations/the-turret.ts",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -245300,7 +245305,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/sbed/turret.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-turret.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiTurtle",

@@ -11,6 +11,7 @@ import {
   setExhaustion,
   setTemp,
 } from './encounter'
+import { playablePc } from './pc-build'
 import {
   heal,
   longRest,
@@ -28,10 +29,7 @@ import type { PlayablePcStats } from './stat-block'
 const id = 'pc:devan'
 const start = { maxHp: 60, ac: 21 }
 const fresh = () => addPc(emptyEncounter(), { ref: 'pc', key: 'devan' })
-const statsOf = (key: keyof typeof pcs): PlayablePcStats => ({
-  ...pcs[key].stats!,
-  level: pcs[key].level!,
-})
+const statsOf = (key: keyof typeof pcs): PlayablePcStats => playablePc(pcs[key])!
 const devan = playTracks(statsOf('devan'))
 const track = (name: string) => devan.find((candidate) => candidate.name === name)!
 
@@ -43,6 +41,8 @@ describe('play sheet tracks', () => {
       'features: Relentless Endurance ×1',
       'features: Lay on Hands ×25',
       'features: Channel Divinity: Divine Sense ×2',
+      'features: Free Divine Smite ×1',
+      'features: Free Find Steed ×1',
       'hit-dice: d10 ×5',
     ])
     expect(track('Lay on Hands').pool).toBe(true)
@@ -53,6 +53,12 @@ describe('play sheet tracks', () => {
       (candidate) => candidate.group === 'slots',
     )
     expect(pact).toMatchObject({ name: 'Pact Magic, level 3', max: 2, shortRest: 'all' })
+  })
+
+  it('gives no track to a spell cast at will', () => {
+    const names = playTracks(statsOf('cassian_veyl')).map((candidate) => candidate.name)
+    expect(names).toContain('Magical Cunning')
+    expect(names.some((name) => name.includes('Mage Armor'))).toBe(false)
   })
 
   it('spends and returns within what a track holds', () => {
@@ -133,7 +139,7 @@ describe('play sheet rests', () => {
   it('returns only what a short rest brings back', () => {
     const rested = shortRest(spentAll(), id, devan)
     expect(devan.map((each) => trackCount(each, rested.values[id]).uses)).toEqual([
-      0, 0, 0, 0, 1, 0,
+      0, 0, 0, 0, 1, 0, 0, 0,
     ])
   })
 

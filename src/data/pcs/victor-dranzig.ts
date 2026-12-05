@@ -8,8 +8,7 @@ export default createPC({
   url: 'https://www.dndbeyond.com/characters/162336996',
   status: 'retired',
   species: 'Human',
-  class: 'Barbarian',
-  level: 4,
+  classes: [{ class: 'barbarian', level: 4 }],
   memberships: [
     {
       organization: refs.organizations.adventurers_guild,

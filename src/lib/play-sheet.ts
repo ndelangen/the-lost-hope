@@ -1,3 +1,4 @@
+import { spellNames } from '#/data/generated/spell-names'
 import { REST_RECHARGE } from '#/definitions/stat-block'
 
 import {
@@ -91,6 +92,21 @@ export function playTracks(stats: PlayablePcStats): Track[] {
         ]
       : []
   })
+  // A spell cast for free a few times between rests, such as Paladin's Smite.
+  const freeCasts = (stats.spells ?? []).flatMap(({ spell, free }): Track[] =>
+    free && free !== 'at will'
+      ? [
+          {
+            key: `free:${spell.key}`,
+            name: `Free ${spellNames[spell.key] ?? spell.key}`,
+            max: free.uses,
+            group: 'features',
+            shortRest: free.recharge === 'Short rest' ? 'all' : 'none',
+            pool: false,
+          },
+        ]
+      : [],
+  )
   const hitDice = (stats.hitDice ?? []).map((notation): Track => {
     const [count, die] = notation.split('d').map(Number)
     return {
@@ -103,7 +119,7 @@ export function playTracks(stats: PlayablePcStats): Track[] {
       die,
     }
   })
-  return [...slots, ...pact, ...features, ...hitDice]
+  return [...slots, ...pact, ...features, ...freeCasts, ...hitDice]
 }
 
 export function trackCount(track: Track, values: CombatantValues | undefined): UseCount {

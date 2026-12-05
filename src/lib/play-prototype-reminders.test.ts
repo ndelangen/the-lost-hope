@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import { addEffect, cast, type PlayEffect, type PlayState } from './play-prototype'
 import { remindersFor, standingLines } from './play-prototype-reminders'
-import { sheetFor, startingState } from './play-prototype-sheet'
+import { testPaladinSheet, testPaladinStart } from './play-prototype-test-sheet'
 
-const sheet = sheetFor('devan')!
-const start = (): PlayState => ({ ...startingState(sheet), effects: [] })
+const sheet = testPaladinSheet()
+const start = (): PlayState => ({ ...testPaladinStart(sheet), effects: [] })
 const laughter: Omit<PlayEffect, 'id'> = {
   name: 'Hideous Laughter',
   duration: '1 minute, concentration of the caster',
@@ -60,7 +60,7 @@ describe('reminders at the moments the sheet knows', () => {
   it('reminds of the steed’s Life Bond when a healing spell is cast beside it', () => {
     const summoned = cast(start(), sheet, 'find_steed', 'free', 2).state
     expect(from(remindersFor('cast', sheet, summoned, { spell: 'cure_wounds' }))).toEqual([
-      'Your steed: Life Bond',
+      'Your companion: Life Bond',
     ])
     expect(remindersFor('cast', sheet, summoned, { spell: 'bless' })).toEqual([])
     expect(remindersFor('cast', sheet, start(), { spell: 'cure_wounds' })).toEqual([])

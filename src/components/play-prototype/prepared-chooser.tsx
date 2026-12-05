@@ -130,9 +130,11 @@ export function PreparedChooser({
           </PlayButton>
         </>
       )}
-      <Hint>
-        Prototype note: this spell list is a sample. Your real list comes from your build.
-      </Hint>
+      {known.length ? null : (
+        <Hint>
+          Your build lists no spells to prepare yet. The D&amp;D Beyond import fills them.
+        </Hint>
+      )}
     </SheetSection>
   )
 }

@@ -22,6 +22,7 @@ import {
   type EventMarkVisual,
   type IndexedKind,
 } from '#/lib/campaign'
+import { classNames } from '#/lib/pc-build'
 
 export const SOCIAL_PREVIEW_VERSION = 'world-window-v2'
 
@@ -271,7 +272,9 @@ function entityDescription(entity: Entity): string {
 function entityContext(entity: Entity): string {
   switch (entity.kind) {
     case 'pc':
-      return [entity.data.species, entity.data.class].filter(Boolean).join(' · ') || KIND_LABELS.pc
+      return (
+        [entity.data.species, classNames(entity.data)].filter(Boolean).join(' · ') || KIND_LABELS.pc
+      )
     case 'event':
       return `Campaign day ${entity.data.day}`
     case 'session':

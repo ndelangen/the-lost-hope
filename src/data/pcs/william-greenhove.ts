@@ -8,9 +8,7 @@ export default createPC({
   avatar: '/assets/pcs/william.jpg',
   status: 'retired',
   species: 'Minotaur',
-  class: 'Warlock',
-  subclass: 'The Great Old One',
-  level: 3,
+  classes: [{ class: 'warlock', subclass: 'The Great Old One', level: 3 }],
   languages: ['Common', 'Minotaur', 'Sylvan'],
   notes: [
     [
