@@ -352,7 +352,7 @@ export default createScene({
         [
           refs.npcs.hex,
           ' is busy with the final organization and has no time for them tonight. He tells them the guildhall will open here tomorrow or the day after, and suggests they book a room at a tavern for the night. ',
-          refs.scenes.hex_loses_patience,
+          refs.scenes.hex_is_waiting,
           ' is for tomorrow.',
         ],
       ],

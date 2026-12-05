@@ -87,7 +87,7 @@ export default createArc({
           ' cannot watch the party go on simple adventures any longer. Do they hear the question inside the taunt?',
         ],
       ],
-      scene: refs.scenes.hex_loses_patience,
+      scene: refs.scenes.hex_is_waiting,
     },
     {
       name: 'Light’s test',
