@@ -19,7 +19,9 @@ export default createNPC({
   ],
   background: [
     [
-      'An orc paladin from the old squad of ',
+      'An orc paladin of the ',
+      refs.organizations.church_of_gruumsh,
+      ' from the old squad of ',
       refs.pcs.devan,
       ', under the command of ',
       refs.npcs.sergeant_collins,
