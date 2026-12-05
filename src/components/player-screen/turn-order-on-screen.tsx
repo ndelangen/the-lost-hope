@@ -2,6 +2,7 @@ import { Skull, UserRound } from 'lucide-react'
 import { useMemo } from 'react'
 
 import { useEncounter } from '#/components/dm/encounter/use-encounter-store'
+import { useTurnTracking } from '#/components/dm/encounter/use-turn-tracking'
 import { Avatar } from '#/components/ui/avatar'
 import { resolveScene } from '#/lib/dm-campaign'
 import { sceneAllies, turnOrderInputs } from '#/lib/dm-encounter'
@@ -11,18 +12,19 @@ import { cn } from '#/lib/utils'
 
 /**
  * The running fight's turn order along the side of the player screen, readable from across the
- * table: the round, whose turn it is, and who comes next.
+ * table: the round, whose turn it is, and who comes next. With turn tracking off, only the order.
  */
 export function TurnOrderOnScreen() {
   const [encounter] = useEncounter()
+  const [tracking] = useTurnTracking()
   const rows = useMemo(() => {
     if (!encounter || !isRunning(encounter)) return []
     const scene = encounter.scene ? resolveScene(encounter.scene) : undefined
     return playerTurnOrder(
       turnOrderInputs(encounter, scene ? sceneAllies(scene) : undefined),
-      encounter.active,
+      tracking ? encounter.active : undefined,
     )
-  }, [encounter])
+  }, [encounter, tracking])
   if (!encounter || rows.length === 0) return null
 
   return (
@@ -31,7 +33,7 @@ export function TurnOrderOnScreen() {
       className="animate-in fade-in slide-in-from-right-8 absolute inset-y-0 right-0 flex w-[min(32rem,34vw)] flex-col gap-[1vh] bg-gradient-to-l from-black/85 via-black/70 to-transparent py-[3vh] pr-[2vw] pl-[3vw] duration-500"
     >
       <p className="text-[clamp(1rem,2.2vh,1.75rem)] font-semibold tracking-wide text-white/70 uppercase">
-        Round {encounter.round}
+        {tracking ? `Round ${encounter.round}` : 'Turn order'}
       </p>
       <ol className="flex min-h-0 flex-col gap-[0.8vh]">
         {rows.map((row) => (

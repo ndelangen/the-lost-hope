@@ -81,6 +81,7 @@ import { LegendaryRow, type LegendaryGroup } from './legendary-row'
 import { PresetPicker } from './preset-picker'
 import { ConcentrationPrompt, DamagePrompt, TurnCard } from './turn-card'
 import { newConditionId, useEncounter } from './use-encounter-store'
+import { useTurnTracking } from './use-turn-tracking'
 
 /**
  * The one running fight: the turn order, the current turn and the combatant in focus, with the
@@ -94,6 +95,7 @@ export function LiveFight({
   beats?: { shown: boolean; onToggle: () => void }
 }) {
   const [encounter, update] = useEncounter()
+  const [tracking, setTracking] = useTurnTracking()
   const [selected, setSelected] = useState<string>()
   const [openAbility, setOpenAbility] = useState<string>()
   const [openLegendary, setOpenLegendary] = useState<{ id: string; name: string }>()
@@ -132,6 +134,8 @@ export function LiveFight({
   }
 
   const { values } = encounter
+  // With turn tracking off nobody has the turn: the order is only an order.
+  const active = tracking ? encounter.active : undefined
   const updateEncounter = (change: (current: Encounter) => Encounter) => update(change)
   const running = isRunning(encounter)
   const scene = encounter.scene ? resolveScene(encounter.scene) : undefined
@@ -180,7 +184,7 @@ export function LiveFight({
       isPc: kind === 'PC' || kind === 'Player',
       ...(avatar ? { avatar } : {}),
     })),
-    activeId: encounter.active,
+    activeId: active,
     holding: (rowId) => {
       const held = values[rowId]?.concentration
       if (!held) return undefined
@@ -226,7 +230,7 @@ export function LiveFight({
       candidates={enemyCandidates}
       budget={difficulty.budget}
       standingXp={difficulty.standingXp}
-      activeName={rows.find((row) => row.id === encounter.active)?.name}
+      activeName={rows.find((row) => row.id === active)?.name}
       party={party.filter(
         (member) => !encounter.roster.some((entry) => entry.id === `pc:${member.source.key}`),
       )}
@@ -256,7 +260,7 @@ export function LiveFight({
     />
   )
   const focusId =
-    selected && combatants.some(({ id }) => id === selected) ? selected : encounter.active
+    selected && combatants.some(({ id }) => id === selected) ? selected : (active ?? rows[0]?.id)
   const focus = rows.find(({ id }) => id === focusId)
 
   const usesFor = (combatant: string): UseActions => ({
@@ -408,7 +412,7 @@ export function LiveFight({
     return (
       <CombatantPanel
         combatant={row}
-        isActive={row.id === encounter.active}
+        isActive={row.id === active}
         live={row.live}
         counts={counts}
         openAbility={openAbility}
@@ -429,7 +433,7 @@ export function LiveFight({
     )
   }
 
-  const activeRow = rows.find(({ id: rowId }) => rowId === encounter.active)
+  const activeRow = rows.find(({ id: rowId }) => rowId === active)
   const turnCard = activeRow ? (
     <TurnCard
       name={activeRow.name}
@@ -556,6 +560,7 @@ export function LiveFight({
           running={running}
           canStepBack={canStepBack(encounter)}
           onStep={step}
+          tracking={{ on: tracking, set: setTracking }}
           onAdd={() => setDrawer('add')}
           notesOpen={hasNotes ? drawer === 'notes' : undefined}
           onToggleNotes={() => setDrawer(drawer === 'notes' ? undefined : 'notes')}
@@ -593,7 +598,7 @@ export function LiveFight({
             {/* Stacked, the turn order stays on top; side by side, it sits right of the fight. */}
             <InitiativeRail
               rows={rows}
-              active={encounter.active}
+              active={active}
               selected={focusId}
               onInspect={inspect}
               onMove={(id, toIndex) =>
