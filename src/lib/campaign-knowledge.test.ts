@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { refs } from '#/data/generated/refs'
 
 import {
+  arc,
   checkIdea,
   getRecord,
+  links,
   linksOf,
   list,
   mentionsIn,
@@ -60,6 +62,24 @@ describe('campaign knowledge', () => {
   it('labels DM-only fields and can leave them out', () => {
     expect(getRecord('refs.pcs.jim')).toContain('background [DM-only]')
     expect(getRecord('refs.pcs.jim', false)).not.toContain('[DM-only]:')
+  })
+
+  it('shows the bridge clue to players and its interpretation to the DM', () => {
+    const event = 'refs.events.n2_e223'
+    const playerRecord = getRecord(event, false)
+    const dmTimeline = timeline({ session: 19, detail: true })
+    const cruiserPlot = arc('refs.arcs.the_tempest_family')
+      .split('\n## Plot: ')
+      .find((plot) => plot.startsWith('A fleet at war with itself'))
+
+    expect(playerRecord).toContain('two or three enemies on the bridge')
+    expect(playerRecord).not.toMatch(/Silas Wren|Durgan Ashfang/)
+    expect(dmTimeline).toMatch(/\[DM-only background\].*Silas Wren.*Durgan Ashfang/)
+    expect(links(event, 'outgoing')).toContain(
+      'Durgan Ashfang (refs.npcs.durgan_ashfang) via background [DM-only]',
+    )
+    expect(cruiserPlot).toContain('Resume at the unopened bridge')
+    expect(cruiserPlot).toContain('S19, day 24: Hand Breakers meet the party')
   })
 
   it('lists played events in play order, filtered by who was involved', () => {
