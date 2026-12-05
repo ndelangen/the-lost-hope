@@ -1,4 +1,5 @@
 import type { Change, PlayState } from '#/lib/play-prototype'
+import type { PlayTrigger, TriggerContext } from '#/lib/play-prototype-reminders'
 import type { Sheet } from '#/lib/play-prototype-sheet'
 
 /** What every tab of the sheet works with: the character, their state, and how to change it. */
@@ -9,11 +10,22 @@ export type TabProps = {
   open: string | undefined
   /** Open a panel, or close it when it is the open one. */
   onOpen: (id: string) => void
-  /** A change worth saying out loud, with an undo. It closes the open panel unless told to keep it. */
-  act: (change: (state: PlayState) => Change, options?: { keepOpen?: boolean }) => void
+  /**
+   * A change worth saying out loud, with an undo. It closes the open panel unless told to keep
+   * it, and can name the moment it is, so whatever wants reminding of that moment speaks up.
+   */
+  act: (
+    change: (state: PlayState) => Change,
+    options?: { keepOpen?: boolean; fires?: PlayTrigger; context?: TriggerContext },
+  ) => void
   /** A change too small to announce, such as fixing a count. */
   quiet: (change: (state: PlayState) => PlayState) => void
 }
 
 /** One column of a tab. Columns stack on a phone and sit side by side from tablet width. */
 export const COLUMN = 'contents md:grid md:min-w-0 md:content-start md:gap-[18px]'
+
+/** Bring the concentration section into view, from wherever something points at it. */
+export const CONCENTRATION_ID = 'concentration'
+export const showConcentration = () =>
+  document.getElementById(CONCENTRATION_ID)?.scrollIntoView({ block: 'center' })

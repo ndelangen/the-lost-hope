@@ -3,22 +3,35 @@ import type { ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
+import { useHelp } from './help'
+
 /** A titled part of a tab. `count` sits at the end of the title: "3 of 6". */
 export function SheetSection({
   title,
   count,
+  id,
+  className,
   children,
 }: {
   title: ReactNode
   count?: ReactNode
+  /** An anchor other parts of the sheet point at. */
+  id?: string
+  /** The colour of the heading, for a group that has one. */
+  className?: string
   children: ReactNode
 }) {
   return (
-    <section className="grid min-w-0 gap-2">
-      <h2 className="text-muted-foreground flex min-h-5 items-center gap-2 text-xs font-bold tracking-wider uppercase [&_svg]:size-4">
+    <section id={id} className="grid min-w-0 scroll-mt-40 gap-2">
+      <h2
+        className={cn(
+          'flex min-h-5 items-center gap-2 text-xs font-bold tracking-wider uppercase [&_svg]:size-4',
+          className ?? 'text-muted-foreground',
+        )}
+      >
         {title}
         {count ? (
-          <span className="text-foreground ml-auto text-[13px] tracking-normal normal-case">
+          <span className="text-muted-foreground ml-auto text-[13px] font-semibold tracking-normal normal-case">
             {count}
           </span>
         ) : null}
@@ -96,6 +109,64 @@ export function DetailRow({
   )
 }
 
+/**
+ * A one-line list row that opens what belongs to it right under it when tapped, the way the DM's
+ * encounter tool opens an ability: the line is for finding, the explanation and buttons come on
+ * demand. `below` stays visible under the line whether it is open or not.
+ */
+export function CompactRow({
+  lead,
+  name,
+  right,
+  struck,
+  open,
+  onToggle,
+  below,
+  className,
+  children,
+}: {
+  /** The icon at the start of the line. */
+  lead?: ReactNode
+  name: ReactNode
+  /** What sits at the end of the line: a number, a count, a badge. */
+  right?: ReactNode
+  /** The name is crossed out: it can't be done right now. */
+  struck?: boolean
+  open: boolean
+  onToggle: () => void
+  /** A standing line that shows without opening the row. */
+  below?: ReactNode
+  className?: string
+  children?: ReactNode
+}) {
+  return (
+    <li className={className}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className={cn(
+          'flex min-h-11 w-full cursor-pointer items-center gap-2 px-2 py-1 text-left',
+          open && 'bg-muted/60',
+        )}
+      >
+        {lead}
+        <b
+          className={cn(
+            'min-w-0 flex-1 truncate text-[15px] leading-tight',
+            struck && 'text-muted-foreground line-through decoration-1',
+          )}
+        >
+          {name}
+        </b>
+        {right}
+      </button>
+      {below}
+      {open ? children : null}
+    </li>
+  )
+}
+
 /** What opens under a row or button: details, a picker, a small form. */
 export function Inline({
   children,
@@ -120,7 +191,8 @@ export function Inline({
   )
 }
 
-/** A quiet line of help under a control. */
+/** A quiet line of help under a control. It goes away when the player turns help off. */
 export function Hint({ children, className }: { children: ReactNode; className?: string }) {
+  if (!useHelp()) return null
   return <p className={cn('text-muted-foreground text-[13px]', className)}>{children}</p>
 }

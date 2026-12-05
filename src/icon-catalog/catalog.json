@@ -262238,6 +262238,7 @@
       "sourceUrl": "https://lucide.dev/icons/ban",
       "usedIn": [
         "src/components/dm/fight-sim-replay.tsx",
+        "src/components/play-prototype/combat-tab.tsx",
         "src/lib/condition-icons.tsx"
       ]
     },
@@ -263412,7 +263413,9 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/bell-ring",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/reminders-card.tsx"
+      ]
     },
     {
       "id": "lucide/BetweenHorizontalEnd",
@@ -270264,7 +270267,7 @@
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/library/creature-option-toggles.tsx",
         "src/components/play-prototype/design-options.tsx",
-        "src/components/play-prototype/spells-tab.tsx",
+        "src/components/play-prototype/prepared-chooser.tsx",
         "src/components/player-screen/jims-letter-words-control.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -270699,7 +270702,6 @@
       "sourceUrl": "https://lucide.dev/icons/chevron-down",
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
-        "src/components/play-prototype/checks-lookup.tsx",
         "src/components/play-prototype/layout.tsx",
         "src/components/ui/select.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
@@ -275800,6 +275802,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/cloud",
       "usedIn": [
+        "src/components/play-prototype/sheet-header.tsx",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -276372,7 +276375,10 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/cloud-off",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/rest-tab.tsx",
+        "src/components/play-prototype/sheet-header.tsx"
+      ]
     },
     {
       "id": "lucide/CloudRain",
@@ -279545,6 +279551,7 @@
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/entity-reference.tsx",
         "src/components/play-prototype/rest-tab.tsx",
+        "src/components/play-prototype/roleplay-tab.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -281216,6 +281223,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/eye",
       "usedIn": [
+        "src/components/play-prototype/roleplay-tab.tsx",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -285013,7 +285021,9 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/focus",
       "usedIn": [
-        "src/components/play-prototype/concentration-bar.tsx"
+        "src/components/play-prototype/action-list.tsx",
+        "src/components/play-prototype/cast-buttons.tsx",
+        "src/components/play-prototype/concentration-section.tsx"
       ]
     },
     {
@@ -289067,7 +289077,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hand-helping",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/groups.tsx"
+      ]
     },
     {
       "id": "lucide/HandleBottomRight",
@@ -290007,6 +290019,7 @@
       "usedIn": [
         "src/components/dm/encounter/combatant-acts.tsx",
         "src/components/dm/encounter/hp-control.tsx",
+        "src/components/play-prototype/groups.tsx",
         "src/components/play/hp-pad.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -294623,7 +294636,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/list-checks",
       "usedIn": [
-        "src/components/play-prototype/screen.tsx",
+        "src/components/play-prototype/prepared-chooser.tsx",
         "src/components/quest-catalogue.tsx"
       ]
     },
@@ -297783,7 +297796,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/message-circle",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/roleplay-tab.tsx"
+      ]
     },
     {
       "id": "lucide/MessageCircleCheck",
@@ -299410,7 +299425,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/messages-square",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/screen.tsx"
+      ]
     },
     {
       "id": "lucide/Metronome",
@@ -299832,9 +299849,10 @@
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/party-tokens.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
+        "src/components/play-prototype/action-detail.tsx",
         "src/components/play-prototype/bag-tab.tsx",
         "src/components/play-prototype/controls.tsx",
-        "src/components/play-prototype/fight-tab.tsx",
+        "src/components/play-prototype/effects-section.tsx",
         "src/components/play/condition-panel.tsx"
       ]
     },
@@ -304051,7 +304069,8 @@
       "usedIn": [
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/initiative-rail.tsx",
-        "src/components/dm/encounter/stat-block-sections.tsx"
+        "src/components/dm/encounter/stat-block-sections.tsx",
+        "src/components/play-prototype/companion-card.tsx"
       ]
     },
     {
@@ -305679,10 +305698,10 @@
         "src/components/dm/party-tokens.tsx",
         "src/components/dm/shop/add-from-library.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
+        "src/components/play-prototype/action-detail.tsx",
         "src/components/play-prototype/bag-tab.tsx",
         "src/components/play-prototype/controls.tsx",
         "src/components/play-prototype/effects-section.tsx",
-        "src/components/play-prototype/fight-tab.tsx",
         "src/components/play/condition-panel.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -309601,7 +309620,6 @@
       "usedIn": [
         "src/components/dm/location-parent-picker.tsx",
         "src/components/play-prototype/bag-tab.tsx",
-        "src/components/play-prototype/checks-lookup.tsx",
         "src/components/ui/search-input.tsx"
       ]
     },
@@ -312874,10 +312892,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sparkle",
       "usedIn": [
-        "src/components/play-prototype/screen.tsx",
-        "src/components/play-prototype/slot-strip.tsx",
-        "src/components/play-prototype/spell-row.tsx",
-        "src/components/play-prototype/spells-tab.tsx"
+        "src/components/play-prototype/combat-tab.tsx"
       ]
     },
     {
@@ -312921,7 +312936,6 @@
         "src/components/dm/shop/stock-list.tsx",
         "src/components/dm/stat-block-sheet.tsx",
         "src/components/foretold-list.tsx",
-        "src/components/play-prototype/fight-tab.tsx",
         "src/lib/condition-icons.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/lib/location-icons.tsx",
@@ -319404,6 +319418,7 @@
       "sourceUrl": "https://lucide.dev/icons/star",
       "usedIn": [
         "src/components/deck-card-face.tsx",
+        "src/components/play-prototype/numbers-strip.tsx",
         "src/lib/card-icons.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -320842,9 +320857,9 @@
         "src/components/dm/dm-quick-links.tsx",
         "src/components/dm/encounter/combatant-acts.tsx",
         "src/components/dm/encounter/hp-control.tsx",
+        "src/components/play-prototype/groups.tsx",
         "src/components/play-prototype/hp-dock.tsx",
         "src/components/play-prototype/hp-pad.tsx",
-        "src/components/play-prototype/screen.tsx",
         "src/components/play/hp-pad.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -320875,7 +320890,8 @@
         "src/components/dm/encounter/preset-buttons.tsx",
         "src/components/dm/encounter/preset-picker.tsx",
         "src/components/dm/encounter/stat-block-sections.tsx",
-        "src/components/dm/scene-script.tsx"
+        "src/components/dm/scene-script.tsx",
+        "src/components/play-prototype/screen.tsx"
       ]
     },
     {
@@ -321636,7 +321652,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/tent",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/roleplay-tab.tsx"
+      ]
     },
     {
       "id": "lucide/TentTree",
@@ -324379,6 +324397,10 @@
       "usedIn": [
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
+        "src/components/play-prototype/action-detail.tsx",
+        "src/components/play-prototype/combat-tab.tsx",
+        "src/components/play-prototype/history-sheet.tsx",
+        "src/components/play-prototype/sheet-header.tsx",
         "src/components/play-prototype/undo-toast.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -328405,6 +328427,7 @@
         "src/components/play-prototype/bag-tab.tsx",
         "src/components/play-prototype/effects-section.tsx",
         "src/components/play-prototype/hp-dock.tsx",
+        "src/components/play-prototype/reminders-card.tsx",
         "src/components/play/hp-pad.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",

@@ -1,5 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 
+import { useHelp } from './help'
+
 /**
  * Rule words explained in place: tapping a dotted word opens its explanation right under the
  * line it is in, in the player's own numbers. One explanation is open at a time.
@@ -31,10 +33,14 @@ export function TermsProvider({
   return <TermsContext value={value}>{children}</TermsContext>
 }
 
-/** A rule word. `at` names the place its explanation opens: the matching `TermNote`. */
+/**
+ * A rule word. `at` names the place its explanation opens: the matching `TermNote`. With help
+ * off it is plain text.
+ */
 export function Term({ at, term, children }: { at: string; term: string; children: ReactNode }) {
   const { open, toggle } = useContext(TermsContext)
   const id = `${at}:${term}`
+  if (!useHelp()) return <>{children}</>
   return (
     <button
       type="button"
@@ -51,6 +57,7 @@ export function Term({ at, term, children }: { at: string; term: string; childre
 /** Where the explanation of a `Term` with the same `at` shows. */
 export function TermNote({ at }: { at: string }) {
   const { open, texts } = useContext(TermsContext)
+  if (!useHelp()) return null
   if (!open?.startsWith(`${at}:`)) return null
   const text = texts[open.slice(at.length + 1)]
   if (!text) return null

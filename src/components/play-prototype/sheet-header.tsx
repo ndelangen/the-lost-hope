@@ -1,4 +1,4 @@
-import { ArrowLeftRight, Heart, ShieldPlus } from 'lucide-react'
+import { ArrowLeftRight, CircleHelp, Cloud, CloudOff, Heart, ShieldPlus, Undo2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
@@ -7,9 +7,13 @@ import { cn } from '#/lib/utils'
 
 import { TONE_TEXT } from './tones'
 
+const ICON_BUTTON =
+  'text-muted-foreground active:bg-muted grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl'
+
 /**
- * The top of the sheet, always in reach: who you are, your hit points as one big button, and your
- * AC. Whatever opens from it (the HP pad, the skill lookup, the concentration bar) shows right under.
+ * The top of the sheet, always in reach: who you are, whether your changes are saved, your undo
+ * history and help switch, your hit points as one big button, and your AC. The HP pad opens right
+ * under it.
  */
 export function SheetHeader({
   name,
@@ -22,6 +26,12 @@ export function SheetHeader({
   armor,
   padOpen,
   loose,
+  unsaved,
+  offline,
+  changes,
+  help,
+  onHistory,
+  onHelp,
   onTogglePad,
   onSwitch,
   children,
@@ -37,6 +47,14 @@ export function SheetHeader({
   padOpen: boolean
   /** Something taller than a phone is open under the header: scroll with the page, don't pin. */
   loose: boolean
+  /** Changes that have not reached the server yet. */
+  unsaved: number
+  offline: boolean
+  /** How many changes the undo history holds. */
+  changes: number
+  help: boolean
+  onHistory: () => void
+  onHelp: () => void
   /** Leave out when hit points are changed somewhere else: the box then only shows them. */
   onTogglePad?: () => void
   onSwitch: () => void
@@ -64,14 +82,50 @@ export function SheetHeader({
           />
           <div className="min-w-0 flex-1 leading-tight">
             <b className="text-[17px]">{name}</b>
-            <div className="text-muted-foreground text-[13px]">{line}</div>
+            <div className="text-muted-foreground truncate text-[13px]">{line}</div>
+            <div
+              aria-live="polite"
+              className={cn(
+                'flex items-center gap-1 text-xs font-semibold',
+                unsaved ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground',
+              )}
+            >
+              {offline ? (
+                <CloudOff aria-hidden className="size-3.5" />
+              ) : (
+                <Cloud aria-hidden className="size-3.5" />
+              )}
+              {unsaved
+                ? `${unsaved} change${unsaved === 1 ? '' : 's'} not saved yet`
+                : offline
+                  ? 'Offline'
+                  : 'Saved'}
+            </div>
           </div>
           <button
             type="button"
-            onClick={onSwitch}
-            className="text-muted-foreground active:bg-muted inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-[13px] font-semibold"
+            aria-label={`Your last changes (${changes})`}
+            onClick={onHistory}
+            className={cn(ICON_BUTTON, 'relative')}
           >
-            <ArrowLeftRight aria-hidden className="size-5" /> Switch PC
+            <Undo2 aria-hidden className="size-5" />
+            {changes ? (
+              <span className="bg-foreground text-background absolute top-0.5 right-0 grid min-w-4 place-items-center rounded-full px-1 text-[10px] leading-4 font-bold tabular-nums">
+                {changes}
+              </span>
+            ) : null}
+          </button>
+          <button
+            type="button"
+            aria-pressed={help}
+            aria-label="Help and explanations"
+            onClick={onHelp}
+            className={cn(ICON_BUTTON, help && 'text-foreground bg-muted')}
+          >
+            <CircleHelp aria-hidden className="size-5" />
+          </button>
+          <button type="button" aria-label="Switch PC" onClick={onSwitch} className={ICON_BUTTON}>
+            <ArrowLeftRight aria-hidden className="size-5" />
           </button>
         </div>
         <div className="flex items-stretch gap-2">

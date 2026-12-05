@@ -1,0 +1,275 @@
+import { castOptions, poolLeft, usesLeft, type BagEntry, type PlayState } from './play-prototype'
+import type { CatalogueEntry } from './play-prototype-catalogue'
+import { cantAct, rollNotes, type OnYou, type RollNote } from './play-prototype-rolls'
+import type { Sheet, SheetAbility, SheetAttack, SheetSpell } from './play-prototype-sheet'
+
+/**
+ * "What can I do right now?" on the player sheet prototype: everything a character can do
+ * (attacks, spells, limited uses, pools, potions) as one list, each thing in one of three groups
+ * and with what it costs on a turn, and whether it can be done at this moment.
+ */
+
+/** The three groups every action belongs to, in the order the sheet shows them. */
+export const ACTION_GROUPS = [
+  { key: 'damage', title: 'Damage', hint: 'Things that hurt.' },
+  { key: 'healing', title: 'Healing', hint: 'Hit points back, and cures.' },
+  { key: 'utility', title: 'Utility', hint: 'Help, protection, senses and movement.' },
+] as const
+
+export type ActionGroup = (typeof ACTION_GROUPS)[number]['key']
+
+/** The group the DM tool's ability colour stands for. */
+export const groupOfIntent = (intent: 'damage' | 'healing' | 'support'): ActionGroup =>
+  intent === 'support' ? 'utility' : intent
+
+/**
+ * The group of a spell, read from its text: one that gives hit points back heals, one that
+ * names damage dice hurts, and the rest is utility.
+ */
+export function spellGroup(text: string): ActionGroup {
+  if (/regains? (?:a number of )?hit points|restores? .*hit points/i.test(text)) return 'healing'
+  return /\d+d\d+ \w+ damage|extra \d+d\d+/i.test(text) ? 'damage' : 'utility'
+}
+
+export const TURN_COSTS = {
+  action: { label: 'Action', short: 'A', hint: 'One on your turn.' },
+  bonus: {
+    label: 'Bonus action',
+    short: 'BA',
+    hint: 'One on your turn, on top of your action.',
+  },
+  reaction: {
+    label: 'Reaction',
+    short: 'R',
+    hint: 'One a round, usually on someone else’s turn.',
+  },
+  longer: { label: 'Takes longer', short: '1 min+', hint: 'Not for the middle of a fight.' },
+} as const
+
+export type TurnCost = keyof typeof TURN_COSTS
+
+/** What something costs you in a round, from how its timing is written ("Bonus Action"). */
+export function turnCost(when: string): TurnCost {
+  const timing = when.trim().toLowerCase()
+  if (timing.startsWith('bonus action')) return 'bonus'
+  if (timing.startsWith('reaction')) return 'reaction'
+  return timing.startsWith('action') ? 'action' : 'longer'
+}
+
+type Base = {
+  /** Unique on the sheet: `spell:bless`, `attack:warhammer`. */
+  id: string
+  name: string
+  /** Icon-catalog id of its own picture, when it has one. */
+  icon?: string
+  group: ActionGroup
+  cost: TurnCost
+}
+
+export type SheetAction = Base &
+  (
+    | { kind: 'attack'; attack: SheetAttack }
+    | { kind: 'spell'; spell: SheetSpell }
+    /** A limited ability the player uses on purpose. */
+    | { kind: 'use'; ability: SheetAbility & { lingers?: string } }
+    | { kind: 'pool'; pool: Sheet['healingPools'][number] }
+    /** Something you can always do, such as Extra Attack. */
+    | { kind: 'feature'; ability: SheetAbility }
+    | { kind: 'item'; entry: CatalogueEntry; count: number }
+  )
+
+const byLevelThenName = (left: SheetSpell, right: SheetSpell) =>
+  left.level - right.level || left.name.localeCompare(right.name)
+
+/** The spells that can be cast today: the always-prepared ones, then today's prepared ones. */
+export function castableSpells(sheet: Sheet, state: Pick<PlayState, 'prepared'>): SheetSpell[] {
+  return [
+    ...sheet.alwaysPrepared.map((key) => sheet.sheetSpells[key]!),
+    ...sheet.known
+      .filter((key) => state.prepared.includes(key))
+      .map((key) => sheet.sheetSpells[key]!)
+      .toSorted(byLevelThenName),
+  ]
+}
+
+const ability = <Kind extends 'use' | 'feature'>(kind: Kind, entry: SheetAbility) => ({
+  kind,
+  id: `${kind}:${entry.key}`,
+  name: entry.name,
+  icon: entry.icon,
+  group: entry.group,
+  cost: entry.cost,
+  ability: entry,
+})
+
+/** The items in the bag that are used up in a fight, with how many are left. */
+export function usableItems(
+  bag: readonly BagEntry[],
+  catalogue: readonly CatalogueEntry[] | undefined,
+): SheetAction[] {
+  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  return bag.flatMap((held): SheetAction[] => {
+    const entry = byId.get(held.item)
+    if (!entry?.use) return []
+    return [
+      {
+        kind: 'item',
+        id: `item:${entry.id}`,
+        name: entry.name,
+        group: entry.use.heals ? 'healing' : 'utility',
+        // Drinking a potion is a bonus action in the 2024 rules.
+        cost: 'bonus',
+        entry,
+        count: held.count,
+      },
+    ]
+  })
+}
+
+/** Everything the character can do, in sheet order. Grouping is the caller's. */
+export function sheetActions(
+  sheet: Sheet,
+  state: Pick<PlayState, 'prepared' | 'bag'>,
+  catalogue: readonly CatalogueEntry[] | undefined,
+): SheetAction[] {
+  return [
+    ...sheet.attacks.map((attack): SheetAction => ({
+      kind: 'attack',
+      id: `attack:${attack.key}`,
+      name: attack.name,
+      icon: attack.icon,
+      group: 'damage',
+      cost: attack.cost,
+      attack,
+    })),
+    ...sheet.features.map((entry): SheetAction => ability('feature', entry)),
+    ...sheet.healingPools.map((pool): SheetAction => ({
+      kind: 'pool',
+      id: `pool:${pool.key}`,
+      name: pool.name,
+      icon: pool.icon,
+      group: pool.group,
+      cost: pool.cost,
+      pool,
+    })),
+    ...sheet.usable.map((entry): SheetAction => ability('use', entry)),
+    ...castableSpells(sheet, state).map((spell): SheetAction => ({
+      kind: 'spell',
+      id: `spell:${spell.key}`,
+      name: spell.name,
+      ...(spell.icon ? { icon: spell.icon } : {}),
+      group: spell.group,
+      cost: turnCost(spell.time),
+      spell,
+    })),
+    ...usableItems(state.bag, catalogue),
+  ]
+}
+
+/** The actions of each group, in the order the sheet shows the groups. Empty groups stay. */
+export function groupActions(actions: readonly SheetAction[]) {
+  return ACTION_GROUPS.map((group) => ({
+    ...group,
+    actions: actions.filter((action) => action.group === group.key),
+  }))
+}
+
+/** Whether something belongs outside a fight: a ritual, a slow cast, or a pick made by hand. */
+export function isOutOfCombat(action: SheetAction, sheet: Pick<Sheet, 'outOfCombat'>): boolean {
+  if (action.kind === 'spell')
+    return (
+      Boolean(action.spell.ritual) ||
+      action.cost === 'longer' ||
+      sheet.outOfCombat.includes(action.spell.key)
+    )
+  if (action.kind === 'use' || action.kind === 'feature')
+    return action.cost === 'longer' || sheet.outOfCombat.includes(action.ability.key)
+  return false
+}
+
+export type Availability =
+  /** `notes` is what the things on you do to its attack roll. */
+  | { can: true; left?: { count: number; max: number; of: string }; notes: readonly RollNote[] }
+  /** `short` fits on the row ("No slot left"); `why` is the whole sentence. */
+  | {
+      can: false
+      short: string
+      why: string
+      left?: { count: number; max: number; of: string }
+    }
+
+/**
+ * Whether one thing can be done right now, from what the sheet knows: hit points, the conditions
+ * on you, and what is left of its slots, uses or points. In a fight a ritual doesn't count as a
+ * way to cast.
+ */
+export function availability(
+  action: SheetAction,
+  sheet: Sheet,
+  state: PlayState,
+  where: 'fight' | 'roleplay' = 'fight',
+): Availability {
+  const on: OnYou = { effects: state.effects, exhaustion: state.exhaustion, hp: state.hp }
+  const blocked = state.dead ? 'You died.' : cantAct(on)
+  const left = leftOf(action, sheet, state)
+  if (blocked) return { can: false, short: 'Can’t act', why: blocked, ...(left ? { left } : {}) }
+  if (action.kind === 'spell') {
+    const options = castOptions(state, sheet, action.spell.key)
+    const usable = options.filter(
+      (option) => option.left > 0 && (where === 'roleplay' || option.kind !== 'ritual'),
+    )
+    if (!usable.length) {
+      const free = options.find((option) => option.kind === 'free')
+      return {
+        can: false,
+        short: 'No slot left',
+        why: `${free ? 'Free cast used and no' : 'No'} slot left${
+          action.spell.ritual ? ' (ritual only, 10 minutes)' : ''
+        }: back after a long rest.`,
+        ...(left ? { left } : {}),
+      }
+    }
+  }
+  if (left && left.count <= 0 && action.kind !== 'spell')
+    return {
+      can: false,
+      short: action.kind === 'pool' ? 'Empty' : 'Used up',
+      why:
+        action.kind === 'pool'
+          ? 'The pool is empty: it refills after a long rest.'
+          : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.key]?.shortRest : 'none')}`,
+      left,
+    }
+  const attacks = action.kind === 'attack'
+  return {
+    can: true,
+    ...(left ? { left } : {}),
+    notes: attacks ? rollNotes(on, { kind: 'attack' }) : [],
+  }
+}
+
+function leftOf(action: SheetAction, sheet: Sheet, state: PlayState) {
+  if (action.kind === 'use') {
+    const max = sheet.limited[action.ability.key]?.max ?? 0
+    return {
+      count: usesLeft(state, sheet, action.ability.key),
+      max,
+      of: max === 1 ? 'use' : 'uses',
+    }
+  }
+  if (action.kind === 'pool')
+    return { count: poolLeft(state, sheet, action.pool.key), max: action.pool.max, of: 'points' }
+  if (action.kind === 'item') return { count: action.count, max: action.count, of: 'in your bag' }
+  if (action.kind === 'spell' && action.spell.freeCast) {
+    const max = sheet.limited[action.spell.freeCast]?.max ?? 0
+    return { count: usesLeft(state, sheet, action.spell.freeCast), max, of: 'free' }
+  }
+  return undefined
+}
+
+/** When a limited thing comes back, as a sentence. */
+export function backText(shortRest: 'all' | 'one' | 'none' | undefined) {
+  if (shortRest === 'all') return 'Back after a short rest.'
+  if (shortRest === 'one') return 'Back after a long rest; 1 comes back on a short rest.'
+  return 'Back after a long rest.'
+}

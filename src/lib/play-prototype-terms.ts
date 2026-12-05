@@ -11,7 +11,9 @@ const countWord = (count: number) => COUNT_WORDS[count] ?? String(count)
  * numbers and feature names filled in.
  */
 export function termTexts(sheet: Sheet): Record<string, string> {
-  const { count, die } = sheet.hitDice
+  const dice = sheet.hitDice.map(
+    ({ count, die }) => `${countWord(count)} d${die}${count === 1 ? '' : 's'}`,
+  )
   const always = sheet.alwaysPrepared.map((key) => sheet.sheetSpells[key]!.name)
   const backOnShortRest = Object.values(sheet.limited)
     .filter((limited) => limited.shortRest !== 'none')
@@ -31,7 +33,7 @@ export function termTexts(sheet: Sheet): Record<string, string> {
         : ''
     }`,
     attune: `Some magic items only work once you’ve bonded with them, which takes a short rest. You can be attuned to ${ATTUNEMENT_LIMIT} items at most.`,
-    hitdie: `Hit dice are healing you can use on a short rest. You have ${countWord(count)} d${die}s. Spend one, roll it, add your Constitution (${signed(sheet.block.modifier.con)}), and regain that many hit points. They all come back after a long rest.`,
+    hitdie: `Hit dice are healing you can use on a short rest. You have ${dice.join(' and ')}. Spend one, roll it, and the sheet adds your Constitution (${signed(sheet.conModifier)}): you regain that many hit points, 1 at the least. They all come back after a long rest.`,
     short: `A short rest is about an hour of taking it easy. You can spend hit dice to heal${
       backOnShortRest.length ? `, and ${backOnShortRest.join(' and ')} comes back` : ''
     }.`,
@@ -40,6 +42,12 @@ export function termTexts(sheet: Sheet): Record<string, string> {
     } and your hit dice. Temp HP and concentration end.`,
     pool: 'A pool is a number of points you spend a few at a time, instead of uses.',
     dc: 'When your spell or ability forces a saving throw, the target has to roll this number or higher.',
+    ritual:
+      'A spell marked as a ritual can be cast without a slot when you take ten minutes longer over it. Not for the middle of a fight.',
+    free: 'A free cast uses no spell slot. It comes back after a long rest.',
+    passive:
+      'A passive score is 10 plus what you add to the check. Your DM uses it without asking you to roll, for example to see whether you notice something.',
+    save: 'When something forces a saving throw, you roll a d20 and add this number. Outlined ones are the saves you’re trained in.',
     stable:
       'You’re still unconscious at 0 HP, but no longer dying: no more death saves. Any healing wakes you.',
   }

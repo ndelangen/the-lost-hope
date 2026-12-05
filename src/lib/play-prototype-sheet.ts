@@ -5,10 +5,17 @@ import type { Spell } from '#/definitions/library'
 import type { PC } from '#/definitions/pc'
 import type { CreatureAbility } from '#/definitions/stat-block'
 
-import { contentToText, pcStatLine } from './campaign'
+import { contentToText, effectsOn, pcStatLine } from './campaign'
 import { spells as librarySpells } from './library-spells'
 import type { Limited, PlayRules, PlayState, RulesSpell } from './play-prototype'
 import { freshState } from './play-prototype'
+import {
+  groupOfIntent,
+  spellGroup,
+  turnCost,
+  type ActionGroup,
+  type TurnCost,
+} from './play-prototype-actions'
 import { sheetChecks, type SheetCheck } from './play-prototype-checks'
 import { PLAY_SAMPLES, type PlaySample } from './play-prototype-samples'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
@@ -16,8 +23,6 @@ import {
   damageLabel,
   deriveAttack,
   deriveStatBlock,
-  formatSpeed,
-  signed,
   type DerivedStats,
   type PlayablePcStats,
 } from './stat-block'
@@ -32,9 +37,17 @@ type Ability = z.infer<typeof CreatureAbility>
 export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text'> & {
   /** "Bonus action", or how a trait shows up. */
   when: string
+  group: ActionGroup
+  cost: TurnCost
 }
 
-export type SheetAttack = SheetAbility & { bonus: number; damage: string }
+export type SheetAttack = SheetAbility & {
+  bonus: number
+  /** "1d10 + 5 bludgeoning". */
+  damage: string
+  /** The dice alone, for a line with little room: "1d10 + 5". */
+  roll: string
+}
 
 export type SheetSpell = RulesSpell & {
   entry: Spell
@@ -44,6 +57,19 @@ export type SheetSpell = RulesSpell & {
   time: string
   /** What a bigger slot adds, from the spell's own text. */
   higherLevels?: string
+  group: ActionGroup
+  /** It is cast right after you hit with a weapon, such as a smite. */
+  afterHit?: true
+}
+
+/** A lasting effect the campaign put on the character, such as a card's mark. */
+export type LastingEffect = {
+  slug: string
+  name: string
+  icon: string
+  text: string
+  /** What it asks to be reminded of, by the DM tool's trigger. */
+  triggers: readonly { on: string; text: string }[]
 }
 
 export type Sheet = PlayRules & {
@@ -59,11 +85,14 @@ export type Sheet = PlayRules & {
   usable: (SheetAbility & { lingers?: string })[]
   /** Limited traits that happen by themselves. */
   automatic: SheetAbility[]
+  /** Things you can always do on your turn, such as Extra Attack. */
+  features: SheetAbility[]
+  /** What is always on. */
+  traits: SheetAbility[]
   healingPools: (SheetAbility & { max: number; curesPoison: boolean })[]
   /** The use that keeps you at 1 HP when you would drop to 0, such as Relentless Endurance. */
   dropToOne?: string
   attacks: SheetAttack[]
-  passives: SheetAbility[]
   sheetSpells: Readonly<Record<string, SheetSpell>>
   alwaysPrepared: string[]
   known: string[]
@@ -71,10 +100,20 @@ export type Sheet = PlayRules & {
   spellAttack?: number
   scores: { id: AbilityId; label: string; score: number; modifier: number }[]
   saves: { id: AbilityId; label: string; bonus: number; proficient: boolean }[]
-  skills: { label: string; bonus: number }[]
   /** Every skill with what you add to the d20, trained or not. */
   checks: SheetCheck[]
-  facts: { label: string; value: string }[]
+  /** Walking speed in feet. */
+  speed: number
+  senses: { label: string; value: string }[]
+  languages: { list: readonly string[]; sample: boolean }
+  /** SAMPLE: armour, weapon and tool training. */
+  proficiencies: PlaySample['proficiencies']
+  /** Keys of the spells and abilities that belong outside a fight. */
+  outOfCombat: readonly string[]
+  /** What the campaign put on the character for good. */
+  lasting: readonly LastingEffect[]
+  /** The library creature the companion spell summons, and the form picked. */
+  companionSource?: Pick<NonNullable<PlaySample['companion']>, 'publication' | 'monster' | 'option'>
 }
 
 const HIGHER_LEVELS = /^Using a Higher-Level Spell Slot\.\s*/
@@ -88,6 +127,8 @@ function sheetAbility(ability: Ability): SheetAbility {
     icon: ability.icon,
     text: ability.text,
     when: ability.timing === 'trait' ? 'happens by itself' : capitalized(ability.timing),
+    group: ability.attack ? 'damage' : groupOfIntent(ability.intent),
+    cost: turnCost(ability.timing),
   }
 }
 
@@ -104,8 +145,10 @@ function sheetSpell(
   entry: Spell,
   freeCast: boolean,
   icon: string | undefined,
+  group: ActionGroup | undefined,
 ): SheetSpell {
-  const higher = entry.text.map(contentToText).find((paragraph) => HIGHER_LEVELS.test(paragraph))
+  const paragraphs = entry.text.map(contentToText)
+  const higher = paragraphs.find((paragraph) => HIGHER_LEVELS.test(paragraph))
   return {
     key,
     name: entry.name,
@@ -116,6 +159,10 @@ function sheetSpell(
     ...(icon ? { icon } : {}),
     time: entry.castingTime.split(',')[0]!,
     ...(higher ? { higherLevels: higher.replace(HIGHER_LEVELS, '') } : {}),
+    // The first paragraph says what the spell does; later ones may hold a summoned stat block.
+    group: group ?? spellGroup(paragraphs[0] ?? ''),
+    ...(/\bRitual\b/.test(entry.castingTime) ? { ritual: true as const } : {}),
+    ...(/after hitting/i.test(entry.castingTime) ? { afterHit: true as const } : {}),
   }
 }
 
@@ -132,6 +179,7 @@ export function buildSheet(input: {
   stats: PlayablePcStats
   sample: PlaySample
   spells: Readonly<Record<string, Spell>>
+  lasting?: readonly LastingEffect[]
 }): Sheet {
   const { key, pc, stats, sample, spells } = input
   const block = deriveStatBlock(stats)
@@ -149,6 +197,7 @@ export function buildSheet(input: {
         spellOf(spellKey),
         (sample.alwaysPrepared[spellKey]?.freeCasts ?? 0) > 0,
         stats.abilities.find((ability) => ability.name === spellOf(spellKey).name)?.icon,
+        sample.spellGroups[spellKey],
       ),
     ]),
   )
@@ -176,7 +225,10 @@ export function buildSheet(input: {
     }),
   ])
   const pools = abilities.filter((ability) => ability.pool)
-  const [count, die] = (stats.hitDice?.[0] ?? '0d0').split('d').map(Number)
+  const active = abilities.filter(
+    (ability) =>
+      !ability.attack && !ability.uses && !ability.pool && ability.key !== 'spellcasting',
+  )
   const casting = spellcastingAbility(stats.abilities)
   const dropToOne = limitedAbilities.find((ability) => ability.key === 'relentless-endurance')
 
@@ -198,7 +250,17 @@ export function buildSheet(input: {
         { key: ability.key, name: ability.name, max: ability.pool! },
       ]),
     ),
-    hitDice: { count: count!, die: die! },
+    hitDice: (stats.hitDice ?? []).map((dice) => {
+      const [count, die] = dice.split('d').map(Number)
+      return { count: count!, die: die! }
+    }),
+    conModifier: block.modifier.con,
+    ...(sample.companion
+      ? {
+          companion: { spell: sample.companion.spell, name: sample.companion.name },
+          companionSource: sample.companion,
+        }
+      : {}),
     preparedLimit: sample.preparedLimit,
     spells: sheetSpells,
     sheetSpells,
@@ -206,6 +268,8 @@ export function buildSheet(input: {
       .filter((ability) => ability.timing !== 'trait')
       .map((ability) => ({ ...sheetAbility(ability), lingers: sample.lingering[ability.key] })),
     automatic: limitedAbilities.filter((ability) => ability.timing === 'trait').map(sheetAbility),
+    features: active.filter((ability) => ability.timing !== 'trait').map(sheetAbility),
+    traits: active.filter((ability) => ability.timing === 'trait').map(sheetAbility),
     healingPools: pools.map((ability) => ({
       ...sheetAbility(ability),
       max: ability.pool!,
@@ -219,17 +283,12 @@ export function buildSheet(input: {
         return {
           ...sheetAbility(ability),
           bonus: attack.bonus,
+          roll: attack.damage.map((damage) => damage.roll).join(' + '),
           damage: attack.damage
             .map((damage) => `${damage.roll}${damage.type ? ` ${damageLabel(damage.type)}` : ''}`)
             .join(' + '),
         }
       }),
-    passives: abilities
-      .filter(
-        (ability) =>
-          !ability.attack && !ability.uses && !ability.pool && ability.key !== 'spellcasting',
-      )
-      .map(sheetAbility),
     alwaysPrepared,
     known: [...sample.knownSpells],
     ...(casting
@@ -250,18 +309,43 @@ export function buildSheet(input: {
       bonus: block.saves[id],
       proficient: Boolean(stats.saves?.[id]),
     })),
-    skills: block.skills.map(({ label, bonus }) => ({ label, bonus })),
     checks: sheetChecks(stats.skills, block),
-    facts: [
-      { label: 'Initiative', value: signed(block.initiative) },
-      { label: 'Speed', value: formatSpeed(stats.speed) },
-      { label: 'Passive Perception', value: String(block.passivePerception) },
-      ...block.senses.map(({ sense, feet }) => ({
-        label: rules[sense].name,
-        value: `${feet} ft.`,
-      })),
-    ],
+    speed: stats.speed.walk ?? 0,
+    senses: block.senses.map(({ sense, feet }) => ({
+      label: rules[sense].name,
+      value: `${feet} ft.`,
+    })),
+    languages: pc.languages?.length
+      ? { list: pc.languages, sample: false }
+      : { list: sample.languages, sample: true },
+    proficiencies: sample.proficiencies,
+    outOfCombat: sample.outOfCombat,
+    lasting: input.lasting ?? [],
   }
+}
+
+/** The lasting effects the campaign has on a PC that are still in force. */
+function lastingEffects(slug: string): LastingEffect[] {
+  return effectsOn('pc', slug)
+    .filter((entry) => entry.status === 'active')
+    .map((entry) => ({
+      slug: entry.effect.slug,
+      name: entry.effect.data.name,
+      icon: entry.effect.data.icon,
+      text: entry.effect.data.rules.map(contentToText).join(' '),
+      triggers: (entry.effect.data.triggers ?? []).map((trigger) => ({
+        on: trigger.on,
+        text: trigger.reminder.map(contentToText).join(' '),
+      })),
+    }))
+}
+
+/** The characters a player can pick: everyone still at the table, by name. */
+export function pickablePcs(all: Readonly<Record<string, PC>>) {
+  return Object.entries(all)
+    .filter(([, pc]) => pc.status !== 'retired')
+    .map(([key, pc]) => ({ key, name: pc.name, line: pcStatLine(pc), avatar: pc.avatar }))
+    .toSorted((left, right) => left.name.localeCompare(right.name))
 }
 
 /** The PCs the prototype can play: those with a stat block and a sample entry. */
@@ -283,6 +367,7 @@ export function sheetFor(key: string): Sheet | undefined {
     stats: { ...pc.stats, level: pc.level },
     sample,
     spells: librarySpells,
+    lasting: lastingEffects(pc.slug),
   })
 }
 

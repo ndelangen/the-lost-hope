@@ -83,7 +83,6 @@ export function Stepper({
 
 const PIP_ON = {
   plain: 'border-foreground bg-foreground border-solid',
-  slot: 'border-indigo-400 bg-indigo-400 border-solid',
   heal: 'border-emerald-400 bg-emerald-400 border-solid',
 } as const
 

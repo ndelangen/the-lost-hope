@@ -5,21 +5,36 @@ import { readDesignOptions, type DesignOptions } from '#/lib/play-prototype-opti
 
 /**
  * What the player sheet prototype keeps on this device: who the player is, each character's
- * sheet, and the design options the reviewer picked. Nothing is synced; a real store comes later.
+ * sheet, the player's own settings, and the design options the reviewer picked. Nothing is
+ * synced; a real store comes later.
  */
 export type PlayStore = {
   pc: string | null
   sheets: Record<string, PlayState>
   options: Partial<DesignOptions>
+  /** The player's setting: whether the sheet explains itself. */
+  help: boolean
+  /** Prototype-only: the reviewer pretends the phone is offline. */
+  offline: boolean
+  /** Changes made while offline, waiting to be saved. */
+  unsaved: number
 }
 
-const STORAGE_KEY = 'lost-hope:play-prototype:v1'
+/** Bumped when the stored sheet changes shape: an older sheet is dropped, not migrated. */
+const STORAGE_KEY = 'lost-hope:play-prototype:v2'
 /** Tells every reader in this window that the sheet changed; `storage` only reaches others. */
 const CHANGE_EVENT = 'lost-hope:play-prototype'
 /** What the server and the first client frame see, before the browser's storage is read. */
 const NOT_LOADED = Symbol('not loaded')
 
-const EMPTY: PlayStore = { pc: null, sheets: {}, options: {} }
+const EMPTY: PlayStore = {
+  pc: null,
+  sheets: {},
+  options: {},
+  help: true,
+  offline: false,
+  unsaved: 0,
+}
 
 function readRaw(): string | null {
   try {
@@ -37,6 +52,9 @@ function parse(raw: string | null): PlayStore {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
       sheets: stored.sheets && typeof stored.sheets === 'object' ? stored.sheets : {},
       options: readDesignOptions(stored.options),
+      help: stored.help !== false,
+      offline: stored.offline === true,
+      unsaved: typeof stored.unsaved === 'number' ? stored.unsaved : 0,
     }
   } catch {
     return EMPTY

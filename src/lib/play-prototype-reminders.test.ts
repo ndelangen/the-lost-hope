@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest'
+
+import { addEffect, cast, type PlayEffect, type PlayState } from './play-prototype'
+import { remindersFor, standingLines } from './play-prototype-reminders'
+import { sheetFor, startingState } from './play-prototype-sheet'
+
+const sheet = sheetFor('devan')!
+const start = (): PlayState => ({ ...startingState(sheet), effects: [] })
+const laughter: Omit<PlayEffect, 'id'> = {
+  name: 'Hideous Laughter',
+  duration: '1 minute, concentration of the caster',
+  by: 'dm',
+  conditions: ['prone', 'incapacitated'],
+  repeatSave: { moments: ['end-of-turn', 'damaged'], ability: 'wis', dc: 14 },
+}
+const from = (reminders: readonly { from: string }[]) => reminders.map((reminder) => reminder.from)
+
+describe('reminders at the moments the sheet knows', () => {
+  it('offers the smite and the crit trait when you hit', () => {
+    const reminders = remindersFor('hit', sheet, start())
+    expect(from(reminders)).toEqual(['Divine Smite', 'Savage Attacks'])
+    expect(reminders[0]).toMatchObject({ spell: 'divine_smite' })
+    expect(reminders[0]!.text).toBe(
+      'Bonus action, right now: The target takes an extra 2d8 Radiant damage from the attack.',
+    )
+  })
+
+  it('adds the spell you are holding when it rides on a hit', () => {
+    const state = { ...start(), concentration: { spell: 'divine_favor', level: 1 } }
+    expect(from(remindersFor('hit', sheet, state))).toContain('Divine Favor')
+  })
+
+  it('asks for the repeated save of an effect when you take damage', () => {
+    const state = addEffect(start(), laughter)
+    expect(remindersFor('damaged', sheet, state)).toMatchObject([
+      {
+        from: 'Hideous Laughter',
+        text: 'You took damage: roll a Wisdom save (d20 +5) against DC 14. A success ends Hideous Laughter.',
+      },
+    ])
+    expect(remindersFor('damaged', sheet, start())).toEqual([])
+  })
+
+  it('keeps what an effect asks every turn as a line on the effect', () => {
+    const state = addEffect(start(), laughter)
+    expect(standingLines(state.effects[0]!, sheet, state)).toEqual([
+      'At the end of each of your turns: roll a Wisdom save (d20 +5) against DC 14. A success ends Hideous Laughter.',
+    ])
+    const tired = { ...state, exhaustion: 1 }
+    expect(standingLines(tired.effects[0]!, sheet, tired)[0]).toContain('d20 +3')
+  })
+
+  it('fires the campaign’s own triggers when you drop to 0 HP', () => {
+    const reminders = remindersFor('wouldDie', sheet, { ...start(), hp: 0 })
+    expect(from(reminders)).toEqual(['Relentless Endurance', 'Omen'])
+    const used = { ...start(), hp: 0, spentUses: { 'relentless-endurance': 1 } }
+    expect(from(remindersFor('wouldDie', sheet, used))).toEqual(['Omen'])
+  })
+
+  it('reminds of the steed’s Life Bond when a healing spell is cast beside it', () => {
+    const summoned = cast(start(), sheet, 'find_steed', 'free', 2).state
+    expect(from(remindersFor('cast', sheet, summoned, { spell: 'cure_wounds' }))).toEqual([
+      'Your steed: Life Bond',
+    ])
+    expect(remindersFor('cast', sheet, summoned, { spell: 'bless' })).toEqual([])
+    expect(remindersFor('cast', sheet, start(), { spell: 'cure_wounds' })).toEqual([])
+  })
+
+  it('offers to end what a rest has outlasted', () => {
+    const state = addEffect(addEffect(start(), laughter), {
+      name: 'Aid',
+      duration: '8 hours',
+      by: 'you',
+    })
+    expect(from(remindersFor('shortRest', sheet, state))).toEqual(['Hideous Laughter'])
+    expect(from(remindersFor('longRest', sheet, state))).toEqual(['Hideous Laughter', 'Aid'])
+    expect(remindersFor('shortRest', sheet, state)[0]).toMatchObject({
+      effect: state.effects[0]!.id,
+    })
+  })
+
+  it('says when an ended effect no longer changes your rolls', () => {
+    const state = addEffect(start(), laughter)
+    expect(remindersFor('ended', sheet, start(), { effect: state.effects[0]! })).toHaveLength(1)
+    const plain: PlayEffect = { id: 9, name: 'Mage Armor', duration: '8 hours', by: 'you' }
+    expect(remindersFor('ended', sheet, start(), { effect: plain })).toEqual([])
+  })
+})

@@ -1,4 +1,7 @@
+import type { EffectSaveMoment } from '#/definitions/status-effect'
+
 import { concentrationDc } from './encounter-combat'
+import type { AbilityId } from './rules'
 
 /**
  * The rules of the player sheet prototype at `/play`: what a player's taps do to their character.
@@ -6,8 +9,8 @@ import { concentrationDc } from './encounter-combat'
  * table and only their results are told to the sheet.
  */
 
-/** In nav order. `checks` only shows under the design option that gives skill checks a tab. */
-export const PLAY_TABS = ['fight', 'checks', 'spells', 'bag', 'rest'] as const
+/** In nav order. */
+export const PLAY_TABS = ['combat', 'roleplay', 'bag', 'rest'] as const
 export type PlayTab = (typeof PLAY_TABS)[number]
 
 export const COINS = ['pp', 'gp', 'sp', 'cp'] as const
@@ -31,7 +34,29 @@ export type PlayEffect = {
   by: 'dm' | 'you'
   /** Where its explanation comes from. */
   about?: { kind: 'condition' | 'spell' | 'ability'; key: string }
+  /** Conditions it puts on you beside its own text, as rule keys: a spell that knocks you prone. */
+  conditions?: readonly string[]
+  /** What it does, when no rule, spell or ability explains it. */
+  text?: string
+  /** The saving throw you repeat to shake it off, in the DM tool's words for when. */
+  repeatSave?: { moments: readonly EffectSaveMoment[]; ability: AbilityId; dc?: number }
 }
+
+/** The conditions an effect puts on you, as rule keys. */
+export const conditionsOf = (effect: Pick<PlayEffect, 'about' | 'conditions'>): readonly string[] =>
+  effect.about?.kind === 'condition'
+    ? [effect.about.key, ...(effect.conditions ?? [])]
+    : (effect.conditions ?? [])
+
+/** Whether any effect on you carries one of these conditions. */
+export const hasCondition = (effects: readonly PlayEffect[], ...keys: string[]) =>
+  effects.some((effect) => conditionsOf(effect).some((key) => keys.includes(key)))
+
+/** Exhaustion runs from 1 to 6; at 6 you die. */
+export const MAX_EXHAUSTION = 6
+
+/** A creature at your side: the slot it was summoned with, the damage it took, its spent uses. */
+export type CompanionState = { level: number; damage: number; spent: Record<string, number> }
 
 export type BagEntry = { item: string; count: number; attuned?: true }
 
@@ -51,7 +76,14 @@ export type PlayState = {
   spentUses: Record<string, number>
   /** Spent points, by the key of the pool. */
   spentPools: Record<string, number>
-  spentHitDice: number
+  /** Spent hit dice, by the size of the die. */
+  spentHitDice: Record<number, number>
+  /** Heroic Inspiration: you have it or you don't. */
+  inspiration: boolean
+  /** Exhaustion level, 0 to 6. */
+  exhaustion: number
+  /** The summoned companion, while it is at your side. */
+  companion?: CompanionState
   concentration?: Concentration
   /** Damage taken while concentrating that still needs its saving throw. */
   concentrationCheck?: { damage: number; dc: number }
@@ -79,6 +111,8 @@ export type RulesSpell = {
   concentration: boolean
   /** The key of the limited free cast this spell has, if any. */
   freeCast?: string
+  /** It can be cast as a ritual: ten minutes longer, no slot. */
+  ritual?: true
 }
 
 /** What the rules need to know about the character: the limits the state counts against. */
@@ -88,7 +122,12 @@ export type PlayRules = {
   slots: readonly number[]
   limited: Readonly<Record<string, Limited>>
   pools: Readonly<Record<string, { key: string; name: string; max: number }>>
-  hitDice: { count: number; die: number }
+  /** One entry per die size, for a character with levels in more than one class. */
+  hitDice: readonly { count: number; die: number }[]
+  /** What a spent hit die adds to its roll. */
+  conModifier: number
+  /** The spell that summons the companion, and what to call it. */
+  companion?: { spell: string; name: string }
   preparedLimit: number
   spells: Readonly<Record<string, RulesSpell>>
 }
@@ -96,7 +135,7 @@ export type PlayRules = {
 /** What a rested character starts with, before any sample bag or effects are added. */
 export function freshState(rules: PlayRules): PlayState {
   return {
-    tab: 'fight',
+    tab: 'combat',
     hp: rules.maxHp,
     temp: 0,
     stable: false,
@@ -104,7 +143,9 @@ export function freshState(rules: PlayRules): PlayState {
     spentSlots: {},
     spentUses: {},
     spentPools: {},
-    spentHitDice: 0,
+    spentHitDice: {},
+    inspiration: false,
+    exhaustion: 0,
     effects: [],
     nextEffectId: 1,
     prepared: [],
@@ -129,8 +170,8 @@ export const usesLeft = (state: PlayState, rules: PlayRules, key: string) =>
   (rules.limited[key]?.max ?? 0) - (state.spentUses[key] ?? 0)
 export const poolLeft = (state: PlayState, rules: PlayRules, key: string) =>
   (rules.pools[key]?.max ?? 0) - (state.spentPools[key] ?? 0)
-export const hitDiceLeft = (state: PlayState, rules: PlayRules) =>
-  rules.hitDice.count - state.spentHitDice
+export const hitDiceLeft = (state: PlayState, rules: PlayRules, die: number) =>
+  (rules.hitDice.find((dice) => dice.die === die)?.count ?? 0) - (state.spentHitDice[die] ?? 0)
 export const attunedCount = (state: PlayState) => state.bag.filter((entry) => entry.attuned).length
 
 const spellName = (rules: PlayRules, key: string) => rules.spells[key]?.name ?? key
@@ -307,9 +348,17 @@ export function endConcentration(state: PlayState, rules: PlayRules, lost: boole
 
 // --- Casting ------------------------------------------------------------------------------------
 
-export type CastOption = { kind: 'free' | 'slot'; level: number; left: number; max: number }
+export type CastOption = {
+  kind: 'free' | 'ritual' | 'slot'
+  level: number
+  left: number
+  max: number
+}
 
-/** The ways to pay for a spell right now: its free cast first, then each slot level that fits. */
+/**
+ * The ways to pay for a spell right now: its free cast first, then as a ritual, then each slot
+ * level that fits. A ritual is always there, but takes ten minutes longer.
+ */
 export function castOptions(state: PlayState, rules: PlayRules, spellKey: string): CastOption[] {
   const spell = rules.spells[spellKey]
   if (!spell) return []
@@ -323,17 +372,23 @@ export function castOptions(state: PlayState, rules: PlayRules, spellKey: string
         },
       ]
     : []
+  const ritual: CastOption[] = spell.ritual
+    ? [{ kind: 'ritual', level: spell.level, left: 1, max: 1 }]
+    : []
   const slots = rules.slots.flatMap((max, index): CastOption[] =>
     index + 1 >= spell.level
       ? [{ kind: 'slot', level: index + 1, left: slotsLeft(state, rules, index + 1), max }]
       : [],
   )
-  return [...free, ...slots]
+  return [...free, ...ritual, ...slots]
 }
 
-/** The cheapest way that still works: the free cast, else the lowest slot left. */
+/**
+ * The cheapest way that still works: the free cast, else the lowest slot left. In a fight a
+ * ritual is no way at all, so it is never the suggestion.
+ */
 export function suggestedCast(options: readonly CastOption[]) {
-  return options.find((option) => option.left > 0)
+  return options.find((option) => option.left > 0 && option.kind !== 'ritual')
 }
 
 /** Cast a spell: spend the free cast or the slot, and start concentrating when the spell asks. */
@@ -349,23 +404,33 @@ export function cast(
     (candidate) => candidate.kind === kind && candidate.level === level,
   )
   if (!spell || !option || option.left <= 0) return say(state)
-  const paid: PlayState =
-    kind === 'free'
-      ? {
-          ...state,
-          spentUses: {
-            ...state.spentUses,
-            [spell.freeCast!]: (state.spentUses[spell.freeCast!] ?? 0) + 1,
-          },
-        }
-      : {
-          ...state,
-          spentSlots: { ...state.spentSlots, [level]: (state.spentSlots[level] ?? 0) + 1 },
-        }
-  const said =
+  const spent: PlayState =
+    kind === 'ritual'
+      ? state
+      : kind === 'free'
+        ? {
+            ...state,
+            spentUses: {
+              ...state.spentUses,
+              [spell.freeCast!]: (state.spentUses[spell.freeCast!] ?? 0) + 1,
+            },
+          }
+        : {
+            ...state,
+            spentSlots: { ...state.spentSlots, [level]: (state.spentSlots[level] ?? 0) + 1 },
+          }
+  const summons = rules.companion?.spell === spellKey
+  const paid: PlayState = summons ? { ...spent, companion: { level, damage: 0, spent: {} } } : spent
+  const said = [
     kind === 'free'
       ? `You cast ${spell.name} for free.`
-      : `You cast ${spell.name} with a level ${level} slot.`
+      : kind === 'ritual'
+        ? `You cast ${spell.name} as a ritual: ten minutes longer, no slot.`
+        : `You cast ${spell.name} with a level ${level} slot.`,
+    summons ? `${rules.companion!.name} is at your side.` : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
   if (!spell.concentration) return say(paid, said)
   const before = state.concentration && spellName(rules, state.concentration.spell)
   const { concentrationCheck: _check, ...rest } = paid
@@ -396,8 +461,105 @@ export function adjustUses(state: PlayState, rules: PlayRules, key: string, by: 
   return { ...state, spentUses: { ...state.spentUses, [key]: spent } }
 }
 
-export function adjustHitDice(state: PlayState, rules: PlayRules, by: number): PlayState {
-  return { ...state, spentHitDice: clamp(state.spentHitDice + by, rules.hitDice.count) }
+export function adjustHitDice(
+  state: PlayState,
+  rules: PlayRules,
+  die: number,
+  by: number,
+): PlayState {
+  const count = rules.hitDice.find((dice) => dice.die === die)?.count ?? 0
+  return {
+    ...state,
+    spentHitDice: {
+      ...state.spentHitDice,
+      [die]: clamp((state.spentHitDice[die] ?? 0) + by, count),
+    },
+  }
+}
+
+/**
+ * One slot or use back, said out loud: for a feature that returns one (Magical Cunning, a
+ * Pearl of Power), and for the tap that should not have happened.
+ */
+export function regain(
+  state: PlayState,
+  rules: PlayRules,
+  what: { slot: number } | { use: string },
+): Change {
+  if ('slot' in what) {
+    if (!state.spentSlots[what.slot]) return say(state)
+    return say(adjustSlot(state, rules, what.slot, -1), `One level ${what.slot} slot is back.`)
+  }
+  const limited = rules.limited[what.use]
+  if (!limited || !state.spentUses[what.use]) return say(state)
+  return say(adjustUses(state, rules, what.use, -1), `One use of ${limited.name} is back.`)
+}
+
+// --- Inspiration and exhaustion -----------------------------------------------------------------
+
+export function toggleInspiration(state: PlayState): Change {
+  return say(
+    { ...state, inspiration: !state.inspiration },
+    state.inspiration ? 'You used your Heroic Inspiration.' : 'You have Heroic Inspiration.',
+  )
+}
+
+/** Exhaustion goes up or down a level at a time. Level 6 kills. */
+export function changeExhaustion(state: PlayState, by: number): Change {
+  const exhaustion = clamp(state.exhaustion + by, MAX_EXHAUSTION)
+  if (exhaustion === state.exhaustion) return say(state)
+  return say(
+    { ...state, exhaustion },
+    exhaustion === 0 ? 'You’re no longer exhausted.' : `Exhaustion ${exhaustion}.`,
+    exhaustion === MAX_EXHAUSTION && 'At level 6 you die.',
+  )
+}
+
+// --- Companion ----------------------------------------------------------------------------------
+
+/** Damage to the companion. At 0 hit points it disappears until it is summoned again. */
+export function hurtCompanion(
+  state: PlayState,
+  rules: PlayRules,
+  amount: number,
+  maxHp: number,
+): Change {
+  const companion = state.companion
+  if (!companion || amount <= 0) return say(state)
+  const name = rules.companion?.name ?? 'Your companion'
+  const damage = companion.damage + amount
+  if (damage >= maxHp) {
+    const { companion: _gone, ...rest } = state
+    return say(rest, `${name} took ${amount} damage, dropped to 0 HP and disappeared.`)
+  }
+  return say({ ...state, companion: { ...companion, damage } }, `${name} took ${amount} damage.`)
+}
+
+export function healCompanion(state: PlayState, rules: PlayRules, amount: number): Change {
+  const companion = state.companion
+  if (!companion || amount <= 0 || companion.damage === 0) return say(state)
+  const back = Math.min(amount, companion.damage)
+  return say(
+    { ...state, companion: { ...companion, damage: companion.damage - back } },
+    `${rules.companion?.name ?? 'Your companion'} healed ${back}.`,
+  )
+}
+
+export function dismissCompanion(state: PlayState, rules: PlayRules): Change {
+  if (!state.companion) return say(state)
+  const { companion: _gone, ...rest } = state
+  return say(
+    rest,
+    `${rules.companion?.name ?? 'Your companion'} is gone until you summon it again.`,
+  )
+}
+
+/** Spend one (positive) or take one back (negative) of something the companion can run out of. */
+export function adjustCompanionUse(state: PlayState, key: string, max: number, by: number) {
+  const companion = state.companion
+  if (!companion) return state
+  const spent = clamp((companion.spent[key] ?? 0) + by, max)
+  return { ...state, companion: { ...companion, spent: { ...companion.spent, [key]: spent } } }
 }
 
 // --- Abilities and pools ------------------------------------------------------------------------
@@ -463,8 +625,7 @@ export function curePoison(state: PlayState, rules: PlayRules, key: string): Cha
   )
 }
 
-export const isPoisoned = (effect: PlayEffect) =>
-  effect.about?.kind === 'condition' && effect.about.key === 'poisoned'
+export const isPoisoned = (effect: PlayEffect) => conditionsOf(effect).includes('poisoned')
 
 // --- Effects ------------------------------------------------------------------------------------
 
@@ -558,6 +719,34 @@ export function removeItem(state: PlayState, item: string, name: string): Change
   )
 }
 
+/**
+ * Use one of an item up: it leaves the bag, and what the player rolled for it heals them. With
+ * no roll it went to someone else, or does something the sheet doesn't count.
+ */
+export function useItem(
+  state: PlayState,
+  rules: PlayRules,
+  item: string,
+  name: string,
+  rolled?: number,
+): Change {
+  const entry = state.bag.find((candidate) => candidate.item === item)
+  if (!entry) return say(state)
+  const bag =
+    entry.count > 1
+      ? state.bag.map((candidate) =>
+          candidate === entry ? { ...entry, count: entry.count - 1 } : candidate,
+        )
+      : state.bag.filter((candidate) => candidate !== entry)
+  const used = { ...state, bag }
+  if (!rolled || state.dead) return say(used, `You used one ${name}.`)
+  return say(
+    healed(used, rules, rolled),
+    `You used one ${name} and healed ${Math.min(rolled, rules.maxHp - state.hp)}.`,
+    state.hp === 0 && 'You’re back up.',
+  )
+}
+
 /** One more or one less of an item, never below one: taking the last one out is `removeItem`. */
 export function adjustItem(state: PlayState, item: string, by: number): PlayState {
   return {
@@ -586,11 +775,26 @@ export function toggleAttunement(state: PlayState, item: string, name: string): 
 
 // --- Rests --------------------------------------------------------------------------------------
 
-/** Spend one hit die on a short rest: the player rolls it and types the total. */
-export function spendHitDie(state: PlayState, rules: PlayRules, rolled: number): Change {
-  if (state.dead || rolled <= 0 || hitDiceLeft(state, rules) <= 0) return say(state)
-  const rested = healed({ ...state, spentHitDice: state.spentHitDice + 1 }, rules, rolled)
-  return say(rested, `You spent a hit die and healed ${rested.hp - state.hp}.`)
+/** What a spent hit die heals: the roll plus your Constitution modifier, 1 at the least. */
+export const hitDieHealing = (rules: PlayRules, rolled: number) =>
+  Math.max(1, rolled + rules.conModifier)
+
+/**
+ * Spend one hit die of a size on a short rest: the player rolls it and types what the die
+ * showed; the sheet adds Constitution.
+ */
+export function spendHitDie(state: PlayState, rules: PlayRules, die: number, rolled: number) {
+  if (state.dead || rolled <= 0 || rolled > die || hitDiceLeft(state, rules, die) <= 0)
+    return say(state)
+  const rested = healed(
+    {
+      ...state,
+      spentHitDice: { ...state.spentHitDice, [die]: (state.spentHitDice[die] ?? 0) + 1 },
+    },
+    rules,
+    hitDieHealing(rules, rolled),
+  )
+  return say(rested, `You spent a d${die} and healed ${rested.hp - state.hp}.`)
 }
 
 /** What a short rest would give back, for the summary before finishing it. */
@@ -616,8 +820,9 @@ export function shortRest(state: PlayState, rules: PlayRules): Change {
 }
 
 /**
- * A long rest gives back hit points, slots, uses, pools and hit dice, and ends temp HP and
- * concentration. Conditions stay until they are over. Next the player chooses prepared spells.
+ * A long rest gives back hit points, slots, uses, pools and hit dice, takes one level of
+ * exhaustion off, and ends temp HP and concentration. Conditions stay until they are over. Next
+ * the player chooses prepared spells.
  */
 export function longRest(state: PlayState, rules: PlayRules): Change {
   if (state.dead) return say(state)
@@ -628,18 +833,23 @@ export function longRest(state: PlayState, rules: PlayRules): Change {
     lostConcentration: _lost,
     ...kept
   } = state
+  const exhaustion = Math.max(0, state.exhaustion - 1)
   return say(
     {
       ...kept,
-      tab: 'spells',
+      tab: 'rest',
       hp: rules.maxHp,
       temp: 0,
       stable: false,
       spentSlots: {},
       spentUses: {},
       spentPools: {},
-      spentHitDice: 0,
+      spentHitDice: {},
+      exhaustion,
+      ...(state.companion ? { companion: { ...state.companion, spent: {} } } : {}),
     },
     'Long rest done. Everything is back.',
+    state.exhaustion > 0 &&
+      (exhaustion ? `Exhaustion is down to ${exhaustion}.` : 'Your exhaustion is gone.'),
   )
 }
