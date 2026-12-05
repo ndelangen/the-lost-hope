@@ -137,15 +137,6 @@ export default createScene({
           ],
         },
         {
-          icon: 'gi/GiPointing',
-          when: [['They are chasing the flying fortress and ask the fishers about it.']],
-          response: [
-            [
-              'The fishers saw it pass over, low in the clouds, and they point the way it went. Only if the party is chasing it: nobody brings it up otherwise.',
-            ],
-          ],
-        },
-        {
           icon: 'gi/GiShipBow',
           when: [['They choose to land.']],
           response: [['Play on.']],
@@ -181,6 +172,23 @@ export default createScene({
           say: [
             [
               'Welcome aboard! Meet my crew: every one of them family. Come on, we’ll show you the harpoons!',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.caves_of_steel_fisher,
+          say: [
+            [
+              'Something huge went over yesterday, north, in the clouds. Bigger than any whale. Sadly it didn’t stop to tell stories.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Say it whether or not the party is chasing the flying fortress: it keeps ',
+              refs.pcs.jim,
+              ' in view. Asked, the fishers point the way it went.',
             ],
           ],
         },
