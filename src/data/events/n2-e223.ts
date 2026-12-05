@@ -8,11 +8,34 @@ export default createEvent({
   mark: { type: 'icon', name: 'gi/GiBrokenShield' },
   notes: [
     [
-      'Past the bow of ',
+      'Aboard ',
       refs.vehicles.ride_the_lightning,
-      ', the party ran into ',
+      ', ',
+      refs.pcs.devan,
+      ', ',
+      refs.pcs.auren,
+      ', ',
+      refs.pcs.cassian_veyl,
+      ', and ',
+      refs.pcs.swift_starblade,
+      ' fought through the barracks and the next room toward the bridge, facing ',
       refs.npcs.hand_breaker,
-      's: heavies in riveted iron masks with chain flails and door-sized shields, who went straight for the biggest fighter in the room.',
+      's and ',
+      refs.npcs.cloaked_snatcher,
+      's. They passed tied-up figures they took for dead. One Snatcher escaped alone in a pod.',
+    ],
+    [
+      refs.pcs.auren,
+      ' questioned the last Breaker, who said there were two or three enemies on the bridge. He then killed the Breaker and took four shields. The party stopped without opening the bridge.',
+    ],
+  ],
+  background: [
+    [
+      'The Breaker’s count hints that ',
+      refs.npcs.silas_wren,
+      ' is only a projection and that ',
+      refs.npcs.durgan_ashfang,
+      ' can be persuaded to switch sides.',
     ],
   ],
 })

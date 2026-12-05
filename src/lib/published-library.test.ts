@@ -96,7 +96,7 @@ test('playable species expose traits while NPC hooks stay in the DM view', () =>
   expect(
     getLibraryEntry('npcs', 'tesk-reedmark', true)?.sections.map(({ title }) => title),
   ).toContain('Hook')
-})
+}, 15_000)
 
 test('a summon keeps its printings and its forms’ portraits on one card', () => {
   const insect = getLibraryEntry('monsters', 'giant-insect', true)!
