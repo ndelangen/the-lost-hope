@@ -19,6 +19,9 @@ export default createTable({
   ],
   likely: [
     refs.scenes.taking_back_a_battle_cruiser,
+    refs.scenes.collins_s_challenge,
+    refs.scenes.the_helm,
+    refs.scenes.whose_ship_now,
     refs.scenes.garran_comes_for_the_cruiser,
     refs.scenes.onana_sends_the_party_on,
   ],

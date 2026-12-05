@@ -119,6 +119,12 @@ describe('combatantPlans', () => {
     const presets = presetScenes(cruiser).find(({ ref }) => ref.key === cruiser.key)?.presets
 
     expect(presets?.map(({ title }) => title)).not.toContain('The Barracks')
+    expect(presets?.map(({ title }) => title)).not.toContain('The Helm')
+  })
+
+  it('runs the Helm as a fight of its own', () => {
+    const helm = { ref: 'scene', key: 'the_helm' } as const
+    const presets = presetScenes(helm).find(({ ref }) => ref.key === helm.key)?.presets
     expect(presets?.find(({ title }) => title === 'The Helm')?.preset.creatures).toContainEqual(
       refs.npcs.ilsa_corrow,
     )

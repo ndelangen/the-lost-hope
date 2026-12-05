@@ -5,6 +5,7 @@ import bob_returns_cassian_s_ring from './bob-returns-cassian-s-ring.ts'
 import boozy_asks_cassian_about_the_dead from './boozy-asks-cassian-about-the-dead.ts'
 import borris_shutters_the_casino from './borris-shutters-the-casino.ts'
 import chaos_on_the_sky_islands from './chaos-on-the-sky-islands.ts'
+import collins_s_challenge from './collins-s-challenge.ts'
 import fix_s_last_delivery from './fix-s-last-delivery.ts'
 import four_stomps_under_the_moon from './four-stomps-under-the-moon.ts'
 import garran_comes_for_the_cruiser from './garran-comes-for-the-cruiser.ts'
@@ -26,9 +27,11 @@ import the_ents_hold_the_shipyard from './the-ents-hold-the-shipyard.ts'
 import the_green_beam_over_the_sky_islands from './the-green-beam-over-the-sky-islands.ts'
 import the_green_pulse_over_the_sky_islands from './the-green-pulse-over-the-sky-islands.ts'
 import the_hand_comes_for_jim from './the-hand-comes-for-jim.ts'
+import the_helm from './the-helm.ts'
 import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.ts'
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
 import two_crews_one_crystal from './two-crews-one-crystal.ts'
+import whose_ship_now from './whose-ship-now.ts'
 
 export default {
   borris_shutters_the_casino,
@@ -45,6 +48,9 @@ export default {
   onana_calls_the_party_to_war,
   boarding_ride_the_lightning,
   taking_back_a_battle_cruiser,
+  collins_s_challenge,
+  the_helm,
+  whose_ship_now,
   garran_comes_for_the_cruiser,
   onana_sends_the_party_on,
   fix_s_last_delivery,
