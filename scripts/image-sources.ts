@@ -2435,6 +2435,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/taking-back-a-battle-cruiser.webp',
   },
   {
+    id: 'scenes-ride-the-lightning-barracks-fight',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/ride-the-lightning-barracks-fight.webp',
+    repositoryPath: 'assets/images/content/scenes/ride-the-lightning-barracks-fight.webp',
+  },
+  {
     id: 'npcs-the-fiddler-s-knight-portrait',
     role: 'avatar',
     logicalSource: '/assets/npcs/the-fiddler-s-knight-portrait.webp',
