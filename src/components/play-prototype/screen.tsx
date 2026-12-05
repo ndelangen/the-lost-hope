@@ -1,4 +1,13 @@
-import { Backpack, BedDouble, Sparkle, Sword } from 'lucide-react'
+import { getRouteApi } from '@tanstack/react-router'
+import {
+  Backpack,
+  BedDouble,
+  Heart,
+  ListChecks,
+  SlidersHorizontal,
+  Sparkle,
+  Sword,
+} from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
@@ -25,14 +34,24 @@ import {
   type PlayTab,
 } from '#/lib/play-prototype'
 import { buildCatalogue, type CatalogueEntry } from '#/lib/play-prototype-catalogue'
+import {
+  resolveDesignOptions,
+  type DesignKey,
+  type DesignOptions,
+} from '#/lib/play-prototype-options'
 import { playableKeys, sheetFor, startingState, type Sheet } from '#/lib/play-prototype-sheet'
 import { termTexts } from '#/lib/play-prototype-terms'
 import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
 import { cn } from '#/lib/utils'
 
 import { BagTab } from './bag-tab'
+import { BottomSheet } from './bottom-sheet'
+import { ChecksLookup } from './checks-lookup'
+import { ChecksTab } from './checks-tab'
 import { ConcentrationBar } from './concentration-bar'
+import { DesignOptionsDrawer } from './design-options'
 import { FightTab } from './fight-tab'
+import { HpDock } from './hp-dock'
 import { HpPad } from './hp-pad'
 import { Picker, type PickerPc } from './picker'
 import { RestTab } from './rest-tab'
@@ -41,11 +60,13 @@ import { SpellsTab } from './spells-tab'
 import { StatusBanner } from './status-banner'
 import type { TabProps } from './tab-props'
 import { TermsProvider } from './terms'
+import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
 import { usePlayStore } from './use-play-store'
 
 const TAB_LABELS: Record<PlayTab, { label: string; icon: ReactNode }> = {
   fight: { label: 'Fight', icon: <Sword aria-hidden /> },
+  checks: { label: 'Checks', icon: <ListChecks aria-hidden /> },
   spells: { label: 'Spells', icon: <Sparkle aria-hidden /> },
   bag: { label: 'Bag', icon: <Backpack aria-hidden /> },
   rest: { label: 'Rest', icon: <BedDouble aria-hidden /> },
@@ -57,6 +78,8 @@ const CONDITIONS = CONDITION_KEYS.map((key) => ({ key, name: rules[key].name }))
 const TOAST_MS = 9000
 
 const toTop = () => window.scrollTo({ top: 0 })
+
+const route = getRouteApi('/play')
 
 /** What just changed, with the state from before it so the player can take it back. */
 type Toast = { message: string; previous?: PlayState }
@@ -91,7 +114,27 @@ function useCatalogue(enabled: boolean) {
  */
 export function PlayPrototypeScreen() {
   const [store, updateStore] = usePlayStore()
+  const linked = route.useSearch()
+  const navigate = route.useNavigate()
   const [note, setNote] = useState<string>()
+  const remembered = store?.options
+  const options = useMemo(
+    () => resolveDesignOptions(remembered ?? {}, linked),
+    [remembered, linked],
+  )
+  // A link's design options stick on this device, so the next plain /play shows the same.
+  useEffect(() => {
+    if (!remembered) return
+    if (Object.entries(linked).every(([key, value]) => remembered[key as DesignKey] === value))
+      return
+    updateStore((current) => ({ ...current, options: { ...current.options, ...linked } }))
+  }, [remembered, linked, updateStore])
+  const chooseOption = (question: DesignKey, variant: string) => {
+    const next = { ...options, [question]: variant } as DesignOptions
+    updateStore((current) => ({ ...current, options: next }))
+    // The address bar always links to the combination showing.
+    void navigate({ search: next, replace: true, resetScroll: false })
+  }
   const playable = useMemo(() => playableKeys(), [])
   const sheet = useMemo(() => (store?.pc ? sheetFor(store.pc) : undefined), [store?.pc])
   const stored = sheet ? store?.sheets[sheet.key] : undefined
@@ -111,6 +154,8 @@ export function PlayPrototypeScreen() {
         <PlaySheet
           sheet={sheet}
           state={state}
+          options={options}
+          onOption={chooseOption}
           onChange={(next) =>
             updateStore((current) => ({
               ...current,
@@ -144,15 +189,22 @@ export function PlayPrototypeScreen() {
 function PlaySheet({
   sheet,
   state,
+  options,
+  onOption,
   onChange,
   onSwitch,
 }: {
   sheet: Sheet
   state: PlayState
+  /** The design variants showing, and how the reviewer picks another. Prototype-only. */
+  options: DesignOptions
+  onOption: (question: DesignKey, variant: string) => void
   onChange: (state: PlayState) => void
   onSwitch: () => void
 }) {
   const [padOpen, setPadOpen] = useState(false)
+  const [checksOpen, setChecksOpen] = useState(false)
+  const [designing, setDesigning] = useState(false)
   const [open, setOpen] = useState<string>()
   const [choosing, setChoosing] = useState(false)
   const [afterRest, setAfterRest] = useState(false)
@@ -166,10 +218,10 @@ function PlaySheet({
     return () => clearTimeout(timer)
   }, [toast])
 
-  const act: TabProps['act'] = (change, options) => {
+  const act: TabProps['act'] = (change, how) => {
     const next = change(state)
     if (next.state === state && !next.said) return
-    if (!options?.keepOpen) setOpen(undefined)
+    if (!how?.keepOpen) setOpen(undefined)
     setToast({
       message: next.said,
       ...(next.state === state ? {} : { previous: state }),
@@ -195,6 +247,7 @@ function PlaySheet({
     setOpen(undefined)
     setChoosing(false)
     setAfterRest(false)
+    setChecksOpen(false)
     quiet((current) => ({ ...current, tab }))
     toTop()
   }
@@ -221,6 +274,22 @@ function PlaySheet({
   }
 
   const tab: TabProps = { sheet, state, open, onOpen, act, quiet }
+  const tabs = PLAY_TABS.filter((key) => key !== 'checks' || options.skills === 'tab')
+  // The Checks tab is gone when another skills variant is picked while it was showing.
+  const showing = tabs.includes(state.tab) ? state.tab : 'fight'
+  const hpPad = {
+    hp: state.hp,
+    maxHp: sheet.maxHp,
+    temp: state.temp,
+    afterDamage: (amount: number) => hpAfterDamage(state, amount),
+    disabled: state.dead,
+    onDamage: (amount: number) => fromPad(takeDamage(state, sheet, amount)),
+    onHeal: (amount: number) => fromPad(heal(state, sheet, amount)),
+    onTemp: (amount: number) => fromPad(setTemp(state, amount)),
+    onClearTemp: () => fromPad(setTemp(state, 0)),
+  }
+  const closePad = useCallback(() => setPadOpen(false), [])
+  const closeDesign = useCallback(() => setDesigning(false), [])
   const dropToOne =
     sheet.dropToOne && usesLeft(state, sheet, sheet.dropToOne) > 0
       ? sheet.limited[sheet.dropToOne]
@@ -229,7 +298,7 @@ function PlaySheet({
 
   return (
     // Remounting on a tab change closes whatever rule word was open on the tab left behind.
-    <TermsProvider key={state.tab} texts={terms}>
+    <TermsProvider key={showing} texts={terms}>
       <SheetHeader
         name={sheet.name}
         line={sheet.line}
@@ -240,27 +309,33 @@ function PlaySheet({
         ac={sheet.ac}
         armor={sheet.armor}
         padOpen={padOpen}
-        onTogglePad={() => {
-          setPadOpen((value) => !value)
-          if (!padOpen) toTop()
-        }}
+        loose={(padOpen && options.hp === 'inline') || checksOpen}
+        onTogglePad={
+          options.hp === 'dock'
+            ? undefined
+            : () => {
+                setPadOpen((value) => !value)
+                if (!padOpen && options.hp === 'inline') toTop()
+              }
+        }
         onSwitch={() => {
           setPadOpen(false)
           setOpen(undefined)
           onSwitch()
         }}
       >
-        {padOpen ? (
-          <HpPad
-            hp={state.hp}
-            maxHp={sheet.maxHp}
-            temp={state.temp}
-            afterDamage={(amount) => hpAfterDamage(state, amount)}
-            disabled={state.dead}
-            onDamage={(amount) => fromPad(takeDamage(state, sheet, amount))}
-            onHeal={(amount) => fromPad(heal(state, sheet, amount))}
-            onTemp={(amount) => fromPad(setTemp(state, amount))}
-            onClearTemp={() => fromPad(setTemp(state, 0))}
+        {padOpen && options.hp === 'inline' ? <HpPad {...hpPad} /> : null}
+        {options.skills === 'lookup' ? (
+          <ChecksLookup
+            checks={sheet.checks}
+            effects={state.effects}
+            expanded={checksOpen}
+            onToggle={() => {
+              setChecksOpen((value) => !value)
+              if (!checksOpen) toTop()
+            }}
+            open={open}
+            onOpen={onOpen}
           />
         ) : null}
         {state.concentration ? (
@@ -275,7 +350,12 @@ function PlaySheet({
         ) : null}
       </SheetHeader>
 
-      <main className="mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 pb-[120px] md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5">
+      <main
+        className={cn(
+          'mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5',
+          options.hp === 'dock' ? 'pb-[190px]' : 'pb-[120px]',
+        )}
+      >
         {down ? (
           <div className="grid gap-2.5 md:col-span-2">
             <StatusBanner
@@ -291,9 +371,17 @@ function PlaySheet({
             />
           </div>
         ) : null}
-        {state.tab === 'fight' ? (
-          <FightTab {...tab} conditions={CONDITIONS} describeEffect={describeEffect} />
-        ) : state.tab === 'spells' ? (
+        {showing === 'fight' ? (
+          <FightTab
+            {...tab}
+            conditions={CONDITIONS}
+            describeEffect={describeEffect}
+            spellsPlace={options.spells}
+            effectEnding={options.effects}
+          />
+        ) : showing === 'checks' ? (
+          <ChecksTab {...tab} />
+        ) : showing === 'spells' ? (
           <SpellsTab
             {...tab}
             choosing={choosing}
@@ -305,7 +393,7 @@ function PlaySheet({
               if (!value) toTop()
             }}
           />
-        ) : state.tab === 'bag' ? (
+        ) : showing === 'bag' ? (
           <BagTab {...tab} catalogue={catalogue} />
         ) : (
           <RestTab
@@ -330,6 +418,7 @@ function PlaySheet({
       {toast ? (
         <UndoToast
           message={toast.message}
+          aboveDock={options.hp === 'dock'}
           onUndo={
             toast.previous
               ? () => {
@@ -341,25 +430,63 @@ function PlaySheet({
         />
       ) : null}
 
+      {options.hp === 'dock' ? <HpDock {...hpPad} /> : null}
+      {padOpen && options.hp === 'sheet' ? (
+        <BottomSheet label="Change hit points" onClose={closePad} className="border-emerald-400">
+          <div className="flex items-center gap-2 px-1">
+            <Heart aria-hidden className={cn('size-6 shrink-0', TONE_TEXT.heal)} />
+            <b className="text-[30px] leading-none font-extrabold tabular-nums">{state.hp}</b>
+            <span className="text-muted-foreground tabular-nums">/ {sheet.maxHp} HP</span>
+            {state.temp ? (
+              <span className={cn('text-sm font-bold tabular-nums', TONE_TEXT.temp)}>
+                +{state.temp} temp
+              </span>
+            ) : null}
+            <button
+              type="button"
+              onClick={closePad}
+              className="text-muted-foreground ml-auto min-h-11 cursor-pointer px-2 text-[13px] font-semibold"
+            >
+              Close
+            </button>
+          </div>
+          <HpPad {...hpPad} />
+        </BottomSheet>
+      ) : null}
+
       <nav className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto grid max-w-[560px] grid-cols-4 px-1 md:max-w-[880px] md:px-5">
-          {PLAY_TABS.map((key) => (
+        <div className="mx-auto flex max-w-[560px] px-1 md:max-w-[880px] md:px-5">
+          {tabs.map((key) => (
             <button
               key={key}
               type="button"
-              aria-current={state.tab === key ? 'page' : undefined}
+              aria-current={showing === key ? 'page' : undefined}
               onClick={() => showTab(key)}
               className={cn(
-                'grid h-[62px] cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-transparent text-center text-xs font-bold [&_svg]:size-6',
-                state.tab === key ? 'border-t-primary text-foreground' : 'text-muted-foreground',
+                'grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-transparent text-center text-xs font-bold [&_svg]:size-6',
+                showing === key ? 'border-t-primary text-foreground' : 'text-muted-foreground',
               )}
             >
               {TAB_LABELS[key].icon}
               {TAB_LABELS[key].label}
             </button>
           ))}
+          <button
+            type="button"
+            aria-expanded={designing}
+            aria-label="Design options (prototype only)"
+            onClick={() => setDesigning(true)}
+            className="grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-amber-400 bg-amber-400/15 text-center text-xs font-bold text-amber-700 dark:text-amber-400 [&_svg]:size-6"
+          >
+            <SlidersHorizontal aria-hidden />
+            Design
+          </button>
         </div>
       </nav>
+
+      {designing ? (
+        <DesignOptionsDrawer options={options} onChoose={onOption} onClose={closeDesign} />
+      ) : null}
     </TermsProvider>
   )
 }

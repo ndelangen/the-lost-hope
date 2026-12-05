@@ -9,6 +9,7 @@ import { contentToText, pcStatLine } from './campaign'
 import { spells as librarySpells } from './library-spells'
 import type { Limited, PlayRules, PlayState, RulesSpell } from './play-prototype'
 import { freshState } from './play-prototype'
+import { sheetChecks, type SheetCheck } from './play-prototype-checks'
 import { PLAY_SAMPLES, type PlaySample } from './play-prototype-samples'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
 import {
@@ -71,6 +72,8 @@ export type Sheet = PlayRules & {
   scores: { id: AbilityId; label: string; score: number; modifier: number }[]
   saves: { id: AbilityId; label: string; bonus: number; proficient: boolean }[]
   skills: { label: string; bonus: number }[]
+  /** Every skill with what you add to the d20, trained or not. */
+  checks: SheetCheck[]
   facts: { label: string; value: string }[]
 }
 
@@ -248,6 +251,7 @@ export function buildSheet(input: {
       proficient: Boolean(stats.saves?.[id]),
     })),
     skills: block.skills.map(({ label, bonus }) => ({ label, bonus })),
+    checks: sheetChecks(stats.skills, block),
     facts: [
       { label: 'Initiative', value: signed(block.initiative) },
       { label: 'Speed', value: formatSpeed(stats.speed) },

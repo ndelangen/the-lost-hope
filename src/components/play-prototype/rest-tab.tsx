@@ -4,6 +4,7 @@ import { useState } from 'react'
 import {
   addEffect,
   adjustHitDice,
+  endDmEffects,
   hitDiceLeft,
   longRest,
   shortRest,
@@ -260,6 +261,13 @@ export function RestTab({
                 {button}
               </PlayButton>
             ))}
+            <PlayButton
+              size="sm"
+              disabled={!state.effects.some((effect) => effect.by === 'dm')}
+              onClick={() => act(endDmEffects)}
+            >
+              DM ends their effects
+            </PlayButton>
           </div>
           <p className="text-[13px]">
             <button

@@ -1,15 +1,12 @@
-import { Delete, Heart, ShieldPlus, Sword } from 'lucide-react'
+import { Heart, ShieldPlus, Sword } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
 import { Hint } from './layout'
+import { NumberKeys } from './number-keys'
 import { Term, TermNote } from './terms'
 import { TONES, type Tone } from './tones'
-
-const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
-const KEY =
-  'bg-muted active:bg-accent grid h-12 cursor-pointer place-items-center rounded-xl text-center text-[21px] font-bold'
 
 /**
  * The number pad under the HP button: type the amount, then say what it is. It never opens the
@@ -43,45 +40,7 @@ export function HpPad({
   const off = !amount || disabled
   return (
     <div className="bg-card grid gap-2 rounded-2xl border-2 border-emerald-400 p-2.5">
-      <output
-        aria-label="Amount"
-        className={cn(
-          'bg-muted grid h-[52px] place-items-center rounded-xl text-[32px] font-extrabold tabular-nums',
-          !digits && 'text-muted-foreground',
-        )}
-      >
-        {digits || '0'}
-      </output>
-      <div className="grid grid-cols-3 gap-1.5">
-        {DIGITS.map((digit) => (
-          <button
-            key={digit}
-            type="button"
-            className={KEY}
-            onClick={() => setDigits((current) => (current + digit).slice(0, 3))}
-          >
-            {digit}
-          </button>
-        ))}
-        <button type="button" className={cn(KEY, 'text-sm')} onClick={() => setDigits('')}>
-          Clear
-        </button>
-        <button
-          type="button"
-          className={KEY}
-          onClick={() => setDigits((current) => (current ? (current + '0').slice(0, 3) : ''))}
-        >
-          0
-        </button>
-        <button
-          type="button"
-          aria-label="Delete last digit"
-          className={KEY}
-          onClick={() => setDigits((current) => current.slice(0, -1))}
-        >
-          <Delete aria-hidden className="size-5" />
-        </button>
-      </div>
+      <NumberKeys digits={digits} onDigits={setDigits} />
       <div className="grid grid-cols-3 gap-1.5">
         <Apply
           tone="hurt"

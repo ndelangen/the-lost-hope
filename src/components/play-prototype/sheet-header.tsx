@@ -9,7 +9,7 @@ import { TONE_TEXT } from './tones'
 
 /**
  * The top of the sheet, always in reach: who you are, your hit points as one big button, and your
- * AC. Whatever opens from it (the HP pad, the concentration bar) shows right under.
+ * AC. Whatever opens from it (the HP pad, the skill lookup, the concentration bar) shows right under.
  */
 export function SheetHeader({
   name,
@@ -21,6 +21,7 @@ export function SheetHeader({
   ac,
   armor,
   padOpen,
+  loose,
   onTogglePad,
   onSwitch,
   children,
@@ -34,19 +35,22 @@ export function SheetHeader({
   ac: number
   armor?: string
   padOpen: boolean
-  onTogglePad: () => void
+  /** Something taller than a phone is open under the header: scroll with the page, don't pin. */
+  loose: boolean
+  /** Leave out when hit points are changed somewhere else: the box then only shows them. */
+  onTogglePad?: () => void
   onSwitch: () => void
   children?: ReactNode
 }) {
   const low = hp <= maxHp / 4
   const share = (hp / maxHp) * 100
   const tempShare = Math.min(100 - share, (temp / maxHp) * 100)
+  const HpBox = onTogglePad ? 'button' : 'div'
   return (
     <header
       className={cn(
         'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
-        // An open pad is taller than a phone: let the page scroll instead of pinning it.
-        padOpen ? 'static' : 'sticky top-0',
+        loose ? 'static' : 'sticky top-0',
       )}
     >
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">
@@ -71,13 +75,18 @@ export function SheetHeader({
           </button>
         </div>
         <div className="flex items-stretch gap-2">
-          <button
-            type="button"
-            aria-expanded={padOpen}
-            aria-label="Change hit points"
-            onClick={onTogglePad}
+          <HpBox
+            {...(onTogglePad
+              ? {
+                  type: 'button',
+                  'aria-expanded': padOpen,
+                  'aria-label': 'Change hit points',
+                  onClick: onTogglePad,
+                }
+              : {})}
             className={cn(
-              'bg-card grid min-h-[60px] min-w-0 flex-1 cursor-pointer gap-[5px] rounded-2xl border-2 px-3 py-2 text-left',
+              'bg-card grid min-h-[60px] min-w-0 flex-1 gap-[5px] rounded-2xl border-2 px-3 py-2 text-left',
+              onTogglePad && 'cursor-pointer',
               padOpen && 'border-emerald-400',
             )}
           >
@@ -105,9 +114,11 @@ export function SheetHeader({
                   <ShieldPlus aria-hidden className="size-[15px]" />+{temp} temp
                 </span>
               ) : null}
-              <span className="text-muted-foreground ml-auto text-[13px]">
-                {padOpen ? 'Close' : 'Tap to change'}
-              </span>
+              {onTogglePad ? (
+                <span className="text-muted-foreground ml-auto text-[13px]">
+                  {padOpen ? 'Close' : 'Tap to change'}
+                </span>
+              ) : null}
             </span>
             <span className="bg-muted flex h-1.5 overflow-hidden rounded-full">
               <i
@@ -116,7 +127,7 @@ export function SheetHeader({
               />
               <i className="block h-full bg-sky-400" style={{ width: `${tempShare}%` }} />
             </span>
-          </button>
+          </HpBox>
           <div
             title={armor}
             className="bg-card grid min-w-[58px] place-items-center content-center rounded-2xl border-2 px-2 py-1"

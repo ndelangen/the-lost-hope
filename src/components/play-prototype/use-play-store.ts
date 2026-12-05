@@ -1,12 +1,17 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
 import type { PlayState } from '#/lib/play-prototype'
+import { readDesignOptions, type DesignOptions } from '#/lib/play-prototype-options'
 
 /**
- * What the player sheet prototype keeps on this device: who the player is, and each character's
- * sheet. Nothing is synced; a real store comes later.
+ * What the player sheet prototype keeps on this device: who the player is, each character's
+ * sheet, and the design options the reviewer picked. Nothing is synced; a real store comes later.
  */
-export type PlayStore = { pc: string | null; sheets: Record<string, PlayState> }
+export type PlayStore = {
+  pc: string | null
+  sheets: Record<string, PlayState>
+  options: Partial<DesignOptions>
+}
 
 const STORAGE_KEY = 'lost-hope:play-prototype:v1'
 /** Tells every reader in this window that the sheet changed; `storage` only reaches others. */
@@ -14,7 +19,7 @@ const CHANGE_EVENT = 'lost-hope:play-prototype'
 /** What the server and the first client frame see, before the browser's storage is read. */
 const NOT_LOADED = Symbol('not loaded')
 
-const EMPTY: PlayStore = { pc: null, sheets: {} }
+const EMPTY: PlayStore = { pc: null, sheets: {}, options: {} }
 
 function readRaw(): string | null {
   try {
@@ -31,6 +36,7 @@ function parse(raw: string | null): PlayStore {
     return {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
       sheets: stored.sheets && typeof stored.sheets === 'object' ? stored.sheets : {},
+      options: readDesignOptions(stored.options),
     }
   } catch {
     return EMPTY
