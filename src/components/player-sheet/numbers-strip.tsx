@@ -74,7 +74,7 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
               number.changed && 'border-amber-400/55',
             )}
           >
-            <span className="text-muted-foreground max-w-full truncate text-[10px] leading-tight font-bold uppercase">
+            <span className="text-muted-foreground max-w-full truncate text-[10px] leading-tight font-bold uppercase [&_button]:[text-transform:inherit]">
               <Rule rule={number.rule}>{number.label}</Rule>
             </span>
             <b className={cn('text-[17px] tabular-nums', number.changed && TONE_TEXT.cond)}>
