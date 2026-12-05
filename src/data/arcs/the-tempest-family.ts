@@ -216,7 +216,9 @@ export default createArc({
       scene: refs.scenes.taking_back_a_battle_cruiser,
       events: [refs.events.n2_e220, refs.events.n2_e222, refs.events.n2_e223],
       notes: [
-        ['Resume at the unopened bridge. The crystal room and lower deck are still unexplored.'],
+        [
+          'Resume at the unopened bridge. The party has yet to enter the crystal room or explore the lower deck.',
+        ],
       ],
     },
     {
