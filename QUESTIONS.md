@@ -508,6 +508,7 @@ Build one only when the party pushes on it.
 - Are the shipwright’s favors still owed, and what will Onana pay?
   - Little Purple was delivered unfinished. Onana offered its return and repair for the recovery mission and dismissed the favors during wartime, but Esia did not release the party. Further payment was deferred. Ride the Lightning was not yet recovered when play stopped.
   - Part 1, 02:08 through 02:20. The instant-rest and healing supplies were discussed and consumed inconsistently, so exact remaining potion counts are not recorded.
+  - Planned in Onana sends the party on: his letter asks Light to grant the party a reward that matches their deeds. What Light gives them when they hand it over is not decided (Norbert, 2026-12-05: keep it open for now).
 
 - What did Jim know about Light, and how did the Hand track the party?
   - Jim’s decoded farewell warns that Light knows more than he tells them. Separately, Auren says he obtained Hand documents recording the party’s movements. Neither statement reveals Light’s hidden plan or confirms that Roberto’s pages themselves reveal a location.
