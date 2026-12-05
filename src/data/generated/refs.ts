@@ -549,6 +549,7 @@ export const refs = {
     snowy_mountains: ref('location', 'snowy_mountains'),
     the_blackstone: ref('location', 'the_blackstone'),
     the_sullen_monk: ref('location', 'the_sullen_monk'),
+    the_turret: ref('location', 'the_turret'),
     the_crater_bridge: ref('location', 'the_crater_bridge'),
     puzzle_room: ref('location', 'puzzle_room'),
     penelope_s_alchemy_shop: ref('location', 'penelope_s_alchemy_shop'),
@@ -857,6 +858,7 @@ export const refs = {
   },
   scenes: {
     borris_shutters_the_casino: ref('scene', 'borris_shutters_the_casino'),
+    borris_settles_in_at_the_turret: ref('scene', 'borris_settles_in_at_the_turret'),
     the_hand_comes_for_jim: ref('scene', 'the_hand_comes_for_jim'),
     the_green_pulse_over_the_sky_islands: ref('scene', 'the_green_pulse_over_the_sky_islands'),
     the_green_beam_over_the_sky_islands: ref('scene', 'the_green_beam_over_the_sky_islands'),
