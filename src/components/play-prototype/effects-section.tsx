@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 
 import { RuleExplanation } from '#/components/rule-term'
 import { MAX_EXHAUSTION, type PlayEffect } from '#/lib/play-prototype'
-import { endsOnYourTurn, whoEnds, type DesignOptions } from '#/lib/play-prototype-options'
 import type { LastingEffect } from '#/lib/play-prototype-sheet'
 import { ruleRef } from '#/lib/rules'
 import { cn } from '#/lib/utils'
@@ -24,14 +23,13 @@ const LEAD = (
 
 /**
  * "On you right now": the conditions and effects on the character, your exhaustion, and what the
- * campaign left on you for good. Each is one line that opens what it does and who takes it off;
+ * campaign left on you for good. Each is one line that opens what it does and a button to end it, the DM's too;
  * what an effect asks of you every turn stays visible under its line.
  */
 export function EffectsSection({
   effects,
   exhaustion,
   lasting,
-  ending,
   conditions,
   open,
   onOpen,
@@ -44,8 +42,6 @@ export function EffectsSection({
   effects: readonly PlayEffect[]
   exhaustion: number
   lasting: readonly LastingEffect[]
-  /** The design option: who ends an effect the DM put there. */
-  ending: DesignOptions['effects']
   /** The conditions a player can mark on themselves. */
   conditions: readonly { key: string; name: string }[]
   open: string | undefined
@@ -76,7 +72,6 @@ export function EffectsSection({
         <RowList>
           {effects.map((effect) => {
             const id = `effect:${effect.id}:info`
-            const yours = whoEnds(effect, ending) === 'you'
             const lines = standing(effect)
             return (
               <CompactRow
@@ -114,25 +109,11 @@ export function EffectsSection({
                     Lasts <b>{effect.duration}</b>.{' '}
                     {effect.by === 'dm' ? 'From your DM.' : 'Added by you.'}
                   </p>
-                  {yours ? (
-                    <>
-                      {ending === 'timed' && effect.by === 'dm' ? (
-                        <Hint>It runs out on your own turn, so you take it off.</Hint>
-                      ) : null}
-                      <div>
-                        <PlayButton size="sm" onClick={() => onEnd(effect)}>
-                          <X aria-hidden /> This ended
-                        </PlayButton>
-                      </div>
-                    </>
-                  ) : (
-                    <p className="rounded-[10px] border border-amber-400/50 bg-amber-400/10 px-2.5 py-2 text-sm">
-                      {ending === 'timed' && !endsOnYourTurn(effect)
-                        ? 'Only your DM knows when this is over, so they take it off. '
-                        : 'Your DM takes this off when it’s over. '}
-                      It leaves your sheet by itself.
-                    </p>
-                  )}
+                  <div>
+                    <PlayButton size="sm" onClick={() => onEnd(effect)}>
+                      <X aria-hidden /> This ended
+                    </PlayButton>
+                  </div>
                 </Inline>
               </CompactRow>
             )

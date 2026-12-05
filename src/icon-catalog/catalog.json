@@ -198811,6 +198811,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/poker-hand.html",
       "usedIn": [
         "src/data/locations/gambling-deck.ts",
+        "src/data/locations/the-turret.ts",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -261404,7 +261405,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
       "usedIn": [
-        "src/components/play-prototype/bag-tab.tsx"
+        "src/components/play-prototype/bag-tab.tsx",
+        "src/components/play-prototype/screen.tsx"
       ]
     },
     {
@@ -270266,8 +270268,8 @@
         "src/components/dm/shop/price-cell.tsx",
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/library/creature-option-toggles.tsx",
-        "src/components/play-prototype/design-options.tsx",
         "src/components/play-prototype/prepared-chooser.tsx",
+        "src/components/play-prototype/settings-sheet.tsx",
         "src/components/player-screen/jims-letter-words-control.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -276376,7 +276378,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/cloud-off",
       "usedIn": [
-        "src/components/play-prototype/rest-tab.tsx",
+        "src/components/play-prototype/settings-sheet.tsx",
         "src/components/play-prototype/sheet-header.tsx"
       ]
     },
@@ -294464,7 +294466,6 @@
       "sourceUrl": "https://lucide.dev/icons/link-2",
       "usedIn": [
         "src/components/dm/group-save-tracker.tsx",
-        "src/components/play-prototype/design-options.tsx",
         "src/components/player-screen/group-save-on-screen.tsx"
       ]
     },
@@ -310273,7 +310274,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/settings",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/sheet-header.tsx"
+      ]
     },
     {
       "id": "lucide/Settings2",
@@ -312467,9 +312470,7 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sliders-horizontal",
-      "usedIn": [
-        "src/components/play-prototype/screen.tsx"
-      ]
+      "usedIn": []
     },
     {
       "id": "lucide/SlidersVertical",

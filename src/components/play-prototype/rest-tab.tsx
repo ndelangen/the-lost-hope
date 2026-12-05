@@ -1,11 +1,8 @@
-import { BedDouble, CircleHelp, CloudOff, Coffee, Dices } from 'lucide-react'
+import { BedDouble, Coffee, Dices } from 'lucide-react'
 import { useState } from 'react'
 
 import {
-  addEffect,
   adjustHitDice,
-  changeExhaustion,
-  endDmEffects,
   hitDiceLeft,
   hitDieHealing,
   longRest,
@@ -13,7 +10,6 @@ import {
   shortRestReturns,
   spendHitDie,
 } from '#/lib/play-prototype'
-import { SAMPLE_DM_EFFECTS } from '#/lib/play-prototype-samples'
 import { signed } from '#/lib/stat-block'
 
 import { Pips, PlayButton } from './controls'
@@ -23,18 +19,9 @@ import { COLUMN, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
-/** The player's own settings, and the prototype's switches that stand in for the real thing. */
-export type RestSettings = {
-  help: boolean
-  onHelp: (help: boolean) => void
-  /** Prototype-only: pretend the phone lost its connection. */
-  offline: boolean
-  onOffline: (offline: boolean) => void
-}
-
 /**
  * The Rest tab: a short rest (spend hit dice of each size by typing what the die showed, then
- * finish), a long rest, choosing prepared spells, and your settings.
+ * finish), a long rest, and choosing prepared spells.
  */
 export function RestTab({
   sheet,
@@ -47,8 +34,6 @@ export function RestTab({
   afterRest,
   onChoosing,
   onLongRest,
-  onReset,
-  settings,
 }: TabProps & {
   /** The prepared-spells checklist is open, and whether a long rest opened it. */
   choosing: boolean
@@ -56,8 +41,6 @@ export function RestTab({
   onChoosing: (choosing: boolean) => void
   /** The long rest is done: the sheet moves on to choosing prepared spells. */
   onLongRest: () => void
-  onReset: () => void
-  settings: RestSettings
 }) {
   const [rolled, setRolled] = useState<Record<number, string>>({})
   const returns = shortRestReturns(state, sheet)
@@ -237,102 +220,6 @@ export function RestTab({
         </SheetSection>
         {afterRest ? null : prepared}
       </div>
-
-      <div className={COLUMN}>
-        <SheetSection title="Your settings">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={settings.help}
-            onClick={() => settings.onHelp(!settings.help)}
-            className="bg-card flex min-h-12 w-full cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-1.5 text-left"
-          >
-            <CircleHelp aria-hidden className="size-5 shrink-0" />
-            <span className="min-w-0 flex-1">
-              <b className="block leading-tight">Help and explanations</b>
-              <small className="text-muted-foreground block text-[13px]">
-                {settings.help
-                  ? 'On: hints, tappable rule words and the why behind a warning.'
-                  : 'Off: numbers and buttons only.'}
-              </small>
-            </span>
-            <Switch on={settings.help} />
-          </button>
-        </SheetSection>
-
-        <SheetSection title="Prototype tools">
-          <Hint>
-            In the real app your DM does these from their side. Here you can fake it to see what
-            happens.
-          </Hint>
-          <div className="grid grid-cols-2 gap-2">
-            {SAMPLE_DM_EFFECTS.map(({ button, ...effect }) => (
-              <PlayButton
-                key={button}
-                size="sm"
-                onClick={() =>
-                  act((current) => ({
-                    state: addEffect(current, effect),
-                    said: `(Prototype) The DM put ${effect.name} on you.`,
-                  }))
-                }
-              >
-                {button}
-              </PlayButton>
-            ))}
-            <PlayButton size="sm" onClick={() => act((current) => changeExhaustion(current, 1))}>
-              DM exhausts you
-            </PlayButton>
-            <PlayButton
-              size="sm"
-              disabled={!state.effects.some((effect) => effect.by === 'dm')}
-              onClick={() => act(endDmEffects)}
-            >
-              DM ends their effects
-            </PlayButton>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={settings.offline}
-            onClick={() => settings.onOffline(!settings.offline)}
-            className="bg-card flex min-h-12 w-full cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-1.5 text-left"
-          >
-            <CloudOff aria-hidden className="size-5 shrink-0" />
-            <span className="min-w-0 flex-1">
-              <b className="block leading-tight">Pretend offline</b>
-              <small className="text-muted-foreground block text-[13px]">
-                Changes you make count as not saved yet, at the top of the sheet, until you switch
-                this off.
-              </small>
-            </span>
-            <Switch on={settings.offline} />
-          </button>
-          <p className="text-[13px]">
-            <button
-              type="button"
-              onClick={onReset}
-              className="cursor-pointer border-b-[1.5px] border-dotted border-current"
-            >
-              Reset prototype
-            </button>{' '}
-            <span className="text-muted-foreground">puts everything back to the start.</span>
-          </p>
-        </SheetSection>
-      </div>
     </>
-  )
-}
-
-function Switch({ on }: { on: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`flex h-7 w-12 shrink-0 items-center rounded-full border-2 px-0.5 ${
-        on ? 'border-primary bg-primary justify-end' : 'border-input justify-start'
-      }`}
-    >
-      <i className={`block size-5 rounded-full ${on ? 'bg-primary-foreground' : 'bg-input'}`} />
-    </span>
   )
 }
