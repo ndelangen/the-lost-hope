@@ -100,4 +100,10 @@ export const SAMPLE_DM_EFFECTS: readonly (Omit<PlayEffect, 'id'> & { button: str
     by: 'dm',
     about: { kind: 'spell', key: 'bless' },
   },
+  {
+    button: 'DM exhausts you',
+    name: 'Exhaustion 1',
+    duration: 'until you finish a long rest',
+    by: 'dm',
+  },
 ]

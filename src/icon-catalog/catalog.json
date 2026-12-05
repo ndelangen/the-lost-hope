@@ -261404,8 +261404,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
       "usedIn": [
-        "src/components/play-prototype/bag-tab.tsx",
-        "src/components/play-prototype/screen.tsx"
+        "src/components/play-prototype/bag-tab.tsx"
       ]
     },
     {
@@ -270264,6 +270263,7 @@
         "src/components/dm/shop/price-cell.tsx",
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/library/creature-option-toggles.tsx",
+        "src/components/play-prototype/design-options.tsx",
         "src/components/play-prototype/spells-tab.tsx",
         "src/components/player-screen/jims-letter-words-control.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
@@ -270699,6 +270699,7 @@
       "sourceUrl": "https://lucide.dev/icons/chevron-down",
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
+        "src/components/play-prototype/checks-lookup.tsx",
         "src/components/play-prototype/layout.tsx",
         "src/components/ui/select.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
@@ -279068,7 +279069,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/delete",
       "usedIn": [
-        "src/components/play-prototype/hp-pad.tsx",
+        "src/components/play-prototype/number-keys.tsx",
         "src/components/play/hp-pad.tsx"
       ]
     },
@@ -289747,7 +289748,9 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/heart",
       "usedIn": [
+        "src/components/play-prototype/hp-dock.tsx",
         "src/components/play-prototype/hp-pad.tsx",
+        "src/components/play-prototype/screen.tsx",
         "src/components/play-prototype/sheet-header.tsx",
         "src/components/play-prototype/status-banner.tsx",
         "src/lib/condition-icons.tsx"
@@ -294448,6 +294451,7 @@
       "sourceUrl": "https://lucide.dev/icons/link-2",
       "usedIn": [
         "src/components/dm/group-save-tracker.tsx",
+        "src/components/play-prototype/design-options.tsx",
         "src/components/player-screen/group-save-on-screen.tsx"
       ]
     },
@@ -294619,6 +294623,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/list-checks",
       "usedIn": [
+        "src/components/play-prototype/screen.tsx",
         "src/components/quest-catalogue.tsx"
       ]
     },
@@ -305676,6 +305681,7 @@
         "src/components/dm/shop/quantity-stepper.tsx",
         "src/components/play-prototype/bag-tab.tsx",
         "src/components/play-prototype/controls.tsx",
+        "src/components/play-prototype/effects-section.tsx",
         "src/components/play-prototype/fight-tab.tsx",
         "src/components/play/condition-panel.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
@@ -309595,6 +309601,7 @@
       "usedIn": [
         "src/components/dm/location-parent-picker.tsx",
         "src/components/play-prototype/bag-tab.tsx",
+        "src/components/play-prototype/checks-lookup.tsx",
         "src/components/ui/search-input.tsx"
       ]
     },
@@ -311198,6 +311205,7 @@
       "sourceUrl": "https://lucide.dev/icons/shield-plus",
       "usedIn": [
         "src/components/dm/encounter/hp-control.tsx",
+        "src/components/play-prototype/hp-dock.tsx",
         "src/components/play-prototype/hp-pad.tsx",
         "src/components/play-prototype/sheet-header.tsx",
         "src/components/play/hp-pad.tsx"
@@ -312441,7 +312449,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sliders-horizontal",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/screen.tsx"
+      ]
     },
     {
       "id": "lucide/SlidersVertical",
@@ -312865,6 +312875,7 @@
       "sourceUrl": "https://lucide.dev/icons/sparkle",
       "usedIn": [
         "src/components/play-prototype/screen.tsx",
+        "src/components/play-prototype/slot-strip.tsx",
         "src/components/play-prototype/spell-row.tsx",
         "src/components/play-prototype/spells-tab.tsx"
       ]
@@ -320831,6 +320842,7 @@
         "src/components/dm/dm-quick-links.tsx",
         "src/components/dm/encounter/combatant-acts.tsx",
         "src/components/dm/encounter/hp-control.tsx",
+        "src/components/play-prototype/hp-dock.tsx",
         "src/components/play-prototype/hp-pad.tsx",
         "src/components/play-prototype/screen.tsx",
         "src/components/play/hp-pad.tsx",
@@ -328391,7 +328403,8 @@
         "src/components/dm/shop/stock-list.tsx",
         "src/components/image-viewer.tsx",
         "src/components/play-prototype/bag-tab.tsx",
-        "src/components/play-prototype/fight-tab.tsx",
+        "src/components/play-prototype/effects-section.tsx",
+        "src/components/play-prototype/hp-dock.tsx",
         "src/components/play/hp-pad.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",

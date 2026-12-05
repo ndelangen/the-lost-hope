@@ -6,7 +6,8 @@ import { concentrationDc } from './encounter-combat'
  * table and only their results are told to the sheet.
  */
 
-export const PLAY_TABS = ['fight', 'spells', 'bag', 'rest'] as const
+/** In nav order. `checks` only shows under the design option that gives skill checks a tab. */
+export const PLAY_TABS = ['fight', 'checks', 'spells', 'bag', 'rest'] as const
 export type PlayTab = (typeof PLAY_TABS)[number]
 
 export const COINS = ['pp', 'gp', 'sp', 'cp'] as const
@@ -494,6 +495,16 @@ export function endEffect(state: PlayState, id: number): Change {
   return say(
     { ...state, effects: state.effects.filter((candidate) => candidate !== effect) },
     `${effect.name} ended.`,
+  )
+}
+
+/** The DM takes off everything they put on you. In the prototype a button stands in for them. */
+export function endDmEffects(state: PlayState): Change {
+  const ended = state.effects.filter((effect) => effect.by === 'dm')
+  if (!ended.length) return say(state)
+  return say(
+    { ...state, effects: state.effects.filter((effect) => effect.by !== 'dm') },
+    `Your DM ended ${ended.map((effect) => effect.name).join(' and ')}.`,
   )
 }
 

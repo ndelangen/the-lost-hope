@@ -12,6 +12,7 @@ import {
   curePoison,
   deathSave,
   dropToOneInstead,
+  endDmEffects,
   endConcentration,
   freshState,
   heal,
@@ -279,6 +280,18 @@ describe('abilities, pools and effects', () => {
       by: 'dm',
     })
     expect(twice.effects.map((effect) => effect.id)).toEqual([1, 2])
+  })
+
+  it('lets the DM end what they put on you, and nothing of yours', () => {
+    const both = addEffect(addCondition(fresh(), 'prone', 'Prone').state, {
+      name: 'Bless',
+      duration: '1 minute',
+      by: 'dm',
+    })
+    const { state, said } = endDmEffects(both)
+    expect(state.effects.map((effect) => effect.name)).toEqual(['Prone'])
+    expect(said).toBe('Your DM ended Bless.')
+    expect(endDmEffects(state).state).toBe(state)
   })
 })
 
