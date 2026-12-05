@@ -30,6 +30,7 @@ import the_hand_comes_for_jim from './the-hand-comes-for-jim.ts'
 import the_helm from './the-helm.ts'
 import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.ts'
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
+import the_sky_islands_at_war from './the-sky-islands-at-war.ts'
 import two_crews_one_crystal from './two-crews-one-crystal.ts'
 import whose_ship_now from './whose-ship-now.ts'
 
@@ -53,6 +54,7 @@ export default {
   whose_ship_now,
   garran_comes_for_the_cruiser,
   onana_sends_the_party_on,
+  the_sky_islands_at_war,
   fix_s_last_delivery,
   four_stomps_under_the_moon,
   light_walks_auren_through_fajanet,
