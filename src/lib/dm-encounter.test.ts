@@ -6,6 +6,7 @@ import { Scene, SceneBeatFight, type SceneBeat } from '#/definitions/scene'
 import {
   combatantPlans,
   encounterDifficulty,
+  presetScenes,
   sceneAllies,
   sceneEnemies,
   sceneFights,
@@ -113,6 +114,15 @@ describe('a beat’s fight', () => {
 describe('combatantPlans', () => {
   const cruiser = { ref: 'scene', key: 'taking_back_a_battle_cruiser' } as const
   const breaker = { ref: 'npc', key: 'hand_breaker' } as const
+
+  it('offers the remaining cruiser fights without the completed barracks fight', () => {
+    const presets = presetScenes(cruiser).find(({ ref }) => ref.key === cruiser.key)?.presets
+
+    expect(presets?.map(({ title }) => title)).not.toContain('The Barracks')
+    expect(presets?.find(({ title }) => title === 'The Helm')?.preset.creatures).toContainEqual(
+      refs.npcs.ilsa_corrow,
+    )
+  })
 
   it('shows the plan of every fight a creature is in until one is brought in', () => {
     const encounter = { ...emptyEncounter(), scene: cruiser }
