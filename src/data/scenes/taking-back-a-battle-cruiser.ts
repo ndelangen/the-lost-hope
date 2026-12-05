@@ -510,7 +510,7 @@ export default createScene({
               ' aims there.',
             ],
             [
-              'The players already know he wears a blindfold and never misses a step: invisibility is no trick against a man who never needed to see.',
+              'The players already know he wears a blindfold and never misses a step. How he perceives, and why he wears the blindfold, is not decided: let it feel uncanny, and explain nothing.',
             ],
           ],
         },
