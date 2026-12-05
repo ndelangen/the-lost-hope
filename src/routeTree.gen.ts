@@ -15,6 +15,7 @@ import { Route as DisplayRouteImport } from './routes/display'
 import { Route as DmRouteRouteImport } from './routes/dm/route'
 import { Route as IntroRouteImport } from './routes/intro'
 import { Route as NovelRouteImport } from './routes/novel'
+import { Route as PlayRouteImport } from './routes/play'
 import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as BeastsIndexRouteImport } from './routes/beasts/index'
@@ -98,6 +99,11 @@ const IntroRoute = IntroRouteImport.update({
 const NovelRoute = NovelRouteImport.update({
   id: '/novel',
   path: '/novel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuestionsRoute = QuestionsRouteImport.update({
@@ -378,6 +384,7 @@ export interface FileRoutesByFullPath {
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
+  '/play': typeof PlayRoute
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
@@ -439,6 +446,7 @@ export interface FileRoutesByTo {
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
+  '/play': typeof PlayRoute
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
@@ -502,6 +510,7 @@ export interface FileRoutesById {
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
+  '/play': typeof PlayRoute
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
@@ -566,6 +575,7 @@ export interface FileRouteTypes {
     | '/display'
     | '/intro'
     | '/novel'
+    | '/play'
     | '/questions'
     | '/search'
     | '/dm/now'
@@ -627,6 +637,7 @@ export interface FileRouteTypes {
     | '/display'
     | '/intro'
     | '/novel'
+    | '/play'
     | '/questions'
     | '/search'
     | '/dm/now'
@@ -689,6 +700,7 @@ export interface FileRouteTypes {
     | '/display'
     | '/intro'
     | '/novel'
+    | '/play'
     | '/questions'
     | '/search'
     | '/dm/now'
@@ -752,6 +764,7 @@ export interface RootRouteChildren {
   DisplayRoute: typeof DisplayRoute
   IntroRoute: typeof IntroRoute
   NovelRoute: typeof NovelRoute
+  PlayRoute: typeof PlayRoute
   QuestionsRoute: typeof QuestionsRoute
   SearchRoute: typeof SearchRoute
   LettersBookOfGruumshRoute: typeof LettersBookOfGruumshRoute
@@ -836,6 +849,13 @@ declare module '@tanstack/react-router' {
       path: '/novel'
       fullPath: '/novel'
       preLoaderRoute: typeof NovelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/questions': {
@@ -1263,6 +1283,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisplayRoute: DisplayRoute,
   IntroRoute: IntroRoute,
   NovelRoute: NovelRoute,
+  PlayRoute: PlayRoute,
   QuestionsRoute: QuestionsRoute,
   SearchRoute: SearchRoute,
   LettersBookOfGruumshRoute: LettersBookOfGruumshRoute,

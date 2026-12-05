@@ -1,0 +1,134 @@
+import { ArrowLeftRight, Heart, ShieldPlus } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+import { Avatar } from '#/components/ui/avatar'
+import { DEFAULT_AVATAR } from '#/definitions/media'
+import { cn } from '#/lib/utils'
+
+import { TONE_TEXT } from './tones'
+
+/**
+ * The top of the sheet, always in reach: who you are, your hit points as one big button, and your
+ * AC. Whatever opens from it (the HP pad, the concentration bar) shows right under.
+ */
+export function SheetHeader({
+  name,
+  line,
+  avatar,
+  hp,
+  maxHp,
+  temp,
+  ac,
+  armor,
+  padOpen,
+  onTogglePad,
+  onSwitch,
+  children,
+}: {
+  name: string
+  line: string
+  avatar?: string
+  hp: number
+  maxHp: number
+  temp: number
+  ac: number
+  armor?: string
+  padOpen: boolean
+  onTogglePad: () => void
+  onSwitch: () => void
+  children?: ReactNode
+}) {
+  const low = hp <= maxHp / 4
+  const share = (hp / maxHp) * 100
+  const tempShare = Math.min(100 - share, (temp / maxHp) * 100)
+  return (
+    <header
+      className={cn(
+        'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
+        // An open pad is taller than a phone: let the page scroll instead of pinning it.
+        padOpen ? 'static' : 'sticky top-0',
+      )}
+    >
+      <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Avatar
+            src={avatar ?? DEFAULT_AVATAR}
+            sizes="38px"
+            maxWidth={128}
+            loading="eager"
+            className="size-[38px] border"
+          />
+          <div className="min-w-0 flex-1 leading-tight">
+            <b className="text-[17px]">{name}</b>
+            <div className="text-muted-foreground text-[13px]">{line}</div>
+          </div>
+          <button
+            type="button"
+            onClick={onSwitch}
+            className="text-muted-foreground active:bg-muted inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 text-[13px] font-semibold"
+          >
+            <ArrowLeftRight aria-hidden className="size-5" /> Switch PC
+          </button>
+        </div>
+        <div className="flex items-stretch gap-2">
+          <button
+            type="button"
+            aria-expanded={padOpen}
+            aria-label="Change hit points"
+            onClick={onTogglePad}
+            className={cn(
+              'bg-card grid min-h-[60px] min-w-0 flex-1 cursor-pointer gap-[5px] rounded-2xl border-2 px-3 py-2 text-left',
+              padOpen && 'border-emerald-400',
+            )}
+          >
+            <span className="flex items-baseline gap-2">
+              <Heart
+                aria-hidden
+                className={cn('size-5 shrink-0 self-center', TONE_TEXT[low ? 'hurt' : 'heal'])}
+              />
+              <span
+                className={cn(
+                  'text-[26px] leading-none font-extrabold tabular-nums',
+                  low && TONE_TEXT.hurt,
+                )}
+              >
+                {hp}
+              </span>
+              <span className="text-muted-foreground tabular-nums">/ {maxHp} HP</span>
+              {temp ? (
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-[3px] text-sm font-bold tabular-nums',
+                    TONE_TEXT.temp,
+                  )}
+                >
+                  <ShieldPlus aria-hidden className="size-[15px]" />+{temp} temp
+                </span>
+              ) : null}
+              <span className="text-muted-foreground ml-auto text-[13px]">
+                {padOpen ? 'Close' : 'Tap to change'}
+              </span>
+            </span>
+            <span className="bg-muted flex h-1.5 overflow-hidden rounded-full">
+              <i
+                className={cn('block h-full', low ? 'bg-red-400' : 'bg-emerald-400')}
+                style={{ width: `${share}%` }}
+              />
+              <i className="block h-full bg-sky-400" style={{ width: `${tempShare}%` }} />
+            </span>
+          </button>
+          <div
+            title={armor}
+            className="bg-card grid min-w-[58px] place-items-center content-center rounded-2xl border-2 px-2 py-1"
+          >
+            <span className="text-muted-foreground text-[11px] font-bold tracking-wider uppercase">
+              AC
+            </span>
+            <b className="text-[22px] leading-tight tabular-nums">{ac}</b>
+          </div>
+        </div>
+        {children}
+      </div>
+    </header>
+  )
+}
