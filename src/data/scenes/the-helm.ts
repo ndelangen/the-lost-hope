@@ -4,6 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The Helm',
+  illustrations: ['/assets/scenes/the-helm.webp'],
   location: refs.locations.ride_the_lightning_main_deck,
   battleMaps: [refs.locations.ride_the_lightning_main_deck],
   npcs: [
