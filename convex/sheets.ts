@@ -4,13 +4,16 @@ import { v } from 'convex/values'
 import type { Doc } from './_generated/dataModel'
 import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
 import {
+  applyChange,
   attune,
   checkFields,
   coin,
   effect,
   freshSheet,
   itemRef,
+  sheetChange,
   sheetFields,
+  spellRef,
   spentCounter,
   step,
   steppedField,
@@ -20,6 +23,15 @@ import {
 } from './model'
 
 const pc = v.string()
+
+/** Every optional field of a sheet, unset: what a change that cleared one has to write. */
+const clearedOptionals = {
+  down: undefined,
+  concentration: undefined,
+  concentrationCheck: undefined,
+  lostConcentration: undefined,
+  companion: undefined,
+} satisfies Partial<Record<keyof SheetFields, undefined>>
 
 async function findSheet(ctx: QueryCtx, key: string) {
   return ctx.db
@@ -45,13 +57,21 @@ export const get = query({
   handler: (ctx, args) => findSheet(ctx, args.pc),
 })
 
-/** Starts a PC's live sheet rested, at the given HP (their max HP from the build). */
+/**
+ * Starts a PC's live sheet rested, at the given HP (their max HP from the build) and with the
+ * spells the build has them prepare.
+ */
 export const create = mutation({
-  args: { pc, hp: v.number() },
+  args: { pc, hp: v.number(), prepared: v.optional(v.array(spellRef)) },
   handler: async (ctx, args) => {
     const existing = await findSheet(ctx, args.pc)
     if (existing) return existing._id
-    return ctx.db.insert('sheets', { pc: args.pc, ...freshSheet(args.hp), updatedAt: Date.now() })
+    return ctx.db.insert('sheets', {
+      pc: args.pc,
+      ...freshSheet(args.hp),
+      prepared: args.prepared ?? [],
+      updatedAt: Date.now(),
+    })
   },
 })
 
@@ -63,12 +83,32 @@ export const set = mutation({
   },
 })
 
+/**
+ * Applies a player's action, or several in order, as one write: the whole of it lands or none of
+ * it. An undo is the same call with the changes the other way round.
+ */
+export const change = mutation({
+  args: { pc, changes: v.array(sheetChange) },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    const now = Date.now()
+    const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
+    const next = args.changes.reduce((current, entry) => applyChange(current, entry, now), fields)
+    // Spread first so an optional field the changes cleared is written as undefined, which unsets it.
+    await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
+  },
+})
+
 /** Ends concentration. */
 export const endConcentration = mutation({
   args: { pc },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
-    await ctx.db.patch(sheet._id, { concentration: undefined, updatedAt: Date.now() })
+    await ctx.db.patch(sheet._id, {
+      concentration: undefined,
+      concentrationCheck: undefined,
+      updatedAt: Date.now(),
+    })
   },
 })
 

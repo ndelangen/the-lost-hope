@@ -1,31 +1,27 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
 /**
- * The player sheet prototype is a local-dev tool for review; the public site never ships it. The
- * screen and everything it reads (stat blocks, the library, the sample data) load only in dev.
+ * The player sheet: a player picks their character and plays them from a phone. It renders in
+ * the browser only, because the sheet's state comes from the live store over a socket. The
+ * screen, and with it the Convex client, is its own chunk that no other page loads.
  */
-const PlayPrototypeScreen = import.meta.env.DEV
-  ? lazy(() =>
-      import('#/components/play-prototype/screen').then((module) => ({
-        default: module.PlayPrototypeScreen,
-      })),
-    )
-  : undefined
+const PlayerSheetScreen = lazy(() =>
+  import('#/components/player-sheet/screen').then((module) => ({
+    default: module.PlayerSheetScreen,
+  })),
+)
 
 export const Route = createFileRoute('/play')({
-  loader: () => {
-    if (!import.meta.env.DEV) throw notFound()
-  },
-  head: () => ({ meta: [{ title: 'Player sheet prototype | The Lost Hope' }] }),
+  ssr: false,
+  head: () => ({ meta: [{ title: 'Player sheet | The Lost Hope' }] }),
   component: PlayPage,
 })
 
 function PlayPage() {
-  if (!PlayPrototypeScreen) return null
   return (
     <Suspense fallback={null}>
-      <PlayPrototypeScreen />
+      <PlayerSheetScreen />
     </Suspense>
   )
 }

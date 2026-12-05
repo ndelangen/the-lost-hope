@@ -128,14 +128,12 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
   )
 
   // The player screen is a bare picture on the players' monitor.
-  // Full-window screens: the player screen, event replays, the novel reader, and a player's play sheet
-  // (and its dev-only prototype at /play).
+  // Full-window screens: the player screen, event replays, the novel reader, and the player sheet.
   if (
     pathname === '/display' ||
     pathname === '/novel' ||
     pathname === '/play' ||
-    pathname.startsWith('/events/replay/') ||
-    /^\/pcs\/detail\/[^/]+\/play$/.test(pathname)
+    pathname.startsWith('/events/replay/')
   )
     return <Outlet />
 

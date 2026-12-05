@@ -44,6 +44,10 @@ data changes.
 - Try a schema or function change on the dev deployment first: `bunx convex dev` pushes it and
   regenerates `convex/_generated/` (commit it), and `VITE_LIVE_STORE_URL` in `.env.local` points
   this checkout's app at that deployment. `/__store-test` in dev reads and writes one PC's HP.
+- The player sheet at `/play` is the store's first screen: `src/lib/player-sheet-store.ts` turns
+  a stored sheet into the sheet's own state and a player's action into one `sheets.change`
+  (steps and joins, so two devices add up); undo sends the inverse change. Only `/play` (and
+  `/__store-test`) may load the Convex client.
 - Ship it to production with `bunx convex deploy`, before the site that needs it.
 
 ## Repository map
