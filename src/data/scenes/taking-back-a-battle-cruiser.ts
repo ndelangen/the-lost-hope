@@ -228,38 +228,14 @@ export default createScene({
     },
     {
       title: 'The Barracks',
-      fight: {
-        opponents: [
-          {
-            creature: refs.npcs.hand_breaker,
-            count: 1,
-            plan: [['Goes for ', refs.pcs.devan, '. Never runs.']],
-          },
-          {
-            creature: refs.npcs.cloaked_snatcher,
-            count: 2,
-            plan: [['Hold the Barracks. Once the Breaker is down, they run for the escape pod.']],
-          },
-        ],
-        allies: [
-          {
-            creature: refs.npcs.tempest_soldier,
-            count: 4,
-            plan: [['Once healed, fight beside the party and soak hits meant for them.']],
-          },
-        ],
-        tactics: [
-          [
-            'Cutting one soldier loose takes an action. They are too exhausted to fight until someone heals them: any healing, such as a Potion of Healing or Lay on Hands, gets one up with that many hit points. Roll initiative once for all who are up.',
-          ],
-        ],
-      },
-      onlyIf: [['They go into the Barracks.']],
+      onlyIf: [['They return to the barracks.']],
       lines: [
         {
           do: [
             [
-              'The Barracks are guarded. The ',
+              'The guards were dealt with in ',
+              refs.events.n2_e223,
+              '. The ',
               refs.npcs.tempest_soldier,
               's lie on the floor among the bunks, tied up. They look ',
               refs.rules.unconscious,
@@ -271,7 +247,7 @@ export default createScene({
               'Whoever investigates sees them breathing. Spoken to, they stir and say they are too exhausted to fight. That is the lure: it tempts the party to spend potions or other resources on them.',
             ],
             [
-              'If the party walks past, the soldiers stay where they are. No punishment, only a missed reward.',
+              'Cutting one soldier loose takes an action. Any healing gets one back on their feet with that many hit points. Roll initiative once for all the soldiers who are up if they enter a fight.',
             ],
           ],
         },

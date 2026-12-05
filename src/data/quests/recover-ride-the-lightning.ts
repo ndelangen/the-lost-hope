@@ -19,7 +19,8 @@ export default createQuest({
       refs.events.n2_e221,
       ' and ',
       refs.events.n2_e222,
-      ' record boarding and clearing the initial compartments. The helm remains unreached.',
+      ' record boarding and clearing the initial compartments.',
     ],
+    [refs.events.n2_e223, ' brings the party to the unopened bridge.'],
   ],
 })
