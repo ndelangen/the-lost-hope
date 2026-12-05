@@ -1,19 +1,17 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
 import type { PlayState } from '#/lib/play-prototype'
-import { readDesignOptions, type DesignOptions } from '#/lib/play-prototype-options'
+import { DEFAULT_SETTINGS, readSettings, type PlaySettings } from '#/lib/play-prototype-settings'
 
 /**
  * What the player sheet prototype keeps on this device: who the player is, each character's
- * sheet, the player's own settings, and the design options the reviewer picked. Nothing is
- * synced; a real store comes later.
+ * sheet and the player's own settings. Nothing is synced; a real store comes later.
  */
 export type PlayStore = {
   pc: string | null
   sheets: Record<string, PlayState>
-  options: Partial<DesignOptions>
-  /** The player's setting: whether the sheet explains itself. */
-  help: boolean
+  /** The player's own preferences. */
+  settings: PlaySettings
   /** Prototype-only: the reviewer pretends the phone is offline. */
   offline: boolean
   /** Changes made while offline, waiting to be saved. */
@@ -30,8 +28,7 @@ const NOT_LOADED = Symbol('not loaded')
 const EMPTY: PlayStore = {
   pc: null,
   sheets: {},
-  options: {},
-  help: true,
+  settings: DEFAULT_SETTINGS,
   offline: false,
   unsaved: 0,
 }
@@ -51,8 +48,7 @@ function parse(raw: string | null): PlayStore {
     return {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
       sheets: stored.sheets && typeof stored.sheets === 'object' ? stored.sheets : {},
-      options: readDesignOptions(stored.options),
-      help: stored.help !== false,
+      settings: readSettings(stored.settings),
       offline: stored.offline === true,
       unsaved: typeof stored.unsaved === 'number' ? stored.unsaved : 0,
     }

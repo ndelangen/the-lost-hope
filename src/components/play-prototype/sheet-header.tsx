@@ -1,4 +1,4 @@
-import { ArrowLeftRight, CircleHelp, Cloud, CloudOff, Heart, ShieldPlus, Undo2 } from 'lucide-react'
+import { ArrowLeftRight, Cloud, CloudOff, Heart, Settings, ShieldPlus, Undo2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
@@ -12,7 +12,7 @@ const ICON_BUTTON =
 
 /**
  * The top of the sheet, always in reach: who you are, whether your changes are saved, your undo
- * history and help switch, your hit points as one big button, and your AC. The HP pad opens right
+ * history and settings, your hit points as one big button, and your AC. The HP pad opens right
  * under it.
  */
 export function SheetHeader({
@@ -29,9 +29,9 @@ export function SheetHeader({
   unsaved,
   offline,
   changes,
-  help,
+  settingsOpen,
   onHistory,
-  onHelp,
+  onSettings,
   onTogglePad,
   onSwitch,
   children,
@@ -52,9 +52,9 @@ export function SheetHeader({
   offline: boolean
   /** How many changes the undo history holds. */
   changes: number
-  help: boolean
+  settingsOpen: boolean
   onHistory: () => void
-  onHelp: () => void
+  onSettings: () => void
   /** Leave out when hit points are changed somewhere else: the box then only shows them. */
   onTogglePad?: () => void
   onSwitch: () => void
@@ -115,17 +115,17 @@ export function SheetHeader({
               </span>
             ) : null}
           </button>
-          <button
-            type="button"
-            aria-pressed={help}
-            aria-label="Help and explanations"
-            onClick={onHelp}
-            className={cn(ICON_BUTTON, help && 'text-foreground bg-muted')}
-          >
-            <CircleHelp aria-hidden className="size-5" />
-          </button>
           <button type="button" aria-label="Switch PC" onClick={onSwitch} className={ICON_BUTTON}>
             <ArrowLeftRight aria-hidden className="size-5" />
+          </button>
+          <button
+            type="button"
+            aria-expanded={settingsOpen}
+            aria-label="Settings"
+            onClick={onSettings}
+            className={ICON_BUTTON}
+          >
+            <Settings aria-hidden className="size-5" />
           </button>
         </div>
         <div className="flex items-stretch gap-2">

@@ -16,7 +16,6 @@ import {
 } from '#/lib/play-prototype'
 import { availability, backText, groupActions, sheetActions } from '#/lib/play-prototype-actions'
 import type { CatalogueEntry } from '#/lib/play-prototype-catalogue'
-import type { DesignOptions } from '#/lib/play-prototype-options'
 import { standingLines } from '#/lib/play-prototype-reminders'
 import { cantAct, speedNow } from '#/lib/play-prototype-rolls'
 import { ruleRef, type RuleKey } from '#/lib/rules'
@@ -61,7 +60,6 @@ export function CombatTab({
   catalogue,
   conditions,
   describeEffect,
-  effectEnding,
   companion,
   ...tab
 }: TabProps & {
@@ -71,8 +69,6 @@ export function CombatTab({
   conditions: readonly { key: string; name: string }[]
   /** What an effect does, from wherever it came from. */
   describeEffect: (effect: PlayEffect) => ReactNode
-  /** The design option: who ends an effect the DM put on you. */
-  effectEnding: DesignOptions['effects']
   /** The companion's part of the sheet, when the character has one. */
   companion: ReactNode
 }) {
@@ -127,7 +123,6 @@ export function CombatTab({
           effects={state.effects}
           exhaustion={state.exhaustion}
           lasting={sheet.lasting}
-          ending={effectEnding}
           conditions={conditions}
           open={open}
           onOpen={onOpen}

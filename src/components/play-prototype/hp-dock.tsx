@@ -18,7 +18,7 @@ const KINDS = {
 type Kind = keyof typeof KINDS
 
 /**
- * Design option "HP dock": your hit points sit on top of the tabs, always under your thumb. You
+ * The "HP dock" way to change hit points: your hit points sit on top of the tabs, always under your thumb. You
  * say what happened first (Damage, Heal, Temp), then type the number; the keys open above the
  * button you tapped, and one confirm says what it will do.
  */

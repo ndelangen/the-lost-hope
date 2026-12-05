@@ -5,7 +5,7 @@ import { ABILITY_ICONS } from '#/lib/ability-icons'
 import { TURN_COSTS, type ActionGroup, type TurnCost } from '#/lib/play-prototype-actions'
 import { cn } from '#/lib/utils'
 
-import { GROUP_LOOK, useGroupColour } from './groups'
+import { GROUP_LOOK } from './groups'
 import { CompactRow } from './layout'
 import { TONES, TONE_TEXT } from './tones'
 
@@ -43,12 +43,11 @@ export function ActionRow({
   /** Its explanation and buttons, shown while open. */
   children?: ReactNode
 }) {
-  const colour = useGroupColour()
   const look = GROUP_LOOK[group]
   const Icon = (icon ? ABILITY_ICONS[icon] : undefined) ?? look.Icon
   return (
     <CompactRow
-      className={cn(colour === 'edge' && ['border-l-4', look.edge], colour === 'tint' && look.tint)}
+      className={cn('border-l-4', look.edge)}
       lead={
         <span
           aria-hidden

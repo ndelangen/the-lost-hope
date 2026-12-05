@@ -1,5 +1,4 @@
-import { getRouteApi } from '@tanstack/react-router'
-import { Backpack, BedDouble, Heart, MessagesSquare, SlidersHorizontal, Swords } from 'lucide-react'
+import { Backpack, BedDouble, Heart, MessagesSquare, Swords } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
@@ -13,10 +12,13 @@ import { loadMonsterPrinting } from '#/lib/load-monster'
 import type { OwnedCreature } from '#/lib/owned-creature'
 import { ownedCreatureOf } from '#/lib/owned-creatures'
 import {
+  addEffect,
+  changeExhaustion,
   conditionsOf,
   deathSave,
   dropToOneInstead,
   endConcentration,
+  endDmEffects,
   endEffect,
   heal,
   hpAfterDamage,
@@ -33,13 +35,10 @@ import {
 import { buildCatalogue, type CatalogueEntry } from '#/lib/play-prototype-catalogue'
 import { companionBlock } from '#/lib/play-prototype-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/play-prototype-history'
-import {
-  resolveDesignOptions,
-  type DesignKey,
-  type DesignOptions,
-} from '#/lib/play-prototype-options'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/play-prototype-reminders'
 import { bonusNow, rollNotes } from '#/lib/play-prototype-rolls'
+import { SAMPLE_DM_EFFECTS } from '#/lib/play-prototype-samples'
+import type { PlaySettings } from '#/lib/play-prototype-settings'
 import {
   pickablePcs,
   playableKeys,
@@ -57,8 +56,6 @@ import { CombatTab } from './combat-tab'
 import { CompanionCard } from './companion-card'
 import { ConcentrationSection } from './concentration-section'
 import { PlayButton } from './controls'
-import { DesignOptionsDrawer } from './design-options'
-import { GroupColour } from './groups'
 import { HelpProvider } from './help'
 import { HistorySheet } from './history-sheet'
 import { HpDock } from './hp-dock'
@@ -67,6 +64,7 @@ import { Picker } from './picker'
 import { RemindersCard } from './reminders-card'
 import { RestTab } from './rest-tab'
 import { RolePlayTab } from './roleplay-tab'
+import { PrototypeTools, SettingsSheet } from './settings-sheet'
 import { SheetHeader } from './sheet-header'
 import { StatusBanner } from './status-banner'
 import { showConcentration, type TabProps } from './tab-props'
@@ -75,8 +73,8 @@ import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
 import { usePlayStore, type PlayStore } from './use-play-store'
 
-/** A tab of the bottom bar: under "three tabs" the bag and the rests share the Kit tab. */
-const TAB_LABELS: Record<PlayTab, { label: string; icon: ReactNode }> = {
+/** The tabs of the bottom bar, in order. */
+const TABS: Record<PlayTab, { label: string; icon: ReactNode }> = {
   combat: { label: 'Combat', icon: <Swords aria-hidden /> },
   roleplay: { label: 'RolePlay', icon: <MessagesSquare aria-hidden /> },
   bag: { label: 'Bag', icon: <Backpack aria-hidden /> },
@@ -89,8 +87,6 @@ const CONDITIONS = CONDITION_KEYS.map((key) => ({ key, name: rules[key].name }))
 const TOAST_MS = 9000
 
 const toTop = () => window.scrollTo({ top: 0 })
-
-const route = getRouteApi('/play')
 
 /** What just changed, with the state from before it so the player can take it back. */
 type Toast = { message: string; previous?: PlayState }
@@ -142,27 +138,7 @@ function useCompanionCreature(source: Sheet['companionSource']) {
  */
 export function PlayPrototypeScreen() {
   const [store, updateStore] = usePlayStore()
-  const linked = route.useSearch()
-  const navigate = route.useNavigate()
   const [note, setNote] = useState<string>()
-  const remembered = store?.options
-  const options = useMemo(
-    () => resolveDesignOptions(remembered ?? {}, linked),
-    [remembered, linked],
-  )
-  // A link's design options stick on this device, so the next plain /play shows the same.
-  useEffect(() => {
-    if (!remembered) return
-    if (Object.entries(linked).every(([key, value]) => remembered[key as DesignKey] === value))
-      return
-    updateStore((current) => ({ ...current, options: { ...current.options, ...linked } }))
-  }, [remembered, linked, updateStore])
-  const chooseOption = (question: DesignKey, variant: string) => {
-    const next = { ...options, [question]: variant } as DesignOptions
-    updateStore((current) => ({ ...current, options: next }))
-    // The address bar always links to the combination showing.
-    void navigate({ search: next, replace: true, resetScroll: false })
-  }
   const playable = useMemo(() => playableKeys(), [])
   const sheet = useMemo(() => (store?.pc ? sheetFor(store.pc) : undefined), [store?.pc])
   const stored = sheet ? store?.sheets[sheet.key] : undefined
@@ -183,8 +159,6 @@ export function PlayPrototypeScreen() {
           sheet={sheet}
           state={state}
           store={store}
-          options={options}
-          onOption={chooseOption}
           onChange={(next) =>
             updateStore((current) => ({
               ...current,
@@ -196,8 +170,14 @@ export function PlayPrototypeScreen() {
           onSetting={(setting) =>
             updateStore((current) => ({
               ...current,
-              ...setting,
-              ...(setting.offline === false ? { unsaved: 0 } : {}),
+              settings: { ...current.settings, ...setting },
+            }))
+          }
+          onOffline={(offline) =>
+            updateStore((current) => ({
+              ...current,
+              offline,
+              ...(offline ? {} : { unsaved: 0 }),
             }))
           }
           onSwitch={() => updateStore((current) => ({ ...current, pc: null }))}
@@ -228,25 +208,24 @@ function PlaySheet({
   sheet,
   state,
   store,
-  options,
-  onOption,
   onChange,
   onSetting,
+  onOffline,
   onSwitch,
 }: {
   sheet: Sheet
   state: PlayState
   /** The player's settings and the prototype's offline switch, kept on this device. */
-  store: Pick<PlayStore, 'help' | 'offline' | 'unsaved'>
-  /** The design variants showing, and how the reviewer picks another. Prototype-only. */
-  options: DesignOptions
-  onOption: (question: DesignKey, variant: string) => void
+  store: Pick<PlayStore, 'settings' | 'offline' | 'unsaved'>
   onChange: (state: PlayState) => void
-  onSetting: (setting: Partial<Pick<PlayStore, 'help' | 'offline'>>) => void
+  onSetting: (setting: Partial<PlaySettings>) => void
+  /** Prototype-only: the reviewer pretends the phone is offline, or back online. */
+  onOffline: (offline: boolean) => void
   onSwitch: () => void
 }) {
   const [padOpen, setPadOpen] = useState(false)
-  const [designing, setDesigning] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const { hpControl, help } = store.settings
   const [reviewing, setReviewing] = useState(false)
   const [open, setOpen] = useState<string>()
   const [choosing, setChoosing] = useState(false)
@@ -311,10 +290,7 @@ function PlaySheet({
     else if (change.state.concentrationCheck && !state.concentrationCheck)
       setTimeout(showConcentration)
   }
-  const tabs: PlayTab[] =
-    options.tabs === 'three' ? ['combat', 'roleplay', 'bag'] : ['combat', 'roleplay', 'bag', 'rest']
-  // Under "three tabs" the rests live on the Kit tab, so a sheet left on Rest opens there.
-  const showing = tabs.includes(state.tab) ? state.tab : options.tabs === 'three' ? 'bag' : 'combat'
+  const showing = state.tab
   const showTab = (tab: PlayTab) => {
     setOpen(undefined)
     setChoosing(false)
@@ -357,7 +333,7 @@ function PlaySheet({
     onClearTemp: () => fromPad(setTemp(state, 0)),
   }
   const closePad = useCallback(() => setPadOpen(false), [])
-  const closeDesign = useCallback(() => setDesigning(false), [])
+  const closeSettings = useCallback(() => setSettingsOpen(false), [])
   const closeHistory = useCallback(() => setReviewing(false), [])
   const dropToOne =
     sheet.dropToOne && usesLeft(state, sheet, sheet.dropToOne) > 0
@@ -381,270 +357,279 @@ function PlaySheet({
         }}
       />
     ) : null
-  const rest = (
-    <RestTab
-      {...tab}
-      choosing={choosing}
-      afterRest={afterRest}
-      onChoosing={(value) => {
-        setChoosing(value)
-        setAfterRest(false)
-        setOpen(undefined)
-      }}
-      onLongRest={() => {
-        setChoosing(true)
-        setAfterRest(true)
-        toTop()
-      }}
-      onReset={() => {
-        setToast(undefined)
-        setOpen(undefined)
-        setPadOpen(false)
-        setChoosing(false)
-        setHistory([])
-        setFired(undefined)
-        onChange(startingState(sheet))
-        toTop()
-      }}
-      settings={{
-        help: store.help,
-        onHelp: (help) => onSetting({ help }),
-        offline: store.offline,
-        onOffline: (offline) => {
-          onSetting({ offline })
-          if (!offline && store.unsaved)
-            setToast({
-              message: `Back online: ${store.unsaved} change${store.unsaved === 1 ? '' : 's'} saved.`,
-            })
-        },
-      }}
-    />
-  )
+  /** A prototype tool that fakes the DM: the pane closes so what it did to the sheet shows. */
+  const asDm = (change: Parameters<TabProps['act']>[0]) => () => {
+    setSettingsOpen(false)
+    act(change)
+  }
 
   return (
-    <HelpProvider value={store.help}>
-      <GroupColour value={options.colour}>
-        {/* Remounting on a tab change closes whatever rule word was open on the tab left behind. */}
-        <TermsProvider key={showing} texts={terms}>
-          <SheetHeader
-            name={sheet.name}
-            line={sheet.line}
-            avatar={sheet.avatar}
-            hp={state.hp}
-            maxHp={sheet.maxHp}
-            temp={state.temp}
-            ac={sheet.ac}
-            armor={sheet.armor}
-            padOpen={padOpen}
-            loose={padOpen && options.hp === 'inline'}
-            unsaved={store.unsaved}
-            offline={store.offline}
-            changes={history.length}
-            help={store.help}
-            onHistory={() => setReviewing(true)}
-            onHelp={() => onSetting({ help: !store.help })}
-            onTogglePad={
-              options.hp === 'dock'
-                ? undefined
-                : () => {
-                    setPadOpen((value) => !value)
-                    if (!padOpen && options.hp === 'inline') toTop()
-                  }
-            }
-            onSwitch={() => {
-              setPadOpen(false)
-              setOpen(undefined)
-              onSwitch()
-            }}
-          >
-            {padOpen && options.hp === 'inline' ? <HpPad {...hpPad} /> : null}
-          </SheetHeader>
-
-          <main
-            className={cn(
-              'mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5',
-              options.hp === 'dock' ? 'pb-[190px]' : 'pb-[120px]',
-            )}
-          >
-            {down ? (
-              <div className="grid gap-2.5 md:col-span-2">
-                <StatusBanner
-                  dying={state.dying}
-                  stable={state.stable}
-                  dead={state.dead}
-                  dropToOne={dropToOne?.name}
-                  onRoll={(roll) => act((current) => deathSave(current, roll))}
-                  onDropToOne={() =>
-                    act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))
-                  }
-                  onUndoDeath={() => act(undoDeath)}
-                />
-              </div>
-            ) : null}
-            {fired ? (
-              <RemindersCard
-                trigger={fired.trigger}
-                reminders={fired.reminders}
-                action={(reminder) => {
-                  const effect = state.effects.find((candidate) => candidate.id === reminder.effect)
-                  return effect ? (
-                    <span className="mt-1.5 block">
-                      <PlayButton
-                        size="sm"
-                        onClick={() => {
-                          act((current) => endEffect(current, effect.id), { keepOpen: true })
-                          setFired((current) =>
-                            current && current.reminders.length > 1
-                              ? {
-                                  ...current,
-                                  reminders: current.reminders.filter(
-                                    (candidate) => candidate.id !== reminder.id,
-                                  ),
-                                }
-                              : undefined,
-                          )
-                        }}
-                      >
-                        {effect.name} ended
-                      </PlayButton>
-                    </span>
-                  ) : null
-                }}
-                onDismiss={(id) =>
-                  setFired((current) => {
-                    const reminders = current?.reminders.filter((reminder) => reminder.id !== id)
-                    return current && reminders?.length ? { ...current, reminders } : undefined
-                  })
+    <HelpProvider value={help}>
+      {/* Remounting on a tab change closes whatever rule word was open on the tab left behind. */}
+      <TermsProvider key={showing} texts={terms}>
+        <SheetHeader
+          name={sheet.name}
+          line={sheet.line}
+          avatar={sheet.avatar}
+          hp={state.hp}
+          maxHp={sheet.maxHp}
+          temp={state.temp}
+          ac={sheet.ac}
+          armor={sheet.armor}
+          padOpen={padOpen}
+          loose={padOpen && hpControl === 'inline'}
+          unsaved={store.unsaved}
+          offline={store.offline}
+          changes={history.length}
+          settingsOpen={settingsOpen}
+          onHistory={() => setReviewing(true)}
+          onSettings={() => setSettingsOpen(true)}
+          onTogglePad={
+            hpControl === 'dock'
+              ? undefined
+              : () => {
+                  setPadOpen((value) => !value)
+                  if (!padOpen && hpControl === 'inline') toTop()
                 }
-                onClose={() => setFired(undefined)}
-              />
-            ) : null}
-            {held || showing === 'combat' ? (
-              <ConcentrationSection
-                spell={held}
-                check={state.concentrationCheck}
-                conSave={bonusNow(sheet.conSave, conNotes)}
-                notes={conNotes}
-                onStop={() => act((current) => endConcentration(current, sheet, false))}
-                onKeep={() => quiet(keepConcentration)}
-                onLose={() => act((current) => endConcentration(current, sheet, true))}
-              />
-            ) : null}
-            {showing === 'combat' ? (
-              <CombatTab
-                {...tab}
-                catalogue={catalogue}
-                conditions={CONDITIONS}
-                describeEffect={describeEffect}
-                effectEnding={options.effects}
-                companion={companion}
-              />
-            ) : showing === 'roleplay' ? (
-              <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
-            ) : showing === 'bag' ? (
-              <>
-                <BagTab {...tab} catalogue={catalogue} />
-                {options.tabs === 'three' ? rest : null}
-              </>
-            ) : (
-              rest
-            )}
-          </main>
+          }
+          onSwitch={() => {
+            setPadOpen(false)
+            setOpen(undefined)
+            onSwitch()
+          }}
+        >
+          {padOpen && hpControl === 'inline' ? <HpPad {...hpPad} /> : null}
+        </SheetHeader>
 
-          {toast ? (
-            <UndoToast
-              message={toast.message}
-              aboveDock={options.hp === 'dock'}
-              onUndo={
-                toast.previous
-                  ? () => {
-                      onChange(toast.previous!)
-                      setHistory((current) => current.slice(1))
-                      setToast(undefined)
-                    }
-                  : undefined
+        <main
+          className={cn(
+            'mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5',
+            hpControl === 'dock' ? 'pb-[190px]' : 'pb-[120px]',
+          )}
+        >
+          {down ? (
+            <div className="grid gap-2.5 md:col-span-2">
+              <StatusBanner
+                dying={state.dying}
+                stable={state.stable}
+                dead={state.dead}
+                dropToOne={dropToOne?.name}
+                onRoll={(roll) => act((current) => deathSave(current, roll))}
+                onDropToOne={() =>
+                  act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))
+                }
+                onUndoDeath={() => act(undoDeath)}
+              />
+            </div>
+          ) : null}
+          {fired ? (
+            <RemindersCard
+              trigger={fired.trigger}
+              reminders={fired.reminders}
+              action={(reminder) => {
+                const effect = state.effects.find((candidate) => candidate.id === reminder.effect)
+                return effect ? (
+                  <span className="mt-1.5 block">
+                    <PlayButton
+                      size="sm"
+                      onClick={() => {
+                        act((current) => endEffect(current, effect.id), { keepOpen: true })
+                        setFired((current) =>
+                          current && current.reminders.length > 1
+                            ? {
+                                ...current,
+                                reminders: current.reminders.filter(
+                                  (candidate) => candidate.id !== reminder.id,
+                                ),
+                              }
+                            : undefined,
+                        )
+                      }}
+                    >
+                      {effect.name} ended
+                    </PlayButton>
+                  </span>
+                ) : null
+              }}
+              onDismiss={(id) =>
+                setFired((current) => {
+                  const reminders = current?.reminders.filter((reminder) => reminder.id !== id)
+                  return current && reminders?.length ? { ...current, reminders } : undefined
+                })
               }
+              onClose={() => setFired(undefined)}
             />
           ) : null}
-
-          {options.hp === 'dock' ? <HpDock {...hpPad} /> : null}
-          {padOpen && options.hp === 'sheet' ? (
-            <BottomSheet
-              label="Change hit points"
-              onClose={closePad}
-              className="border-emerald-400"
-            >
-              <div className="flex items-center gap-2 px-1">
-                <Heart aria-hidden className={cn('size-6 shrink-0', TONE_TEXT.heal)} />
-                <b className="text-[30px] leading-none font-extrabold tabular-nums">{state.hp}</b>
-                <span className="text-muted-foreground tabular-nums">/ {sheet.maxHp} HP</span>
-                {state.temp ? (
-                  <span className={cn('text-sm font-bold tabular-nums', TONE_TEXT.temp)}>
-                    +{state.temp} temp
-                  </span>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={closePad}
-                  className="text-muted-foreground ml-auto min-h-11 cursor-pointer px-2 text-[13px] font-semibold"
-                >
-                  Close
-                </button>
-              </div>
-              <HpPad {...hpPad} />
-            </BottomSheet>
+          {held || showing === 'combat' ? (
+            <ConcentrationSection
+              spell={held}
+              check={state.concentrationCheck}
+              conSave={bonusNow(sheet.conSave, conNotes)}
+              notes={conNotes}
+              onStop={() => act((current) => endConcentration(current, sheet, false))}
+              onKeep={() => quiet(keepConcentration)}
+              onLose={() => act((current) => endConcentration(current, sheet, true))}
+            />
           ) : null}
+          {showing === 'combat' ? (
+            <CombatTab
+              {...tab}
+              catalogue={catalogue}
+              conditions={CONDITIONS}
+              describeEffect={describeEffect}
+              companion={companion}
+            />
+          ) : showing === 'roleplay' ? (
+            <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
+          ) : showing === 'bag' ? (
+            <BagTab {...tab} catalogue={catalogue} />
+          ) : (
+            <RestTab
+              {...tab}
+              choosing={choosing}
+              afterRest={afterRest}
+              onChoosing={(value) => {
+                setChoosing(value)
+                setAfterRest(false)
+                setOpen(undefined)
+              }}
+              onLongRest={() => {
+                setChoosing(true)
+                setAfterRest(true)
+                toTop()
+              }}
+            />
+          )}
+        </main>
 
-          <nav className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur">
-            <div className="mx-auto flex max-w-[560px] px-1 md:max-w-[880px] md:px-5">
-              {tabs.map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-current={showing === key ? 'page' : undefined}
-                  onClick={() => showTab(key)}
-                  className={cn(
-                    'grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-transparent text-center text-xs font-bold [&_svg]:size-6',
-                    showing === key ? 'border-t-primary text-foreground' : 'text-muted-foreground',
-                  )}
-                >
-                  {TAB_LABELS[key].icon}
-                  {key === 'bag' && options.tabs === 'three' ? 'Kit' : TAB_LABELS[key].label}
-                </button>
-              ))}
+        {toast ? (
+          <UndoToast
+            message={toast.message}
+            aboveDock={hpControl === 'dock'}
+            onUndo={
+              toast.previous
+                ? () => {
+                    onChange(toast.previous!)
+                    setHistory((current) => current.slice(1))
+                    setToast(undefined)
+                  }
+                : undefined
+            }
+          />
+        ) : null}
+
+        {hpControl === 'dock' ? <HpDock {...hpPad} /> : null}
+        {padOpen && hpControl === 'sheet' ? (
+          <BottomSheet label="Change hit points" onClose={closePad} className="border-emerald-400">
+            <div className="flex items-center gap-2 px-1">
+              <Heart aria-hidden className={cn('size-6 shrink-0', TONE_TEXT.heal)} />
+              <b className="text-[30px] leading-none font-extrabold tabular-nums">{state.hp}</b>
+              <span className="text-muted-foreground tabular-nums">/ {sheet.maxHp} HP</span>
+              {state.temp ? (
+                <span className={cn('text-sm font-bold tabular-nums', TONE_TEXT.temp)}>
+                  +{state.temp} temp
+                </span>
+              ) : null}
               <button
                 type="button"
-                aria-expanded={designing}
-                aria-label="Design options (prototype only)"
-                onClick={() => setDesigning(true)}
-                className="grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-amber-400 bg-amber-400/15 text-center text-xs font-bold text-amber-700 dark:text-amber-400 [&_svg]:size-6"
+                onClick={closePad}
+                className="text-muted-foreground ml-auto min-h-11 cursor-pointer px-2 text-[13px] font-semibold"
               >
-                <SlidersHorizontal aria-hidden />
-                Design
+                Close
               </button>
             </div>
-          </nav>
+            <HpPad {...hpPad} />
+          </BottomSheet>
+        ) : null}
 
-          {reviewing ? (
-            <HistorySheet
-              history={history}
-              onUndo={(id) => {
-                const undone = undoTo(history, id)
-                if (!undone) return
-                onChange(undone.state)
-                setHistory(undone.history)
-                setToast(undefined)
-                setFired(undefined)
-                setReviewing(false)
-              }}
-              onClose={closeHistory}
-            />
-          ) : null}
-          {designing ? (
-            <DesignOptionsDrawer options={options} onChoose={onOption} onClose={closeDesign} />
-          ) : null}
-        </TermsProvider>
-      </GroupColour>
+        <nav className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur">
+          <div className="mx-auto flex max-w-[560px] px-1 md:max-w-[880px] md:px-5">
+            {(Object.keys(TABS) as PlayTab[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-current={showing === key ? 'page' : undefined}
+                onClick={() => showTab(key)}
+                className={cn(
+                  'grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-transparent text-center text-xs font-bold [&_svg]:size-6',
+                  showing === key ? 'border-t-primary text-foreground' : 'text-muted-foreground',
+                )}
+              >
+                {TABS[key].icon}
+                {TABS[key].label}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        {reviewing ? (
+          <HistorySheet
+            history={history}
+            onUndo={(id) => {
+              const undone = undoTo(history, id)
+              if (!undone) return
+              onChange(undone.state)
+              setHistory(undone.history)
+              setToast(undefined)
+              setFired(undefined)
+              setReviewing(false)
+            }}
+            onClose={closeHistory}
+          />
+        ) : null}
+        {settingsOpen ? (
+          <SettingsSheet
+            settings={store.settings}
+            onChange={(setting) => {
+              // The keypad belongs to the way of changing HP being left.
+              if (setting.hpControl) setPadOpen(false)
+              onSetting(setting)
+            }}
+            onClose={closeSettings}
+            prototypeTools={
+              <PrototypeTools
+                dmSamples={[
+                  ...SAMPLE_DM_EFFECTS.map(({ button, ...effect }) => ({
+                    label: button,
+                    onPress: asDm((current) => ({
+                      state: addEffect(current, effect),
+                      said: `(Prototype) The DM put ${effect.name} on you.`,
+                    })),
+                  })),
+                  {
+                    label: 'DM exhausts you',
+                    onPress: asDm((current) => changeExhaustion(current, 1)),
+                  },
+                  {
+                    label: 'DM ends their effects',
+                    disabled: !state.effects.some((effect) => effect.by === 'dm'),
+                    onPress: asDm(endDmEffects),
+                  },
+                ]}
+                offline={store.offline}
+                onOffline={(offline) => {
+                  onOffline(offline)
+                  if (!offline && store.unsaved)
+                    setToast({
+                      message: `Back online: ${store.unsaved} change${store.unsaved === 1 ? '' : 's'} saved.`,
+                    })
+                }}
+                onReset={() => {
+                  setSettingsOpen(false)
+                  setToast(undefined)
+                  setOpen(undefined)
+                  setPadOpen(false)
+                  setChoosing(false)
+                  setHistory([])
+                  setFired(undefined)
+                  onChange(startingState(sheet))
+                  toTop()
+                }}
+              />
+            }
+          />
+        ) : null}
+      </TermsProvider>
     </HelpProvider>
   )
 }
