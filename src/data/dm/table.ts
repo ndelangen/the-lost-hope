@@ -35,6 +35,7 @@ export default createTable({
     refs.scenes.light_walks_auren_through_fajanet,
     refs.scenes.the_rustmoor_job_board,
     refs.scenes.hex_is_waiting,
+    refs.scenes.borris_settles_in_at_the_turret,
     refs.scenes.questions_for_light,
     refs.scenes.fix_s_last_delivery,
   ],

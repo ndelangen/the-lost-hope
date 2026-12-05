@@ -3,6 +3,7 @@ import boarded_by_the_battle_cruiser from './boarded-by-the-battle-cruiser.ts'
 import boarding_ride_the_lightning from './boarding-ride-the-lightning.ts'
 import bob_returns_cassian_s_ring from './bob-returns-cassian-s-ring.ts'
 import boozy_asks_cassian_about_the_dead from './boozy-asks-cassian-about-the-dead.ts'
+import borris_settles_in_at_the_turret from './borris-settles-in-at-the-turret.ts'
 import borris_shutters_the_casino from './borris-shutters-the-casino.ts'
 import chaos_on_the_sky_islands from './chaos-on-the-sky-islands.ts'
 import collins_s_challenge from './collins-s-challenge.ts'
@@ -35,6 +36,7 @@ import two_crews_one_crystal from './two-crews-one-crystal.ts'
 import whose_ship_now from './whose-ship-now.ts'
 
 export default {
+  borris_settles_in_at_the_turret,
   borris_shutters_the_casino,
   the_hand_comes_for_jim,
   the_green_pulse_over_the_sky_islands,
