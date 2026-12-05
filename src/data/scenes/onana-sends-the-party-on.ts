@@ -18,6 +18,13 @@ export default createScene({
       'The sky islands are too busy for visitors. Everyone is making repairs, and the islands are switching to a war economy: shops are closing down, the shipyard is expanding, and people are turning to making war assets.',
     ],
     [
+      'The peaceful life on the sky islands has come to an end. To root out ',
+      refs.organizations.the_eyeless_hand,
+      ', ',
+      refs.npcs.onana_tempest,
+      ' has to purge his own nation and run it as a police state for the foreseeable future. It breaks his heart, and the players can see it.',
+    ],
+    [
       'The party handed ',
       refs.vehicles.ride_the_lightning,
       ' over in ',
@@ -71,32 +78,27 @@ export default createScene({
             ],
           ],
         },
-      ],
-    },
-    {
-      title: 'Little Purple, as she is',
-      lines: [
         {
           speaker: refs.npcs.onana_tempest,
           say: [
             [
-              'You’ll have your ship back. I hope you don’t mind that we already started to ready it for combat. You can have it as-is.',
+              'I am now forced to carry out a cleansing of our whole nation. I suggest you don’t stay too long. This will be very ugly.',
             ],
           ],
         },
         {
           note: [
             [
-              'His crew got as far as two more cannons, four in all, and one man-cannon: a boarding torpedo tube like the one the party rode in ',
-              refs.scenes.boarding_ride_the_lightning,
-              '. The man-cannon came at the cost of cabin space and storage. She has no extra armour.',
+              'He is truly, visibly distraught about it. To remove ',
+              refs.organizations.the_eyeless_hand,
+              ' he has to turn his islands into a police state, and he hates it. Let the players see it.',
             ],
           ],
         },
       ],
     },
     {
-      title: 'A debt',
+      title: 'A debt, and your ship back',
       lines: [
         {
           speaker: refs.npcs.onana_tempest,
@@ -108,7 +110,23 @@ export default createScene({
               refs.vehicles.ride_the_lightning,
               ' to us.',
             ],
-            ['But the real reward is it not falling into enemy hands.'],
+            ['Look, I understand you want payment for your work, and you deserve it.'],
+            [
+              'I am constrained right now, but I am sending a letter to ',
+              refs.npcs.light_13th_marshal,
+              '. There will be a matching reward.',
+            ],
+            ['Meanwhile your ship has received some upgrades, and I am returning it to you.'],
+            ['This really is the best I can do right now.'],
+          ],
+        },
+        {
+          note: [
+            [
+              'His crew got as far as two more cannons, four in all, and one man-cannon: a boarding torpedo tube like the one the party rode in ',
+              refs.scenes.boarding_ride_the_lightning,
+              '. The man-cannon came at the cost of cabin space and storage. She has no extra armour.',
+            ],
           ],
         },
       ],
@@ -261,7 +279,9 @@ export default createScene({
           when: [['They ask what the debt is worth, or when it will be paid.']],
           response: [
             [
-              '“When we are on our feet again, the family will remember. Come back then.” He promises nothing more today.',
+              '“The reward will come through ',
+              refs.npcs.light_13th_marshal,
+              '. When we are on our feet again, the family will remember too.” He promises nothing more today.',
             ],
           ],
         },
@@ -359,6 +379,9 @@ export default createScene({
               'The bearers of this letter are the party I observed, as requested. They returned ',
               refs.vehicles.ride_the_lightning,
               ' to us, as they promised. They have shown courage, strength and a strong mind. Attached you will see their answers to the questions you wished me to ask. It is my humble opinion they might be ready to endure your test.',
+            ],
+            [
+              'They have earned a reward my nation cannot pay today. I ask you to grant them one that matches their deeds.',
             ],
             ['Whilst we rebuild, perhaps we could renegotiate having a guildhall here, again.”'],
             [
