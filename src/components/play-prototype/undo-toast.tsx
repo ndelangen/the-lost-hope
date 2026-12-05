@@ -1,0 +1,24 @@
+import { Undo2 } from 'lucide-react'
+
+/** What just changed, said once above the tabs, with one tap to take it back. */
+export function UndoToast({ message, onUndo }: { message: string; onUndo?: () => void }) {
+  return (
+    <div
+      aria-live="polite"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(74px+env(safe-area-inset-bottom))] z-40 flex justify-center px-3"
+    >
+      <output className="bg-foreground text-background pointer-events-auto flex w-full max-w-[536px] items-center gap-2.5 rounded-2xl py-2 pr-2 pl-3.5 text-sm font-semibold shadow-[0_10px_30px_rgb(0_0_0/0.5)] md:max-w-[520px]">
+        <span className="min-w-0 flex-1">{message}</span>
+        {onUndo ? (
+          <button
+            type="button"
+            onClick={onUndo}
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-black/10 px-3.5 font-extrabold dark:bg-black/10"
+          >
+            <Undo2 aria-hidden className="size-5" /> Undo
+          </button>
+        ) : null}
+      </output>
+    </div>
+  )
+}

@@ -231570,7 +231570,8 @@
         "src/data/beasts/sir-fabulous-divine-steed.ts",
         "src/data/npcs/light-13th-marshal.ts",
         "src/data/pcs/devan.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/play-prototype-sheet.test.ts"
       ]
     },
     {
@@ -259879,7 +259880,9 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/arrow-left-right",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/sheet-header.tsx"
+      ]
     },
     {
       "id": "lucide/ArrowLeftToLine",
@@ -261400,7 +261403,10 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/bag-tab.tsx",
+        "src/components/play-prototype/screen.tsx"
+      ]
     },
     {
       "id": "lucide/Bacon",
@@ -262892,6 +262898,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/bed-double",
       "usedIn": [
+        "src/components/play-prototype/rest-tab.tsx",
+        "src/components/play-prototype/screen.tsx",
         "src/lib/location-icons.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -270256,6 +270264,7 @@
         "src/components/dm/shop/price-cell.tsx",
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/library/creature-option-toggles.tsx",
+        "src/components/play-prototype/spells-tab.tsx",
         "src/components/player-screen/jims-letter-words-control.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -270690,6 +270699,7 @@
       "sourceUrl": "https://lucide.dev/icons/chevron-down",
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
+        "src/components/play-prototype/layout.tsx",
         "src/components/ui/select.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -276798,6 +276808,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/coffee",
       "usedIn": [
+        "src/components/play-prototype/rest-tab.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
     },
@@ -279057,6 +279068,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/delete",
       "usedIn": [
+        "src/components/play-prototype/hp-pad.tsx",
         "src/components/play/hp-pad.tsx"
       ]
     },
@@ -279531,6 +279543,7 @@
         "src/components/dm/group-save-tracker.tsx",
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/entity-reference.tsx",
+        "src/components/play-prototype/rest-tab.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -284998,7 +285011,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/focus",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/concentration-bar.tsx"
+      ]
     },
     {
       "id": "lucide/Folder",
@@ -289732,6 +289747,9 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/heart",
       "usedIn": [
+        "src/components/play-prototype/hp-pad.tsx",
+        "src/components/play-prototype/sheet-header.tsx",
+        "src/components/play-prototype/status-banner.tsx",
         "src/lib/condition-icons.tsx"
       ]
     },
@@ -294379,6 +294397,7 @@
       "usedIn": [
         "src/components/campaign-shell.tsx",
         "src/components/campaign-shell/sidebar.tsx",
+        "src/components/play-prototype/bag-tab.tsx",
         "src/lib/ability-icons.tsx",
         "src/lib/condition-icons.tsx",
         "src/routes/dm/arcs/index.tsx",
@@ -299808,6 +299827,9 @@
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/party-tokens.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
+        "src/components/play-prototype/bag-tab.tsx",
+        "src/components/play-prototype/controls.tsx",
+        "src/components/play-prototype/fight-tab.tsx",
         "src/components/play/condition-panel.tsx"
       ]
     },
@@ -305652,6 +305674,9 @@
         "src/components/dm/party-tokens.tsx",
         "src/components/dm/shop/add-from-library.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
+        "src/components/play-prototype/bag-tab.tsx",
+        "src/components/play-prototype/controls.tsx",
+        "src/components/play-prototype/fight-tab.tsx",
         "src/components/play/condition-panel.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -307246,7 +307271,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/repeat",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/encounter/encounter-toolbar.tsx"
+      ]
     },
     {
       "id": "lucide/Repeat1",
@@ -309567,6 +309594,7 @@
       "sourceUrl": "https://lucide.dev/icons/search",
       "usedIn": [
         "src/components/dm/location-parent-picker.tsx",
+        "src/components/play-prototype/bag-tab.tsx",
         "src/components/ui/search-input.tsx"
       ]
     },
@@ -311170,6 +311198,8 @@
       "sourceUrl": "https://lucide.dev/icons/shield-plus",
       "usedIn": [
         "src/components/dm/encounter/hp-control.tsx",
+        "src/components/play-prototype/hp-pad.tsx",
+        "src/components/play-prototype/sheet-header.tsx",
         "src/components/play/hp-pad.tsx"
       ]
     },
@@ -312339,6 +312369,7 @@
       "usedIn": [
         "src/components/dm/encounter/combat-status.tsx",
         "src/components/dm/fight-sim-replay.tsx",
+        "src/components/play-prototype/status-banner.tsx",
         "src/components/play/dying-banner.tsx",
         "src/components/player-screen/fleet-battle-on-screen.tsx",
         "src/components/player-screen/fleet-roster-on-screen.tsx",
@@ -312832,7 +312863,11 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sparkle",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/screen.tsx",
+        "src/components/play-prototype/spell-row.tsx",
+        "src/components/play-prototype/spells-tab.tsx"
+      ]
     },
     {
       "id": "lucide/Sparkles",
@@ -312875,6 +312910,7 @@
         "src/components/dm/shop/stock-list.tsx",
         "src/components/dm/stat-block-sheet.tsx",
         "src/components/foretold-list.tsx",
+        "src/components/play-prototype/fight-tab.tsx",
         "src/lib/condition-icons.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/lib/location-icons.tsx",
@@ -320795,6 +320831,8 @@
         "src/components/dm/dm-quick-links.tsx",
         "src/components/dm/encounter/combatant-acts.tsx",
         "src/components/dm/encounter/hp-control.tsx",
+        "src/components/play-prototype/hp-pad.tsx",
+        "src/components/play-prototype/screen.tsx",
         "src/components/play/hp-pad.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
@@ -324329,6 +324367,7 @@
       "usedIn": [
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
+        "src/components/play-prototype/undo-toast.tsx",
         "src/routes/pcs/detail.$slug_.play.tsx"
       ]
     },
@@ -324443,7 +324482,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/unlink",
-      "usedIn": []
+      "usedIn": [
+        "src/components/play-prototype/status-banner.tsx"
+      ]
     },
     {
       "id": "lucide/Unlink2",
@@ -328349,6 +328390,8 @@
         "src/components/dm/pending-moves-bar.tsx",
         "src/components/dm/shop/stock-list.tsx",
         "src/components/image-viewer.tsx",
+        "src/components/play-prototype/bag-tab.tsx",
+        "src/components/play-prototype/fight-tab.tsx",
         "src/components/play/hp-pad.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",
