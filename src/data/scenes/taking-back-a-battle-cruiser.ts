@@ -235,11 +235,11 @@ export default createScene({
             [
               'The guards were dealt with in ',
               refs.events.n2_e223,
-              '. The ',
+              '. Four ',
               refs.npcs.tempest_soldier,
-              's lie on the floor among the bunks, tied up. They look ',
+              's lie tied up among the bunks. They are ',
               refs.rules.unconscious,
-              ', not dead, and they wear the uniform of the ',
+              ' and wear the uniform of the ',
               refs.organizations.tempest_family,
               ', so the party can work out that they are likely allies.',
             ],
@@ -835,9 +835,9 @@ export default createScene({
         {
           note: [
             [
-              'The four ',
+              'The ',
               refs.npcs.tempest_soldier,
-              's the party passed in the Barracks are not dead: the party assumed they were and did not check. They are still tied up there, alive. They can turn up in this argument, or later in ',
+              's the party left tied up in the barracks can turn up in this argument, or later in ',
               refs.scenes.garran_comes_for_the_cruiser,
               ', and they are loyal to ',
               refs.npcs.onana_tempest,
