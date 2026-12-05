@@ -46,7 +46,7 @@ export function Term({ at, term, children }: { at: string; term: string; childre
       type="button"
       aria-expanded={open === id}
       onClick={() => toggle(id)}
-      className="inline cursor-help border-b-[1.5px] border-dotted border-current py-0.5 font-[inherit] tracking-[inherit] text-inherit"
+      className="inline cursor-help border-b-[1.5px] border-dotted border-current py-0.5 font-[inherit] tracking-[inherit] text-inherit [text-transform:inherit]"
       style={{ textTransform: 'inherit' }}
     >
       {children}
