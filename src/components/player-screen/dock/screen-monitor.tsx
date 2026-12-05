@@ -118,7 +118,7 @@ export function ScreenMonitor({
             Turned {rotation === 90 ? 'right' : 'left'}
           </MonitorBadge>
         ) : null}
-        {turnOrder ? <MonitorBadge Icon={ListOrdered}>Turn order</MonitorBadge> : null}
+        {turnOrder ? <MonitorBadge Icon={ListOrdered}>Initiative order</MonitorBadge> : null}
       </div>
 
       {picture && name ? (

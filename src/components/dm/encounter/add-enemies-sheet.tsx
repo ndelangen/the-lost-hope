@@ -311,7 +311,7 @@ export function AddEnemiesSheet({
               </div>
               <p className="text-muted-foreground text-sm">
                 By the rules, newcomers roll one initiative for the group. Pick whichever is closer,
-                or drag them in the turn order afterwards.
+                or drag them in the initiative order afterwards.
               </p>
             </fieldset>
           </div>

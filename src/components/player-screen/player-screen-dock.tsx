@@ -158,14 +158,14 @@ export function PlayerScreenDock() {
                 />
               </SettingRow>
               <SettingRow
-                label="Turn order"
-                hint="The running fight’s turn order over the picture."
+                label="Initiative order"
+                hint="The running fight’s initiative order over the picture."
               >
                 <ToggleChip
                   pressed={state.turnOrder}
                   onClick={() => dock.setTurnOrder(!state.turnOrder)}
                   Icon={ListOrdered}
-                  label={state.turnOrder ? 'Turn order on' : 'Turn order off'}
+                  label={state.turnOrder ? 'Initiative order on' : 'Initiative order off'}
                 />
               </SettingRow>
               <SettingRow
@@ -315,12 +315,12 @@ export function PlayerScreenDock() {
           <button
             type="button"
             onClick={() => dock.setTurnOrder(false)}
-            aria-label="Take the turn order off the screen"
-            title="The turn order is on the players’ screen. Click to take it off."
+            aria-label="Take the initiative order off the screen"
+            title="The initiative order is on the players’ screen. Click to take it off."
             className={cn(dockButtonClass, dockButtonOnClass)}
           >
             <ListOrdered className="size-4" aria-hidden />
-            Turn order
+            Initiative order
             <X className="size-3.5" aria-hidden />
           </button>
         ) : null}
@@ -336,7 +336,9 @@ export function PlayerScreenDock() {
           onClick={() => openDrawer(open ? null : lastDrawer)}
           aria-expanded={open !== null}
           aria-label={open ? 'Close the player screen drawer' : 'More player screen controls'}
-          title={open ? 'Close' : 'Pictures, history, names, turn order, turning and the grid'}
+          title={
+            open ? 'Close' : 'Pictures, history, names, initiative order, turning and the grid'
+          }
           className={cn(dockButtonClass, 'px-2', open && dockButtonOnClass)}
         >
           <ChevronUp

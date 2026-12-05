@@ -11,7 +11,7 @@ import { playerTurnOrder } from '#/lib/player-turn-order'
 import { cn } from '#/lib/utils'
 
 /**
- * The running fight's turn order along the side of the player screen, readable from across the
+ * The running fight's initiative order along the side of the player screen, readable from across the
  * table: the round, whose turn it is, and who comes next. With turn tracking off, only the order.
  */
 export function TurnOrderOnScreen() {
@@ -29,11 +29,11 @@ export function TurnOrderOnScreen() {
 
   return (
     <aside
-      aria-label="Turn order"
-      className="animate-in fade-in slide-in-from-right-8 absolute inset-y-0 right-0 flex w-[min(32rem,34vw)] flex-col gap-[1vh] bg-gradient-to-l from-black/85 via-black/70 to-transparent py-[3vh] pr-[2vw] pl-[3vw] duration-500"
+      aria-label="Initiative order"
+      className="animate-in fade-in slide-in-from-right-8 absolute inset-y-0 right-0 flex w-max max-w-[min(32rem,34vw)] flex-col gap-[1vh] bg-gradient-to-l from-black/85 via-black/70 to-transparent py-[3vh] pr-[2vw] pl-[3vw] duration-500"
     >
       <p className="text-[clamp(1rem,2.2vh,1.75rem)] font-semibold tracking-wide text-white/70 uppercase">
-        {tracking ? `Round ${encounter.round}` : 'Turn order'}
+        {tracking ? `Round ${encounter.round}` : 'Initiative order'}
       </p>
       <ol className="flex min-h-0 flex-col gap-[0.8vh]">
         {rows.map((row) => (

@@ -145,7 +145,7 @@ function ZeroHp({
         tone="dead"
         icon={<HeartCrack aria-hidden />}
         title={`${name} is down at 0 HP`}
-        note="Skipped in turn order. Heal it to bring it back."
+        note="Skipped in initiative order. Heal it to bring it back."
       >
         <ActionButton onClick={() => actions.markDead(true)}>
           <Skull aria-hidden /> Dead
