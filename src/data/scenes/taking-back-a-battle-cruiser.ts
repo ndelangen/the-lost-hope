@@ -326,7 +326,7 @@ export default createScene({
         {
           do: [
             [
-              'When the party comes out of the crystal room, or reaches the door to the Control room, run ',
+              'When the party comes out of the crystal room, or makes a move to open the bridge door, run ',
               refs.scenes.collins_s_challenge,
               '. The fight at the helm is ',
               refs.scenes.the_helm,

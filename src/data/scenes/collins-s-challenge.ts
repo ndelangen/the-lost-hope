@@ -26,7 +26,12 @@ export default createScene({
           do: [
             [
               refs.npcs.sergeant_collins,
-              ' is waiting in the passage when the party comes out of the crystal room. If they rested inside, he was already on his way: to him no time has passed. If they skipped the crystal room, he meets them at the door to the Control room instead.',
+              ' is waiting in the passage when the party comes out of the crystal room. If they rested inside, he was already on his way: to him no time has passed. If they skip the crystal room and make a move to open the bridge door, the door opens before they reach it: he stands in it and says his lines there.',
+            ],
+            [
+              'If they start the fight without a ',
+              refs.rules.long_rest,
+              ', they will most likely lose badly. That is the party’s choice, and they already have a strong sense that the crystal room can buy them time. Leave it to them.',
             ],
             [
               'He comes alone. ',
