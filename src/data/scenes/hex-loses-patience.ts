@@ -33,21 +33,24 @@ export default createScene({
     [
       'It is the party’s second day in ',
       refs.locations.rustmoor,
-      ', the day after the full moon. They come back from a job off ',
+      ', the day after the full moon. After a long stretch of being steered, this day is theirs: they pick what they want to do, and side jobs off ',
       refs.scenes.the_rustmoor_job_board,
-      ', pleased with themselves, and ',
+      ' are welcome. Whenever they come back to the guildhall, ',
       refs.npcs.hex,
-      ' is waiting for them: taking a simple job is what makes ',
-      refs.npcs.hex,
-      ' lose patience. If they take no job at all and still do not demand to see ',
+      ' is there, and is surprised they still have not asked ',
       refs.npcs.light_13th_marshal,
-      ', that is reason enough too. ',
+      ' anything. ',
       refs.pcs.auren,
       ' is with them again: after ',
       refs.scenes.light_walks_auren_through_fajanet,
       ', ',
       refs.npcs.light_13th_marshal,
       ' sent him back through the booth at dawn.',
+    ],
+    [
+      'The mood of ',
+      refs.npcs.hex,
+      ' is your dial. By default it is amused surprise, never a telling-off for doing side jobs. Turn it up toward frustration only when the players are drifting and asking “what are we supposed to do?”.',
     ],
     [
       'What the party does not know is in the motivations of ',
@@ -67,7 +70,7 @@ export default createScene({
           do: [
             [
               refs.npcs.hex,
-              ' is waiting for the party when they come back from their job. ',
+              ' is in the main hall when the party comes back. ',
               refs.npcs.sneeve,
               ' is running errands around them.',
             ],
@@ -82,33 +85,28 @@ export default createScene({
           do: [
             [
               refs.npcs.hex,
-              ' listens to the party talk about their latest job, and finally cannot keep quiet.',
+              ' listens to the party talk about their day, and finally has to say something, more amused than annoyed.',
             ],
           ],
         },
         {
           speaker: refs.npcs.hex,
           say: [
-            [
-              'Do you really think that by going on simple adventures you are truly fulfilling the agenda of ',
-              refs.npcs.light_13th_marshal,
-              '?',
-            ],
-            ['Do you think the adventurers’ guild is all there is?'],
+            ['How are you still not asking questions?'],
             [
               'You must have heard by now that ',
               refs.npcs.light_13th_marshal,
-              ' is not allowed to have land, and can’t travel.',
+              ' is not allowed to have land, and can’t travel. Not one of you has wondered why?',
             ],
-            ['WHEN ARE YOU GOING TO START ASKING QUESTIONS?!'],
+            ['Do you think the adventurers’ guild is all there is?'],
           ],
         },
         {
           note: [
             [
-              'If they took no job and are just hanging around, ',
+              'Turn the dial up only if the players are asking “what are we supposed to do?”. Then ',
               refs.npcs.hex,
-              ' loses their cool all the same and adds:',
+              ' loses some of the amusement and adds:',
             ],
           ],
         },
@@ -119,7 +117,7 @@ export default createScene({
         {
           note: [
             [
-              'That is all the help they get. The last line hands them their first question; let them pick it up themselves.',
+              'That is all the help they get. The lines hand them their first questions; let them pick them up themselves.',
             ],
           ],
         },
@@ -142,7 +140,7 @@ export default createScene({
             [
               'From this guildhall the way to ask is the booth, and it opens only when ',
               refs.npcs.light_13th_marshal,
-              ' establishes the portal. All the party had to do was be determined to go and see him, and not be distracted by the filler jobs on the board: the moment they are, the booth opens, just for them. Run ',
+              ' establishes the portal. The moment the party is determined to go and see him, the booth opens, just for them. Run ',
               refs.scenes.questions_for_light,
               '.',
             ],

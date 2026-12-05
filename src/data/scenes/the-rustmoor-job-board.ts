@@ -10,14 +10,12 @@ export default createScene({
     [
       'Day two in ',
       refs.locations.rustmoor,
-      '. The guildhall is up and its job board is out, with four simple jobs pinned to it. This is filler for the day, and the bait for ',
-      refs.npcs.hex,
-      ': taking a job is exactly the kind of simple adventure that makes him lose his patience.',
+      '. The guildhall is up and its job board is out, with four simple jobs pinned to it.',
     ],
     [
-      'Every job is short and shallow on purpose: these are filler quests. The real goal of the day is that the party leaves determined to go and see ',
-      refs.npcs.light_13th_marshal,
-      ', not distracted by the board.',
+      'After a long stretch of being steered, this day is the party’s own: let them pick what they want to do. Side jobs are welcome, and each one is short. Whenever they come back to the guildhall, ',
+      refs.scenes.hex_loses_patience,
+      ' follows.',
     ],
   ],
   beats: [
@@ -38,12 +36,7 @@ export default createScene({
           ],
         },
         {
-          note: [
-            [
-              refs.npcs.hex,
-              ' watches them read the board, and gets visibly irritated when they pick one.',
-            ],
-          ],
+          note: [[refs.npcs.hex, ' watches them read the board, amused.']],
         },
       ],
       outcomes: [
