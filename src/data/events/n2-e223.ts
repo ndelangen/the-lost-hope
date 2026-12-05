@@ -35,7 +35,10 @@ export default createEvent({
       ' questioned the last Breaker, who said there were two or three enemies on the bridge. He then killed the Breaker and took four shields. The party stopped without opening the bridge.',
     ],
   ],
-  illustrations: ['/assets/scenes/ride-the-lightning-barracks-fight.webp'],
+  illustrations: [
+    '/assets/scenes/ride-the-lightning-barracks-fight.webp',
+    '/assets/scenes/swift-opens-the-crystal-room-door.webp',
+  ],
   background: [
     [
       'The Breaker’s count hints that ',
