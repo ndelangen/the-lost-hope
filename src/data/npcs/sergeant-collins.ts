@@ -58,6 +58,9 @@ export default createNPC({
       ' revived him to give him a new chance at glory.',
     ],
     [
+      'The revival was clean: he is fully alive, not undead, and Divine Sense shows nothing on him.',
+    ],
+    [
       'His memory of ',
       refs.pcs.devan,
       ' was rewritten after his revival, and only a little, so his mind accepted it. He remembers ',
