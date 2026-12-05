@@ -1,5 +1,6 @@
 import abraham_s_promise from './abraham-s-promise.ts'
 import bob_s_bargains from './bob-s-bargains.ts'
+import borris_s_rustmoor_crew from './borris-s-rustmoor-crew.ts'
 import cassian_s_past from './cassian-s-past.ts'
 import fairhaven_in_ruins from './fairhaven-in-ruins.ts'
 import jim_and_the_eyeless_hand from './jim-and-the-eyeless-hand.ts'
@@ -26,6 +27,7 @@ import wolfie_after_the_ring from './wolfie-after-the-ring.ts'
 export default {
   abraham_s_promise,
   bob_s_bargains,
+  borris_s_rustmoor_crew,
   cassian_s_past,
   fairhaven_in_ruins,
   jim_and_the_eyeless_hand,
