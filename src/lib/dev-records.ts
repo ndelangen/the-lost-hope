@@ -1,3 +1,4 @@
+import type { PcImportDraft } from '#/lib/ddb-import/draft'
 import { expectOwnChange } from '#/lib/dev-reload-guard'
 import type { responsiveImageFor } from '#/lib/public-media'
 
@@ -104,4 +105,22 @@ export async function itemArtState(
   }).catch(() => undefined)
   if (!response?.ok) return { state: 'painting' }
   return (await response.json()) as Awaited<ReturnType<typeof itemArtState>>
+}
+
+/**
+ * Drafts a PC's import from their public D&D Beyond sheet on the dev server. Save the draft's
+ * edits with `saveRecordEdits('pc', key, draft.edits)`.
+ */
+export async function draftDdbImport(key: string): Promise<PcImportDraft> {
+  const response = await fetch('/__dev/records', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ddbImport: key }),
+  }).catch(() => undefined)
+  const body = (await response?.json().catch(() => undefined)) as
+    | (PcImportDraft & { error?: undefined })
+    | { error: string }
+    | undefined
+  if (response?.ok && body && !body.error) return body as PcImportDraft
+  throw new Error(body?.error ?? 'No draft. Is the dev server running?')
 }

@@ -1,0 +1,984 @@
+{
+  "success": true,
+  "data": {
+    "stats": [
+      { "id": 1, "value": 12 },
+      { "id": 2, "value": 15 },
+      { "id": 3, "value": 9 },
+      { "id": 4, "value": 10 },
+      { "id": 5, "value": 12 },
+      { "id": 6, "value": 14 }
+    ],
+    "bonusStats": [
+      { "id": 1, "value": null },
+      { "id": 2, "value": null },
+      { "id": 3, "value": null },
+      { "id": 4, "value": null },
+      { "id": 5, "value": null },
+      { "id": 6, "value": null }
+    ],
+    "overrideStats": [
+      { "id": 1, "value": null },
+      { "id": 2, "value": null },
+      { "id": 3, "value": null },
+      { "id": 4, "value": null },
+      { "id": 5, "value": null },
+      { "id": 6, "value": null }
+    ],
+    "baseHitPoints": 28,
+    "bonusHitPoints": null,
+    "overrideHitPoints": null,
+    "race": {
+      "fullName": "Half-Elf",
+      "racialTraits": [
+        {
+          "definition": {
+            "id": 48,
+            "name": "Darkvision",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 49,
+            "name": "Fey Ancestry",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 50,
+            "name": "Skill Versatility",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 93,
+            "name": "Ability Score Increase",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 94,
+            "name": "Languages",
+            "requiredLevel": null,
+            "hideInSheet": true
+          }
+        },
+        { "definition": { "id": 138, "name": "Age", "requiredLevel": null, "hideInSheet": true } },
+        { "definition": { "id": 140, "name": "Size", "requiredLevel": null, "hideInSheet": true } },
+        { "definition": { "id": 141, "name": "Speed", "requiredLevel": null, "hideInSheet": true } }
+      ]
+    },
+    "classes": [
+      {
+        "id": 227798908,
+        "level": 5,
+        "isStartingClass": true,
+        "definition": { "name": "Rogue" },
+        "subclassDefinition": { "name": "Arcane Trickster" },
+        "classFeatures": [
+          {
+            "definition": {
+              "id": 10292911,
+              "name": "Spellcasting",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292912,
+              "name": "Mage Hand Legerdemain",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292913,
+              "name": "Magical Ambush",
+              "requiredLevel": 9,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292914,
+              "name": "Versatile Trickster",
+              "requiredLevel": 13,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292915,
+              "name": "Spell Thief",
+              "requiredLevel": 17,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292323,
+              "name": "Core Rogue Traits",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292324,
+              "name": "Expertise",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292325,
+              "name": "Sneak Attack",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292326,
+              "name": "Thieves’ Cant",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292327,
+              "name": "Weapon Mastery",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292328,
+              "name": "Cunning Action",
+              "requiredLevel": 2,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292329,
+              "name": "Rogue Subclass",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292330,
+              "name": "Steady Aim",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292331,
+              "name": "Ability Score Improvement",
+              "requiredLevel": 4,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292332,
+              "name": "Cunning Strike",
+              "requiredLevel": 5,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292333,
+              "name": "Uncanny Dodge",
+              "requiredLevel": 5,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292334,
+              "name": "6: Expertise",
+              "requiredLevel": 6,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292335,
+              "name": "Evasion",
+              "requiredLevel": 7,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292336,
+              "name": "Reliable Talent",
+              "requiredLevel": 7,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292337,
+              "name": "8: Ability Score Improvement",
+              "requiredLevel": 8,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292338,
+              "name": "10: Ability Score Improvement",
+              "requiredLevel": 10,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292339,
+              "name": "Improved Cunning Strike",
+              "requiredLevel": 11,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292340,
+              "name": "12: Ability Score Improvement",
+              "requiredLevel": 12,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292341,
+              "name": "Devious Strikes",
+              "requiredLevel": 14,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292342,
+              "name": "Slippery Mind",
+              "requiredLevel": 15,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292343,
+              "name": "16: Ability Score Improvement",
+              "requiredLevel": 16,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292344,
+              "name": "Elusive",
+              "requiredLevel": 18,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292345,
+              "name": "Epic Boon",
+              "requiredLevel": 19,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292346,
+              "name": "Stroke of Luck",
+              "requiredLevel": 20,
+              "hideInSheet": false
+            }
+          }
+        ]
+      }
+    ],
+    "feats": [
+      {
+        "componentId": 10292331,
+        "componentTypeId": 12168134,
+        "definition": { "id": 1789160, "name": "Lucky", "categories": [{ "tagName": "Origin" }] }
+      },
+      {
+        "componentId": 16346,
+        "componentTypeId": 67468084,
+        "definition": {
+          "id": 1789214,
+          "name": "Weapon Mastery",
+          "categories": [
+            { "tagName": "__DISGUISE_FEAT" },
+            { "tagName": "__DISPLAY_WITH_DATA_ORIGIN" }
+          ]
+        }
+      },
+      {
+        "componentId": 54570,
+        "componentTypeId": 67468084,
+        "definition": {
+          "id": 2048517,
+          "name": "Dark Bargain",
+          "categories": [
+            { "tagName": "__DISGUISE_FEAT" },
+            { "tagName": "__DISPLAY_WITH_DATA_ORIGIN" }
+          ]
+        }
+      }
+    ],
+    "options": {
+      "race": [],
+      "class": [],
+      "background": null,
+      "item": null,
+      "feat": [
+        {
+          "componentId": 1789214,
+          "componentTypeId": 1088085227,
+          "definition": { "id": 4496709, "name": "Longbow (Slow)" }
+        },
+        {
+          "componentId": 1789214,
+          "componentTypeId": 1088085227,
+          "definition": { "id": 4496723, "name": "Rapier (Vex)" }
+        }
+      ]
+    },
+    "modifiers": {
+      "race": [
+        {
+          "type": "set-base",
+          "subType": "darkvision",
+          "value": 60,
+          "friendlySubtypeName": "Darkvision",
+          "componentId": 48,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "advantage",
+          "subType": "saving-throws",
+          "value": null,
+          "friendlySubtypeName": "Saving Throws",
+          "componentId": 49,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "immunity",
+          "subType": "magical-sleep",
+          "value": null,
+          "friendlySubtypeName": "Magical Sleep",
+          "componentId": 49,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "proficiency",
+          "subType": "survival",
+          "value": null,
+          "friendlySubtypeName": "Survival",
+          "componentId": 50,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "proficiency",
+          "subType": "deception",
+          "value": null,
+          "friendlySubtypeName": "Deception",
+          "componentId": 50,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "bonus",
+          "subType": "charisma-score",
+          "value": 2,
+          "friendlySubtypeName": "Charisma Score",
+          "componentId": 93,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "bonus",
+          "subType": "dexterity-score",
+          "value": 1,
+          "friendlySubtypeName": "Dexterity Score",
+          "componentId": 93,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "bonus",
+          "subType": "constitution-score",
+          "value": 1,
+          "friendlySubtypeName": "Constitution Score",
+          "componentId": 93,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "language",
+          "subType": "common",
+          "value": null,
+          "friendlySubtypeName": "Common",
+          "componentId": 94,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "language",
+          "subType": "elvish",
+          "value": null,
+          "friendlySubtypeName": "Elvish",
+          "componentId": 94,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "language",
+          "subType": "giant",
+          "value": null,
+          "friendlySubtypeName": "Giant",
+          "componentId": 94,
+          "componentTypeId": 1960452172
+        }
+      ],
+      "class": [
+        {
+          "type": "proficiency",
+          "subType": "dexterity-saving-throws",
+          "value": null,
+          "friendlySubtypeName": "Dexterity Saving Throws",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "intelligence-saving-throws",
+          "value": null,
+          "friendlySubtypeName": "Intelligence Saving Throws",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "athletics",
+          "value": null,
+          "friendlySubtypeName": "Athletics",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "persuasion",
+          "value": null,
+          "friendlySubtypeName": "Persuasion",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "sleight-of-hand",
+          "value": null,
+          "friendlySubtypeName": "Sleight of Hand",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "stealth",
+          "value": null,
+          "friendlySubtypeName": "Stealth",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "simple-weapons",
+          "value": null,
+          "friendlySubtypeName": "Simple Weapons",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "thieves-tools",
+          "value": null,
+          "friendlySubtypeName": "Thieves' Tools",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "light-armor",
+          "value": null,
+          "friendlySubtypeName": "Light Armor",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "rapier",
+          "value": null,
+          "friendlySubtypeName": "Rapier",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "scimitar",
+          "value": null,
+          "friendlySubtypeName": "Scimitar",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "shortsword",
+          "value": null,
+          "friendlySubtypeName": "Shortsword",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "whip",
+          "value": null,
+          "friendlySubtypeName": "Whip",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "crossbow-hand",
+          "value": null,
+          "friendlySubtypeName": "Crossbow, Hand",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "weighted-chain",
+          "value": null,
+          "friendlySubtypeName": "Weighted Chain",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "bola",
+          "value": null,
+          "friendlySubtypeName": "Bola",
+          "componentId": 10292323,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "expertise",
+          "subType": "stealth",
+          "value": null,
+          "friendlySubtypeName": "Stealth",
+          "componentId": 10292324,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "expertise",
+          "subType": "athletics",
+          "value": null,
+          "friendlySubtypeName": "Athletics",
+          "componentId": 10292324,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "language",
+          "subType": "thieves-cant",
+          "value": null,
+          "friendlySubtypeName": "Thieves’ Cant",
+          "componentId": 10292326,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "language",
+          "subType": "dwarvish",
+          "value": null,
+          "friendlySubtypeName": "Dwarvish",
+          "componentId": 10292326,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "set",
+          "subType": "subclass",
+          "value": null,
+          "friendlySubtypeName": "Subclass",
+          "componentId": 10292329,
+          "componentTypeId": 12168134
+        }
+      ],
+      "background": [
+        {
+          "type": "proficiency",
+          "subType": "acrobatics",
+          "value": null,
+          "friendlySubtypeName": "Acrobatics",
+          "componentId": 70741,
+          "componentTypeId": 1669830167
+        },
+        {
+          "type": "proficiency",
+          "subType": "perception",
+          "value": null,
+          "friendlySubtypeName": "Perception",
+          "componentId": 70741,
+          "componentTypeId": 1669830167
+        },
+        {
+          "type": "proficiency",
+          "subType": "navigators-tools",
+          "value": null,
+          "friendlySubtypeName": "Navigator's Tools",
+          "componentId": 70741,
+          "componentTypeId": 1669830167
+        },
+        {
+          "type": "proficiency",
+          "subType": "vehicles-water",
+          "value": null,
+          "friendlySubtypeName": "Vehicles (Water)",
+          "componentId": 70741,
+          "componentTypeId": 1669830167
+        }
+      ],
+      "item": [
+        {
+          "type": "resistance",
+          "subType": "acid",
+          "value": null,
+          "friendlySubtypeName": "Acid",
+          "componentId": 12232274,
+          "componentTypeId": 112130694
+        },
+        {
+          "type": "bonus",
+          "subType": "armor-class",
+          "value": 2,
+          "friendlySubtypeName": "Armor Class",
+          "componentId": 12232274,
+          "componentTypeId": 112130694
+        }
+      ],
+      "feat": [
+        {
+          "type": "weapon-mastery",
+          "subType": "slow-longbow",
+          "value": null,
+          "friendlySubtypeName": "Slow (Longbow)",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "slow-longbow-wooden-arrows",
+          "value": null,
+          "friendlySubtypeName": "Slow (Longbow (Wooden Arrows))",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "slow-longbow-wooden-arrows",
+          "value": null,
+          "friendlySubtypeName": "Slow (Longbow (Wooden Arrows))",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "vex-rapier",
+          "value": null,
+          "friendlySubtypeName": "Vex (Rapier)",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "vex-rapier-silver",
+          "value": null,
+          "friendlySubtypeName": "Vex (Rapier, Silver)",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "vex-rapier-wooden",
+          "value": null,
+          "friendlySubtypeName": "Vex (Rapier, Wooden)",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "vex-rapier-silver",
+          "value": null,
+          "friendlySubtypeName": "Vex (Rapier, Silver)",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "weapon-mastery",
+          "subType": "vex-rapier-wooden",
+          "value": null,
+          "friendlySubtypeName": "Vex (Rapier, Wooden)",
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        }
+      ],
+      "condition": []
+    },
+    "inventory": [
+      {
+        "equipped": true,
+        "isAttuned": false,
+        "definition": { "id": 12232274, "canAttune": false }
+      },
+      {
+        "equipped": true,
+        "isAttuned": false,
+        "definition": { "id": 12232338, "canAttune": false }
+      },
+      { "equipped": true, "isAttuned": false, "definition": { "id": 3, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 10, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 3, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 3, "canAttune": false } },
+      { "equipped": true, "isAttuned": false, "definition": { "id": 28, "canAttune": false } },
+      { "equipped": true, "isAttuned": false, "definition": { "id": 37, "canAttune": false } },
+      { "equipped": true, "isAttuned": false, "definition": { "id": 399, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 407, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 495, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 508, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 393, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 406, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 411, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 415, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 429, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 434, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 442, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 493, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 501, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 535, "canAttune": false } }
+    ],
+    "customProficiencies": [],
+    "customSenses": [],
+    "classSpells": [
+      {
+        "characterClassId": 227798908,
+        "spells": [
+          {
+            "definition": { "name": "Fire Bolt", "level": 0 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": false,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Magic Missile", "level": 1 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Catapult", "level": 1 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Shield", "level": 1 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Minor Illusion", "level": 0 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": false,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Find Familiar", "level": 1 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          }
+        ]
+      }
+    ],
+    "spells": {
+      "race": [],
+      "class": [
+        {
+          "definition": { "name": "Mage Hand", "level": 0 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": false,
+          "limitedUse": null,
+          "componentId": 10292912,
+          "componentTypeId": 12168134
+        }
+      ],
+      "background": null,
+      "item": [
+        {
+          "definition": { "name": "Alter Self", "level": 2 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": false,
+          "limitedUse": null,
+          "componentId": 12232338,
+          "componentTypeId": 112130694
+        }
+      ],
+      "feat": []
+    },
+    "actions": {
+      "race": [],
+      "class": [
+        {
+          "name": "Sneak Attack",
+          "limitedUse": null,
+          "componentId": 10292325,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Cunning Action",
+          "limitedUse": null,
+          "componentId": 10292328,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Steady Aim",
+          "limitedUse": null,
+          "componentId": 10292330,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Sneak Attack: Poison (Cost: 1d6)",
+          "limitedUse": null,
+          "componentId": 10292332,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Sneak Attack: Trip (Cost: 1d6)",
+          "limitedUse": null,
+          "componentId": 10292332,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Sneak Attack: Withdraw (Cost: 1d6)",
+          "limitedUse": null,
+          "componentId": 10292332,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Uncanny Dodge",
+          "limitedUse": null,
+          "componentId": 10292333,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Initiate a Circle Spell",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Augment",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Distribute",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Expand",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Prolong",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Safeguard",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Supplant",
+          "limitedUse": null,
+          "componentId": 12373814,
+          "componentTypeId": 12168134
+        }
+      ],
+      "background": null,
+      "item": null,
+      "feat": [
+        {
+          "name": "Luck Points",
+          "limitedUse": {
+            "resetType": 2,
+            "maxUses": 0,
+            "statModifierUsesId": null,
+            "useProficiencyBonus": true,
+            "proficiencyBonusOperator": 1
+          },
+          "componentId": 1789160,
+          "componentTypeId": 1088085227
+        },
+        {
+          "name": "Slow (Longbow)",
+          "limitedUse": null,
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        },
+        {
+          "name": "Vex (Rapier)",
+          "limitedUse": null,
+          "componentId": 1789214,
+          "componentTypeId": 1088085227
+        }
+      ]
+    }
+  }
+}
