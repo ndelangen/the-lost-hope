@@ -556,6 +556,11 @@ export default createScene({
       [
         'A closed room under a roof. The ship tilts whenever it is hit. The helm stands aft and raised, with stairs on both sides.',
       ],
+      [
+        'The floor is covered in a thin film of blood, about a millimetre deep, and it is slippery. Whoever moves on it, friend or foe, makes a DC 10 ',
+        refs.rules.athletics,
+        ' check when they start moving on their turn. On a failure, they can move only in a straight line that turn.',
+      ],
     ],
   },
   aboard: refs.vehicles.ride_the_lightning,
