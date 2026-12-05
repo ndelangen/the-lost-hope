@@ -4,7 +4,7 @@ import { DEFAULT_AVATAR } from '#/definitions/media'
 import type { Scene, SceneBeatFight, SceneOpponent } from '#/definitions/scene'
 import type { OwnOrSharedStatBlock, PcStatBlock } from '#/definitions/stat-block'
 import { effectsOn, type EntityOf } from '#/lib/campaign'
-import { PLAYER_VISIBLE_KEYS, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
+import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { resolveScene, resolveStatBlock, table } from '#/lib/dm-campaign'
 import { partyBudget, xpForCr, type DifficultyBudget } from '#/lib/encounter-difficulty'
 import type { TurnOrderInput } from '#/lib/player-turn-order'
@@ -352,10 +352,6 @@ export function turnOrderInputs(
       name: view.name,
       ...(entry.kind === 'creature' ? { letter: entry.letter } : {}),
       avatar: view.avatar,
-      met:
-        entry.kind === 'creature'
-          ? PLAYER_VISIBLE_KEYS[entry.source.ref].has(entry.source.key)
-          : true,
       hp: live.hp,
       maxHp: live.maxHp,
       out: Boolean(saved?.dead) || (entry.kind === 'creature' && live.hp === 0),
