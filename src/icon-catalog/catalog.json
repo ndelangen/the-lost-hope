@@ -117403,6 +117403,7 @@
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/hex-loses-patience.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
@@ -117410,6 +117411,8 @@
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
+        "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/dm-campaign.test.ts",
         "src/lib/outcome-icons.tsx",
@@ -120486,6 +120489,7 @@
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-hand-comes-for-jim.ts",
+        "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/sessions/heroes-and-rivals.ts",
         "src/lib/organization-icons.tsx",
         "src/lib/outcome-icons.tsx",
@@ -124287,7 +124291,7 @@
         "src/data/pcs/cassian-veyl.ts",
         "src/data/pcs/jim.ts",
         "src/data/rules/damage-types.ts",
-        "src/data/scenes/taking-back-a-battle-cruiser.ts",
+        "src/data/scenes/the-helm.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx",
         "src/lib/rule-icons.tsx"
@@ -128150,6 +128154,7 @@
       "usedIn": [
         "src/data/effects/mask.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/effect-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
@@ -138441,6 +138446,7 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-sky-islands-at-war.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -144584,6 +144590,7 @@
       "usedIn": [
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -161242,6 +161249,7 @@
         "src/data/pcs/jim.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/ability-icons.tsx",
@@ -177083,6 +177091,7 @@
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
+        "src/data/scenes/the-sky-islands-at-war.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx",
         "src/lib/quest-icons.tsx"
@@ -186388,6 +186397,7 @@
       "usedIn": [
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -192004,6 +192014,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/parachute.html",
       "usedIn": [
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -198326,8 +198337,8 @@
         "src/data/scenes/hex-loses-patience.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
-        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/data/scenes/the-clogged-mill.ts",
+        "src/data/scenes/the-helm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -201039,6 +201050,7 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/questions-for-light.ts",
+        "src/data/scenes/the-sky-islands-at-war.ts",
         "src/lib/effect-icons.tsx",
         "src/lib/event-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -207698,6 +207710,7 @@
         "src/data/events/n2-e143.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/lib/event-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -213641,12 +213654,14 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/shaking-hands.html",
       "usedIn": [
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/picking-up-swift-at-nimbus.ts",
         "src/data/scenes/questions-for-light.ts",
-        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-mill.ts",
+        "src/data/scenes/the-helm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -215679,9 +215694,11 @@
         "src/data/events/n2-e213.ts",
         "src/data/locations/skynet-airship-shipyard.ts",
         "src/data/scenes/questions-for-light.ts",
-        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
+        "src/data/scenes/the-helm.ts",
+        "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/data/sessions/the-tempest-bargain.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
