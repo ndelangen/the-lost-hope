@@ -2441,6 +2441,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/ride-the-lightning-barracks-fight.webp',
   },
   {
+    id: 'scenes-swift-opens-the-crystal-room-door',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/swift-opens-the-crystal-room-door.webp',
+    repositoryPath: 'assets/images/content/scenes/swift-opens-the-crystal-room-door.webp',
+  },
+  {
     id: 'npcs-the-fiddler-s-knight-portrait',
     role: 'avatar',
     logicalSource: '/assets/npcs/the-fiddler-s-knight-portrait.webp',
