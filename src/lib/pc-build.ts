@@ -227,7 +227,7 @@ export function subclassesOf(pc: Pick<PC, 'classes'>): string[] {
 }
 
 /**
- * A PC's stat block as the encounter and play sheets run it: with the character level for its
+ * A PC's stat block as the encounter and the player sheet run it: with the character level for its
  * proficiency bonus, and the Hit Point Dice and slots its classes give. None without a level.
  */
 export function playablePc(pc: Pc & { stats?: PcStatBlock }): PlayablePcStats | undefined {

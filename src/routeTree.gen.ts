@@ -70,7 +70,6 @@ import { Route as QuestsDetailSlugRouteImport } from './routes/quests/detail.$sl
 import { Route as SessionsDetailSlugRouteImport } from './routes/sessions/detail.$slug'
 import { Route as VehiclesDetailSlugRouteImport } from './routes/vehicles/detail.$slug'
 import { Route as DmPcsSlugImportRouteImport } from './routes/dm/pcs/$slug.import'
-import { Route as PcsDetailSlugPlayRouteImport } from './routes/pcs/detail.$slug_.play'
 import { Route as PcsDetailJimConnectionsRouteImport } from './routes/pcs/detail.jim.connections'
 
 const IndexRoute = IndexRouteImport.update({
@@ -378,11 +377,6 @@ const DmPcsSlugImportRoute = DmPcsSlugImportRouteImport.update({
   path: '/pcs/$slug/import',
   getParentRoute: () => DmRouteRoute,
 } as any)
-const PcsDetailSlugPlayRoute = PcsDetailSlugPlayRouteImport.update({
-  id: '/pcs/detail/$slug_/play',
-  path: '/pcs/detail/$slug/play',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PcsDetailJimConnectionsRoute = PcsDetailJimConnectionsRouteImport.update({
   id: '/pcs/detail/jim/connections',
   path: '/pcs/detail/jim/connections',
@@ -451,7 +445,6 @@ export interface FileRoutesByFullPath {
   '/library/$type/': typeof LibraryTypeIndexRoute
   '/library/spells/': typeof LibrarySpellsIndexRoute
   '/dm/pcs/$slug/import': typeof DmPcsSlugImportRoute
-  '/pcs/detail/$slug/play': typeof PcsDetailSlugPlayRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRoutesByTo {
@@ -515,7 +508,6 @@ export interface FileRoutesByTo {
   '/library/$type': typeof LibraryTypeIndexRoute
   '/library/spells': typeof LibrarySpellsIndexRoute
   '/dm/pcs/$slug/import': typeof DmPcsSlugImportRoute
-  '/pcs/detail/$slug/play': typeof PcsDetailSlugPlayRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRoutesById {
@@ -581,7 +573,6 @@ export interface FileRoutesById {
   '/library/$type/': typeof LibraryTypeIndexRoute
   '/library/spells/': typeof LibrarySpellsIndexRoute
   '/dm/pcs/$slug/import': typeof DmPcsSlugImportRoute
-  '/pcs/detail/$slug_/play': typeof PcsDetailSlugPlayRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRouteTypes {
@@ -648,7 +639,6 @@ export interface FileRouteTypes {
     | '/library/$type/'
     | '/library/spells/'
     | '/dm/pcs/$slug/import'
-    | '/pcs/detail/$slug/play'
     | '/pcs/detail/jim/connections'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -712,7 +702,6 @@ export interface FileRouteTypes {
     | '/library/$type'
     | '/library/spells'
     | '/dm/pcs/$slug/import'
-    | '/pcs/detail/$slug/play'
     | '/pcs/detail/jim/connections'
   id:
     | '__root__'
@@ -777,7 +766,6 @@ export interface FileRouteTypes {
     | '/library/$type/'
     | '/library/spells/'
     | '/dm/pcs/$slug/import'
-    | '/pcs/detail/$slug_/play'
     | '/pcs/detail/jim/connections'
   fileRoutesById: FileRoutesById
 }
@@ -828,7 +816,6 @@ export interface RootRouteChildren {
   VehiclesDetailSlugRoute: typeof VehiclesDetailSlugRoute
   LibraryTypeIndexRoute: typeof LibraryTypeIndexRoute
   LibrarySpellsIndexRoute: typeof LibrarySpellsIndexRoute
-  PcsDetailSlugPlayRoute: typeof PcsDetailSlugPlayRoute
   PcsDetailJimConnectionsRoute: typeof PcsDetailJimConnectionsRoute
 }
 
@@ -1261,13 +1248,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DmPcsSlugImportRouteImport
       parentRoute: typeof DmRouteRoute
     }
-    '/pcs/detail/$slug_/play': {
-      id: '/pcs/detail/$slug_/play'
-      path: '/pcs/detail/$slug/play'
-      fullPath: '/pcs/detail/$slug/play'
-      preLoaderRoute: typeof PcsDetailSlugPlayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/pcs/detail/jim/connections': {
       id: '/pcs/detail/jim/connections'
       path: '/pcs/detail/jim/connections'
@@ -1364,7 +1344,6 @@ const rootRouteChildren: RootRouteChildren = {
   VehiclesDetailSlugRoute: VehiclesDetailSlugRoute,
   LibraryTypeIndexRoute: LibraryTypeIndexRoute,
   LibrarySpellsIndexRoute: LibrarySpellsIndexRoute,
-  PcsDetailSlugPlayRoute: PcsDetailSlugPlayRoute,
   PcsDetailJimConnectionsRoute: PcsDetailJimConnectionsRoute,
 }
 export const routeTree = rootRouteImport

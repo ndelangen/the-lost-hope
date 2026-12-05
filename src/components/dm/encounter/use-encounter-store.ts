@@ -59,25 +59,6 @@ export function useEncounter() {
   return [encounter, update] as const
 }
 
-/**
- * A fight kept under its own key in this browser, apart from the DM's: a player's play sheet is
- * the encounter of one character. Undefined until the browser's storage is read.
- */
-export function useEncounterAt(storageKey: string) {
-  const raw = useSyncExternalStore<string | null | typeof NOT_LOADED>(
-    subscribe,
-    () => readRaw(storageKey),
-    () => NOT_LOADED,
-  )
-  const encounter = useMemo(() => (raw === NOT_LOADED ? undefined : parseEncounter(raw)), [raw])
-  const update = useCallback(
-    (change: (current: Encounter) => Encounter) =>
-      writeRaw(storageKey, change(parseEncounter(readRaw(storageKey)))),
-    [storageKey],
-  )
-  return [encounter, update] as const
-}
-
 /** A fresh id for something the DM adds during the fight, such as a condition. */
 export function newConditionId() {
   return crypto.randomUUID().slice(0, 8)

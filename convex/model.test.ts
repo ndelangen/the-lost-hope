@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  applyChange,
   attune,
+  changeBetween,
   checkFields,
   freshSheet,
   step,
@@ -9,6 +11,7 @@ import {
   stepSpent,
   type InventoryEntry,
   type ItemRef,
+  type SheetFields,
 } from './model'
 
 const rope: ItemRef = { ref: 'equipment', key: 'rope' }
@@ -102,3 +105,103 @@ describe('checkFields', () => {
     expect(() => checkFields({ effects: [effect, effect] })).toThrow(/unique/)
   })
 })
+
+describe('a change', () => {
+  const NOW = 1_700_000_000_000
+  const bless = { ref: 'spell' as const, key: 'bless' }
+  const poisoned = {
+    id: 'p1',
+    name: 'Poisoned',
+    duration: '1 minute',
+    source: 'dm' as const,
+    hiddenFromPlayer: false,
+  }
+  const curse = { ...poisoned, id: 'c1', name: 'Curse', hiddenFromPlayer: true }
+  const before: SheetFields = {
+    ...freshSheet(30),
+    spentSlots: { '1': 1 },
+    effects: [poisoned, curse],
+    inventory: [held(rope), held(ring('a'), true)],
+    coins: { cp: 0, sp: 0, gp: 10, pp: 0 },
+  }
+  const after: SheetFields = {
+    ...before,
+    hp: 18,
+    tempHp: 5,
+    spentSlots: { '2': 1 },
+    spentUses: { rage: 2 },
+    effects: [curse, { ...poisoned, id: 'b1', name: 'Blessed' }],
+    inventory: [{ ...held(rope), count: 3 }, held(ring('b'), true)],
+    coins: { cp: 0, sp: 0, gp: 4, pp: 1 },
+    concentration: { spell: bless, level: 1, started: 0 },
+    concentrationCheck: { damage: 12, dc: 10 },
+    down: 'stable',
+    companion: { level: 2, damage: 3, spent: { touch: 1 } },
+    prepared: [bless],
+    heroicInspiration: true,
+    deathSaves: { successes: 3, failures: 1 },
+  }
+
+  it('is nothing between two equal sheets', () => {
+    expect(changeBetween(before, { ...before })).toBeUndefined()
+  })
+
+  it('turns one sheet into the other, and back again', () => {
+    const forward = changeBetween(before, after)!
+    expect(forward.step).toEqual({ hp: -12, tempHp: 5 })
+    expect(forward.coins).toEqual({ gp: -6, pp: 1 })
+    expect(forward.endEffects).toEqual(['p1'])
+    const stamped = { ...after, concentration: { spell: bless, level: 1, started: NOW } }
+    expect(applyChange(before, forward, NOW)).toEqual(stamped)
+
+    const back = applyChange(stamped, changeBetween(after, before)!, NOW)
+    // An item or effect that comes back joins the end of its list.
+    expect({
+      ...back,
+      inventory: back.inventory.toSorted(byKey),
+      effects: back.effects.toSorted(byId),
+    }).toEqual({
+      ...before,
+      inventory: before.inventory.toSorted(byKey),
+      effects: before.effects.toSorted(byId),
+    })
+    expect(back.concentration).toBeUndefined()
+  })
+
+  it('adds up with what another device changed meanwhile', () => {
+    const damage = changeBetween(before, { ...before, hp: 25 })!
+    const elsewhere = { ...before, hp: 20, effects: [...before.effects, { ...curse, id: 'c2' }] }
+    const merged = applyChange(elsewhere, damage, NOW)
+    expect(merged.hp).toBe(15)
+    expect(merged.effects).toHaveLength(3)
+  })
+
+  it('leaves alone an effect neither sheet mentions', () => {
+    const visible = (sheet: SheetFields) => ({
+      ...sheet,
+      effects: sheet.effects.filter((effect) => !effect.hiddenFromPlayer),
+    })
+    const ended = changeBetween(visible(before), { ...visible(before), effects: [] })!
+    expect(applyChange(before, ended, NOW).effects).toEqual([curse])
+  })
+
+  it('never takes hit points or coins below 0, and refuses an invalid sheet', () => {
+    expect(applyChange(before, { step: { hp: -99 }, coins: { gp: -99 } }, NOW)).toMatchObject({
+      hp: 0,
+      coins: { gp: 0 },
+    })
+    expect(() => applyChange(before, { step: { hp: 0.5 } }, NOW)).toThrow(/whole number/)
+    expect(() =>
+      applyChange(before, { set: { deathSaves: { successes: 4, failures: 0 } } }, NOW),
+    ).toThrow(/at most 3/)
+  })
+
+  it('skips an attunement to an item that is gone', () => {
+    const gone = applyChange(before, { attuned: [{ item: ring('zz'), attuned: true }] }, NOW)
+    expect(gone.inventory).toEqual(before.inventory)
+  })
+})
+
+const byKey = (left: InventoryEntry, right: InventoryEntry) =>
+  left.item.key.localeCompare(right.item.key)
+const byId = (left: { id: string }, right: { id: string }) => left.id.localeCompare(right.id)
