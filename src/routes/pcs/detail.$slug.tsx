@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 
-import { CharacterItems } from '#/components/character-items'
 import { CharacterMemberships } from '#/components/character-memberships'
 import { ContentRenderer } from '#/components/content-renderer'
 import { DmFields } from '#/components/dm/dm-fields'
@@ -9,19 +8,13 @@ import { EntityContext } from '#/components/entity-context'
 import { EntityCorrectionSubmission } from '#/components/entity-correction-submission'
 import { EntityDetail } from '#/components/entity-page'
 import { ImageViewer } from '#/components/image-viewer'
+import { LivePcHoldings } from '#/components/live-holdings'
 import { PortraitGallery } from '#/components/portrait-gallery'
 import { Inline, Stack } from '#/components/ui/layout'
 import { Pill } from '#/components/ui/pill'
 import { CLASS_NAMES } from '#/definitions/character-class'
 import { DEFAULT_AVATAR } from '#/definitions/media'
-import {
-  effectsOn,
-  entityRefForSlug,
-  getEntity,
-  itemsCarriedBy,
-  itemsOwnedBy,
-  pcStatusLabel,
-} from '#/lib/campaign'
+import { effectsOn, entityRefForSlug, getEntity, pcStatusLabel } from '#/lib/campaign'
 import { entityContextData } from '#/lib/entity-context-data'
 import { characterMemberships } from '#/lib/entity-page-data'
 import { pcLevel, subclassesOf } from '#/lib/pc-build'
@@ -45,8 +38,7 @@ function PcPage() {
   const pc = entity.data
   const level = pcLevel(pc)
   const memberships = characterMemberships(pc)
-  const ownedItems = itemsOwnedBy('pc', slug)
-  const carriedItems = itemsCarriedBy('pc', slug)
+  const key = entityRefForSlug('pc', slug)?.key
 
   return (
     <EntityDetail
@@ -133,7 +125,7 @@ function PcPage() {
       <Stack gap="2xl">
         <CharacterMemberships items={memberships} />
         <EffectList entries={effectsOn('pc', entity.slug)} />
-        <CharacterItems owned={ownedItems} carried={carriedItems} />
+        {key ? <LivePcHoldings pc={key} /> : null}
         {pc.notes ? <ContentRenderer content={pc.notes} /> : null}
       </Stack>
     </EntityDetail>

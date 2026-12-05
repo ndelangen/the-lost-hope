@@ -61,8 +61,11 @@ export type ItemFacts = {
   library?: { name: string; slug: string; picture?: string }
 }
 
-/** The catalog record whose typed printing is this library entry. */
-function catalogRecordFor(ref: NonNullable<Item['library']>) {
+/**
+ * The catalog record whose typed printing is this library entry. Needs the items index loaded
+ * (`loadLibraryIndex(['items'])`).
+ */
+export function catalogRecordFor(ref: NonNullable<Item['library']>) {
   for (const record of libraryRecords(['items'])) {
     for (const printing of record.printings) {
       const typed = printing.typed

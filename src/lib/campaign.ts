@@ -450,24 +450,6 @@ export function reverseLinks(kind: EntityKind, slug: string): readonly ReverseLi
   return target ? (campaignModel.reverseLinksByEntity.get(target) ?? []) : []
 }
 
-export function itemsOwnedBy(kind: EntityKind, slug: string): readonly EntityOf<'item'>[] {
-  return sortEntitiesByName(
-    allEntities('item').filter((item) => {
-      const owner = item.data.currentOwner ? resolveRef(item.data.currentOwner) : undefined
-      return owner?.kind === kind && owner.slug === slug
-    }),
-  )
-}
-
-export function itemsCarriedBy(kind: EntityKind, slug: string): readonly EntityOf<'item'>[] {
-  return sortEntitiesByName(
-    allEntities('item').filter((item) => {
-      const carrier = item.data.carriedBy ? resolveRef(item.data.carriedBy) : undefined
-      return carrier?.kind === kind && carrier.slug === slug
-    }),
-  )
-}
-
 /**
  * Derive the PCs present in a session purely from references in its events' prose, deduped
  * by slug and resolved to the canonical PC record (so avatars/defaults apply).

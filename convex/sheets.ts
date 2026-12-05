@@ -10,6 +10,7 @@ import {
   coin,
   effect,
   freshSheet,
+  itemId,
   itemRef,
   sheetChange,
   sheetFields,
@@ -55,6 +56,20 @@ async function save(ctx: MutationCtx, sheet: Doc<'sheets'>, change: Partial<Shee
 export const get = query({
   args: { pc },
   handler: (ctx, args) => findSheet(ctx, args.pc),
+})
+
+/** The PCs who hold an item, with how many and whether they are attuned to it. */
+export const holders = query({
+  args: { item: itemRef },
+  handler: async (ctx, args) => {
+    const id = itemId(args.item)
+    const sheets = await ctx.db.query('sheets').collect()
+    return sheets.flatMap((sheet) =>
+      sheet.inventory
+        .filter((entry) => itemId(entry.item) === id)
+        .map(({ count, attuned }) => ({ pc: sheet.pc, count, attuned })),
+    )
+  },
 })
 
 /**

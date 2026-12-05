@@ -7,8 +7,8 @@ export default createItem({
   avatar: '/assets/items/cassian-s-replacement-bag-of-holding.webp',
   icon: 'gi/GiKnapsack',
   library: libraryRefs.magicItems.bag_of_holding,
-  currentOwner: refs.pcs.cassian_veyl,
-  carriedBy: refs.pcs.cassian_veyl,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

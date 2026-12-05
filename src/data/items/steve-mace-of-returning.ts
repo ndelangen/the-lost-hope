@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/steve-mace-of-returning.webp',
   icon: 'gi/GiMaceHead',
   category: 'Weapon',
-  currentOwner: refs.pcs.devan,
-  carriedBy: refs.pcs.devan,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: refs.npcs.bessy,
   notes: [
     [
