@@ -7,6 +7,7 @@ import { DmReference } from '#/components/dm/dm-reference'
 import { EntityReference } from '#/components/entity-reference'
 import { ForetoldList } from '#/components/foretold-list'
 import { LibraryImage } from '#/components/library/library-image'
+import { LiveDmItemHolders } from '#/components/live-holdings'
 import type { EntityRef } from '#/definitions/kind'
 import { refLink, reverseLinks } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
@@ -99,9 +100,18 @@ function DmItemRoute() {
         </header>
 
         <div className="grid gap-6 p-6">
-          <dl className="grid gap-3 sm:grid-cols-3">
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border-border grid content-start gap-1 rounded-lg border p-3">
+              <dt className="text-muted-foreground text-xs font-semibold uppercase">Held by PCs</dt>
+              <dd>
+                <LiveDmItemHolders item={key} owner={item.currentOwner} carrier={item.carriedBy} />
+              </dd>
+            </div>
             {holders.map(([label, ref]) => (
-              <div key={label} className="border-border grid gap-1 rounded-lg border p-3">
+              <div
+                key={label}
+                className="border-border grid content-start gap-1 rounded-lg border p-3"
+              >
                 <dt className="text-muted-foreground text-xs font-semibold uppercase">{label}</dt>
                 <dd className="text-sm">
                   {ref ? (

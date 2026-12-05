@@ -46,8 +46,11 @@ data changes.
   this checkout's app at that deployment. `/__store-test` in dev reads and writes one PC's HP.
 - The player sheet at `/play` is the store's first screen: `src/lib/player-sheet-store.ts` turns
   a stored sheet into the sheet's own state and a player's action into one `sheets.change`
-  (steps and joins, so two devices add up); undo sends the inverse change. Only `/play` (and
-  `/__store-test`) may load the Convex client.
+  (steps and joins, so two devices add up); undo sends the inverse change.
+- What PCs hold (items and coins) lives only on their sheets: a campaign item's `currentOwner` and
+  `carriedBy` name NPCs and groups, never a PC. Item and PC pages read PC holders through
+  `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
+  chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
 - Ship it to production with `bunx convex deploy`, before the site that needs it.
 
 ## Repository map

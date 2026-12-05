@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/roberto-s-map-pages.webp',
   icon: 'fa/FaAtlas',
   category: 'Other',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

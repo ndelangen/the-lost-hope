@@ -8,8 +8,9 @@ import { EntityDetail } from '#/components/entity-page'
 import { EntityReference } from '#/components/entity-reference'
 import { ForetoldList } from '#/components/foretold-list'
 import { ImageViewer } from '#/components/image-viewer'
+import { LiveItemHolders } from '#/components/live-holdings'
 import { Grid, Stack } from '#/components/ui/layout'
-import { getEntity, refLink } from '#/lib/campaign'
+import { entityRefForSlug, getEntity, refLink } from '#/lib/campaign'
 import { entityContextData } from '#/lib/entity-context-data'
 import { ItemIcon } from '#/lib/item-icons'
 import { formatItemPrice } from '#/lib/item-view'
@@ -34,6 +35,7 @@ function ItemPage() {
   const owner = item.currentOwner ? refLink(item.currentOwner) : undefined
   const carrier = item.carriedBy ? refLink(item.carriedBy) : undefined
   const crafter = item.craftedBy ? refLink(item.craftedBy) : undefined
+  const key = entityRefForSlug('item', entity.slug)?.key
 
   return (
     <EntityDetail
@@ -67,8 +69,23 @@ function ItemPage() {
       <Grid as="section" gap="lg" smTemplate={2}>
         <Attribute label="Category" value={facts.category} />
         {facts.price ? <Attribute label="Worth" value={formatItemPrice(facts.price)} /> : null}
-        <Relationship label="Current owner" relationship={owner} />
-        <Relationship label="Carried by" relationship={carrier} />
+        {owner ? <Relationship label="Current owner" relationship={owner} /> : null}
+        {carrier ? <Relationship label="Carried by" relationship={carrier} /> : null}
+        {key ? (
+          <Stack gap="xs">
+            <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
+              Held by
+            </p>
+            <LiveItemHolders
+              item={key}
+              fallback={
+                <p className="text-muted-foreground font-medium">
+                  {owner || carrier ? 'No one in the party' : 'Unknown'}
+                </p>
+              }
+            />
+          </Stack>
+        ) : null}
         {crafter ? <Relationship label="Crafted by" relationship={crafter} /> : null}
         {item.quantity ? <Attribute label="Quantity" value={String(item.quantity)} /> : null}
       </Grid>

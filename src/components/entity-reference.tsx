@@ -287,8 +287,11 @@ function referencePresentation(
         preview: (
           <ReferencePreviewHeader icon={icon} name={name}>
             <span className="text-muted-foreground">Item</span>
-            <span className="text-muted-foreground">Owner: {owner?.name ?? 'Unknown'}</span>
-            <span className="text-muted-foreground">Carried by: {carrier?.name ?? 'Unknown'}</span>
+            {/* A PC's items are on their live sheet; the preview names only holders in the data. */}
+            {owner ? <span className="text-muted-foreground">Owner: {owner.name}</span> : null}
+            {carrier ? (
+              <span className="text-muted-foreground">Carried by: {carrier.name}</span>
+            ) : null}
           </ReferencePreviewHeader>
         ),
       }

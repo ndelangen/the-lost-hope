@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/mimic-cloak.webp',
   icon: 'gi/GiCape',
   category: 'Wondrous Item',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

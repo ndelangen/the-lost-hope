@@ -1,4 +1,3 @@
-import { refs } from '#/data/generated/refs.ts'
 import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
@@ -6,8 +5,8 @@ export default createItem({
   avatar: '/assets/items/dagger-of-passive-aggression.webp',
   icon: 'gi/GiDaggerRose',
   category: 'Weapon',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [['A golden magical dagger that makes a passive-aggressive remark whenever it is used.']],
 })

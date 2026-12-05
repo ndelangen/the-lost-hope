@@ -145,6 +145,9 @@ canon.
   `{ dice: '2d8', type: 'force' }` tokens.
 - One-time gains (ability score increases, gold, languages, items) are not effects. Item properties
   stay on the item.
+- What a PC holds is not campaign data: items and coins live on the PC's live sheet. An item's
+  `currentOwner` and `carriedBy` name an NPC, group or vehicle only. When the party loots an
+  item, give it from its DM page (dev), which adds it to the PC's sheet and clears its holder here.
 - The event that introduces an effect must reference it, so players meet it with that event.
 
 ## Stat blocks

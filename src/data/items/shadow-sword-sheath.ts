@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/shadow-sword-sheath.webp',
   icon: 'gi/GiScabbard',
   category: 'Wondrous Item',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: refs.npcs.bessy,
   notes: [['A permanent sheath made to contain ', refs.items.shadow_sword, '.']],
 })

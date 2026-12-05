@@ -6,7 +6,7 @@ export default createItem({
   avatar: '/assets/items/nimbus-casino-vip-card.webp',
   icon: 'gi/GiToken',
   category: 'Other',
-  currentOwner: refs.pcs.cassian_veyl,
+  currentOwner: null,
   carriedBy: null,
   craftedBy: null,
   notes: [

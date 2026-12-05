@@ -17,7 +17,6 @@ import {
   COLLECTIONS,
   events,
   items,
-  vehicles,
   locationParent,
   locations,
   npcs,
@@ -30,9 +29,7 @@ import {
   sessions,
   sortedEvents,
   validateReferences,
-  itemsCarriedBy,
   eventMarkVisual,
-  itemsOwnedBy,
 } from '#/lib/campaign.ts'
 import { scenes } from '#/lib/dm-campaign.ts'
 import { EVENT_ICONS } from '#/lib/event-icons.tsx'
@@ -324,56 +321,21 @@ describe('items', () => {
     expect(lost.filter((vehicle) => !vehicle.controlledBy)).toHaveLength(6)
   })
 
-  it('derives owned and carried PC items from item relationships', () => {
-    expect(itemsOwnedBy('pc', pcs.devan.slug).map((item) => item.slug)).toEqual([
-      items.devan_s_corrected_holy_text.slug,
-      items.devan_s_plate_armour.slug,
-      items.devan_s_wandering_priest_robe.slug,
-      items.flask_of_never_ending_booze.slug,
-      items.rare_dragon_scales.slug,
-      items.steve_mace_of_returning.slug,
+  it('names no PC as an item holder: what PCs hold is on their live sheets', () => {
+    for (const item of Object.values(items)) {
+      expect(item.currentOwner?.ref).not.toBe('pc')
+      expect(item.carriedBy?.ref).not.toBe('pc')
+    }
+    const ownedBy = (ref: { ref: string; key: string }) =>
+      Object.values(items)
+        .filter((item) => item.currentOwner?.ref === ref.ref && item.currentOwner.key === ref.key)
+        .map((item) => item.slug)
+        .toSorted()
+    expect(ownedBy(refs.vehicles.little_purple)).toEqual([items.obsidian_green_rod.slug])
+    expect(ownedBy(refs.organizations.beasts_and_dwarf)).toEqual([
+      items.nimbus_dungeon_stamp_card.slug,
+      items.serpent_eclipse_trial_disk.slug,
     ])
-    expect(itemsOwnedBy('pc', pcs.swift_starblade.slug).map((item) => item.slug)).toEqual([
-      items.dagger_of_passive_aggression.slug,
-      items.demon_possessed_flying_broom.slug,
-      items.jim_s_kenku_suit.slug,
-      items.mimic_cloak.slug,
-      items.pocket_holy_text_of_grimgor.slug,
-      items.robertos_map_pages.slug,
-      items.shadow_sword.slug,
-      items.shadow_sword_sheath.slug,
-      items.swifts_silver_container.slug,
-    ])
-    expect(itemsOwnedBy('pc', pcs.jim.slug)).toEqual([])
-    expect(itemsOwnedBy('vehicle', vehicles.little_purple.slug).map((item) => item.slug)).toEqual([
-      items.obsidian_green_rod.slug,
-    ])
-    expect(itemsCarriedBy('pc', pcs.swift_starblade.slug).map((item) => item.slug)).toEqual([
-      items.dagger_of_passive_aggression.slug,
-      items.mimic_cloak.slug,
-      items.pocket_holy_text_of_grimgor.slug,
-      items.robertos_map_pages.slug,
-      items.shadow_sword.slug,
-      items.shadow_sword_sheath.slug,
-      items.swifts_silver_container.slug,
-    ])
-    expect(itemsCarriedBy('pc', pcs.cassian_veyl.slug).map((item) => item.slug)).toEqual([
-      items.cassian_s_replacement_bag_of_holding.slug,
-    ])
-    expect(itemsCarriedBy('pc', pcs.jim.slug)).toEqual([])
-    expect(itemsCarriedBy('pc', pcs.auren.slug).map((item) => item.slug)).toEqual([
-      items.dagger_of_the_zodiac_signs.slug,
-    ])
-    expect(itemsCarriedBy('pc', pcs.devan.slug).map((item) => item.slug)).toEqual([
-      items.devan_s_corrected_holy_text.slug,
-      items.devan_s_wandering_priest_robe.slug,
-      items.flask_of_never_ending_booze.slug,
-      items.rare_dragon_scales.slug,
-      items.steve_mace_of_returning.slug,
-    ])
-    expect(
-      itemsOwnedBy('organization', organizations.beasts_and_dwarf.slug).map((item) => item.slug),
-    ).toEqual([items.nimbus_dungeon_stamp_card.slug, items.serpent_eclipse_trial_disk.slug])
     expect(items.nimbus_dungeon_stamp_card.carriedBy).toBeNull()
     expect(items.nimbus_dungeon_stamp_card.quantity).toBe(1)
     expect(items.purple_dragon_horn.currentOwner).toBeNull()
@@ -383,11 +345,9 @@ describe('items', () => {
     )
     expect(items.serpent_eclipse_trial_disk.carriedBy).toBeNull()
     expect(items.steve_mace_of_returning.craftedBy?.key).toBe(refs.npcs.bessy.key)
-    expect(items.rare_dragon_scales.quantity).toBe(2)
     expect(items.cursed_shadow_sword.currentOwner).toBeNull()
     expect(items.cursed_shadow_sword.carriedBy).toBeNull()
     expect(items.cursed_shadow_sword.notes?.flat()).toContainEqual(refs.items.shadow_sword)
-    expect(items.shadow_sword.currentOwner).toEqual(refs.pcs.swift_starblade)
     expect(items.shadow_sword.notes?.flat()).toContainEqual(refs.items.cursed_shadow_sword)
     expect(events.n2_e162.notes.flat()).toContainEqual(refs.items.shadow_sword)
     expect(items.ring_of_hunger.notes?.flat()).toContainEqual(refs.effects.werewolf_transformation)
