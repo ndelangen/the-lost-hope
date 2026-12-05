@@ -497,7 +497,7 @@ export default createScene({
           note: [
             ['The bridge is ready for them, and the party cannot surprise anyone on it.'],
             [
-              'Cannon soot is spread across the floor inside the door. Anyone invisible leaves footprints in it.',
+              'Blood covers the floor inside the door. Anyone invisible leaves footprints in it. Whose blood it is, is not decided.',
             ],
             [
               refs.npcs.silas_wren,
@@ -518,11 +518,11 @@ export default createScene({
         {
           say: [
             [
-              'The door to the helm stands open. Soot from the guns covers the floor inside, a grey carpet with no marks in it. Up on the raised helm a woman in a long coat stands at the wheel, with two sailors in Tempest colours steering beside her, their eyes fixed ahead.',
+              'The door to the helm stands open. Blood covers the floor inside, dark and still wet from wall to wall. Up on the raised helm a woman in a long coat stands at the wheel, with two sailors in Tempest colours steering beside her, their eyes fixed ahead.',
             ],
             [
               refs.npcs.sergeant_collins,
-              ' waits at the top of the stairs, his hammer on his shoulder. Beside him is ',
+              ' stands just inside the door, his hammer on his shoulder and his boots in the blood. At the foot of the stairs waits ',
               refs.npcs.durgan_ashfang,
               ', your best mate in the old squad: the smallest orc you ever knew, shorter than most humans, and the one you always looked out for. His eyes are glassy, with silver glitter in them, and they pass over you like you are a stranger.',
             ],
@@ -551,6 +551,14 @@ export default createScene({
         {
           speaker: refs.npcs.sergeant_collins,
           say: [['You came. Good. At least you won’t die a coward.']],
+        },
+        { do: [['He turns and walks to the centre of the room. Read:']] },
+        {
+          say: [
+            [
+              'His footprints trail behind him through the blood, and one by one they slowly disappear into the thickening pool.',
+            ],
+          ],
         },
         {
           do: [
