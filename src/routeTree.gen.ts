@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Char91__storeTestChar93RouteImport } from './routes/[__store-test]'
 import { Route as IconsRouteImport } from './routes/[_]icons'
 import { Route as DisplayRouteImport } from './routes/display'
 import { Route as DmRouteRouteImport } from './routes/dm/route'
@@ -74,6 +75,11 @@ import { Route as PcsDetailJimConnectionsRouteImport } from './routes/pcs/detail
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91__storeTestChar93Route = Char91__storeTestChar93RouteImport.update({
+  id: '/__store-test',
+  path: '/__store-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IconsRoute = IconsRouteImport.update({
@@ -380,6 +386,7 @@ const PcsDetailJimConnectionsRoute = PcsDetailJimConnectionsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dm': typeof DmRouteRouteWithChildren
+  '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
@@ -442,6 +449,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
@@ -506,6 +514,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dm': typeof DmRouteRouteWithChildren
+  '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
@@ -571,6 +580,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dm'
+    | '/__store-test'
     | '/_icons'
     | '/display'
     | '/intro'
@@ -633,6 +643,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/__store-test'
     | '/_icons'
     | '/display'
     | '/intro'
@@ -696,6 +707,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/dm'
+    | '/__store-test'
     | '/_icons'
     | '/display'
     | '/intro'
@@ -760,6 +772,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DmRouteRoute: typeof DmRouteRouteWithChildren
+  Char91__storeTestChar93Route: typeof Char91__storeTestChar93Route
   IconsRoute: typeof IconsRoute
   DisplayRoute: typeof DisplayRoute
   IntroRoute: typeof IntroRoute
@@ -814,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__store-test': {
+      id: '/__store-test'
+      path: '/__store-test'
+      fullPath: '/__store-test'
+      preLoaderRoute: typeof Char91__storeTestChar93RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_icons': {
@@ -1279,6 +1299,7 @@ const DmRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DmRouteRoute: DmRouteRouteWithChildren,
+  Char91__storeTestChar93Route: Char91__storeTestChar93Route,
   IconsRoute: IconsRoute,
   DisplayRoute: DisplayRoute,
   IntroRoute: IntroRoute,

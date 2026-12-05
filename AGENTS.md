@@ -35,6 +35,17 @@ data changes.
   image rendering is deployment-only and guarded by Netlify's deploy environment. Local commands
   may generate the lightweight social-image path manifests only.
 
+## Live store
+
+- PC sheet state (HP, spent slots and uses, effects, inventory, coins) lives in Convex, project
+  `the-lost-hope`. `convex/` holds its schema and functions; the character's build stays in
+  `src/data/pcs`. Local dev and the public site both use the production deployment, set in
+  `src/lib/live-store/deployment.ts`.
+- Try a schema or function change on the dev deployment first: `bunx convex dev` pushes it and
+  regenerates `convex/_generated/` (commit it), and `VITE_LIVE_STORE_URL` in `.env.local` points
+  this checkout's app at that deployment. `/__store-test` in dev reads and writes one PC's HP.
+- Ship it to production with `bunx convex deploy`, before the site that needs it.
+
 ## Repository map
 
 - `src/routes/`: TanStack Router file-based routes.
