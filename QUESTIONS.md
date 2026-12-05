@@ -480,6 +480,11 @@ Build one only when the party pushes on it.
   - _Why asking:_ The DM is leaving it open on purpose. Do not name an author in the data until it is settled.
   - _Session:_ 18 (prep for Ride the Lightning)
 
+- **How does Silas perceive, and why the blindfold?**
+  - _Context:_ [Silas Wren](/npcs/detail/silas-wren) wears a black cloth over his eyes, yet never misses a step and never turns his head to the person he speaks to. His stat block gives him blindsight 30 ft. as a stand-in. On the bridge of Ride the Lightning he locates invisible PCs by hearing them through his Project Image, which needs no answer to this.
+  - _Why asking:_ The DM has not decided how his vision works or why he is blindfolded, and wants it to be something unique. Do not describe him as blind, or explain his senses, in the data until it is settled.
+  - _Session:_ 18 (first met at the docks)
+
 - Where did Jim go, and why did the fortress fire twice?
   - The pulse severed emotional bonds without erasing memories. The first beam was aimed at Jim but scattered over Nimbus for a reason explicitly unknown to the witnesses. The second made him disappear and left his belongings behind. Neither death nor a destination was established. His interrupted instruction to Swift only clearly includes taking the ship.
   - Part 1, 00:15 through 00:35. The prepared captor and explanation remain DM information, not a discovery or a resolved mystery.
