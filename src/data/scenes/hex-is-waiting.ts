@@ -2,7 +2,7 @@ import { refs } from '#/data/generated/refs.ts'
 import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
-  name: 'Hex loses patience',
+  name: 'Hex is waiting',
   location: refs.locations.rustmoor_guildhall_main_hall,
   illustrations: ['/assets/scenes/hex-loses-patience.webp'],
   npcs: [refs.npcs.hex, refs.npcs.sneeve],
@@ -64,7 +64,7 @@ export default createScene({
   ],
   beats: [
     {
-      title: 'Hex is waiting',
+      title: 'Back at the guildhall',
       lines: [
         {
           do: [

@@ -20,7 +20,7 @@ export default createScene({
       ', after ',
       refs.scenes.light_walks_auren_through_fajanet,
       ' and ',
-      refs.scenes.hex_loses_patience,
+      refs.scenes.hex_is_waiting,
       ', when the booth opens. On the walk he spoke to ',
       refs.pcs.auren,
       ' alone and only asked. Once ',
@@ -31,7 +31,7 @@ export default createScene({
       'There is no order to this scene. Let the players lead, and play whichever answer below fits what they ask. The party has a set amount of his time each day, about ten questions. Jokes and bad questions use it up just the same, and he sends them away to try again tomorrow. They can run this scene again on each later day, and ask ',
       refs.npcs.hex,
       ' for tips between visits (',
-      refs.scenes.hex_loses_patience,
+      refs.scenes.hex_is_waiting,
       ').',
     ],
     [

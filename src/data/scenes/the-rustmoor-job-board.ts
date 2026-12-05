@@ -14,7 +14,7 @@ export default createScene({
     ],
     [
       'After a long stretch of being steered, this day is the party’s own: let them pick what they want to do. Side jobs are welcome, and each one is short. Whenever they come back to the guildhall, ',
-      refs.scenes.hex_loses_patience,
+      refs.scenes.hex_is_waiting,
       ' follows.',
     ],
   ],
@@ -72,7 +72,7 @@ export default createScene({
           response: [
             [
               'The booth opens just for them. Skip ',
-              refs.scenes.hex_loses_patience,
+              refs.scenes.hex_is_waiting,
               ' and run ',
               refs.scenes.questions_for_light,
               '.',
@@ -84,7 +84,7 @@ export default createScene({
           when: [
             ['They take no job and do not ask for ', refs.npcs.light_13th_marshal, ' either.'],
           ],
-          response: [['Run ', refs.scenes.hex_loses_patience, ' now.']],
+          response: [['Run ', refs.scenes.hex_is_waiting, ' now.']],
         },
       ],
     },
@@ -100,7 +100,7 @@ export default createScene({
             ],
           ],
         },
-        { note: [['Run ', refs.scenes.hex_loses_patience, '.']] },
+        { note: [['Run ', refs.scenes.hex_is_waiting, '.']] },
       ],
     },
   ],

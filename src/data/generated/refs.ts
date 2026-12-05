@@ -881,7 +881,7 @@ export const refs = {
     light_walks_auren_through_fajanet: ref('scene', 'light_walks_auren_through_fajanet'),
     swift_s_silver_container_opens: ref('scene', 'swift_s_silver_container_opens'),
     the_bard_s_new_song: ref('scene', 'the_bard_s_new_song'),
-    hex_loses_patience: ref('scene', 'hex_loses_patience'),
+    hex_is_waiting: ref('scene', 'hex_is_waiting'),
     questions_for_light: ref('scene', 'questions_for_light'),
     a_fleet_on_an_empty_sea: ref('scene', 'a_fleet_on_an_empty_sea'),
     bob_returns_cassian_s_ring: ref('scene', 'bob_returns_cassian_s_ring'),

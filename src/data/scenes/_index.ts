@@ -9,7 +9,7 @@ import collins_s_challenge from './collins-s-challenge.ts'
 import fix_s_last_delivery from './fix-s-last-delivery.ts'
 import four_stomps_under_the_moon from './four-stomps-under-the-moon.ts'
 import garran_comes_for_the_cruiser from './garran-comes-for-the-cruiser.ts'
-import hex_loses_patience from './hex-loses-patience.ts'
+import hex_is_waiting from './hex-is-waiting.ts'
 import light_walks_auren_through_fajanet from './light-walks-auren-through-fajanet.ts'
 import onana_calls_the_party_to_war from './onana-calls-the-party-to-war.ts'
 import onana_sends_the_party_on from './onana-sends-the-party-on.ts'
@@ -60,7 +60,7 @@ export default {
   light_walks_auren_through_fajanet,
   swift_s_silver_container_opens,
   the_bard_s_new_song,
-  hex_loses_patience,
+  hex_is_waiting,
   questions_for_light,
   a_fleet_on_an_empty_sea,
   bob_returns_cassian_s_ring,
