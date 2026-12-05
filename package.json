@@ -29,6 +29,7 @@
     "generate:social-paths": "bun scripts/generate-social-images.tsx --paths-only",
     "audit:public-build": "bun scripts/audit-public-build.ts",
     "dm:brief": "bun scripts/dm-prep-brief.ts",
+    "ddb:import": "bun scripts/ddb-import.ts",
     "art:style": "bun scripts/art-style.ts",
     "sims:rtl": "python3 scripts/sims/build.py",
     "mcp": "bun scripts/campaign-mcp/server.ts",

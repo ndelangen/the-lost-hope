@@ -1,0 +1,933 @@
+{
+  "success": true,
+  "data": {
+    "stats": [
+      { "id": 1, "value": 8 },
+      { "id": 2, "value": 14 },
+      { "id": 3, "value": 15 },
+      { "id": 4, "value": 8 },
+      { "id": 5, "value": 10 },
+      { "id": 6, "value": 15 }
+    ],
+    "bonusStats": [
+      { "id": 1, "value": null },
+      { "id": 2, "value": 1 },
+      { "id": 3, "value": null },
+      { "id": 4, "value": 3 },
+      { "id": 5, "value": null },
+      { "id": 6, "value": null }
+    ],
+    "overrideStats": [
+      { "id": 1, "value": null },
+      { "id": 2, "value": null },
+      { "id": 3, "value": null },
+      { "id": 4, "value": null },
+      { "id": 5, "value": null },
+      { "id": 6, "value": null }
+    ],
+    "baseHitPoints": 28,
+    "bonusHitPoints": null,
+    "overrideHitPoints": null,
+    "race": {
+      "fullName": "Human",
+      "racialTraits": [
+        {
+          "definition": {
+            "id": 13856143,
+            "name": "Resourceful",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856144,
+            "name": "Skillful",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856145,
+            "name": "Versatile",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856146,
+            "name": "Creature Type",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856147,
+            "name": "Size",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856148,
+            "name": "Speed",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856149,
+            "name": "Ability Score Increases",
+            "requiredLevel": null,
+            "hideInSheet": false
+          }
+        },
+        {
+          "definition": {
+            "id": 13856150,
+            "name": "Languages",
+            "requiredLevel": null,
+            "hideInSheet": true
+          }
+        }
+      ]
+    },
+    "classes": [
+      {
+        "id": 233472317,
+        "level": 5,
+        "isStartingClass": true,
+        "definition": { "name": "Warlock" },
+        "subclassDefinition": { "name": "Great Old One Patron" },
+        "classFeatures": [
+          {
+            "definition": {
+              "id": 10292970,
+              "name": "Awakened Mind",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292971,
+              "name": "Great Old One Spells",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292972,
+              "name": "Psychic Spells",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292973,
+              "name": "Clairvoyant Combatant",
+              "requiredLevel": 6,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292974,
+              "name": "Eldritch Hex",
+              "requiredLevel": 10,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292975,
+              "name": "Thought Shield",
+              "requiredLevel": 10,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292976,
+              "name": "Create Thrall",
+              "requiredLevel": 14,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292363,
+              "name": "Core Warlock Traits",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292364,
+              "name": "Eldritch Invocations",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292365,
+              "name": "Pact Magic",
+              "requiredLevel": 1,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292366,
+              "name": "Magical Cunning",
+              "requiredLevel": 2,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292367,
+              "name": "Warlock Subclass",
+              "requiredLevel": 3,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292368,
+              "name": "Ability Score Improvement",
+              "requiredLevel": 4,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292369,
+              "name": "8: Ability Score Improvement",
+              "requiredLevel": 8,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292370,
+              "name": "Contact Patron",
+              "requiredLevel": 9,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292371,
+              "name": "Mystic Arcanum",
+              "requiredLevel": 11,
+              "hideInSheet": true
+            }
+          },
+          {
+            "definition": {
+              "id": 10292372,
+              "name": "12: Ability Score Improvement",
+              "requiredLevel": 12,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292373,
+              "name": "16: Ability Score Improvement",
+              "requiredLevel": 16,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292374,
+              "name": "Epic Boon",
+              "requiredLevel": 19,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292375,
+              "name": "Eldritch Master",
+              "requiredLevel": 20,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292376,
+              "name": "Eldritch Invocation Options",
+              "requiredLevel": 1,
+              "hideInSheet": true
+            }
+          },
+          {
+            "definition": {
+              "id": 10292378,
+              "name": "Mystic Arcanum (Level 6 Spell)",
+              "requiredLevel": 11,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292379,
+              "name": "Mystic Arcanum (Level 7 Spell)",
+              "requiredLevel": 13,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292380,
+              "name": "Mystic Arcanum (Level 8 Spell)",
+              "requiredLevel": 15,
+              "hideInSheet": false
+            }
+          },
+          {
+            "definition": {
+              "id": 10292381,
+              "name": "Mystic Arcanum (Level 9 Spell)",
+              "requiredLevel": 17,
+              "hideInSheet": false
+            }
+          }
+        ]
+      }
+    ],
+    "feats": [
+      {
+        "componentId": 16312,
+        "componentTypeId": 67468084,
+        "definition": {
+          "id": 1789122,
+          "name": "Charlatan Ability Score Improvements",
+          "categories": [
+            { "tagName": "__INITIAL_ASI" },
+            { "tagName": "__DISPLAY_WITH_DATA_ORIGIN" }
+          ]
+        }
+      },
+      {
+        "componentId": 13856145,
+        "componentTypeId": 1960452172,
+        "definition": { "id": 1789160, "name": "Lucky", "categories": [{ "tagName": "Origin" }] }
+      },
+      {
+        "componentId": 16311,
+        "componentTypeId": 67468084,
+        "definition": { "id": 1789189, "name": "Skilled", "categories": [{ "tagName": "Origin" }] }
+      },
+      {
+        "componentId": 10292368,
+        "componentTypeId": 12168134,
+        "definition": {
+          "id": 1789201,
+          "name": "Spell Sniper",
+          "categories": [{ "tagName": "General" }]
+        }
+      },
+      {
+        "componentId": 54575,
+        "componentTypeId": 67468084,
+        "definition": {
+          "id": 2048517,
+          "name": "Dark Bargain",
+          "categories": [
+            { "tagName": "__DISGUISE_FEAT" },
+            { "tagName": "__DISPLAY_WITH_DATA_ORIGIN" }
+          ]
+        }
+      },
+      {
+        "componentId": 98818,
+        "componentTypeId": 67468084,
+        "definition": {
+          "id": 2331813,
+          "name": "Character Threads",
+          "categories": [
+            { "tagName": "__DISGUISE_FEAT" },
+            { "tagName": "__DISPLAY_WITH_DATA_ORIGIN" }
+          ]
+        }
+      },
+      {
+        "componentId": 98819,
+        "componentTypeId": 67468084,
+        "definition": {
+          "id": 2331889,
+          "name": "Runestones",
+          "categories": [
+            { "tagName": "__DISGUISE_FEAT" },
+            { "tagName": "__DISPLAY_WITH_DATA_ORIGIN" }
+          ]
+        }
+      }
+    ],
+    "options": {
+      "race": [],
+      "class": [
+        {
+          "componentId": 10292364,
+          "componentTypeId": 12168134,
+          "definition": { "id": 4496869, "name": "Agonizing Blast (Eldritch Blast)" }
+        },
+        {
+          "componentId": 10292364,
+          "componentTypeId": 12168134,
+          "definition": { "id": 4496892, "name": "Repelling Blast" }
+        },
+        {
+          "componentId": 10292364,
+          "componentTypeId": 12168134,
+          "definition": { "id": 4496874, "name": "Eldritch Mind" }
+        },
+        {
+          "componentId": 10292364,
+          "componentTypeId": 12168134,
+          "definition": { "id": 4496870, "name": "Armor of Shadows" }
+        },
+        {
+          "componentId": 10292364,
+          "componentTypeId": 12168134,
+          "definition": { "id": 4496891, "name": "Pact of the Tome" }
+        }
+      ],
+      "background": null,
+      "item": null,
+      "feat": [
+        {
+          "componentId": 1789122,
+          "componentTypeId": 1088085227,
+          "definition": { "id": 4496738, "name": "Increase two scores (+2 / +1)" }
+        }
+      ]
+    },
+    "modifiers": {
+      "race": [
+        {
+          "type": "proficiency",
+          "subType": "investigation",
+          "value": null,
+          "friendlySubtypeName": "Investigation",
+          "componentId": 13856144,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "size",
+          "subType": "medium",
+          "value": null,
+          "friendlySubtypeName": "Medium",
+          "componentId": 13856147,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "language",
+          "subType": "common",
+          "value": null,
+          "friendlySubtypeName": "Common",
+          "componentId": 13856150,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "language",
+          "subType": "elvish",
+          "value": null,
+          "friendlySubtypeName": "Elvish",
+          "componentId": 13856150,
+          "componentTypeId": 1960452172
+        },
+        {
+          "type": "language",
+          "subType": "draconic",
+          "value": null,
+          "friendlySubtypeName": "Draconic",
+          "componentId": 13856150,
+          "componentTypeId": 1960452172
+        }
+      ],
+      "class": [
+        {
+          "type": "proficiency",
+          "subType": "light-armor",
+          "value": null,
+          "friendlySubtypeName": "Light Armor",
+          "componentId": 10292363,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "wisdom-saving-throws",
+          "value": null,
+          "friendlySubtypeName": "Wisdom Saving Throws",
+          "componentId": 10292363,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "charisma-saving-throws",
+          "value": null,
+          "friendlySubtypeName": "Charisma Saving Throws",
+          "componentId": 10292363,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "arcana",
+          "value": null,
+          "friendlySubtypeName": "Arcana",
+          "componentId": 10292363,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "intimidation",
+          "value": null,
+          "friendlySubtypeName": "Intimidation",
+          "componentId": 10292363,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "proficiency",
+          "subType": "simple-weapons",
+          "value": null,
+          "friendlySubtypeName": "Simple Weapons",
+          "componentId": 10292363,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "set",
+          "subType": "subclass",
+          "value": null,
+          "friendlySubtypeName": "Subclass",
+          "componentId": 10292367,
+          "componentTypeId": 12168134
+        },
+        {
+          "type": "eldritch-blast",
+          "subType": "bonus-damage",
+          "value": null,
+          "friendlySubtypeName": "Bonus Damage",
+          "componentId": 4496869,
+          "componentTypeId": 258900837
+        },
+        {
+          "type": "advantage",
+          "subType": "constitution-saving-throws",
+          "value": null,
+          "friendlySubtypeName": "Constitution Saving Throws",
+          "componentId": 4496874,
+          "componentTypeId": 258900837
+        }
+      ],
+      "background": [
+        {
+          "type": "proficiency",
+          "subType": "deception",
+          "value": null,
+          "friendlySubtypeName": "Deception",
+          "componentId": 406477,
+          "componentTypeId": 1669830167
+        },
+        {
+          "type": "proficiency",
+          "subType": "sleight-of-hand",
+          "value": null,
+          "friendlySubtypeName": "Sleight of Hand",
+          "componentId": 406477,
+          "componentTypeId": 1669830167
+        },
+        {
+          "type": "proficiency",
+          "subType": "forgery-kit",
+          "value": null,
+          "friendlySubtypeName": "Forgery Kit",
+          "componentId": 406477,
+          "componentTypeId": 1669830167
+        }
+      ],
+      "item": [
+        {
+          "type": "bonus",
+          "subType": "armor-class",
+          "value": 1,
+          "friendlySubtypeName": "Armor Class",
+          "componentId": 4607,
+          "componentTypeId": 112130694
+        },
+        {
+          "type": "bonus",
+          "subType": "saving-throws",
+          "value": 1,
+          "friendlySubtypeName": "Saving Throws",
+          "componentId": 4607,
+          "componentTypeId": 112130694
+        },
+        {
+          "type": "bonus",
+          "subType": "spell-attacks",
+          "value": 1,
+          "friendlySubtypeName": "Spell Attacks",
+          "componentId": 11873750,
+          "componentTypeId": 112130694
+        }
+      ],
+      "feat": [
+        {
+          "type": "proficiency",
+          "subType": "persuasion",
+          "value": null,
+          "friendlySubtypeName": "Persuasion",
+          "componentId": 1789189,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "proficiency",
+          "subType": "insight",
+          "value": null,
+          "friendlySubtypeName": "Insight",
+          "componentId": 1789189,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "proficiency",
+          "subType": "perception",
+          "value": null,
+          "friendlySubtypeName": "Perception",
+          "componentId": 1789189,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "bonus",
+          "subType": "charisma-score",
+          "value": 1,
+          "friendlySubtypeName": "Charisma Score",
+          "componentId": 1789201,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "bonus",
+          "subType": "charisma-score",
+          "value": 2,
+          "friendlySubtypeName": "Charisma Score",
+          "componentId": 1789122,
+          "componentTypeId": 1088085227
+        },
+        {
+          "type": "bonus",
+          "subType": "constitution-score",
+          "value": 1,
+          "friendlySubtypeName": "Constitution Score",
+          "componentId": 1789122,
+          "componentTypeId": 1088085227
+        }
+      ],
+      "condition": []
+    },
+    "inventory": [
+      { "equipped": false, "isAttuned": false, "definition": { "id": 4607, "canAttune": true } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 4730, "canAttune": true } },
+      {
+        "equipped": false,
+        "isAttuned": false,
+        "definition": { "id": 11873750, "canAttune": false }
+      },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 10, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 3, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 3, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 13, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 399, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 439, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 526, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 536, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 539, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 543, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 393, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 395, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 434, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 439, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 496, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 502, "canAttune": false } },
+      { "equipped": false, "isAttuned": false, "definition": { "id": 503, "canAttune": false } }
+    ],
+    "customProficiencies": [],
+    "customSenses": [],
+    "classSpells": [
+      {
+        "characterClassId": 233472317,
+        "spells": [
+          {
+            "definition": { "name": "Eldritch Blast", "level": 0 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": false,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Hex", "level": 1 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Mind Sliver", "level": 0 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": false,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Minor Illusion", "level": 0 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": false,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Armor of Agathys", "level": 1 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Misty Step", "level": 2 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Suggestion", "level": 2 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Invisibility", "level": 2 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          },
+          {
+            "definition": { "name": "Counterspell", "level": 3 },
+            "alwaysPrepared": false,
+            "usesSpellSlot": true,
+            "limitedUse": null,
+            "componentId": 0,
+            "componentTypeId": 0
+          }
+        ]
+      }
+    ],
+    "spells": {
+      "race": [],
+      "class": [
+        {
+          "definition": { "name": "Detect Thoughts", "level": 2 },
+          "alwaysPrepared": true,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 10292971,
+          "componentTypeId": 12168134
+        },
+        {
+          "definition": { "name": "Dissonant Whispers", "level": 1 },
+          "alwaysPrepared": true,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 10292971,
+          "componentTypeId": 12168134
+        },
+        {
+          "definition": { "name": "Phantasmal Force", "level": 2 },
+          "alwaysPrepared": true,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 10292971,
+          "componentTypeId": 12168134
+        },
+        {
+          "definition": { "name": "Tasha's Hideous Laughter", "level": 1 },
+          "alwaysPrepared": true,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 10292971,
+          "componentTypeId": 12168134
+        },
+        {
+          "definition": { "name": "Clairvoyance", "level": 3 },
+          "alwaysPrepared": true,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 10292971,
+          "componentTypeId": 12168134
+        },
+        {
+          "definition": { "name": "Hunger of Hadar", "level": 3 },
+          "alwaysPrepared": true,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 10292971,
+          "componentTypeId": 12168134
+        },
+        {
+          "definition": { "name": "Guidance", "level": 0 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": false,
+          "limitedUse": null,
+          "componentId": 4496891,
+          "componentTypeId": 258900837
+        },
+        {
+          "definition": { "name": "Prestidigitation", "level": 0 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": false,
+          "limitedUse": null,
+          "componentId": 4496891,
+          "componentTypeId": 258900837
+        },
+        {
+          "definition": { "name": "Mage Hand", "level": 0 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": false,
+          "limitedUse": null,
+          "componentId": 4496891,
+          "componentTypeId": 258900837
+        },
+        {
+          "definition": { "name": "Detect Magic", "level": 1 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 4496891,
+          "componentTypeId": 258900837
+        },
+        {
+          "definition": { "name": "Comprehend Languages", "level": 1 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": true,
+          "limitedUse": null,
+          "componentId": 4496891,
+          "componentTypeId": 258900837
+        },
+        {
+          "definition": { "name": "Mage Armor", "level": 1 },
+          "alwaysPrepared": false,
+          "usesSpellSlot": false,
+          "limitedUse": null,
+          "componentId": 4496870,
+          "componentTypeId": 258900837
+        }
+      ],
+      "background": null,
+      "item": [],
+      "feat": []
+    },
+    "actions": {
+      "race": [],
+      "class": [
+        {
+          "name": "Magical Cunning",
+          "limitedUse": {
+            "resetType": 2,
+            "maxUses": 1,
+            "statModifierUsesId": null,
+            "useProficiencyBonus": false,
+            "proficiencyBonusOperator": 1
+          },
+          "componentId": 10292366,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Awakened Mind",
+          "limitedUse": null,
+          "componentId": 10292970,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Initiate a Circle Spell",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Augment",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Distribute",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Expand",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Prolong",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Safeguard",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        },
+        {
+          "name": "Circle Spell: Supplant",
+          "limitedUse": null,
+          "componentId": 12373810,
+          "componentTypeId": 12168134
+        }
+      ],
+      "background": null,
+      "item": null,
+      "feat": [
+        {
+          "name": "Luck Points",
+          "limitedUse": {
+            "resetType": 2,
+            "maxUses": 0,
+            "statModifierUsesId": null,
+            "useProficiencyBonus": true,
+            "proficiencyBonusOperator": 1
+          },
+          "componentId": 1789160,
+          "componentTypeId": 1088085227
+        }
+      ]
+    }
+  }
+}

@@ -187,6 +187,10 @@ canon.
 - `companions` point at a campaign beast (`{ beast }`) or a library creature with the spell or
   class that gives it. Training (`stats.proficiencies`) uses library refs for single weapons and
   tools.
+- At a level-up, re-import from the player's public D&D Beyond sheet: `bun run ddb:import
+  <pc_key>` prints the draft, and `/dm/pcs/<slug>/import` under `bun run dev` saves it. It updates
+  what the sheet owns and keeps the text, icons, effects and refs we wrote. Write each new feature
+  or spell it lists as an ability.
 
 ## What players see
 
