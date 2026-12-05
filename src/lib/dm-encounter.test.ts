@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { refs } from '#/data/generated/refs.ts'
 import { Scene, SceneBeatFight, type SceneBeat } from '#/definitions/scene'
 
 import {
@@ -115,12 +116,13 @@ describe('combatantPlans', () => {
 
   it('shows the plan of every fight a creature is in until one is brought in', () => {
     const encounter = { ...emptyEncounter(), scene: cruiser }
-    expect(combatantPlans(encounter, breaker).map((p) => p.fight)).toEqual([
+    const snatcher = refs.npcs.cloaked_snatcher
+    expect(combatantPlans(encounter, snatcher).map((p) => p.fight)).toEqual([
       'The batteries',
-      'The Barracks',
+      'The lower deck',
     ])
-    const inBarracks = { ...encounter, joined: { [fightKey(cruiser, 'The Barracks')]: 1 } }
-    expect(combatantPlans(inBarracks, breaker).map((p) => p.fight)).toEqual(['The Barracks'])
+    const onLowerDeck = { ...encounter, joined: { [fightKey(cruiser, 'The lower deck')]: 1 } }
+    expect(combatantPlans(onLowerDeck, snatcher).map((p) => p.fight)).toEqual(['The lower deck'])
   })
 
   it('has nothing without a scene', () => {
