@@ -175,6 +175,19 @@ canon.
 - Pitch new stat blocks at the party's current level and the creature's role in the story. Register
   each ability icon in `src/lib/ability-icons.tsx` and pick a catalog entry classified `useful`.
 
+## PC builds
+
+- A PC's `classes` own its class levels and subclasses. The character level, Hit Point Dice,
+  spell slots, Pact Magic slots and prepared-spell limit are derived in `src/lib/pc-build.ts`;
+  never store them. Give `level` only for a multiclass whose split is not known.
+- `stats.spells` lists the spells the PC knows or has in a spellbook, as library refs with the
+  PC's own facts: the casting `class`, `alwaysPrepared`, `free` casts, and the `ability` that
+  writes the spell out for the encounter. Level, ritual, concentration and text are the library's.
+  Which spells are prepared today is player state, not data.
+- `companions` point at a campaign beast (`{ beast }`) or a library creature with the spell or
+  class that gives it. Training (`stats.proficiencies`) uses library refs for single weapons and
+  tools.
+
 ## What players see
 
 - `notes` holds what the players know. It is shown on the public archive.

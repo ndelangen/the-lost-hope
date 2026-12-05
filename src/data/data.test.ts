@@ -40,6 +40,7 @@ import { ITEM_ICONS } from '#/lib/item-icons.tsx'
 import { LOCATION_ICONS } from '#/lib/location-icons.tsx'
 import { ORGANIZATION_ICONS } from '#/lib/organization-icons.tsx'
 import { OUTCOME_ICONS } from '#/lib/outcome-icons.tsx'
+import { pcLevel } from '#/lib/pc-build'
 import { QUEST_ICONS } from '#/lib/quest-icons.tsx'
 import { SESSION_ICONS } from '#/lib/session-icons.tsx'
 import { allAbilities } from '#/lib/stat-block'
@@ -251,7 +252,7 @@ describe('player-character status', () => {
 
   it('records the party at level 5 after Session 11', () => {
     expect(
-      [pcs.cassian_veyl, pcs.devan, pcs.jim, pcs.swift_starblade].map((pc) => pc.level),
+      [pcs.cassian_veyl, pcs.devan, pcs.jim, pcs.swift_starblade].map((pc) => pcLevel(pc)),
     ).toEqual([5, 5, 5, 5])
   })
 
@@ -944,7 +945,14 @@ describe('campaign chronology', () => {
       'jim',
       'swift-starblade',
     ])
-    expect(pcs.cassian_veyl.languages).toEqual(['Sylvan', 'Undercommon'])
+    // Sylvan and Undercommon came from the Fiddler’s Deck; the rest from his sheet.
+    expect(pcs.cassian_veyl.languages).toEqual([
+      'Common',
+      'Draconic',
+      'Elvish',
+      'Sylvan',
+      'Undercommon',
+    ])
   })
 
   it('records Session 13 across the Serpent Eclipse and Gruumsh temple rooms', () => {

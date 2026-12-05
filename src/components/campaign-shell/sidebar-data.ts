@@ -31,6 +31,7 @@ import {
   type EntityKind,
   type IndexedKind,
 } from '#/lib/campaign'
+import { classNames } from '#/lib/pc-build'
 
 type StoryEntityKind = 'session' | 'event'
 export type SidebarCollectionKind = Exclude<IndexedKind, StoryEntityKind>
@@ -87,7 +88,7 @@ function pcNavItems(entities: readonly EntityOf<'pc'>[]): SidebarNavItem[] {
     slug: entity.slug,
     name: entity.data.name,
     avatar: entity.data.avatar,
-    meta: entity.data.class,
+    meta: classNames(entity.data) || undefined,
   }))
 }
 

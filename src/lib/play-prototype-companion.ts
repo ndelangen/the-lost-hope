@@ -49,7 +49,7 @@ export function companionBlock(
   creature: OwnedCreature,
   sheet: Pick<Sheet, 'block' | 'spellAttack' | 'spellSaveDc' | 'maxHp'>,
   level: number,
-  option: string,
+  option: string | undefined,
 ): CompanionBlock {
   const proficiencyBonus = sheet.block.proficiencyBonus
   const stats = ownedStats(
@@ -63,7 +63,7 @@ export function companionBlock(
       hitPointMaximum: sheet.maxHp,
       modifiers: sheet.block.modifier,
     },
-    [option],
+    option ? [option] : [],
   )
   const block = deriveStatBlock(stats)
   return {

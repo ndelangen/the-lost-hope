@@ -9,6 +9,7 @@ import { castOptions } from './play-prototype'
 import { buildCatalogue, healingDice, searchCatalogue } from './play-prototype-catalogue'
 import { PLAY_SAMPLES } from './play-prototype-samples'
 import { pickablePcs, playableKeys, sheetFor, startingState } from './play-prototype-sheet'
+import { testPaladinSheet } from './play-prototype-test-sheet'
 
 describe('Devan’s prototype sheet', () => {
   const sheet = sheetFor('devan')!
@@ -52,44 +53,62 @@ describe('Devan’s prototype sheet', () => {
     expect(sheet.attacks[0]).toMatchObject({ group: 'damage', cost: 'action', roll: '1d10 + 5' })
   })
 
-  it('takes spell facts from the library', () => {
-    expect(sheet.sheetSpells.bless).toMatchObject({
-      name: 'Bless',
-      level: 1,
-      concentration: true,
-      time: 'Action',
-      higherLevels: 'You can target one additional creature for each spell slot level above 1.',
-    })
+  it('takes his spells from his build and their facts from the library', () => {
+    expect(Object.keys(sheet.sheetSpells)).toEqual(['divine_smite', 'find_steed'])
+    expect(sheet.alwaysPrepared).toEqual(['divine_smite', 'find_steed'])
+    expect(sheet.known).toEqual([])
+    // A 5th-level paladin prepares six spells.
+    expect(sheet.preparedLimit).toBe(6)
     expect(sheet.sheetSpells.divine_smite).toMatchObject({
+      level: 1,
       concentration: false,
       time: 'Bonus Action',
       freeCast: 'free:divine_smite',
       icon: 'gi/GiSunbeams',
+      group: 'damage',
+      afterHit: true,
     })
+    expect(sheet.limited['free:find_steed']).toMatchObject({ max: 1, shortRest: 'none' })
     expect(castOptions(startingState(sheet), sheet, 'find_steed').map(({ kind }) => kind)).toEqual([
       'free',
       'slot',
     ])
   })
 
-  it('puts every spell in a group and knows rituals and smites', () => {
+  it('shows a spell written out as an ability once, as the spell', () => {
+    const shown = [...sheet.usable, ...sheet.features, ...sheet.traits].map(({ key }) => key)
+    expect(shown).not.toContain('divine-smite')
+    expect(shown).not.toContain('find-steed')
+  })
+
+  it('reads his training and his steed from his build', () => {
+    expect(sheet.proficiencies).toEqual([
+      { label: 'Armour', value: 'Light, medium and heavy armour, shields' },
+      { label: 'Weapons', value: 'Simple weapons, martial weapons' },
+    ])
+    expect(sheet.companion).toEqual({ spell: 'find_steed', name: 'Your companion' })
+    expect(sheet.companionSource).toEqual({
+      publication: 'player_s_handbook_2024',
+      monster: 'otherworldly_steed',
+    })
+  })
+
+  it('knows rituals and what a test spell list groups', () => {
+    const tested = testPaladinSheet()
     const groups = Object.fromEntries(
-      Object.values(sheet.sheetSpells).map((spell) => [spell.key, spell.group]),
+      Object.values(tested.sheetSpells).map((spell) => [spell.key, spell.group]),
     )
     expect(groups).toMatchObject({
       divine_smite: 'damage',
       searing_smite: 'damage',
       divine_favor: 'damage',
       cure_wounds: 'healing',
-      aid: 'healing',
-      lesser_restoration: 'healing',
       bless: 'utility',
       find_steed: 'utility',
       detect_magic: 'utility',
     })
-    expect(sheet.sheetSpells.detect_magic).toMatchObject({ ritual: true, concentration: true })
-    expect(sheet.sheetSpells.divine_smite!.afterHit).toBe(true)
-    expect(sheet.sheetSpells.bless!.afterHit).toBeUndefined()
+    expect(tested.sheetSpells.detect_magic).toMatchObject({ ritual: true, concentration: true })
+    expect(tested.sheetSpells.bless!.afterHit).toBeUndefined()
   })
 
   it('carries the lasting effects the campaign put on him, with their triggers', () => {
@@ -107,11 +126,10 @@ describe('Devan’s prototype sheet', () => {
     expect(picked.map((pc) => pc.name)).toEqual(['Ada', 'Bea'])
   })
 
-  it('starts rested with the sample prepared spells within the limit', () => {
+  it('starts rested with nothing prepared yet', () => {
     const state = startingState(sheet)
     expect(state.hp).toBe(60)
-    expect(state.prepared.length).toBeLessThanOrEqual(sheet.preparedLimit)
-    expect(state.prepared.every((key) => sheet.known.includes(key))).toBe(true)
+    expect(state.prepared).toEqual([])
   })
 
   it('is the only sheet the prototype plays', () => {

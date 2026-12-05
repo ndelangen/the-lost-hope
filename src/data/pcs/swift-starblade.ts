@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createPC } from '#/definitions/pc.ts'
 
@@ -8,17 +9,14 @@ export default createPC({
   avatar: '/assets/pcs/swift.jpg',
   status: 'active',
   species: 'Half-Elf',
-  class: 'Rogue',
-  subclass: 'Arcane Trickster',
-  level: 5,
+  classes: [{ class: 'rogue', subclass: 'Arcane Trickster', level: 5 }],
+  languages: ['Common', 'Elvish', 'Giant', 'Dwarvish', 'Thieves’ Cant'],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 17,
     armor: 'studded leather',
     maxHp: 28,
-    hitDice: ['5d8'],
-    spellSlots: [3],
     speed: { walk: 30 },
     scores: { str: 12, dex: 16, con: 10, int: 10, wis: 12, cha: 16 },
     saves: { dex: 'proficient', int: 'proficient' },
@@ -33,6 +31,27 @@ export default createPC({
       survival: 'proficient',
     },
     senses: { darkvision: 60 },
+    proficiencies: {
+      armor: ['light'],
+      weapons: [
+        'simple',
+        libraryRefs.equipment.hand_crossbow,
+        libraryRefs.equipment.rapier,
+        libraryRefs.equipment.scimitar,
+        libraryRefs.equipment.shortsword,
+        libraryRefs.equipment.whip,
+      ],
+      tools: [libraryRefs.equipment.thieves_tools, libraryRefs.equipment.navigators_tools],
+      vehicles: ['water'],
+    },
+    spells: [
+      { spell: libraryRefs.spells.fire_bolt, class: 'rogue', ability: 'fire-bolt' },
+      { spell: libraryRefs.spells.mage_hand, class: 'rogue', ability: 'mage-hand' },
+      { spell: libraryRefs.spells.minor_illusion, class: 'rogue', ability: 'minor-illusion' },
+      { spell: libraryRefs.spells.magic_missile, class: 'rogue', ability: 'magic-missile' },
+      { spell: libraryRefs.spells.shield, class: 'rogue', ability: 'shield' },
+      { spell: libraryRefs.spells.find_familiar, class: 'rogue', ability: 'find-familiar' },
+    ],
     abilities: [
       {
         key: 'sneak-attack',

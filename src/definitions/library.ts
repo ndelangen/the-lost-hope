@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { ABILITY_KEYS, CONDITION_KEYS } from '#/lib/rules'
 
+import { ARMOR_KINDS, WEAPON_KINDS } from './character-class'
 import { Content } from './content'
 import { entityRefOf } from './kind'
 import { Price } from './price'
@@ -302,7 +303,7 @@ const RuleRef = entityRefOf('rule')
 
 /** A weapon's numbers as the equipment chapter prints them. */
 const WeaponStats = z.strictObject({
-  kind: z.enum(['simple', 'martial']),
+  kind: z.enum(WEAPON_KINDS),
   attack: z.enum(['melee', 'ranged']),
   damage: z.strictObject({
     dice: z
@@ -330,7 +331,7 @@ const WeaponStats = z.strictObject({
 
 /** Armor's numbers as the equipment chapter prints them. */
 const ArmorStats = z.strictObject({
-  kind: z.enum(['light', 'medium', 'heavy', 'shield']),
+  kind: z.enum(ARMOR_KINDS),
   ac: z.number().int().positive().describe('Base AC, or the bonus a shield adds'),
   dexterity: z
     .enum(['full', 'max 2', 'none'])

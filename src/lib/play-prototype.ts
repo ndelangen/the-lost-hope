@@ -111,6 +111,8 @@ export type RulesSpell = {
   concentration: boolean
   /** The key of the limited free cast this spell has, if any. */
   freeCast?: string
+  /** It is cast without a slot whenever you like, such as Mage Armor through Armor of Shadows. */
+  atWill?: true
   /** It can be cast as a ritual: ten minutes longer, no slot. */
   ritual?: true
 }
@@ -362,16 +364,18 @@ export type CastOption = {
 export function castOptions(state: PlayState, rules: PlayRules, spellKey: string): CastOption[] {
   const spell = rules.spells[spellKey]
   if (!spell) return []
-  const free: CastOption[] = spell.freeCast
-    ? [
-        {
-          kind: 'free',
-          level: spell.level,
-          left: usesLeft(state, rules, spell.freeCast),
-          max: rules.limited[spell.freeCast]?.max ?? 0,
-        },
-      ]
-    : []
+  const free: CastOption[] = spell.atWill
+    ? [{ kind: 'free', level: spell.level, left: 1, max: 1 }]
+    : spell.freeCast
+      ? [
+          {
+            kind: 'free',
+            level: spell.level,
+            left: usesLeft(state, rules, spell.freeCast),
+            max: rules.limited[spell.freeCast]?.max ?? 0,
+          },
+        ]
+      : []
   const ritual: CastOption[] = spell.ritual
     ? [{ kind: 'ritual', level: spell.level, left: 1, max: 1 }]
     : []
@@ -405,7 +409,7 @@ export function cast(
   )
   if (!spell || !option || option.left <= 0) return say(state)
   const spent: PlayState =
-    kind === 'ritual'
+    kind === 'ritual' || (kind === 'free' && spell.atWill)
       ? state
       : kind === 'free'
         ? {

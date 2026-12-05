@@ -3,21 +3,11 @@ import type { ActionGroup } from './play-prototype-actions'
 
 /**
  * SAMPLE DATA for the player sheet prototype at `/play`. Everything in this file is invented or
- * typed in by hand because the campaign data does not hold it yet. Nothing here is canon. All
- * other numbers and text on the sheet come from the campaign data and the library.
+ * typed in by hand because the campaign data does not hold it. Nothing here is canon. All other
+ * numbers and text on the sheet, the spells and training included, come from the PC's build and
+ * the library.
  */
 export type PlaySample = {
-  /** SAMPLE: the PC's data has no spell list. Library spell keys. */
-  knownSpells: readonly string[]
-  /** SAMPLE: which of them start prepared. */
-  preparedSpells: readonly string[]
-  /** SAMPLE: how many spells the class prepares at this level; the data has no field for it. */
-  preparedLimit: number
-  /**
-   * Spells that are always prepared, with their free casts per long rest. Taken by hand from the
-   * PC's ability text ("One smite a day is free"), which the data only holds as prose.
-   */
-  alwaysPrepared: Readonly<Record<string, { freeCasts: number }>>
   /**
    * Which of damage, healing or utility a spell is, where its text alone reads wrong. By hand:
    * the library has no such field.
@@ -27,24 +17,9 @@ export type PlaySample = {
   lingering: Readonly<Record<string, string>>
   /** Spells and abilities that belong outside a fight, beside the ones the sheet works out. */
   outOfCombat: readonly string[]
-  /** SAMPLE: used when the PC's data lists no languages. */
-  languages: readonly string[]
-  /** SAMPLE: the PC's data has no tool, armour or weapon training. */
-  proficiencies: readonly { label: string; value: string }[]
-  /**
-   * The creature a spell puts at the PC's side. The stat block is the library's; which form the
-   * player picked is a SAMPLE.
-   */
-  companion?: {
-    spell: string
-    name: string
-    publication: string
-    monster: string
-    option: string
-  }
-  /** SAMPLE: the PC's data has no inventory. Catalogue ids. */
+  /** SAMPLE: the PC's inventory lives in the live store, which the prototype doesn't have. */
   bag: readonly BagEntry[]
-  /** SAMPLE: the PC's data has no coins. */
+  /** SAMPLE: coins live in the live store too. */
   coins: Record<Coin, number>
   /** SAMPLE: stand-ins for effects the DM's tracker would send once the sheet is synced. */
   effects: readonly Omit<PlayEffect, 'id'>[]
@@ -53,47 +28,9 @@ export type PlaySample = {
 /** By PC registry key. Only PCs listed here can be played in the prototype. */
 export const PLAY_SAMPLES: Readonly<Record<string, PlaySample>> = {
   devan: {
-    knownSpells: [
-      'bless',
-      'cure_wounds',
-      'shield_of_faith',
-      'command',
-      'detect_magic',
-      'divine_favor',
-      'heroism',
-      'protection_from_evil_and_good',
-      'searing_smite',
-      'aid',
-      'lesser_restoration',
-      'magic_weapon',
-      'shining_smite',
-    ],
-    preparedSpells: [
-      'bless',
-      'cure_wounds',
-      'shield_of_faith',
-      'detect_magic',
-      'aid',
-      'lesser_restoration',
-    ],
-    preparedLimit: 6,
-    alwaysPrepared: { divine_smite: { freeCasts: 1 }, find_steed: { freeCasts: 1 } },
     spellGroups: { aid: 'healing', lesser_restoration: 'healing' },
     lingering: { 'divine-sense': '10 minutes' },
     outOfCombat: ['find_steed', 'divine-sense'],
-    languages: ['Common', 'Orc'],
-    proficiencies: [
-      { label: 'Armour', value: 'All armour, shields' },
-      { label: 'Weapons', value: 'Simple and martial weapons' },
-      { label: 'Tools', value: 'Calligrapher’s supplies' },
-    ],
-    companion: {
-      spell: 'find_steed',
-      name: 'Your steed',
-      publication: 'player_s_handbook_2024',
-      monster: 'otherworldly_steed',
-      option: 'celestial',
-    },
     bag: [
       { item: 'campaign:steve_mace_of_returning', count: 1, attuned: true },
       { item: 'campaign:devan_s_plate_armour', count: 1 },

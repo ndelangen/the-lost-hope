@@ -10,7 +10,6 @@ import { cn } from '#/lib/utils'
 
 import { ActionList } from './action-list'
 import { CheckRow, PassiveScores } from './checks-list'
-import { Tag } from './controls'
 import { Hint, SheetSection } from './layout'
 import { NumbersStrip } from './numbers-strip'
 import { RollNotes } from './roll-notes'
@@ -148,8 +147,11 @@ export function RolePlayTab({
                 Languages
               </dt>
               <dd className="min-w-0 flex-1 font-semibold">
-                {sheet.languages.list.join(', ')}
-                {sheet.languages.sample ? <Tag className="ml-1.5">sample</Tag> : null}
+                {sheet.languages.length ? (
+                  sheet.languages.join(', ')
+                ) : (
+                  <span className="text-muted-foreground font-normal">Not recorded yet</span>
+                )}
               </dd>
             </div>
             {sheet.proficiencies.map((entry) => (
@@ -157,10 +159,7 @@ export function RolePlayTab({
                 <dt className="text-muted-foreground w-[84px] shrink-0 text-[13px] font-bold uppercase">
                   {entry.label}
                 </dt>
-                <dd className="min-w-0 flex-1 font-semibold">
-                  {entry.value}
-                  <Tag className="ml-1.5">sample</Tag>
-                </dd>
+                <dd className="min-w-0 flex-1 font-semibold">{entry.value}</dd>
               </div>
             ))}
           </dl>

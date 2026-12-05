@@ -8,9 +8,10 @@ export default createPC({
   avatar: '/assets/pcs/auren.jpg',
   status: 'active',
   species: 'Warforged',
-  class: 'Artificer / Wizard',
-  subclass: 'Armorer',
-  level: 5,
+  classes: [
+    { class: 'artificer', subclass: 'Armorer', level: 3 },
+    { class: 'wizard', level: 2 },
+  ],
   languages: ['Common', 'Draconic', 'Giant'],
   notes: [['A rune carver who has studied the magic of giant runes.']],
   stats: {
@@ -19,8 +20,6 @@ export default createPC({
     ac: 20,
     armor: 'arcane armor (scale mail), shield',
     maxHp: 51,
-    hitDice: ['3d8', '2d6'],
-    spellSlots: [4],
     speed: { walk: 30 },
     scores: { str: 8, dex: 14, con: 16, int: 16, wis: 12, cha: 10 },
     saves: { con: 'proficient', int: 'proficient' },

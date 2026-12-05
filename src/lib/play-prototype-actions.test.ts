@@ -11,10 +11,10 @@ import {
   usableItems,
 } from './play-prototype-actions'
 import type { CatalogueEntry } from './play-prototype-catalogue'
-import { sheetFor, startingState } from './play-prototype-sheet'
+import { testPaladinSheet, testPaladinStart } from './play-prototype-test-sheet'
 
-const sheet = sheetFor('devan')!
-const start = (): PlayState => ({ ...startingState(sheet), effects: [] })
+const sheet = testPaladinSheet()
+const start = (): PlayState => ({ ...testPaladinStart(sheet), effects: [] })
 const catalogue: CatalogueEntry[] = [
   {
     id: 'magic:potion_of_greater_healing',

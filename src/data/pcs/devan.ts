@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createPC } from '#/definitions/pc.ts'
 
@@ -15,16 +16,13 @@ export default createPC({
   status: 'active',
   species: 'Half-Orc',
   height: 2.1,
-  class: 'Paladin',
-  level: 5,
+  classes: [{ class: 'paladin', level: 5 }],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 21,
     armor: 'plate +1, shield',
     maxHp: 60,
-    hitDice: ['5d10'],
-    spellSlots: [4, 2],
     speed: { walk: 30 },
     scores: { str: 18, dex: 14, con: 14, int: 12, wis: 14, cha: 15 },
     saves: { wis: 'proficient', cha: 'proficient' },
@@ -36,6 +34,26 @@ export default createPC({
       religion: 'proficient',
     },
     senses: { darkvision: 60 },
+    proficiencies: {
+      armor: ['light', 'medium', 'heavy', 'shield'],
+      weapons: ['simple', 'martial'],
+    },
+    spells: [
+      {
+        spell: libraryRefs.spells.divine_smite,
+        class: 'paladin',
+        alwaysPrepared: true,
+        free: { uses: 1, recharge: 'Long rest' },
+        ability: 'divine-smite',
+      },
+      {
+        spell: libraryRefs.spells.find_steed,
+        class: 'paladin',
+        alwaysPrepared: true,
+        free: { uses: 1, recharge: 'Long rest' },
+        ability: 'find-steed',
+      },
+    ],
     abilities: [
       {
         key: 'relentless-endurance',
@@ -160,7 +178,7 @@ export default createPC({
         text: [
           'Right after you hit with a melee weapon, you spend a spell slot: the target takes an extra 2d8 ',
           refs.rules.radiant,
-          ' damage, 3d8 with a 2nd-level slot, plus 1d8 against a Fiend or Undead. One smite a day is free: once between long rests you can smite without spending a slot.',
+          ' damage, 3d8 with a 2nd-level slot, plus 1d8 against a Fiend or Undead.',
         ],
       },
       {
@@ -196,12 +214,17 @@ export default createPC({
         name: 'Find Steed',
         timing: 'action',
         icon: 'gi/GiWingfoot',
-        text: [
-          'You summon your otherworldly steed. One casting a day is free: once between long rests you can cast it without spending a slot.',
-        ],
+        text: ['You summon your otherworldly steed.'],
       },
     ],
   },
+  companions: [
+    {
+      creature: libraryRefs.monsters.otherworldly_steed,
+      publication: libraryRefs.publications.player_s_handbook_2024,
+      spell: libraryRefs.spells.find_steed,
+    },
+  ],
   memberships: [
     {
       organization: refs.organizations.adventurers_guild,

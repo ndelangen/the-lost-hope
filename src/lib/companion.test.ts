@@ -1,9 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
+import beasts from '#/data/beasts/_index'
 import pcs from '#/data/pcs/_index'
 import { PC } from '#/definitions/pc'
 
-import { castingAbilityOf, companionOwner, companionStats } from './companion'
+import {
+  castingAbilityOf,
+  companionOwner,
+  companionStats,
+  type LibraryCompanion,
+} from './companion'
 import { monsterPrinting } from './library-monsters'
 import { ownedCreatureOf } from './owned-creatures'
 import { deriveStatBlock } from './stat-block'
@@ -12,6 +18,7 @@ const defender = {
   creature: { ref: 'monster', key: 'steel_defender' },
   publication: { ref: 'publication', key: 'tasha_s_cauldron_of_everything' },
   name: 'Bolt',
+  class: 'artificer',
 } as const
 
 /** A 9th-level artificer with Intelligence 18. */
@@ -19,8 +26,7 @@ const artificer = PC.parse({
   name: 'Tinker',
   player: 'Test',
   status: 'active',
-  class: 'Artificer',
-  level: 9,
+  classes: [{ class: 'artificer', level: 9 }],
   companions: [defender],
   stats: {
     size: 'small',
@@ -61,17 +67,36 @@ describe('the numbers a companion borrows', () => {
     expect(printing).toBeDefined()
   })
 
-  it('keeps a class level inside the levels the feature has', () => {
-    const low = PC.parse({ ...artificer, level: 1 })
+  it('keeps the level of its class inside the levels the feature has', () => {
+    const low = PC.parse({ ...artificer, classes: [{ class: 'artificer', level: 1 }] })
     expect(companionOwner(low, defender, creature).level).toBe(3)
-    expect(companionOwner(artificer, { ...defender, level: 20 }, creature).level).toBe(20)
+    const multiclass = PC.parse({
+      ...artificer,
+      classes: [
+        { class: 'artificer', level: 6 },
+        { class: 'fighter', level: 6 },
+      ],
+    })
+    // The artificer level, not the character level of 12.
+    expect(companionOwner(multiclass, defender, creature).level).toBe(6)
   })
 
-  it('casts with the class ability unless the companion says otherwise, and never guesses', () => {
+  it('casts with the ability of the class it comes from, and never guesses', () => {
     expect(castingAbilityOf(artificer, defender)).toBe('int')
-    expect(castingAbilityOf(artificer, { ...defender, castingAbility: 'wis' })).toBe('wis')
-    const multiclass = PC.parse({ ...artificer, class: 'Fighter / Wizard' })
-    expect(() => castingAbilityOf(multiclass, defender)).toThrow('needs a castingAbility')
+    const barbarian = PC.parse({
+      ...artificer,
+      classes: [{ class: 'barbarian', level: 9 }],
+      companions: [{ ...defender, class: 'barbarian' }],
+    })
+    expect(() => castingAbilityOf(barbarian, { ...defender, class: 'barbarian' })).toThrow(
+      'casts no spells',
+    )
+  })
+
+  it('takes a summoned companion’s casting from the spell’s class on the build', () => {
+    const devan = pcs.devan
+    const steed = devan.companions!.find((companion) => 'spell' in companion)!
+    expect('beast' in steed ? undefined : castingAbilityOf(devan, steed)).toBe('cha')
   })
 
   it('needs the PC’s ability scores rather than guessing them', () => {
@@ -83,16 +108,29 @@ describe('the numbers a companion borrows', () => {
 })
 
 describe('companions in the campaign', () => {
+  const companions = Object.values(pcs).flatMap((pc) =>
+    (pc.companions ?? []).map((companion) => ({ pc, companion })),
+  )
+
+  it('point at a campaign beast with a stat block', () => {
+    const kept = companions.flatMap(({ companion }) =>
+      'beast' in companion ? [companion.beast.key] : [],
+    )
+    expect(kept.filter((key) => !beasts[key as keyof typeof beasts]?.stats)).toEqual([])
+  })
+
   it('point at a library creature, a printing of it, and options it has', () => {
-    for (const pc of Object.values(pcs))
-      for (const companion of pc.companions ?? []) {
-        const printing = monsterPrinting(companion.creature, companion.publication)
-        expect(printing, `${pc.name}: ${companion.creature.key}`).toBeDefined()
-        for (const key of companion.options ?? [])
-          expect(printing?.printing.stats.options?.map((option) => option.key)).toContain(key)
-        // A companion that follows its PC needs the ability the PC casts with.
-        const follows = Boolean(printing?.owned)
-        expect(() => follows && castingAbilityOf(pc, companion)).not.toThrow()
-      }
+    for (const { pc, companion } of companions.filter(
+      (entry): entry is { pc: (typeof entry)['pc']; companion: LibraryCompanion } =>
+        !('beast' in entry.companion),
+    )) {
+      const printing = monsterPrinting(companion.creature, companion.publication)
+      expect(printing, `${pc.name}: ${companion.creature.key}`).toBeDefined()
+      for (const key of companion.options ?? [])
+        expect(printing?.printing.stats.options?.map((option) => option.key)).toContain(key)
+      // A companion that follows its PC needs the ability the PC casts with.
+      const follows = Boolean(printing?.owned)
+      expect(() => follows && castingAbilityOf(pc, companion)).not.toThrow()
+    }
   })
 })

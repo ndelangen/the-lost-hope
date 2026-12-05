@@ -40,6 +40,7 @@ import { RuleTerm } from '#/components/rule-term'
 import { Avatar } from '#/components/ui/avatar'
 import { refs } from '#/data/generated/refs'
 import { DEFAULT_AVATAR } from '#/definitions/media'
+import type { PC } from '#/definitions/pc'
 import { ABILITY_ICONS } from '#/lib/ability-icons'
 import { abilityIndex } from '#/lib/ability-index'
 import { combatantView } from '#/lib/dm-encounter'
@@ -61,6 +62,7 @@ import {
 } from '#/lib/encounter'
 import { concentrationDc } from '#/lib/encounter-combat'
 import { hpFraction } from '#/lib/encounter-focus'
+import { playablePc } from '#/lib/pc-build'
 import {
   heal,
   longRest,
@@ -88,8 +90,8 @@ export const Route = createFileRoute('/pcs/detail/$slug_/play')({
     // Imported here so DM data stays out of the route tree every page carries.
     const { sourceRecordBySlug } = await import('#/lib/dm-campaign')
     const found = sourceRecordBySlug('pc', params.slug)
-    const pc = found?.record as { name: string; level?: number; stats?: unknown } | undefined
-    if (!found || !pc?.stats || !pc.level) throw notFound()
+    const pc = found?.record as PC | undefined
+    if (!found || !pc || !playablePc(pc)) throw notFound()
     return { key: found.key, name: pc.name }
   },
   head: ({ loaderData }) => ({
@@ -414,8 +416,14 @@ function PlayPage() {
             <Section title="Features you can run out of">
               <Card>
                 {features.map((track) => {
+                  // A free cast shows the icon of the ability that writes its spell out.
+                  const writtenOut = stats.spells?.find(
+                    ({ spell }) => `free:${spell.key}` === track.key,
+                  )?.ability
                   const ability = stats.abilities.find(
-                    (candidate) => abilityKey(candidate.timing, candidate.name) === track.key,
+                    (candidate) =>
+                      abilityKey(candidate.timing, candidate.name) === track.key ||
+                      candidate.key === writtenOut,
                   )
                   const Icon = ability ? (ABILITY_ICONS[ability.icon] ?? Sparkles) : Sparkles
                   return (
