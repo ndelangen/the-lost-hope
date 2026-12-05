@@ -53,56 +53,6 @@ export const DESIGN_QUESTIONS = [
     ],
   }),
   question({
-    key: 'spells',
-    title: 'Where spells live',
-    ask: 'Bless takes Spells tab, Cast, slot. Where should prepared spells be?',
-    variants: [
-      {
-        key: 'tab',
-        label: 'Spells tab only',
-        description:
-          'Prepared spells live on the Spells tab. Fight shows only the spells with a free cast.',
-      },
-      {
-        key: 'fight',
-        label: 'Prepared spells on Fight too',
-        description:
-          'Fight gets a Prepared spells list with Cast buttons and your slots at a glance. The Spells tab stays for fixing slots and choosing.',
-      },
-      {
-        key: 'turn',
-        label: 'Fight sorted by your turn',
-        description:
-          'Fight becomes one list of everything you can do, grouped by what it costs: Action, Bonus action, Reaction. Attacks, limited uses and spells together.',
-      },
-    ],
-  }),
-  question({
-    key: 'skills',
-    title: 'Skill checks',
-    ask: 'The DM says “roll Perception”. Where do you find what to add?',
-    variants: [
-      {
-        key: 'rest',
-        label: 'On the Rest tab',
-        description:
-          'Your trained skills are a plain list under “Your numbers” on the Rest tab. Conditions don’t show on them.',
-      },
-      {
-        key: 'tab',
-        label: 'A Checks tab',
-        description:
-          'Its own tab: all 18 skills under their ability, trained and expert marked, passive scores, and a warning right on each skill a condition changes.',
-      },
-      {
-        key: 'lookup',
-        label: '“What do I add?” under your HP',
-        description:
-          'A bar under your HP on every tab opens a search: the most-rolled skills first, passive scores, the same condition warnings. Costs one line of the header.',
-      },
-    ],
-  }),
-  question({
     key: 'effects',
     title: 'Effects from the DM',
     ask: 'The DM poisoned you. Who takes it off your sheet?',
@@ -124,6 +74,50 @@ export const DESIGN_QUESTIONS = [
         label: 'You end the ones on your clock',
         description:
           'You end a DM effect that runs out on your own turn. Open-ended ones, like someone else’s concentration, stay with the DM.',
+      },
+    ],
+  }),
+  question({
+    key: 'tabs',
+    title: 'Tabs',
+    ask: 'Combat and RolePlay are the two panels you live in. Where do your bag and rests go?',
+    variants: [
+      {
+        key: 'four',
+        label: 'Four tabs',
+        description:
+          'Combat, RolePlay, Bag and Rest each get a tab. One tap to anything, and four things to scan.',
+      },
+      {
+        key: 'three',
+        label: 'Three tabs',
+        description:
+          'Combat, RolePlay and Kit: your bag and your rests share one tab, bag first. Bigger targets, and resting is a scroll away.',
+      },
+    ],
+  }),
+  question({
+    key: 'colour',
+    title: 'Group colour',
+    ask: 'Damage is red, healing green, utility blue. How loud should a row say it?',
+    variants: [
+      {
+        key: 'edge',
+        label: 'Coloured icon and edge',
+        description:
+          'Each row has its icon in the group’s colour and a coloured left edge. The names stay plain.',
+      },
+      {
+        key: 'tint',
+        label: 'Tinted rows',
+        description:
+          'The whole row is washed in the group’s colour. Loud: you find the group without reading its heading.',
+      },
+      {
+        key: 'quiet',
+        label: 'Icon only',
+        description:
+          'Only the icon carries the colour. Calm, and the heading does most of the grouping.',
       },
     ],
   }),
@@ -163,7 +157,7 @@ export function resolveDesignOptions(
   return { ...DEFAULT_DESIGN_OPTIONS, ...remembered, ...linked }
 }
 
-/** The search string that links to exactly this combination: `hp=sheet&spells=fight&…`. */
+/** The search string that links to exactly this combination: `hp=sheet&effects=dm&…`. */
 export function designOptionsQuery(options: DesignOptions): string {
   return DESIGN_QUESTIONS.map((entry) => `${entry.key}=${options[entry.key]}`).join('&')
 }
@@ -184,31 +178,4 @@ export function whoEnds(
 ): 'you' | 'dm' {
   if (effect.by === 'you' || variant === 'player') return 'you'
   return variant === 'timed' && endsOnYourTurn(effect) ? 'you' : 'dm'
-}
-
-// --- Spells: the Fight tab by turn ---------------------------------------------------------------
-
-export const TURN_COSTS = [
-  { key: 'action', title: 'Action', hint: 'One on your turn.' },
-  { key: 'bonus', title: 'Bonus action', hint: 'One on your turn, on top of your action.' },
-  { key: 'reaction', title: 'Reaction', hint: 'One a round, usually on someone else’s turn.' },
-  { key: 'longer', title: 'Takes longer', hint: 'Not for the middle of a fight.' },
-] as const
-
-export type TurnCost = (typeof TURN_COSTS)[number]['key']
-
-/** What something costs you in a round, from how its timing is written ("Bonus Action"). */
-export function turnCost(when: string): TurnCost {
-  const timing = when.trim().toLowerCase()
-  if (timing.startsWith('bonus action')) return 'bonus'
-  if (timing.startsWith('reaction')) return 'reaction'
-  return timing.startsWith('action') ? 'action' : 'longer'
-}
-
-/** The things you can do, grouped by what they cost, in turn order. Empty groups are left out. */
-export function groupByTurnCost<Entry extends { when: string }>(entries: readonly Entry[]) {
-  return TURN_COSTS.flatMap((cost) => {
-    const group = entries.filter((entry) => turnCost(entry.when) === cost.key)
-    return group.length ? [{ ...cost, entries: group }] : []
-  })
 }

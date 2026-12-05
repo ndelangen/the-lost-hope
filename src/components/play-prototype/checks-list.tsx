@@ -1,7 +1,6 @@
 import { TriangleAlert } from 'lucide-react'
 
 import { RuleExplanation } from '#/components/rule-term'
-import type { PlayEffect } from '#/lib/play-prototype'
 import {
   checkBonus,
   checkNotes,
@@ -9,110 +8,105 @@ import {
   passiveScore,
   type SheetCheck,
 } from '#/lib/play-prototype-checks'
+import type { OnYou } from '#/lib/play-prototype-rolls'
 import { ruleRef } from '#/lib/rules'
 import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
 import { Tag } from './controls'
-import { DetailRow, Hint, Inline } from './layout'
+import { useHelp } from './help'
+import { CompactRow, Hint, Inline } from './layout'
+import { RollNotes } from './roll-notes'
+import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
 const TRAINING = { none: undefined, proficient: 'trained', expert: 'expert' } as const
 
+type On = Pick<OnYou, 'effects' | 'exhaustion'>
+
 /**
- * One skill: what you add to the d20 right now, whether you're trained in it, and, right on the
- * row, what a condition on you does to the roll. Tapping it explains the skill under it.
+ * One skill as a compact line: what you add to the d20 right now, whether you're trained in it,
+ * and a warning mark when something on you changes the roll. Tapping it explains the skill.
  */
 export function CheckRow({
   check,
-  effects,
+  on,
   open,
   onToggle,
 }: {
   check: SheetCheck
   /** What is on you right now. */
-  effects: readonly PlayEffect[]
+  on: On
   open: boolean
   onToggle: () => void
 }) {
-  const notes = checkNotes(effects, check)
+  const help = useHelp()
+  const notes = checkNotes(on, check)
   const bonus = signed(checkBonus(check, notes))
   const training = TRAINING[check.training]
   return (
-    <DetailRow
+    <CompactRow
       name={
-        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+        <>
           {check.name}
           {training ? (
-            <Tag className={cn(check.training === 'expert' && 'border-primary text-foreground')}>
+            <Tag
+              className={cn(
+                'ml-1.5 align-[1px]',
+                check.training === 'expert' && 'border-primary text-foreground',
+              )}
+            >
               {training}
             </Tag>
           ) : null}
-        </span>
-      }
-      sub={
-        <>
-          {check.abilityName}
-          {notes.map((note) => (
-            <span key={note.from} className={cn('block font-bold', TONE_TEXT.cond)}>
-              <TriangleAlert aria-hidden className="mr-1 inline size-3.5 align-[-2px]" />
-              {note.short} · {note.from}
-            </span>
-          ))}
         </>
       }
       open={open}
       onToggle={onToggle}
+      className="pl-1"
       right={
-        <b
-          className={cn(
-            'min-w-[46px] pr-1.5 text-right text-[22px] tabular-nums',
-            notes.length > 0 && TONE_TEXT.cond,
-          )}
-        >
-          {bonus}
-        </b>
+        <>
+          {notes.length ? (
+            <span className={cn('shrink-0 text-xs font-bold', TONE_TEXT.cond)}>
+              <TriangleAlert aria-hidden className="mr-0.5 inline size-3.5 align-[-2px]" />
+              {notes[0]!.disadvantage ? 'Disadv.' : notes[0]!.short}
+            </span>
+          ) : null}
+          <b
+            className={cn(
+              'min-w-[38px] pr-1 text-right text-[19px] tabular-nums',
+              notes.length > 0 && TONE_TEXT.cond,
+            )}
+          >
+            {bonus}
+          </b>
+        </>
       }
     >
-      {open ? (
-        <Inline>
-          <p>
-            Roll a d20 and add <b className="tabular-nums">{bonus}</b>.
-          </p>
-          {notes.map((note) => (
-            <p
-              key={note.from}
-              className="rounded-[10px] border border-amber-400/50 bg-amber-400/10 px-2.5 py-2 text-sm"
-            >
-              {note.why}
-            </p>
-          ))}
-          <RuleExplanation rule={ruleRef(check.key)} />
-          <Hint>
-            {check.training === 'none'
-              ? `You’re not trained in it: this is your bare ${check.abilityName}.`
-              : check.training === 'expert'
-                ? `You’re an expert: ${check.abilityName} plus twice your proficiency bonus.`
-                : `You’re trained: ${check.abilityName} plus your proficiency bonus.`}
-          </Hint>
-        </Inline>
-      ) : null}
-    </DetailRow>
+      <Inline>
+        <p>
+          Roll a d20 and add <b className="tabular-nums">{bonus}</b>.
+        </p>
+        <RollNotes notes={notes} />
+        {help ? <RuleExplanation rule={ruleRef(check.key)} /> : null}
+        <Hint>
+          {check.training === 'none'
+            ? `You’re not trained in it: this is your bare ${check.abilityName}.`
+            : check.training === 'expert'
+              ? `You’re an expert: ${check.abilityName} plus twice your proficiency bonus.`
+              : `You’re trained: ${check.abilityName} plus your proficiency bonus.`}
+        </Hint>
+      </Inline>
+    </CompactRow>
   )
 }
 
 /** The scores a DM uses without asking you to roll, lowered by what is on you. */
-export function PassiveScores({
-  checks,
-  effects,
-}: {
-  checks: readonly SheetCheck[]
-  effects: readonly PlayEffect[]
-}) {
+export function PassiveScores({ checks, on }: { checks: readonly SheetCheck[]; on: On }) {
   const passives = PASSIVE_CHECKS.flatMap(
     (key) => checks.find((check) => check.key === key) ?? [],
   ).map((check) => {
-    const notes = checkNotes(effects, check)
+    const notes = checkNotes(on, check)
     return { check, score: passiveScore(check, notes), usual: passiveScore(check, []) }
   })
   const lowered = passives.some(({ score, usual }) => score !== usual)
@@ -123,21 +117,27 @@ export function PassiveScores({
           <div
             key={check.key}
             className={cn(
-              'bg-card grid place-items-center rounded-xl border px-1 py-1.5 text-center',
+              'bg-card grid place-items-center rounded-xl border px-1 py-1 text-center',
               score !== usual && 'border-amber-400/55',
             )}
           >
             <span className="text-muted-foreground text-[11px] leading-tight font-bold uppercase">
               {check.name}
             </span>
-            <b className={cn('text-lg tabular-nums', score !== usual && TONE_TEXT.cond)}>{score}</b>
+            <b className={cn('text-[17px] tabular-nums', score !== usual && TONE_TEXT.cond)}>
+              {score}
+            </b>
           </div>
         ))}
       </div>
       <Hint>
-        Passive scores: your DM uses these without asking you to roll.
+        <Term at="passive" term="passive">
+          Passive scores
+        </Term>
+        : your DM uses these without asking you to roll.
         {lowered ? ' They’re lower right now because of what’s on you.' : ''}
       </Hint>
+      <TermNote at="passive" />
     </>
   )
 }

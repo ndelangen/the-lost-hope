@@ -3,14 +3,14 @@
  * colour alone for an icon or a word.
  */
 export const TONES = {
-  /** Damage and death. */
+  /** Damage, and death. */
   hurt: 'border-red-400/55 bg-red-400/10 text-red-700 dark:text-red-400',
-  /** Hit points, healing and hit dice. */
+  /** Healing, hit points and hit dice. */
   heal: 'border-emerald-400/55 bg-emerald-400/10 text-emerald-700 dark:text-emerald-400',
   /** Temp HP. */
   temp: 'border-sky-400/55 bg-sky-400/10 text-sky-700 dark:text-sky-400',
-  /** Spell slots and casting. */
-  slot: 'border-indigo-400/60 bg-indigo-400/15 text-indigo-700 dark:text-indigo-200',
+  /** Utility: everything that neither hurts nor heals. */
+  utility: 'border-blue-400/60 bg-blue-400/10 text-blue-700 dark:text-blue-300',
   /** Concentration. */
   conc: 'border-purple-400/55 bg-purple-400/10',
   /** Conditions and effects. */
@@ -25,7 +25,7 @@ export const TONE_TEXT = {
   hurt: 'text-red-600 dark:text-red-400',
   heal: 'text-emerald-600 dark:text-emerald-400',
   temp: 'text-sky-600 dark:text-sky-400',
-  slot: 'text-indigo-600 dark:text-indigo-400',
+  utility: 'text-blue-600 dark:text-blue-400',
   conc: 'text-purple-600 dark:text-purple-400',
   cond: 'text-amber-600 dark:text-amber-400',
   attune: 'text-teal-600 dark:text-teal-400',

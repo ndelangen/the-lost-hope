@@ -14,7 +14,16 @@ import {
   dropToOneInstead,
   endDmEffects,
   endConcentration,
+  changeExhaustion,
+  dismissCompanion,
   freshState,
+  healCompanion,
+  hitDiceLeft,
+  hitDieHealing,
+  hurtCompanion,
+  regain,
+  toggleInspiration,
+  useItem,
   heal,
   hpAfterDamage,
   longRest,
@@ -44,7 +53,12 @@ const rules: PlayRules = {
     'free:smite': { key: 'free:smite', name: 'Free Divine Smite', max: 1, shortRest: 'none' },
   },
   pools: { hands: { key: 'hands', name: 'Lay on Hands', max: 25 } },
-  hitDice: { count: 5, die: 10 },
+  hitDice: [
+    { count: 5, die: 10 },
+    { count: 2, die: 8 },
+  ],
+  conModifier: 2,
+  companion: { spell: 'steed', name: 'Your steed' },
   preparedLimit: 2,
   spells: {
     smite: {
@@ -57,6 +71,8 @@ const rules: PlayRules = {
     bless: { key: 'bless', name: 'Bless', level: 1, concentration: true },
     faith: { key: 'faith', name: 'Shield of Faith', level: 1, concentration: true },
     aid: { key: 'aid', name: 'Aid', level: 2, concentration: false },
+    detect: { key: 'detect', name: 'Detect Magic', level: 1, concentration: true, ritual: true },
+    steed: { key: 'steed', name: 'Find Steed', level: 2, concentration: false },
   },
 }
 
@@ -337,10 +353,19 @@ describe('bag', () => {
 })
 
 describe('rests', () => {
-  it('spends a hit die for the hit points the player rolled', () => {
-    const { state, said } = spendHitDie(fresh({ hp: 50 }), rules, 14)
-    expect(state).toMatchObject({ hp: 60, spentHitDice: 1 })
-    expect(said).toBe('You spent a hit die and healed 10.')
+  it('spends a hit die of one size and adds Constitution to what the die showed', () => {
+    const { state, said } = spendHitDie(fresh({ hp: 40 }), rules, 10, 7)
+    expect(state).toMatchObject({ hp: 49, spentHitDice: { 10: 1 } })
+    expect(said).toBe('You spent a d10 and healed 9.')
+    expect(hitDiceLeft(state, rules, 10)).toBe(4)
+    expect(hitDiceLeft(state, rules, 8)).toBe(2)
+    expect(hitDieHealing({ ...rules, conModifier: -3 }, 1)).toBe(1)
+  })
+
+  it('refuses a roll the die can’t show, and a die size that is spent', () => {
+    expect(spendHitDie(fresh({ hp: 40 }), rules, 8, 9).state.hp).toBe(40)
+    const spent = fresh({ hp: 40, spentHitDice: { 8: 2 } })
+    expect(spendHitDie(spent, rules, 8, 4).state).toBe(spent)
   })
 
   it('gives one use back on a short rest where the feature says so', () => {
@@ -358,23 +383,88 @@ describe('rests', () => {
         temp: 4,
         spentUses: { sense: 2 },
         spentPools: { hands: 10 },
-        spentHitDice: 3,
+        spentHitDice: { 10: 3 },
+        exhaustion: 2,
       },
       'poisoned',
       'Poisoned',
     ).state
-    const { state } = longRest(worn, rules)
+    const { state, said } = longRest(worn, rules)
+    expect(said).toContain('Exhaustion is down to 1.')
     expect(state).toMatchObject({
-      tab: 'spells',
+      tab: 'rest',
+      exhaustion: 1,
       hp: 60,
       temp: 0,
       spentSlots: {},
       spentUses: {},
       spentPools: {},
-      spentHitDice: 0,
+      spentHitDice: {},
     })
     expect(state.concentration).toBeUndefined()
     expect(state.concentrationCheck).toBeUndefined()
     expect(state.effects).toHaveLength(1)
+  })
+})
+
+describe('rituals and the companion', () => {
+  it('offers a ritual beside the slots, never suggests it, and spends nothing for it', () => {
+    const options = castOptions(fresh(), rules, 'detect')
+    expect(options.map((option) => option.kind)).toEqual(['ritual', 'slot', 'slot'])
+    expect(suggestedCast(options)).toMatchObject({ kind: 'slot', level: 1 })
+    const { state, said } = cast(fresh(), rules, 'detect', 'ritual', 1)
+    expect(state.spentSlots).toEqual({})
+    expect(state.concentration).toEqual({ spell: 'detect', level: 1 })
+    expect(said).toContain('as a ritual')
+  })
+
+  it('summons the companion with the slot the spell was cast with', () => {
+    const { state, said } = cast(fresh(), rules, 'steed', 'slot', 2)
+    expect(state.companion).toEqual({ level: 2, damage: 0, spent: {} })
+    expect(said).toBe('You cast Find Steed with a level 2 slot. Your steed is at your side.')
+  })
+
+  it('tracks the companion’s own damage until it drops and disappears', () => {
+    const summoned = cast(fresh(), rules, 'steed', 'slot', 2).state
+    const hurt = hurtCompanion(summoned, rules, 10, 25).state
+    expect(hurt.companion?.damage).toBe(10)
+    expect(healCompanion(hurt, rules, 30).state.companion?.damage).toBe(0)
+    const gone = hurtCompanion(hurt, rules, 15, 25)
+    expect(gone.state.companion).toBeUndefined()
+    expect(gone.said).toContain('disappeared')
+    expect(dismissCompanion(summoned, rules).state.companion).toBeUndefined()
+  })
+})
+
+describe('counts, inspiration and exhaustion', () => {
+  it('gives one slot or use back out loud, and nothing when none is spent', () => {
+    const spent = fresh({ spentSlots: { 1: 2 }, spentUses: { sense: 1 } })
+    expect(regain(spent, rules, { slot: 1 })).toMatchObject({
+      state: { spentSlots: { 1: 1 } },
+      said: 'One level 1 slot is back.',
+    })
+    expect(regain(spent, rules, { use: 'sense' }).said).toBe('One use of Divine Sense is back.')
+    expect(regain(spent, rules, { slot: 2 }).state).toBe(spent)
+  })
+
+  it('switches Heroic Inspiration on and off', () => {
+    const inspired = toggleInspiration(fresh())
+    expect(inspired.state.inspiration).toBe(true)
+    expect(toggleInspiration(inspired.state).said).toBe('You used your Heroic Inspiration.')
+  })
+
+  it('keeps exhaustion between 0 and 6 and warns at 6', () => {
+    expect(changeExhaustion(fresh(), -1).state.exhaustion).toBe(0)
+    expect(changeExhaustion(fresh({ exhaustion: 5 }), 1).said).toBe(
+      'Exhaustion 6. At level 6 you die.',
+    )
+    expect(changeExhaustion(fresh({ exhaustion: 6 }), 1).said).toBe('')
+  })
+
+  it('uses an item up, healing what was rolled for it', () => {
+    const bag = [{ item: 'potion', count: 2 }]
+    const drunk = useItem(fresh({ hp: 30, bag }), rules, 'potion', 'Potion', 12)
+    expect(drunk.state).toMatchObject({ hp: 42, bag: [{ item: 'potion', count: 1 }] })
+    expect(useItem(drunk.state, rules, 'potion', 'Potion').state.bag).toEqual([])
   })
 })

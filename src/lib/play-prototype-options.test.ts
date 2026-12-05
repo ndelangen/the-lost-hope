@@ -5,10 +5,8 @@ import {
   DESIGN_QUESTIONS,
   designOptionsQuery,
   endsOnYourTurn,
-  groupByTurnCost,
   readDesignOptions,
   resolveDesignOptions,
-  turnCost,
   whoEnds,
 } from './play-prototype-options'
 
@@ -24,14 +22,16 @@ describe('design options', () => {
     }
     expect(DEFAULT_DESIGN_OPTIONS).toEqual({
       hp: 'inline',
-      spells: 'tab',
-      skills: 'rest',
       effects: 'player',
+      tabs: 'four',
+      colour: 'edge',
     })
   })
 
   it('keeps only known questions with a known variant', () => {
-    expect(readDesignOptions({ hp: 'sheet', spells: 'nope', page: 2, effects: ['dm'] })).toEqual({
+    expect(
+      readDesignOptions({ hp: 'sheet', tabs: 'nope', spells: 'fight', page: 2, effects: ['dm'] }),
+    ).toEqual({
       hp: 'sheet',
     })
     expect(readDesignOptions(null)).toEqual({})
@@ -39,18 +39,18 @@ describe('design options', () => {
   })
 
   it('lets the link win over the device, and the device over the defaults', () => {
-    expect(resolveDesignOptions({ hp: 'sheet', spells: 'fight' }, { hp: 'dock' })).toEqual({
+    expect(resolveDesignOptions({ hp: 'sheet', tabs: 'three' }, { hp: 'dock' })).toEqual({
       hp: 'dock',
-      spells: 'fight',
-      skills: 'rest',
       effects: 'player',
+      tabs: 'three',
+      colour: 'edge',
     })
   })
 
   it('writes a link that reads back as the same combination', () => {
-    const options = { hp: 'sheet', spells: 'fight', skills: 'lookup', effects: 'timed' } as const
+    const options = { hp: 'sheet', effects: 'timed', tabs: 'three', colour: 'tint' } as const
     const query = designOptionsQuery(options)
-    expect(query).toBe('hp=sheet&spells=fight&skills=lookup&effects=timed')
+    expect(query).toBe('hp=sheet&effects=timed&tabs=three&colour=tint')
     expect(readDesignOptions(Object.fromEntries(new URLSearchParams(query)))).toEqual(options)
   })
 })
@@ -76,28 +76,5 @@ describe('who ends an effect', () => {
     expect([whoEnds(poisoned, 'player'), whoEnds(blessed, 'player')]).toEqual(['you', 'you'])
     expect([whoEnds(poisoned, 'dm'), whoEnds(blessed, 'dm')]).toEqual(['dm', 'dm'])
     expect([whoEnds(poisoned, 'timed'), whoEnds(blessed, 'timed')]).toEqual(['you', 'dm'])
-  })
-})
-
-describe('the Fight tab by turn', () => {
-  it('reads what something costs from its timing', () => {
-    expect(turnCost('Action')).toBe('action')
-    expect(turnCost('Bonus Action')).toBe('bonus')
-    expect(turnCost('Bonus action')).toBe('bonus')
-    expect(turnCost('Reaction')).toBe('reaction')
-    expect(turnCost('1 minute')).toBe('longer')
-    expect(turnCost('happens by itself')).toBe('longer')
-  })
-
-  it('groups in turn order and leaves out empty groups', () => {
-    const groups = groupByTurnCost([
-      { name: 'Lay on Hands', when: 'Bonus action' },
-      { name: 'Mace', when: 'Action' },
-      { name: 'Bless', when: 'Action' },
-    ])
-    expect(groups.map((group) => [group.key, group.entries.map((entry) => entry.name)])).toEqual([
-      ['action', ['Mace', 'Bless']],
-      ['bonus', ['Lay on Hands']],
-    ])
   })
 })

@@ -26,6 +26,23 @@ export type CatalogueEntry = {
   attunement: boolean
   /** What it is, in a sentence or two. May be empty. */
   about: string
+  /** Something you use up in a fight, such as a potion: what it is for, and the dice it heals. */
+  use?: { heals?: string }
+}
+
+const DICE = String.raw`\d+d\d+(?:\s*\+\s*\d+)?`
+
+/**
+ * The dice a healing potion gives back, read from its text: the amount it names, or its own row
+ * of the Potions of Healing table ("Greater healing | Uncommon | 4d4 + 4").
+ */
+export function healingDice(name: string, text: string): string | undefined {
+  if (!/regain/i.test(text) || !/hit points?/i.test(text)) return undefined
+  const kind = name.replace(/^potions? of /i, '').trim()
+  const row = new RegExp(String.raw`\|\s*${kind}\s*\|[^|]*\|\s*(${DICE})\s*\|`, 'i').exec(text)
+  const dice =
+    row?.[1] ?? new RegExp(String.raw`regains? (${DICE}) hit points?`, 'i').exec(text)?.[1]
+  return dice?.replace(/\s+/g, '')
 }
 
 const firstParagraph = (content: unknown) =>
@@ -45,6 +62,12 @@ function equipmentAbout(item: Equipment) {
   return [item.detail ?? item.category, ...stats, firstParagraph(item.text)]
     .filter(Boolean)
     .join(' · ')
+}
+
+function magicUse(item: MagicItem): CatalogueEntry['use'] {
+  if (item.category !== 'Potion') return undefined
+  const heals = healingDice(item.name, item.text.map(contentToText).join(' '))
+  return heals ? { heals } : {}
 }
 
 function magicAbout(item: MagicItem) {
@@ -74,6 +97,7 @@ export function buildCatalogue(
       about:
         firstParagraph(item.notes) ||
         (magic ? magicAbout(magic) : gear ? equipmentAbout(gear) : (item.category ?? '')),
+      ...(magic && magicUse(magic) ? { use: magicUse(magic) } : {}),
     }
   })
   const gear = [...equipment].map(([key, item]): CatalogueEntry => ({
@@ -89,6 +113,7 @@ export function buildCatalogue(
     type: 'magic',
     attunement: Boolean(item.attunement),
     about: magicAbout(item),
+    ...(magicUse(item) ? { use: magicUse(item) } : {}),
   }))
   return [...campaign.toSorted(byName), ...gear.toSorted(byName), ...magic.toSorted(byName)]
 }
