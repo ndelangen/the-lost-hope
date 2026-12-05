@@ -3,7 +3,7 @@ import { create as createLocation } from '#/definitions/location.ts'
 
 export default createLocation({
   name: 'The Turret',
-  icon: 'gi/GiPokerHand',
+  icon: 'gi/GiTurret',
   type: 'building',
   parent: refs.locations.rustmoor,
   at: [1229, 563],

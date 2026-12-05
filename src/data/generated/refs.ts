@@ -831,6 +831,7 @@ export const refs = {
     abraham_s_promise: ref('arc', 'abraham_s_promise'),
     bob_s_bargains: ref('arc', 'bob_s_bargains'),
     cassian_s_past: ref('arc', 'cassian_s_past'),
+    borris_s_rustmoor_crew: ref('arc', 'borris_s_rustmoor_crew'),
     fairhaven_in_ruins: ref('arc', 'fairhaven_in_ruins'),
     jim_and_the_eyeless_hand: ref('arc', 'jim_and_the_eyeless_hand'),
     light_and_the_marshals: ref('arc', 'light_and_the_marshals'),
@@ -857,9 +858,9 @@ export const refs = {
     the_tyrant_of_tombe: ref('arc', 'the_tyrant_of_tombe'),
   },
   scenes: {
-    borris_shutters_the_casino: ref('scene', 'borris_shutters_the_casino'),
     borris_settles_in_at_the_turret: ref('scene', 'borris_settles_in_at_the_turret'),
     the_hand_comes_for_jim: ref('scene', 'the_hand_comes_for_jim'),
+    borris_shutters_the_casino: ref('scene', 'borris_shutters_the_casino'),
     the_green_pulse_over_the_sky_islands: ref('scene', 'the_green_pulse_over_the_sky_islands'),
     the_green_beam_over_the_sky_islands: ref('scene', 'the_green_beam_over_the_sky_islands'),
     chaos_on_the_sky_islands: ref('scene', 'chaos_on_the_sky_islands'),

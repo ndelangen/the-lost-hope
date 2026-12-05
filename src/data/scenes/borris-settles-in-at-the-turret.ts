@@ -41,5 +41,37 @@ export default createScene({
         },
       ],
     },
+    {
+      title: 'Looking for a crew',
+      lines: [
+        {
+          note: [
+            [
+              refs.npcs.borris,
+              ' wants to become the crime boss of ',
+              refs.locations.rustmoor,
+              ', but he has no crew here yet. He asks the party for help.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.borris,
+          say: [
+            [
+              'Here’s the thing: I came alone. If you meet anyone on the road who’s handy and not too honest, send them to Rustmoor and tell them to ask for Borris. I won’t forget who sent them.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'This is a long-standing job, not a one-off. Each criminal the party sends makes ',
+              refs.npcs.borris,
+              ' stronger and more grateful.',
+            ],
+          ],
+        },
+      ],
+    },
   ],
 })
