@@ -214,11 +214,9 @@ export default createArc({
         ],
       ],
       scene: refs.scenes.taking_back_a_battle_cruiser,
-      events: [refs.events.n2_e220, refs.events.n2_e222],
+      events: [refs.events.n2_e220, refs.events.n2_e222, refs.events.n2_e223],
       notes: [
-        [
-          'Only the initial boarding rooms have been cleared. The bridge, crystal, lower deck, and all remaining prepared encounters are unplayed. Both bow rooms on the main deck were cleared.',
-        ],
+        ['Resume at the unopened bridge. The crystal room and lower deck are still unexplored.'],
       ],
     },
     {

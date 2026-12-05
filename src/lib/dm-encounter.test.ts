@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
+import { refs } from '#/data/generated/refs.ts'
 import { Scene, SceneBeatFight, type SceneBeat } from '#/definitions/scene'
 
 import {
   combatantPlans,
   encounterDifficulty,
+  presetScenes,
   sceneAllies,
   sceneEnemies,
   sceneFights,
@@ -113,14 +115,24 @@ describe('combatantPlans', () => {
   const cruiser = { ref: 'scene', key: 'taking_back_a_battle_cruiser' } as const
   const breaker = { ref: 'npc', key: 'hand_breaker' } as const
 
+  it('offers the remaining cruiser fights without the completed barracks fight', () => {
+    const presets = presetScenes(cruiser).find(({ ref }) => ref.key === cruiser.key)?.presets
+
+    expect(presets?.map(({ title }) => title)).not.toContain('The Barracks')
+    expect(presets?.find(({ title }) => title === 'The Helm')?.preset.creatures).toContainEqual(
+      refs.npcs.ilsa_corrow,
+    )
+  })
+
   it('shows the plan of every fight a creature is in until one is brought in', () => {
     const encounter = { ...emptyEncounter(), scene: cruiser }
-    expect(combatantPlans(encounter, breaker).map((p) => p.fight)).toEqual([
+    const snatcher = refs.npcs.cloaked_snatcher
+    expect(combatantPlans(encounter, snatcher).map((p) => p.fight)).toEqual([
       'The batteries',
-      'The Barracks',
+      'The lower deck',
     ])
-    const inBarracks = { ...encounter, joined: { [fightKey(cruiser, 'The Barracks')]: 1 } }
-    expect(combatantPlans(inBarracks, breaker).map((p) => p.fight)).toEqual(['The Barracks'])
+    const onLowerDeck = { ...encounter, joined: { [fightKey(cruiser, 'The lower deck')]: 1 } }
+    expect(combatantPlans(onLowerDeck, snatcher).map((p) => p.fight)).toEqual(['The lower deck'])
   })
 
   it('has nothing without a scene', () => {
