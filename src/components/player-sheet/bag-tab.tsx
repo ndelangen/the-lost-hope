@@ -1,4 +1,4 @@
-import { ArrowRightLeft, Backpack, Link, Minus, Plus, Search, X } from 'lucide-react'
+import { ArrowRightLeft, Backpack, HandHelping, Link, Minus, Plus, Search, X } from 'lucide-react'
 import { useState } from 'react'
 
 import {
@@ -28,7 +28,7 @@ import { cn } from '#/lib/utils'
 
 import { PlayButton, Stepper, Tag } from './controls'
 import { Hint, Inline, RowList, SheetSection } from './layout'
-import { COLUMN, type TabProps } from './tab-props'
+import { COLUMN, type Friend, type GiveTo, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
@@ -57,9 +57,14 @@ export function BagTab({
   act,
   quiet,
   catalogue,
+  friends,
+  onGive,
 }: TabProps & {
   /** Every item a bag can hold; undefined while the list loads. */
   catalogue: readonly CatalogueEntry[] | undefined
+  /** The other characters at the table, who can be handed things. */
+  friends: readonly Friend[]
+  onGive: GiveTo
 }) {
   const [coinAmount, setCoinAmount] = useState('')
   const attuned = attunedCount(state)
@@ -164,6 +169,8 @@ export function BagTab({
             tab={{ state, open, onOpen, act, quiet }}
             catalogue={catalogue}
             byId={byId}
+            friends={friends}
+            onGive={onGive}
           />
         ))}
       </div>
@@ -199,14 +206,20 @@ function ContainerSection({
   tab: { state, open, onOpen, act, quiet },
   catalogue,
   byId,
+  friends,
+  onGive,
 }: {
   container: Place
   containers: readonly Place[]
   tab: Pick<TabProps, 'state' | 'open' | 'onOpen' | 'act' | 'quiet'>
   catalogue: readonly CatalogueEntry[] | undefined
   byId: ReadonlyMap<string, CatalogueEntry>
+  friends: readonly Friend[]
+  onGive: GiveTo
 }) {
   const [query, setQuery] = useState('')
+  /** Whether a stack goes to someone one at a time or all at once. */
+  const [givingAll, setGivingAll] = useState(false)
   const attuned = attunedCount(state)
   const held = inside(state, container.id)
   const at = `bag:${container.id}`
@@ -237,6 +250,7 @@ function ContainerSection({
           const id = `${at}:${entryHeld.id}:info`
           const full = !entryHeld.attuned && attuned >= ATTUNEMENT_LIMIT
           const holds = entry?.container ? inside(state, entryHeld.id) : []
+          const stack = entryHeld.count > 1 && !entry?.unique && !entry?.container
           const targets = moveTargets(
             state,
             entryHeld.id,
@@ -358,6 +372,34 @@ function ContainerSection({
                       </div>
                     </div>
                   ) : null}
+                  {friends.length ? (
+                    <GiveSection
+                      friends={friends}
+                      what={
+                        entry?.container
+                          ? 'it, and what’s inside,'
+                          : stack && givingAll
+                            ? `all ${entryHeld.count}`
+                            : stack
+                              ? 'one'
+                              : 'it'
+                      }
+                      choice={
+                        stack
+                          ? { all: givingAll, count: entryHeld.count, onAll: setGivingAll }
+                          : undefined
+                      }
+                      onGive={(friend) =>
+                        onGive(
+                          friend,
+                          entryHeld,
+                          itemName,
+                          stack && givingAll ? entryHeld.count : stack ? 1 : entryHeld.count,
+                          Boolean(entry?.unique),
+                        )
+                      }
+                    />
+                  ) : null}
                   <div>
                     <PlayButton
                       size="sm"
@@ -440,6 +482,53 @@ function ContainerSection({
         </Inline>
       ) : null}
     </SheetSection>
+  )
+}
+
+/** Handing an item to another character at the table: one of a stack, or all of it. */
+function GiveSection({
+  friends,
+  what,
+  choice,
+  onGive,
+}: {
+  friends: readonly Friend[]
+  /** What goes, as the label says it: `one`, `all 7`, `it`. */
+  what: string
+  choice?: { all: boolean; count: number; onAll: (all: boolean) => void }
+  onGive: (friend: Friend) => void
+}) {
+  return (
+    <div className="grid gap-2">
+      <small className="text-muted-foreground text-[13px] font-semibold">Give {what} to</small>
+      {choice ? (
+        <div className="flex gap-2">
+          <PlayButton
+            size="sm"
+            aria-pressed={!choice.all}
+            className={cn(!choice.all && 'border-primary')}
+            onClick={() => choice.onAll(false)}
+          >
+            One
+          </PlayButton>
+          <PlayButton
+            size="sm"
+            aria-pressed={choice.all}
+            className={cn(choice.all && 'border-primary')}
+            onClick={() => choice.onAll(true)}
+          >
+            All {choice.count}
+          </PlayButton>
+        </div>
+      ) : null}
+      <div className="flex flex-wrap gap-2">
+        {friends.map((friend) => (
+          <PlayButton key={friend.key} size="sm" onClick={() => onGive(friend)}>
+            <HandHelping aria-hidden /> {friend.name}
+          </PlayButton>
+        ))}
+      </div>
+    </div>
   )
 }
 

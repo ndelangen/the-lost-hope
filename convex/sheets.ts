@@ -9,6 +9,7 @@ import {
   coin,
   effect,
   freshSheet,
+  handOver,
   itemId,
   itemRef,
   sheetChange,
@@ -18,6 +19,7 @@ import {
   step,
   steppedField,
   stepSpent,
+  takeOut,
   type SheetFields,
 } from './model'
 
@@ -116,6 +118,30 @@ export const change = mutation({
     const next = args.changes.reduce((current, entry) => applyChange(current, entry, now), fields)
     // Spread first so an optional field the changes cleared is written as undefined, which unsets it.
     await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
+  },
+})
+
+/** The PCs who have a live sheet: who another player can hand things to. */
+export const pcs = query({
+  args: {},
+  handler: async (ctx) => (await ctx.db.query('sheets').collect()).map((sheet) => sheet.pc),
+})
+
+/**
+ * One PC hands some of an item to another, in one write: the whole of a container with what is in
+ * it, or some of a stack. It lands on the other PC, unattuned. `unique` says the item is one of a
+ * kind, which the store can't tell by itself: then a PC who already has one can't take it.
+ */
+export const give = mutation({
+  args: { from: pc, to: pc, id: v.string(), count: v.number(), unique: v.boolean() },
+  handler: async (ctx, args) => {
+    if (args.from === args.to) throw new Error('Giving to yourself changes nothing')
+    const giver = await requireSheet(ctx, args.from)
+    const taker = await requireSheet(ctx, args.to)
+    const { rest, handed } = takeOut(giver.inventory, args.id, args.count)
+    const inventory = handOver(taker.inventory, handed, args.unique)
+    await save(ctx, giver, { inventory: rest })
+    await save(ctx, taker, { inventory })
   },
 })
 

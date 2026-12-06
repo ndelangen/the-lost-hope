@@ -92,7 +92,7 @@ const byName = (left: CatalogueEntry, right: CatalogueEntry) => left.name.locale
  */
 export function buildCatalogue(
   campaignItems: Readonly<
-    Record<string, Pick<Item, 'name' | 'library' | 'notes' | 'category' | 'quantity' | 'container'>>
+    Record<string, Pick<Item, 'name' | 'library' | 'notes' | 'category' | 'stack' | 'container'>>
   >,
   equipment: ReadonlyMap<string, Equipment>,
   magicItems: ReadonlyMap<string, MagicItem>,
@@ -106,7 +106,7 @@ export function buildCatalogue(
       name: item.name,
       type: 'campaign',
       attunement: Boolean(magic?.attunement) || /requires attunement/i.test(notes),
-      ...(item.quantity === undefined ? { unique: true as const } : {}),
+      ...(item.stack ? {} : { unique: true as const }),
       ...(item.container || magic?.container || gear?.container
         ? { container: true as const }
         : {}),

@@ -289082,6 +289082,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hand-helping",
       "usedIn": [
+        "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/groups.tsx"
       ]
     },

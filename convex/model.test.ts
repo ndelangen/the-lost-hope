@@ -6,11 +6,13 @@ import {
   changeBetween,
   checkFields,
   freshSheet,
+  handOver,
   step,
   ON_YOU,
   stackId,
   stepItem,
   stepSpent,
+  takeOut,
   type InventoryEntry,
   type ItemRef,
   type SheetFields,
@@ -97,6 +99,41 @@ describe('attune', () => {
     const three = ['a', 'b', 'c'].map((key) => held(ring(key), true))
     const d = held(ring('d'))
     expect(() => attune([...three, d], d.id, true)).toThrow(/At most 3/)
+  })
+})
+
+describe('giving to another PC', () => {
+  const pack = { ...held(bag), id: 'p1' }
+  const ropes = { ...held(rope, false, 'p1'), count: 3 }
+  const javelins = { ...held(ring('javelin')), count: 7 }
+  const mace = held(ring('mace'), true)
+
+  it('hands some of a stack over, joining what the other PC has on them', () => {
+    const { rest, handed } = takeOut([javelins], javelins.id, 2)
+    expect(rest).toEqual([{ ...javelins, count: 5 }])
+    expect(handOver([{ ...javelins, count: 1 }], handed, false)).toEqual([
+      { ...javelins, count: 3 },
+    ])
+  })
+
+  it('hands a whole container over with what is in it, and ends attunement', () => {
+    const inPack = { ...mace, id: stackId(ring('mace'), 'p1'), in: 'p1' }
+    const { rest, handed } = takeOut([pack, ropes, inPack, javelins], 'p1', 1)
+    expect(rest).toEqual([javelins])
+    const given = handOver([], handed, false)
+    expect(given).toEqual([pack, ropes, { ...inPack, attuned: false }])
+  })
+
+  it('moves a stack that sat in a container onto the other PC', () => {
+    const { handed } = takeOut([pack, ropes], ropes.id, 3)
+    expect(handOver([], handed, false)).toEqual([{ ...held(rope), count: 3 }])
+  })
+
+  it('refuses more than there is, and a unique item the other PC already has', () => {
+    expect(() => takeOut([javelins], javelins.id, 8)).toThrow(/Can't give 8 of 7/)
+    expect(() => takeOut([], 'nothing', 1)).toThrow(/does not hold/)
+    const { handed } = takeOut([mace], mace.id, 1)
+    expect(() => handOver([held(ring('mace'))], handed, true)).toThrow(/already have/)
   })
 })
 
