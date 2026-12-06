@@ -97,8 +97,7 @@ describe('checkFields', () => {
     )
     const effect = {
       id: 'x',
-      name: 'Poisoned',
-      duration: '1 hour',
+      about: { ref: 'rule' as const, key: 'poisoned' },
       source: 'dm' as const,
       hiddenFromPlayer: false,
     }
@@ -111,12 +110,16 @@ describe('a change', () => {
   const bless = { ref: 'spell' as const, key: 'bless' }
   const poisoned = {
     id: 'p1',
-    name: 'Poisoned',
-    duration: '1 minute',
+    about: { ref: 'rule' as const, key: 'poisoned' },
     source: 'dm' as const,
     hiddenFromPlayer: false,
   }
-  const curse = { ...poisoned, id: 'c1', name: 'Curse', hiddenFromPlayer: true }
+  const curse = {
+    ...poisoned,
+    id: 'c1',
+    about: { ref: 'effect' as const, key: 'curse' },
+    hiddenFromPlayer: true,
+  }
   const before: SheetFields = {
     ...freshSheet(30),
     spentSlots: { '1': 1 },
@@ -130,7 +133,7 @@ describe('a change', () => {
     tempHp: 5,
     spentSlots: { '2': 1 },
     spentUses: { rage: 2 },
-    effects: [curse, { ...poisoned, id: 'b1', name: 'Blessed' }],
+    effects: [curse, { ...poisoned, id: 'b1', about: { ref: 'spell' as const, key: 'bless' } }],
     inventory: [{ ...held(rope), count: 3 }, held(ring('b'), true)],
     coins: { cp: 0, sp: 0, gp: 4, pp: 1 },
     concentration: { spell: bless, level: 1, started: 0 },

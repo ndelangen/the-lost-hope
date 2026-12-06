@@ -1,6 +1,3 @@
-import type { EffectSaveMoment } from '#/definitions/status-effect'
-import { EFFECT_SAVE_MOMENTS } from '#/definitions/status-effect'
-
 import {
   changeBetween,
   itemId,
@@ -9,7 +6,7 @@ import {
   type SheetChange,
   type SheetFields,
 } from '../../convex/model'
-import type { PlayEffect, PlayState } from './player-sheet'
+import type { EffectAbout, PlayEffect, PlayState } from './player-sheet'
 
 /**
  * The player sheet and the live store, one turned into the other. The store holds a PC's live
@@ -27,49 +24,42 @@ export function itemRefOf(id: string): ItemRef {
   return { ref, key: id.slice(at + 1) }
 }
 
-const ABOUT_KINDS = { rule: 'condition', spell: 'spell', ability: 'ability' } as const
-const ABOUT_REFS = { condition: 'rule', spell: 'spell', ability: 'ability' } as const
+const ABOUT_KINDS = {
+  rule: 'condition',
+  spell: 'spell',
+  ability: 'ability',
+  effect: 'effect',
+} as const
+const ABOUT_REFS = {
+  condition: 'rule',
+  spell: 'spell',
+  ability: 'ability',
+  effect: 'effect',
+} as const
 
-const isSaveMoment = (moment: string): moment is EffectSaveMoment => moment in EFFECT_SAVE_MOMENTS
+/** What an effect's reference says about it: its name and rules, read from the data. */
+export type EffectFacts = Omit<PlayEffect, 'id' | 'by' | 'about'>
 
-function playEffectOf(effect: Effect): PlayEffect {
-  // A campaign effect record explains itself on the DM's side; the sheet shows its name and text.
-  const ref = effect.about?.ref
-  const about = effect.about && ref && ref !== 'effect' ? { ref, key: effect.about.key } : undefined
+/** Reads what an effect is from the record its reference names. */
+export type ExplainEffect = (about: EffectAbout) => EffectFacts
+
+function playEffectOf(effect: Effect, explain: ExplainEffect): PlayEffect {
+  const about = { kind: ABOUT_KINDS[effect.about.ref], key: effect.about.key }
   return {
     id: effect.id,
-    name: effect.name,
-    duration: effect.duration,
     by: effect.source === 'dm' ? 'dm' : 'you',
-    ...(about ? { about: { kind: ABOUT_KINDS[about.ref], key: about.key } } : {}),
-    ...(effect.conditions?.length ? { conditions: effect.conditions } : {}),
-    ...(effect.text ? { text: effect.text } : {}),
-    ...(effect.repeatSave
-      ? {
-          repeatSave: {
-            ...effect.repeatSave,
-            moments: effect.repeatSave.moments.filter(isSaveMoment),
-          },
-        }
-      : {}),
+    about,
+    ...explain(about),
   }
 }
 
+/** An effect as the store keeps it: which one, and who put it there; never what it says. */
 function storedEffectOf(effect: PlayEffect): Effect {
   return {
     id: effect.id,
-    name: effect.name,
-    duration: effect.duration,
+    about: { ref: ABOUT_REFS[effect.about.kind], key: effect.about.key },
     source: effect.by === 'dm' ? 'dm' : 'player',
     hiddenFromPlayer: false,
-    ...(effect.about
-      ? { about: { ref: ABOUT_REFS[effect.about.kind], key: effect.about.key } }
-      : {}),
-    ...(effect.conditions?.length ? { conditions: [...effect.conditions] } : {}),
-    ...(effect.text ? { text: effect.text } : {}),
-    ...(effect.repeatSave
-      ? { repeatSave: { ...effect.repeatSave, moments: [...effect.repeatSave.moments] } }
-      : {}),
   }
 }
 
@@ -82,9 +72,10 @@ const spentOf = (record: Readonly<Record<string | number, number>>): Record<stri
 
 /**
  * What the player sees of a stored sheet. Effects the DM hides from the player are left out, and
- * hit points never show above the build's maximum. The newest item is on top of the bag.
+ * each other one reads its name and rules from the record it names. Hit points never show above
+ * the build's maximum. The newest item is on top of the bag.
  */
-export function playStateOf(fields: SheetFields, maxHp: number): PlayState {
+export function playStateOf(fields: SheetFields, maxHp: number, explain: ExplainEffect): PlayState {
   const hp = Math.min(fields.hp, maxHp)
   const stable = fields.down === 'stable'
   const held = fields.concentration
@@ -106,7 +97,9 @@ export function playStateOf(fields: SheetFields, maxHp: number): PlayState {
     ...(held ? { concentration: { spell: held.spell.key, level: held.level } } : {}),
     ...(fields.concentrationCheck ? { concentrationCheck: fields.concentrationCheck } : {}),
     ...(lost ? { lostConcentration: { spell: lost.spell.key, level: lost.level } } : {}),
-    effects: fields.effects.filter((effect) => !effect.hiddenFromPlayer).map(playEffectOf),
+    effects: fields.effects
+      .filter((effect) => !effect.hiddenFromPlayer)
+      .map((effect) => playEffectOf(effect, explain)),
     prepared: fields.prepared.map((spell) => spell.key),
     bag: fields.inventory
       .map((entry) => ({

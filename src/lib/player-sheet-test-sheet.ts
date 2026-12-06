@@ -73,14 +73,14 @@ export function testPaladinStart(sheet: Sheet): PlayState {
       {
         id: 'poisoned',
         name: 'Poisoned',
-        duration: 'until the end of your next turn',
+        duration: 'until you remove it',
         by: 'dm',
         about: { kind: 'condition', key: 'poisoned' },
       },
       {
         id: 'bless',
         name: 'Bless',
-        duration: '1 minute, concentration of Auren',
+        duration: 'Concentration, up to 1 minute',
         by: 'dm',
         about: { kind: 'spell', key: 'bless' },
       },

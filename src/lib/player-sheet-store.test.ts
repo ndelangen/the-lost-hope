@@ -11,57 +11,58 @@ import {
   toggleAttunement,
   type PlayState,
 } from './player-sheet'
+import { effectFacts } from './player-sheet-build'
 import { changeOf, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
 const sheet = testPaladinSheet()
 const NOW = 1_700_000_000_000
+const explain = effectFacts(sheet)
 
 /** What the store holds after the player's actions, and what the sheet then shows. */
 function played(stored: SheetFields, ...actions: ((state: PlayState) => PlayState)[]) {
   let fields = stored
   for (const action of actions) {
-    const before = playStateOf(fields, sheet.maxHp)
+    const before = playStateOf(fields, sheet.maxHp, explain)
     const change = changeOf(before, action(before))
     if (change) fields = applyChange(fields, change, NOW)
   }
-  return { fields, state: playStateOf(fields, sheet.maxHp) }
+  return { fields, state: playStateOf(fields, sheet.maxHp, explain) }
 }
 
 describe('the sheet and the live store', () => {
   it('reads a fresh stored sheet as a rested character', () => {
-    expect(playStateOf(freshSheet(60), 60)).toMatchObject({
+    expect(playStateOf(freshSheet(60), 60, explain)).toMatchObject({
       hp: 60,
       stable: false,
       dead: false,
       effects: [],
       bag: [],
     })
-    expect(playStateOf(freshSheet(60), 60).dying).toBeUndefined()
+    expect(playStateOf(freshSheet(60), 60, explain).dying).toBeUndefined()
   })
 
   it('says the same thing both ways round', () => {
     const state = testPaladinStart(sheet)
-    expect(playStateOf(fieldsOf(state), sheet.maxHp)).toEqual(state)
+    expect(playStateOf(fieldsOf(state), sheet.maxHp, explain)).toEqual(state)
   })
 
   it('never shows an effect the DM hides from the player, and never ends it', () => {
     const curse = {
       id: 'c1',
-      name: 'Curse',
-      duration: 'until lifted',
+      about: { ref: 'effect' as const, key: 'curse' },
       source: 'dm' as const,
       hiddenFromPlayer: true,
     }
     const stored = { ...freshSheet(60), effects: [curse] }
-    expect(playStateOf(stored, 60).effects).toEqual([])
+    expect(playStateOf(stored, 60, explain).effects).toEqual([])
     const { fields, state } = played(
       stored,
       (current) => addCondition(current, 'p1', 'prone', 'Prone').state,
       (current) => longRest(current, sheet).state,
     )
     expect(state.effects.map((effect) => effect.name)).toEqual(['Prone'])
-    expect(fields.effects.map((effect) => effect.name)).toEqual(['Curse', 'Prone'])
+    expect(fields.effects.map((effect) => effect.about.key)).toEqual(['curse', 'prone'])
     expect(fields.effects[1]).toMatchObject({
       source: 'player',
       about: { ref: 'rule', key: 'prone' },
@@ -124,16 +125,16 @@ describe('the sheet and the live store', () => {
 
   it('takes a change back by applying it the other way round', () => {
     const start = fieldsOf(testPaladinStart(sheet))
-    const before = playStateOf(start, sheet.maxHp)
+    const before = playStateOf(start, sheet.maxHp, explain)
     const after = longRest(takeDamage(before, sheet, 20).state, sheet).state
     const hurt = takeDamage(before, sheet, 20).state
     const stored = applyChange(start, changeOf(before, hurt)!, NOW)
     const undone = applyChange(stored, changeOf(hurt, before)!, NOW)
-    expect(playStateOf(undone, sheet.maxHp)).toEqual(before)
+    expect(playStateOf(undone, sheet.maxHp, explain)).toEqual(before)
     expect(after.hp).toBe(sheet.maxHp)
   })
 
   it('never shows more hit points than the build allows', () => {
-    expect(playStateOf(freshSheet(99), 60).hp).toBe(60)
+    expect(playStateOf(freshSheet(99), 60, explain).hp).toBe(60)
   })
 })

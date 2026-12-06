@@ -297,6 +297,7 @@ describe('abilities, pools and effects', () => {
       name: 'Bless',
       duration: '1 minute',
       by: 'dm',
+      about: { kind: 'spell', key: 'bless' },
     })
     const { state, said } = endEffect(both, 'b1')
     expect(state.effects.map((effect) => effect.name)).toEqual(['Prone'])
