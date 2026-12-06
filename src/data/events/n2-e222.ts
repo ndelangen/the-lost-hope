@@ -28,7 +28,9 @@ export default createEvent({
       ' moved out of the defenders’ grasp and used cover.',
     ],
     [
-      'The defenders, six in one room and seven in the other, were described as mentally altered and not fully themselves. None of the thirteen survived. The initial rooms were cleared, but the party had not reached the bridge, taken control of the vessel, or explored the remaining rooms when the session ended.',
+      'The defenders were fourteen ',
+      refs.npcs.cloaked_snatcher,
+      's, and none of them survived. Cannonballs from the loyal cruisers kept slamming into the hull on both sides of the bow during the fight. The initial rooms were cleared, but the party had not reached the bridge, taken control of the vessel, or explored the remaining rooms when the session ended.',
     ],
   ],
   illustrations: ['/assets/scenes/the-party-clears-ride-the-lightning-s-boarding-rooms.webp'],

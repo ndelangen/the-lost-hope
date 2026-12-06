@@ -1,4 +1,5 @@
 import novel from '#/data/novel/_index.ts'
+import type { EntityKind } from '#/definitions/kind'
 import {
   pagePanels,
   type NovelCell,
@@ -46,6 +47,10 @@ export type NovelPanel = {
   /** Width over height of the panel as drawn. */
   aspect: number
   src?: string
+  /** A name plate for a portrait panel: who the reader is meeting. */
+  nameplate?: string
+  /** The page the panel opens: its event, or the person or place its portrait or map shows. */
+  link: { kind: EntityKind; slug: string }
   status: NovelArtStatus
 }
 
@@ -112,7 +117,8 @@ export function buildNovel(pages: readonly NovelPageData[] = novel): Novel {
         chapters.push({ ...chapter, startPage: number })
       }
       const aspect = shape.box.width / shape.box.height
-      const src = artSource(panel, event.data.illustrations)
+      const art = resolveArt(panel, event.data.illustrations)
+      const src = art?.src
       const dayStart = event.data.day !== previousDay
       previousDay = event.data.day
       return [
@@ -129,6 +135,8 @@ export function buildNovel(pages: readonly NovelPageData[] = novel): Novel {
           shape,
           aspect,
           src,
+          nameplate: art?.nameplate,
+          link: art?.link ?? { kind: 'event', slug: event.slug },
           status: artStatus(panel, src, aspect),
         },
       ]
@@ -143,9 +151,43 @@ function novelPanels(novelBook: Novel) {
   return novelBook.pages.flatMap((page) => page.panels.map((panel) => ({ page, panel })))
 }
 
-function artSource(panel: NovelPanelData, illustrations: readonly string[]): string | undefined {
-  if (!panel.art) return undefined
-  return panel.art.from === 'event' ? illustrations[panel.art.index] : panel.art.url
+type ResolvedArt = {
+  src?: string
+  nameplate?: string
+  link?: { kind: EntityKind; slug: string }
+}
+
+/**
+ * A panel's picture. Event art and novel art are pictures of the moment; a portrait or a map is
+ * read from the record it names, so the novel shows whatever portrait or deck plan that record
+ * has now.
+ */
+export function resolveArt(
+  panel: NovelPanelData,
+  illustrations: readonly string[],
+): ResolvedArt | undefined {
+  const { art } = panel
+  if (!art) return undefined
+  switch (art.from) {
+    case 'event':
+      return { src: illustrations[art.index] }
+    case 'novel':
+      return { src: art.url }
+    case 'portrait': {
+      const record = resolveRef(art.of)
+      if (record?.kind !== 'npc' && record?.kind !== 'beast' && record?.kind !== 'pc') return {}
+      return {
+        src: record.data.avatar,
+        nameplate: record.data.name,
+        link: { kind: record.kind, slug: record.slug },
+      }
+    }
+    case 'map': {
+      const record = resolveRef(art.of)
+      if (record?.kind !== 'location') return {}
+      return { src: record.data.map?.url, link: { kind: 'location', slug: record.slug } }
+    }
+  }
 }
 
 function artStatus(panel: NovelPanelData, src: string | undefined, aspect: number): NovelArtStatus {

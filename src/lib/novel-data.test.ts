@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import novel from '#/data/novel/_index.ts'
 import { NOVEL_ROW_LAYOUTS, pagePanels } from '#/definitions/novel'
 import { resolveRef } from '#/lib/campaign'
-import { buildNovel, formatAspect } from '#/lib/novel-data'
+import { buildNovel, formatAspect, resolveArt } from '#/lib/novel-data'
 import { PAGE, boundingBox, panelShape } from '#/lib/novel-geometry'
 import { hasPublicAsset } from '#/lib/public-media'
 
@@ -52,10 +52,9 @@ describe('novel data', () => {
       .flatMap((page) => pagePanels(page))
       .filter(({ art, event }) => {
         if (!art) return false
-        if (art.from === 'novel') return !hasPublicAsset(art.url)
         const entity = resolveRef(event)
         if (entity?.kind !== 'event') return true
-        const src = entity.data.illustrations[art.index]
+        const src = resolveArt({ event, art }, entity.data.illustrations)?.src
         return src === undefined || !hasPublicAsset(src)
       })
       .map((panel) => panel.event.key)
