@@ -971,6 +971,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/collins-s-challenge.webp',
   },
   {
+    id: 'scenes-borris-settles-in-at-the-turret',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/borris-settles-in-at-the-turret.webp',
+    repositoryPath: 'assets/images/content/scenes/borris-settles-in-at-the-turret.webp',
+  },
+  {
     id: 'scenes-the-helm',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-helm.webp',

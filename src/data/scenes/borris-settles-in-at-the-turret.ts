@@ -3,6 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Borris settles in at The Turret',
+  illustrations: ['/assets/scenes/borris-settles-in-at-the-turret.webp'],
   location: refs.locations.the_turret,
   npcs: [refs.npcs.borris],
   setup: [
