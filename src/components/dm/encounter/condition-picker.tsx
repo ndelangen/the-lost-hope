@@ -160,10 +160,13 @@ export function useDurationDraft({
 export function ConditionPicker({
   combatants,
   defaultTurnOf,
+  onSheet,
   onApply,
 }: {
   combatants: readonly { id: string; name: string }[]
   defaultTurnOf: string | undefined
+  /** The PC whose sheet the condition goes on: no duration, the player ends it there. */
+  onSheet?: string
   onApply: (condition: Condition, duration: DurationChoice) => void
 }) {
   const focus = useDensity() === 'focus'
@@ -171,7 +174,14 @@ export function ConditionPicker({
 
   return (
     <div className="border-border bg-muted/30 grid gap-3 rounded-xl border p-3">
-      {duration.fields}
+      {onSheet ? (
+        <p className="text-muted-foreground text-sm">
+          It goes on {onSheet}’s sheet and shows on their phone. End it there or here when it’s
+          over.
+        </p>
+      ) : (
+        duration.fields
+      )}
 
       <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0">
         <legend className="text-muted-foreground mb-1 text-xs font-semibold uppercase">

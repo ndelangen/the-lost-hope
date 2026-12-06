@@ -1,6 +1,7 @@
-import { Castle, Check, HeartCrack, HeartPulse, Skull, X } from 'lucide-react'
+import { Castle, Check, EyeOff, HeartCrack, HeartPulse, Skull, X } from 'lucide-react'
 
 import type { Effect } from '#/definitions/effect'
+import type { DmEffect } from '#/lib/dm-party'
 import type {
   ActiveCondition,
   AppliedEffect,
@@ -16,6 +17,8 @@ import { EffectMarkers, WouldDie } from './condition-markers'
 import { useDensity } from './density'
 import { ActionButton } from './icon-button'
 import { StatusLine } from './status-layout'
+
+type SheetEffect = Pick<DmEffect, 'id' | 'name' | 'detail' | 'hidden'>
 
 export type CombatState = {
   conditions: readonly ActiveCondition[]
@@ -51,6 +54,7 @@ export function CombatStatus({
   nameOf,
   actions,
   lair,
+  sheet,
   effects = [],
   applyEffects,
   damage,
@@ -60,6 +64,11 @@ export function CombatStatus({
   state: CombatState
   nameOf: (id: string) => string
   actions: CombatStatusActions
+  /**
+   * A PC's live sheet: its effects, which the DM may end, and its death saves, which the player
+   * rolls there.
+   */
+  sheet?: { effects: readonly SheetEffect[]; onEnd: (id: string) => void }
   /** For creatures with lair actions: whether this fight is in its lair. */
   lair?: { inLair: boolean; onChange: (inLair: boolean) => void }
   /** Campaign effects in force, shown read-only beside the fight's conditions. */
@@ -79,7 +88,37 @@ export function CombatStatus({
   // Adding starts from the panel's actions; here is only what is on the creature now.
   return (
     <section aria-label="Conditions and status" className="grid gap-3 empty:hidden">
-      <ZeroHp name={name} isPc={isPc} state={state} actions={actions} />
+      <ZeroHp name={name} isPc={isPc} state={state} actions={actions} fromSheet={Boolean(sheet)} />
+      {sheet?.effects.length ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+            On their sheet
+          </span>
+          {sheet.effects.map((effect) => (
+            <span
+              key={effect.id}
+              title={effect.detail}
+              className={cn(
+                'border-border bg-card inline-flex h-8 items-center gap-1.5 rounded-full border pr-1 pl-3 text-sm font-medium',
+                effect.hidden && 'border-dashed',
+              )}
+            >
+              {effect.hidden ? (
+                <EyeOff aria-label="Hidden from the player" className="size-3.5" />
+              ) : null}
+              {effect.name}
+              <button
+                type="button"
+                aria-label={`End ${effect.name} on ${name}`}
+                onClick={() => sheet.onEnd(effect.id)}
+                className="hover:bg-muted text-muted-foreground grid size-6 place-items-center rounded-full"
+              >
+                <X aria-hidden className="size-3.5" />
+              </button>
+            </span>
+          ))}
+        </div>
+      ) : null}
       {state.down || state.dying ? <WouldDie effects={effects} /> : null}
       <StatusLine
         conditions={state.conditions}
@@ -93,7 +132,7 @@ export function CombatStatus({
         names={{ nameOf, abilityName: applyEffects?.abilityName ?? (() => undefined) }}
         onRemoveCondition={actions.removeCondition}
         onRemoveEffect={actions.removeEffect}
-        onStopConcentrating={() => actions.setConcentration(undefined)}
+        onStopConcentrating={sheet ? undefined : () => actions.setConcentration(undefined)}
         damage={damage}
       >
         {lair ? (
@@ -124,18 +163,23 @@ function ZeroHp({
   isPc,
   state,
   actions,
+  fromSheet,
 }: {
   name: string
   isPc: boolean
   state: CombatState
   actions: CombatStatusActions
+  /** The PC's sheet holds their death saves: the player rolls them there. */
+  fromSheet: boolean
 }) {
   const focus = useDensity() === 'focus'
 
   if (state.dead)
     return (
       <Banner tone="dead" icon={<Skull aria-hidden />} title={`${name} is dead`}>
-        <ActionButton onClick={() => actions.markDead(false)}>Undo</ActionButton>
+        {fromSheet ? null : (
+          <ActionButton onClick={() => actions.markDead(false)}>Undo</ActionButton>
+        )}
       </Banner>
     )
 
@@ -163,12 +207,14 @@ function ZeroHp({
         title={`${name} is stable at 0 HP`}
         note="Unconscious, but no more death saves. Regains 1 HP after 1d4 hours."
       >
-        <ActionButton onClick={actions.backUp}>Back up</ActionButton>
+        {fromSheet ? null : <ActionButton onClick={actions.backUp}>Back up</ActionButton>}
       </Banner>
     )
 
   // A PC with HP above 0 isn't dying; the button appears at 0 HP or when HP isn't tracked.
   if (!state.dying && state.hp !== undefined && state.hp > 0) return null
+
+  if (!state.dying && fromSheet) return null
 
   if (!state.dying)
     return (
@@ -196,7 +242,11 @@ function ZeroHp({
       tone="dying"
       icon={<HeartCrack aria-hidden />}
       title={`${name} is dying`}
-      note="Roll d20 at the start of its turn: 10+ succeeds, 1 is two failures, 20 regains 1 HP. Damage at 0 HP is a failure; a melee hit from within 5 ft. is a critical, so two. Any healing brings it back up."
+      note={
+        fromSheet
+          ? 'The player rolls death saves on their sheet. Damage at 0 HP is a failure; a melee hit from within 5 ft. is a critical, so two. Any healing brings them back up.'
+          : 'Roll d20 at the start of its turn: 10+ succeeds, 1 is two failures, 20 regains 1 HP. Damage at 0 HP is a failure; a melee hit from within 5 ft. is a critical, so two. Any healing brings it back up.'
+      }
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className="flex items-center gap-1" aria-label={`${state.dying.successes} successes`}>
@@ -207,16 +257,20 @@ function ZeroHp({
           <X aria-hidden className="size-4 text-red-600" />
           {pips(state.dying.failures, 'border-red-600 bg-red-600')}
         </span>
-        <ActionButton tone="heal" onClick={() => actions.deathSave('success')}>
-          Success
-        </ActionButton>
-        <ActionButton tone="danger" onClick={() => actions.deathSave('failure')}>
-          Failure
-        </ActionButton>
-        <ActionButton tone="danger" onClick={() => actions.deathSave('failure', 2)}>
-          Two failures
-        </ActionButton>
-        <ActionButton onClick={actions.backUp}>Back up</ActionButton>
+        {fromSheet ? null : (
+          <>
+            <ActionButton tone="heal" onClick={() => actions.deathSave('success')}>
+              Success
+            </ActionButton>
+            <ActionButton tone="danger" onClick={() => actions.deathSave('failure')}>
+              Failure
+            </ActionButton>
+            <ActionButton tone="danger" onClick={() => actions.deathSave('failure', 2)}>
+              Two failures
+            </ActionButton>
+            <ActionButton onClick={actions.backUp}>Back up</ActionButton>
+          </>
+        )}
       </div>
     </Banner>
   )

@@ -69,7 +69,8 @@ type ListProps = {
   names: OriginNames
   onRemoveCondition: (conditionId: string) => void
   onRemoveEffect?: (effectId: string) => void
-  onStopConcentrating: () => void
+  /** Ends concentration; none when the player holds it on their sheet. */
+  onStopConcentrating?: () => void
   /** Saves that damage just called for, answered on the effect's own row. */
   damage?: {
     reminders: readonly DamageReminder[]
@@ -157,14 +158,16 @@ export function StatusLine({ children, ...props }: ListProps & { children?: Reac
               {concentration.targets?.length ? `, held on ${listNames(concentration.targets)}` : ''}
             </span>
           </p>
-          <ActionButton
-            tone="ghost"
-            aria-label="Stop concentrating"
-            onClick={props.onStopConcentrating}
-            className={focus ? 'h-10' : 'h-8'}
-          >
-            <X aria-hidden /> Stop
-          </ActionButton>
+          {props.onStopConcentrating ? (
+            <ActionButton
+              tone="ghost"
+              aria-label="Stop concentrating"
+              onClick={props.onStopConcentrating}
+              className={focus ? 'h-10' : 'h-8'}
+            >
+              <X aria-hidden /> Stop
+            </ActionButton>
+          ) : null}
         </div>
       ) : null}
       {items.length || children ? (

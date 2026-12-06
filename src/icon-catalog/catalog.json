@@ -281313,6 +281313,7 @@
       "usedIn": [
         "src/components/campaign-shell/dm-controls.tsx",
         "src/components/dm/dm-item-brief.tsx",
+        "src/components/dm/encounter/combat-status.tsx",
         "src/components/dm/players/effects-panel.tsx",
         "src/components/dm/players/party-strip.tsx",
         "src/components/dm/players/pc-row.tsx",
@@ -289786,6 +289787,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/heart",
       "usedIn": [
+        "src/components/dm/encounter/combatant-panel.tsx",
         "src/components/player-sheet/hp-dock.tsx",
         "src/components/player-sheet/hp-pad.tsx",
         "src/components/player-sheet/screen.tsx",

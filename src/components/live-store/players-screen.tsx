@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from 'convex/react'
+import { useMutation } from 'convex/react'
 import { useEffect, useState } from 'react'
 
 import { PcEffectsPanel } from '#/components/dm/players/effects-panel'
@@ -10,53 +10,20 @@ import {
   effectChoices,
   effectOfChoice,
   itemGift,
-  partyRows,
   tokenPurchase,
   type PartyRow,
 } from '#/lib/dm-party'
-import {
-  fetchPlayFile,
-  PLAY_CATALOGUE_PATH,
-  playPackPath,
-  type PlayCatalogue,
-  type PlayPack,
-} from '#/lib/play-pack'
-import { campaignPickablePcs } from '#/lib/play-pickable'
+import { fetchPlayFile, PLAY_CATALOGUE_PATH, type PlayCatalogue } from '#/lib/play-pack'
 import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
 
 import { api } from '../../../convex/_generated/api'
 import type { SheetChange } from '../../../convex/model'
 import { LiveStoreProvider } from './live-store-provider'
 import { PcHoldings } from './pc-holdings'
-
-const PCS = campaignPickablePcs().filter((pc) => pc.playable)
+import { useParty } from './use-party'
 
 /** A container the DM hands over gets an id of its own; anything else joins a stack. */
 const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
-
-/** Every playable PC's pack, by key: undefined while it is fetched, null when it can't be read. */
-function usePacks() {
-  const [packs, setPacks] = useState<Record<string, PlayPack | null>>({})
-  useEffect(() => {
-    let current = true
-    for (const { key } of PCS) {
-      fetchPlayFile<PlayPack | null>(playPackPath(key))
-        .catch(() => null)
-        .then((pack) => current && setPacks((loaded) => ({ ...loaded, [key]: pack })))
-    }
-    return () => {
-      current = false
-    }
-  }, [])
-  return packs
-}
-
-/** The party's live sheets as the DM reads them, or undefined until the store answers. */
-function useParty() {
-  const sheets = useQuery(api.sheets.all)
-  const packs = usePacks()
-  return { sheets, packs, rows: sheets ? partyRows(PCS, sheets, packs) : undefined }
-}
 
 const CONNECTING = <p className="text-muted-foreground text-sm">Connecting to the sheets…</p>
 

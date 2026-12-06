@@ -1,4 +1,4 @@
-import { ExternalLink, RotateCcw, ScrollText, Shield, UserMinus } from 'lucide-react'
+import { ExternalLink, Heart, RotateCcw, ScrollText, Shield, UserMinus } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { RuleTerm } from '#/components/rule-term'
@@ -9,6 +9,7 @@ import { abilityKey } from '#/lib/ability-key'
 import type { CombatantView } from '#/lib/dm-encounter'
 import type { LiveStats, UseCount } from '#/lib/encounter'
 import type { AbilityId } from '#/lib/encounter-combat'
+import { hpFraction } from '#/lib/encounter-focus'
 import { cn } from '#/lib/utils'
 
 import { AbilityQuickList } from '../ability-quick-list'
@@ -19,6 +20,7 @@ import type { CombatStatusActions } from './combat-status'
 import { ActionBar, type CombatantActsProps } from './combatant-acts'
 import { CombatantPlan } from './combatant-plan'
 import { useDensity } from './density'
+import { HpBar } from './hp-bar'
 import { EditableNumber, HpControl } from './hp-control'
 import { IconButton } from './icon-button'
 import { LetterControl } from './letter-control'
@@ -44,6 +46,7 @@ export function CombatantPanel({
   combatant,
   isActive,
   live,
+  fromSheet = false,
   counts,
   openAbility,
   actions,
@@ -55,6 +58,8 @@ export function CombatantPanel({
   combatant: CombatantView
   isActive: boolean
   live: LiveStats
+  /** A PC whose hit points come from their live sheet: the player changes them, not the DM. */
+  fromSheet?: boolean
   counts: Readonly<Record<string, UseCount | undefined>>
   openAbility: string | undefined
   actions: CombatantActions
@@ -118,10 +123,12 @@ export function CombatantPanel({
     ) : null
   const acts: CombatantActsProps = {
     combatant,
-    onAdjustHp: combatant.tracked && live.hp !== undefined ? actions.adjustHp : undefined,
+    onAdjustHp:
+      combatant.tracked && !fromSheet && live.hp !== undefined ? actions.adjustHp : undefined,
     status: addStatus,
     casterDc: spellSaveDc(abilities, block),
     effects: applyEffects,
+    fromSheet,
   }
   return (
     <section
@@ -163,7 +170,7 @@ export function CombatantPanel({
               <ExternalLink aria-hidden className="text-muted-foreground size-3.5" />
             </a>
           ) : null}
-          {combatant.tracked ? (
+          {combatant.tracked && !fromSheet ? (
             <IconButton
               label="Reset to starting HP and uses"
               size="sm"
@@ -193,14 +200,18 @@ export function CombatantPanel({
 
       {combatant.tracked ? (
         <div className="flex flex-wrap items-start gap-3">
-          <HpControl
-            name={combatant.name}
-            live={live}
-            onAdjust={actions.adjustHp}
-            onSet={actions.setStat}
-            // The action bar holds damage and healing with everything else.
-            quickEntry={false}
-          />
+          {fromSheet ? (
+            <SheetHp live={live} />
+          ) : (
+            <HpControl
+              name={combatant.name}
+              live={live}
+              onAdjust={actions.adjustHp}
+              onSet={actions.setStat}
+              // The action bar holds damage and healing with everything else.
+              quickEntry={false}
+            />
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <div
               // As tall as the HP counter beside it, so both read at a glance.
@@ -259,6 +270,35 @@ export function CombatantPanel({
         </>
       ) : null}
     </section>
+  )
+}
+
+/** A PC's hit points as their sheet has them: the player applies damage and healing there. */
+function SheetHp({ live }: { live: LiveStats }) {
+  const focus = useDensity() === 'focus'
+  const fraction = hpFraction(live)
+  return (
+    <div
+      className={cn(
+        'border-border bg-card grid content-center gap-1 px-3',
+        focus ? 'h-14 min-w-44 rounded-xl border-2' : 'h-10 min-w-32 rounded-lg border',
+      )}
+    >
+      <p className="flex items-baseline gap-1.5">
+        <Heart aria-hidden className="text-muted-foreground size-4 self-center" />
+        <span className={cn('font-bold tabular-nums', focus ? 'text-2xl' : 'text-lg')}>
+          {live.hp}
+        </span>
+        <span className="text-muted-foreground text-sm tabular-nums">/ {live.maxHp}</span>
+        {live.temp ? (
+          <span className="text-sm font-semibold text-sky-700 tabular-nums dark:text-sky-400">
+            +{live.temp} temp
+          </span>
+        ) : null}
+        <span className="text-muted-foreground ml-auto pl-2 text-xs">on their sheet</span>
+      </p>
+      {fraction === undefined ? null : <HpBar fraction={fraction} />}
+    </div>
   )
 }
 

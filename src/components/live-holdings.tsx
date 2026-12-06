@@ -16,6 +16,11 @@ const PlayersScreenChunk = lazy(() =>
     default: module.PlayersScreen,
   })),
 )
+const FightSheetsChunk = lazy(() =>
+  import('#/components/live-store/fight-sheets').then((module) => ({
+    default: module.FightSheetsFeed,
+  })),
+)
 const PartyStripChunk = lazy(() =>
   import('#/components/live-store/players-screen').then((module) => ({
     default: module.LivePartyStrip,
@@ -39,6 +44,17 @@ export function LivePartyStrip() {
     <ClientOnly fallback={null}>
       <Suspense fallback={null}>
         <PartyStripChunk />
+      </Suspense>
+    </ClientOnly>
+  )
+}
+
+/** Follows the party's live sheets for the encounter tracker, which shows them as PCs' state. */
+export function LiveFightSheets(props: ComponentProps<typeof FightSheetsChunk>) {
+  return (
+    <ClientOnly fallback={null}>
+      <Suspense fallback={null}>
+        <FightSheetsChunk {...props} />
       </Suspense>
     </ClientOnly>
   )

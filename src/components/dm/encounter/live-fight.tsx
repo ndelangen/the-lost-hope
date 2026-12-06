@@ -1,6 +1,8 @@
 import { UserPlus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 
+import { LiveFightSheets } from '#/components/live-holdings'
+import type { FightSheets } from '#/components/live-store/fight-sheets'
 import { abilityKey } from '#/lib/ability-key'
 import { concentrationDc } from '#/lib/concentration'
 import { resolveScene } from '#/lib/dm-campaign'
@@ -64,6 +66,7 @@ import {
   type TurnNote,
 } from '#/lib/encounter-combat'
 import { focusShortcut, type EncounterDrawer } from '#/lib/encounter-focus'
+import { pcKeyOf, sheetInFight, splitTargets, type SheetInFight } from '#/lib/encounter-live-pcs'
 import { enemyLetters } from '#/lib/player-turn-order'
 import { cn } from '#/lib/utils'
 
@@ -95,6 +98,8 @@ export function LiveFight({
   beats?: { shown: boolean; onToggle: () => void }
 }) {
   const [encounter, update] = useEncounter()
+  // PCs' hit points, death saves and conditions live on their sheets; the fight only shows them.
+  const [fightSheets, setFightSheets] = useState<FightSheets>()
   const [tracking, setTracking] = useTurnTracking()
   const [selected, setSelected] = useState<string>()
   const [openAbility, setOpenAbility] = useState<string>()
@@ -150,10 +155,38 @@ export function LiveFight({
   )
 
   const combatants = encounter.roster.map((entry) => combatantView(entry, encounter.roster))
+  const sheets = new Map<string, SheetInFight>()
+  for (const combatant of combatants) {
+    const pc = pcKeyOf(combatant.id)
+    const view = pc ? fightSheets?.views[pc] : undefined
+    if (view)
+      sheets.set(
+        combatant.id,
+        sheetInFight(view, liveStats(combatant.start, values[combatant.id]).ac),
+      )
+  }
   const allies = scene ? sceneAllies(scene) : undefined
   const letters = enemyLetters(turnOrderInputs(encounter, allies))
   const rows: RosterRow[] = combatants.map((combatant) => {
     const saved = values[combatant.id]
+    const sheet = sheets.get(combatant.id)
+    if (sheet)
+      return {
+        ...combatant,
+        live: sheet.live,
+        combat: {
+          conditions: [],
+          appliedEffects: saved?.appliedEffects ?? [],
+          concentration: sheet.concentration,
+          dying: sheet.dying,
+          stable: sheet.stable,
+          dead: sheet.dead,
+          down: false,
+          hp: sheet.live.hp,
+        },
+        out: Boolean(sheet.dead),
+        letter: letters.get(combatant.id),
+      }
     const live = liveStats(combatant.start, saved)
     const down = combatant.tracked && combatant.kind !== 'PC' && live.hp === 0
     return {
@@ -206,18 +239,27 @@ export function LiveFight({
           : [],
       }
     },
-    apply: (targets, application, concentrate) =>
+    apply: (targets, application, concentrate) => {
+      // A PC's conditions go onto their sheet, where the player sees them.
+      const split = splitTargets(
+        targets,
+        (pc) => Boolean(fightSheets?.views[pc]),
+        application.conditions,
+      )
+      for (const pc of split.sheets)
+        for (const condition of application.conditions) fightSheets?.addCondition(pc, condition)
       updateEncounter((current) =>
         // Concentrating first ends whatever the caster held before, a casting of the same spell too.
         applyEffect(
           concentrate
             ? setConcentration(current, concentrate.caster, concentrate.on, concentrate.spell)
             : current,
-          targets,
+          split.fight,
           application,
           newConditionId,
         ),
-      ),
+      )
+    },
   }
   const isOut = (rowId: string) => rows.find((row) => row.id === rowId)?.out ?? false
   const difficulty = encounterDifficulty(encounter.roster, isOut, allies)
@@ -325,10 +367,13 @@ export function LiveFight({
   })
 
   const combatActionsFor = (rowId: string): CombatStatusActions => ({
-    addCondition: (condition, duration) =>
+    addCondition: (condition, duration) => {
+      const pc = pcKeyOf(rowId)
+      if (pc && sheets.has(rowId)) return fightSheets?.addCondition(pc, condition)
       updateEncounter((current) =>
         addCondition(current, rowId, condition, duration, newConditionId()),
-      ),
+      )
+    },
     removeCondition: (conditionId) =>
       updateEncounter((current) => removeCondition(current, rowId, conditionId)),
     removeEffect: (effectId) =>
@@ -341,6 +386,14 @@ export function LiveFight({
     markDead: (dead) => updateEncounter((current) => markDead(current, rowId, dead)),
   })
 
+  /** The effects on a PC's sheet, which the DM can end from the fight. */
+  const sheetEffects = (rowId: string) => {
+    const pc = pcKeyOf(rowId)
+    const sheet = sheets.get(rowId)
+    if (!pc || !sheet) return undefined
+    return { effects: sheet.effects, onEnd: (id: string) => fightSheets?.endEffect(pc, id) }
+  }
+
   const statusFor = (row: RosterRow) => (
     <CombatStatus
       name={row.name}
@@ -348,6 +401,7 @@ export function LiveFight({
       state={row.combat}
       nameOf={nameOf}
       actions={combatActionsFor(row.id)}
+      sheet={sheetEffects(row.id)}
       effects={row.effects}
       applyEffects={{ ...applyEffects, id: row.id, abilityName }}
       damage={
@@ -414,6 +468,7 @@ export function LiveFight({
         combatant={row}
         isActive={row.id === active}
         live={row.live}
+        fromSheet={sheets.has(row.id)}
         counts={counts}
         openAbility={openAbility}
         actions={actions}
@@ -552,6 +607,9 @@ export function LiveFight({
     <EncounterDensity value="focus">
       <div className="@container grid gap-3">
         <h1 className="sr-only">{title}, encounter</h1>
+        {encounter.roster.some((entry) => entry.kind === 'pc') ? (
+          <LiveFightSheets onChange={setFightSheets} />
+        ) : null}
         <EncounterToolbar
           name={title}
           sceneSlug={scene?.slug}
