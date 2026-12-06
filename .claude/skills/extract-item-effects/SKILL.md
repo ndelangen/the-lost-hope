@@ -43,6 +43,8 @@ doubt, skip.
 
 - `lands`: `use` for a potion or oil on whoever drinks or is anointed, or a power that needs no
   roll; `hit` for a weapon's hit; `failed-save` with the item's printed save ability and DC number.
+  When the item prints no number, `"dc": "user-spell"` is "against your spell save DC" and
+  `"dc": "user"` is 8 plus the user's modifier and Proficiency Bonus (thrown Acid, a Net).
 - `conditions`: only real conditions (blinded, charmed, deafened, exhaustion, frightened, grappled,
   incapacitated, invisible, paralyzed, petrified, poisoned, prone, restrained, stunned,
   unconscious) **that the item imposes**, never ones it protects against or ends. Use a rule ref
