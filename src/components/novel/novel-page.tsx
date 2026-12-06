@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
+import { entityLink } from '#/lib/campaign'
 import { artTargetSize, formatAspect, type NovelPage, type NovelPanel } from '#/lib/novel-data'
 import { PAGE, type PanelShape, svgPoints } from '#/lib/novel-geometry'
 import { publicAssetUrl, responsiveImageFor } from '#/lib/public-media'
@@ -69,8 +70,8 @@ function ComicPanel({
   )
 
   return (
-    <Link to="/events/detail/$slug" params={{ slug: panel.eventSlug }} className="group">
-      <title>{panel.eventName}</title>
+    <Link {...entityLink(panel.link.kind, panel.link.slug)} className="group">
+      <title>{panel.nameplate ?? panel.eventName}</title>
       {shape.halo ? <polygon points={svgPoints(shape.halo)} fill="white" /> : null}
       <polygon points={svgPoints(shape.outer)} fill="black" />
       <g clipPath={`url(#${clipId(panel)})`}>
@@ -122,6 +123,7 @@ function ComicPanel({
             </text>
           </g>
         ) : null}
+        {panel.nameplate ? <Nameplate name={panel.nameplate} shape={shape} /> : null}
         {status.type === 'regenerate' || status.type === 'extend' ? (
           <foreignObject x={box.x} y={box.y} width={box.width} height={box.height}>
             <div className="flex h-full flex-col justify-end">
@@ -177,6 +179,26 @@ function MissingArt({
         </div>
       </foreignObject>
     </>
+  )
+}
+
+/** Who a portrait panel introduces, as a name tag along its bottom edge, the way comics bring in a new face. */
+function Nameplate({ name, shape }: { name: string; shape: PanelShape }) {
+  const { box } = shape
+  return (
+    <foreignObject
+      x={box.x}
+      y={box.y}
+      width={box.width}
+      height={box.height}
+      className="pointer-events-none"
+    >
+      <div className="flex h-full items-end justify-start p-5">
+        <p className="border-[5px] border-black bg-amber-300 px-4 py-1 text-[30px] leading-tight font-black tracking-wide text-black uppercase shadow-[6px_6px_0_black]">
+          {name}
+        </p>
+      </div>
+    </foreignObject>
   )
 }
 
