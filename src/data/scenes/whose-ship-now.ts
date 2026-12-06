@@ -3,6 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Whose ship now',
+  illustrations: ['/assets/scenes/whose-ship-now.webp'],
   location: refs.locations.ride_the_lightning_main_deck,
   npcs: [refs.npcs.tempest_sailor, refs.npcs.tempest_soldier, refs.npcs.durgan_ashfang],
   setup: [
