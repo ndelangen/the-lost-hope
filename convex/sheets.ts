@@ -183,12 +183,17 @@ export const endConcentration = mutation({
   },
 })
 
-/** Steps HP, temp HP, spent pact slots or exhaustion; never below 0, nor above `max` when given. */
+/**
+ * Steps HP, temp HP, spent pact slots, exhaustion or a token count; never below 0, nor above `max`
+ * when given.
+ */
 export const adjust = mutation({
   args: { pc, field: steppedField, by: v.number(), max: v.optional(v.number()) },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
-    await save(ctx, sheet, { [args.field]: step(sheet[args.field], args.by, args.field, args.max) })
+    await save(ctx, sheet, {
+      [args.field]: step(sheet[args.field] ?? 0, args.by, args.field, args.max),
+    })
   },
 })
 

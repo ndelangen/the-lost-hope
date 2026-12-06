@@ -20,7 +20,6 @@ import {
   dropToOneInstead,
   endEffect,
   endConcentration,
-  changeExhaustion,
   dismissCompanion,
   freshState,
   healCompanion,
@@ -28,7 +27,8 @@ import {
   hitDieHealing,
   hurtCompanion,
   regain,
-  toggleInspiration,
+  spendDmToken,
+  spendInspiration,
   useItem,
   heal,
   hpAfterDamage,
@@ -526,18 +526,19 @@ describe('counts, inspiration and exhaustion', () => {
     expect(regain(spent, rules, { slot: 2 }).state).toBe(spent)
   })
 
-  it('switches Heroic Inspiration on and off', () => {
-    const inspired = toggleInspiration(fresh())
-    expect(inspired.state.inspiration).toBe(true)
-    expect(toggleInspiration(inspired.state).said).toBe('You used your Heroic Inspiration.')
+  it('spends Heroic Inspiration, and cannot give it to yourself', () => {
+    const spent = spendInspiration(fresh({ inspiration: true }))
+    expect(spent.state.inspiration).toBe(false)
+    expect(spent.said).toBe('You used your Heroic Inspiration.')
+    expect(spendInspiration(fresh()).state.inspiration).toBe(false)
   })
 
-  it('keeps exhaustion between 0 and 6 and warns at 6', () => {
-    expect(changeExhaustion(fresh(), -1).state.exhaustion).toBe(0)
-    expect(changeExhaustion(fresh({ exhaustion: 5 }), 1).said).toBe(
-      'Exhaustion 6. At level 6 you die.',
-    )
-    expect(changeExhaustion(fresh({ exhaustion: 6 }), 1).said).toBe('')
+  it('spends a DM token for Advantage, and has none to spend at 0', () => {
+    const spent = spendDmToken(fresh({ dmTokens: 2 }))
+    expect(spent.state.dmTokens).toBe(1)
+    expect(spent.said).toBe('You spent a DM token: roll with Advantage. 1 left.')
+    expect(spendDmToken(fresh()).state.dmTokens).toBe(0)
+    expect(spendDmToken(fresh({ curseTokens: 2 })).state.curseTokens).toBe(2)
   })
 
   it('uses an item up, healing what was rolled for it', () => {

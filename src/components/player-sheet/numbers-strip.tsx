@@ -1,7 +1,8 @@
 import { Star } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { GiCursedStar, GiToken } from 'react-icons/gi'
 
-import { toggleInspiration } from '#/lib/player-sheet'
+import { spendDmToken, spendInspiration } from '#/lib/player-sheet'
 import { bonusNow, rollNotes, speedNow } from '#/lib/player-sheet-rolls'
 import type { RuleKey } from '#/lib/rules'
 import { signed } from '#/lib/stat-block'
@@ -14,7 +15,7 @@ import { TONE_TEXT } from './tones'
 /**
  * The numbers that are always on, at the top of the Combat and RolePlay panels: initiative,
  * speed, proficiency bonus, passive Perception and your spell numbers, each as it is right now
- * with what is on you worked in, and Heroic Inspiration as a switch.
+ * with what is on you worked in, Heroic Inspiration as a switch, and your DM and curse tokens.
  */
 export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'state' | 'act'>) {
   const initiativeNotes = rollNotes(state, { kind: 'initiative' })
@@ -84,10 +85,10 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
         ))}
         <button
           type="button"
-          aria-pressed={state.inspiration}
-          onClick={() => act(toggleInspiration)}
+          disabled={!state.inspiration}
+          onClick={() => act(spendInspiration)}
           className={cn(
-            'bg-card col-span-2 flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold md:col-span-1',
+            'bg-card col-span-2 flex min-h-11 min-w-0 cursor-pointer items-center disabled:cursor-default justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold md:col-span-1',
             state.inspiration
               ? 'border-yellow-400 bg-yellow-400/20'
               : 'text-muted-foreground border-dashed',
@@ -102,6 +103,57 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
           />
           {state.inspiration ? 'Inspired: tap to use' : 'No Inspiration'}
         </button>
+      </div>
+      <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-[5px] md:grid-cols-2">
+        <button
+          type="button"
+          disabled={state.dmTokens === 0}
+          onClick={() => act(spendDmToken)}
+          className={cn(
+            'bg-card flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold',
+            state.dmTokens
+              ? 'cursor-pointer border-amber-400 bg-amber-400/15'
+              : 'text-muted-foreground border-dashed',
+          )}
+        >
+          <GiToken
+            aria-hidden
+            className={cn(
+              'size-5 shrink-0',
+              state.dmTokens > 0 && 'text-amber-600 dark:text-amber-300',
+            )}
+          />
+          {state.dmTokens ? (
+            <span>
+              <span className="tabular-nums">{state.dmTokens}</span> DM{' '}
+              {state.dmTokens === 1 ? 'token' : 'tokens'}: spend for Advantage
+            </span>
+          ) : (
+            'No DM tokens'
+          )}
+        </button>
+        <p
+          className={cn(
+            'bg-card flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold',
+            state.curseTokens ? 'border-violet-400/60 bg-violet-400/10' : 'text-muted-foreground',
+          )}
+        >
+          <GiCursedStar
+            aria-hidden
+            className={cn(
+              'size-5 shrink-0',
+              state.curseTokens > 0 && 'text-violet-600 dark:text-violet-300',
+            )}
+          />
+          {state.curseTokens ? (
+            <span>
+              <span className="tabular-nums">{state.curseTokens}</span> curse{' '}
+              {state.curseTokens === 1 ? 'token' : 'tokens'}
+            </span>
+          ) : (
+            'No curse tokens'
+          )}
+        </p>
       </div>
       {speed.notes.map((note) => (
         <p key={note} className={cn('text-[13px] font-semibold', TONE_TEXT.cond)}>

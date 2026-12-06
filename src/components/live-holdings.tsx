@@ -22,18 +22,34 @@ const PcHoldingsChunk = lazy(() =>
   })),
 )
 
-const PartySheetsChunk = lazy(() =>
-  import('#/components/live-store/party-sheets').then((module) => ({
-    default: module.PartySheets,
+const PlayersScreenChunk = lazy(() =>
+  import('#/components/live-store/players-screen').then((module) => ({
+    default: module.PlayersScreen,
+  })),
+)
+const PartyStripChunk = lazy(() =>
+  import('#/components/live-store/players-screen').then((module) => ({
+    default: module.LivePartyStrip,
   })),
 )
 
-/** Every PC's live sheet, for the DM to watch and correct. */
-export function LivePartySheets() {
+/** Every PC's live sheet for the DM to read, with what the DM adds to it. */
+export function LivePlayersScreen(props: ComponentProps<typeof PlayersScreenChunk>) {
   return (
     <ClientOnly fallback={null}>
       <Suspense fallback={null}>
-        <PartySheetsChunk />
+        <PlayersScreenChunk {...props} />
+      </Suspense>
+    </ClientOnly>
+  )
+}
+
+/** The party's hit points and marks at a glance, linking to the players screen. */
+export function LivePartyStrip() {
+  return (
+    <ClientOnly fallback={null}>
+      <Suspense fallback={null}>
+        <PartyStripChunk />
       </Suspense>
     </ClientOnly>
   )
