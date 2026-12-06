@@ -38,6 +38,7 @@ export default createEvent({
   illustrations: [
     '/assets/scenes/ride-the-lightning-barracks-fight.webp',
     '/assets/scenes/swift-opens-the-crystal-room-door.webp',
+    '/assets/scenes/auren-questions-the-last-hand-breaker.webp',
   ],
   background: [
     [

@@ -60,7 +60,7 @@ export default createArc({
           ' fall silent when asked if they would wish to leave. Who works out why?',
         ],
       ],
-      npcs: [refs.npcs.caves_of_steel_fisher],
+      scene: refs.scenes.welcomed_like_royalty,
     },
     {
       name: 'Loopholes in the laws',

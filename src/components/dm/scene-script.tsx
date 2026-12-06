@@ -178,9 +178,18 @@ function OpenBeat({
           </h3>
         </div>
         {beat.onlyIf ? (
-          <div className="flex items-baseline gap-2 rounded-lg bg-amber-500/15 px-3 py-2 text-amber-900 dark:text-amber-100">
-            <span className="shrink-0 text-xs font-bold uppercase">Only if</span>
-            <ContentRenderer content={beat.onlyIf} />
+          <div className="flex items-center gap-3 rounded-lg bg-amber-500/15 px-3 py-2 text-amber-900 dark:text-amber-100">
+            <div className="flex min-w-0 flex-1 items-baseline gap-2">
+              <span className="shrink-0 text-xs font-bold uppercase">Only if</span>
+              <ContentRenderer content={beat.onlyIf} />
+            </div>
+            <button
+              type="button"
+              onClick={onSkip}
+              className="border-border bg-card text-foreground hover:bg-muted flex h-10 shrink-0 items-center gap-2 rounded-lg border px-4 text-sm font-semibold"
+            >
+              <SkipForward className="size-4" aria-hidden /> Skip
+            </button>
           </div>
         ) : null}
       </header>
@@ -197,15 +206,6 @@ function OpenBeat({
         >
           <Check className="size-5" aria-hidden /> Done
         </button>
-        {beat.onlyIf ? (
-          <button
-            type="button"
-            onClick={onSkip}
-            className="border-border hover:bg-muted flex h-12 items-center gap-2 rounded-xl border px-5 text-base font-semibold"
-          >
-            <SkipForward className="size-5" aria-hidden /> Skip
-          </button>
-        ) : null}
       </footer>
     </article>
   )

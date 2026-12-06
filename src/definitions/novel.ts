@@ -155,6 +155,16 @@ export const NOVEL_ROW_LAYOUTS = {
     aspect: 1.5,
     cells: [whole, { ...quad([0.6, 0.52], [0.96, 0.52], [0.96, 0.95], [0.6, 0.95]), inset: true }],
   },
+  /**
+   * A big 3:2 panel with a 3:2 one set into its lower right corner, sized so a deck plan or map
+   * shows whole: where the scene above it takes place.
+   */
+  insetMap: {
+    aspect: 1.5,
+    cells: [whole, { ...quad([0.6, 0.56], [0.96, 0.56], [0.96, 0.92], [0.6, 0.92]), inset: true }],
+  },
+  /** Two square panels: a cast row that introduces who the party is up against. */
+  pair: { aspect: 2, cells: [rect(0, 0, 6, 2), rect(6, 0, 6, 2)] },
   /** A small panel set into the upper left corner of a big one. */
   insetLeft: {
     aspect: 2,
@@ -173,6 +183,16 @@ const NovelArt = z.discriminatedUnion('from', [
       .nonnegative()
       .default(0)
       .describe('Which of the event’s illustrations to show'),
+  }),
+  z.strictObject({
+    from: z.literal('portrait'),
+    of: z
+      .union([entityRefOf('npc'), entityRefOf('beast'), entityRefOf('pc')])
+      .describe('Who to introduce: the panel shows their portrait with their name'),
+  }),
+  z.strictObject({
+    from: z.literal('map'),
+    of: entityRefOf('location').describe('The place whose map or deck plan the panel shows'),
   }),
   z.strictObject({
     from: z.literal('novel'),
