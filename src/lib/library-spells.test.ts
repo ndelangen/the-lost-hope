@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { describe, expect, it } from 'vitest'
 
 import { refs } from '#/data/generated/library-refs'
@@ -15,7 +18,7 @@ describe('library spells', () => {
   })
 
   it('has a generated ref for exactly the spells it holds', () => {
-    expect(Object.keys(refs.spells).toSorted()).toEqual(Object.keys(spells).toSorted())
+    expect(generatedKeys('spells')).toEqual(Object.keys(spells).toSorted())
   })
 
   it('names only spells it holds in stat blocks', () => {
@@ -43,3 +46,14 @@ describe('library spells', () => {
     expect(spell).toEqual({ kind: 'spell', spell: refs.spells.fireball })
   })
 })
+
+/** The keys the generated library refs list for one namespace, read from the file's types. */
+function generatedKeys(namespace: string): string[] {
+  const source = readFileSync(
+    path.join(import.meta.dirname, '../data/generated/library-refs.ts'),
+    'utf8',
+  )
+  const block =
+    new RegExp(`^  ${namespace}:\\n((?:    \\| '[^']+'\\n)+)`, 'm').exec(source)?.[1] ?? ''
+  return [...block.matchAll(/'([^']+)'/g)].map(([, key]) => key!)
+}

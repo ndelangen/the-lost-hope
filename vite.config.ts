@@ -10,6 +10,7 @@ import { dmAuthoringPlugin } from './scripts/dm-authoring.ts'
 import { generateRefs, REFERENCE_SOURCE_PATHS } from './scripts/generate-refs.ts'
 import { iconModulesPlugin } from './scripts/icon-modules.ts'
 import { libraryCatalogPlugin } from './scripts/library-catalog.ts'
+import { playPacksPlugin } from './scripts/play-packs.ts'
 import { readPublicPagePaths } from './scripts/public-page-paths.ts'
 import { HANDOUT_PATHS } from './src/lib/handouts.ts'
 import { SITE_ORIGIN } from './src/lib/site-origin.ts'
@@ -147,6 +148,7 @@ const config = defineConfig(({ mode }) => {
       libraryCatalogPlugin(),
       dmAuthoringPlugin(),
       devRecordsPlugin(),
+      playPacksPlugin(),
       iconModulesPlugin(),
       tanstackStart({
         pages: [

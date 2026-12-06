@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { concentrationDc } from './concentration'
 import {
   addCondition,
   addCreature,
@@ -17,7 +18,6 @@ import {
   type Encounter,
 } from './encounter'
 import {
-  concentrationDc,
   describeDuration,
   effectTriggerReminders,
   lairPrompts,
