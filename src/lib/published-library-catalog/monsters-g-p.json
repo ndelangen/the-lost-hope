@@ -470,8 +470,8 @@
   },
   {
     "type": "monsters",
-    "slug": "galsariad-ardyth-tier-1",
-    "name": "Galsariad Ardyth (Tier 1)",
+    "slug": "galsariad-ardyth",
+    "name": "Galsariad Ardyth",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -489,24 +489,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/galsariad-ardyth-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "galsariad-ardyth-tier-2",
-    "name": "Galsariad Ardyth (Tier 2)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 1"
+      },
       {
         "id": "printing-c11cc5b6549dc770a889960a",
         "label": "Critical Role: Call of the Netherdeep",
@@ -520,24 +505,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/galsariad-ardyth-tier-2.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "galsariad-ardyth-tier-3",
-    "name": "Galsariad Ardyth (Tier 3)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 2"
+      },
       {
         "id": "printing-d36dc2aaa612faecce9c5ef5",
         "label": "Critical Role: Call of the Netherdeep",
@@ -552,13 +522,14 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
+        },
+        "variantName": "Tier 3"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/galsariad-ardyth-tier-3.webp",
+        "file": "/assets/library/creatures/galsariad-ardyth-tier-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -17419,8 +17390,8 @@
   },
   {
     "type": "monsters",
-    "slug": "gregir-fendelsohn-levels-1-4",
-    "name": "Gregir Fendelsohn (Levels 1-4)",
+    "slug": "gregir-fendelsohn",
+    "name": "Gregir Fendelsohn",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -17437,24 +17408,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/gregir-fendelsohn-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "gregir-fendelsohn-levels-5-8",
-    "name": "Gregir Fendelsohn (Levels 5-8)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 1-4"
+      },
       {
         "id": "printing-7b9c466d1543b63b7017b6e6",
         "label": "Keys from the Golden Vault",
@@ -17468,24 +17424,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/gregir-fendelsohn-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "gregir-fendelsohn-levels-9-11",
-    "name": "Gregir Fendelsohn (Levels 9-11)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 5-8"
+      },
       {
         "id": "printing-5b5fd2d6f2245f9808dd8c39",
         "label": "Keys from the Golden Vault",
@@ -17499,7 +17440,8 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
+        },
+        "variantName": "Levels 9-11"
       }
     ],
     "groups": ["Humanoid"],
@@ -37057,8 +36999,8 @@
   },
   {
     "type": "monsters",
-    "slug": "irvan-wastewalker-tier-1",
-    "name": "Irvan Wastewalker (Tier 1)",
+    "slug": "irvan-wastewalker",
+    "name": "Irvan Wastewalker",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -37076,24 +37018,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/irvan-wastewalker-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "irvan-wastewalker-tier-2",
-    "name": "Irvan Wastewalker (Tier 2)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 1"
+      },
       {
         "id": "printing-5aa586c1f7775fd729fbc7d1",
         "label": "Critical Role: Call of the Netherdeep",
@@ -37107,24 +37034,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/irvan-wastewalker-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "irvan-wastewalker-tier-3",
-    "name": "Irvan Wastewalker (Tier 3)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 2"
+      },
       {
         "id": "printing-4071dfe0b0a68ee150dffbe3",
         "label": "Critical Role: Call of the Netherdeep",
@@ -37139,7 +37051,8 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
+        },
+        "variantName": "Tier 3"
       }
     ],
     "groups": ["Humanoid"],
@@ -56642,8 +56555,8 @@
   },
   {
     "type": "monsters",
-    "slug": "maggie-keeneyes-tier-1",
-    "name": "Maggie Keeneyes (Tier 1)",
+    "slug": "maggie-keeneyes",
+    "name": "Maggie Keeneyes",
     "summary": "",
     "group": "Giant",
     "printings": [
@@ -56661,24 +56574,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Giant"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/maggie-keeneyes-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "maggie-keeneyes-tier-2",
-    "name": "Maggie Keeneyes (Tier 2)",
-    "summary": "",
-    "group": "Giant",
-    "printings": [
+        },
+        "variantName": "Tier 1"
+      },
       {
         "id": "printing-a8ed05e2cfb6f54c8633591a",
         "label": "Critical Role: Call of the Netherdeep",
@@ -56692,24 +56590,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Giant"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/maggie-keeneyes-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "maggie-keeneyes-tier-3",
-    "name": "Maggie Keeneyes (Tier 3)",
-    "summary": "",
-    "group": "Giant",
-    "printings": [
+        },
+        "variantName": "Tier 2"
+      },
       {
         "id": "printing-5f18bf609615dcbdd23c3eea",
         "label": "Critical Role: Call of the Netherdeep",
@@ -56724,7 +56607,8 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
+        },
+        "variantName": "Tier 3"
       }
     ],
     "groups": ["Giant"],
