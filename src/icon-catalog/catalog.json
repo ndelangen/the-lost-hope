@@ -117415,6 +117415,7 @@
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/data/scenes/whose-ship-now.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/dm-campaign.test.ts",
@@ -135025,7 +135026,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/eternal-love.html",
       "usedIn": [
-        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -138446,10 +138447,10 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/feathered-wing.html",
       "usedIn": [
-        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/we-hope-you-ll-be-back.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -177095,6 +177096,7 @@
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx",
         "src/lib/quest-icons.tsx"
@@ -186401,6 +186403,7 @@
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/stories-on-the-stage.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -201053,10 +201056,10 @@
         "src/data/events/n2-e112.ts",
         "src/data/events/n2-e168.ts",
         "src/data/events/n2-e206.ts",
-        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/effect-icons.tsx",
         "src/lib/event-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -202249,12 +202252,12 @@
         "src/data/events/n2-e142.ts",
         "src/data/events/n2-e177.ts",
         "src/data/locations/puzzle-room.ts",
-        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-green-beam-over-the-sky-islands.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -249617,13 +249620,13 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/walk.html",
       "usedIn": [
-        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/the-green-beam-over-the-sky-islands.ts",
         "src/data/scenes/the-hand-comes-for-jim.ts",
+        "src/data/scenes/we-hope-you-ll-be-back.ts",
         "src/lib/outcome-icons.tsx",
         "src/lib/scene-flow.test.ts"
       ]
@@ -309521,7 +309524,6 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/scroll",
       "usedIn": [
-        "src/components/campaign-shell.tsx",
         "src/components/campaign-shell/sidebar-data.ts",
         "src/components/novel/novel-reader.tsx",
         "src/lib/entity-kind-visuals.ts"
