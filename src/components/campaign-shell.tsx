@@ -1,8 +1,9 @@
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
-import { Menu, PanelLeftClose, PanelLeftOpen, Scroll, X } from 'lucide-react'
+import { Dices, Menu, PanelLeftClose, PanelLeftOpen, Scroll, Search, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 
 import { DM_MODE_AVAILABLE, DmModeContext } from '#/components/dm-mode'
+import { useDeviceStore } from '#/components/player-sheet/use-device-store'
 import { Inline, Stack } from '#/components/ui/layout'
 import { campaign } from '#/lib/campaign'
 import type { UiPreferences } from '#/lib/ui-preferences'
@@ -46,6 +47,7 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
   const [query, setQuery] = useState('')
   const [{ dmMode, navigationCollapsed }, setPreference] = useUiPreferences(initialPreferences)
   const { theme, toggleTheme } = useTheme()
+  const [device] = useDeviceStore()
   const drawerRef = useRef<HTMLElement>(null)
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
 
@@ -110,8 +112,30 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
           className="relative hidden w-full max-w-xs sm:block"
           panelClassName="left-auto w-[min(28rem,calc(100vw-2rem))]"
         />
-        {DM_MODE_AVAILABLE ? (
-          <DmControls dmMode={dmMode} onToggleDmMode={() => setPreference('dmMode', !dmMode)} />
+        <Link
+          to="/search"
+          className={cn(headerButtonClass, 'inline-flex sm:hidden')}
+          aria-label="Search"
+        >
+          <Search className="size-4" aria-hidden />
+        </Link>
+        {/* The sheet's code holds the live store's client, so it loads on a tap, not on a hover. */}
+        <Link
+          to="/play"
+          preload={false}
+          className="border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 focus-visible:ring-ring/50 inline-flex h-9 shrink-0 items-center gap-2 rounded-md border px-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          title="Open your character sheet"
+        >
+          <Dices className="size-4" aria-hidden />
+          Play
+        </Link>
+        {/* The DM's own dev build always shows them; elsewhere only a device the DM pages were opened
+            on shows the way back to them. */}
+        {DM_MODE_AVAILABLE || device?.dm ? (
+          <DmControls
+            dmMode={dmMode}
+            onToggleDmMode={DM_MODE_AVAILABLE ? () => setPreference('dmMode', !dmMode) : undefined}
+          />
         ) : null}
         <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </Inline>
