@@ -5,14 +5,17 @@ import { ContentRenderer } from '#/components/content-renderer'
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { LiveStoreProvider } from '#/components/live-store/live-store-provider'
 import { RuleExplanation } from '#/components/rule-term'
-import type { PrintedStatBlock } from '#/definitions/stat-block'
-import { items } from '#/lib/campaign'
-import { loadAllEquipment } from '#/lib/library-equipment'
-import { loadAllMagicItems } from '#/lib/library-magic-items'
-import { spells as librarySpells } from '#/lib/library-spells'
-import { loadMonsterPrinting } from '#/lib/load-monster'
-import type { OwnedCreature } from '#/lib/owned-creature'
-import { ownedCreatureOf } from '#/lib/owned-creatures'
+import {
+  effectFacts,
+  fetchPlayFile,
+  PLAY_CATALOGUE_ABOUTS_PATH,
+  PLAY_CATALOGUE_PATH,
+  playPackPath,
+  type PlayCatalogue,
+  type PlayCatalogueAbouts,
+  type PlayPack,
+} from '#/lib/play-pack'
+import { campaignPickablePcs } from '#/lib/play-pickable'
 import {
   conditionsOf,
   deathSave,
@@ -31,8 +34,7 @@ import {
   type PlayState,
   type PlayTab,
 } from '#/lib/player-sheet'
-import { campaignPickablePcs, effectFacts, sheetFor, type Sheet } from '#/lib/player-sheet-build'
-import { buildCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
+import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
@@ -91,42 +93,62 @@ type SheetChange = NonNullable<ReturnType<typeof changeOf>>
 /** The moment that just happened and what wants remembering at it. */
 type Fired = { trigger: PlayTrigger; reminders: PlayReminder[] }
 
-/** Every item a bag can hold. The library's books load once, after the sheet is on screen. */
-function useCatalogue(enabled: boolean) {
-  const [catalogue, setCatalogue] = useState<readonly CatalogueEntry[]>()
+/**
+ * A character's pack: undefined while it loads, null when the site has none for them (they
+ * retired or lost their build), and `failed` when it couldn't be read, with a way to try again.
+ */
+function usePlayPack(key: string | null | undefined) {
+  const [loaded, setLoaded] = useState<{ key: string; pack: PlayPack | null | 'failed' }>()
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
-    if (!enabled) return
+    if (!key) return
     let current = true
-    void Promise.all([loadAllEquipment(), loadAllMagicItems()]).then(([equipment, magicItems]) => {
-      if (current) setCatalogue(buildCatalogue(items, equipment, magicItems))
-    })
+    void fetchPlayFile<PlayPack | null>(playPackPath(key)).then(
+      (pack) => current && setLoaded({ key, pack }),
+      () => current && setLoaded({ key, pack: 'failed' }),
+    )
     return () => {
       current = false
     }
-  }, [enabled])
-  return catalogue
+  }, [key, attempt])
+  const retry = useCallback(() => {
+    setLoaded(undefined)
+    setAttempt((count) => count + 1)
+  }, [])
+  return { pack: key && loaded?.key === key ? loaded.pack : undefined, retry }
 }
 
-/** The library creature a companion spell summons: only its own book loads. */
-function useCompanionCreature(source: Sheet['companionSource']) {
-  const [creature, setCreature] = useState<{ printed: PrintedStatBlock; owned: OwnedCreature }>()
+/**
+ * Every item a bag can hold: the list loads once the sheet is on screen, and what each item is
+ * only once the player looks at their bag or an item.
+ */
+function useCatalogue(withAbouts: boolean) {
+  const [catalogue, setCatalogue] = useState<PlayCatalogue>()
+  const [abouts, setAbouts] = useState<PlayCatalogueAbouts>()
   useEffect(() => {
-    if (source?.kind !== 'library') return
     let current = true
-    void loadMonsterPrinting(
-      { ref: 'monster', key: source.monster },
-      { ref: 'publication', key: source.publication },
-    ).then((loaded) => {
-      const owned = loaded?.owned
-        ? ownedCreatureOf(loaded.owned.publication, loaded.owned.monster)
-        : undefined
-      if (current && loaded && owned) setCreature({ printed: loaded.printing.stats, owned })
-    })
+    void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(
+      (list) => current && setCatalogue(list),
+    )
     return () => {
       current = false
     }
-  }, [source])
-  return creature
+  }, [])
+  useEffect(() => {
+    if (!withAbouts || abouts) return
+    let current = true
+    void fetchPlayFile<PlayCatalogueAbouts>(PLAY_CATALOGUE_ABOUTS_PATH).then(
+      (read) => current && setAbouts(read),
+    )
+    return () => {
+      current = false
+    }
+  }, [withAbouts, abouts])
+  return useMemo(
+    (): readonly CatalogueEntry[] | undefined =>
+      catalogue?.map((entry) => ({ ...entry, about: abouts?.[entry.id] ?? '' })),
+    [catalogue, abouts],
+  )
 }
 
 /** Who can be picked: fixed for as long as the page is open. */
@@ -141,18 +163,32 @@ const LOADING = <p className="text-muted-foreground p-6">Loading your sheet…</
  */
 export function PlayerSheetScreen() {
   const [device, updateDevice] = useDeviceStore()
-  const sheet = useMemo(() => (device?.pc ? sheetFor(device.pc) : undefined), [device?.pc])
+  const { pack, retry } = usePlayPack(device?.pc)
+  const sheet = pack && pack !== 'failed' ? pack.sheet : undefined
+  const picking = device !== undefined && !device.pc
+
+  // While the player picks, every pack loads: the sheet opens the moment they tap.
+  useEffect(() => {
+    if (!picking) return
+    for (const pc of PICKABLE)
+      if (pc.playable) fetchPlayFile(playPackPath(pc.key)).catch(() => undefined)
+  }, [picking])
 
   return (
     <div className="bg-background text-foreground min-h-dvh text-base leading-snug">
-      {!device ? (
+      {!device || (device.pc && pack === undefined) ? (
         LOADING
-      ) : sheet ? (
+      ) : pack === 'failed' ? (
+        <div className="grid gap-3 p-6">
+          <p>Your sheet couldn’t be loaded. Check the connection and try again.</p>
+          <PlayButton onClick={retry}>Try again</PlayButton>
+        </div>
+      ) : pack && sheet ? (
         <LiveStoreProvider>
           <LiveSheet
             // Another character is another sheet: nothing open or remembered carries over.
             key={sheet.key}
-            sheet={sheet}
+            pack={pack}
             settings={device.settings}
             onSetting={(setting) =>
               updateDevice((current) => ({
@@ -175,22 +211,23 @@ export function PlayerSheetScreen() {
 
 /** One character's sheet as the live store holds it, once it has loaded. */
 function LiveSheet({
-  sheet,
+  pack,
   ...device
-}: Pick<Parameters<typeof PlaySheet>[0], 'sheet' | 'settings' | 'onSetting' | 'onSwitch'>) {
+}: Pick<Parameters<typeof PlaySheet>[0], 'pack' | 'settings' | 'onSetting' | 'onSwitch'>) {
+  const { sheet } = pack
   const live = useLiveSheet(sheet.key, sheet.maxHp, sheet.startsPrepared)
-  const explain = useMemo(() => effectFacts(sheet), [sheet])
+  const explain = useMemo(() => effectFacts(pack), [pack])
   const state = useMemo(
     () => (live.fields ? playStateOf(live.fields, sheet.maxHp, explain) : undefined),
     [live.fields, sheet.maxHp, explain],
   )
   if (!state) return LOADING
-  return <PlaySheet sheet={sheet} state={state} saving={live} onApply={live.apply} {...device} />
+  return <PlaySheet pack={pack} state={state} saving={live} onApply={live.apply} {...device} />
 }
 
 /** One character's sheet: the header that is always in reach, the tab showing, and the tab bar. */
 function PlaySheet({
-  sheet,
+  pack,
   state,
   settings,
   saving,
@@ -198,7 +235,7 @@ function PlaySheet({
   onSetting,
   onSwitch,
 }: {
-  sheet: Sheet
+  pack: PlayPack
   state: PlayState
   /** The player's own settings, kept on this device. */
   settings: PlaySettings
@@ -220,8 +257,8 @@ function PlaySheet({
   const [toast, setToast] = useState<Toast>()
   const [history, setHistory] = useState<readonly HistoryEntry[]>([])
   const [fired, setFired] = useState<Fired>()
-  const catalogue = useCatalogue(true)
-  const creature = useCompanionCreature(sheet.companionSource)
+  const { sheet, companion: creature } = pack
+  const catalogue = useCatalogue(showing === 'bag' || Boolean(open?.includes(':item:')))
   const terms = useMemo(() => termTexts(sheet), [sheet])
   const companionLevel = state.companion?.level
   const companionStats = useMemo(() => {
@@ -304,10 +341,10 @@ function PlaySheet({
     const named = conditionsOf(effect).filter((key): key is RuleKey => key in rules)
     if (named.length) return named.map((key) => <RuleExplanation key={key} rule={ruleRef(key)} />)
     if (about?.kind === 'spell') {
-      // Someone else's spell on you isn't on your own list: the library explains it.
+      // Someone else's spell on you isn't on your own list: the pack has the party's spells.
       const spell =
         sheet.sheetSpells[about.key]?.entry ??
-        (Object.hasOwn(librarySpells, about.key) ? librarySpells[about.key] : undefined)
+        (Object.hasOwn(pack.spells, about.key) ? pack.spells[about.key] : undefined)
       return spell ? (
         <ContentRenderer content={spell.text.slice(0, 1)} className="text-[15px]" />
       ) : null

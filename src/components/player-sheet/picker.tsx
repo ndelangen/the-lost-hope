@@ -1,6 +1,6 @@
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
-import type { PickablePc } from '#/lib/player-sheet-build'
+import type { PickablePc } from '#/lib/play-pickable'
 import { cn } from '#/lib/utils'
 
 /**

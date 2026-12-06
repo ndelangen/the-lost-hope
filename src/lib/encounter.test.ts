@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { abilityKey } from './ability-key'
 import {
-  abilityKey,
   addCreature,
   addPc,
   addParty,

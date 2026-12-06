@@ -4,6 +4,7 @@ import { useId, useRef, useState, type ReactNode } from 'react'
 import { RuleTerm } from '#/components/rule-term'
 import { SpellTerm } from '#/components/spell-term'
 import { HoverPreview } from '#/components/ui/hover-preview'
+import { abilityKey } from '#/lib/ability-key'
 import {
   abilityTextSegments,
   plainAbilityText,
@@ -11,7 +12,7 @@ import {
   type AbilityTextToken,
   type DerivedStatBlock,
 } from '#/lib/dm-ability-text'
-import { abilityKey, type UseCount } from '#/lib/encounter'
+import type { UseCount } from '#/lib/encounter'
 import type { AnyStatBlock } from '#/lib/stat-block'
 import { allAbilities } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'

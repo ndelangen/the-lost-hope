@@ -1,6 +1,6 @@
 import type { EffectSaveMoment } from '#/definitions/status-effect'
 
-import { concentrationDc } from './encounter-combat'
+import { concentrationDc } from './concentration'
 import type { AbilityId } from './rules'
 
 /**

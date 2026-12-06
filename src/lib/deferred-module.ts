@@ -16,9 +16,16 @@ export function deferredModule<M>(load: () => Promise<M>) {
 
 export type DeferredModule<M> = ReturnType<typeof deferredModule<M>>
 
-/** Load a deferred module in the browser once the page has finished loading. */
+/**
+ * Pages the server doesn't render, such as the player sheet. Their HTML has nothing in it to
+ * hydrate, so a deferred module loads only when they draw it: a phone fetches no more than the
+ * page shows.
+ */
+const BROWSER_ONLY_PAGES = new Set(['/play'])
+
+/** Load a deferred module in the browser once a server-rendered page has finished loading. */
 export function loadAfterPageLoad(load: () => Promise<unknown>) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || BROWSER_ONLY_PAGES.has(window.location.pathname)) return
   if (document.readyState === 'complete') void load()
   else window.addEventListener('load', () => void load(), { once: true })
 }
