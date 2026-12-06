@@ -10,6 +10,7 @@ import { campaignPickablePcs } from '#/lib/play-pickable'
 import { sheetFor } from '#/lib/player-sheet-build'
 
 import { api } from '../../../convex/_generated/api'
+import { ON_YOU } from '../../../convex/model'
 import { LiveStoreProvider } from './live-store-provider'
 
 type ItemHoldersProps = {
@@ -95,7 +96,10 @@ function GiveToPc({ item, owner, carrier }: DmItemHoldersProps) {
         hp: sheet.maxHp,
         prepared: sheet.startsPrepared.map((key) => ({ ref: 'spell' as const, key })),
       })
-      await change({ pc, changes: [{ items: [{ item: { ref: 'item', key: item }, by: 1 }] }] })
+      await change({
+        pc,
+        changes: [{ items: [{ item: { ref: 'item', key: item }, in: ON_YOU.id, by: 1 }] }],
+      })
       const edits: RecordEdit[] = [
         ...(owner
           ? [{ op: 'set' as const, path: ['currentOwner'], value: null, expected: owner }]

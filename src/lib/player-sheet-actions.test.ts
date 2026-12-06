@@ -84,7 +84,9 @@ describe('what Devan can do', () => {
   })
 
   it('lists only the potions that are in the bag', () => {
-    expect(usableItems([{ item: 'equipment:javelin', count: 7 }], catalogue)).toEqual([])
+    expect(usableItems([{ item: 'equipment:javelin', in: 'on-you', count: 7 }], catalogue)).toEqual(
+      [],
+    )
     expect(usableItems(start().bag, undefined)).toEqual([])
   })
 

@@ -10,6 +10,7 @@ import {
   longRest,
   takeDamage,
   toggleAttunement,
+  ON_YOU,
   type PlayState,
 } from './player-sheet'
 import { changeOf, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
@@ -111,17 +112,21 @@ describe('the sheet and the live store', () => {
   it('adds an item by its ref, newest on top, and attunes to it', () => {
     const { fields, state } = played(
       fieldsOf(testPaladinStart(sheet)),
-      (current) => addItem(current, 'magicItem:cloak_of_protection', 'Cloak of Protection').state,
       (current) =>
-        toggleAttunement(current, 'magicItem:cloak_of_protection', 'Cloak of Protection').state,
+        addItem(current, 'magicItem:cloak_of_protection', 'Cloak of Protection', ON_YOU.id).state,
+      (current) =>
+        toggleAttunement(current, 'magicItem:cloak_of_protection', ON_YOU.id, 'Cloak of Protection')
+          .state,
     )
     expect(fields.inventory.at(-1)).toEqual({
       item: { ref: 'magicItem', key: 'cloak_of_protection' },
+      in: ON_YOU.id,
       count: 1,
       attuned: true,
     })
     expect(state.bag[0]).toEqual({
       item: 'magicItem:cloak_of_protection',
+      in: ON_YOU.id,
       count: 1,
       attuned: true,
     })

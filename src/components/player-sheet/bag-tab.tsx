@@ -1,7 +1,8 @@
-import { Backpack, Link, Minus, Plus, Search, X } from 'lucide-react'
+import { ArrowRightLeft, Backpack, Link, Minus, Pencil, Plus, Search, X } from 'lucide-react'
 import { useState } from 'react'
 
 import {
+  addContainer,
   addItem,
   adjustCoin,
   adjustItem,
@@ -10,9 +11,14 @@ import {
   changeCoins,
   COIN_NAMES,
   COINS,
+  moveItem,
+  ON_YOU,
+  removeContainer,
   removeItem,
+  renameContainer,
   toggleAttunement,
   type Coin,
+  type PlayContainer,
 } from '#/lib/player-sheet'
 import {
   CATALOGUE_TYPE_LABELS,
@@ -37,9 +43,16 @@ const COIN_FACE: Record<Coin, string> = {
 const FIELD =
   'border-input bg-background focus:outline-primary h-[50px] w-full rounded-xl border-2 px-3 text-[17px] font-semibold focus:outline-2 focus:outline-offset-1'
 
+/** Containers a player often adds, offered as one tap. */
+const SUGGESTED_CONTAINERS = ['Backpack', 'Belt pouch', 'Bag of Holding', 'Saddlebags']
+
+/** A new container's id: unique on this sheet, made on this device. */
+const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+
 /**
- * The Bag tab: coins you count up and down, and your items. Items can only come from the
- * campaign's own list, found by searching it; magic ones can be attuned, three at most.
+ * The Bag tab: coins you count up and down, and your containers with the items in each. Items can
+ * only come from the campaign's own list, found by searching it; magic ones can be attuned, three
+ * at most.
  */
 export function BagTab({
   state,
@@ -52,11 +65,15 @@ export function BagTab({
   /** Every item a bag can hold; undefined while the list loads. */
   catalogue: readonly CatalogueEntry[] | undefined
 }) {
-  const [query, setQuery] = useState('')
   const [coinAmount, setCoinAmount] = useState('')
-  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const [containerName, setContainerName] = useState('')
   const attuned = attunedCount(state)
-  const adding = open === 'bag:add'
+  const addingContainer = open === 'bag:new-container'
+  const add = (name: string) => {
+    if (!name.trim()) return
+    act((current) => addContainer(current, newContainerId(), name))
+    setContainerName('')
+  }
 
   return (
     <>
@@ -136,153 +153,313 @@ export function BagTab({
       </div>
 
       <div className={COLUMN}>
-        <SheetSection
-          title={
-            <>
-              <Backpack aria-hidden /> Your bag
-            </>
-          }
-          count={
-            <span className={cn('inline-flex items-center gap-1', TONE_TEXT.attune)}>
-              <Link aria-hidden className="size-3.5" />
-              <Term at="attune" term="attune">
-                Attuned
-              </Term>{' '}
-              <span className="tabular-nums">
-                {attuned} of {ATTUNEMENT_LIMIT}
-              </span>
-            </span>
-          }
+        <p className="flex items-center gap-1.5 text-[15px]">
+          <span className={cn('inline-flex items-center gap-1', TONE_TEXT.attune)}>
+            <Link aria-hidden className="size-4" />
+            <Term at="attune" term="attune">
+              Attuned
+            </Term>
+          </span>
+          <span className="tabular-nums">
+            {attuned} of {ATTUNEMENT_LIMIT}
+          </span>
+        </p>
+        <TermNote at="attune" />
+        {state.containers.map((container) => (
+          <ContainerSection
+            key={container.id}
+            container={container}
+            tab={{ state, open, onOpen, act, quiet }}
+            catalogue={catalogue}
+          />
+        ))}
+        <PlayButton
+          block
+          variant="plain"
+          aria-expanded={addingContainer}
+          onClick={() => onOpen('bag:new-container')}
         >
-          <TermNote at="attune" />
-          <PlayButton block aria-expanded={adding} onClick={() => onOpen('bag:add')}>
-            <Plus aria-hidden /> Add an item
-          </PlayButton>
-          {adding ? (
-            <Inline boxed>
-              <div className="flex items-center gap-2">
-                <Search aria-hidden className="text-muted-foreground size-5 shrink-0" />
-                <input
-                  // oxlint-disable-next-line jsx-a11y/no-autofocus -- the search opened because the player asked for it
-                  autoFocus
-                  className={FIELD}
-                  type="search"
-                  placeholder="Search the item list"
-                  aria-label="Search the item list"
-                  autoComplete="off"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              </div>
-              {catalogue ? (
-                <SearchResults
-                  hits={searchCatalogue(catalogue, query)}
-                  total={catalogue.length}
-                  searching={Boolean(query.trim())}
-                  countOf={(id) => state.bag.find((entry) => entry.item === id)?.count}
-                  onAdd={(entry) =>
-                    act((current) => addItem(current, entry.id, entry.name), { keepOpen: true })
-                  }
-                />
-              ) : (
-                <p className="text-muted-foreground">Loading the item list…</p>
-              )}
-              <Hint>
-                Items come from the campaign’s list. Missing something? Ask your DM to add it.
-              </Hint>
-            </Inline>
-          ) : null}
-          <RowList>
-            {state.bag.length === 0 ? (
-              <li className="bg-muted/60 p-3 text-[15px]">Your bag is empty.</li>
-            ) : null}
-            {state.bag.map((held) => {
-              const entry = byId.get(held.item)
-              const name = entry?.name ?? (catalogue ? 'Unknown item' : '…')
-              const id = `bag:${held.item}:info`
-              const full = !held.attuned && attuned >= ATTUNEMENT_LIMIT
-              return (
-                <li key={held.item}>
-                  <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
-                    <button
-                      type="button"
-                      aria-expanded={open === id}
-                      onClick={() => onOpen(id)}
-                      className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
-                    >
-                      <b className="block leading-tight">{name}</b>
-                      <small className="text-muted-foreground mt-px block text-[13px]">
-                        {entry ? CATALOGUE_TYPE_LABELS[entry.type] : ''}
-                        {entry?.attunement ? (
-                          held.attuned ? (
-                            <>
-                              {' · '}
-                              <span className={TONE_TEXT.attune}>attuned</span>
-                            </>
-                          ) : (
-                            ' · needs attunement'
-                          )
-                        ) : null}
-                      </small>
-                    </button>
-                    <Stepper
-                      value={held.count}
-                      label={name}
-                      onChange={(by) => {
-                        if (held.count + by <= 0)
-                          act((current) => removeItem(current, held.item, name))
-                        else quiet((current) => adjustItem(current, held.item, by))
-                      }}
-                    />
-                  </div>
-                  {open === id ? (
-                    <Inline>
-                      {entry?.about ? <p>{entry.about}</p> : null}
-                      {entry?.attunement ? (
-                        <>
-                          <PlayButton
-                            block
-                            tone={held.attuned ? 'attune' : undefined}
-                            aria-pressed={Boolean(held.attuned)}
-                            disabled={full}
-                            onClick={() =>
-                              act((current) => toggleAttunement(current, held.item, name), {
-                                keepOpen: true,
-                              })
-                            }
-                          >
-                            <Link aria-hidden />{' '}
-                            {held.attuned ? 'Attuned. Tap to end it' : 'Attune to this'}
-                          </PlayButton>
-                          {full ? (
-                            <Hint>
-                              You’re attuned to {ATTUNEMENT_LIMIT} items already. End one first.
-                            </Hint>
-                          ) : null}
-                        </>
-                      ) : null}
-                      <div>
-                        <PlayButton
-                          size="sm"
-                          variant="plain"
-                          onClick={() => act((current) => removeItem(current, held.item, name))}
-                        >
-                          <X aria-hidden /> Remove from your bag
-                        </PlayButton>
-                      </div>
-                    </Inline>
-                  ) : null}
-                </li>
-              )
-            })}
-          </RowList>
-        </SheetSection>
+          <Plus aria-hidden /> Add a container
+        </PlayButton>
+        {addingContainer ? (
+          <Inline boxed>
+            <div className="flex flex-wrap gap-2">
+              {SUGGESTED_CONTAINERS.filter(
+                (name) => !state.containers.some((container) => container.name === name),
+              ).map((name) => (
+                <PlayButton key={name} size="sm" onClick={() => add(name)}>
+                  <Backpack aria-hidden /> {name}
+                </PlayButton>
+              ))}
+            </div>
+            <form
+              className="flex gap-2"
+              onSubmit={(event) => {
+                event.preventDefault()
+                add(containerName)
+              }}
+            >
+              <input
+                className={FIELD}
+                placeholder="Or name your own"
+                aria-label="Container name"
+                autoComplete="off"
+                value={containerName}
+                onChange={(event) => setContainerName(event.target.value)}
+              />
+              <PlayButton type="submit" disabled={!containerName.trim()}>
+                Add
+              </PlayButton>
+            </form>
+          </Inline>
+        ) : null}
       </div>
     </>
   )
 }
 
-/** What the item search found: tap one to put it in the bag. */
+/** One container: what is in it, adding to it, moving things out, renaming and removing it. */
+function ContainerSection({
+  container,
+  tab: { state, open, onOpen, act, quiet },
+  catalogue,
+}: {
+  container: PlayContainer
+  tab: Pick<TabProps, 'state' | 'open' | 'onOpen' | 'act' | 'quiet'>
+  catalogue: readonly CatalogueEntry[] | undefined
+}) {
+  const [query, setQuery] = useState('')
+  const [name, setName] = useState(container.name)
+  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const attuned = attunedCount(state)
+  const held = state.bag.filter((entry) => entry.in === container.id)
+  const others = state.containers.filter((other) => other.id !== container.id)
+  const at = `bag:${container.id}`
+  const adding = open === `${at}:add`
+  const editing = open === `${at}:edit`
+  const items = held.reduce((sum, entry) => sum + entry.count, 0)
+
+  return (
+    <SheetSection
+      title={
+        <>
+          <Backpack aria-hidden /> {container.name}
+        </>
+      }
+      count={
+        <span className="inline-flex items-center gap-2">
+          <span className="tabular-nums">{items === 1 ? '1 item' : `${items} items`}</span>
+          <button
+            type="button"
+            aria-expanded={editing}
+            aria-label={`Change ${container.name}`}
+            onClick={() => {
+              setName(container.name)
+              onOpen(`${at}:edit`)
+            }}
+            className="text-muted-foreground hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-lg"
+          >
+            <Pencil aria-hidden className="size-4" />
+          </button>
+        </span>
+      }
+    >
+      {editing ? (
+        <Inline boxed>
+          <form
+            className="flex gap-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              act((current) => renameContainer(current, container.id, name))
+            }}
+          >
+            <input
+              className={FIELD}
+              aria-label="Container name"
+              autoComplete="off"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+            <PlayButton type="submit" disabled={!name.trim() || name.trim() === container.name}>
+              Rename
+            </PlayButton>
+          </form>
+          {container.id === ON_YOU.id ? (
+            <Hint>What you wear and hold. It stays, whatever you call it.</Hint>
+          ) : (
+            <div>
+              <PlayButton
+                size="sm"
+                variant="plain"
+                onClick={() => act((current) => removeContainer(current, container.id))}
+              >
+                <X aria-hidden /> Remove {container.name}
+              </PlayButton>
+              {held.length ? <Hint>Move or remove what is in it first.</Hint> : null}
+            </div>
+          )}
+        </Inline>
+      ) : null}
+      <RowList>
+        {held.map((entryHeld) => {
+          const entry = byId.get(entryHeld.item)
+          const itemName = entry?.name ?? (catalogue ? 'Unknown item' : '…')
+          const id = `${at}:${entryHeld.item}:info`
+          const full = !entryHeld.attuned && attuned >= ATTUNEMENT_LIMIT
+          return (
+            <li key={entryHeld.item}>
+              <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
+                <button
+                  type="button"
+                  aria-expanded={open === id}
+                  onClick={() => onOpen(id)}
+                  className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
+                >
+                  <b className="block leading-tight">{itemName}</b>
+                  <small className="text-muted-foreground mt-px block text-[13px]">
+                    {entry ? CATALOGUE_TYPE_LABELS[entry.type] : ''}
+                    {entry?.attunement ? (
+                      entryHeld.attuned ? (
+                        <>
+                          {' · '}
+                          <span className={TONE_TEXT.attune}>attuned</span>
+                        </>
+                      ) : (
+                        ' · needs attunement'
+                      )
+                    ) : null}
+                  </small>
+                </button>
+                <Stepper
+                  value={entryHeld.count}
+                  label={itemName}
+                  onChange={(by) => {
+                    if (entryHeld.count + by <= 0)
+                      act((current) => removeItem(current, entryHeld.item, container.id, itemName))
+                    else quiet((current) => adjustItem(current, entryHeld.item, container.id, by))
+                  }}
+                />
+              </div>
+              {open === id ? (
+                <Inline>
+                  {entry?.about ? <p>{entry.about}</p> : null}
+                  {entry?.attunement ? (
+                    <>
+                      <PlayButton
+                        block
+                        tone={entryHeld.attuned ? 'attune' : undefined}
+                        aria-pressed={Boolean(entryHeld.attuned)}
+                        disabled={full}
+                        onClick={() =>
+                          act(
+                            (current) =>
+                              toggleAttunement(current, entryHeld.item, container.id, itemName),
+                            { keepOpen: true },
+                          )
+                        }
+                      >
+                        <Link aria-hidden />{' '}
+                        {entryHeld.attuned ? 'Attuned. Tap to end it' : 'Attune to this'}
+                      </PlayButton>
+                      {full ? (
+                        <Hint>
+                          You’re attuned to {ATTUNEMENT_LIMIT} items already. End one first.
+                        </Hint>
+                      ) : null}
+                    </>
+                  ) : null}
+                  {others.length ? (
+                    <div className="grid gap-2">
+                      <small className="text-muted-foreground text-[13px] font-semibold">
+                        Move {entryHeld.count > 1 ? `all ${entryHeld.count}` : 'it'} to
+                      </small>
+                      <div className="flex flex-wrap gap-2">
+                        {others.map((other) => (
+                          <PlayButton
+                            key={other.id}
+                            size="sm"
+                            onClick={() =>
+                              act((current) =>
+                                moveItem(current, entryHeld.item, container.id, other.id, itemName),
+                              )
+                            }
+                          >
+                            <ArrowRightLeft aria-hidden /> {other.name}
+                          </PlayButton>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  <div>
+                    <PlayButton
+                      size="sm"
+                      variant="plain"
+                      onClick={() =>
+                        act((current) =>
+                          removeItem(current, entryHeld.item, container.id, itemName),
+                        )
+                      }
+                    >
+                      <X aria-hidden /> Remove from {container.name}
+                    </PlayButton>
+                  </div>
+                </Inline>
+              ) : null}
+            </li>
+          )
+        })}
+        <li>
+          <button
+            type="button"
+            aria-expanded={adding}
+            onClick={() => onOpen(`${at}:add`)}
+            className="text-muted-foreground hover:text-foreground flex min-h-[52px] w-full cursor-pointer items-center gap-2 px-3 text-left font-semibold"
+          >
+            <Plus aria-hidden className="size-5" /> Add an item
+          </button>
+        </li>
+      </RowList>
+      {adding ? (
+        <Inline boxed>
+          <div className="flex items-center gap-2">
+            <Search aria-hidden className="text-muted-foreground size-5 shrink-0" />
+            <input
+              // oxlint-disable-next-line jsx-a11y/no-autofocus -- the search opened because the player asked for it
+              autoFocus
+              className={FIELD}
+              type="search"
+              placeholder={`Search for ${container.name}`}
+              aria-label="Search the item list"
+              autoComplete="off"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+          {catalogue ? (
+            <SearchResults
+              hits={searchCatalogue(catalogue, query)}
+              total={catalogue.length}
+              searching={Boolean(query.trim())}
+              countOf={(id) => held.find((entry) => entry.item === id)?.count}
+              onAdd={(entry) =>
+                act((current) => addItem(current, entry.id, entry.name, container.id), {
+                  keepOpen: true,
+                })
+              }
+            />
+          ) : (
+            <p className="text-muted-foreground">Loading the item list…</p>
+          )}
+          <Hint>
+            Items come from the campaign’s list. Missing something? Ask your DM to add it.
+          </Hint>
+        </Inline>
+      ) : null}
+    </SheetSection>
+  )
+}
+
+/** What the item search found: tap one to put it in the container. */
 function SearchResults({
   hits,
   total,
@@ -293,7 +470,7 @@ function SearchResults({
   hits: readonly CatalogueEntry[]
   total: number
   searching: boolean
-  /** How many of an item the bag already holds. */
+  /** How many of an item the container already holds. */
   countOf: (id: string) => number | undefined
   onAdd: (entry: CatalogueEntry) => void
 }) {
