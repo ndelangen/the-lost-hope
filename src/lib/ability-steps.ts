@@ -381,18 +381,52 @@ export function sentences(tokens: readonly AbilityTextToken[]): AbilityTextToken
   return out.filter((sentence) => sentence.length > 0)
 }
 
-function textSteps(ability: Ability, attackKeys: ReadonlySet<string>): DmStep[] {
+/**
+ * A sentence that tells what happens once the save is rolled: an outcome ("On a failed save",
+ * "Failure:", "Failure or Success:") or the target repeating the save.
+ */
+const SAVE_OUTCOME =
+  /^\s*(?:(?:Failure|Success|Failure or Success)\s*:|On a (?:failed|successful) sav(?:e|ing throw)\b|On a (?:failure|success)\b)|\brepeats? the sav(?:e|ing throw)\b/iu
+
+const sentenceText = (tokens: readonly AbilityTextToken[]) =>
+  tokens.map((token) => (typeof token === 'string' ? token : '')).join('')
+
+/**
+ * An ability's sentences split around its save: the lead-in comes before the target and save
+ * steps, and everything from the first sentence that follows the save on comes after them. A
+ * sentence that sets a DC of its own starts a different save, so the outcomes after it stay
+ * beside that save in the lead-in.
+ */
+export function splitAtSaveOutcome(text: readonly AbilityTextToken[][]): {
+  leadIn: AbilityTextToken[][]
+  after: AbilityTextToken[][]
+} {
+  const otherSave = text.findIndex((tokens) =>
+    tokens.some((token) => typeof token === 'object' && 'dc' in token),
+  )
+  const outcome = text.findIndex((tokens) => SAVE_OUTCOME.test(sentenceText(tokens)))
+  const cut = outcome === -1 || (otherSave !== -1 && otherSave <= outcome) ? text.length : outcome
+  return { leadIn: text.slice(0, cut), after: text.slice(cut) }
+}
+
+function textSteps(
+  ability: Ability,
+  said: readonly AbilityTextToken[][],
+  attackKeys: ReadonlySet<string>,
+  first: boolean,
+): DmStep[] {
   const multiattack = ability.key === 'multiattack' || ability.name === 'Multiattack'
-  return sentences(ability.text).map((tokens, index) => {
+  return said.map((tokens, index) => {
     const expand = tokens.flatMap((token) =>
       typeof token === 'object' && 'ability' in token && attackKeys.has(token.ability)
         ? [token.ability]
         : [],
     )
+    const opens = first && index === 0
     return {
       parts: [
-        ...(index === 0 && ability.attack ? [text('Also: ')] : []),
-        ...(index === 0 && multiattack
+        ...(opens && ability.attack ? [text('Also: ')] : []),
+        ...(opens && multiattack
           ? [term('multiattack', 'Multiattack'), text(': roll each attack on its own. ')]
           : []),
         { kind: 'tokens', tokens },
@@ -446,11 +480,16 @@ export function abilitySteps(
   )
   // A player's sheet counts uses beside the ability and says which rest brings them back.
   const uses = usesStep(ability, isPc(stats))
+  // Text that tells what follows the save reads after the save steps, not before them.
+  const { leadIn, after } = ability.save
+    ? splitAtSaveOutcome(sentences(ability.text))
+    : { leadIn: sentences(ability.text), after: [] }
   const steps = [
     timingStep(source, stats),
     ...(ability.attack ? attackSteps(ability.attack, stats) : []),
-    ...textSteps(ability, attackKeys),
+    ...textSteps(ability, leadIn, attackKeys, true),
     ...(ability.save ? saveSteps(ability.save, stats) : []),
+    ...textSteps(ability, after, attackKeys, leadIn.length === 0),
     ...(uses ? [uses] : []),
   ]
   return steps.map(tidy)

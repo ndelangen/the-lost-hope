@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
+import mortuary from '#/data/library/monsters/adventure-atlas-the-mortuary'
+import warcraft from '#/data/library/monsters/d-d-world-of-warcraft'
 import dragon from '#/data/npcs/dragon-of-the-mountain'
 import type { StatBlock } from '#/definitions/stat-block'
 
-import { abilitySources, abilitySteps, plainSteps, sentences } from './ability-steps'
+import {
+  abilitySources,
+  abilitySteps,
+  plainSteps,
+  sentences,
+  splitAtSaveOutcome,
+} from './ability-steps'
 import { resolveStatBlock } from './dm-campaign'
 import { deriveStatBlock } from './stat-block'
 
@@ -109,6 +117,80 @@ describe('sentences', () => {
     expect(sentences(['Mr. Peace stands within 5 ft. ', { dc: 'cha' }])).toEqual([
       ['Mr. Peace stands within 5 ft. ', { dc: 'cha' }],
     ])
+  })
+})
+
+describe('text around a save', () => {
+  const libraryStep = (block: StatBlock, key: string) => {
+    const blockSources = abilitySources(block)
+    const found = [...block.abilities, ...(block.legendary?.actions ?? [])].find(
+      (entry) => entry.key === key,
+    )!
+    return plainSteps(abilitySteps(found, block, blockSources.get(key)!))
+  }
+
+  it('reads what happens on a successful save after the save steps', () => {
+    const exorcist = mortuary.monsters.heralds_of_dust_exorcist!.stats as StatBlock
+    const lines = libraryStep(exorcist, 'admit-entity')
+    expect(lines[1]).toBe(
+      'The exorcist thins the veil of death for a creature it can see within 60 feet of itself, exposing the target to malevolent entities.',
+    )
+    expect(lines[2]).toMatch(/^Pick one creature/u)
+    expect(lines[3]).toMatch(/^The target rolls/u)
+    expect(lines[lines.findIndex((line) => line.startsWith('Success:')) + 1]).toBe(
+      'On a successful save, the target takes half as much damage only.',
+    )
+  })
+
+  it('reads a Failure or Success line after the save steps', () => {
+    const bronze = warcraft.monsters.bronze_dragonflight_dragon!.stats as StatBlock
+    const lines = libraryStep(bronze, 'sands-of-time')
+    expect(lines[1]).toBe('The dragon creates a whirlwind of magic sand.')
+    expect(lines[2]).toMatch(/^Choose a point/u)
+    expect(lines.at(-1)).toBe(
+      "Failure or Success: The dragon can't take this action again until the start of its next turn.",
+    )
+  })
+
+  it('keeps lead-in text first and moves everything from the first outcome on', () => {
+    const split = splitAtSaveOutcome(
+      sentences([
+        'The hag targets one creature. Only a creature that can hear it is affected. Failure: The target is cursed. The curse lasts a day.',
+      ]),
+    )
+    expect(split).toEqual({
+      leadIn: [
+        ['The hag targets one creature.'],
+        ['Only a creature that can hear it is affected.'],
+      ],
+      after: [['Failure: The target is cursed.'], ['The curse lasts a day.']],
+    })
+  })
+
+  it('treats repeating the save as following it', () => {
+    expect(
+      splitAtSaveOutcome(
+        sentences([
+          'Iggwilv targets one or two creatures. A target can repeat the save at the end of each of its turns.',
+        ]),
+      ).after,
+    ).toEqual([['A target can repeat the save at the end of each of its turns.']])
+  })
+
+  it('leaves the outcome of a different save beside that save', () => {
+    const text = sentences([
+      'Metal objects in the cone stay red-hot. A creature touching one makes a ',
+      { dc: 'con' },
+      ' Constitution save. On a failure, it takes ',
+      { roll: '2d8' },
+      ' fire damage.',
+    ])
+    expect(splitAtSaveOutcome(text)).toEqual({ leadIn: text, after: [] })
+  })
+
+  it('keeps all text first when none of it follows the save', () => {
+    const text = sentences(['The dragon exhales fire in a 60-foot cone.'])
+    expect(splitAtSaveOutcome(text)).toEqual({ leadIn: text, after: [] })
   })
 })
 
