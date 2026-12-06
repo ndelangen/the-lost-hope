@@ -3,6 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Collins’s challenge',
+  illustrations: ['/assets/scenes/collins-s-challenge.webp'],
   location: refs.locations.ride_the_lightning_main_deck,
   npcs: [refs.npcs.sergeant_collins],
   setup: [

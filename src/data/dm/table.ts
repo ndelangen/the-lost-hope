@@ -27,6 +27,9 @@ export default createTable({
   ],
   ready: [
     refs.scenes.a_fleet_on_an_empty_sea,
+    refs.scenes.welcomed_like_royalty,
+    refs.scenes.stories_on_the_stage,
+    refs.scenes.we_hope_you_ll_be_back,
     refs.scenes.bob_returns_cassian_s_ring,
     refs.scenes.the_bard_s_new_song,
     refs.scenes.boozy_asks_cassian_about_the_dead,

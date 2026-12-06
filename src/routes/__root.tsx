@@ -34,7 +34,10 @@ export const Route = createRootRoute({
       // The campaign archive is private: keep every page out of search engines.
       { name: 'robots', content: 'noindex, nofollow' },
     ],
-    links: [{ rel: 'icon', href: '/favicon.ico' }],
+    links: [
+      { rel: 'icon', href: '/favicon.ico' },
+      { rel: 'apple-touch-icon', href: '/logo192.png' },
+    ],
   }),
   loader: async () => {
     await loadDeferredModules()

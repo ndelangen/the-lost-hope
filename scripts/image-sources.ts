@@ -953,6 +953,30 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/garran-comes-for-the-cruiser.webp',
   },
   {
+    id: 'scenes-whose-ship-now',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/whose-ship-now.webp',
+    repositoryPath: 'assets/images/content/scenes/whose-ship-now.webp',
+  },
+  {
+    id: 'scenes-the-sky-islands-at-war',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/the-sky-islands-at-war.webp',
+    repositoryPath: 'assets/images/content/scenes/the-sky-islands-at-war.webp',
+  },
+  {
+    id: 'scenes-collins-s-challenge',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/collins-s-challenge.webp',
+    repositoryPath: 'assets/images/content/scenes/collins-s-challenge.webp',
+  },
+  {
+    id: 'scenes-borris-settles-in-at-the-turret',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/borris-settles-in-at-the-turret.webp',
+    repositoryPath: 'assets/images/content/scenes/borris-settles-in-at-the-turret.webp',
+  },
+  {
     id: 'scenes-the-helm',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-helm.webp',
