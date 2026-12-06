@@ -3,7 +3,8 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'A fleet on an empty sea',
-  location: refs.locations.the_marshal_s_waters,
+  location: refs.locations.the_caves_of_steel,
+  alternateLocations: [refs.locations.the_marshal_s_waters],
   illustrations: [
     '/assets/scenes/a-fleet-on-an-empty-sea.webp',
     '/assets/scenes/a-fleet-on-an-empty-sea-subship.webp',

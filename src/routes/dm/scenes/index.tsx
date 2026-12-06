@@ -9,6 +9,7 @@ import { DmReadyScenes } from '#/components/dm/dm-ready-scenes'
 import { ArcIcon } from '#/lib/arc-icons'
 import { arcs, scenes, sourceLocationParent, table } from '#/lib/dm-campaign'
 import {
+  type OverviewScene,
   groupScenesByArc,
   groupScenesByPlace,
   scenesInRunningOrder,
@@ -65,121 +66,132 @@ function ScenesIndex() {
           <p className="text-muted-foreground">
             {past.length + ready.length > 0 ? 'No scenes ahead yet.' : 'No scenes prepared yet.'}
           </p>
-        ) : layout === 'order' ? (
-          <ol className="divide-border grid grid-cols-1 divide-y">
-            {all.map((item) => (
-              <DmOverviewSceneRow
-                key={item.key}
-                item={item}
-                leading={
-                  <span className="text-muted-foreground w-5 shrink-0 text-right text-sm tabular-nums">
-                    {item.position}
-                  </span>
-                }
-                detail={
-                  <>
-                    <DmPlaceTrail trail={item.trail.slice(-1)} className="max-w-[45%] shrink-0" />
-                    <span aria-hidden>·</span>
-                    <DmScenePlots item={item} />
-                  </>
-                }
-              />
-            ))}
-          </ol>
-        ) : layout === 'arc' ? (
-          groupScenesByArc(all).map((group) => (
-            <section key={group.arc?.key ?? 'unlinked'} className="grid grid-cols-1 gap-1">
-              <h2 className="border-border flex items-center gap-2 border-b pb-1 font-semibold">
-                {group.arc ? (
-                  <Link
-                    to="/dm/arcs/$slug"
-                    params={{ slug: group.arc.arc.slug }}
-                    className="flex items-center gap-2 hover:underline"
-                  >
-                    <ArcIcon icon={group.arc.arc.icon} className="size-4" />
-                    {group.arc.arc.name}
-                  </Link>
-                ) : (
-                  <span className="text-muted-foreground">Not linked to an arc</span>
-                )}
-                <span className="text-muted-foreground text-sm font-normal">
-                  {group.scenes.length}
-                </span>
-              </h2>
-              <ul className="grid grid-cols-1">
-                {group.scenes.map((item) => (
-                  <DmOverviewSceneRow
-                    key={item.key}
-                    item={item}
-                    detail={
-                      <>
-                        <DmPlaceTrail
-                          trail={item.trail.slice(-1)}
-                          className="max-w-[45%] shrink-0"
-                        />
-                        <span aria-hidden>·</span>
-                        <DmScenePlots item={item} withArc={false} />
-                      </>
-                    }
-                  />
-                ))}
-              </ul>
-            </section>
-          ))
         ) : (
-          <div className="grid grid-cols-1 gap-4">
-            {groupScenesByPlace(all).map((group) => (
-              <section
-                key={group.place.key}
-                className="border-border grid grid-cols-1 content-start gap-1 rounded-lg border p-3"
-              >
-                <h2 className="flex items-baseline justify-between gap-2 px-2">
-                  <span className="flex min-w-0 items-baseline gap-2">
-                    <DmPlaceTrail trail={[group.place]} className="font-semibold" />
-                    {group.region.length > 0 ? (
-                      <DmPlaceTrail
-                        trail={group.region}
-                        className="text-muted-foreground text-xs font-normal"
-                      />
-                    ) : null}
-                  </span>
-                  <span className="text-muted-foreground text-sm">{group.scenes.length}</span>
-                </h2>
-                <ul className="grid grid-cols-1">
-                  {group.scenes.map((item) => {
-                    const below = trailBelow(item, group.place)
-                    return (
-                      <DmOverviewSceneRow
-                        key={item.key}
-                        item={item}
-                        detail={
-                          <>
-                            {below.length > 0 ? (
-                              <>
-                                <DmPlaceTrail
-                                  trail={below.slice(-1)}
-                                  className="max-w-[45%] shrink-0"
-                                />
-                                <span aria-hidden>·</span>
-                              </>
-                            ) : null}
-                            <DmScenePlots item={item} />
-                          </>
-                        }
-                      />
-                    )
-                  })}
-                </ul>
-              </section>
-            ))}
-          </div>
+          <SceneLayout layout={layout} items={all} numbered />
         )}
-        <DmReadyScenes scenes={ready} />
+        <DmReadyScenes scenes={ready}>
+          {layout === 'order' ? undefined : <SceneLayout layout={layout} items={ready} />}
+        </DmReadyScenes>
         <DmPastScenes scenes={past} />
       </div>
       <aside className="min-w-0">
         <DmQuickLinks />
       </aside>
+    </div>
+  )
+}
+
+/** Scenes laid out the way the DM picked: in running order, under their arc, or under their place. */
+function SceneLayout({
+  layout,
+  items,
+  numbered = false,
+}: {
+  layout: Layout
+  items: readonly OverviewScene[]
+  numbered?: boolean
+}) {
+  return layout === 'order' ? (
+    <ol className="divide-border grid grid-cols-1 divide-y">
+      {items.map((item) => (
+        <DmOverviewSceneRow
+          key={item.key}
+          item={item}
+          leading={
+            numbered ? (
+              <span className="text-muted-foreground w-5 shrink-0 text-right text-sm tabular-nums">
+                {item.position}
+              </span>
+            ) : undefined
+          }
+          detail={
+            <>
+              <DmPlaceTrail trail={item.trail.slice(-1)} className="max-w-[45%] shrink-0" />
+              <span aria-hidden>·</span>
+              <DmScenePlots item={item} />
+            </>
+          }
+        />
+      ))}
+    </ol>
+  ) : layout === 'arc' ? (
+    groupScenesByArc(items).map((group) => (
+      <section key={group.arc?.key ?? 'unlinked'} className="grid grid-cols-1 gap-1">
+        <h2 className="border-border flex items-center gap-2 border-b pb-1 font-semibold">
+          {group.arc ? (
+            <Link
+              to="/dm/arcs/$slug"
+              params={{ slug: group.arc.arc.slug }}
+              className="flex items-center gap-2 hover:underline"
+            >
+              <ArcIcon icon={group.arc.arc.icon} className="size-4" />
+              {group.arc.arc.name}
+            </Link>
+          ) : (
+            <span className="text-muted-foreground">Not linked to an arc</span>
+          )}
+          <span className="text-muted-foreground text-sm font-normal">{group.scenes.length}</span>
+        </h2>
+        <ul className="grid grid-cols-1">
+          {group.scenes.map((item) => (
+            <DmOverviewSceneRow
+              key={item.key}
+              item={item}
+              detail={
+                <>
+                  <DmPlaceTrail trail={item.trail.slice(-1)} className="max-w-[45%] shrink-0" />
+                  <span aria-hidden>·</span>
+                  <DmScenePlots item={item} withArc={false} />
+                </>
+              }
+            />
+          ))}
+        </ul>
+      </section>
+    ))
+  ) : (
+    <div className="grid grid-cols-1 gap-4">
+      {groupScenesByPlace(items).map((group) => (
+        <section
+          key={group.place.key}
+          className="border-border grid grid-cols-1 content-start gap-1 rounded-lg border p-3"
+        >
+          <h2 className="flex items-baseline justify-between gap-2 px-2">
+            <span className="flex min-w-0 items-baseline gap-2">
+              <DmPlaceTrail trail={[group.place]} className="font-semibold" />
+              {group.region.length > 0 ? (
+                <DmPlaceTrail
+                  trail={group.region}
+                  className="text-muted-foreground text-xs font-normal"
+                />
+              ) : null}
+            </span>
+            <span className="text-muted-foreground text-sm">{group.scenes.length}</span>
+          </h2>
+          <ul className="grid grid-cols-1">
+            {group.scenes.map((item) => {
+              const below = trailBelow(item, group.place)
+              return (
+                <DmOverviewSceneRow
+                  key={item.key}
+                  item={item}
+                  detail={
+                    <>
+                      {below.length > 0 ? (
+                        <>
+                          <DmPlaceTrail trail={below.slice(-1)} className="max-w-[45%] shrink-0" />
+                          <span aria-hidden>·</span>
+                        </>
+                      ) : null}
+                      <DmScenePlots item={item} />
+                    </>
+                  }
+                />
+              )
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }
