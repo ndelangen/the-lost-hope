@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
 import { storedPc } from '#/components/player-sheet/use-device-store'
+import { SecretCodeGate } from '#/components/secret-code-gate'
 import { fetchPlayFile, playPackPath } from '#/lib/play-pack'
 
 /**
@@ -30,8 +31,10 @@ function loadStoredPack() {
 
 function PlayPage() {
   return (
-    <Suspense fallback={null}>
-      <PlayerSheetScreen />
-    </Suspense>
+    <SecretCodeGate>
+      <Suspense fallback={null}>
+        <PlayerSheetScreen />
+      </Suspense>
+    </SecretCodeGate>
   )
 }

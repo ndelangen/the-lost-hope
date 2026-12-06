@@ -1,5 +1,5 @@
 import { Gift } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
@@ -72,6 +72,7 @@ export function PcGivePanel<Entry extends Hit>({
   onGiveItem,
   onGiveCoins,
   said,
+  held,
 }: {
   name: string
   search: ((query: string) => readonly Entry[]) | undefined
@@ -79,6 +80,8 @@ export function PcGivePanel<Entry extends Hit>({
   onGiveCoins: (amount: string, coin: Coin) => void
   /** What the last gift did. */
   said?: string
+  /** What the PC carries now. */
+  held?: ReactNode
 }) {
   const [amount, setAmount] = useState('')
   const [coin, setCoin] = useState<Coin>('gp')
@@ -134,6 +137,7 @@ export function PcGivePanel<Entry extends Hit>({
       <output className="text-muted-foreground block min-h-5 text-sm">
         {said ?? `It lands on ${name}’s sheet; they share it out themselves.`}
       </output>
+      {held}
     </div>
   )
 }
