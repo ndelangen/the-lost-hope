@@ -63,6 +63,17 @@ export default createArc({
       scene: refs.scenes.welcomed_like_royalty,
     },
     {
+      name: 'Tell us your story',
+      hook: [
+        [
+          'The people of ',
+          refs.locations.the_caves_of_steel,
+          ' pay in pearls for every true story. What will the characters tell them, and each other?',
+        ],
+      ],
+      scene: refs.scenes.stories_on_the_stage,
+    },
+    {
       name: 'Loopholes in the laws',
       hook: [['The laws are exact words. Can the party get someone out without breaking them?']],
       notes: [
@@ -95,6 +106,7 @@ export default createArc({
           ' sends a mind-controlled minion everywhere except the Caves, where it comes itself at full moon. Who speaks for it when the party draws its attention elsewhere?',
         ],
       ],
+      scene: refs.scenes.we_hope_you_ll_be_back,
     },
   ],
 })
