@@ -2453,6 +2453,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/swift-opens-the-crystal-room-door.webp',
   },
   {
+    id: 'scenes-auren-questions-the-last-hand-breaker',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/auren-questions-the-last-hand-breaker.webp',
+    repositoryPath: 'assets/images/content/scenes/auren-questions-the-last-hand-breaker.webp',
+  },
+  {
     id: 'npcs-the-fiddler-s-knight-portrait',
     role: 'avatar',
     logicalSource: '/assets/npcs/the-fiddler-s-knight-portrait.webp',
