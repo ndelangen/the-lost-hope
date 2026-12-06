@@ -965,6 +965,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/the-sky-islands-at-war.webp',
   },
   {
+    id: 'scenes-collins-s-challenge',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/collins-s-challenge.webp',
+    repositoryPath: 'assets/images/content/scenes/collins-s-challenge.webp',
+  },
+  {
     id: 'scenes-the-helm',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-helm.webp',
