@@ -18,6 +18,7 @@ import picking_up_swift_at_nimbus from './picking-up-swift-at-nimbus.ts'
 import questions_for_light from './questions-for-light.ts'
 import running_from_the_battle_cruiser from './running-from-the-battle-cruiser.ts'
 import salvage_escort from './salvage-escort.ts'
+import stories_on_the_stage from './stories-on-the-stage.ts'
 import swift_s_silver_container_opens from './swift-s-silver-container-opens.ts'
 import taking_back_a_battle_cruiser from './taking-back-a-battle-cruiser.ts'
 import the_bard_s_new_song from './the-bard-s-new-song.ts'
@@ -33,6 +34,8 @@ import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.t
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
 import the_sky_islands_at_war from './the-sky-islands-at-war.ts'
 import two_crews_one_crystal from './two-crews-one-crystal.ts'
+import we_hope_you_ll_be_back from './we-hope-you-ll-be-back.ts'
+import welcomed_like_royalty from './welcomed-like-royalty.ts'
 import whose_ship_now from './whose-ship-now.ts'
 
 export default {
@@ -65,6 +68,9 @@ export default {
   hex_is_waiting,
   questions_for_light,
   a_fleet_on_an_empty_sea,
+  welcomed_like_royalty,
+  stories_on_the_stage,
+  we_hope_you_ll_be_back,
   bob_returns_cassian_s_ring,
   boozy_asks_cassian_about_the_dead,
   the_rustmoor_job_board,
