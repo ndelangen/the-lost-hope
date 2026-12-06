@@ -340,6 +340,14 @@ describe('bag', () => {
     expect(removeItem(two, 'equipment:torch', ON_YOU.id, 'Torch').state.bag).toEqual([])
   })
 
+  it('holds a unique item once, wherever it is', () => {
+    const packed = addContainer(fresh(), 'pack', 'Backpack').state
+    const one = addItem(packed, 'item:steve', 'Steve', 'pack', true).state
+    const again = addItem(one, 'item:steve', 'Steve', ON_YOU.id, true)
+    expect(again.state).toBe(one)
+    expect(again.said).toBe('You already have Steve, in Backpack.')
+  })
+
   it('keeps items in containers, moves them with their attunement, and removes empty ones', () => {
     const packed = addContainer(fresh(), 'pack', 'Backpack ').state
     expect(packed.containers).toEqual([ON_YOU, { id: 'pack', name: 'Backpack' }])
