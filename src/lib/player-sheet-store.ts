@@ -43,7 +43,7 @@ export type EffectFacts = Omit<PlayEffect, 'id' | 'by' | 'about'>
 /** Reads what an effect is from the record its reference names. */
 export type ExplainEffect = (about: EffectAbout) => EffectFacts
 
-function playEffectOf(effect: Effect, explain: ExplainEffect): PlayEffect {
+export function playEffectOf(effect: Effect, explain: ExplainEffect): PlayEffect {
   const about = { kind: ABOUT_KINDS[effect.about.ref], key: effect.about.key }
   return {
     id: effect.id,

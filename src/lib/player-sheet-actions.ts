@@ -36,19 +36,12 @@ export function spellGroup(text: string): ActionGroup {
   return /\d+d\d+ \w+ damage|extra \d+d\d+/i.test(text) ? 'damage' : 'utility'
 }
 
+/** What something costs on a turn, in the order the combat tab lists them. */
 export const TURN_COSTS = {
-  action: { label: 'Action', short: 'A', hint: 'One on your turn.' },
-  bonus: {
-    label: 'Bonus action',
-    short: 'BA',
-    hint: 'One on your turn, on top of your action.',
-  },
-  reaction: {
-    label: 'Reaction',
-    short: 'R',
-    hint: 'One a round, usually on someone else’s turn.',
-  },
-  longer: { label: 'Takes longer', short: '1 min+', hint: 'Not for the middle of a fight.' },
+  action: { label: 'Action', hint: 'One on your turn' },
+  bonus: { label: 'Bonus action', hint: 'One more, on top of your action' },
+  reaction: { label: 'Reaction', hint: 'One a round, on someone else’s turn' },
+  longer: { label: 'Takes longer', hint: 'Not for the middle of a fight' },
 } as const
 
 export type TurnCost = keyof typeof TURN_COSTS
@@ -175,10 +168,19 @@ export function sheetActions(
 }
 
 /** The actions of each group, in the order the sheet shows the groups. Empty groups stay. */
-export function groupActions(actions: readonly SheetAction[]) {
-  return ACTION_GROUPS.map((group) => ({
-    ...group,
-    actions: actions.filter((action) => action.group === group.key),
+/**
+ * Everything you can do, by what it costs on your turn: actions, bonus actions, reactions, then
+ * what takes longer. Within each, damage comes first, then healing, then utility.
+ */
+export function actionsByCost(actions: readonly SheetAction[]) {
+  const rank = (action: SheetAction) =>
+    ACTION_GROUPS.findIndex((group) => group.key === action.group)
+  return (Object.keys(TURN_COSTS) as TurnCost[]).map((cost) => ({
+    cost,
+    ...TURN_COSTS[cost],
+    actions: actions
+      .filter((action) => action.cost === cost)
+      .toSorted((left, right) => rank(left) - rank(right)),
   }))
 }
 

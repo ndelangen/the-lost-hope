@@ -17,7 +17,13 @@ import {
   usesLeft,
   type PlayEffect,
 } from '#/lib/player-sheet'
-import { availability, backText, groupActions, sheetActions } from '#/lib/player-sheet-actions'
+import {
+  actionsByCost,
+  availability,
+  backText,
+  sheetActions,
+  type TurnCost,
+} from '#/lib/player-sheet-actions'
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { standingLines } from '#/lib/player-sheet-reminders'
 import { cantAct, speedNow } from '#/lib/player-sheet-rolls'
@@ -25,10 +31,9 @@ import { ruleRef, type RuleKey } from '#/lib/rules'
 import { cn } from '#/lib/utils'
 
 import { ActionList } from './action-list'
-import { ActionRow, CostLegend } from './action-row'
+import { ActionRow, CostMarker } from './action-row'
 import { Pips, PlayButton } from './controls'
 import { EffectsSection } from './effects-section'
-import { GROUP_LOOK } from './groups'
 import { Hint, Inline, RowList, SheetSection } from './layout'
 import { NumbersStrip } from './numbers-strip'
 import { SavesGrid } from './saves-grid'
@@ -78,33 +83,50 @@ export function CombatTab({
   const { sheet, state, open, onOpen, act, quiet } = tab
   const blocked = state.dead ? 'You died.' : cantAct(state)
   const speed = speedNow(sheet.speed, state)
-  const groups = groupActions(sheetActions(sheet, state, catalogue)).map((group) => ({
-    ...group,
-    ready: group.actions.filter((action) => availability(action, sheet, state).can).length,
+  const lists = actionsByCost(sheetActions(sheet, state, catalogue)).map((list) => ({
+    ...list,
+    ready: list.actions.filter((action) => availability(action, sheet, state).can).length,
   }))
-  const [damage, ...others] = groups
+  const costList = (cost: TurnCost) => lists.find((list) => list.cost === cost)!
   const always = [...sheet.automatic, ...sheet.traits]
 
-  const groupSection = (group: (typeof groups)[number]) => {
-    const { Icon, tone } = GROUP_LOOK[group.key]
+  /** One turn cost's list. Only the action list shows when it is empty. */
+  const costSection = (cost: TurnCost) => {
+    const list = costList(cost)
+    if (!list.actions.length && cost !== 'action') return null
     return (
       <SheetSection
-        key={group.key}
-        className={TONE_TEXT[tone]}
+        key={cost}
+        className="text-foreground text-[13px] font-extrabold [&_svg]:size-5"
         title={
           <>
-            <Icon aria-hidden /> {group.title}
+            <CostMarker cost={cost} />
+            <span className="whitespace-nowrap">{list.label}</span>
+            <span className="text-muted-foreground min-w-0 truncate text-xs font-normal tracking-normal normal-case">
+              {list.hint}
+            </span>
           </>
         }
-        count={group.actions.length ? `${group.ready} of ${group.actions.length} ready` : undefined}
+        count={
+          list.actions.length ? (
+            <span className="whitespace-nowrap">{list.ready} ready</span>
+          ) : undefined
+        }
       >
-        <ActionList
-          actions={group.actions}
-          place="combat"
-          where="fight"
-          tab={tab}
-          empty={`Nothing of yours is ${group.title.toLowerCase()}.`}
-        />
+        <div
+          className={cn(
+            cost === 'bonus' && '[&>ul]:border-2 [&>ul]:border-dashed',
+            cost === 'longer' && 'opacity-60',
+          )}
+        >
+          <ActionList
+            actions={list.actions}
+            place="combat"
+            where="fight"
+            tab={tab}
+            empty="Nothing of yours takes your action. Anyone can still Dash, Dodge, Help or Hide."
+          />
+        </div>
       </SheetSection>
     )
   }
@@ -121,9 +143,12 @@ export function CombatTab({
           {blocked}
         </p>
       ) : null}
-      {/* Damage comes first at every width: on a phone before what is on you, and from tablet
-          width across both columns, above healing and utility. */}
-      {damage ? <div className="grid min-w-0 md:col-span-2">{groupSection(damage)}</div> : null}
+      {/* Your action and your bonus action come first at every width: on a phone before what is
+          on you, and from tablet width side by side across both columns. */}
+      <div className="grid min-w-0 grid-cols-1 gap-[18px] md:col-span-2 md:grid-cols-2 md:items-start">
+        {costSection('action')}
+        {costSection('bonus')}
+      </div>
       <div className={COLUMN}>
         <EffectsSection
           effects={state.effects}
@@ -225,10 +250,8 @@ export function CombatTab({
       </div>
 
       <div className={COLUMN}>
-        {others.map(groupSection)}
-        <Hint>
-          <CostLegend />
-        </Hint>
+        {costSection('reaction')}
+        {costSection('longer')}
         <SheetSection title="Saving throws">
           <SavesGrid saves={sheet.saves} on={state} />
         </SheetSection>
@@ -296,7 +319,10 @@ export function CombatTab({
               Your Speed is 0: Dash and Disengage get you nowhere right now.
             </p>
           ) : null}
-          <Hint>Tap one to read what it does. Each is an action unless it says otherwise.</Hint>
+          <Hint>
+            Tap one to read what it does. Each is an action unless it says otherwise; Opportunity
+            Attack is a reaction.
+          </Hint>
         </SheetSection>
       </div>
     </>

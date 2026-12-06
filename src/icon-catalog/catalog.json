@@ -271493,7 +271493,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/circle",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/action-row.tsx"
+      ]
     },
     {
       "id": "lucide/CircleArrowDown",
@@ -281301,6 +281303,7 @@
       "usedIn": [
         "src/components/campaign-shell/dm-controls.tsx",
         "src/components/dm/dm-item-brief.tsx",
+        "src/components/live-store/party-sheets.tsx",
         "src/components/search/site-hit-meta.tsx",
         "src/lib/condition-icons.tsx",
         "src/routes/dm/locations/$slug.tsx"
@@ -286920,7 +286923,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/gamepad-2",
-      "usedIn": []
+      "usedIn": [
+        "src/components/live-store/party-sheets.tsx"
+      ]
     },
     {
       "id": "lucide/GamepadDirectional",
@@ -287225,7 +287230,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/gift",
-      "usedIn": []
+      "usedIn": [
+        "src/components/live-store/party-sheets.tsx"
+      ]
     },
     {
       "id": "lucide/GitBranch",
@@ -290397,7 +290404,8 @@
       "usedIn": [
         "src/components/dm/dm-foretold-panel.tsx",
         "src/components/dm/encounter/turn-card.tsx",
-        "src/components/foretold-list.tsx"
+        "src/components/foretold-list.tsx",
+        "src/components/player-sheet/action-row.tsx"
       ]
     },
     {
@@ -323836,7 +323844,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/triangle",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/action-row.tsx"
+      ]
     },
     {
       "id": "lucide/TriangleDashed",
@@ -324384,6 +324394,7 @@
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
         "src/components/player-sheet/action-detail.tsx",
+        "src/components/player-sheet/action-row.tsx",
         "src/components/player-sheet/combat-tab.tsx",
         "src/components/player-sheet/history-sheet.tsx",
         "src/components/player-sheet/sheet-header.tsx",
@@ -328409,6 +328420,7 @@
         "src/components/dm/pending-moves-bar.tsx",
         "src/components/dm/shop/stock-list.tsx",
         "src/components/image-viewer.tsx",
+        "src/components/live-store/party-sheets.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",
         "src/components/player-sheet/bag-tab.tsx",

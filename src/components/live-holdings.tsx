@@ -22,6 +22,23 @@ const PcHoldingsChunk = lazy(() =>
   })),
 )
 
+const PartySheetsChunk = lazy(() =>
+  import('#/components/live-store/party-sheets').then((module) => ({
+    default: module.PartySheets,
+  })),
+)
+
+/** Every PC's live sheet, for the DM to watch and correct. */
+export function LivePartySheets() {
+  return (
+    <ClientOnly fallback={null}>
+      <Suspense fallback={null}>
+        <PartySheetsChunk />
+      </Suspense>
+    </ClientOnly>
+  )
+}
+
 /** The PCs who hold a campaign item, or the fallback when none does. */
 export function LiveItemHolders(props: ComponentProps<typeof ItemHoldersChunk>) {
   return (
