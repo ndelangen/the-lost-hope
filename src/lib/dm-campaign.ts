@@ -7,6 +7,7 @@ import sceneRecords from '#/data/scenes/_index'
 import type { Arc, Plot } from '#/definitions/arc'
 import type { Creature } from '#/definitions/creature'
 import { ENTITY_KINDS, type EntityKind, type EntityRef, isSceneRef } from '#/definitions/kind'
+import type { LocationType } from '#/definitions/location'
 import type { Scene } from '#/definitions/scene'
 import type { OwnOrSharedStatBlock, StatBlock } from '#/definitions/stat-block'
 import type { Table } from '#/definitions/table'
@@ -139,6 +140,11 @@ export function sourceLocationParent(
     location.key
   ]?.parent
   return parent?.ref === 'location' ? (parent as EntityRef<'location'>) : undefined
+}
+
+/** The type of a location in the full campaign source, including places players have not met. */
+export function sourceLocationType(location: EntityRef<'location'>): LocationType | undefined {
+  return (SOURCE_REGISTRIES.location as Record<string, { type?: LocationType }>)[location.key]?.type
 }
 
 /** Resolve against the full campaign source, which includes records players have not met. */

@@ -7,7 +7,7 @@ import { DmPlaceTrail } from '#/components/dm/dm-place-trail'
 import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { DmReadyScenes } from '#/components/dm/dm-ready-scenes'
 import { ArcIcon } from '#/lib/arc-icons'
-import { arcs, scenes, sourceLocationParent, table } from '#/lib/dm-campaign'
+import { arcs, scenes, sourceLocationParent, sourceLocationType, table } from '#/lib/dm-campaign'
 import {
   type OverviewScene,
   groupScenesByArc,
@@ -151,7 +151,7 @@ function SceneLayout({
     ))
   ) : (
     <div className="grid grid-cols-1 gap-4">
-      {groupScenesByPlace(items).map((group) => (
+      {groupScenesByPlace(items, sourceLocationType).map((group) => (
         <section
           key={group.place.key}
           className="border-border grid grid-cols-1 content-start gap-1 rounded-lg border p-3"
