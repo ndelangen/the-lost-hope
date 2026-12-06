@@ -953,6 +953,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/garran-comes-for-the-cruiser.webp',
   },
   {
+    id: 'scenes-whose-ship-now',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/whose-ship-now.webp',
+    repositoryPath: 'assets/images/content/scenes/whose-ship-now.webp',
+  },
+  {
     id: 'scenes-the-helm',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-helm.webp',
