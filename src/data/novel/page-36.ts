@@ -24,7 +24,7 @@ export default createPage({
       layout: 'halves',
       panels: [
         { event: refs.events.n2_e223, art: { from: 'event', index: 1 } },
-        { event: refs.events.n2_e223 },
+        { event: refs.events.n2_e223, art: { from: 'event', index: 2 } },
       ],
     },
   ],
