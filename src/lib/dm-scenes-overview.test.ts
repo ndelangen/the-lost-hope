@@ -101,4 +101,29 @@ describe('DM scenes overview', () => {
       'skynet_s_second_best_inn',
     ])
   })
+
+  it('lists a scene under each place it may happen, but not under a place that only holds it', () => {
+    const either = {
+      delivery: createScene({
+        name: 'A box from home',
+        location: refs.locations.skynet_s_second_best_inn,
+        alternateLocations: [refs.locations.rustmoor, refs.locations.three_sky_kingdoms],
+        setup: [['Setup.']],
+      }),
+    }
+    const order = scenesInRunningOrder({
+      table: createTable({}),
+      scenes: either,
+      arcs: {},
+      parentOf: sourceLocationParent,
+    })
+    const groups = groupScenesByPlace(order)
+    expect(groups.map((group) => [group.place.key, group.scenes.map((s) => s.key)])).toEqual([
+      ['skynet', ['delivery']],
+      ['the_old_battlefield', ['delivery']],
+    ])
+    expect(trailBelow(order[0]!, refs.locations.the_old_battlefield).map((l) => l.key)).toEqual([
+      'rustmoor',
+    ])
+  })
 })
