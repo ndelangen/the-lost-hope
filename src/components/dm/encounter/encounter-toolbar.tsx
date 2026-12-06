@@ -11,6 +11,7 @@ import {
   PanelLeftOpen,
   Repeat,
   RotateCcw,
+  Send,
   Undo2,
   UserPlus,
 } from 'lucide-react'
@@ -45,6 +46,7 @@ export function EncounterToolbar({
   onToggleScreen,
   onReset,
   onClear,
+  claude,
   beats,
 }: {
   name: string
@@ -65,6 +67,8 @@ export function EncounterToolbar({
   onToggleScreen: () => void
   onReset: () => void
   onClear: () => void
+  /** Dev only: the request to Claude, shown and hidden from the bar. */
+  claude?: { open: boolean; onToggle: () => void }
   /** The page's beats beside the fight, where it has them; the bar then shows and hides them. */
   beats?: { shown: boolean; onToggle: () => void }
 }) {
@@ -123,6 +127,18 @@ export function EncounterToolbar({
           >
             <BookOpen aria-hidden />
           </IconButton>
+          {claude ? (
+            <IconButton
+              size="lg"
+              label="Send to Claude"
+              tip="Send to Claude"
+              aria-pressed={claude.open}
+              onClick={claude.onToggle}
+              className={cn(JOINED.middle, claude.open && OPEN)}
+            >
+              <Send aria-hidden />
+            </IconButton>
+          ) : null}
           <MoreMenu
             sceneSlug={sceneSlug}
             running={running}

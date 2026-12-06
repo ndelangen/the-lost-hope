@@ -1,7 +1,7 @@
 import type { LiveStats } from './encounter'
 
-/** A drawer beside the fight: adding to it, the prep notes, or the DM screen. */
-export type EncounterDrawer = 'add' | 'notes' | 'screen'
+/** A drawer beside the fight: adding to it, the prep notes, the DM screen, or (in dev) a request to Claude. */
+export type EncounterDrawer = 'add' | 'notes' | 'screen' | 'claude'
 
 /**
  * Keyboard shortcuts while running an encounter: A adds to the fight, N opens the prep notes, ?

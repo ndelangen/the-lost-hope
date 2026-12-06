@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { LiveFightSheets } from '#/components/live-holdings'
 import type { FightSheets } from '#/components/live-store/fight-sheets'
 import { abilityKey } from '#/lib/ability-key'
+import { buildAgentRequest } from '#/lib/agent-request'
 import { concentrationDc } from '#/lib/concentration'
 import { resolveScene } from '#/lib/dm-campaign'
 import {
@@ -82,6 +83,7 @@ import { ActionButton } from './icon-button'
 import { InitiativeRail, type RosterRow } from './initiative-rail'
 import { LegendaryRow, type LegendaryGroup } from './legendary-row'
 import { PresetPicker } from './preset-picker'
+import { SendToClaudeSheet } from './send-to-claude-sheet'
 import { ConcentrationPrompt, DamagePrompt, TurnCard } from './turn-card'
 import { newConditionId, useEncounter } from './use-encounter-store'
 import { useTurnTracking } from './use-turn-tracking'
@@ -632,8 +634,34 @@ export function LiveFight({
             if (window.confirm('End this fight and clear everyone from it?'))
               updateEncounter(emptyEncounter)
           }}
+          claude={
+            import.meta.env.DEV && running
+              ? {
+                  open: drawer === 'claude',
+                  onToggle: () => setDrawer(drawer === 'claude' ? undefined : 'claude'),
+                }
+              : undefined
+          }
           beats={beats}
         />
+        {import.meta.env.DEV ? (
+          <SendToClaudeSheet
+            open={drawer === 'claude'}
+            onClose={() => setDrawer(undefined)}
+            selected={focus ? { id: focus.id, name: focus.name } : undefined}
+            build={(scope, note) =>
+              buildAgentRequest({
+                encounter,
+                facts: rows.map(({ id, name, letter, start }) => ({ id, name, letter, start })),
+                scope,
+                note,
+                page: window.location.pathname + window.location.search,
+                sceneName: scene?.name,
+                sentAt: new Date().toISOString(),
+              })
+            }
+          />
+        ) : null}
         <DmScreen open={drawer === 'screen'} onClose={() => setDrawer(undefined)} />
         {scene ? (
           <EncounterNotes
