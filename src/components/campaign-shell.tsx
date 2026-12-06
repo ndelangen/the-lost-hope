@@ -129,8 +129,9 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
           <Dices className="size-4" aria-hidden />
           Play
         </Link>
-        {/* Only a device the DM pages were opened on shows the way back to them. */}
-        {device?.dm ? (
+        {/* The DM's own dev build always shows them; elsewhere only a device the DM pages were opened
+            on shows the way back to them. */}
+        {DM_MODE_AVAILABLE || device?.dm ? (
           <DmControls
             dmMode={dmMode}
             onToggleDmMode={DM_MODE_AVAILABLE ? () => setPreference('dmMode', !dmMode) : undefined}
