@@ -41,6 +41,9 @@ function parse(raw: string | null): DeviceStore {
   }
 }
 
+/** The character this device last picked, read straight from storage, for loading ahead. */
+export const storedPc = () => parse(readRaw()).pc
+
 function subscribe(onChange: () => void) {
   addEventListener('storage', onChange)
   addEventListener(CHANGE_EVENT, onChange)

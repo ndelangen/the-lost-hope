@@ -1,6 +1,8 @@
 import { UserPlus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 
+import { abilityKey } from '#/lib/ability-key'
+import { concentrationDc } from '#/lib/concentration'
 import { resolveScene } from '#/lib/dm-campaign'
 import {
   combatantView,
@@ -16,7 +18,6 @@ import {
 } from '#/lib/dm-encounter'
 import {
   LEGENDARY_POOL,
-  abilityKey,
   addCondition,
   adjustHp,
   applyEffect,
@@ -54,7 +55,6 @@ import {
   type UseCount,
 } from '#/lib/encounter'
 import {
-  concentrationDc,
   damageReminders,
   describeOrigin,
   effectTriggerReminders,
