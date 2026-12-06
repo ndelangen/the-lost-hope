@@ -139,6 +139,17 @@ async function prepareBackgroundImage(bytes: Buffer): Promise<string> {
   return `data:image/jpeg;base64,${jpeg.toString('base64')}`
 }
 
+/** The guild-tattoo logo for the card's corner and the home card, drawn at twice its largest size. */
+async function loadLogo(): Promise<string> {
+  const png = await sharp(await readFile(join(ROOT, 'assets/images/app/logo.svg')), {
+    density: 300,
+  })
+    .resize(336, 336)
+    .png()
+    .toBuffer()
+  return `data:image/png;base64,${png.toString('base64')}`
+}
+
 function iconFor(page: PublicPageDescriptor) {
   if (page.pageKind === 'home' || page.pageKind === 'intro') return BookOpen
   if (page.pageKind === 'questions') return CircleHelp
@@ -247,7 +258,11 @@ function novelCard(page: PublicPageDescriptor, imageDataUrl: string): ReactNode 
   )
 }
 
-function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): ReactNode {
+function card(
+  page: PublicPageDescriptor,
+  imageDataUrl: string | undefined,
+  logoDataUrl: string,
+): ReactNode {
   if (page.pageKind === 'novel') {
     if (!imageDataUrl) throw new Error('The Novel social preview requires opening voyage artwork')
     return novelCard(page, imageDataUrl)
@@ -330,23 +345,13 @@ function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): Rea
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                boxSizing: 'border-box',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '999px',
-                border: '1px solid rgba(255,255,255,.25)',
-                backgroundColor: 'rgba(255,255,255,.1)',
-                fontSize: '20px',
-                fontWeight: 900,
-              }}
-            >
-              LH
-            </div>
+            <img
+              src={logoDataUrl}
+              width={48}
+              height={48}
+              alt=""
+              style={{ borderRadius: '11px', border: '1px solid rgba(255,255,255,.22)' }}
+            />
             <span
               style={{
                 fontSize: '17px',
@@ -414,7 +419,15 @@ function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): Rea
               {page.description || 'No further details have been established.'}
             </div>
           </div>
-          {imageDataUrl ? null : (
+          {page.pageKind === 'home' ? (
+            <img
+              src={logoDataUrl}
+              width={168}
+              height={168}
+              alt=""
+              style={{ borderRadius: '36px', border: '1px solid rgba(255,255,255,.22)' }}
+            />
+          ) : imageDataUrl ? null : (
             <div
               style={{
                 width: '148px',
@@ -478,6 +491,7 @@ async function generate(): Promise<void> {
   const startedAt = performance.now()
   const draw = !pathsOnly || only !== undefined
   const fonts = draw ? await loadFonts() : []
+  const logoDataUrl = draw ? await loadLogo() : ''
   const fontBytes = await Promise.all(
     ['Inter-Regular.ttf', 'Inter-Bold.ttf', 'Inter-Black.ttf'].map((file) =>
       readFile(join(FONT_DIRECTORY, file)),
@@ -500,9 +514,11 @@ async function generate(): Promise<void> {
   const renderers = await rendererVersions()
   const rendererSource = Buffer.concat(
     await Promise.all(
-      [fileURLToPath(import.meta.url), join(ROOT, 'scripts/social-image-assets.ts')].map((file) =>
-        readFile(file),
-      ),
+      [
+        fileURLToPath(import.meta.url),
+        join(ROOT, 'scripts/social-image-assets.ts'),
+        join(ROOT, 'assets/images/app/logo.svg'),
+      ].map((file) => readFile(file)),
     ),
   )
 
@@ -563,7 +579,7 @@ async function generate(): Promise<void> {
       const imagePath = images.get(page.path)
       const imageBytes = imagePath ? await readFile(imagePath) : undefined
       const imageDataUrl = imageBytes ? await prepareBackgroundImage(imageBytes) : undefined
-      const svg = await satori(card(page, imageDataUrl), {
+      const svg = await satori(card(page, imageDataUrl, logoDataUrl), {
         width: 1200,
         height: 630,
         fonts,

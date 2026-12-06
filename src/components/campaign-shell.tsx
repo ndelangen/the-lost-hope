@@ -1,5 +1,5 @@
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
-import { Menu, PanelLeftClose, PanelLeftOpen, Scroll, X } from 'lucide-react'
+import { Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 
 import { DM_MODE_AVAILABLE, DmModeContext } from '#/components/dm-mode'
@@ -8,6 +8,7 @@ import { campaign } from '#/lib/campaign'
 import type { UiPreferences } from '#/lib/ui-preferences'
 import { cn } from '#/lib/utils'
 
+import logoMark from '../../assets/images/app/logo-small.svg'
 import { DmControls } from './campaign-shell/dm-controls'
 import { CampaignShellLayout } from './campaign-shell/layout'
 import { Sidebar } from './campaign-shell/sidebar'
@@ -98,7 +99,7 @@ export function CampaignShell({ initialPreferences }: { initialPreferences: UiPr
         ) : null}
         <Link to="/" className="font-semibold tracking-tight">
           <Inline as="span" inline gap="sm">
-            <Scroll className="text-primary size-5" />
+            <img src={logoMark} alt="" width={24} height={24} className="size-6 rounded-md" />
             <span>{campaign.name}</span>
           </Inline>
         </Link>

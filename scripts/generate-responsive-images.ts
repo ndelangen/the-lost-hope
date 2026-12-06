@@ -163,19 +163,34 @@ async function generateContentImages(): Promise<Record<string, GeneratedImage>> 
   return generated
 }
 
+function appIcon(source: Buffer, size: number): Promise<Buffer> {
+  return sharp(source, { density: 300 })
+    .resize(size, size)
+    .flatten({ background: APP_ICON_BACKGROUND })
+    .png({ compressionLevel: 9 })
+    .toBuffer()
+}
+
+/**
+ * The app icons and favicon, drawn from the guild-tattoo logo. Below 48 pixels the full mark blurs,
+ * so the favicon's small sizes use the scythe-and-hood version.
+ */
 async function generateOpaqueAppIcons(): Promise<void> {
-  const source = await readFile(join(ROOT, 'assets/images/app/logo512.png'))
-  const icon = (size: number) =>
-    sharp(source)
-      .resize(size, size)
-      .flatten({ background: APP_ICON_BACKGROUND })
-      .png({ compressionLevel: 9 })
-      .toBuffer()
-  const [logo192, logo512, faviconPng] = await Promise.all([icon(192), icon(512), icon(256)])
+  const [logo, small] = await Promise.all(
+    ['logo.svg', 'logo-small.svg'].map((file) => readFile(join(ROOT, 'assets/images/app', file))),
+  )
+  const [logo192, logo512, ...favicon] = await Promise.all([
+    appIcon(logo, 192),
+    appIcon(logo, 512),
+    appIcon(small, 16),
+    appIcon(small, 24),
+    appIcon(small, 32),
+    appIcon(logo, 64),
+  ])
   await Promise.all([
     writeFile(join(ROOT, 'public/logo192.png'), logo192),
     writeFile(join(ROOT, 'public/logo512.png'), logo512),
-    writeFile(join(ROOT, 'public/favicon.ico'), await pngToIco(faviconPng)),
+    writeFile(join(ROOT, 'public/favicon.ico'), await pngToIco(favicon)),
   ])
 }
 
