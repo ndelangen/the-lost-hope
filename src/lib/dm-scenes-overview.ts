@@ -24,6 +24,8 @@ export type OverviewScene = {
   plots: readonly ScenePlot[]
   /** Where the scene happens, from the region down, without the world at the top. */
   trail: readonly LocationRef[]
+  /** The trails of the other places it may happen instead, in the same shape. */
+  alternateTrails: readonly (readonly LocationRef[])[]
 }
 
 /**
@@ -61,6 +63,7 @@ export function scenesInRunningOrder({
       pinned: pinned.has(key),
       plots: plots.get(key) ?? [],
       trail: placeTrail(scene.location, parentOf),
+      alternateTrails: scene.alternateLocations.map((location) => placeTrail(location, parentOf)),
     }
   })
 }
@@ -118,7 +121,9 @@ type PlaceSceneGroup = {
 /**
  * Scenes grouped by the settlement or site they happen in: the second step of the place trail
  * (Skynet inside the Three Sky Kingdoms), so rooms and districts join their town instead of
- * nesting another level. Groups follow the running order of their first scene.
+ * nesting another level. A scene that may happen somewhere else instead is listed under that place
+ * too, unless the other place only holds its own (the sea above the Caves). Groups follow the
+ * running order of their first scene.
  */
 export function groupScenesByPlace(scenes: readonly OverviewScene[]): PlaceSceneGroup[] {
   const groups = new Map<
@@ -126,21 +131,32 @@ export function groupScenesByPlace(scenes: readonly OverviewScene[]): PlaceScene
     { place: LocationRef; region: LocationRef[]; scenes: OverviewScene[] }
   >()
   for (const item of scenes) {
-    const depth = Math.min(1, item.trail.length - 1)
-    const place = item.trail[depth]!
-    const group = groups.get(place.key) ?? {
-      place,
-      region: item.trail.slice(0, depth),
-      scenes: [],
+    const holdsMain = (trail: readonly LocationRef[]) =>
+      item.trail.some((step) => step.key === trail.at(-1)!.key)
+    const trails = [item.trail, ...item.alternateTrails.filter((trail) => !holdsMain(trail))]
+    const listed = new Set<string>()
+    for (const trail of trails) {
+      const depth = Math.min(1, trail.length - 1)
+      const place = trail[depth]!
+      if (listed.has(place.key)) continue
+      listed.add(place.key)
+      const group = groups.get(place.key) ?? {
+        place,
+        region: trail.slice(0, depth),
+        scenes: [],
+      }
+      group.scenes.push(item)
+      groups.set(place.key, group)
     }
-    group.scenes.push(item)
-    groups.set(place.key, group)
   }
   return [...groups.values()]
 }
 
 /** The part of a scene's trail below its group's place, such as the inn inside Skynet. */
 export function trailBelow(item: OverviewScene, place: LocationRef): LocationRef[] {
-  const index = item.trail.findIndex((step) => step.key === place.key)
-  return index === -1 ? [...item.trail] : item.trail.slice(index + 1)
+  for (const trail of [item.trail, ...item.alternateTrails]) {
+    const index = trail.findIndex((step) => step.key === place.key)
+    if (index !== -1) return trail.slice(index + 1)
+  }
+  return [...item.trail]
 }
