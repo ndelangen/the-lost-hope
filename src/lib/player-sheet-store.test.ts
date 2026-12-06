@@ -8,6 +8,7 @@ import {
   cast,
   deathSave,
   longRest,
+  spendDmToken,
   takeDamage,
   stackId,
   toggleAttunement,
@@ -152,6 +153,15 @@ describe('the sheet and the live store', () => {
     const undone = applyChange(stored, changeOf(hurt, before)!, NOW)
     expect(playStateOf(undone, sheet.maxHp, explain)).toEqual(before)
     expect(after.hp).toBe(sheet.maxHp)
+  })
+
+  it('reads a sheet without token counts as none, and stores a spent DM token as a step', () => {
+    const stored = { ...freshSheet(40), dmTokens: 2 }
+    const before = playStateOf(stored, 40, explain)
+    expect(before).toMatchObject({ dmTokens: 2, curseTokens: 0 })
+    const change = changeOf(before, spendDmToken(before).state)
+    expect(change).toEqual({ step: { dmTokens: -1 } })
+    expect(applyChange(stored, change!, NOW).dmTokens).toBe(1)
   })
 
   it('never shows more hit points than the build allows', () => {

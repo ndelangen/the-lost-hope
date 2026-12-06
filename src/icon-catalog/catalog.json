@@ -240290,7 +240290,8 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/token.html",
       "usedIn": [
-        "src/components/dm/party-tokens.tsx",
+        "src/components/dm/players/pc-row.tsx",
+        "src/components/player-sheet/numbers-strip.tsx",
         "src/data/items/nimbus-casino-vip-card.ts",
         "src/data/locations/borris-s-gambling-den.ts",
         "src/lib/item-icons.tsx",
@@ -271493,7 +271494,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/circle",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/action-row.tsx"
+      ]
     },
     {
       "id": "lucide/CircleArrowDown",
@@ -281227,6 +281230,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/eye",
       "usedIn": [
+        "src/components/dm/players/effects-panel.tsx",
         "src/components/player-sheet/roleplay-tab.tsx",
         "src/lib/ability-icons.tsx"
       ]
@@ -281301,6 +281305,9 @@
       "usedIn": [
         "src/components/campaign-shell/dm-controls.tsx",
         "src/components/dm/dm-item-brief.tsx",
+        "src/components/dm/players/effects-panel.tsx",
+        "src/components/dm/players/party-strip.tsx",
+        "src/components/dm/players/pc-row.tsx",
         "src/components/search/site-hit-meta.tsx",
         "src/lib/condition-icons.tsx",
         "src/routes/dm/locations/$slug.tsx"
@@ -285025,6 +285032,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/focus",
       "usedIn": [
+        "src/components/dm/players/pc-row.tsx",
         "src/components/player-sheet/action-list.tsx",
         "src/components/player-sheet/cast-buttons.tsx",
         "src/components/player-sheet/concentration-section.tsx"
@@ -286920,7 +286928,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/gamepad-2",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/players/pc-row.tsx"
+      ]
     },
     {
       "id": "lucide/GamepadDirectional",
@@ -287225,7 +287235,10 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/gift",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/players/give-panel.tsx",
+        "src/components/dm/players/pc-row.tsx"
+      ]
     },
     {
       "id": "lucide/GitBranch",
@@ -290397,7 +290410,8 @@
       "usedIn": [
         "src/components/dm/dm-foretold-panel.tsx",
         "src/components/dm/encounter/turn-card.tsx",
-        "src/components/foretold-list.tsx"
+        "src/components/foretold-list.tsx",
+        "src/components/player-sheet/action-row.tsx"
       ]
     },
     {
@@ -299843,12 +299857,11 @@
         "src/components/deck-table.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
-        "src/components/dm/party-tokens.tsx",
+        "src/components/dm/players/pc-row.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/bag-tab.tsx",
-        "src/components/player-sheet/controls.tsx",
-        "src/components/player-sheet/effects-section.tsx"
+        "src/components/player-sheet/controls.tsx"
       ]
     },
     {
@@ -305690,7 +305703,7 @@
         "src/components/dm/encounter/preset-buttons.tsx",
         "src/components/dm/encounter/preset-picker.tsx",
         "src/components/dm/new-place-on-map.tsx",
-        "src/components/dm/party-tokens.tsx",
+        "src/components/dm/players/pc-row.tsx",
         "src/components/dm/shop/add-from-library.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
         "src/components/player-sheet/action-detail.tsx",
@@ -319407,6 +319420,8 @@
       "sourceUrl": "https://lucide.dev/icons/star",
       "usedIn": [
         "src/components/deck-card-face.tsx",
+        "src/components/dm/players/party-strip.tsx",
+        "src/components/dm/players/pc-row.tsx",
         "src/components/player-sheet/numbers-strip.tsx",
         "src/lib/card-icons.tsx"
       ]
@@ -323836,7 +323851,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/triangle",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/action-row.tsx"
+      ]
     },
     {
       "id": "lucide/TriangleDashed",
@@ -324384,6 +324401,7 @@
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
         "src/components/player-sheet/action-detail.tsx",
+        "src/components/player-sheet/action-row.tsx",
         "src/components/player-sheet/combat-tab.tsx",
         "src/components/player-sheet/history-sheet.tsx",
         "src/components/player-sheet/sheet-header.tsx",
@@ -326090,6 +326108,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/users-round",
       "usedIn": [
+        "src/components/dm/dm-quick-links.tsx",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -328407,6 +328426,7 @@
         "src/components/dm/encounter/turn-card.tsx",
         "src/components/dm/location-parent-picker.tsx",
         "src/components/dm/pending-moves-bar.tsx",
+        "src/components/dm/players/effects-panel.tsx",
         "src/components/dm/shop/stock-list.tsx",
         "src/components/image-viewer.tsx",
         "src/components/player-screen/player-screen-dock.tsx",

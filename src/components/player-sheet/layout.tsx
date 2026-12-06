@@ -25,7 +25,7 @@ export function SheetSection({
     <section id={id} className="grid min-w-0 scroll-mt-40 gap-2">
       <h2
         className={cn(
-          'flex min-h-5 items-center gap-2 text-xs font-bold tracking-wider uppercase [&_svg]:size-4',
+          'flex min-h-5 min-w-0 items-center gap-2 text-xs font-bold tracking-wider uppercase [&_svg]:size-4',
           className ?? 'text-muted-foreground',
         )}
       >

@@ -7,11 +7,10 @@ import { DmPastScenes } from '#/components/dm/dm-past-scenes'
 import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { DmReadyScenes } from '#/components/dm/dm-ready-scenes'
 import { DmSceneRow } from '#/components/dm/dm-scene-row'
-import { PartyTokens } from '#/components/dm/party-tokens'
 import { useEffectLiveState } from '#/components/dm/use-effect-live-state'
-import { useTokenCounts } from '#/components/dm/use-token-counts'
+import { LivePartyStrip } from '#/components/live-holdings'
 import { campaignEvents, campaignToday, foretoldSources, liveEffects, pcs } from '#/lib/campaign'
-import { arcs, scenes, sourceLocationParent, table, tokens } from '#/lib/dm-campaign'
+import { arcs, scenes, sourceLocationParent, table } from '#/lib/dm-campaign'
 import { buildDashboard, lastKnownLocations, playedEvent, runningOrder } from '#/lib/dm-dashboard'
 import { scenesInRunningOrder } from '#/lib/dm-scenes-overview'
 import {
@@ -27,7 +26,6 @@ import {
   restoreEffect,
 } from '#/lib/effect-reminders'
 import { foretoldEntries } from '#/lib/foretold'
-import { tokenRows } from '#/lib/pc-tokens'
 
 export const Route = createFileRoute('/dm/')({
   head: () => ({
@@ -53,13 +51,13 @@ function DmDashboard() {
   const live = useEffectLiveState(campaignToday())
   const candidates = liveEffects()
   const inPlay = live.state ? effectsInPlay(live.state, candidates) : []
-  const tokenCounts = useTokenCounts(tokenRows(pcs, tokens))
   const today = live.state?.day ?? campaignToday()
   const foretold = foretoldEntries(foretoldSources(), today)
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_12rem]">
       <div className="grid min-w-0 grid-cols-1 content-start gap-5">
+        <LivePartyStrip />
         {live.state ? (
           <DmEffectsPanel
             state={live.state}
@@ -101,11 +99,6 @@ function DmDashboard() {
         )}
         <DmReadyScenes scenes={ready} />
         <DmPastScenes scenes={past} />
-        <PartyTokens
-          rows={tokenCounts.rows}
-          onAdjust={import.meta.env.DEV ? (...step) => void tokenCounts.adjust(...step) : undefined}
-          error={tokenCounts.error}
-        />
         <h2 className="text-xl font-bold">By location</h2>
         {tree.map((node) => (
           <DmLocationBranch key={node.location.key} node={node} depth={0} />
