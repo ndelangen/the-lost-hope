@@ -64,12 +64,18 @@ const Item = deriveSlug(
       craftedBy: EntityRefSchema.nullable().describe(
         'The entity that crafted the item, or null when its maker is unknown',
       ),
-      quantity: z
-        .number()
-        .int()
-        .positive()
+      container: z
+        .literal(true)
         .optional()
-        .describe('The number represented when this item is a stack rather than a unique object'),
+        .describe(
+          'It holds other items, such as a chest. An item that is a library entry also holds things when that entry does',
+        ),
+      stack: z
+        .literal(true)
+        .optional()
+        .describe(
+          'Several of it are one stack with a count, such as trade goods; without it the item is one of a kind',
+        ),
       notes: Content.optional().describe('Identity or flavor not represented by structured fields'),
       foretold: z
         .array(

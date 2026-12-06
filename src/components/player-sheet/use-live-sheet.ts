@@ -2,8 +2,10 @@
 import { useConvexConnectionState, useMutation, useQuery } from 'convex/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import type { Coin } from '#/lib/player-sheet'
+
 import { api } from '../../../convex/_generated/api'
-import { applyChange, type SheetChange, type SheetFields } from '../../../convex/model'
+import { applyChange, takeOut, type SheetChange, type SheetFields } from '../../../convex/model'
 
 /** A change that has been waiting this long shows as not saved yet, even while connected. */
 const SLOW_MS = 1500
@@ -33,6 +35,23 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
       // The store will refuse it too, and say why.
     }
   })
+  const sendGift = useMutation(api.sheets.give).withOptimisticUpdate((local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.from })
+    if (!current) return
+    try {
+      const { rest } = takeOut(current.inventory, args.id, args.count)
+      local.setQuery(api.sheets.get, { pc: args.from }, { ...current, inventory: rest })
+    } catch {
+      // The store will refuse it too, and say why.
+    }
+  })
+  const sendCoins = useMutation(api.sheets.giveCoins).withOptimisticUpdate((local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.from })
+    if (!current || current.coins[args.coin] < args.amount) return
+    const coins = { ...current.coins, [args.coin]: current.coins[args.coin] - args.amount }
+    local.setQuery(api.sheets.get, { pc: args.from }, { ...current, coins })
+  })
+  const withSheets = useQuery(api.sheets.pcs)
   const connection = useConvexConnectionState()
   const [pending, setPending] = useState(0)
   const [slow, setSlow] = useState(false)
@@ -67,6 +86,17 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     [change, pc],
   )
 
+  const give = useCallback(
+    (to: string, id: string, count: number, unique: boolean) =>
+      sendGift({ from: pc, to, id, count, unique }),
+    [sendGift, pc],
+  )
+
+  const giveCoins = useCallback(
+    (to: string, coin: Coin, amount: number) => sendCoins({ from: pc, to, coin, amount }),
+    [sendCoins, pc],
+  )
+
   const fields = useMemo((): SheetFields | undefined => {
     if (!stored) return undefined
     const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...rest } = stored
@@ -78,6 +108,12 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     /** The stored sheet, undefined while it loads or is being created. */
     fields,
     apply,
+    /** Hand some of an entry to another PC; it fails when the store refuses. */
+    give,
+    /** Hand coins of one kind to another PC; it fails when the store refuses. */
+    giveCoins,
+    /** The PCs with a live sheet, who can be handed things; undefined while it loads. */
+    withSheets,
     /** Changes that have not reached the store: shown once offline or slow, not on every tap. */
     unsaved: offline || slow ? pending : 0,
     /** Connected before and not now: the first connection still being made is not "offline". */

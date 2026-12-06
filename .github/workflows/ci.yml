@@ -310,7 +310,8 @@ jobs:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
         run: |
           : "${CONVEX_DEPLOY_KEY:?Set the Convex production deploy key}"
-          bunx convex deploy --yes
+          # For one release only: move the stored sheets to inventory entries with ids and containers.
+          bunx convex deploy --yes --run migrations:containersAreItems
           echo "Convex functions deployed for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish on Netlify

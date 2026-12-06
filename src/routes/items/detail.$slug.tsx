@@ -87,7 +87,6 @@ function ItemPage() {
           </Stack>
         ) : null}
         {crafter ? <Relationship label="Crafted by" relationship={crafter} /> : null}
-        {item.quantity ? <Attribute label="Quantity" value={String(item.quantity)} /> : null}
       </Grid>
 
       {item.notes ? <ContentRenderer content={item.notes} /> : null}

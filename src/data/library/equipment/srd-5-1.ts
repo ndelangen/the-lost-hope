@@ -203,6 +203,7 @@ export default createEquipment({
   },
   saddlebags: {
     name: 'Saddlebags',
+    container: true,
     category: 'Tack and Harness',
     price: { amount: 4, coin: 'gp' },
     weight: 8,
