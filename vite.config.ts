@@ -5,6 +5,7 @@ import viteReact from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import type { Connect, Plugin } from 'vite'
 
+import { agentRequestsPlugin } from './scripts/agent-requests.ts'
 import { devRecordsPlugin } from './scripts/dev-records.ts'
 import { dmAuthoringPlugin } from './scripts/dm-authoring.ts'
 import { generateRefs, REFERENCE_SOURCE_PATHS } from './scripts/generate-refs.ts'
@@ -148,6 +149,7 @@ const config = defineConfig(({ mode }) => {
       libraryCatalogPlugin(),
       dmAuthoringPlugin(),
       devRecordsPlugin(),
+      agentRequestsPlugin(),
       playPacksPlugin(),
       iconModulesPlugin(),
       tanstackStart({

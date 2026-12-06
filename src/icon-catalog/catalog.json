@@ -309900,7 +309900,9 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/send",
       "usedIn": [
-        "src/components/correction-form.tsx"
+        "src/components/correction-form.tsx",
+        "src/components/dm/encounter/encounter-toolbar.tsx",
+        "src/components/dm/encounter/send-to-claude-sheet.tsx"
       ]
     },
     {
@@ -328433,6 +328435,7 @@
         "src/components/dm/encounter/dm-screen.tsx",
         "src/components/dm/encounter/encounter-notes.tsx",
         "src/components/dm/encounter/preset-buttons.tsx",
+        "src/components/dm/encounter/send-to-claude-sheet.tsx",
         "src/components/dm/encounter/status-layout.tsx",
         "src/components/dm/encounter/turn-card.tsx",
         "src/components/dm/location-parent-picker.tsx",

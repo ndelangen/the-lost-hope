@@ -24,6 +24,16 @@ data changes.
   data, and `open_questions` are unknowns: do not invent their answers as fact.
 - The server is read-only. Edit canon in `src/data/` following `src/data/AGENTS.md`.
 
+## Fight requests
+
+In local dev the fight on `/dm/now` has a "Send to Claude" button. It saves the DM's note and the
+fight's state (`src/lib/agent-request.ts`) to `output/agent-requests/<time>.json` on this machine.
+When the DM asks you to pick up fight requests, read the files there, oldest first. Each names
+records by ref and holds the fight's own values (overrides, HP, spent uses, conditions, effects),
+with `start` giving what the record says. Make lasting changes in `src/data/` on a branch, run
+`check_idea` on story changes, and show the DM the diff before shipping. Once a request is done,
+move its file into `output/agent-requests/done/`.
+
 ## Toolchain
 
 - Use Bun for dependency management and scripts. The lockfile and Netlify build both use Bun.
