@@ -466,36 +466,7 @@ export default createPublicationMonsters({
               rules.invisible,
               ' with it. Second Wind (Recharges after a Short or Long Rest. Theara regains ',
               { roll: '1d10', bonus: 6 },
-              ' hit points. DM ',
-              { ability: 'appendix' },
-              ': NPC Summary Glorghakt (GLORE-gakkt). Commonly known as "Glor", Glorghakt is an ambassador from Ryxyg. Although it is normally very brief and concise when dealing with other races, it can become very animated and almost friendly if presented with appropriate gifts (brains from intelligent races, especially if the brain came from a creature that had arcane talent).',
-            ],
-          },
-          {
-            key: 'arrizz-uh-reez',
-            name: 'Arrizz (uh-REEZ)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              "Male drow. Fled from his home in the Underdark and picked up a strange fungal infection in his travels-his mind just hasn't been the same since. May have interacted with the characters in a previous adventure.",
-            ],
-          },
-          {
-            key: 'theara-gravelthumb-tar-uh',
-            name: 'Theara Gravelthumb (TAR-uh)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Theara is a female duergar that was recently slain by a party of githyanki and intellect devourers in the employ of Rogue Thought. One of the devourers has since taken up residence in Theara\'s corpse and plans to use her form to infiltrate several cities and trading posts in the Underdark. She is cunning and makes every attempt to escape, but is completely beholden to Rogue Thought-she will do anything to please it. Xicvizt, aka "Rogue Thought" (chee-VEET). Xicvizt and Glorghakt hail from the same pool and were brought into existence from the same community, but they could not be more different. Several months ago Xicvizt discovered an alien presence in the Underdark and upon investigation was smitten by its raw power and majesty - for Xicvizt had discovered how to communicate with the demon lord Graz\'zt. In short order, it left the pool and turned its back on the elder brain so that it might create a lair in an area of faerzress. Drawing power from the demon lord in the form of warlock powers, Xicvizt does not desire to kill humanoids outright-it would much rather dine upon them…slowly.',
-            ],
-          },
-          {
-            key: 'appendix',
-            name: 'Appendix',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'The Brain Teaser Please refer to the "This Brain is TOO MANY BRAINS!" section o encounter for the characters. You may wish to print these symbols o ink does not show through the paper.     of the adventure for full directions on how to run this puzzle on thick cardstock, or place them in dark card sleeves so that the',
+              ' hit points.',
             ],
           },
         ],

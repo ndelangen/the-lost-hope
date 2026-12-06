@@ -565,128 +565,6 @@
   },
   {
     "type": "monsters",
-    "slug": "galvan",
-    "name": "Galvan",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-52d227f1e1627e5562b6e988",
-        "label": "Rise of Tiamat",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 110",
-              "Hit dice · 17d8 + 34",
-              "Challenge · 7",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 11",
-              "Strength · 11",
-              "Dexterity · 18",
-              "Constitution · 14",
-              "Intelligence · 13",
-              "Wisdom · 12",
-              "Charisma · 16",
-              "Creature tags · human",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 7. Named abilities include 5etools Note, Special Equipment, Draconic Majesty."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Wis +4", "Wisdom +4"]
-          },
-          {
-            "title": "Alternate armor classes",
-            "lines": ["17 · with the Blue Dragon Mask"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Shortsword · melee · +7 to hit · reach 5 ft. · 1d6 + 3 piercing"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +6, Stealth +7"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic, Infernal"]
-          },
-          {
-            "title": "Damage resistances",
-            "lines": ["one of the following: acid, cold, fire, lightning, poison"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["lightning"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": [
-              "5etools Note · Dragonsoul · Blue Dragon Mask",
-              "Special Equipment · Blue Dragon Mask",
-              "Draconic Majesty",
-              "Lingering Shock · Reactions unavailable",
-              "Legendary Resistance (1/Day)",
-              "Dragon Fanatic · Charmed · Frightened",
-              "Fanatic Advantage · 3d6",
-              "Limited Flight",
-              "Pack Tactics · within 5 feet · Incapacitated"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Shortsword · Melee attack · +7 to hit · 1d6 + 3 piercing damage · 3d6 · reach 5 ft.",
-              "Orb of Dragon's Breath (3/Day) · Ranged attack · +7 to hit · 6d8 · range 90 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Dragonsoul"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The Rise of Tiamat, p. 9 · https://5e.tools/bestiary.html#galvan_rot",
-              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
-              "Dragonsoul (creature) · https://5e.tools/bestiary.html#dragonsoul_rot",
-              "Blue Dragon Mask (item) · https://5e.tools/items.html#blue%20dragon%20mask_rotos",
-              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
-              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#galvan_rot"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/galvan.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "galvan-magen",
     "name": "Galvan Magen",
     "summary": "",
@@ -10721,41 +10599,6 @@
   },
   {
     "type": "monsters",
-    "slug": "gnawb",
-    "name": "Gnawb",
-    "summary": "",
-    "group": "Dragon",
-    "printings": [
-      {
-        "id": "printing-dcdc02ac18b587bc0d46fea9",
-        "label": "DDEP1 - Corruption in Kryptgarden",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 21",
-              "Hit points · 385",
-              "Challenge · 22",
-              "Size · Gargantuan",
-              "Type · Dragon",
-              "Speed · walk 40 ft."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Dragon"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/gnawb-dd2bc592aa27128f.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "gnoll",
     "name": "Gnoll",
     "group": "Humanoid",
@@ -12350,6 +12193,80 @@
             "key": "ddex1_12_raiders_of_the_twilight_marsh"
           }
         }
+      },
+      {
+        "id": "printing-6dff6d123e2b5d5afc3dc775",
+        "label": "Adventure with Muk",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 7",
+              "Hit points · 7",
+              "Challenge · 1/4",
+              "Size · Small",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Initiative · 2",
+              "Strength · 8",
+              "Dexterity · 14",
+              "Constitution · 10",
+              "Intelligence · 10",
+              "Wisdom · 8",
+              "Charisma · 8",
+              "Creature tags · goblinoid",
+              "Alignment · neutral evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Small humanoid with challenge rating 1/4. Named abilities include Nimble Escape, Catch me if you can!, Scimitar."
+            ]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Nimble Escape"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Catch me if you can!",
+              "Scimitar · melee · +4 to hit · 1d6 + 2 slashing (hit)",
+              "Shortbow · ranged · +4 to hit · 1d6 + 2 piercing (hit)"
+            ]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Nimble Escape · Disengage · Hide"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Catch me if you can! · DC 15",
+              "Scimitar · Melee attack · +4 to hit · 1d6 +2 slashing damage",
+              "Shortbow · Ranged attack · +4 to hit · 1d6 + 2 piercing damage"
+            ]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Adventure with Muk, p. 32 · https://5e.tools/bestiary.html#dum-dum%20goblin_awm",
+              "Disengage (action) · https://5e.tools/actions.html#disengage_phb",
+              "Hide (action) · https://5e.tools/actions.html#hide_phb"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#dum-dum%20goblin_awm",
+        "variantName": "Dum-Dum Goblin",
+        "art": [
+          {
+            "file": "/assets/library/creatures/dum-dum-goblin.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -13557,35 +13474,16 @@
       {
         "id": "printing-7a0095f5a8f11e066892a147",
         "label": "DDAL04-14 - The Darklord",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 56",
-              "Hit dice · 8d8 + 16",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 16",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 8",
-              "Wis · 10",
-              "Cha · 13"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "goblyn"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Claws · melee · +6 to hit · reach 5 ft. · 1d6 + 3 slashing",
-              "Bite · melee · +6 to hit · reach 5 ft. · 2d8 + 6 slashing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_14_the_darklord"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       },
       {
         "id": "printing-2275d4ef7e1ba0c766e5fb46",
@@ -16594,92 +16492,6 @@
       }
     ],
     "groups": ["Fiend"]
-  },
-  {
-    "type": "monsters",
-    "slug": "great-chief-halric-bonesnapper",
-    "name": "Great Chief Halric Bonesnapper",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-74f48b8618d27317c61e228a",
-        "label": "Storm King's Thunder",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 99",
-              "Hit dice · 9d8 + 27",
-              "Challenge · 2",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 16",
-              "Dexterity · 12",
-              "Constitution · 17",
-              "Intelligence · 9",
-              "Wisdom · 11",
-              "Charisma · 9",
-              "Creature tags · human",
-              "Alignment · chaotic evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Medium humanoid with challenge rating 2. Named abilities include Reckless, Greataxe +1."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["coastal", "mountain", "hill", "arctic", "forest", "desert"]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Greataxe +1 · melee · +6 to hit · reach 5 ft. · 1d12 + 4 slashing"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Bothii, Common"]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Reckless · start of its next turn"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Greataxe +1 · Melee attack · +6 to hit · 1d12 + 4 slashing damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Berserker"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Storm King's Thunder, p. 89 · https://5e.tools/bestiary.html#great%20chief%20halric%20bonesnapper_skt",
-              "Hide armor (item) · https://5e.tools/items.html#hide%20armor_phb",
-              "Berserker (creature) · https://5e.tools/bestiary.html#berserker_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#great%20chief%20halric%20bonesnapper_skt"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/great-chief-halric-bonesnapper.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
   },
   {
     "type": "monsters",
@@ -22766,35 +22578,16 @@
       {
         "id": "printing-407cd2a76869a43de09c359e",
         "label": "DDEX1-10 - Tyranny in Phlan",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 85",
-              "Hit dice · 10d10 + 30",
-              "Challenge · 4",
-              "Size · Large",
-              "Type · Giant",
-              "Speed · walk 40 ft.",
-              "Str · 21",
-              "Dex · 8",
-              "Con · 17",
-              "Int · 6",
-              "Wis · 10",
-              "Cha · 8"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "half_dragon_ettin"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Battleaxe · melee · +7 to hit · reach 5 ft. · 2d8 + 5 slashing",
-              "Morningstar · melee · +7 to hit · reach 5 ft. · 2d8 + 5 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_10_tyranny_in_phlan"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -22815,35 +22608,16 @@
       {
         "id": "printing-6f25bb4d8a59c44e0a17a769",
         "label": "DDEX1-12 - Raiders of the Twilight Marsh",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 84",
-              "Hit dice · 8d10 + 40",
-              "Challenge · 5",
-              "Size · Large",
-              "Type · Giant",
-              "Speed · walk 30 ft.",
-              "Str · 18",
-              "Dex · 13",
-              "Con · 20",
-              "Int · 7",
-              "Wis · 9",
-              "Cha · 7"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "half_dragon_troll"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Bite · melee · +7 to hit · reach 5 ft. · 1d6 + 4 piercing",
-              "Claw · melee · +7 to hit · reach 5 ft. · 2d6 + 4 slashing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_12_raiders_of_the_twilight_marsh"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Giant"],
@@ -24620,135 +24394,18 @@
       {
         "id": "printing-6d841768350af36bb88064a5",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 153",
-              "Hit dice · 18d12 + 36",
-              "Challenge · 9",
-              "Type · Undead",
-              "Speed · 0 ft., fly 40 ft. (hover)",
-              "XP · 5000",
-              "Str · 10",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 8",
-              "Wis · 16",
-              "Cha · 18"
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Huge Undead, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Saves Wis +7, Cha +8. Intimidation +8, Perception +7. Resists acid, fire, lightning, thunder, and bludgeoning, piercing, and slashing from mundane attacks. Immune to cold, necrotic, and poison damage and to Charmed, Dazed, Exhaustion, Flanked, Frightened, Grappled, Paralyzed, Petrified, Poisoned, Prone, and Restrained. Darkvision 120 ft., passive Perception 17. Telepathy 60 ft."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Skirmisher"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Incorporeal Cloud. The haunt and another creature can occupy the same space. It can pass through creatures and objects, treating their spaces as difficult terrain. Ending a turn inside an object deals 5 (1d10) force damage to it.\nInvisibility. The haunt is Invisible."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Spectral Wrath attacks.\nSpectral Wrath. Melee spell attack, +8 to hit, reach 0 ft., one target sharing the haunt’s space. Hit 17 (2d12 + 4) force.\nWave of Despair (recharge 5–6). Each enemy within 20 ft. of the haunt makes a DC 16 Wisdom save against 33 (6d10) psychic damage, halved on success."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Possess Object. Magically manipulate a Large or smaller object within 30 ft. that another creature is neither wearing nor carrying. The haunt can perform precise tasks with the object. With the same bonus action, it can throw the object as far as 30 ft. in any direction or attack a creature within 30 ft. of the object with it. The attack is +8 to hit and deals 15 (2d10 + 4) bludgeoning, or piercing or slashing if the GM judges that more appropriate to the object."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485876-haunt",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/430/1000/1000/638512253920483228.png"
-      },
-      {
-        "id": "printing-852cc514a552dbb9b3425b1f",
-        "label": "Where Evil Lives",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 153",
-              "Hit dice · 18d12 + 36",
-              "Challenge · 9",
-              "Type · Undead",
-              "Speed · 0 ft., fly 40 ft. (hover)",
-              "XP · 5000",
-              "Str · 10",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 8",
-              "Wis · 16",
-              "Cha · 18"
-            ]
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/430/1000/1000/638512253920483228.png",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "haunt"
           },
-          {
-            "title": "Classification",
-            "lines": ["Huge Undead, typically chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Saves Wis +7, Cha +8. Intimidation +8, Perception +7. Resists acid, fire, lightning, thunder, and bludgeoning, piercing, and slashing from mundane attacks. Immune to cold, necrotic, and poison damage and to Charmed, Dazed, Exhaustion, Flanked, Frightened, Grappled, Paralyzed, Petrified, Poisoned, Prone, and Restrained. Darkvision 120 ft., passive Perception 17. Telepathy 60 ft."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Skirmisher"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Incorporeal Cloud. The haunt and another creature can occupy the same space. It can pass through creatures and objects, treating their spaces as difficult terrain. Ending a turn inside an object deals 5 (1d10) force damage to it.\nInvisibility. The haunt is Invisible."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make two Spectral Wrath attacks.\nSpectral Wrath. Melee spell attack, +8 to hit, reach 0 ft., one target sharing the haunt’s space. Hit 17 (2d12 + 4) force.\nWave of Despair (recharge 5–6). Each enemy within 20 ft. of the haunt makes a DC 16 Wisdom save against 33 (6d10) psychic damage, halved on success."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": [
-              "Possess Object. Magically manipulate a Large or smaller object within 30 ft. that another creature is neither wearing nor carrying. The haunt can perform precise tasks with the object. With the same bonus action, it can throw the object as far as 30 ft. in any direction or attack a creature within 30 ft. of the object with it. The attack is +8 to hit and deals 15 (2d10 + 4) bludgeoning, or piercing or slashing if the GM judges that more appropriate to the object."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Ruins of Wrathrock, p. 129. Tomb of the Keeper, p. 174. Mount Brazen, p. 286."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Uses the verified Flee, Mortals! stat block for this creature. Check this publication for encounter-specific changes.",
-              "Ruins of Wrathrock, area J3. When the first character passes halfway into a chamber, each character who fails a DC 20 Wisdom (Perception) check is surprised by two haunts. They open with Wave of Despair."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4485876-haunt",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/430/1000/1000/638512253920483228.png"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -28098,6 +27755,69 @@
             "key": "storm_king_s_thunder"
           }
         }
+      },
+      {
+        "id": "printing-4d2d83a2bd606174412b5fc4",
+        "label": "Adventure with Muk",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 13",
+              "Hit points · 105",
+              "Challenge · 4",
+              "Size · Huge",
+              "Type · Giant",
+              "Speed · walk 40 ft.",
+              "Initiative · -1",
+              "Strength · 21",
+              "Dexterity · 8",
+              "Constitution · 19",
+              "Intelligence · 5",
+              "Wisdom · 9",
+              "Charisma · 6",
+              "Alignment · chaotic evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Huge giant with challenge rating 4. Named abilities include Greatclub, Rock."
+            ]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Multiattack",
+              "Greatclub · melee · +8 to hit · 3d8 + 5 bludgeoning (hit)",
+              "Rock · ranged · +8 to hit · 3d10 + 5 bludgeoning (hit)"
+            ]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Multiattack",
+              "Greatclub · Melee attack · +8 to hit · 3d8 + 5 bludgeoning damage",
+              "Rock · Ranged attack · +8 to hit · 3d10 + 5 bludgeoning damage"
+            ]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Adventure with Muk, p. 34 · https://5e.tools/bestiary.html#hill%20giant%2C%20blorbo_awm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#hill%20giant%2c%20blorbo_awm",
+        "variantName": "Blorbo",
+        "art": [
+          {
+            "file": "/assets/library/creatures/hill-giant-blorbo.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -28291,78 +28011,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/hill-giant-subchief.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "hill-giant-blorbo",
-    "name": "Hill Giant, Blorbo",
-    "summary": "",
-    "group": "Giant",
-    "printings": [
-      {
-        "id": "printing-4d2d83a2bd606174412b5fc4",
-        "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 105",
-              "Challenge · 4",
-              "Size · Huge",
-              "Type · Giant",
-              "Speed · walk 40 ft.",
-              "Initiative · -1",
-              "Strength · 21",
-              "Dexterity · 8",
-              "Constitution · 19",
-              "Intelligence · 5",
-              "Wisdom · 9",
-              "Charisma · 6",
-              "Alignment · chaotic evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Huge giant with challenge rating 4. Named abilities include Greatclub, Rock."
-            ]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Multiattack",
-              "Greatclub · melee · +8 to hit · 3d8 + 5 bludgeoning (hit)",
-              "Rock · ranged · +8 to hit · 3d10 + 5 bludgeoning (hit)"
-            ]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Multiattack",
-              "Greatclub · Melee attack · +8 to hit · 3d8 + 5 bludgeoning damage",
-              "Rock · Ranged attack · +8 to hit · 3d10 + 5 bludgeoning damage"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventure with Muk, p. 34 · https://5e.tools/bestiary.html#hill%20giant%2C%20blorbo_awm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#hill%20giant%2c%20blorbo_awm"
-      }
-    ],
-    "groups": ["Giant"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/hill-giant-blorbo.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -42992,82 +42640,17 @@
       {
         "id": "printing-34d80dc96def4311a9ad3e50",
         "label": "Lost Mine of Phandelver",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 16",
-              "Hit points · 45",
-              "Challenge · 1",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 200",
-              "Str · 15",
-              "Dex · 14",
-              "Con · 13",
-              "Int · 8",
-              "Wis · 11",
-              "Cha · 9"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/287862-king-grol",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "king_grol"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Cragmaw Castle", "King’s Quarters", "Neverwinter Wood"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A shaggy, stoop-shouldered old bugbear with hide armor, a shield and a morningstar."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (goblinoid), chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Hide armor, shield. Skills Stealth +6, Survival +2. Senses: darkvision 60 ft. Passive Perception 10. Languages: Common, Goblin."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Brute. His melee weapons deal an extra weapon die on a hit, already included below.\nSurprise Attack. If Grol surprises a creature and hits it in the first round, add 7 (2d6) damage to the hit."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Morningstar. Melee weapon attack +4, reach 5 ft. Hit: 11 (2d8 + 2) piercing.\nJavelin. Melee or ranged weapon attack +4, reach 5 ft. or range 30/120 ft. Hit: 9 (2d6 + 2) piercing in melee or 5 (1d6 + 2) piercing at range."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Snarl, Grol's Wolf companion, has 18 HP. Vyerith is a Doppelganger disguised as a female drow. Gundren Rockseeker is Unconscious and stable at 0 HP. If warned, Grol holds Gundren hostage and Vyerith hides behind the northeast door. If Grol dies, Vyerith tries to kill Gundren and escape with the map. The map starts beneath Grol's mattress."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Lost Mine of Phandelver, pp. 40–41. The encounter gives this bugbear 45 HP."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Bugbear (monster) · https://5e.tools/bestiary.html#bugbear_mm",
-              "Snarl (beast) · https://www.dndbeyond.com/monsters/287859-snarl",
-              "Wolf (beast) · https://5e.tools/bestiary.html#wolf_mm",
-              "Doppelganger (monster) · https://5e.tools/bestiary.html#doppelganger_mm",
-              "Gundren Rockseeker (monster) · https://5e.tools/bestiary.html#gundren%20rockseeker_lmop"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "lost_mine_of_phandelver"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/287862-king-grol"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -44866,84 +44449,18 @@
       {
         "id": "printing-f5f8ea4594ca581a3f3c0160",
         "label": "Mordenkainen Presents: Monsters of the Multiverse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 13",
-              "Hit dice · 3d6 + 3",
-              "Challenge · 1/4",
-              "Size · Small",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "XP · 50",
-              "Str · 7",
-              "Dex · 15",
-              "Con · 12",
-              "Int · 14",
-              "Wis · 10",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A kobold that brings fragile improvised weapons into battle to injure, distract, or frighten opponents."
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["forest", "hill", "mountain", "underdark", "urban"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small humanoid, any alignment"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Pack Tactics. The inventor has advantage on an attack against a creature if a non-incapacitated ally is within 5 ft. of the target.\nSunlight Sensitivity. In sunlight, the inventor has disadvantage on attack rolls and on Wisdom (Perception) checks relying on sight."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger. Melee or ranged weapon attack, +4 to hit, reach 5 ft. or range 20/60 ft., one target. A hit deals 4 (1d4 + 2) piercing damage.\nSling. Ranged weapon attack, +4 to hit, range 30/120 ft., one target. A hit deals 4 (1d4 + 2) bludgeoning damage.\nWeapon Invention. Choose an option or roll 1d8. Each option can be used at most once per day.\n1. Acid. Ranged weapon attack, +4 to hit, range 5/20 ft., one target. A hit deals 7 (2d6) acid damage.\n2. Alchemist’s Fire. Ranged weapon attack, +4 to hit, range 5/20 ft., one target. On a hit, the target takes 2 (1d4) fire damage at the start of each of its turns until it spends an action and succeeds on a DC 10 Dexterity check to extinguish the flames.\n3. Basket of Centipedes. Throw the basket into a 5-ft. square within 20 ft. A Swarm of Centipedes emerges with 11 hit points and rolls initiative. It has a 50 percent chance to disperse at the end of each of its turns.\n4. Green Slime Pot. Ranged weapon attack, +4 to hit, range 5/20 ft., one target. A hit deals 5 (1d10) acid damage and coats the target in slime, which deals 5 (1d10) acid damage at the start of each of its turns. A creature can use an action to scrape or wash the slime away.\n5. Rot Grub Pot. Break the pot in a 5-ft. square within 20 ft. A Swarm of Rot Grubs emerges and remains a hazard in that space.\n6. Scorpion on a Stick. Melee weapon attack, +4 to hit, reach 5 ft., one target. A hit deals 1 piercing damage. The target then makes a DC 9 Constitution save and takes 4 (1d8) poison damage on a failure or half on a success.\n7. Skunk in a Cage. Release a skunk in an unoccupied space within 5 ft. It has AC 10, 1 hit point, a walking speed of 20 ft., and no effective attacks. It rolls initiative and on its turn uses its action to spray a random creature within 5 ft. The creature must pass a DC 9 Constitution save or be incapacitated by retching for 1 minute. It repeats the save at the end of each of its turns, ending the effect on a success. A creature that does not need to breathe or is immune to poison succeeds automatically. The skunk must finish a short or long rest before spraying again.\n8. Wasp Nest in a Bag. Throw the bag into a 5-ft. square within 20 ft. A Swarm of Wasps emerges with 11 hit points and rolls initiative. It has a 50 percent chance to disperse at the end of each of its turns."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Mordenkainen Presents: Monsters of the Multiverse, p. 164."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mordenkainen Presents: Monsters of the Multiverse, p. 164 · https://5e.tools/bestiary.html#kobold%20inventor_mpmm",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Acid (vial) (item) · https://5e.tools/items.html#acid%20(vial)_phb",
-              "Alchemist's Fire (flask) (item) · https://5e.tools/items.html#alchemist's%20fire%20(flask)_phb",
-              "Swarm of Centipedes (creature) · https://5e.tools/bestiary.html#swarm%20of%20centipedes_mm",
-              "Swarm of rot grubs (creature) · https://5e.tools/bestiary.html#swarm%20of%20rot%20grubs_mpmm",
-              "Scorpion (creature) · https://5e.tools/bestiary.html#scorpion_mm",
-              "Swarm of Wasps (creature) · https://5e.tools/bestiary.html#swarm%20of%20wasps_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#kobold%20inventor_mpmm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/480/1000/1000/637880557747570750.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/25746/480/1000/1000/637880557747570750.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kobold_inventor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "mordenkainen_presents_monsters_of_the_multiverse"
+          }
+        }
       },
       {
         "id": "printing-89bc54b91a81fa98eb28f104",
@@ -45012,86 +44529,18 @@
       {
         "id": "printing-3dbbb21c907d955c50794fb9",
         "label": "Volo's Guide to Monsters",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 13",
-              "Hit dice · 3d6 + 3",
-              "Challenge · 1/4",
-              "Size · Small",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "Passive Perception · 10",
-              "XP · 50",
-              "Str · 7",
-              "Dex · 15",
-              "Con · 12",
-              "Int · 8",
-              "Wis · 7",
-              "Cha · 8"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["underdark", "mountain", "forest", "hill", "urban"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A small reptilian humanoid carrying improvised weapons and tools."]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Perception +0"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small humanoid (kobold), lawful evil"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Common, Draconic."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Sunlight Sensitivity. While in sunlight, the kobold has disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight.\nPack Tactics. The kobold has advantage on attacks against a target if at least one ally within 5 ft. of the target is not incapacitated."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Dagger. Melee or ranged weapon attack, +4 to hit, reach 5 ft. or range 20/60 ft., one target. A hit deals 4 (1d4 + 2) piercing damage.\nSling. Ranged weapon attack, +4 to hit, range 30/120 ft., one target. A hit deals 4 (1d4 + 2) bludgeoning damage.\nWeapon Invention. Roll a d8 or choose one option. The kobold can use each option at most once per day. An inventor typically has one or two improvised weapons in an encounter.\n1. Acid. Ranged weapon attack, +4 to hit, range 5/20 ft., one target. A hit deals 7 (2d6) acid damage.\n2. Alchemist's Fire. Ranged weapon attack, +4 to hit, range 5/20 ft., one target. On a hit, the target takes 2 (1d4) fire damage at the start of each of its turns. A creature can use an action to extinguish the flames with a successful DC 10 Dexterity check.\n3. Basket of Centipedes. Throw a basket into a 5 ft. square within 20 ft. A swarm of centipedes with 11 hit points emerges and rolls initiative. It has a 50% chance of dispersing at the end of each of its turns.\n4. Green Slime Pot. Ranged weapon attack, +4 to hit, range 5/20 ft., one target. A hit covers the target with a patch of Green Slime. A miss puts it on a randomly chosen 5 ft. square of wall or floor within 5 ft. of the target.\n5. Rot Grub Pot. Throw a pot into a 5 ft. square within 20 ft. A swarm of rot grubs emerges from the broken pot and remains a hazard in that square.\n6. Scorpion on a Stick. Melee weapon attack, +4 to hit, reach 5 ft., one target. A hit deals 1 piercing damage. The target makes a DC 9 Constitution save, taking 4 (1d8) poison damage on a failure or half as much on a success.\n7. Skunk in a Cage. Release a skunk into an unoccupied space within 5 ft. The skunk rolls initiative and has AC 10, 1 hit point, speed 20 ft., and no effective attacks. It uses its action to spray a random creature within 5 ft. The target must make a DC 9 Constitution save or retch and be unable to take actions for 1 minute. It repeats the save at the end of each of its turns, ending the effect on a success. A creature that does not breathe or is immune to poison automatically succeeds. The skunk can spray again after a short or long rest.\n8. Wasp Nest in a Bag. Throw a bag into a 5 ft. square within 20 ft. A swarm of wasps with 11 hit points emerges and rolls initiative. It has a 50% chance of dispersing at the end of each of its turns."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": ["Volo's Guide to Monsters, p. 166."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Volo's Guide to Monsters, p. 166 · https://5e.tools/bestiary.html#kobold%20inventor_vgm",
-              "Perception (skill) · https://5e.tools/skills.html#perception_phb",
-              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb",
-              "Acid (vial) (item) · https://5e.tools/items.html#acid%20(vial)_phb",
-              "Alchemist's Fire (flask) (item) · https://5e.tools/items.html#alchemist's%20fire%20(flask)_phb",
-              "Swarm of centipedes (creature) · https://5e.tools/bestiary.html#swarm%20of%20centipedes_mm",
-              "Green slime (hazard) · https://5e.tools/trapshazards.html#green%20slime_dmg",
-              "Swarm of rot grubs (creature) · https://5e.tools/bestiary.html#swarm%20of%20rot%20grubs_vgm",
-              "Swarm of wasps (creature) · https://5e.tools/bestiary.html#swarm%20of%20wasps_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#kobold%20inventor_vgm",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/9/730/1000/1000/636331209440702314.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/9/730/1000/1000/636331209440702314.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "kobold_inventor"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "volo_s_guide_to_monsters"
+          }
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -50902,75 +50351,17 @@
       {
         "id": "printing-09cd034621c98271d58e923e",
         "label": "Lost Mine of Phandelver",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 12",
-              "Challenge · 1/4",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 50",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 8",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/287852-lhupo",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "lhupo"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Cragmaw Castle", "Goblin Shrine", "Dark Hall"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A goblin shrine keeper in filthy robes worn over leather armor."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (goblinoid), neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Leather armor, shield. Skills Stealth +6. Senses: darkvision 60 ft. Passive Perception 9. Languages: Common, Goblin."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Scimitar. Melee weapon attack +4, reach 5 ft. Hit: 5 (1d6 + 2) slashing.\nShortbow. Ranged weapon attack +4, range 80/320 ft. Hit: 5 (1d6 + 2) piercing."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": ["Nimble Escape. Take the Disengage or Hide action."]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Lhupo wears filthy robes over his armor and claims to hear Maglubiyet. His two acolytes use the same ordinary Goblin attacks. If they heard fighting in the Dark Hall, they hide behind the altar and try to surprise intruders. Otherwise, they start the encounter kneeling at the altar. Lhupo's pet Grick waits in the Dark Hall."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Lost Mine of Phandelver, p. 39. The encounter gives this goblin 12 HP."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Goblin (monster) · https://5e.tools/bestiary.html#goblin_mm",
-              "Grick (monster) · https://5e.tools/bestiary.html#grick_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "lost_mine_of_phandelver"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/287852-lhupo"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -54213,48 +53604,6 @@
       {
         "file": "/assets/library/creatures/lonelywood-banshee.webp",
         "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "lord",
-    "name": "Lord",
-    "summary": "",
-    "group": "Undead",
-    "printings": [
-      {
-        "id": "printing-0db42f50ec9c63ca814afa3e",
-        "label": "DDEX3-16 - Assault on Maerimydra",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 97",
-              "Hit dice · 13d10 + 39",
-              "Challenge · 15",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 20 ft.",
-              "Str · 18",
-              "Dex · 10",
-              "Con · 17",
-              "Int · 11",
-              "Wis · 18",
-              "Cha · 16"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Undead"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/vragni-moonsmith-12db98310446347b.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -61721,93 +61070,6 @@
   },
   {
     "type": "monsters",
-    "slug": "meeseeks",
-    "name": "Meeseeks",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-ced5ab7513037c83c2f357d2",
-        "label": "The Lost Dungeon of Rickedness: Big Rick Energy",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Challenge · 0",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 10",
-              "Strength · 10",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Creature tags · any race",
-              "Size · Medium",
-              "Alignment · any alignment",
-              "Hit points · —(immune to damage)",
-              "Passive Perception · 10"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid with challenge rating 0. Named abilities include Club."]
-          },
-          {
-            "title": "Hit point rule",
-            "lines": ["Immune to damage. This creature has no hit point total."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (any race), any alignment"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": ["Senses passive Perception 10 Languages any one language (usually Common)"]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Club. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage."
-            ]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Club · Melee attack · +2 to hit · 1d4 bludgeoning damage · reach 5 ft."]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Commoner"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "The Lost Dungeon of Rickedness: Big Rick Energy, p. 16 · https://5e.tools/bestiary.html#meeseeks_rmbre",
-              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://5e.tools/bestiary.html#meeseeks_rmbre"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/meeseeks.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "megaera",
     "name": "Megaera",
     "summary": "",
@@ -66398,32 +65660,16 @@
       {
         "id": "printing-c453cf9bbee7197322af1c20",
         "label": "DDAL04-01 - The Suits of the Mists",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 8",
-              "Hit points · 22",
-              "Hit dice · 3d8 + 9",
-              "Challenge · 1/2",
-              "Size · Medium",
-              "Type · Undead",
-              "Speed · walk 20 ft.",
-              "Str · 13",
-              "Dex · 6",
-              "Con · 16",
-              "Int · 3",
-              "Wis · 6",
-              "Cha · 5"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "mist_zombie_lesser_strahd_zombie"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +3 to hit · reach 5 ft. · 1d6 + 1 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_01_the_suits_of_the_mists"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -69606,6 +68852,39 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-0db42f50ec9c63ca814afa3e",
+        "label": "DDEX3-16 - Assault on Maerimydra",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 17",
+              "Hit points · 97",
+              "Hit dice · 13d10 + 39",
+              "Challenge · 15",
+              "Size · Medium",
+              "Type · Undead",
+              "Speed · walk 20 ft.",
+              "Str · 18",
+              "Dex · 10",
+              "Con · 17",
+              "Int · 11",
+              "Wis · 18",
+              "Cha · 16"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Vragni Moonsmith",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/vragni-moonsmith-12db98310446347b.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -75178,6 +74457,70 @@
             "key": "rise_of_tiamat_online_supplement"
           }
         }
+      },
+      {
+        "id": "printing-1cfc714964a6a33773f3d3fc",
+        "label": "Keys from the Golden Vault",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 11",
+              "Hit points · 9",
+              "Hit dice · 2d8",
+              "Challenge · 1/8",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 12",
+              "Strength · 11",
+              "Dexterity · 12",
+              "Constitution · 11",
+              "Intelligence · 12",
+              "Wisdom · 14",
+              "Charisma · 16",
+              "Creature tags · any race",
+              "Alignment · any alignment"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": ["A Medium humanoid with challenge rating 1/8."]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["urban"]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Performance +7"]
+          },
+          {
+            "title": "Languages",
+            "lines": ["any two languages"]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Noble"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Keys from the Golden Vault, p. 110 · https://5e.tools/bestiary.html#conservatory%20student_kftgv",
+              "Noble (creature) · https://5e.tools/bestiary.html#noble_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#conservatory%20student_kftgv",
+        "variantName": "Conservatory Student",
+        "art": [
+          {
+            "file": "/assets/library/creatures/conservatory-student.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [

@@ -129,7 +129,16 @@ export default createPublicationMonsters({
             timing: 'trait',
             icon: 'lucide/MoveUp',
             text: [
-              'The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check. DDAL04-11 The Donjon Peter Fitzpatrick (order #9139656) Web Sense. While in contact with a web, the spider knows the exact location of any other creature in contact with the same web.',
+              'The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check.',
+            ],
+          },
+          {
+            key: 'web-sense',
+            name: 'Web Sense',
+            timing: 'trait',
+            icon: 'gi/GiSpiderWeb',
+            text: [
+              'While in contact with a web, the spider knows the exact location of any other creature in contact with the same web.',
             ],
           },
           {

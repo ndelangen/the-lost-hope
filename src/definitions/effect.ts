@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { Background } from './content'
 import { makeCreate } from './create'
+import { DICE } from './dice'
 import { ENTITY_KINDS, entityRefOf } from './kind'
 import { deriveSlug } from './slug'
 import { Span } from './span'
@@ -16,7 +17,7 @@ export const EFFECT_TRIGGERS = {
 
 export type EffectTrigger = keyof typeof EFFECT_TRIGGERS
 
-const Dice = z.string().regex(/^\d+d(4|6|8|10|12|20)$/, 'Use dice like `2d6`')
+const Dice = z.string().regex(DICE, 'Use dice like `2d6`')
 
 /**
  * Rules text as read at the table: plain strings, typed references to campaign records and rules

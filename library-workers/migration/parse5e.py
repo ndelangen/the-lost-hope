@@ -45,7 +45,7 @@ def ability_for(bonus,scores,prof,cands=('str','dex')):
 def split_abilities(lines):
   # Join, then split on "Name. " headings (Capitalized words followed by optional parenthetical then '.')
   text=' '.join(x.strip() for l in lines for x in l.split('\n') if x.strip())
-  parts=re.split(r'(?:(?<=^)|(?<=\. )|(?<=\.\) ))((?:[A-Z][\w’\'-]*)(?::? (?:[A-Z][\w’\'-]*|of|the|and|to|in|a|from|with|by|on|but|for|at|into|over|upon|\d+))*(?: \([^)]*\))?)\. ',text)
+  parts=re.split(r'(?:(?<=^)|(?<=\. )|(?<=\.\) ))((?:[A-Z][\w’\'-]*)(?::? (?:[A-Z][\w’\'-]*|of|the|and|to|in|a|from|with|by|on|but|for|at|into|over|upon|\d+))*!?(?: \([^)]*\))?)(?:\. |(?<=!) )',text)
   res=[]; i=1
   pre=parts[0].strip()
   while i<len(parts):
@@ -62,7 +62,7 @@ def lenient(text):
   # A label printed twice ("Ranged Spell Attack: Ranged Spell Attack:"), MCDM's psionic "power
   # attack", and "ranged 150/600 ft." for range read like any other attack.
   text=re.sub(r'^((?:Melee|Ranged)[\w ]* Attack:) \1',r'\1',text,flags=re.I)
-  text=re.sub(r'^(Melee|Ranged) power attack',r'\1 spell attack',text,flags=re.I)
+  text=re.sub(r'^(Melee|Ranged|Melee or ranged) power attack',r'\1 spell attack',text,flags=re.I)
   text=re.sub(r'\branged (\d+/\d+ ft)',r'range \1',text)
   text=text.replace('++','+')
   # "Weapon attack, +5 to hit, reach 5 ft. or range 20/60 ft.": melee or ranged.
@@ -198,9 +198,14 @@ def spell_tokens(text):
   out.append(text[pos:])
   return [x for x in out if x!='']
 CASTER=re.compile(r'(Intelligence|Wisdom|Charisma)\b[^.]{0,40}spellcasting ability|spellcasting ability (?:is )?(Intelligence|Wisdom|Charisma)|using (Intelligence|Wisdom|Charisma)\b')
+# A spell list that names its class ("the following wizard spells", "11th-level wizard") casts
+# with that class's ability when the block doesn't name one.
+CLASS_ABILITY={'wizard':'int','artificer':'int','cleric':'wis','druid':'wis','ranger':'wis','sorcerer':'cha','warlock':'cha','bard':'cha','paladin':'cha'}
 def caster_of(text):
-  m=CASTER.search(text or '')
-  return ANAME[(m.group(1) or m.group(2) or m.group(3)).lower()] if m else None
+  m=CASTER.search(text or '') or re.search(r'\b(Intelligence|Wisdom|Charisma), spell save',text or '')
+  if m: return ANAME[next(g for g in m.groups() if g).lower()]
+  cm=re.search(r'\b(?:following|\d+(?:st|nd|rd|th)-level) ('+'|'.join(CLASS_ABILITY)+r')\b',text or '')
+  return CLASS_ABILITY[cm.group(1)] if cm else None
 def extract_save(ab,text,scores,prof,issues):
   """Structure the most common save shapes; returns the text left for the ability."""
   name=ab['name']
@@ -362,8 +367,9 @@ def finalize(block,scores,prof,issues):
     if 'save' in ab and 'also' in ab['save']['onFail']:
       ab['save']['onFail']['also']=[ab['save']['onFail']['also'][0]]
     if not text: continue
-    cm=re.search(r'(Intelligence|Wisdom|Charisma)\b[^.]{0,40}spellcasting ability|spellcasting ability (?:is )?(Intelligence|Wisdom|Charisma)|using (Intelligence|Wisdom|Charisma)\b',text)
-    caster=ANAME[(cm.group(1) or cm.group(2) or cm.group(3)).lower()] if cm else CTX['caster']
+    # An ability's own casting ability wins over the block's (Ras Nsi casts innately with
+    # Charisma and as a wizard with Intelligence).
+    caster=caster_of(text) or CTX['caster']
     toks=[]; pos=0
     pat=re.compile(r'(?:[+](\d+) to hit with spell attacks|[Ss]pell attacks? (?:bonus )?[+](\d+))|(?<!escape )\bDC (\d+)(?: (Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma))?\b|\b('+'|'.join(CONDS)+r')\b'+(r'|\b('+'|'.join(re.escape(n) for n,_ in names)+r')\b' if names else ''),re.I)
     for m in pat.finditer(text):
@@ -434,8 +440,20 @@ def attack_tokens(text,scores,prof,caster):
     pos=m.end()
     if m.group(4): out.append(' to hit')
   if pos<len(text): out.append(text[pos:])
+  out=[y for x in out for y in (prose_hit_tokens(x,scores,prof) if isinstance(x,str) else [x])]
   return [x for x in out if x!='']
-ROLL=re.compile(r'(\d+) \((\d+d(?:4|6|8|10|12|20))(?: ?([+−-]) ?(\d+))?\)')
+def prose_hit_tokens(text,scores,prof):
+  '''"The attack is +8 to hit": a toHit token on the ability whose modifier and proficiency give
+  the bonus, a weapon's (Strength, Dexterity) first.'''
+  out=[]; pos=0
+  for m in re.finditer(r'\bis ([+−-]\d+)( to hit)',text):
+    v=int(m.group(1).replace('−','-'))
+    hits=[a for a in ['str','dex','int','wis','cha','con'] if mod(scores[a])+prof==v]
+    if not hits: continue
+    out.append(text[pos:m.start()]+'is '); out.append({'toHit':hits[0]}); out.append(m.group(2)); pos=m.end()
+  if pos<len(text): out.append(text[pos:])
+  return out
+ROLL=re.compile(r'(\d+) \((\d+d(?:2|3|4|6|8|10|12|20))(?: ?([+−-]) ?(\d+))?\)')
 def roll_tokens(text,scores):
   '''"6 (1d12)" and "12 (2d6 + 5)" as roll tokens: the dice, and the ability whose modifier the
   bonus is. The book's average is kept only where it breaks the formula. A bonus no modifier
@@ -620,7 +638,8 @@ def convert(r,p):
       # 2024 books say "Attack Roll" for spells too: damage with no modifier on a caster is one.
       if not spell and CTX['caster'] and not am.group(11) and mod(scores[CTX['caster']])+prof==int(am.group(2)) and not any(mod(scores[x])+prof==int(am.group(2)) and mod(scores[x])==0 for x in ('str','dex')):
         spell=True
-      tohit=int(am.group(2)); cands=ability_for(tohit,scores,prof,(([CTX['caster']] if CTX['caster'] else [])+['int','wis','cha']) if spell else ('str','dex'))
+      # A ranged weapon attack is Dexterity's when Strength gives the same bonus.
+      tohit=int(am.group(2)); cands=ability_for(tohit,scores,prof,(([CTX['caster']] if CTX['caster'] else [])+['int','wis','cha']) if spell else ('dex','str') if kind=='ranged' else ('str','dex'))
       dmgb=int(am.group(11) or 0)*(-1 if am.group(10) in ('-','−','–') else 1)
       cands=[a for a in cands if mod(scores[a])==dmgb] or cands
       magic=0
@@ -662,6 +681,10 @@ def convert(r,p):
       em=EXTRA.match(rest)
       if em:
         dmg.append({'dice':em.group(2),'type':em.group(3).lower(),**({'printedAverage':int(em.group(1))} if avg(em.group(2))!=int(em.group(1)) else {})}); rest=rest[em.end():].strip()
+      else:
+        # A fixed extra amount: "7 (2d6) bludgeoning damage plus 1 cold damage".
+        fm=re.match(r'^,?\s*plus (\d+) ('+'|'.join(DAMAGE)+r') damage',rest,re.I)
+        if fm: dmg.append({'dice':fm.group(1),'type':fm.group(2).lower()}); rest=rest[fm.end():].strip()
       vm=re.match(r'^,?\s*or (\d+) \((\d+d\d+)(?: ?([+−–-]) ?(\d+))?\) (\w+) damage,? (?:if used with two hands|when used with two hands|with a two-handed (?:melee )?attack|if wielded with two hands|when wielded with two hands)(?:(?!,? plus \d)[^.])*\.?',rest,re.I)
       if vm and kind=='melee':
         vb=int(vm.group(4) or 0)*(-1 if vm.group(3) in ('-','−','–') else 1)
@@ -679,7 +702,9 @@ def convert(r,p):
       if rest: rest=rest[0].upper()+rest[1:]
       if rest: ab['text']=[rest]
     else:
-      if re.search(r'attack',text,re.I) and re.search(r'\+\d+',text) and not name.startswith('Multiattack') and re.search(r'Hit:?[^.]*?\d+ \(\d+d\d+[^)]*\) \w+ damage',text,re.I): issues.append(f'{name}: unparsed attack')
+      # A list of options ("(1) Acid: Ranged weapon attack, +4 to hit…") keeps its attacks as
+      # tokens in the text.
+      if re.search(r'attack',text,re.I) and re.search(r'\+\d+',text) and not name.startswith('Multiattack') and not re.search(r'\(\d\) [A-Z][^:]{0,40}: ',text) and re.search(r'Hit:?[^.]*?\d+ \(\d+d\d+[^)]*\) \w+ damage',text,re.I): issues.append(f'{name}: unparsed attack')
       ab['text']=[text]
     return ab
   for timing,title in [('trait','Traits'),('action','Actions'),('bonus action','Bonus actions'),('reaction','Reactions')]:
@@ -767,7 +792,7 @@ def convert(r,p):
     if 'range' in t_ and not t_['range']: issues.append(f"{ab_['name']}: save range of 0")
     a_=ab_.get('attack',{})
     for d_ in a_.get('damage',[])+a_.get('twoHanded',[])+ab_.get('save',{}).get('onFail',{}).get('damage',[]):
-      if not re.fullmatch(r'\d+d(4|6|8|10|12|20)|[1-9]\d*',d_['dice']): issues.append(f"{ab_['name']}: dice {d_['dice']} the stat block can't roll")
+      if not re.fullmatch(r'\d+d(2|3|4|6|8|10|12|20)|[1-9]\d*',d_['dice']): issues.append(f"{ab_['name']}: dice {d_['dice']} the stat block can't roll")
   return block,meta,issues
 def main():
   recs=[]

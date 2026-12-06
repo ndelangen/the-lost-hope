@@ -224,7 +224,7 @@ export default createPublicationMonsters({
             timing: 'trait',
             icon: 'gi/GiPaw',
             text: [
-              'If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead. ersonal use only.',
+              'If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.',
             ],
           },
           {
@@ -239,28 +239,6 @@ export default createPublicationMonsters({
               reach: 5,
               damage: [{ dice: '1d6', type: rules.bludgeoning, addModifier: true }],
             },
-            text: ['Petr Fitzparck (orde #87649) ersonal use only.'],
-          },
-          {
-            key: 'appendix',
-            name: 'Appendix',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: ['The Village of Petr Fitzparck (orde #87649) ersonal use only.'],
-          },
-          {
-            key: 'appendix-2',
-            name: 'Appendix',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: ['Laszlo’s Cabin Petr Fitzparck (orde #87649) ersonal use only.'],
-          },
-          {
-            key: 'appendix-3',
-            name: 'Appendix',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: ['Orașnou Square Petr Fitzparck (orde #87649) ersonal use only.'],
           },
         ],
       },

@@ -137,7 +137,7 @@ export default createPublicationMonsters({
               { dc: 'str' },
               ' Strength saving throw or be ',
               { effect: 'knocked-prone' },
-              '. ersonal use only.',
+              '.',
             ],
             effects: [
               {

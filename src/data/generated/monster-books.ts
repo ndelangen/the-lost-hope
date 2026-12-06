@@ -1064,6 +1064,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   animated_slime: {
     humblewood_tales: [],
   },
+  animated_staff_of_frost: {
+    waterdeep_dungeon_of_the_mad_mage: [],
+  },
   animated_statue: {
     waterdeep_dungeon_of_the_mad_mage: [],
   },
@@ -2107,6 +2110,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   bigger_linda: {
     monsters_of_drakkenheim: [],
   },
+  bigger_mimic: {
+    flee_mortals: [],
+  },
   biha_babir: {
     forgotten_realms_adventures_in_faer_n: [],
   },
@@ -2686,6 +2692,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   brown_scavver: {
     spelljammer_adventures_in_space: [],
   },
+  brughor_axe_biter: {
+    lost_mine_of_phandelver: [],
+  },
   bruna: {
     plane_shift_innistrad: [],
   },
@@ -2795,6 +2804,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   buraq: {
     tome_of_beasts: [],
+  },
+  burgomaster_ivan_randovich: {
+    ddal04_10_the_artifact: [],
   },
   burlywhirl: {
     humblewood_tales: [],
@@ -4684,6 +4696,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   doru: {
     curse_of_strahd: [],
   },
+  doty_x: {
+    tal_dorei_campaign_setting_reborn: [],
+  },
   dovar_sleetstep: {
     the_lost_hope_dm_library: [],
   },
@@ -5288,6 +5303,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   echo_of_demogorgon: {
     bigby_presents_glory_of_the_giants: [],
   },
+  edda_brackenrow: {
+    the_lost_hope_dm_library: [],
+  },
   edgin_darvis: {
     honor_among_thieves_thieves_gallery: [],
   },
@@ -5889,6 +5907,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   farrow: {
     turn_of_fortune_s_wheel: [],
+  },
+  farvnik_the_venomous: {
+    ddex1_10_tyranny_in_phlan: [],
   },
   fastieth: {
     eberron_rising_from_the_last_war: [],
@@ -7548,6 +7569,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2024: [],
     srd_5_2_1: ['stranger_things_welcome_to_the_hellfire_club'],
   },
+  goblyn: {
+    ddal04_14_the_darklord: [],
+  },
   gold_dragon_wyrmling: {
     monster_manual_2024: [],
     srd_5_1: ['monster_manual_2014'],
@@ -8134,6 +8158,12 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
     monster_manual_2024: [],
     srd_5_2_1: [],
   },
+  half_dragon_ettin: {
+    ddex1_10_tyranny_in_phlan: [],
+  },
+  half_dragon_troll: {
+    ddex1_12_raiders_of_the_twilight_marsh: [],
+  },
   half_elf_priest: {
     ddex1_10_tyranny_in_phlan: [],
   },
@@ -8279,6 +8309,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   haungharassk: {
     waterdeep_dungeon_of_the_mad_mage: [],
+  },
+  haunt: {
+    flee_mortals: ['where_evil_lives'],
   },
   haunted_giant: {
     creature_codex: [],
@@ -9730,6 +9763,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   king_gordok: {
     d_d_world_of_warcraft: [],
   },
+  king_grol: {
+    lost_mine_of_phandelver: [],
+  },
   king_hekaton: {
     storm_king_s_thunder: [],
   },
@@ -9872,6 +9908,10 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   kobold_elite: {
     tales_from_the_yawning_portal: [],
+  },
+  kobold_inventor: {
+    mordenkainen_presents_monsters_of_the_multiverse: [],
+    volo_s_guide_to_monsters: [],
   },
   kobold_legionary: {
     flee_mortals: [],
@@ -10299,6 +10339,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   lhammaruntosz: {
     sleeping_dragon_s_wake: [],
+  },
+  lhupo: {
+    lost_mine_of_phandelver: [],
   },
   liara_portyr: {
     tomb_of_annihilation: [],
@@ -11403,6 +11446,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   mist_wanderer: {
     ravenloft_the_horrors_within: [],
+  },
+  mist_zombie_lesser_strahd_zombie: {
+    ddal04_01_the_suits_of_the_mists: [],
   },
   mister_light: {
     the_wild_beyond_the_witchlight: [],
@@ -13496,6 +13542,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   raptor_ranger: {
     humblewood_campaign_setting: [],
   },
+  ras_nsi: {
+    tomb_of_annihilation: [],
+  },
   rat: {
     monster_manual_2014: ['basic_rules_2018', 'srd_5_1'],
     srd_5_2_1: ['monster_manual_2024'],
@@ -14061,6 +14110,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   rothe: {
     volo_s_guide_to_monsters: ['chains_of_asmodeus'],
   },
+  rothe_zombie: {
+    ddex3_01_harried_in_hillsfar: [],
+  },
   rotsam: {
     tome_of_beasts_2: [],
   },
@@ -14490,6 +14542,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   scrofin: {
     tome_of_beasts_2: [],
+  },
+  scufflecup_teacup: {
+    strixhaven_a_curriculum_of_chaos: [],
   },
   scuttling_serpentmaw: {
     critical_role_call_of_the_netherdeep: [],
@@ -15091,6 +15146,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   sivak_draconian: {
     dragonlance_shadow_of_the_dragon_queen: [],
+  },
+  sivi_amberwing: {
+    the_lost_hope_dm_library: [],
   },
   sivis_scribe: {
     eberron_forge_of_the_artificer: [],
@@ -16341,6 +16399,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   tarak: {
     dragons_of_stormwreck_isle: [],
   },
+  targor_bloodsword: {
+    lost_mine_of_phandelver: [],
+  },
   tarkanan_assassin: {
     eberron_rising_from_the_last_war: [],
   },
@@ -16527,6 +16588,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   },
   the_stranger: {
     keys_from_the_golden_vault: [],
+  },
+  the_visitor: {
+    ddal04_07_the_innocent: [],
   },
   the_weevil: {
     storm_king_s_thunder: [],
@@ -17706,6 +17770,9 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   voiceless_talker_artillerist: {
     where_evil_lives: ['flee_mortals'],
   },
+  voiceless_talker_graywarper: {
+    flee_mortals: [],
+  },
   void_pirate_captain: {
     monsters_of_drakkenheim: [],
   },
@@ -18564,9 +18631,15 @@ export const monsterPrintings: Readonly<Record<string, Reprints>> = {
   ydemi: {
     strixhaven_a_curriculum_of_chaos: [],
   },
+  yeemik: {
+    lost_mine_of_phandelver: [],
+  },
   yeenoghu: {
     mordenkainen_presents_monsters_of_the_multiverse: [],
     mordenkainen_s_tome_of_foes: [],
+  },
+  yegg: {
+    lost_mine_of_phandelver: [],
   },
   yek: {
     creature_codex: [],

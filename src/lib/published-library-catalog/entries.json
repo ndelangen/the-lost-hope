@@ -137233,76 +137233,16 @@
       {
         "id": "printing-99ef5974725577223316f3d3",
         "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 10",
-              "Hit dice · 1d8 + 2",
-              "Challenge · none",
-              "Proficiency bonus · +2",
-              "Speed · 30 ft.",
-              "Initiative · +2",
-              "Str · 10",
-              "Dex · 14",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 16",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "edda_brackenrow"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (gallus), neutral good"]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Int +2", "Wis +5"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Medicine +5, Nature +2, Perception +5, Carpenter's tools. Senses passive Perception 15. Languages Birdfolk, understands spoken Auran."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Seedspeech. Edda exchanges simple ideas with living plants through speech and touch.\nCommunal. Edda has History +4 for local community and cultural history."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Quarterstaff. Melee Attack Roll: +2, reach 5 ft. Hit: 3 (1d6) bludgeoning damage, or 4 (1d8) bludgeoning damage if used with two hands.\nSpellcasting. Edda casts spells using Wisdom (spell save DC 13, +5 to hit with spell attacks). Cantrips (at will): guidance, shillelagh. Slots: 1st level (2 slots): animal friendship, entangle, goodberry, healing word.\nEntangle. Each creature in a 20-foot square must make a DC 13 Strength saving throw, becoming restrained on a failed save. A restrained creature can use an action to make a DC 13 Strength check to end the restraint. Concentration, up to 1 minute."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": [
-              "Shillelagh. For 1 minute, Edda's staff is magical. Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) bludgeoning damage.\nHealing Word. A creature within 60 ft. regains 5 (1d4 + 3) hit points.\nWing Flap. As a bonus action, Edda rises up to half her movement speed. This can be combined with a jump and can be used only outside a glide."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Glide. When falling, Edda can use a reaction to descend at 60 ft. per round and land without fall damage. If the fall is at least 10 ft., Edda can glide in one direction up to her movement speed, without gaining height, and land at the end. Heavy weapons, shields, heavy armor, and encumbrance prevent gliding. Edda can drop held gear as part of the reaction."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Class: Huden Gallus orchard keeper, Druid 1",
-              "Species: Gallus",
-              "Role: Huden Gallus orchard keeper",
-              "Motive: Find what damaged the orchard path.",
-              "Hook: Edda asks the bent roots what crossed the path that morning.",
-              "Tactics: Edda asks the roots what was dragged across the orchard path. If a pursuer arrives, she uses entangle to cover the party's retreat."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
@@ -151481,68 +151421,16 @@
       {
         "id": "printing-48fd38aa8018f7e520c30f4f",
         "label": "The Lost Hope DM Library",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 14",
-              "Hit points · 15",
-              "Hit dice · 2d8 + 2",
-              "Challenge · none",
-              "Proficiency bonus · +2",
-              "Speed · 30 ft., glide 40 ft.",
-              "Initiative · +3",
-              "Str · 8",
-              "Dex · 17",
-              "Con · 13",
-              "Int · 10",
-              "Wis · 16",
-              "Cha · 10"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "sivi_amberwing"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium humanoid (tosculi)"]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Dex +5", "Int +2"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Skills Acrobatics +5, Insight +5, Investigation +2, Perception +7, Sleight of Hand +5, Stealth +7, Thieves' tools. Senses passive Perception 17. Languages Tosculi, Common, Thieves' Cant."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Gliding Wings. Sivi cannot hover and takes no fall damage. She must finish the round at least one-quarter of the distance flown below the start or fall. A 40 ft. glide requires a drop of at least 10 ft.\nStalker. Sivi has proficiency in Perception and Stealth, and expertise doubles her proficiency bonus for both.\nSneak Attack. Once per turn, Sivi deals an extra 3 (1d6) damage when hitting with a finesse or ranged weapon, if she has advantage or an active enemy of the target is within 5 ft. of it, provided she has no disadvantage on the attack."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Shortbow. Ranged Attack Roll: +5, range 80/320 ft. Hit: 6 (1d6 + 3) piercing damage.\nDagger. Melee or Ranged Attack Roll: +5, reach 5 ft. or range 20/60 ft. Hit: 5 (1d4 + 3) piercing damage.\nClaw. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 − 1) slashing damage."
-            ]
-          },
-          {
-            "title": "Bonus actions",
-            "lines": ["Cunning Action. Sivi takes the Dash, Disengage, or Hide action."]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Class: Sivi Amberwing, Hiveless Tosculi Rogue 2",
-              "Species: Tosculi",
-              "Role: Advance scout",
-              "Motive: Find a way across a broken trail before the pack animals arrive.",
-              "Hook: Sivi signals from the top of a waypost and asks the party to watch where she lands.",
-              "Tactics: Sivi scouts from ledge to ledge, keeping enough height to clear each gap. She calls down the route from cover before moving again."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope_dm_library"
           }
-        ],
-        "edition": "Fifth edition compatible"
+        }
       }
     ],
     "gmOnly": true,
