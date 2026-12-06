@@ -3,6 +3,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The sky islands at war',
+  illustrations: ['/assets/scenes/the-sky-islands-at-war.webp'],
   location: refs.locations.three_sky_kingdoms,
   alternateLocations: [
     refs.locations.nimbus_market,
