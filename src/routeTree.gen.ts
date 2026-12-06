@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Char91__socialPreviewsChar93RouteImport } from './routes/[__social-previews]'
 import { Route as Char91__storeTestChar93RouteImport } from './routes/[__store-test]'
 import { Route as IconsRouteImport } from './routes/[_]icons'
 import { Route as DisplayRouteImport } from './routes/display'
@@ -77,6 +78,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91__socialPreviewsChar93Route =
+  Char91__socialPreviewsChar93RouteImport.update({
+    id: '/__social-previews',
+    path: '/__social-previews',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char91__storeTestChar93Route = Char91__storeTestChar93RouteImport.update({
   id: '/__store-test',
   path: '/__store-test',
@@ -386,6 +393,7 @@ const PcsDetailJimConnectionsRoute = PcsDetailJimConnectionsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dm': typeof DmRouteRouteWithChildren
+  '/__social-previews': typeof Char91__socialPreviewsChar93Route
   '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
@@ -449,6 +457,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/__social-previews': typeof Char91__socialPreviewsChar93Route
   '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
@@ -514,6 +523,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dm': typeof DmRouteRouteWithChildren
+  '/__social-previews': typeof Char91__socialPreviewsChar93Route
   '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
@@ -580,6 +590,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dm'
+    | '/__social-previews'
     | '/__store-test'
     | '/_icons'
     | '/display'
@@ -643,6 +654,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/__social-previews'
     | '/__store-test'
     | '/_icons'
     | '/display'
@@ -707,6 +719,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/dm'
+    | '/__social-previews'
     | '/__store-test'
     | '/_icons'
     | '/display'
@@ -772,6 +785,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DmRouteRoute: typeof DmRouteRouteWithChildren
+  Char91__socialPreviewsChar93Route: typeof Char91__socialPreviewsChar93Route
   Char91__storeTestChar93Route: typeof Char91__storeTestChar93Route
   IconsRoute: typeof IconsRoute
   DisplayRoute: typeof DisplayRoute
@@ -826,6 +840,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__social-previews': {
+      id: '/__social-previews'
+      path: '/__social-previews'
+      fullPath: '/__social-previews'
+      preLoaderRoute: typeof Char91__socialPreviewsChar93RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/__store-test': {
@@ -1300,6 +1321,7 @@ const DmRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DmRouteRoute: DmRouteRouteWithChildren,
+  Char91__socialPreviewsChar93Route: Char91__socialPreviewsChar93Route,
   Char91__storeTestChar93Route: Char91__storeTestChar93Route,
   IconsRoute: IconsRoute,
   DisplayRoute: DisplayRoute,
