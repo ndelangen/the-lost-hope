@@ -35,11 +35,8 @@ describe('public page descriptors', () => {
     expect(pulse.imageCandidate).toBe('/assets/scenes/the-hand-comes-for-jim.webp')
     expect(pulse.description).toMatch(/^Day 24 · 17 events\. First: .+\. Last: .+\.$/u)
 
-    // A session whose events have no pictures shows where its first event happened.
     const aboard = publicEntityPageDescriptor('session', 'aboard-ride-the-lightning')!
-    expect(aboard.imageCandidate).toBe(
-      '/assets/locations/ride-the-lightning-main-deck-illustration.webp',
-    )
+    expect(aboard.imageCandidate).toBe('/assets/scenes/ride-the-lightning-barracks-fight.webp')
     expect(aboard.description).toBe(
       'Day 24: Hand Breakers meet the party aboard Ride the Lightning.',
     )
