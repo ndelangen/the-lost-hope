@@ -330,15 +330,19 @@ function ContainerSection({
                     ) : null}
                   </small>
                 </button>
-                <Stepper
-                  value={entryHeld.count}
-                  label={itemName}
-                  onChange={(by) => {
-                    if (entryHeld.count + by <= 0)
-                      act((current) => removeItem(current, entryHeld.item, container.id, itemName))
-                    else quiet((current) => adjustItem(current, entryHeld.item, container.id, by))
-                  }}
-                />
+                {entry?.unique ? null : (
+                  <Stepper
+                    value={entryHeld.count}
+                    label={itemName}
+                    onChange={(by) => {
+                      if (entryHeld.count + by <= 0)
+                        act((current) =>
+                          removeItem(current, entryHeld.item, container.id, itemName),
+                        )
+                      else quiet((current) => adjustItem(current, entryHeld.item, container.id, by))
+                    }}
+                  />
+                )}
               </div>
               {open === id ? (
                 <Inline>
@@ -371,7 +375,8 @@ function ContainerSection({
                   {others.length ? (
                     <div className="grid gap-2">
                       <small className="text-muted-foreground text-[13px] font-semibold">
-                        Move {entryHeld.count > 1 ? `all ${entryHeld.count}` : 'it'} to
+                        Move{' '}
+                        {entryHeld.count > 1 && !entry?.unique ? `all ${entryHeld.count}` : 'it'} to
                       </small>
                       <div className="flex flex-wrap gap-2">
                         {others.map((other) => (
@@ -440,11 +445,22 @@ function ContainerSection({
               hits={searchCatalogue(catalogue, query)}
               total={catalogue.length}
               searching={Boolean(query.trim())}
-              countOf={(id) => held.find((entry) => entry.item === id)?.count}
+              tagOf={(entry) => {
+                if (entry.unique) {
+                  const elsewhere = state.bag.find((candidate) => candidate.item === entry.id)
+                  if (!elsewhere) return 'add'
+                  return elsewhere.in === container.id
+                    ? 'you have it'
+                    : `in ${state.containers.find(({ id }) => id === elsewhere.in)?.name}`
+                }
+                const have = held.find((candidate) => candidate.item === entry.id)?.count
+                return have ? `you have ${have}` : 'add'
+              }}
               onAdd={(entry) =>
-                act((current) => addItem(current, entry.id, entry.name, container.id), {
-                  keepOpen: true,
-                })
+                act(
+                  (current) => addItem(current, entry.id, entry.name, container.id, entry.unique),
+                  { keepOpen: true },
+                )
               }
             />
           ) : (
@@ -464,14 +480,14 @@ function SearchResults({
   hits,
   total,
   searching,
-  countOf,
+  tagOf,
   onAdd,
 }: {
   hits: readonly CatalogueEntry[]
   total: number
   searching: boolean
-  /** How many of an item the container already holds. */
-  countOf: (id: string) => number | undefined
+  /** What a result says it is to this container: `add`, `you have 2`, `in Backpack`. */
+  tagOf: (entry: CatalogueEntry) => string
   onAdd: (entry: CatalogueEntry) => void
 }) {
   if (!hits.length) return <p className="text-muted-foreground">Nothing on the list matches.</p>
@@ -479,7 +495,6 @@ function SearchResults({
     <>
       <RowList>
         {hits.map((entry) => {
-          const have = countOf(entry.id)
           return (
             <li key={entry.id}>
               <button
@@ -499,7 +514,7 @@ function SearchResults({
                       .join(' · ')}
                   </small>
                 </span>
-                <Tag>{have ? `you have ${have}` : 'add'}</Tag>
+                <Tag>{tagOf(entry)}</Tag>
                 <Plus aria-hidden className="size-5 shrink-0" />
               </button>
             </li>

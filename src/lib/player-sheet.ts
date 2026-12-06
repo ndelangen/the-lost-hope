@@ -775,8 +775,19 @@ const containerName = (state: PlayState, id: string) =>
 export const countOf = (state: PlayState, item: string) =>
   state.bag.reduce((sum, entry) => (entry.item === item ? sum + entry.count : sum), 0)
 
-/** One more of an item from the catalogue, into a container; a new item goes on top. */
-export function addItem(state: PlayState, item: string, name: string, into: string): Change {
+/**
+ * One more of an item from the catalogue, into a container; a new item goes on top. A unique
+ * item the character already has stays where it is.
+ */
+export function addItem(
+  state: PlayState,
+  item: string,
+  name: string,
+  into: string,
+  unique = false,
+): Change {
+  const held = unique ? state.bag.find((entry) => entry.item === item) : undefined
+  if (held) return say(state, `You already have ${name}, in ${containerName(state, held.in)}.`)
   const has = state.bag.some((entry) => sameEntry(entry, item, into))
   return say(
     {
