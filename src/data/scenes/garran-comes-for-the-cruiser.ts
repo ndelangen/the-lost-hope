@@ -9,12 +9,7 @@ export default createScene({
     refs.locations.ride_the_lightning_main_deck,
     refs.locations.ride_the_lightning_gun_deck,
   ],
-  npcs: [
-    refs.npcs.captain_garran,
-    refs.npcs.tempest_soldier,
-    refs.npcs.tempest_sailor,
-    refs.npcs.dust_lost_sailor,
-  ],
+  npcs: [refs.npcs.captain_garran, refs.npcs.tempest_soldier, refs.npcs.tempest_sailor],
   setup: [
     [
       'The party holds the helm of ',
@@ -209,28 +204,18 @@ export default createScene({
       ],
     },
     {
-      title: 'The prisoners and the lost',
+      title: 'The prisoners',
       onlyIf: [['They let him board.']],
       lines: [
         {
-          do: [
-            [
-              'His soldiers lead every ',
-              refs.npcs.dust_lost_sailor,
-              ' away, gently, like sleepwalkers.',
-            ],
-          ],
+          do: [['His soldiers lead away every enemy still alive aboard.']],
         },
       ],
       outcomes: [
         {
           icon: 'gi/GiConversation',
           when: [['They ask what happens to them.']],
-          response: [
-            [
-              '“Healers first. Then we find out who they were. Some of them were ours.” Quieter: “I don’t know if any of them come back from that.”',
-            ],
-          ],
+          response: [['“Questions first. Then they answer for it.”']],
         },
         {
           icon: 'gi/GiShakingHands',
