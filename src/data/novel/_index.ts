@@ -33,6 +33,7 @@ import page_32 from './page-32.ts'
 import page_33 from './page-33.ts'
 import page_34 from './page-34.ts'
 import page_35 from './page-35.ts'
+import page_36 from './page-36.ts'
 
 /** The novel's pages in reading order. */
 export default [
@@ -71,4 +72,5 @@ export default [
   page_33,
   page_34,
   page_35,
+  page_36,
 ]

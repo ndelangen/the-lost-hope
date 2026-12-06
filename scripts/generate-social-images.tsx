@@ -52,7 +52,7 @@ async function rendererVersions(): Promise<string> {
       return `${name}@${manifest.version}`
     }),
   )
-  return [...versions, 'jpeg-q85-v1', 'lucide-svg-v1'].join('|')
+  return [...versions, 'jpeg-q85-v1', 'lucide-svg-v1', 'sharp-background-v1'].join('|')
 }
 
 type Font = {
@@ -108,23 +108,46 @@ async function listPublicAssets(
   return assets.toSorted()
 }
 
-function mimeType(bytes: Buffer): string {
-  if (bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
-    return 'image/png'
-  }
-  if (bytes.subarray(0, 3).equals(Buffer.from([255, 216, 255]))) return 'image/jpeg'
-  if (bytes.subarray(0, 4).toString('ascii') === 'RIFF') return 'image/webp'
-  if (bytes.subarray(0, 64).toString('utf8').includes('<svg')) return 'image/svg+xml'
-  throw new Error('Unsupported social-preview image format')
+/** Fades a square picture's left edge into the card, so it has no hard seam. */
+const PORTRAIT_FADE = `<svg xmlns="http://www.w3.org/2000/svg" width="630" height="630"><defs><linearGradient id="fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient></defs><rect width="630" height="630" fill="url(#fade)"/></svg>`
+
+/**
+ * The card's background as a JPEG at the card's own size. Sharp decodes the WebP the artwork is
+ * kept in, which the SVG renderer cannot. Wide art fills the card from its top; a square or upright
+ * picture (a portrait, an item) sits whole on the card's right, where the shading leaves it clear.
+ */
+async function prepareBackgroundImage(bytes: Buffer): Promise<string> {
+  const { width = 1, height = 1 } = await sharp(bytes).metadata()
+  const background =
+    width / height >= 1.4
+      ? sharp(bytes).resize(1200, 630, { fit: 'cover', position: 'top' })
+      : sharp({
+          create: { width: 1200, height: 630, channels: 3, background: '#07111f' },
+        }).composite([
+          {
+            input: await sharp(bytes)
+              .resize(630, 630, { fit: 'cover', position: 'top' })
+              .ensureAlpha()
+              .composite([{ input: Buffer.from(PORTRAIT_FADE), blend: 'dest-in' }])
+              .png()
+              .toBuffer(),
+            left: 570,
+            top: 0,
+          },
+        ])
+  const jpeg = await background.flatten({ background: '#07111f' }).jpeg({ quality: 90 }).toBuffer()
+  return `data:image/jpeg;base64,${jpeg.toString('base64')}`
 }
 
-function prepareBackgroundImage(bytes: Buffer, scale = 1): string {
-  const source = `data:${mimeType(bytes)};base64,${bytes.toString('base64')}`
-  const width = 600 * scale
-  const height = 315 * scale
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><image href="${source}" width="${width}" height="${height}" preserveAspectRatio="xMidYMin slice"/></svg>`
-  const resized = new Resvg(svg).render().asPng()
-  return `data:image/png;base64,${resized.toString('base64')}`
+/** The guild-tattoo logo for the card's corner and the home card, drawn at twice its largest size. */
+async function loadLogo(): Promise<string> {
+  const png = await sharp(await readFile(join(ROOT, 'assets/images/app/logo.svg')), {
+    density: 300,
+  })
+    .resize(336, 336)
+    .png()
+    .toBuffer()
+  return `data:image/png;base64,${png.toString('base64')}`
 }
 
 function iconFor(page: PublicPageDescriptor) {
@@ -235,7 +258,11 @@ function novelCard(page: PublicPageDescriptor, imageDataUrl: string): ReactNode 
   )
 }
 
-function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): ReactNode {
+function card(
+  page: PublicPageDescriptor,
+  imageDataUrl: string | undefined,
+  logoDataUrl: string,
+): ReactNode {
   if (page.pageKind === 'novel') {
     if (!imageDataUrl) throw new Error('The Novel social preview requires opening voyage artwork')
     return novelCard(page, imageDataUrl)
@@ -318,23 +345,13 @@ function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): Rea
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                boxSizing: 'border-box',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '999px',
-                border: '1px solid rgba(255,255,255,.25)',
-                backgroundColor: 'rgba(255,255,255,.1)',
-                fontSize: '20px',
-                fontWeight: 900,
-              }}
-            >
-              LH
-            </div>
+            <img
+              src={logoDataUrl}
+              width={48}
+              height={48}
+              alt=""
+              style={{ borderRadius: '11px', border: '1px solid rgba(255,255,255,.22)' }}
+            />
             <span
               style={{
                 fontSize: '17px',
@@ -402,22 +419,32 @@ function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): Rea
               {page.description || 'No further details have been established.'}
             </div>
           </div>
-          <div
-            style={{
-              width: '148px',
-              height: '148px',
-              boxSizing: 'border-box',
-              flexShrink: 0,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '999px',
-              border: '1px solid rgba(255,255,255,.25)',
-              backgroundColor: 'rgba(0,0,0,.28)',
-            }}
-          >
-            <img src={iconUrl} width={66} height={66} alt="" />
-          </div>
+          {page.pageKind === 'home' ? (
+            <img
+              src={logoDataUrl}
+              width={168}
+              height={168}
+              alt=""
+              style={{ borderRadius: '36px', border: '1px solid rgba(255,255,255,.22)' }}
+            />
+          ) : imageDataUrl ? null : (
+            <div
+              style={{
+                width: '148px',
+                height: '148px',
+                boxSizing: 'border-box',
+                flexShrink: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: '999px',
+                border: '1px solid rgba(255,255,255,.25)',
+                backgroundColor: 'rgba(0,0,0,.28)',
+              }}
+            >
+              <img src={iconUrl} width={66} height={66} alt="" />
+            </div>
+          )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
           <div style={{ height: '1px', flexGrow: 1, backgroundColor: 'rgba(255,255,255,.28)' }} />
@@ -439,8 +466,19 @@ function card(page: PublicPageDescriptor, imageDataUrl: string | undefined): Rea
 }
 
 async function generate(): Promise<void> {
-  const devOnly = process.argv.includes('--dev')
+  // `--only=/sessions/detail/a,/items/detail/b` draws just those cards, to check them locally.
+  const only = process.argv
+    .find((argument) => argument.startsWith('--only='))
+    ?.slice('--only='.length)
+    .split(',')
+  const devOnly = process.argv.includes('--dev') || only !== undefined
   const pathsOnly = devOnly || process.argv.includes('--paths-only')
+  if (only) {
+    const unknown = only.filter(
+      (path) => !PUBLIC_PAGE_DESCRIPTORS.some((page) => page.path === path),
+    )
+    if (unknown.length) throw new Error(`Not public pages: ${unknown.join(', ')}`)
+  }
   if (!pathsOnly && (process.env.NETLIFY !== 'true' || !process.env.DEPLOY_ID)) {
     throw new Error(
       'Social image rendering is deployment-only. Local commands may use --paths-only.',
@@ -451,14 +489,16 @@ async function generate(): Promise<void> {
   if (descriptorErrors.length) throw new Error(descriptorErrors.join('\n'))
 
   const startedAt = performance.now()
-  const fonts = pathsOnly ? [] : await loadFonts()
+  const draw = !pathsOnly || only !== undefined
+  const fonts = draw ? await loadFonts() : []
+  const logoDataUrl = draw ? await loadLogo() : ''
   const fontBytes = await Promise.all(
     ['Inter-Regular.ttf', 'Inter-Bold.ttf', 'Inter-Black.ttf'].map((file) =>
       readFile(join(FONT_DIRECTORY, file)),
     ),
   )
 
-  if (!pathsOnly) await mkdir(OUTPUT_DIRECTORY, { recursive: true })
+  if (draw) await mkdir(OUTPUT_DIRECTORY, { recursive: true })
   await mkdir(dirname(GENERATED_MODULE), { recursive: true })
 
   // A locked original is named by its content hash, so paths need no artwork on disk.
@@ -474,9 +514,11 @@ async function generate(): Promise<void> {
   const renderers = await rendererVersions()
   const rendererSource = Buffer.concat(
     await Promise.all(
-      [fileURLToPath(import.meta.url), join(ROOT, 'scripts/social-image-assets.ts')].map((file) =>
-        readFile(file),
-      ),
+      [
+        fileURLToPath(import.meta.url),
+        join(ROOT, 'scripts/social-image-assets.ts'),
+        join(ROOT, 'assets/images/app/logo.svg'),
+      ].map((file) => readFile(file)),
     ),
   )
 
@@ -504,18 +546,20 @@ async function generate(): Promise<void> {
   }
 
   let rendered = 0
-  if (!pathsOnly) {
+  if (draw) {
     // Each card is named by everything that decides its pixels, so a card left from an earlier
     // deploy (CI restores the folder from its cache) is reused as it is. Only new cards are drawn.
     const wanted = new Set(fileNames.values())
     const present = new Set(await readdir(OUTPUT_DIRECTORY))
-    await Promise.all(
-      [...present]
-        .filter((file) => !wanted.has(file))
-        .map((file) => rm(join(OUTPUT_DIRECTORY, file), { force: true })),
-    )
+    if (!only) {
+      await Promise.all(
+        [...present]
+          .filter((file) => !wanted.has(file))
+          .map((file) => rm(join(OUTPUT_DIRECTORY, file), { force: true })),
+      )
+    }
     const toRender = PUBLIC_PAGE_DESCRIPTORS.filter(
-      (page) => !present.has(fileNames.get(page.path) ?? ''),
+      (page) => (!only || only.includes(page.path)) && !present.has(fileNames.get(page.path) ?? ''),
     )
 
     // Rendering needs the artwork, so fetch just the originals the new cards use.
@@ -534,10 +578,8 @@ async function generate(): Promise<void> {
     for (const page of toRender) {
       const imagePath = images.get(page.path)
       const imageBytes = imagePath ? await readFile(imagePath) : undefined
-      const imageDataUrl = imageBytes
-        ? prepareBackgroundImage(imageBytes, page.pageKind === 'novel' ? 2 : 1)
-        : undefined
-      const svg = await satori(card(page, imageDataUrl), {
+      const imageDataUrl = imageBytes ? await prepareBackgroundImage(imageBytes) : undefined
+      const svg = await satori(card(page, imageDataUrl, logoDataUrl), {
         width: 1200,
         height: 630,
         fonts,
@@ -601,7 +643,7 @@ async function generate(): Promise<void> {
     )
   }
   console.log(
-    `${pathsOnly ? 'Generated social image paths for' : 'Generated'} ${PUBLIC_PAGE_DESCRIPTORS.length}${pathsOnly ? ' pages' : ` social images (${rendered} drawn, ${PUBLIC_PAGE_DESCRIPTORS.length - rendered} reused)`} in ${Math.round(performance.now() - startedAt)} ms`,
+    `${only ? `Drew ${rendered} cards and generated social image paths for` : pathsOnly ? 'Generated social image paths for' : 'Generated'} ${PUBLIC_PAGE_DESCRIPTORS.length}${pathsOnly ? ' pages' : ` social images (${rendered} drawn, ${PUBLIC_PAGE_DESCRIPTORS.length - rendered} reused)`} in ${Math.round(performance.now() - startedAt)} ms`,
   )
 }
 

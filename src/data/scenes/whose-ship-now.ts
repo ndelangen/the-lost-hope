@@ -3,13 +3,9 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'Whose ship now',
+  illustrations: ['/assets/scenes/whose-ship-now.webp'],
   location: refs.locations.ride_the_lightning_main_deck,
-  npcs: [
-    refs.npcs.tempest_sailor,
-    refs.npcs.dust_lost_sailor,
-    refs.npcs.tempest_soldier,
-    refs.npcs.durgan_ashfang,
-  ],
+  npcs: [refs.npcs.tempest_sailor, refs.npcs.tempest_soldier, refs.npcs.durgan_ashfang],
   setup: [
     [
       'The party holds the helm of ',
@@ -66,31 +62,6 @@ export default createScene({
           note: [
             [
               'This is the breather. Let them heal, loot the bridge and look around before anything else happens. Nobody is coming for them for a few minutes yet.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
-      title: 'The Dust-Lost crew, stood still',
-      lines: [
-        {
-          say: [
-            [
-              'The sailors with silver in their eyes have let their weapons drop. They just stand there, swaying with the ship. One of them is still holding the rope he was hauling an hour ago. The silver glitter sits in their eyes, and those eyes look at nothing.',
-            ],
-          ],
-        },
-        {
-          speaker: refs.npcs.dust_lost_sailor,
-          say: [['…Is it time to reload?'], ['She said to hold. Nobody said to stop holding.']],
-        },
-        {
-          note: [
-            [
-              'Every ',
-              refs.npcs.dust_lost_sailor,
-              ' does whatever the last clear voice tells them. “Sit down” works. “Go to the pods” works. That is useful, and a little horrible. Let the players notice it themselves.',
             ],
           ],
         },
@@ -306,9 +277,7 @@ export default createScene({
         {
           note: [
             [
-              'Each ',
-              refs.npcs.dust_lost_sailor,
-              ' sent to the pods goes without a word. If the ship goes back to ',
+              'If the ship goes back to ',
               refs.npcs.onana_tempest,
               ', his people pick the pods up. If it is stolen, the ',
               refs.organizations.tempest_family,

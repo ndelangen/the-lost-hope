@@ -1,5 +1,6 @@
 import type { EntityKind } from '#/definitions/kind'
 import { DEFAULT_LOCATION_ILLUSTRATION } from '#/definitions/media'
+import type { Session } from '#/definitions/session'
 import { VEHICLE_CLASS_LABELS } from '#/definitions/vehicle'
 import {
   COLLECTION_LABELS,
@@ -17,6 +18,7 @@ import {
   npcLocation,
   pcStatLine,
   sessionNumber,
+  sessionEvents,
   sessionSlugForEvent,
   type Entity,
   type EventMarkVisual,
@@ -214,9 +216,40 @@ function imageCandidate(entity: Entity): string | undefined {
       return entity.data.illustrations[0] ?? avatarUrl(eventMarkVisual(entity.data))
     case 'location':
       return locationIllustrationImageCandidate(entity.data.illustration)
+    case 'session':
+      return sessionImageCandidate(entity.data)
+    case 'item':
+    case 'vehicle':
+      return entity.data.avatar
     default:
       return undefined
   }
+}
+
+/**
+ * A session's card shows the first picture of its events, as players saw it on the event pages,
+ * or else the picture of the place its first event happened.
+ */
+function sessionImageCandidate(session: Session): string | undefined {
+  const played = sessionEvents(session)
+  const illustration = played.flatMap((event) => event.illustrations)[0]
+  if (illustration) return illustration
+  const place = played.map(eventLocation).find(Boolean)
+  return place ? locationIllustrationImageCandidate(place.illustration) : undefined
+}
+
+/** What happened in a session, for its link preview: its days, and its first and last events. */
+function sessionDescription(session: Session): string {
+  const played = sessionEvents(session)
+  const first = played[0]
+  const last = played.at(-1)
+  if (!first || !last) return `Session ${sessionNumber(session.slug)} of The Lost Hope campaign.`
+  const days = first.day === last.day ? `Day ${first.day}` : `Days ${first.day}–${last.day}`
+  if (played.length === 1) return summarize(`${days}: ${first.name}.`, '')
+  return summarize(
+    `${days} · ${played.length} events. First: ${first.name}. Last: ${last.name}.`,
+    '',
+  )
 }
 
 export function locationIllustrationImageCandidate(illustration: string): string | undefined {
@@ -234,7 +267,7 @@ function entityDescription(entity: Entity): string {
         `${entity.data.name}, a player character in The Lost Hope.`,
       )
     case 'session':
-      return `Session ${sessionNumber(entity.slug)} of The Lost Hope campaign, containing ${entity.data.events.length} recorded events.`
+      return sessionDescription(entity.data)
     case 'event': {
       const place = eventLocation(entity.data)
       return `A campaign event on day ${entity.data.day}${place ? ` at ${place.name}` : ''}.`

@@ -30,6 +30,18 @@ describe('public page descriptors', () => {
     expect(PRERENDERED_PUBLIC_PAGE_DESCRIPTORS).not.toContain(novel)
   })
 
+  it('gives a session the art and summary of the events players saw in it', () => {
+    const pulse = publicEntityPageDescriptor('session', 'the-pulse-and-the-boarding')!
+    expect(pulse.imageCandidate).toBe('/assets/scenes/the-hand-comes-for-jim.webp')
+    expect(pulse.description).toMatch(/^Day 24 · 17 events\. First: .+\. Last: .+\.$/u)
+
+    const aboard = publicEntityPageDescriptor('session', 'aboard-ride-the-lightning')!
+    expect(aboard.imageCandidate).toBe('/assets/scenes/ride-the-lightning-barracks-fight.webp')
+    expect(aboard.description).toBe(
+      'Day 24: Hand Breakers meet the party aboard Ride the Lightning.',
+    )
+  })
+
   it('round-trips every detail page to its canonical entity', () => {
     for (const page of PUBLIC_PAGE_DESCRIPTORS) {
       if (!page.entity) continue

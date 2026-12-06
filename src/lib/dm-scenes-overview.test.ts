@@ -5,10 +5,11 @@ import { create as createArc } from '#/definitions/arc'
 import { create as createScene } from '#/definitions/scene'
 import { create as createTable } from '#/definitions/table'
 
-import { sourceLocationParent } from './dm-campaign'
+import { sourceLocationParent, sourceLocationType } from './dm-campaign'
 import {
   groupScenesByArc,
   groupScenesByPlace,
+  placeGroupIndex,
   placeTrail,
   scenesInRunningOrder,
   trailBelow,
@@ -31,6 +32,11 @@ const arcs = {
     direction: [['Who is the dealer?']],
     plots: [{ name: 'Another game', scene: sceneRef('game') }],
   }),
+}
+
+const groupOf = (location: typeof refs.locations.nimbus) => {
+  const trail = placeTrail(location, sourceLocationParent)
+  return trail[placeGroupIndex(trail, sourceLocationType)]!.key
 }
 
 const table = createTable({ likely: [sceneRef('game'), sceneRef('stables')] })
@@ -90,15 +96,47 @@ describe('DM scenes overview', () => {
     ])
   })
 
-  it('groups rooms with their town and keeps the room as the detail', () => {
-    const groups = groupScenesByPlace(all)
+  it('groups towns with the region around them and keeps the rest as the detail', () => {
+    const groups = groupScenesByPlace(all, sourceLocationType)
     expect(groups.map((group) => [group.place.key, group.scenes.map((s) => s.key)])).toEqual([
-      ['skynet', ['game', 'stables']],
-      ['nimbus', ['harbour']],
+      ['three_sky_kingdoms', ['game', 'stables', 'harbour']],
     ])
     const stables = groups[0]!.scenes[1]!
-    expect(trailBelow(stables, refs.locations.skynet).map((l) => l.key)).toEqual([
+    expect(trailBelow(stables, refs.locations.three_sky_kingdoms).map((l) => l.key)).toEqual([
+      'skynet',
       'skynet_s_second_best_inn',
+    ])
+  })
+
+  it('groups at the smallest region around a town, or the outermost one out in the wild', () => {
+    expect(groupOf(refs.locations.fajanet_guildhall)).toBe('reve')
+    expect(groupOf(refs.locations.rustmoor_guildhall_job_board)).toBe('the_old_battlefield')
+    expect(groupOf(refs.locations.thornwall_maze)).toBe('the_old_battlefield')
+    expect(groupOf(refs.locations.the_grand_hall)).toBe('the_marshal_s_waters')
+  })
+
+  it('lists a scene under each place it may happen, but not under a place that only holds it', () => {
+    const either = {
+      delivery: createScene({
+        name: 'A box from home',
+        location: refs.locations.skynet_s_second_best_inn,
+        alternateLocations: [refs.locations.rustmoor, refs.locations.three_sky_kingdoms],
+        setup: [['Setup.']],
+      }),
+    }
+    const order = scenesInRunningOrder({
+      table: createTable({}),
+      scenes: either,
+      arcs: {},
+      parentOf: sourceLocationParent,
+    })
+    const groups = groupScenesByPlace(order, sourceLocationType)
+    expect(groups.map((group) => [group.place.key, group.scenes.map((s) => s.key)])).toEqual([
+      ['three_sky_kingdoms', ['delivery']],
+      ['the_old_battlefield', ['delivery']],
+    ])
+    expect(trailBelow(order[0]!, refs.locations.the_old_battlefield).map((l) => l.key)).toEqual([
+      'rustmoor',
     ])
   })
 })
