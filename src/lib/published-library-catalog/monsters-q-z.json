@@ -10333,8 +10333,8 @@
   },
   {
     "type": "monsters",
-    "slug": "sabrina-kilgore-levels-1-4",
-    "name": "Sabrina Kilgore (Levels 1-4)",
+    "slug": "sabrina-kilgore",
+    "name": "Sabrina Kilgore",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -10351,24 +10351,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/sabrina-kilgore-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "sabrina-kilgore-levels-5-8",
-    "name": "Sabrina Kilgore (Levels 5-8)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 1-4"
+      },
       {
         "id": "printing-463d173337bec1f1f572e320",
         "label": "Keys from the Golden Vault",
@@ -10382,24 +10367,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/sabrina-kilgore-levels-5-8.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "sabrina-kilgore-levels-9-11",
-    "name": "Sabrina Kilgore (Levels 9-11)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 5-8"
+      },
       {
         "id": "printing-6fb7425e9ead33d4fd4f427c",
         "label": "Keys from the Golden Vault",
@@ -10413,13 +10383,14 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
+        },
+        "variantName": "Levels 9-11"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/sabrina-kilgore-levels-9-11.webp",
+        "file": "/assets/library/creatures/sabrina-kilgore-levels-1-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -45823,8 +45794,8 @@
   },
   {
     "type": "monsters",
-    "slug": "torgja-stonecrusher-levels-1-4",
-    "name": "Torgja Stonecrusher (Levels 1-4)",
+    "slug": "torgja-stonecrusher",
+    "name": "Torgja Stonecrusher",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -45841,24 +45812,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/torgja-stonecrusher-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "torgja-stonecrusher-levels-5-8",
-    "name": "Torgja Stonecrusher (Levels 5-8)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 1-4"
+      },
       {
         "id": "printing-6ff077909027fcc5e2922719",
         "label": "Keys from the Golden Vault",
@@ -45872,24 +45828,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/torgja-stonecrusher-levels-5-8.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "torgja-stonecrusher-levels-9-11",
-    "name": "Torgja Stonecrusher (Levels 9-11)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 5-8"
+      },
       {
         "id": "printing-7a22b960102122ae42b84959",
         "label": "Keys from the Golden Vault",
@@ -45903,13 +45844,14 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
+        },
+        "variantName": "Levels 9-11"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/torgja-stonecrusher-levels-9-11.webp",
+        "file": "/assets/library/creatures/torgja-stonecrusher-levels-1-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -46217,8 +46159,8 @@
   },
   {
     "type": "monsters",
-    "slug": "tosh-starling-levels-1-4",
-    "name": "Tosh Starling (Levels 1-4)",
+    "slug": "tosh-starling",
+    "name": "Tosh Starling",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -46235,24 +46177,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/tosh-starling-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "tosh-starling-levels-5-8",
-    "name": "Tosh Starling (Levels 5-8)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 1-4"
+      },
       {
         "id": "printing-4a41c72f0365e17b52afea1a",
         "label": "Keys from the Golden Vault",
@@ -46266,24 +46193,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/tosh-starling-levels-5-8.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "tosh-starling-levels-9-11",
-    "name": "Tosh Starling (Levels 9-11)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 5-8"
+      },
       {
         "id": "printing-c8f3f10d263cb6837e59b253",
         "label": "Keys from the Golden Vault",
@@ -46297,13 +46209,14 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
+        },
+        "variantName": "Levels 9-11"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/tosh-starling-levels-9-11.webp",
+        "file": "/assets/library/creatures/tosh-starling-levels-1-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]

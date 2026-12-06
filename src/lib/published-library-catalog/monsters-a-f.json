@@ -16658,8 +16658,8 @@
   },
   {
     "type": "monsters",
-    "slug": "arlo-kettletoe-levels-1-4",
-    "name": "Arlo Kettletoe (Levels 1-4)",
+    "slug": "arlo-kettletoe",
+    "name": "Arlo Kettletoe",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -16676,24 +16676,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/arlo-kettletoe-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "arlo-kettletoe-levels-5-8",
-    "name": "Arlo Kettletoe (Levels 5-8)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 1-4"
+      },
       {
         "id": "printing-5ff3875e81143b722538ea84",
         "label": "Keys from the Golden Vault",
@@ -16707,24 +16692,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/arlo-kettletoe-levels-5-8.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "arlo-kettletoe-levels-9-11",
-    "name": "Arlo Kettletoe (Levels 9-11)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 5-8"
+      },
       {
         "id": "printing-399cb8b64692bc6f074459bc",
         "label": "Keys from the Golden Vault",
@@ -16738,13 +16708,14 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
+        },
+        "variantName": "Levels 9-11"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/arlo-kettletoe-levels-9-11.webp",
+        "file": "/assets/library/creatures/arlo-kettletoe-levels-1-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -21169,8 +21140,8 @@
   },
   {
     "type": "monsters",
-    "slug": "ayo-jabe-tier-1",
-    "name": "Ayo Jabe (Tier 1)",
+    "slug": "ayo-jabe",
+    "name": "Ayo Jabe",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -21188,24 +21159,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/ayo-jabe-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ayo-jabe-tier-2",
-    "name": "Ayo Jabe (Tier 2)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 1"
+      },
       {
         "id": "printing-2e13a92e520498b5e98f1f17",
         "label": "Critical Role: Call of the Netherdeep",
@@ -21219,24 +21175,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/ayo-jabe-tier-2.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "ayo-jabe-tier-3",
-    "name": "Ayo Jabe (Tier 3)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 2"
+      },
       {
         "id": "printing-e718459baba67b18b435a6da",
         "label": "Critical Role: Call of the Netherdeep",
@@ -21251,13 +21192,14 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
+        },
+        "variantName": "Tier 3"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/ayo-jabe-tier-3.webp",
+        "file": "/assets/library/creatures/ayo-jabe-tier-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -58201,8 +58143,8 @@
   },
   {
     "type": "monsters",
-    "slug": "dermot-wurder-tier-1",
-    "name": "Dermot Wurder (Tier 1)",
+    "slug": "dermot-wurder",
+    "name": "Dermot Wurder",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -58220,24 +58162,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/dermot-wurder-tier-1.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "dermot-wurder-tier-2",
-    "name": "Dermot Wurder (Tier 2)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 1"
+      },
       {
         "id": "printing-74523c90b387639a108589fa",
         "label": "Critical Role: Call of the Netherdeep",
@@ -58251,24 +58178,9 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/dermot-wurder-tier-2.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "dermot-wurder-tier-3",
-    "name": "Dermot Wurder (Tier 3)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Tier 2"
+      },
       {
         "id": "printing-c62affd90af0d11d44f9da11",
         "label": "Critical Role: Call of the Netherdeep",
@@ -58283,13 +58195,14 @@
             "ref": "publication",
             "key": "critical_role_call_of_the_netherdeep"
           }
-        }
+        },
+        "variantName": "Tier 3"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/dermot-wurder-tier-3.webp",
+        "file": "/assets/library/creatures/dermot-wurder-tier-1.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -78697,8 +78610,8 @@
   },
   {
     "type": "monsters",
-    "slug": "enna-galakiir-levels-1-4",
-    "name": "Enna Galakiir (Levels 1-4)",
+    "slug": "enna-galakiir",
+    "name": "Enna Galakiir",
     "summary": "",
     "group": "Humanoid",
     "printings": [
@@ -78715,24 +78628,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/enna-galakiir-levels-1-4.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "enna-galakiir-levels-5-8",
-    "name": "Enna Galakiir (Levels 5-8)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 1-4"
+      },
       {
         "id": "printing-46fb134471dd267a79fc9031",
         "label": "Keys from the Golden Vault",
@@ -78746,24 +78644,9 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/enna-galakiir-levels-5-8.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "enna-galakiir-levels-9-11",
-    "name": "Enna Galakiir (Levels 9-11)",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
+        },
+        "variantName": "Levels 5-8"
+      },
       {
         "id": "printing-aa26999da1c5644894625d3b",
         "label": "Keys from the Golden Vault",
@@ -78777,13 +78660,14 @@
             "ref": "publication",
             "key": "keys_from_the_golden_vault"
           }
-        }
+        },
+        "variantName": "Levels 9-11"
       }
     ],
     "groups": ["Humanoid"],
     "art": [
       {
-        "file": "/assets/library/creatures/enna-galakiir-levels-9-11.webp",
+        "file": "/assets/library/creatures/enna-galakiir-levels-1-4.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
