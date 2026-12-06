@@ -674,6 +674,15 @@ export default createMagicItems({
         '.',
       ],
     ],
+    effects: [
+      {
+        key: 'prone',
+        name: 'Prone',
+        lands: { on: 'failed-save', save: 'str', dc: 'user-spell' },
+        conditions: [rules.prone],
+        lasts: { kind: 'until-removed' },
+      },
+    ],
     publication: refs.publications.tasha_s_cauldron_of_everything,
   },
   far_realm_shard: {
@@ -691,6 +700,15 @@ export default createMagicItems({
         rules.frightened,
         ' of you until the start of your next turn.',
       ],
+    ],
+    effects: [
+      {
+        key: 'frightened',
+        name: 'Frightened',
+        lands: { on: 'failed-save', save: 'cha', dc: 'user-spell' },
+        conditions: [rules.frightened],
+        lasts: { kind: 'turn', boundary: 'start', whose: 'source' },
+      },
     ],
     publication: refs.publications.tasha_s_cauldron_of_everything,
   },
