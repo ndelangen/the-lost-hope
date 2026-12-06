@@ -17,45 +17,21 @@ export const itemRef = v.object({
 })
 
 /**
- * What explains an effect: a condition or other rule, a spell, a campaign effect record, or one of
- * the PC's own abilities by its key on their stat block.
+ * What an effect on a sheet is: a condition or other rule, a spell, a campaign effect record, or
+ * one of the PC's own abilities by its key on their stat block. Every effect is prepped in the
+ * campaign data or the library; the store keeps only which one, never its name or rules.
  */
 export const effectAbout = v.object({
   ref: v.union(v.literal('rule'), v.literal('spell'), v.literal('effect'), v.literal('ability')),
   key: v.string(),
 })
 
-export const abilityId = v.union(
-  v.literal('str'),
-  v.literal('dex'),
-  v.literal('con'),
-  v.literal('int'),
-  v.literal('wis'),
-  v.literal('cha'),
-)
-
-/** The saving throw that shakes an effect off, and the moments it is repeated at. */
-export const repeatSave = v.object({
-  /** The DM tool's save moments, e.g. `end-of-turn`, `damaged`. */
-  moments: v.array(v.string()),
-  ability: abilityId,
-  dc: v.optional(v.number()),
-})
-
 export const effectSource = v.union(v.literal('dm'), v.literal('player'))
 
-/** Something on the character right now: a condition, a spell's blessing, a curse. */
+/** Something on the character right now, by reference: a condition, a spell's blessing, a curse. */
 export const effect = v.object({
   id: v.string(),
-  name: v.string(),
-  about: v.optional(effectAbout),
-  /** Conditions it puts on the character beside its own text, as rule keys. */
-  conditions: v.optional(v.array(v.string())),
-  /** What it does, when no rule, spell or effect record explains it. */
-  text: v.optional(v.string()),
-  repeatSave: v.optional(repeatSave),
-  /** How long it lasts, in the table's words: "1 minute", "until a long rest". */
-  duration: v.string(),
+  about: effectAbout,
   source: effectSource,
   /** DM only: the player's sheet does not show it. */
   hiddenFromPlayer: v.boolean(),

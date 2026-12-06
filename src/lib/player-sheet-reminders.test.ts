@@ -11,6 +11,7 @@ const laughter: PlayEffect = {
   name: 'Hideous Laughter',
   duration: '1 minute, concentration of the caster',
   by: 'dm',
+  about: { kind: 'spell', key: 'hideous_laughter' },
   conditions: ['prone', 'incapacitated'],
   repeatSave: { moments: ['end-of-turn', 'damaged'], ability: 'wis', dc: 14 },
 }
@@ -73,6 +74,7 @@ describe('reminders at the moments the sheet knows', () => {
       name: 'Aid',
       duration: '8 hours',
       by: 'you',
+      about: { kind: 'spell', key: 'aid' },
     })
     expect(from(remindersFor('shortRest', sheet, state))).toEqual(['Hideous Laughter'])
     expect(from(remindersFor('longRest', sheet, state))).toEqual(['Hideous Laughter', 'Aid'])
@@ -84,7 +86,13 @@ describe('reminders at the moments the sheet knows', () => {
   it('says when an ended effect no longer changes your rolls', () => {
     const state = addEffect(start(), laughter)
     expect(remindersFor('ended', sheet, start(), { effect: state.effects[0]! })).toHaveLength(1)
-    const plain: PlayEffect = { id: 'armor', name: 'Mage Armor', duration: '8 hours', by: 'you' }
+    const plain: PlayEffect = {
+      id: 'armor',
+      name: 'Mage Armor',
+      duration: '8 hours',
+      by: 'you',
+      about: { kind: 'spell', key: 'mage_armor' },
+    }
     expect(remindersFor('ended', sheet, start(), { effect: plain })).toEqual([])
   })
 })

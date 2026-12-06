@@ -41,6 +41,7 @@ describe('what is on you does to a roll', () => {
       name: 'Hideous Laughter',
       duration: '',
       by: 'dm',
+      about: { kind: 'spell', key: 'hideous_laughter' },
       conditions: ['prone', 'incapacitated'],
     }
     expect(rollNotes(on([laughing]), { kind: 'attack' })).toMatchObject([

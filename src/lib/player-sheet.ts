@@ -26,7 +26,13 @@ export const COIN_NAMES: Record<Coin, string> = {
 /** You can be attuned to this many magic items at once. */
 export const ATTUNEMENT_LIMIT = 3
 
-/** Something on the character right now: a condition, a spell's blessing, a lasting ability. */
+/** What an effect is, by reference: every effect is prepped in the campaign data or the library. */
+export type EffectAbout = { kind: 'condition' | 'spell' | 'ability' | 'effect'; key: string }
+
+/**
+ * Something on the character right now: a condition, a spell's blessing, a lasting ability. The
+ * store keeps its id, `about` and who put it there; the rest is read from what `about` names.
+ */
 export type PlayEffect = {
   /** Unique on the sheet; whoever adds the effect makes it up. */
   id: string
@@ -34,8 +40,7 @@ export type PlayEffect = {
   duration: string
   /** Who put it there. Effects from the DM arrive by themselves. */
   by: 'dm' | 'you'
-  /** Where its explanation comes from. */
-  about?: { kind: 'condition' | 'spell' | 'ability'; key: string }
+  about: EffectAbout
   /** Conditions it puts on you beside its own text, as rule keys: a spell that knocks you prone. */
   conditions?: readonly string[]
   /** What it does, when no rule, spell or ability explains it. */
@@ -631,7 +636,7 @@ export function spendUse(
   state: PlayState,
   rules: PlayRules,
   key: string,
-  lingers?: { id: string; duration: string; about: PlayEffect['about'] },
+  lingers?: { id: string; duration: string; about: EffectAbout },
 ): Change {
   const limited = rules.limited[key]
   if (!limited || usesLeft(state, rules, key) <= 0) return say(state)

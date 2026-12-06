@@ -31,7 +31,7 @@ import {
   type PlayState,
   type PlayTab,
 } from '#/lib/player-sheet'
-import { campaignPickablePcs, sheetFor, type Sheet } from '#/lib/player-sheet-build'
+import { campaignPickablePcs, effectFacts, sheetFor, type Sheet } from '#/lib/player-sheet-build'
 import { buildCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
@@ -179,9 +179,10 @@ function LiveSheet({
   ...device
 }: Pick<Parameters<typeof PlaySheet>[0], 'sheet' | 'settings' | 'onSetting' | 'onSwitch'>) {
   const live = useLiveSheet(sheet.key, sheet.maxHp, sheet.startsPrepared)
+  const explain = useMemo(() => effectFacts(sheet), [sheet])
   const state = useMemo(
-    () => (live.fields ? playStateOf(live.fields, sheet.maxHp) : undefined),
-    [live.fields, sheet.maxHp],
+    () => (live.fields ? playStateOf(live.fields, sheet.maxHp, explain) : undefined),
+    [live.fields, sheet.maxHp, explain],
   )
   if (!state) return LOADING
   return <PlaySheet sheet={sheet} state={state} saving={live} onApply={live.apply} {...device} />

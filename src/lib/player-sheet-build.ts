@@ -1,8 +1,10 @@
 import type { z } from 'zod'
 
 import beastRecords from '#/data/beasts/_index'
+import effectRecords from '#/data/effects/_index'
 import pcRecords from '#/data/pcs/_index'
 import type { Beast } from '#/definitions/beast'
+import type { Effect as CampaignEffect } from '#/definitions/effect'
 import type { Spell } from '#/definitions/library'
 import type { PC } from '#/definitions/pc'
 import type { CreatureAbility, PcSpell, StatBlock } from '#/definitions/stat-block'
@@ -10,7 +12,7 @@ import type { CreatureAbility, PcSpell, StatBlock } from '#/definitions/stat-blo
 import { contentToText, effectsOn, pcStatLine } from './campaign'
 import { spells as librarySpells } from './library-spells'
 import { playablePc, preparedLimitOf, proficiencyLines } from './pc-build'
-import type { Limited, PlayRules, RulesSpell } from './player-sheet'
+import type { EffectAbout, Limited, PlayRules, RulesSpell } from './player-sheet'
 import {
   groupOfIntent,
   spellGroup,
@@ -360,6 +362,47 @@ export function buildSheet(input: {
         .map((ability) => ability.key),
     ],
     lasting: input.lasting ?? [],
+  }
+}
+
+/** How long a condition the player marks lasts: until they take it off. */
+const UNTIL_REMOVED = 'until you remove it'
+
+/**
+ * Reads what an effect on this character's sheet is from the record its reference names: a
+ * condition from the rules, a spell from the library, an ability from the build, a campaign effect
+ * from the data. The live store keeps only the reference.
+ */
+export function effectFacts(sheet: Pick<Sheet, 'usable' | 'limited'>) {
+  return (about: EffectAbout): { name: string; duration: string; text?: string } => {
+    switch (about.kind) {
+      case 'condition':
+        return {
+          name: (rules as Readonly<Record<string, { name: string }>>)[about.key]?.name ?? about.key,
+          duration: UNTIL_REMOVED,
+        }
+      case 'spell': {
+        const spell = librarySpells[about.key]
+        return { name: spell?.name ?? about.key, duration: spell?.duration ?? UNTIL_REMOVED }
+      }
+      case 'ability': {
+        const ability = sheet.usable.find((entry) => entry.key === about.key)
+        return {
+          name: ability?.name ?? sheet.limited[about.key]?.name ?? about.key,
+          duration: ability?.lingers ?? UNTIL_REMOVED,
+        }
+      }
+      case 'effect': {
+        const effect = (effectRecords as Readonly<Record<string, CampaignEffect | undefined>>)[
+          about.key
+        ]
+        return {
+          name: effect?.name ?? about.key,
+          duration: 'until the DM ends it',
+          ...(effect ? { text: effect.rules.map(contentToText).join(' ') } : {}),
+        }
+      }
+    }
   }
 }
 
