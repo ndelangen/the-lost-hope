@@ -1650,71 +1650,6 @@
   },
   {
     "type": "monsters",
-    "slug": "rabbithead",
-    "name": "Rabbithead",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-02be585165eafe03e6703199",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 4",
-              "Hit dice · 1d8",
-              "Challenge · 0",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Creature tags · human",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid with challenge rating 0."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["arctic", "desert", "coastal", "grassland", "hill", "urban", "forest"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Commoner"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 295 · https://5e.tools/bestiary.html#rabbithead_wdmm",
-              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#rabbithead_wdmm"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/rabbithead.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "rack",
     "name": "Rack",
     "summary": "",
@@ -2989,146 +2924,6 @@
       {
         "id": "printing-f4721ed6ecdd5c32119c9bb7",
         "label": "Tomb of Annihilation",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 107",
-              "Hit dice · 17d8 + 51",
-              "Challenge · 7",
-              "Size · Medium",
-              "Type · Monstrosity",
-              "Speed · 30 ft.",
-              "Passive Perception · 14",
-              "XP · 2900",
-              "Str · 17",
-              "Dex · 16",
-              "Con · 17",
-              "Int · 18",
-              "Wis · 18",
-              "Cha · 21"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "An exiled Chultan paladin and former warlord who joined the yuan-ti in Omu. He hopes to free Dendar the Night Serpent, but the Soulmonger’s death curse is consuming him."
-            ]
-          },
-          {
-            "title": "Saving throws",
-            "lines": ["Con +6", "Wis +7"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Deception +8", "Persuasion +8", "Religion +7", "Stealth +6"]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium monstrosity (shapechanger, yuan-ti), neutral evil"]
-          },
-          {
-            "title": "Armor",
-            "lines": ["Bracers of Defense."]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["Poison."]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["Poisoned."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["Darkvision 60 ft."]
-          },
-          {
-            "title": "Languages",
-            "lines": ["Abyssal, Common, Draconic."]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Special Equipment. Ras Nsi wears Bracers of Defense, wields a Flame Tongue Longsword, and carries the Sending Stone paired with Salida’s.\nShapechanger. As an action, he can become a Medium snake or return to yuan-ti form. His statistics stay the same, his equipment keeps its form, and he does not revert when he dies.\nMagic Resistance. He has advantage on saving throws against spells and other magical effects."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Multiattack. Make three melee attacks, using Constrict at most once.\nBite (snake form only). Melee weapon attack, +6 to hit, reach 5 ft., one target. A hit deals 5 (1d4 + 3) piercing and 7 (2d6) poison damage.\nConstrict. Melee weapon attack, +6 to hit, reach 5 ft., one creature. A hit deals 10 (2d6 + 3) bludgeoning damage and grapples the target (escape DC 14). The target is restrained while grappled this way. Ras Nsi can constrict only one target at a time.\nFlame Tongue Longsword (yuan-ti form only). Melee weapon attack, +6 to hit, reach 5 ft., one target. A hit deals 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) with two hands, plus 7 (2d6) fire damage."
-            ]
-          },
-          {
-            "title": "Innate Spellcasting",
-            "lines": [
-              "Charisma, spell save DC 16. These spells require no material components.\nAt will: Animal Friendship (snakes only).\n3/day: Suggestion."
-            ]
-          },
-          {
-            "title": "Spellcasting",
-            "lines": [
-              "11th-level wizard. Intelligence, spell save DC 15, +7 to hit with spell attacks.\nCantrips (at will): Chill Touch, Fire Bolt, Mage Hand, Mending, Poison Spray.\n1st level (4 slots): Expeditious Retreat, False Life, Magic Missile, Shield.\n2nd level (3 slots): Blindness/Deafness, Hold Person, Misty Step.\n3rd level (3 slots): Animate Dead, Counterspell, Fireball.\n4th level (3 slots): Blight, Polymorph.\n5th level (2 slots): Contact Other Plane, Geas.\n6th level (1 slot): Create Undead."
-            ]
-          },
-          {
-            "title": "Death curse",
-            "lines": [
-              "The printed unweakened average is 127 HP. Begin the adventure with Ras Nsi’s maximum reduced to 107 HP. Subtract 1 more from that maximum for each day that passes."
-            ]
-          },
-          {
-            "title": "Fane of the Night Serpent",
-            "lines": [
-              "Ras Nsi can enter any of the five disks in areas 8–12 and continue moving from any other disk in the temple. In his quarters (area 12), he can use a bonus action to say “Ssilum” and animate five shields. They initially raise his AC by 10. When they turn a hit into a miss, one drops and the bonus falls by 2. Only Ras Nsi can activate them, and their effect stays in his quarters. Once all five drop, he needs a long rest before using them again. Sekelok is his bodyguard. Acererak promised to help him free Dendar in exchange for protecting the tomb. If the party can show that stopping the death curse would help him, Ras Nsi may let them proceed."
-            ]
-          },
-          {
-            "title": "Printed source",
-            "lines": [
-              "Tomb of Annihilation, appendix D, p. 230. Death curse context, pp. 229–230. Fane teleporters and flying shields, pp. 114 and 121."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Tomb of Annihilation, p. 230 · https://5e.tools/bestiary.html#ras%20nsi_toa",
-              "Bracers of defense (item) · https://5e.tools/items.html#bracers%20of%20defense_dmg",
-              "Animal friendship (spell) · https://5e.tools/spells.html#animal%20friendship_phb",
-              "Suggestion (spell) · https://5e.tools/spells.html#suggestion_phb",
-              "Chill touch (spell) · https://5e.tools/spells.html#chill%20touch_phb",
-              "Fire bolt (spell) · https://5e.tools/spells.html#fire%20bolt_phb",
-              "Mage hand (spell) · https://5e.tools/spells.html#mage%20hand_phb",
-              "Mending (spell) · https://5e.tools/spells.html#mending_phb",
-              "Poison spray (spell) · https://5e.tools/spells.html#poison%20spray_phb",
-              "Expeditious retreat (spell) · https://5e.tools/spells.html#expeditious%20retreat_phb",
-              "False life (spell) · https://5e.tools/spells.html#false%20life_phb",
-              "Magic missile (spell) · https://5e.tools/spells.html#magic%20missile_phb",
-              "Shield (spell) · https://5e.tools/spells.html#shield_phb",
-              "Blindness/deafness (spell) · https://5e.tools/spells.html#blindness%2Fdeafness_phb",
-              "Hold person (spell) · https://5e.tools/spells.html#hold%20person_phb",
-              "Misty step (spell) · https://5e.tools/spells.html#misty%20step_phb",
-              "Animate dead (spell) · https://5e.tools/spells.html#animate%20dead_phb",
-              "Counterspell (spell) · https://5e.tools/spells.html#counterspell_phb",
-              "Fireball (spell) · https://5e.tools/spells.html#fireball_phb",
-              "Blight (spell) · https://5e.tools/spells.html#blight_phb",
-              "Polymorph (spell) · https://5e.tools/spells.html#polymorph_phb",
-              "Contact other plane (spell) · https://5e.tools/spells.html#contact%20other%20plane_phb",
-              "Geas (spell) · https://5e.tools/spells.html#geas_phb",
-              "Create undead (spell) · https://5e.tools/spells.html#create%20undead_phb",
-              "Flame tongue longsword (item) · https://5e.tools/items.html#flame%20tongue%20longsword_dmg",
-              "Sending stones (item) · https://5e.tools/items.html#sending%20stones_dmg",
-              "Grappled (condition) · https://5e.tools/conditionsdiseases.html#grappled_phb",
-              "Restrained (condition) · https://5e.tools/conditionsdiseases.html#restrained_phb",
-              "Salida (monster) · https://5e.tools/bestiary.html#salida_toa",
-              "Sekelok (monster) · https://5e.tools/bestiary.html#sekelok_toa",
-              "Acererak (monster) · https://5e.tools/bestiary.html#acererak_toa"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
         "source": "https://5e.tools/bestiary.html#ras%20nsi_toa",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/30/765/1000/1000/636395100349835167.png",
         "art": [
@@ -3136,7 +2931,17 @@
             "file": "/assets/library/worker-art/ras-nsi-5d4a205ebd2bb93f.webp",
             "credit": "OpenAI ImageGen"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "ras_nsi"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tomb_of_annihilation"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -9254,26 +9059,16 @@
       {
         "id": "printing-351e84f6fb501f7034303c0c",
         "label": "DDEX3-01 - Harried in Hillsfar",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 8",
-              "Hit points · 22",
-              "Hit dice · 3d8 + 9",
-              "Challenge · 1/2",
-              "Size · Large",
-              "Type · Undead",
-              "Speed · walk 30 ft."
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "rothe_zombie"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Ram · melee · +5 to hit · reach 5 ft. · 2d4 + 3 bludgeoning"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex3_01_harried_in_hillsfar"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Undead"],
@@ -15004,61 +14799,17 @@
       {
         "id": "printing-327ba40da237f128a5c91534",
         "label": "Strixhaven: A Curriculum of Chaos",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 12",
-              "Hit points · 5",
-              "Hit dice · 2d4",
-              "Challenge · 0",
-              "Size · Tiny",
-              "Type · Construct",
-              "Speed · walk 20 ft.",
-              "Passive Perception · 6",
-              "Strength · 4",
-              "Dexterity · 14",
-              "Constitution · 10",
-              "Intelligence · 3",
-              "Wisdom · 3",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
+        "source": "https://5e.tools/bestiary.html#scufflecup%20teacup_scc",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "scufflecup_teacup"
           },
-          {
-            "title": "Description",
-            "lines": ["A Tiny construct with challenge rating 0. Named abilities include Slam."]
-          },
-          {
-            "title": "Attacks",
-            "lines": ["Slam · melee · +4 to hit · reach 5 ft. · 1d3 + 2 bludgeoning"]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 30 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Damage immunities",
-            "lines": ["poison"]
-          },
-          {
-            "title": "Condition immunities",
-            "lines": ["blinded, exhaustion, poisoned"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": ["Slam · Melee attack · +4 to hit · 1d3 + 2 bludgeoning damage · reach 5 ft."]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Strixhaven: A Curriculum of Chaos, p. 159 · https://5e.tools/bestiary.html#scufflecup%20teacup_scc"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "strixhaven_a_curriculum_of_chaos"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#scufflecup%20teacup_scc"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -40356,80 +40107,17 @@
       {
         "id": "printing-e33ca8b5831d0a6c300ef4c1",
         "label": "Lost Mine of Phandelver",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 20",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 100",
-              "Str · 13",
-              "Dex · 12",
-              "Con · 12",
-              "Int · 10",
-              "Wis · 10",
-              "Cha · 9"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/287885-targor-bloodsword",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "targor_bloodsword"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Cragmaw Castle", "Neverwinter Wood"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A hobgoblin war-band leader in chain mail with a shield, longsword and longbow."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (goblinoid), lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Chain mail, shield. Senses: darkvision 60 ft. Passive Perception 10. Languages: Common, Goblin."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Martial Advantage. Once per turn, add 7 (2d6) damage to a weapon hit if a non-Incapacitated ally of Targor is within 5 ft. of the target."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Longsword. Melee weapon attack +3, reach 5 ft. Hit: 5 (1d8 + 1) slashing one-handed or 6 (1d10 + 1) when wielded in two hands.\nLongbow. Ranged weapon attack +3, range 150/600 ft. Hit: 5 (1d8 + 1) piercing."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Targor leads the optional returning war band. He travels with three other hobgoblins and two pet wolves. A successful DC 15 Charisma (Persuasion) check can convince him to claim leadership instead of avenging King Grol. Resolving the encounter by combat or negotiation awards 500 XP to the party."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Lost Mine of Phandelver, p. 41. The encounter gives this hobgoblin 20 HP."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Hobgoblin (monster) · https://5e.tools/bestiary.html#hobgoblin_mm",
-              "King Grol (monster) · https://www.dndbeyond.com/monsters/287862-king-grol",
-              "Wolf (beast) · https://5e.tools/bestiary.html#wolf_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "lost_mine_of_phandelver"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/287885-targor-bloodsword"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -41886,41 +41574,6 @@
   },
   {
     "type": "monsters",
-    "slug": "testain",
-    "name": "Testain",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-9ac635bfc21040bae3debf13",
-        "label": "DDEX1-03 - Shadows over the Moonsea",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 58",
-              "Challenge · 3",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/testain-c75d12fc288706b0.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "tevor-of-the-spring-path",
     "name": "Tevor of the Spring Path",
     "summary": "",
@@ -42927,32 +42580,16 @@
       {
         "id": "printing-7c3186daaf5fa0c3cfc630cc",
         "label": "DDAL04-07 - The Innocent",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 45",
-              "Hit dice · 7d8 + 14",
-              "Challenge · 4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 9",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 16",
-              "Wis · 13",
-              "Cha · 14"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "the_visitor"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Dagger · melee · +5 to hit · reach 10 ft. · 1d64+ 3 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_07_the_innocent"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -57885,6 +57522,32 @@
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
+      },
+      {
+        "id": "printing-9ac635bfc21040bae3debf13",
+        "label": "DDEX1-03 - Shadows over the Moonsea",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 17",
+              "Hit points · 58",
+              "Challenge · 3",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft."
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Testain",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/testain-c75d12fc288706b0.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -59869,66 +59532,17 @@
       {
         "id": "printing-5d6cf95a3f0009c6d04228ba",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 12",
-              "Challenge · 5",
-              "Type · Aberration",
-              "Speed · 30 ft.",
-              "XP · 225",
-              "Str · 10",
-              "Dex · 13",
-              "Con · 14",
-              "Int · 18",
-              "Wis · 14",
-              "Cha · 14"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/4486039-voiceless-talker-graywarper",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "voiceless_talker_graywarper"
           },
-          {
-            "title": "Classification",
-            "lines": ["Medium Aberration, typically lawful evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Darkvision 120 ft., passive Perception 12. Speaks Deep Speech and Undercommon. Telepathy 120 ft."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Minion"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Psionic Nexus. A non-minion voiceless talker within 30 ft. can use telepathy or manifest a power as though in the graywarper’s space."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Phase Chant (group attack). Melee or ranged power attack, +7 to hit, reach 5 ft. or range 60 ft., one target. Hit 4 psychic damage per attacker. If three or more graywarpers took part and the target is a creature, the target makes a Charisma save with DC 11 + the number of attackers. On failure, it becomes translucent and immaterial until the end of its next turn and deals half damage with weapon attacks and unarmed strikes."
-            ]
-          },
-          {
-            "title": "Psionic Powers (MCDM)",
-            "lines": [
-              "Powers are supernatural and have no components. Antimagic Field, Counterspell, and Dispel Magic affect spells or magic and do not stop powers. A creature with a melee power attack can use it for an opportunity attack."
-            ]
-          },
-          {
-            "title": "MCDM minion rules",
-            "lines": [
-              "Minions of the same stat block normally share a turn and can all move before taking their actions. They use fixed damage, cannot score critical hits, and have no Hit Dice to spend.\nA minion drops to 0 HP if an attack damages it or it takes damage from failing a save. Other damage kills it if the damage meets or exceeds its maximum HP. Otherwise the minion ignores that damage.\nOverkill. When a weapon hit deals more damage than a minion’s maximum HP, apply the excess to an additional minion of the same stat block, as weapon attack damage. Repeat while damage remains after subtracting each target’s maximum HP. Melee targets must be within reach of the attack. Ranged targets must lie along the line of the attack and within the weapon’s normal range. Opportunity attacks cannot overkill.\nGroup attack. Two to five minions of the same stat block sharing a turn can each spend their action to make one attack if the target is within reach or range of each participant. Roll once, adding +1 for each participant, and multiply the fixed damage by that same count on a hit. Use advantage or disadvantage only if it applies to everyone in the group. Split groups when the target has different cover or concealment from different attackers.\nA minion can make a group attack alone using its listed attack bonus and damage. If multiple eligible minions could make the same melee opportunity attack, they can each use their reaction to join one group attack. If the group attack triggers an effect against a single attacker, its target chooses which participating minion it affects."
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
           }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/4486039-voiceless-talker-graywarper"
+        }
       }
     ],
     "groups": ["Aberration"],
@@ -72506,78 +72120,17 @@
       {
         "id": "printing-b80b537469324459c02cbaa7",
         "label": "Lost Mine of Phandelver",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 12",
-              "Challenge · 1/4",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 50",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 8",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/266410-yeemik",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "yeemik"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Cragmaw Hideout", "Goblin Den", "Triboar Trail"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "A leather-armored goblin and ambitious second-in-command of Cragmaw Hideout."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (goblinoid), neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Leather armor, shield. Skills Stealth +6. Senses: darkvision 60 ft. Passive Perception 9. Languages: Common, Goblin."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Scimitar. Melee weapon attack +4, reach 5 ft. Hit: 5 (1d6 + 2) slashing.\nShortbow. Ranged weapon attack +4, range 80/320 ft. Hit: 5 (1d6 + 2) piercing."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": ["Nimble Escape. Take the Disengage or Hide action."]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Yeemik commands five other goblins in the den. When he starts losing, he holds Sildar Hallwinter, who has 1 HP, over the upper ledge. He offers a truce if the party kills Klarg and later demands ransom. If they refuse to parley, he pushes Sildar over the edge. The fall deals 1d6 bludgeoning damage and leaves Sildar at 0 HP."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Lost Mine of Phandelver, pp. 10–11. The encounter gives this goblin 12 HP."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Goblin (monster) · https://5e.tools/bestiary.html#goblin_mm",
-              "Sildar Hallwinter (monster) · https://5e.tools/bestiary.html#sildar%20hallwinter_lmop",
-              "Bugbear (monster) · https://5e.tools/bestiary.html#bugbear_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "lost_mine_of_phandelver"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/266410-yeemik"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -72652,72 +72205,17 @@
       {
         "id": "printing-a38e20e129dfc6da428300d0",
         "label": "Lost Mine of Phandelver",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 12",
-              "Challenge · 1/4",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 50",
-              "Str · 8",
-              "Dex · 14",
-              "Con · 10",
-              "Int · 10",
-              "Wis · 8",
-              "Cha · 8"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/287856-yegg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "yegg"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Cragmaw Castle", "Banquet Hall", "Neverwinter Wood"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A stout, ill-tempered goblin cook who runs the Cragmaws’ banquet hall."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Small Humanoid (goblinoid), neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Leather armor, shield. Skills Stealth +6. Senses: darkvision 60 ft. Passive Perception 9. Languages: Common, Goblin."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Scimitar. Melee weapon attack +4, reach 5 ft. Hit: 5 (1d6 + 2) slashing.\nShortbow. Ranged weapon attack +4, range 80/320 ft. Hit: 5 (1d6 + 2) piercing."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": ["Nimble Escape. Take the Disengage or Hide action."]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Yegg bullies seven goblin assistants into preparing meals in the Banquet Hall. If Yegg is killed, surviving goblins flee east or west. They avoid the north door and its trap."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Lost Mine of Phandelver, p. 38. The encounter gives this goblin 12 HP."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Goblin (monster) · https://5e.tools/bestiary.html#goblin_mm"]
+          "publication": {
+            "ref": "publication",
+            "key": "lost_mine_of_phandelver"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/287856-yegg"
+        }
       }
     ],
     "groups": ["Humanoid"],

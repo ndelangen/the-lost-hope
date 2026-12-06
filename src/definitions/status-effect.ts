@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { ABILITY_KEYS } from '#/lib/rules'
 
+import { DICE_OR_AMOUNT } from './dice'
 import { entityRefOf } from './kind'
 
 /**
@@ -59,10 +60,7 @@ export function statusEffectSchemas<Token extends z.ZodType, Escape extends z.Zo
     }),
     z.strictObject({
       kind: z.literal('time'),
-      amount: z
-        .string()
-        .regex(/^([1-9]\d*|\d+d(4|6|8|10|12|20))$/)
-        .describe('A number, or dice like `1d4`'),
+      amount: z.string().regex(DICE_OR_AMOUNT).describe('A number, or dice like `1d4`'),
       unit: z.enum(['round', 'minute', 'hour', 'day']),
     }),
     z.strictObject({

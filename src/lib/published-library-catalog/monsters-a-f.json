@@ -1770,6 +1770,33 @@
         ],
         "edition": "Black Flag Roleplaying",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+      },
+      {
+        "id": "printing-af39e8585411b5045b97c815",
+        "label": "DDEX1-04 - Dues for the Dead",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 10",
+              "Hit points · 9",
+              "Hit dice · 2d8",
+              "Challenge · 1/4",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft."
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Cassyt",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/cassyt-f2e2cfc956433730.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -8247,6 +8274,42 @@
             "key": "monster_manual_2024"
           }
         }
+      },
+      {
+        "id": "printing-dcdc02ac18b587bc0d46fea9",
+        "label": "DDEP1 - Corruption in Kryptgarden",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 21",
+              "Hit points · 385",
+              "Challenge · 22",
+              "Size · Gargantuan",
+              "Type · Dragon",
+              "Speed · walk 40 ft."
+            ]
+          },
+          {
+            "title": "Table notes",
+            "lines": [
+              "Corruption in Kryptgarden plays this ancient green dragon as Gnawbones.",
+              "Its AC drops to 16 if the Purple Flag has been raised.",
+              "After 40 hit points of damage, the dragon moves on to another group.",
+              "No attack deals more than 10 damage if the Purple Flag has been raised.",
+              "It takes no legendary actions during the adventure."
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Combat summary",
+        "variantName": "Gnawbones",
+        "art": [
+          {
+            "file": "/assets/library/worker-art/gnawb-dd2bc592aa27128f.webp",
+            "credit": "OpenAI ImageGen · The Lost Hope"
+          }
+        ]
       }
     ],
     "art": [
@@ -11880,6 +11943,87 @@
             "credit": "OpenAI ImageGen"
           }
         ]
+      },
+      {
+        "id": "printing-45f89a69fb8cb0a06566ab6e",
+        "label": "Waterdeep: Dungeon of the Mad Mage",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 18",
+              "Hit points · 20",
+              "Size · Tiny",
+              "Type · Construct",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 6",
+              "Initiative · 4",
+              "Strength · 4",
+              "Dexterity · 18",
+              "Constitution · 10",
+              "Intelligence · 3",
+              "Wisdom · 3",
+              "Charisma · 1",
+              "Alignment · unaligned"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": ["A Tiny construct. Named abilities include Animated, Wand of Wonder, Slam."]
+          },
+          {
+            "title": "Senses",
+            "lines": ["blindsight 30 ft. (blind beyond this radius)"]
+          },
+          {
+            "title": "Base creature",
+            "lines": ["Animated Object (Tiny)"]
+          },
+          {
+            "title": "Traits mechanics",
+            "lines": ["Animated"]
+          },
+          {
+            "title": "Actions mechanics",
+            "lines": [
+              "Wand of Wonder",
+              "Slam · melee · +8 to hit · reach 5 ft. · 1d4 + 4 bludgeoning (hit)"
+            ]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Animated · 0 hit points"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Wand of Wonder · 0 hit points · Wand of wonder",
+              "Slam · Melee attack · +8 to hit · 1d4 + 4 bludgeoning damage · reach 5 ft."
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Animated Object (Tiny)"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Waterdeep: Dungeon of the Mad Mage, p. 299 · https://5e.tools/bestiary.html#animated%20wand_wdmm",
+              "Wand of wonder (item) · https://5e.tools/items.html#wand%20of%20wonder_dmg",
+              "Animated Object (Tiny) (creature) · https://5e.tools/bestiary.html#animated%20object%20(tiny)_phb"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#animated%20wand_wdmm",
+        "variantName": "Animated Wand",
+        "art": [
+          {
+            "file": "/assets/library/creatures/animated-wand.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -12066,75 +12210,17 @@
       {
         "id": "printing-bbf18a1bab5155161ca12b0f",
         "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 40",
-              "Challenge · 4",
-              "Type · Construct",
-              "Speed · walk 0 ft., fly 30 ft. (hover)",
-              "XP · 1100",
-              "Str · 12",
-              "Dex · 12",
-              "Con · 10",
-              "Int · 18",
-              "Wis · 14",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/276665-animated-staff-of-frost",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "animated_staff_of_frost"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Runestone Caverns", "Ezzat’s Stalagmite Tower"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A five-foot staff of chiseled ice that hovers and moves on its own."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Construct, neutral evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Senses: blindsight 60 ft. (blind beyond this radius). Languages: Common. Resists: cold. Damage immunities: poison. Passive Perception 12."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Sentient construct. The animated staff is a creature. It is destroyed at 0 HP.\nCharm. A creature can catch it with a successful grapple without losing speed. The holder makes a DC 12 Charisma save or becomes Charmed while holding it and does its best to obey the staff. It repeats the save each time it takes damage. Successfully resisting gives immunity to this charm for 24 hours.\nBreaking the staff. A holder who is not Charmed by it can use an action to destroy it with a successful DC 17 Strength (Athletics) check, snapping it across a knee or against a solid surface."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Staff Strike. Melee weapon attack +5, reach 5 ft. Hit: 7 (2d6) bludgeoning plus 1 cold damage.\nStaff of Frost. As an action, spend charges to cast Fog Cloud (1), Ice Storm (4), Wall of Ice (4), or Cone of Cold (5), save DC 12. Maximum 10 charges. Regain 1d6 + 4 spent charges at dawn. Roll a d20 upon spending the last charge. On a 1 it melts and is destroyed."
-            ]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Ezzat animated the staff. It is friendly toward Ezzat and Ipses and hostile toward other creatures. Ezzat can call it off to protect it or parley."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Waterdeep: Dungeon of the Mad Mage, p. 262.",
-              "The adventure states 40 HP and does not supply hit dice or a CR. CR 4 is the digital catalog listing."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": ["Ezzat (monster) · https://5e.tools/bestiary.html#ezzat_wdmm"]
+          "publication": {
+            "ref": "publication",
+            "key": "waterdeep_dungeon_of_the_mad_mage"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/276665-animated-staff-of-frost"
+        }
       }
     ],
     "groups": ["Construct"],
@@ -12328,96 +12414,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/animated-tree.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "animated-wand",
-    "name": "Animated Wand",
-    "summary": "",
-    "group": "Construct",
-    "printings": [
-      {
-        "id": "printing-45f89a69fb8cb0a06566ab6e",
-        "label": "Waterdeep: Dungeon of the Mad Mage",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 18",
-              "Hit points · 20",
-              "Size · Tiny",
-              "Type · Construct",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 6",
-              "Initiative · 4",
-              "Strength · 4",
-              "Dexterity · 18",
-              "Constitution · 10",
-              "Intelligence · 3",
-              "Wisdom · 3",
-              "Charisma · 1",
-              "Alignment · unaligned"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Tiny construct. Named abilities include Animated, Wand of Wonder, Slam."]
-          },
-          {
-            "title": "Senses",
-            "lines": ["blindsight 30 ft. (blind beyond this radius)"]
-          },
-          {
-            "title": "Base creature",
-            "lines": ["Animated Object (Tiny)"]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Animated"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Wand of Wonder",
-              "Slam · melee · +8 to hit · reach 5 ft. · 1d4 + 4 bludgeoning (hit)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Animated · 0 hit points"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Wand of Wonder · 0 hit points · Wand of wonder",
-              "Slam · Melee attack · +8 to hit · 1d4 + 4 bludgeoning damage · reach 5 ft."
-            ]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Animated Object (Tiny)"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Waterdeep: Dungeon of the Mad Mage, p. 299 · https://5e.tools/bestiary.html#animated%20wand_wdmm",
-              "Wand of wonder (item) · https://5e.tools/items.html#wand%20of%20wonder_dmg",
-              "Animated Object (Tiny) (creature) · https://5e.tools/bestiary.html#animated%20object%20(tiny)_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#animated%20wand_wdmm"
-      }
-    ],
-    "groups": ["Construct"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/animated-wand.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -13839,75 +13835,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/aquatic-troll.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "arabelle",
-    "name": "Arabelle",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-27d00bf61ce4fcf9aea35119",
-        "label": "Curse of Strahd",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 2",
-              "Hit dice · 1d8",
-              "Challenge · 0",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Creature tags · human",
-              "Alignment · lawful neutral"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid with challenge rating 0."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["arctic", "desert", "coastal", "grassland", "hill", "urban", "forest"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Commoner"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Curse of Strahd, p. 38 · https://5e.tools/bestiary.html#arabelle_cos",
-              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#arabelle_cos"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/arabelle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -27765,6 +27692,83 @@
         ],
         "edition": "Black Flag Roleplaying",
         "source": "https://koboldpress.com/tools/search-tov-kobold-press-monsters/"
+      },
+      {
+        "id": "printing-74f48b8618d27317c61e228a",
+        "label": "Storm King's Thunder",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 13",
+              "Hit points · 99",
+              "Hit dice · 9d8 + 27",
+              "Challenge · 2",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 10",
+              "Strength · 16",
+              "Dexterity · 12",
+              "Constitution · 17",
+              "Intelligence · 9",
+              "Wisdom · 11",
+              "Charisma · 9",
+              "Creature tags · human",
+              "Alignment · chaotic evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 2. Named abilities include Reckless, Greataxe +1."
+            ]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["coastal", "mountain", "hill", "arctic", "forest", "desert"]
+          },
+          {
+            "title": "Attacks",
+            "lines": ["Greataxe +1 · melee · +6 to hit · reach 5 ft. · 1d12 + 4 slashing"]
+          },
+          {
+            "title": "Languages",
+            "lines": ["Bothii, Common"]
+          },
+          {
+            "title": "Traits reference",
+            "lines": ["Reckless · start of its next turn"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Greataxe +1 · Melee attack · +6 to hit · 1d12 + 4 slashing damage · reach 5 ft."
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Berserker"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Storm King's Thunder, p. 89 · https://5e.tools/bestiary.html#great%20chief%20halric%20bonesnapper_skt",
+              "Hide armor (item) · https://5e.tools/items.html#hide%20armor_phb",
+              "Berserker (creature) · https://5e.tools/bestiary.html#berserker_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#great%20chief%20halric%20bonesnapper_skt",
+        "variantName": "Great Chief Halric Bonesnapper",
+        "art": [
+          {
+            "file": "/assets/library/creatures/great-chief-halric-bonesnapper.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -28138,82 +28142,6 @@
       {
         "id": "printing-2877abdcaacf4867b09b098d",
         "label": "Flee, Mortals!",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 91",
-              "Hit dice · 14d8 + 28",
-              "Challenge · 4",
-              "Type · Monstrosity",
-              "Speed · 15 ft., climb 15 ft.",
-              "XP · 1100",
-              "Str · 20",
-              "Dex · 12",
-              "Con · 15",
-              "Int · 5",
-              "Wis · 12",
-              "Cha · 10"
-            ]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["Settlements", "Roadside buildings", "Ruins"]
-          },
-          {
-            "title": "Appearance",
-            "lines": [
-              "An amorphous predator that can imitate a building or a stone doorway, opening into a tooth-lined maw."
-            ]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Monstrosity (Shapechanger), typically neutral"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Deception +2, Stealth +5. Immune to acid damage and bludgeoning damage from falling. Immune to Prone. Darkvision 60 ft. Passive Perception 11. No languages."
-            ]
-          },
-          {
-            "title": "Role",
-            "lines": ["Ambusher"]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "False Appearance (object form). A motionless mimic passes for an ordinary object.\nMimicry. The mimic can imitate sounds it has heard, including voices. A listener can recognize the imitation with a DC 12 Wisdom (Insight) check."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Pseudopod. Melee weapon attack +7, reach 10 ft., one target. Hit 7 (1d8 + 3) bludgeoning damage plus 7 (2d6) acid damage. A Large or smaller creature hit this way is Grappled (escape DC 15).\nGnashing Maw. Melee weapon attack +7, reach 5 ft., one target. Hit 7 (1d8 + 3) piercing plus 10 (3d6) acid damage. If the mimic is grappling the target, deal an extra 3 (1d6) acid damage.\nShapechanger. The mimic can become any object of Medium size or larger or return to its true amorphous form. Its size is the only statistic that changes. Worn or carried gear keeps its shape. On death the mimic resumes its true form.\nEnvelop. While grappling a creature, the mimic uses Shapechanger to become an object at least as large as that creature if it is not already in such a form. The creature is then enveloped and its grapple ends. It cannot breathe, is Blinded and Restrained, and has total cover from attacks and effects outside the mimic. It moves with the mimic and takes 10 (3d6) acid damage at the start of each of the mimic’s turns.\nThe mimic can envelop one creature at a time. An engulfed creature can spend an action to make a DC 15 Strength check, escaping into an empty space of its choice within 5 ft. of the mimic on a success. It also escapes automatically if the mimic uses Shapechanger or Panic Shift, becomes Incapacitated, or dies."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Panic Shift (1/day). When it takes damage, the mimic releases any Grappled or enveloped creatures and becomes a Small, dense, spiked object. In this form its walking and climbing speeds double, it resists bludgeoning, piercing, and slashing damage from mundane attacks, and its actions are limited to Dash, Disengage, and Shapechanger. A creature within 5 ft. that touches it or hits it with a melee attack takes 10 (3d6) piercing damage. This ends when the mimic dies or uses Shapechanger to take another form."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "The variant keeps the base block’s true-form size and printed physical damage. Its listed changes add acid damage to both attacks and allow it to assume larger object forms."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Mimic (MCDM) (monster) · https://www.dndbeyond.com/monsters/4485947-mimic-mcdm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/4485786-bigger-mimic",
         "artReference": "https://www.dndbeyond.com/avatars/thumbnails/41759/299/1000/1000/638512253698185103.png",
         "art": [
@@ -28221,7 +28149,17 @@
             "file": "/assets/library/worker-art/bigger-mimic-ae24276f39a6d676.webp",
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
-        ]
+        ],
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "bigger_mimic"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "flee_mortals"
+          }
+        }
       }
     ],
     "groups": ["Monstrosity"]
@@ -34397,75 +34335,6 @@
   },
   {
     "type": "monsters",
-    "slug": "braelen-hatherhand",
-    "name": "Braelen Hatherhand",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-c90ef2900afa6ac5ed52b200",
-        "label": "Princes of the Apocalypse",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 2",
-              "Hit dice · 1d8",
-              "Challenge · 0",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 10",
-              "Strength · 10",
-              "Dexterity · 10",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 10",
-              "Charisma · 10",
-              "Creature tags · human",
-              "Alignment · any alignment"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid with challenge rating 0."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["arctic", "desert", "coastal", "grassland", "hill", "urban", "forest"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any one language (usually Common)"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Commoner"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Princes of the Apocalypse, p. 156 · https://5e.tools/bestiary.html#braelen%20hatherhand_pota",
-              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#braelen%20hatherhand_pota"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/braelen-hatherhand.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
     "slug": "brahma-lutier",
     "name": "Brahma Lutier",
     "summary": "",
@@ -35885,75 +35754,17 @@
       {
         "id": "printing-c9d4d618969a284330497543",
         "label": "Lost Mine of Phandelver",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 13",
-              "Hit points · 30",
-              "Challenge · 1/2",
-              "Type · Humanoid",
-              "Speed · 30 ft.",
-              "XP · 100",
-              "Str · 16",
-              "Dex · 12",
-              "Con · 16",
-              "Int · 7",
-              "Wis · 11",
-              "Cha · 10"
-            ]
+        "source": "https://www.dndbeyond.com/monsters/287878-brughor-axe-biter",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "brughor_axe_biter"
           },
-          {
-            "title": "Habitats",
-            "lines": ["Wyvern Tor", "Orc Camp", "Triboar Trail"]
-          },
-          {
-            "title": "Appearance",
-            "lines": ["A burly orc marauder in hide armor with a two-handed greataxe."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Humanoid (orc), chaotic evil"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Hide armor. Skills Intimidation +2. Senses: darkvision 60 ft. Passive Perception 10. Languages: Common, Orc."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Greataxe. Melee weapon attack +5, reach 5 ft. Hit: 9 (1d12 + 3) slashing.\nJavelin. Melee or ranged weapon attack +5, reach 5 ft. or range 30/120 ft. Hit: 6 (1d6 + 3) piercing."
-            ]
-          },
-          {
-            "title": "Bonus Actions",
-            "lines": ["Aggressive. Move up to his speed toward a visible hostile creature."]
-          },
-          {
-            "title": "Encounter",
-            "lines": [
-              "Brughor leads the Many Arrows scouts at Wyvern Tor. A sentry can warn him. Six other orcs and Gog the ogre wait inside the cave. The other orcs flee when Brughor dies. Gog fights until slain."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Rules source: Lost Mine of Phandelver, p. 35. The encounter gives this orc 30 HP."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Orc (monster) · https://5e.tools/bestiary.html#orc_mm",
-              "Ogre (monster) · https://5e.tools/bestiary.html#ogre_mm"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "lost_mine_of_phandelver"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Stat block",
-        "source": "https://www.dndbeyond.com/monsters/287878-brughor-axe-biter"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -37552,34 +37363,16 @@
       {
         "id": "printing-98ecc841dee1dfc7b86eee4a",
         "label": "DDAL04-10 - The Artifact",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 15",
-              "Hit points · 65",
-              "Hit dice · 10d8 + 20",
-              "Challenge · 6",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 15",
-              "Dex · 16",
-              "Con · 14",
-              "Int · 14",
-              "Wis · 11",
-              "Cha · 14"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "burgomaster_ivan_randovich"
           },
-          {
-            "title": "Attacks",
-            "lines": [
-              "Dagger · melee or ranged · +5 to hit · reach 5 ft. · range 20/60 ft. · 1d4 + 3 piercing"
-            ]
+          "publication": {
+            "ref": "publication",
+            "key": "ddal04_10_the_artifact"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],
@@ -39498,42 +39291,6 @@
       {
         "file": "/assets/library/creatures/cassiok-shadowdusk.webp",
         "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "cassyt",
-    "name": "Cassyt",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-af39e8585411b5045b97c815",
-        "label": "DDEX1-04 - Dues for the Dead",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 10",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Challenge · 1/4",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft."
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/worker-art/cassyt-f2e2cfc956433730.webp",
-        "credit": "OpenAI ImageGen · The Lost Hope"
       }
     ]
   },
@@ -47522,6 +47279,260 @@
             "credit": "OpenAI ImageGen · The Lost Hope"
           }
         ]
+      },
+      {
+        "id": "printing-27d00bf61ce4fcf9aea35119",
+        "label": "Curse of Strahd",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 10",
+              "Hit points · 2",
+              "Hit dice · 1d8",
+              "Challenge · 0",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 10",
+              "Strength · 10",
+              "Dexterity · 10",
+              "Constitution · 10",
+              "Intelligence · 10",
+              "Wisdom · 10",
+              "Charisma · 10",
+              "Creature tags · human",
+              "Alignment · lawful neutral"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": ["A Medium humanoid with challenge rating 0."]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["arctic", "desert", "coastal", "grassland", "hill", "urban", "forest"]
+          },
+          {
+            "title": "Languages",
+            "lines": ["any one language (usually Common)"]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Commoner"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Curse of Strahd, p. 38 · https://5e.tools/bestiary.html#arabelle_cos",
+              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#arabelle_cos",
+        "variantName": "Arabelle",
+        "art": [
+          {
+            "file": "/assets/library/creatures/arabelle.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-c90ef2900afa6ac5ed52b200",
+        "label": "Princes of the Apocalypse",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 10",
+              "Hit points · 2",
+              "Hit dice · 1d8",
+              "Challenge · 0",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 10",
+              "Strength · 10",
+              "Dexterity · 10",
+              "Constitution · 10",
+              "Intelligence · 10",
+              "Wisdom · 10",
+              "Charisma · 10",
+              "Creature tags · human",
+              "Alignment · any alignment"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": ["A Medium humanoid with challenge rating 0."]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["arctic", "desert", "coastal", "grassland", "hill", "urban", "forest"]
+          },
+          {
+            "title": "Languages",
+            "lines": ["any one language (usually Common)"]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Commoner"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Princes of the Apocalypse, p. 156 · https://5e.tools/bestiary.html#braelen%20hatherhand_pota",
+              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#braelen%20hatherhand_pota",
+        "variantName": "Braelen Hatherhand",
+        "art": [
+          {
+            "file": "/assets/library/creatures/braelen-hatherhand.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-02be585165eafe03e6703199",
+        "label": "Waterdeep: Dungeon of the Mad Mage",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 10",
+              "Hit points · 4",
+              "Hit dice · 1d8",
+              "Challenge · 0",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 10",
+              "Strength · 10",
+              "Dexterity · 10",
+              "Constitution · 10",
+              "Intelligence · 10",
+              "Wisdom · 10",
+              "Charisma · 10",
+              "Creature tags · human",
+              "Alignment · unaligned"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": ["A Medium humanoid with challenge rating 0."]
+          },
+          {
+            "title": "Habitats",
+            "lines": ["arctic", "desert", "coastal", "grassland", "hill", "urban", "forest"]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Commoner"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "Waterdeep: Dungeon of the Mad Mage, p. 295 · https://5e.tools/bestiary.html#rabbithead_wdmm",
+              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#rabbithead_wdmm",
+        "variantName": "Rabbithead",
+        "art": [
+          {
+            "file": "/assets/library/creatures/rabbithead.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-ced5ab7513037c83c2f357d2",
+        "label": "The Lost Dungeon of Rickedness: Big Rick Energy",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 10",
+              "Challenge · 0",
+              "Type · Humanoid",
+              "Speed · 30 ft.",
+              "XP · 10",
+              "Strength · 10",
+              "Dexterity · 10",
+              "Constitution · 10",
+              "Intelligence · 10",
+              "Wisdom · 10",
+              "Charisma · 10",
+              "Creature tags · any race",
+              "Size · Medium",
+              "Alignment · any alignment",
+              "Hit points · —(immune to damage)",
+              "Passive Perception · 10"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": ["A Medium humanoid with challenge rating 0. Named abilities include Club."]
+          },
+          {
+            "title": "Hit point rule",
+            "lines": ["Immune to damage. This creature has no hit point total."]
+          },
+          {
+            "title": "Classification",
+            "lines": ["Medium humanoid (any race), any alignment"]
+          },
+          {
+            "title": "Other statistics",
+            "lines": ["Senses passive Perception 10 Languages any one language (usually Common)"]
+          },
+          {
+            "title": "Actions",
+            "lines": [
+              "Club. Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage."
+            ]
+          },
+          {
+            "title": "Languages",
+            "lines": ["any one language (usually Common)"]
+          },
+          {
+            "title": "Actions reference",
+            "lines": ["Club · Melee attack · +2 to hit · 1d4 bludgeoning damage · reach 5 ft."]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Commoner"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "The Lost Dungeon of Rickedness: Big Rick Energy, p. 16 · https://5e.tools/bestiary.html#meeseeks_rmbre",
+              "Commoner (creature) · https://5e.tools/bestiary.html#commoner_mm"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Stat block",
+        "source": "https://5e.tools/bestiary.html#meeseeks_rmbre",
+        "variantName": "Meeseeks",
+        "art": [
+          {
+            "file": "/assets/library/creatures/meeseeks.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
       }
     ],
     "art": [
@@ -47716,79 +47727,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/connie.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "conservatory-student",
-    "name": "Conservatory Student",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-1cfc714964a6a33773f3d3fc",
-        "label": "Keys from the Golden Vault",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 11",
-              "Hit points · 9",
-              "Hit dice · 2d8",
-              "Challenge · 1/8",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Passive Perception · 12",
-              "Strength · 11",
-              "Dexterity · 12",
-              "Constitution · 11",
-              "Intelligence · 12",
-              "Wisdom · 14",
-              "Charisma · 16",
-              "Creature tags · any race",
-              "Alignment · any alignment"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["A Medium humanoid with challenge rating 1/8."]
-          },
-          {
-            "title": "Habitats",
-            "lines": ["urban"]
-          },
-          {
-            "title": "Skills",
-            "lines": ["Performance +7"]
-          },
-          {
-            "title": "Languages",
-            "lines": ["any two languages"]
-          },
-          {
-            "title": "Adapted from",
-            "lines": ["Noble"]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Keys from the Golden Vault, p. 110 · https://5e.tools/bestiary.html#conservatory%20student_kftgv",
-              "Noble (creature) · https://5e.tools/bestiary.html#noble_mm"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#conservatory%20student_kftgv"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/conservatory-student.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -62912,81 +62850,18 @@
       {
         "id": "printing-3c234928ae6c1fac7d2a6377",
         "label": "Tal’Dorei Campaign Setting Reborn",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 78",
-              "Hit dice · 9d8 + 38",
-              "Challenge · 6",
-              "Type · Construct",
-              "Speed · 40 ft.",
-              "XP · 2300",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 14",
-              "Int · 4",
-              "Wis · 10",
-              "Cha · 6"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": ["Taryon Darrington’s mechanical scribe and protector."]
-          },
-          {
-            "title": "Classification",
-            "lines": ["Medium Construct"]
-          },
-          {
-            "title": "Other statistics",
-            "lines": [
-              "Natural armor. Dexterity saves +4, Constitution +5. Athletics +7, Perception +8. Immune to poison damage and Charmed, Exhaustion and Poisoned. Darkvision 60 ft., passive Perception 18. Understands Taryon Darrington’s languages."
-            ]
-          },
-          {
-            "title": "Traits",
-            "lines": [
-              "Arcane Surge (4/day). When Doty hits, Taryon Darrington can add 14 (4d6) force damage to the hit if Taryon is not Incapacitated.\nDedicated Servant. Includes 20 extra HP and grants +2 to saves, proficient ability checks and attack rolls.\nLimited Vocabulary. The six Common words Doty can say are Tary, Yes, Correct, Absolutely, Soon and Handsome.\nVigilant. Doty cannot be Surprised."
-            ]
-          },
-          {
-            "title": "Actions",
-            "lines": [
-              "Empowered Fist. Melee weapon attack +7, reach 5 ft. Hit for 8 (1d8 + 4) force.\nRepair (3/day). Doty restores 15 (2d8 + 6) of its own HP."
-            ]
-          },
-          {
-            "title": "Reactions",
-            "lines": [
-              "Deflect. When an attacker Doty can see within 5 ft. attacks someone else, Doty can impose Disadvantage on the attack roll. The attacker also takes 6 (1d4 + 4) force damage."
-            ]
-          },
-          {
-            "title": "Encounter context",
-            "lines": [
-              "For commands, use the Doty trait and Multitask action in the Taryon Darrington stat block."
-            ]
-          },
-          {
-            "title": "Table notes",
-            "lines": [
-              "Tal’Dorei Campaign Setting Reborn, p. 272.",
-              "The printed Dexterity and Constitution saves are +4 and +5. Dedicated Servant separately grants a +2 bonus on saves without saying whether the listed saves already include it."
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Taryon Darrington (monster) · https://www.dndbeyond.com/monsters/3768364-taryon-darrington"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition compatible",
-        "status": "Stat block",
         "source": "https://www.dndbeyond.com/monsters/3768341-doty-x",
-        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/36256/934/1000/1000/638278123695474879.jpeg"
+        "artReference": "https://www.dndbeyond.com/avatars/thumbnails/36256/934/1000/1000/638278123695474879.jpeg",
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "doty_x"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "tal_dorei_campaign_setting_reborn"
+          }
+        }
       }
     ],
     "groups": ["Construct"],
@@ -66826,6 +66701,119 @@
         "art": [
           {
             "file": "/assets/library/creatures/varram.webp",
+            "credit": "OpenAI ImageGen"
+          }
+        ]
+      },
+      {
+        "id": "printing-52d227f1e1627e5562b6e988",
+        "label": "Rise of Tiamat",
+        "gm": [
+          {
+            "title": "Statistics",
+            "lines": [
+              "Armor class · 16",
+              "Hit points · 110",
+              "Hit dice · 17d8 + 34",
+              "Challenge · 7",
+              "Size · Medium",
+              "Type · Humanoid",
+              "Speed · walk 30 ft.",
+              "Passive Perception · 11",
+              "Strength · 11",
+              "Dexterity · 18",
+              "Constitution · 14",
+              "Intelligence · 13",
+              "Wisdom · 12",
+              "Charisma · 16",
+              "Creature tags · human",
+              "Alignment · neutral evil"
+            ]
+          },
+          {
+            "title": "Description",
+            "lines": [
+              "A Medium humanoid with challenge rating 7. Named abilities include 5etools Note, Special Equipment, Draconic Majesty."
+            ]
+          },
+          {
+            "title": "Saving throws",
+            "lines": ["Wis +4", "Wisdom +4"]
+          },
+          {
+            "title": "Alternate armor classes",
+            "lines": ["17 · with the Blue Dragon Mask"]
+          },
+          {
+            "title": "Attacks",
+            "lines": ["Shortsword · melee · +7 to hit · reach 5 ft. · 1d6 + 3 piercing"]
+          },
+          {
+            "title": "Skills",
+            "lines": ["Deception +6, Stealth +7"]
+          },
+          {
+            "title": "Senses",
+            "lines": ["darkvision 60 ft."]
+          },
+          {
+            "title": "Languages",
+            "lines": ["Common, Draconic, Infernal"]
+          },
+          {
+            "title": "Damage resistances",
+            "lines": ["one of the following: acid, cold, fire, lightning, poison"]
+          },
+          {
+            "title": "Damage immunities",
+            "lines": ["lightning"]
+          },
+          {
+            "title": "Traits reference",
+            "lines": [
+              "5etools Note · Dragonsoul · Blue Dragon Mask",
+              "Special Equipment · Blue Dragon Mask",
+              "Draconic Majesty",
+              "Lingering Shock · Reactions unavailable",
+              "Legendary Resistance (1/Day)",
+              "Dragon Fanatic · Charmed · Frightened",
+              "Fanatic Advantage · 3d6",
+              "Limited Flight",
+              "Pack Tactics · within 5 feet · Incapacitated"
+            ]
+          },
+          {
+            "title": "Actions reference",
+            "lines": [
+              "Multiattack",
+              "Shortsword · Melee attack · +7 to hit · 1d6 + 3 piercing damage · 3d6 · reach 5 ft.",
+              "Orb of Dragon's Breath (3/Day) · Ranged attack · +7 to hit · 6d8 · range 90 ft."
+            ]
+          },
+          {
+            "title": "Adapted from",
+            "lines": ["Dragonsoul"]
+          },
+          {
+            "title": "References",
+            "lines": [
+              "The Rise of Tiamat, p. 9 · https://5e.tools/bestiary.html#galvan_rot",
+              "Studded leather armor (item) · https://5e.tools/items.html#studded%20leather%20armor_phb",
+              "Dragonsoul (creature) · https://5e.tools/bestiary.html#dragonsoul_rot",
+              "Blue Dragon Mask (item) · https://5e.tools/items.html#blue%20dragon%20mask_rotos",
+              "Charmed (condition) · https://5e.tools/conditionsdiseases.html#charmed_phb",
+              "Frightened (condition) · https://5e.tools/conditionsdiseases.html#frightened_phb",
+              "Incapacitated (condition) · https://5e.tools/conditionsdiseases.html#incapacitated_phb"
+            ]
+          }
+        ],
+        "edition": "2014 fifth edition",
+        "status": "Encounter reference",
+        "source": "https://5e.tools/bestiary.html#galvan_rot",
+        "variantName": "Galvan",
+        "art": [
+          {
+            "file": "/assets/library/creatures/galvan.webp",
             "credit": "OpenAI ImageGen"
           }
         ]
@@ -72762,89 +72750,6 @@
     "art": [
       {
         "file": "/assets/library/creatures/dullahan.webp",
-        "credit": "OpenAI ImageGen"
-      }
-    ]
-  },
-  {
-    "type": "monsters",
-    "slug": "dum-dum-goblin",
-    "name": "Dum-Dum Goblin",
-    "summary": "",
-    "group": "Humanoid",
-    "printings": [
-      {
-        "id": "printing-6dff6d123e2b5d5afc3dc775",
-        "label": "Adventure with Muk",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 7",
-              "Hit points · 7",
-              "Challenge · 1/4",
-              "Size · Small",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Initiative · 2",
-              "Strength · 8",
-              "Dexterity · 14",
-              "Constitution · 10",
-              "Intelligence · 10",
-              "Wisdom · 8",
-              "Charisma · 8",
-              "Creature tags · goblinoid",
-              "Alignment · neutral evil"
-            ]
-          },
-          {
-            "title": "Description",
-            "lines": [
-              "A Small humanoid with challenge rating 1/4. Named abilities include Nimble Escape, Catch me if you can!, Scimitar."
-            ]
-          },
-          {
-            "title": "Traits mechanics",
-            "lines": ["Nimble Escape"]
-          },
-          {
-            "title": "Actions mechanics",
-            "lines": [
-              "Catch me if you can!",
-              "Scimitar · melee · +4 to hit · 1d6 + 2 slashing (hit)",
-              "Shortbow · ranged · +4 to hit · 1d6 + 2 piercing (hit)"
-            ]
-          },
-          {
-            "title": "Traits reference",
-            "lines": ["Nimble Escape · Disengage · Hide"]
-          },
-          {
-            "title": "Actions reference",
-            "lines": [
-              "Catch me if you can! · DC 15",
-              "Scimitar · Melee attack · +4 to hit · 1d6 +2 slashing damage",
-              "Shortbow · Ranged attack · +4 to hit · 1d6 + 2 piercing damage"
-            ]
-          },
-          {
-            "title": "References",
-            "lines": [
-              "Adventure with Muk, p. 32 · https://5e.tools/bestiary.html#dum-dum%20goblin_awm",
-              "Disengage (action) · https://5e.tools/actions.html#disengage_phb",
-              "Hide (action) · https://5e.tools/actions.html#hide_phb"
-            ]
-          }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Encounter reference",
-        "source": "https://5e.tools/bestiary.html#dum-dum%20goblin_awm"
-      }
-    ],
-    "groups": ["Humanoid"],
-    "art": [
-      {
-        "file": "/assets/library/creatures/dum-dum-goblin.webp",
         "credit": "OpenAI ImageGen"
       }
     ]
@@ -82807,32 +82712,16 @@
       {
         "id": "printing-d46c81494699fcede7159acd",
         "label": "DDEX1-10 - Tyranny in Phlan",
-        "gm": [
-          {
-            "title": "Statistics",
-            "lines": [
-              "Armor class · 17",
-              "Hit points · 58",
-              "Hit dice · 9d8 + 18",
-              "Challenge · 5",
-              "Size · Medium",
-              "Type · Humanoid",
-              "Speed · walk 30 ft.",
-              "Str · 14",
-              "Dex · 12",
-              "Con · 14",
-              "Int · 10",
-              "Wis · 16",
-              "Cha · 16"
-            ]
+        "typed": {
+          "monster": {
+            "ref": "monster",
+            "key": "farvnik_the_venomous"
           },
-          {
-            "title": "Attacks",
-            "lines": ["Spear · melee or ranged · +5 to hit · reach 5 ft. · 1d6 + 2 piercing"]
+          "publication": {
+            "ref": "publication",
+            "key": "ddex1_10_tyranny_in_phlan"
           }
-        ],
-        "edition": "2014 fifth edition",
-        "status": "Combat summary"
+        }
       }
     ],
     "groups": ["Humanoid"],

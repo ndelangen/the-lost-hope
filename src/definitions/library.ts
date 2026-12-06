@@ -4,6 +4,7 @@ import { ABILITY_KEYS, CONDITION_KEYS } from '#/lib/rules'
 
 import { ARMOR_KINDS, WEAPON_KINDS } from './character-class'
 import { Content } from './content'
+import { DICE, DICE_OR_AMOUNT } from './dice'
 import { entityRefOf } from './kind'
 import { Price } from './price'
 import { PrintedStatBlock } from './stat-block'
@@ -310,19 +311,10 @@ const WeaponStats = z.strictObject({
   kind: z.enum(WEAPON_KINDS),
   attack: z.enum(['melee', 'ranged']),
   damage: z.strictObject({
-    dice: z
-      .string()
-      .regex(
-        /^(\d+d(4|6|8|10|12|20)|[1-9]\d*)$/,
-        'Use dice like `1d8`, or a fixed amount like `1`',
-      ),
+    dice: z.string().regex(DICE_OR_AMOUNT, 'Use dice like `1d8`, or a fixed amount like `1`'),
     type: RuleRef.describe('A damage type, e.g. `refs.rules.slashing`'),
   }),
-  versatile: z
-    .string()
-    .regex(/^\d+d(4|6|8|10|12|20)$/)
-    .optional()
-    .describe('The damage die wielded with two hands'),
+  versatile: z.string().regex(DICE).optional().describe('The damage die wielded with two hands'),
   range: z
     .tuple([z.number().int().positive(), z.number().int().positive()])
     .optional()

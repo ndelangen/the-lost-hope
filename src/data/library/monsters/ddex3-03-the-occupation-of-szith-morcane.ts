@@ -609,58 +609,6 @@ export default createPublicationMonsters({
               range: [60, 240],
               damage: [{ dice: '4d10', type: rules.bludgeoning, addModifier: true }],
             },
-            text: [
-              'The Occupation of Szith Morcane DM Appendix: NPC This section is provided to the Dungeon Master to help keep track of the various NPCs present in the adventure.',
-            ],
-          },
-          {
-            key: 'elanil-elassidil-el-uh-kneel-uh-lass-ih-deel',
-            name: 'Elanil Elassidil (EL-uh-kneel uh-LASS-ih-deel)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: ['Female elf. Bard extraordinaire and member of the Harpers.'],
-          },
-          {
-            key: 'falwan-underbough-fall-won',
-            name: 'Falwan Underbough (FALL-won)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Male halfling. Once a renowned baker of bread in Hillsfar. Now relegated to little more than a community organizer.',
-            ],
-          },
-          {
-            key: 'seranolla-the-whisperer-sir-uh-nole-uh',
-            name: 'Seranolla the Whisperer (SIR-uh-NOLE-uh)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Female gnome representative of the Emerald Enclave. Nervous, and rarely speaks above a whisper.',
-            ],
-          },
-          {
-            key: 'zern-xerkstil-zerx-still',
-            name: 'Zern Xerkstil (ZERX-still)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Half-orc male. Paladin of Helm and has been given charge by his superiors to make sure that only the strongest are chosen to go into the Underdark to complete this mission. Speaks constantly of the infiltration of Devils and the need for physical prowess to slay them.',
-            ],
-          },
-          {
-            key: 'member-of-the-order-of-the-gauntlet',
-            name: 'Member of the Order of the Gauntlet',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-          },
-          {
-            key: 'vuhm-yestral-voom-yes-strill',
-            name: 'Vuhm Yestral (VOOM YES-strill)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Male human officer within the Red Plumes, the military group charged with the security of Hillsfar. Kind and devoted to the citizens of Hillsfar (provided they are human). Member of the Lords Alliance.',
-            ],
           },
         ],
       },
