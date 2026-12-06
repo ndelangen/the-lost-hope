@@ -28,7 +28,7 @@ import { cn } from '#/lib/utils'
 
 import { PlayButton, Stepper, Tag } from './controls'
 import { Hint, Inline, RowList, SheetSection } from './layout'
-import { COLUMN, type Friend, type GiveTo, type TabProps } from './tab-props'
+import { COLUMN, type Friend, type GiveCoinsTo, type GiveTo, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
@@ -59,12 +59,14 @@ export function BagTab({
   catalogue,
   friends,
   onGive,
+  onGiveCoins,
 }: TabProps & {
   /** Every item a bag can hold; undefined while the list loads. */
   catalogue: readonly CatalogueEntry[] | undefined
   /** The other characters at the table, who can be handed things. */
   friends: readonly Friend[]
   onGive: GiveTo
+  onGiveCoins: GiveCoinsTo
 }) {
   const [coinAmount, setCoinAmount] = useState('')
   const attuned = attunedCount(state)
@@ -139,6 +141,28 @@ export function BagTab({
                           <Minus aria-hidden /> You spent it
                         </PlayButton>
                       </div>
+                      {friends.length ? (
+                        <div className="grid gap-2">
+                          <small className="text-muted-foreground text-[13px] font-semibold">
+                            Give it to
+                          </small>
+                          <div className="flex flex-wrap gap-2">
+                            {friends.map((friend) => (
+                              <PlayButton
+                                key={friend.key}
+                                size="sm"
+                                disabled={!(amount > 0)}
+                                onClick={() => {
+                                  onGiveCoins(friend, coin, amount)
+                                  if (amount <= state.coins[coin]) setCoinAmount('')
+                                }}
+                              >
+                                <HandHelping aria-hidden /> {friend.name}
+                              </PlayButton>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
                     </Inline>
                   ) : null}
                 </li>

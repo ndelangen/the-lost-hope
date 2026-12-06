@@ -1,4 +1,4 @@
-import type { BagEntry, Change, PlayState } from '#/lib/player-sheet'
+import type { BagEntry, Change, Coin, PlayState } from '#/lib/player-sheet'
 import type { Sheet } from '#/lib/player-sheet-build'
 import type { PlayTrigger, TriggerContext } from '#/lib/player-sheet-reminders'
 
@@ -41,3 +41,6 @@ export type GiveTo = (
   count: number,
   unique: boolean,
 ) => void
+
+/** Hand an amount of one kind of coin to another character. */
+export type GiveCoinsTo = (to: Friend, coin: Coin, amount: number) => void

@@ -145,6 +145,25 @@ export const give = mutation({
   },
 })
 
+/** One PC hands coins of one kind to another, in one write; never more than they have. */
+export const giveCoins = mutation({
+  args: { from: pc, to: pc, coin, amount: v.number() },
+  handler: async (ctx, args) => {
+    if (args.from === args.to) throw new Error('Giving to yourself changes nothing')
+    if (!Number.isInteger(args.amount) || args.amount < 1)
+      throw new Error(`Give a whole number of coins, not ${args.amount}`)
+    const giver = await requireSheet(ctx, args.from)
+    const taker = await requireSheet(ctx, args.to)
+    if (giver.coins[args.coin] < args.amount)
+      throw new Error(`Not enough: ${giver.coins[args.coin]} ${args.coin}`)
+    const purse = (sheet: Doc<'sheets'>, by: number) => ({
+      coins: { ...sheet.coins, [args.coin]: sheet.coins[args.coin] + by },
+    })
+    await save(ctx, giver, purse(giver, -args.amount))
+    await save(ctx, taker, purse(taker, args.amount))
+  },
+})
+
 /** Ends concentration. */
 export const endConcentration = mutation({
   args: { pc },
