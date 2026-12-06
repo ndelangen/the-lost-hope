@@ -362,32 +362,6 @@ export default createPublicationMonsters({
               printedBonus: 7,
               damage: [{ dice: '1d6', type: rules.piercing, addModifier: true }],
             },
-            text: [
-              'Herald of the Moon DM Appendix: NPC This section is provided to the Dungeon Master to help keep track of the various NPCs present in the adventure.',
-            ],
-          },
-          {
-            key: 'elanil-elassidil-el-uh-kneel-uh-lass-ih-deel',
-            name: 'Elanil Elassidil (EL-uh-kneel uh-LASS-ih-deel)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: ['Female elf. Bard extraordinaire and member of the Harpers.'],
-          },
-          {
-            key: 'serinia-say-rinn-ee-uh',
-            name: 'Serinia (say-RINN-ee-uh)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: ['Female gnome cleric of Mielikki. Steward at the Hall of the Unicorn.'],
-          },
-          {
-            key: 'meira-faerenduil-may-ruh-fey-renn-dwill',
-            name: 'Meira Faerenduil (MAY-ruh fey-RENN-dwill)',
-            timing: 'action',
-            icon: 'gi/GiMagicSwirl',
-            text: [
-              'Female elf ghost. In life, a knight of Labelas Enoreth. Swore an oath to defend Eventide Abbey against the Shade Enclave. Died upholding it, but remained as a ghost, bound to the Abbey by her oath.',
-            ],
           },
         ],
       },

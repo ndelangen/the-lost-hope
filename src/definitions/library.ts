@@ -4,6 +4,7 @@ import { ABILITY_KEYS, CONDITION_KEYS } from '#/lib/rules'
 
 import { ARMOR_KINDS, WEAPON_KINDS } from './character-class'
 import { Content } from './content'
+import { DICE, DICE_OR_AMOUNT } from './dice'
 import { entityRefOf } from './kind'
 import { Price } from './price'
 import { PrintedStatBlock } from './stat-block'
@@ -219,9 +220,9 @@ export const ItemEffect = z
             on: z.literal('failed-save'),
             save: z.enum(ABILITY_KEYS),
             dc: z
-              .union([z.number().int().positive(), z.literal('user')])
+              .union([z.number().int().positive(), z.literal('user'), z.literal('user-spell')])
               .describe(
-                'The DC the item prints, or `user`: 8 plus the user’s modifier for the save’s ability and Proficiency Bonus, as thrown Acid and Nets have',
+                'The DC the item prints; `user`: 8 plus the user’s modifier for the save’s ability and Proficiency Bonus, as thrown Acid and Nets have; `user-spell`: the user’s spell save DC, as a sorcerer’s shard has',
               ),
           })
           .describe('When the creature fails this save'),
@@ -236,7 +237,11 @@ export const ItemEffect = z
         code: 'custom',
         message: `${effect.key}: repeats a save it never called for`,
       })
-    if (effect.ends?.repeatSave && effect.lands.on === 'failed-save' && effect.lands.dc === 'user')
+    if (
+      effect.ends?.repeatSave &&
+      effect.lands.on === 'failed-save' &&
+      typeof effect.lands.dc !== 'number'
+    )
       context.addIssue({
         code: 'custom',
         message: `${effect.key}: a repeated save needs a DC the item states`,
@@ -310,19 +315,10 @@ const WeaponStats = z.strictObject({
   kind: z.enum(WEAPON_KINDS),
   attack: z.enum(['melee', 'ranged']),
   damage: z.strictObject({
-    dice: z
-      .string()
-      .regex(
-        /^(\d+d(4|6|8|10|12|20)|[1-9]\d*)$/,
-        'Use dice like `1d8`, or a fixed amount like `1`',
-      ),
+    dice: z.string().regex(DICE_OR_AMOUNT, 'Use dice like `1d8`, or a fixed amount like `1`'),
     type: RuleRef.describe('A damage type, e.g. `refs.rules.slashing`'),
   }),
-  versatile: z
-    .string()
-    .regex(/^\d+d(4|6|8|10|12|20)$/)
-    .optional()
-    .describe('The damage die wielded with two hands'),
+  versatile: z.string().regex(DICE).optional().describe('The damage die wielded with two hands'),
   range: z
     .tuple([z.number().int().positive(), z.number().int().positive()])
     .optional()

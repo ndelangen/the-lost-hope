@@ -3733,6 +3733,37 @@ export default createPublicationMonsters({
         ],
       },
     },
+    scufflecup_teacup: {
+      name: 'Scufflecup Teacup',
+      alignment: 'unaligned',
+      stats: {
+        size: 'tiny',
+        type: 'construct',
+        cr: '0',
+        ac: 12,
+        hitDice: '2d4',
+        speed: { walk: 20 },
+        scores: { str: 4, dex: 14, con: 10, int: 3, wis: 3, cha: 1 },
+        senses: { blindsight: 30 },
+        damageImmunities: [rules.poison],
+        conditionImmunities: [rules.blinded, rules.exhaustion, rules.poisoned],
+        abilities: [
+          {
+            key: 'slam',
+            name: 'Slam',
+            timing: 'action',
+            icon: 'gi/GiFist',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'dex',
+              reach: 5,
+              damage: [{ dice: '1d3', type: rules.bludgeoning, addModifier: true }],
+            },
+          },
+        ],
+      },
+    },
     shadrix_silverquill: {
       name: 'Shadrix Silverquill',
       tags: ['bard'],

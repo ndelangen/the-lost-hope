@@ -262,7 +262,7 @@ export default createPublicationMonsters({
             timing: 'trait',
             icon: 'gi/GiPaw',
             text: [
-              'The wererat can use its action to polymorph into a rat-human hybrid or into a giant rat, or back into its true form which is humanoid. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying is not transformed. It reverts to its true form when it dies. ersonal use only.',
+              'The wererat can use its action to polymorph into a rat-human hybrid or into a giant rat, or back into its true form which is humanoid. Its statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying is not transformed. It reverts to its true form when it dies.',
             ],
           },
           {

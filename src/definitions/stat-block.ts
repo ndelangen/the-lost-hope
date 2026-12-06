@@ -10,6 +10,7 @@ import {
 } from '#/lib/rules'
 
 import { ARMOR_KINDS, ClassKey, WEAPON_KINDS } from './character-class'
+import { DICE, DICE_OR_AMOUNT } from './dice'
 import { entityRefOf } from './kind'
 import { EffectKey, stagedEffectProblems, statusEffectSchemas } from './status-effect'
 
@@ -60,7 +61,7 @@ export const AbilityTextToken = z.union([
     .strictObject({
       roll: z
         .string()
-        .regex(/^\d+d(4|6|8|10|12|20)$/)
+        .regex(DICE)
         .describe('Dice, e.g. `1d12`; shown with its average: "6 (1d12)"'),
       mod: AbilityId.optional().describe('Adds this ability modifier, e.g. "12 (2d6 + 5)"'),
       bonus: z
@@ -99,7 +100,7 @@ export type AbilityTextToken = z.infer<typeof AbilityTextToken>
 const Damage = z.strictObject({
   dice: z
     .string()
-    .regex(/^(\d+d(4|6|8|10|12|20)|[1-9]\d*)$/, 'Use dice like `2d6`, or a fixed amount like `1`')
+    .regex(DICE_OR_AMOUNT, 'Use dice like `2d6`, or a fixed amount like `1`')
     .describe('Dice to roll, or a fixed amount for damage that is never rolled, e.g. `1`'),
   type: RuleRef.optional().describe(
     'A damage type, e.g. `refs.rules.piercing`; omit when the creature picks it and say how in the text',
