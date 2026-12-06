@@ -10,6 +10,7 @@ import { DmSceneRow } from '#/components/dm/dm-scene-row'
 import { PartyTokens } from '#/components/dm/party-tokens'
 import { useEffectLiveState } from '#/components/dm/use-effect-live-state'
 import { useTokenCounts } from '#/components/dm/use-token-counts'
+import { LivePartySheets } from '#/components/live-holdings'
 import { campaignEvents, campaignToday, foretoldSources, liveEffects, pcs } from '#/lib/campaign'
 import { arcs, scenes, sourceLocationParent, table, tokens } from '#/lib/dm-campaign'
 import { buildDashboard, lastKnownLocations, playedEvent, runningOrder } from '#/lib/dm-dashboard'
@@ -60,6 +61,7 @@ function DmDashboard() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_12rem]">
       <div className="grid min-w-0 grid-cols-1 content-start gap-5">
+        <LivePartySheets />
         {live.state ? (
           <DmEffectsPanel
             state={live.state}

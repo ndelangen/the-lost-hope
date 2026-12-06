@@ -1,8 +1,8 @@
-import { TriangleAlert } from 'lucide-react'
+import { Circle, Hourglass, Triangle, TriangleAlert, Undo2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { ABILITY_ICONS } from '#/lib/ability-icons'
-import { TURN_COSTS, type ActionGroup, type TurnCost } from '#/lib/player-sheet-actions'
+import type { ActionGroup, TurnCost } from '#/lib/player-sheet-actions'
 import { cn } from '#/lib/utils'
 
 import { GROUP_LOOK } from './groups'
@@ -10,15 +10,14 @@ import { CompactRow } from './layout'
 import { TONES, TONE_TEXT } from './tones'
 
 /**
- * One thing you can do, as a compact line: its icon in its group's colour, its name, the number
- * you need and what it costs on your turn. Tapping it opens its explanation and its buttons right
+ * One thing you can do, as a compact line: its icon in its group's colour, its name and the number
+ * you need; the list it is in says what it costs on your turn. Tapping it opens its explanation and its buttons right
  * under it. A thing you can't do right now is dimmed and says why in a word.
  */
 export function ActionRow({
   name,
   icon,
   group,
-  cost,
   summary,
   warned,
   dimmed,
@@ -30,8 +29,6 @@ export function ActionRow({
   /** Icon-catalog id of its own picture; the group's icon stands in without one. */
   icon?: string
   group: ActionGroup
-  /** What it costs on a turn. Leave out for something that is always on. */
-  cost?: TurnCost
   /** The number to roll with, or what is left of it: "+8 · 1d10 + 5", "1 of 2". */
   summary?: ReactNode
   /** Something on you changes its roll. */
@@ -81,7 +78,6 @@ export function ActionRow({
               {summary}
             </span>
           ) : null}
-          {cost ? <CostBadge cost={cost} /> : null}
         </>
       }
     >
@@ -90,32 +86,14 @@ export function ActionRow({
   )
 }
 
-/** What something costs on your turn, as a small fixed-width badge: A, BA, R. */
-export function CostBadge({ cost }: { cost: TurnCost }) {
-  const { label, short } = TURN_COSTS[cost]
-  return (
-    <span
-      title={label}
-      className={cn(
-        'border-border grid h-6 shrink-0 place-items-center rounded-md border px-1 text-[11px] font-extrabold',
-        cost === 'longer' ? 'text-muted-foreground min-w-[46px]' : 'min-w-[28px]',
-      )}
-    >
-      <span aria-hidden>{short}</span>
-      <span className="sr-only">{label}</span>
-    </span>
-  )
-}
-
-/** A legend for the cost badges, shown once above the lists. */
-export function CostLegend() {
-  return (
-    <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
-      {(['action', 'bonus', 'reaction'] as const).map((cost) => (
-        <span key={cost} className="inline-flex items-center gap-1">
-          <CostBadge cost={cost} /> {TURN_COSTS[cost].label}
-        </span>
-      ))}
-    </span>
-  )
+/**
+ * The mark of what something costs on your turn, in the plain text colour: a filled circle for an
+ * action, an open triangle for a bonus action. Shape tells them apart, so colour keeps meaning
+ * what a thing does.
+ */
+export function CostMarker({ cost }: { cost: TurnCost }) {
+  if (cost === 'action') return <Circle aria-hidden className="fill-current" />
+  if (cost === 'bonus') return <Triangle aria-hidden className="stroke-[2.5]" />
+  if (cost === 'reaction') return <Undo2 aria-hidden />
+  return <Hourglass aria-hidden />
 }

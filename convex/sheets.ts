@@ -121,6 +121,12 @@ export const change = mutation({
   },
 })
 
+/** Every PC's live sheet: what the DM watches at the table. */
+export const all = query({
+  args: {},
+  handler: (ctx) => ctx.db.query('sheets').collect(),
+})
+
 /** The PCs who have a live sheet: who another player can hand things to. */
 export const pcs = query({
   args: {},
@@ -222,6 +228,19 @@ export const addEffect = mutation({
     const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
     await save(ctx, sheet, { effects: [...sheet.effects, { ...args.effect, id }] })
     return id
+  },
+})
+
+/** The DM hides an effect from the player's sheet, or shows it to them. */
+export const setHidden = mutation({
+  args: { pc, id: v.string(), hidden: v.boolean() },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await save(ctx, sheet, {
+      effects: sheet.effects.map((entry) =>
+        entry.id === args.id ? { ...entry, hiddenFromPlayer: args.hidden } : entry,
+      ),
+    })
   },
 })
 

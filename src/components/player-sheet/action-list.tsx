@@ -65,7 +65,6 @@ export function ActionList({
             name={action.name}
             icon={action.icon}
             group={action.group}
-            cost={action.cost}
             summary={summaryOf(action, can)}
             warned={can.can && can.notes.length > 0}
             dimmed={can.can ? undefined : can.short}

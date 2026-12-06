@@ -175,6 +175,15 @@ export function PlayerSheetScreen() {
   const sheet = pack && pack !== 'failed' ? pack.sheet : undefined
   const picking = device !== undefined && !device.pc
 
+  // The DM's "Play as" opens the sheet at `?pc=<key>`: that character becomes this device's pick.
+  useEffect(() => {
+    const asked = new URLSearchParams(location.search).get('pc')
+    if (!asked) return
+    history.replaceState(history.state, '', location.pathname)
+    if (PICKABLE.some((pc) => pc.key === asked && pc.playable))
+      updateDevice((current) => ({ ...current, pc: asked }))
+  }, [updateDevice])
+
   // While the player picks, every pack loads: the sheet opens the moment they tap.
   useEffect(() => {
     if (!picking) return
