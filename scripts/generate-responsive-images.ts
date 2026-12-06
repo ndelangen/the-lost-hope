@@ -172,8 +172,8 @@ function appIcon(source: Buffer, size: number): Promise<Buffer> {
 }
 
 /**
- * The app icons and favicon, drawn from the guild-tattoo logo. Below 48 pixels the full mark blurs,
- * so the favicon's small sizes use the scythe-and-hood version.
+ * The app icons and favicon, drawn from the guild-tattoo logo. The favicon's small sizes use the
+ * same mark cropped close, so it fills the few pixels it has.
  */
 async function generateOpaqueAppIcons(): Promise<void> {
   const [logo, small] = await Promise.all(
