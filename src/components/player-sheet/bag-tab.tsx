@@ -1,8 +1,7 @@
-import { ArrowRightLeft, Backpack, Link, Minus, Pencil, Plus, Search, X } from 'lucide-react'
+import { ArrowRightLeft, Backpack, Link, Minus, Plus, Search, X } from 'lucide-react'
 import { useState } from 'react'
 
 import {
-  addContainer,
   addItem,
   adjustCoin,
   adjustItem,
@@ -11,14 +10,14 @@ import {
   changeCoins,
   COIN_NAMES,
   COINS,
+  inside,
   moveItem,
+  moveTargets,
   ON_YOU,
-  removeContainer,
   removeItem,
-  renameContainer,
   toggleAttunement,
+  type BagEntry,
   type Coin,
-  type PlayContainer,
 } from '#/lib/player-sheet'
 import {
   CATALOGUE_TYPE_LABELS,
@@ -43,9 +42,6 @@ const COIN_FACE: Record<Coin, string> = {
 const FIELD =
   'border-input bg-background focus:outline-primary h-[50px] w-full rounded-xl border-2 px-3 text-[17px] font-semibold focus:outline-2 focus:outline-offset-1'
 
-/** Containers a player often adds, offered as one tap. */
-const SUGGESTED_CONTAINERS = ['Backpack', 'Belt pouch', 'Bag of Holding', 'Saddlebags']
-
 /** A new container's id: unique on this sheet, made on this device. */
 const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
@@ -66,14 +62,9 @@ export function BagTab({
   catalogue: readonly CatalogueEntry[] | undefined
 }) {
   const [coinAmount, setCoinAmount] = useState('')
-  const [containerName, setContainerName] = useState('')
   const attuned = attunedCount(state)
-  const addingContainer = open === 'bag:new-container'
-  const add = (name: string) => {
-    if (!name.trim()) return
-    act((current) => addContainer(current, newContainerId(), name))
-    setContainerName('')
-  }
+  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const containers = placesOf(state, byId, (entry) => byId.get(entry.item)?.name ?? '…')
 
   return (
     <>
@@ -165,149 +156,94 @@ export function BagTab({
           </span>
         </p>
         <TermNote at="attune" />
-        {state.containers.map((container) => (
+        {containers.map((container) => (
           <ContainerSection
             key={container.id}
             container={container}
+            containers={containers}
             tab={{ state, open, onOpen, act, quiet }}
             catalogue={catalogue}
+            byId={byId}
           />
         ))}
-        <PlayButton
-          block
-          variant="plain"
-          aria-expanded={addingContainer}
-          onClick={() => onOpen('bag:new-container')}
-        >
-          <Plus aria-hidden /> Add a container
-        </PlayButton>
-        {addingContainer ? (
-          <Inline boxed>
-            <div className="flex flex-wrap gap-2">
-              {SUGGESTED_CONTAINERS.filter(
-                (name) => !state.containers.some((container) => container.name === name),
-              ).map((name) => (
-                <PlayButton key={name} size="sm" onClick={() => add(name)}>
-                  <Backpack aria-hidden /> {name}
-                </PlayButton>
-              ))}
-            </div>
-            <form
-              className="flex gap-2"
-              onSubmit={(event) => {
-                event.preventDefault()
-                add(containerName)
-              }}
-            >
-              <input
-                className={FIELD}
-                placeholder="Or name your own"
-                aria-label="Container name"
-                autoComplete="off"
-                value={containerName}
-                onChange={(event) => setContainerName(event.target.value)}
-              />
-              <PlayButton type="submit" disabled={!containerName.trim()}>
-                Add
-              </PlayButton>
-            </form>
-          </Inline>
-        ) : null}
       </div>
     </>
   )
 }
 
-/** One container: what is in it, adding to it, moving things out, renaming and removing it. */
+/** A place things are kept: the character, or a container they have. */
+type Place = { id: string; name: string; path: string[] }
+
+/** The character, then every container they have, each right after the one holding it. */
+function placesOf(
+  state: TabProps['state'],
+  byId: ReadonlyMap<string, CatalogueEntry>,
+  nameOf: (entry: BagEntry) => string,
+): Place[] {
+  const places: Place[] = []
+  const visit = (id: string, name: string, path: string[]) => {
+    places.push({ id, name, path })
+    for (const entry of inside(state, id))
+      // Something inside makes it a container even before the item list says so.
+      if (byId.get(entry.item)?.container || inside(state, entry.id).length)
+        visit(entry.id, nameOf(entry), [...path, name])
+  }
+  visit(ON_YOU, 'On you', [])
+  return places
+}
+
+/** One container: what is in it, adding to it, and moving things out of it. */
 function ContainerSection({
   container,
+  containers,
   tab: { state, open, onOpen, act, quiet },
   catalogue,
+  byId,
 }: {
-  container: PlayContainer
+  container: Place
+  containers: readonly Place[]
   tab: Pick<TabProps, 'state' | 'open' | 'onOpen' | 'act' | 'quiet'>
   catalogue: readonly CatalogueEntry[] | undefined
+  byId: ReadonlyMap<string, CatalogueEntry>
 }) {
   const [query, setQuery] = useState('')
-  const [name, setName] = useState(container.name)
-  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
   const attuned = attunedCount(state)
-  const held = state.bag.filter((entry) => entry.in === container.id)
-  const others = state.containers.filter((other) => other.id !== container.id)
+  const held = inside(state, container.id)
   const at = `bag:${container.id}`
   const adding = open === `${at}:add`
-  const editing = open === `${at}:edit`
   const items = held.reduce((sum, entry) => sum + entry.count, 0)
+  const placeName = (id: string) => containers.find((place) => place.id === id)?.name ?? 'your bag'
+  const where = (id: string) => (id === ON_YOU ? 'on you' : `in ${placeName(id)}`)
 
   return (
     <SheetSection
+      id={`bag-${container.id}`}
       title={
         <>
           <Backpack aria-hidden /> {container.name}
+          {container.path.length > 1 ? (
+            <span className="font-semibold tracking-normal normal-case">
+              in {container.path.at(-1)}
+            </span>
+          ) : null}
         </>
       }
-      count={
-        <span className="inline-flex items-center gap-2">
-          <span className="tabular-nums">{items === 1 ? '1 item' : `${items} items`}</span>
-          <button
-            type="button"
-            aria-expanded={editing}
-            aria-label={`Change ${container.name}`}
-            onClick={() => {
-              setName(container.name)
-              onOpen(`${at}:edit`)
-            }}
-            className="text-muted-foreground hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-lg"
-          >
-            <Pencil aria-hidden className="size-4" />
-          </button>
-        </span>
-      }
+      count={<span className="tabular-nums">{items === 1 ? '1 item' : `${items} items`}</span>}
     >
-      {editing ? (
-        <Inline boxed>
-          <form
-            className="flex gap-2"
-            onSubmit={(event) => {
-              event.preventDefault()
-              act((current) => renameContainer(current, container.id, name))
-            }}
-          >
-            <input
-              className={FIELD}
-              aria-label="Container name"
-              autoComplete="off"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-            <PlayButton type="submit" disabled={!name.trim() || name.trim() === container.name}>
-              Rename
-            </PlayButton>
-          </form>
-          {container.id === ON_YOU.id ? (
-            <Hint>What you wear and hold. It stays, whatever you call it.</Hint>
-          ) : (
-            <div>
-              <PlayButton
-                size="sm"
-                variant="plain"
-                onClick={() => act((current) => removeContainer(current, container.id))}
-              >
-                <X aria-hidden /> Remove {container.name}
-              </PlayButton>
-              {held.length ? <Hint>Move or remove what is in it first.</Hint> : null}
-            </div>
-          )}
-        </Inline>
-      ) : null}
       <RowList>
         {held.map((entryHeld) => {
           const entry = byId.get(entryHeld.item)
           const itemName = entry?.name ?? (catalogue ? 'Unknown item' : '…')
-          const id = `${at}:${entryHeld.item}:info`
+          const id = `${at}:${entryHeld.id}:info`
           const full = !entryHeld.attuned && attuned >= ATTUNEMENT_LIMIT
+          const holds = entry?.container ? inside(state, entryHeld.id) : []
+          const targets = moveTargets(
+            state,
+            entryHeld.id,
+            containers.map((place) => place.id).filter((place) => place !== ON_YOU),
+          )
           return (
-            <li key={entryHeld.item}>
+            <li key={entryHeld.id}>
               <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
                 <button
                   type="button"
@@ -315,9 +251,17 @@ function ContainerSection({
                   onClick={() => onOpen(id)}
                   className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
                 >
-                  <b className="block leading-tight">{itemName}</b>
+                  <b className="flex items-center gap-1.5 leading-tight">
+                    {entry?.container ? (
+                      <Backpack aria-hidden className="text-muted-foreground size-4 shrink-0" />
+                    ) : null}
+                    {itemName}
+                  </b>
                   <small className="text-muted-foreground mt-px block text-[13px]">
                     {entry ? CATALOGUE_TYPE_LABELS[entry.type] : ''}
+                    {entry?.container
+                      ? ` · holds ${holds.length === 1 ? '1 thing' : `${holds.length} things`}`
+                      : ''}
                     {entry?.attunement ? (
                       entryHeld.attuned ? (
                         <>
@@ -330,16 +274,14 @@ function ContainerSection({
                     ) : null}
                   </small>
                 </button>
-                {entry?.unique ? null : (
+                {entry?.unique || entry?.container ? null : (
                   <Stepper
                     value={entryHeld.count}
                     label={itemName}
                     onChange={(by) => {
                       if (entryHeld.count + by <= 0)
-                        act((current) =>
-                          removeItem(current, entryHeld.item, container.id, itemName),
-                        )
-                      else quiet((current) => adjustItem(current, entryHeld.item, container.id, by))
+                        act((current) => removeItem(current, entryHeld.id, itemName))
+                      else quiet((current) => adjustItem(current, entryHeld.id, by))
                     }}
                   />
                 )}
@@ -347,6 +289,18 @@ function ContainerSection({
               {open === id ? (
                 <Inline>
                   {entry?.about ? <p>{entry.about}</p> : null}
+                  {entry?.container ? (
+                    <PlayButton
+                      size="sm"
+                      onClick={() =>
+                        document
+                          .getElementById(`bag-${entryHeld.id}`)
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }
+                    >
+                      <Backpack aria-hidden /> See what’s inside
+                    </PlayButton>
+                  ) : null}
                   {entry?.attunement ? (
                     <>
                       <PlayButton
@@ -355,11 +309,9 @@ function ContainerSection({
                         aria-pressed={Boolean(entryHeld.attuned)}
                         disabled={full}
                         onClick={() =>
-                          act(
-                            (current) =>
-                              toggleAttunement(current, entryHeld.item, container.id, itemName),
-                            { keepOpen: true },
-                          )
+                          act((current) => toggleAttunement(current, entryHeld.id, itemName), {
+                            keepOpen: true,
+                          })
                         }
                       >
                         <Link aria-hidden />{' '}
@@ -372,24 +324,35 @@ function ContainerSection({
                       ) : null}
                     </>
                   ) : null}
-                  {others.length ? (
+                  {targets.length ? (
                     <div className="grid gap-2">
                       <small className="text-muted-foreground text-[13px] font-semibold">
                         Move{' '}
-                        {entryHeld.count > 1 && !entry?.unique ? `all ${entryHeld.count}` : 'it'} to
+                        {entry?.container
+                          ? 'it, and what’s inside,'
+                          : entryHeld.count > 1 && !entry?.unique
+                            ? `all ${entryHeld.count}`
+                            : 'it'}{' '}
+                        to
                       </small>
                       <div className="flex flex-wrap gap-2">
-                        {others.map((other) => (
+                        {targets.map((target) => (
                           <PlayButton
-                            key={other.id}
+                            key={target}
                             size="sm"
                             onClick={() =>
                               act((current) =>
-                                moveItem(current, entryHeld.item, container.id, other.id, itemName),
+                                moveItem(
+                                  current,
+                                  entryHeld.id,
+                                  { id: target, name: placeName(target) },
+                                  itemName,
+                                  Boolean(entry?.container),
+                                ),
                               )
                             }
                           >
-                            <ArrowRightLeft aria-hidden /> {other.name}
+                            <ArrowRightLeft aria-hidden /> {placeName(target)}
                           </PlayButton>
                         ))}
                       </div>
@@ -399,14 +362,11 @@ function ContainerSection({
                     <PlayButton
                       size="sm"
                       variant="plain"
-                      onClick={() =>
-                        act((current) =>
-                          removeItem(current, entryHeld.item, container.id, itemName),
-                        )
-                      }
+                      onClick={() => act((current) => removeItem(current, entryHeld.id, itemName))}
                     >
-                      <X aria-hidden /> Remove from {container.name}
+                      <X aria-hidden /> Take it out of your bag
                     </PlayButton>
+                    {holds.length ? <Hint>Empty it first: move what’s inside.</Hint> : null}
                   </div>
                 </Inline>
               ) : null}
@@ -420,7 +380,8 @@ function ContainerSection({
             onClick={() => onOpen(`${at}:add`)}
             className="text-muted-foreground hover:text-foreground flex min-h-[52px] w-full cursor-pointer items-center gap-2 px-3 text-left font-semibold"
           >
-            <Plus aria-hidden className="size-5" /> Add an item
+            <Plus aria-hidden className="size-5" />{' '}
+            {container.id === ON_YOU ? 'Add an item' : `Put something in ${container.name}`}
           </button>
         </li>
       </RowList>
@@ -433,7 +394,7 @@ function ContainerSection({
               autoFocus
               className={FIELD}
               type="search"
-              placeholder={`Search for ${container.name}`}
+              placeholder="Search the item list"
               aria-label="Search the item list"
               autoComplete="off"
               value={query}
@@ -449,16 +410,23 @@ function ContainerSection({
                 if (entry.unique) {
                   const elsewhere = state.bag.find((candidate) => candidate.item === entry.id)
                   if (!elsewhere) return 'add'
-                  return elsewhere.in === container.id
-                    ? 'you have it'
-                    : `in ${state.containers.find(({ id }) => id === elsewhere.in)?.name}`
+                  return elsewhere.in === container.id ? 'you have it' : where(elsewhere.in)
                 }
+                if (entry.container) return 'add'
                 const have = held.find((candidate) => candidate.item === entry.id)?.count
                 return have ? `you have ${have}` : 'add'
               }}
               onAdd={(entry) =>
                 act(
-                  (current) => addItem(current, entry.id, entry.name, container.id, entry.unique),
+                  (current) =>
+                    addItem(
+                      current,
+                      entry.id,
+                      entry.name,
+                      { id: container.id, name: container.name },
+                      { ...entry, newId: newContainerId() },
+                      where,
+                    ),
                   { keepOpen: true },
                 )
               }

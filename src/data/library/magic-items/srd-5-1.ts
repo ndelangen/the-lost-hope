@@ -2060,6 +2060,7 @@ export default createMagicItems({
   },
   efficient_quiver_srd_5_1: {
     name: 'Efficient Quiver',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'uncommon',
     text: [
@@ -2990,6 +2991,7 @@ export default createMagicItems({
   },
   handy_haversack_srd_5_1: {
     name: 'Handy Haversack',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'rare',
     text: [
@@ -4589,6 +4591,7 @@ export default createMagicItems({
   },
   portable_hole_srd_5_1: {
     name: 'Portable Hole',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'rare',
     text: [

@@ -33,6 +33,7 @@ export default createMagicItems({
   },
   hollys_handy_haversack: {
     name: "Holly's Handy Haversack",
+    container: true,
     category: 'Wondrous Item',
     rarity: 'rare',
     text: [

@@ -64,6 +64,12 @@ const Item = deriveSlug(
       craftedBy: EntityRefSchema.nullable().describe(
         'The entity that crafted the item, or null when its maker is unknown',
       ),
+      container: z
+        .literal(true)
+        .optional()
+        .describe(
+          'It holds other items, such as a chest. An item that is a library entry also holds things when that entry does',
+        ),
       quantity: z
         .number()
         .int()

@@ -858,6 +858,7 @@ export default createMagicItems({
   },
   bag_of_holding: {
     name: 'Bag of Holding',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'uncommon',
     text: [
@@ -2930,6 +2931,7 @@ export default createMagicItems({
   },
   efficient_quiver: {
     name: 'Efficient Quiver',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'uncommon',
     text: [
@@ -5379,6 +5381,7 @@ export default createMagicItems({
   },
   handy_haversack: {
     name: 'Handy Haversack',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'rare',
     text: [
@@ -8155,6 +8158,7 @@ export default createMagicItems({
   },
   portable_hole: {
     name: 'Portable Hole',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'rare',
     text: [
