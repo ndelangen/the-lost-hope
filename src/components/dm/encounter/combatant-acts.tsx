@@ -46,6 +46,8 @@ export type CombatantActsProps = {
   casterDc?: number
   /** Spells it casts and items it uses, applied to whoever they land on. */
   effects?: ApplyEffectActions
+  /** A PC whose conditions and concentration live on their sheet, where the player ends them. */
+  fromSheet?: boolean
 }
 
 function availableActs(props: CombatantActsProps, withHp: boolean): Act[] {
@@ -65,6 +67,7 @@ function ActBody({
   status,
   casterDc,
   effects,
+  fromSheet,
 }: CombatantActsProps & { act: Act; onDone: () => void }) {
   if (act === 'damage' || act === 'heal')
     return onAdjustHp ? (
@@ -90,19 +93,22 @@ function ActBody({
       <ConditionPicker
         combatants={effects.combatants}
         defaultTurnOf={effects.activeId}
+        onSheet={fromSheet ? combatant.name : undefined}
         onApply={(condition, duration) => {
           status.addCondition(condition, duration)
           onDone()
         }}
       />
-      <ConcentrationForm
-        name={combatant.name}
-        held={effects.holding(combatant.id)}
-        onStart={(on) => {
-          status.setConcentration(on)
-          onDone()
-        }}
-      />
+      {fromSheet ? null : (
+        <ConcentrationForm
+          name={combatant.name}
+          held={effects.holding(combatant.id)}
+          onStart={(on) => {
+            status.setConcentration(on)
+            onDone()
+          }}
+        />
+      )}
     </div>
   ) : null
 }
