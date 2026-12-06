@@ -295722,7 +295722,8 @@
       "sourceUrl": "https://lucide.dev/icons/lock",
       "usedIn": [
         "src/components/dm/shop/stock-list.tsx",
-        "src/components/player-screen/jims-letter-words-control.tsx"
+        "src/components/player-screen/jims-letter-words-control.tsx",
+        "src/components/secret-code-gate.tsx"
       ]
     },
     {

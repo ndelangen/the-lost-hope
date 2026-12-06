@@ -8,6 +8,8 @@ import { DEFAULT_SETTINGS, readSettings, type PlaySettings } from '#/lib/player-
  */
 export type DeviceStore = {
   pc: string | null
+  /** This device has been given the table's secret code, which opens Play and the DM pages. */
+  unlocked: boolean
   /** The player's own preferences. */
   settings: PlaySettings
 }
@@ -18,7 +20,7 @@ const CHANGE_EVENT = 'lost-hope:player-sheet'
 /** What the first client frame sees, before the browser's storage is read. */
 const NOT_LOADED = Symbol('not loaded')
 
-const EMPTY: DeviceStore = { pc: null, settings: DEFAULT_SETTINGS }
+const EMPTY: DeviceStore = { pc: null, unlocked: false, settings: DEFAULT_SETTINGS }
 
 function readRaw(): string | null {
   try {
@@ -34,6 +36,7 @@ function parse(raw: string | null): DeviceStore {
     if (!stored || typeof stored !== 'object') return EMPTY
     return {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
+      unlocked: stored.unlocked === true,
       settings: readSettings(stored.settings),
     }
   } catch {
