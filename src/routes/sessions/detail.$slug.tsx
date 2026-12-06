@@ -52,7 +52,7 @@ function SessionPage() {
           </Inline>
           <Inline as="span" inline gap="2xs">
             <List className="size-3.5" />
-            {session.events.length} events
+            {session.events.length} {session.events.length === 1 ? 'event' : 'events'}
           </Inline>
         </Inline>
       }

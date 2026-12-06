@@ -265165,9 +265165,7 @@
       "sourceUrl": "https://lucide.dev/icons/book-open",
       "usedIn": [
         "src/components/dm/encounter/dm-screen.tsx",
-        "src/components/dm/encounter/encounter-toolbar.tsx",
-        "src/components/home-action-card.test.tsx",
-        "src/routes/index.tsx"
+        "src/components/dm/encounter/encounter-toolbar.tsx"
       ]
     },
     {
@@ -270889,7 +270887,8 @@
         "src/components/novel/novel-reader.tsx",
         "src/components/player-screen/dock/parts.tsx",
         "src/components/questions-page.tsx",
-        "src/routes/dm/locations/$slug.tsx"
+        "src/routes/dm/locations/$slug.tsx",
+        "src/routes/index.tsx"
       ]
     },
     {
@@ -275071,8 +275070,7 @@
       "usedIn": [
         "src/components/campaign-shell/site-search.tsx",
         "src/components/entity-page.tsx",
-        "src/components/quest-catalogue.tsx",
-        "src/routes/index.tsx"
+        "src/components/quest-catalogue.tsx"
       ]
     },
     {
@@ -279560,7 +279558,8 @@
         "src/components/entity-reference.tsx",
         "src/components/player-sheet/rest-tab.tsx",
         "src/components/player-sheet/roleplay-tab.tsx",
-        "src/lib/entity-kind-visuals.ts"
+        "src/lib/entity-kind-visuals.ts",
+        "src/routes/index.tsx"
       ]
     },
     {
@@ -296607,7 +296606,8 @@
         "src/components/dm/new-place-on-map.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/session-journal.tsx",
-        "src/lib/entity-kind-visuals.ts"
+        "src/lib/entity-kind-visuals.ts",
+        "src/routes/index.tsx"
       ]
     },
     {
@@ -297747,7 +297747,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/menu",
-      "usedIn": []
+      "usedIn": [
+        "src/components/campaign-shell.tsx"
+      ]
     },
     {
       "id": "lucide/Merge",
@@ -309582,11 +309584,9 @@
         "src/components/campaign-shell/sidebar.tsx",
         "src/components/dm/dm-quick-links.tsx",
         "src/components/dm/encounter/combatant-panel.tsx",
-        "src/components/home-action-card.test.tsx",
         "src/components/player-screen/dock/parts.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
-        "src/lib/entity-kind-visuals.ts",
-        "src/routes/index.tsx"
+        "src/lib/entity-kind-visuals.ts"
       ]
     },
     {
@@ -309625,6 +309625,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/search",
       "usedIn": [
+        "src/components/campaign-shell.tsx",
         "src/components/dm/location-parent-picker.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/ui/search-input.tsx"
@@ -325917,8 +325918,7 @@
         "src/components/campaign-shell/sidebar-data.ts",
         "src/components/dm/dm-quick-links.tsx",
         "src/components/player-screen/fleet-roster-on-screen.tsx",
-        "src/lib/entity-kind-visuals.ts",
-        "src/routes/index.tsx"
+        "src/lib/entity-kind-visuals.ts"
       ]
     },
     {
