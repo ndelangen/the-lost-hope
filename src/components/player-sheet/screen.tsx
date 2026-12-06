@@ -17,7 +17,9 @@ import {
 } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import {
+  COIN_NAMES,
   conditionsOf,
+  type Coin,
   deathSave,
   dropToOneInstead,
   endConcentration,
@@ -62,7 +64,13 @@ import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
 import { SheetHeader } from './sheet-header'
 import { StatusBanner } from './status-banner'
-import { showConcentration, type Friend, type GiveTo, type TabProps } from './tab-props'
+import {
+  showConcentration,
+  type Friend,
+  type GiveCoinsTo,
+  type GiveTo,
+  type TabProps,
+} from './tab-props'
 import { TermsProvider } from './terms'
 import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
@@ -233,6 +241,7 @@ function LiveSheet({
       onApply={live.apply}
       friends={friends}
       onGive={live.give}
+      onGiveCoins={live.giveCoins}
       {...device}
     />
   )
@@ -247,6 +256,7 @@ function PlaySheet({
   onApply,
   friends,
   onGive,
+  onGiveCoins,
   onSetting,
   onSwitch,
 }: {
@@ -261,6 +271,7 @@ function PlaySheet({
   /** The other characters at the table with a sheet: who the player can hand things to. */
   friends: readonly Friend[]
   onGive: (to: string, id: string, count: number, unique: boolean) => Promise<unknown>
+  onGiveCoins: (to: string, coin: Coin, amount: number) => Promise<unknown>
   onSetting: (setting: Partial<PlaySettings>) => void
   onSwitch: () => void
 }) {
@@ -337,6 +348,17 @@ function PlaySheet({
             : `${name} couldn’t be given. Try again.`,
         }),
       )
+  }
+  const giveCoins: GiveCoinsTo = (to, coin, amount) => {
+    const name = COIN_NAMES[coin].toLowerCase()
+    if (amount > state.coins[coin]) {
+      setToast({ message: `You only have ${state.coins[coin]} ${name}.` })
+      return
+    }
+    setOpen(undefined)
+    onGiveCoins(to.key, coin, amount)
+      .then(() => setToast({ message: `Gave ${amount} ${name} to ${to.name}.` }))
+      .catch(() => setToast({ message: `The ${name} couldn’t be given. Try again.` }))
   }
   /** Take a change back, and every change after it: their inverses go to the store together. */
   const undo = (id: number) => {
@@ -551,7 +573,13 @@ function PlaySheet({
           ) : showing === 'roleplay' ? (
             <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
           ) : showing === 'bag' ? (
-            <BagTab {...tab} catalogue={catalogue} friends={friends} onGive={give} />
+            <BagTab
+              {...tab}
+              catalogue={catalogue}
+              friends={friends}
+              onGive={give}
+              onGiveCoins={giveCoins}
+            />
           ) : (
             <RestTab
               {...tab}
