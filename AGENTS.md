@@ -63,6 +63,10 @@ data changes.
 - A push to main ships it: the `deploy` job in `.github/workflows/ci.yml` runs `convex deploy`
   (with the `CONVEX_DEPLOY_KEY` secret) and then publishes the site, so the store's functions are
   live before the site that calls them. Do not deploy production by hand.
+- A change to stored sheet data ships in two releases: first optional fields and a migration
+  mutation, then the required shape without it. The deploy key cannot run mutations, so the
+  migration is run once by hand (`bunx convex run <module>:<name> --prod`) only with Norbert's OK,
+  between the two releases. Prefer optional fields that read as a default, which need none.
 
 ## Repository map
 
