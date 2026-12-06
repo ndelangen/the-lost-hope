@@ -415,10 +415,6 @@ export function liveStats(start: StartingStats | undefined, saved: CombatantValu
   } satisfies LiveStats
 }
 
-export function abilityKey(timing: string, name: string) {
-  return `${timing}:${name}`
-}
-
 export type UseCount = { uses: number; maxUses: number }
 
 /** Remaining and maximum uses for a limited ability or legendary pool, if it is limited. */

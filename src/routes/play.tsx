@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
+import { storedPc } from '#/components/player-sheet/use-device-store'
+import { fetchPlayFile, playPackPath } from '#/lib/play-pack'
+
 /**
  * The player sheet: a player picks their character and plays them from a phone. It renders in
  * the browser only, because the sheet's state comes from the live store over a socket. The
@@ -15,8 +18,15 @@ const PlayerSheetScreen = lazy(() =>
 export const Route = createFileRoute('/play')({
   ssr: false,
   head: () => ({ meta: [{ title: 'Player sheet | The Lost Hope' }] }),
+  loader: loadStoredPack,
   component: PlayPage,
 })
+
+/** A returning player's pack starts loading alongside the screen's code, not after it. */
+function loadStoredPack() {
+  const pc = storedPc()
+  if (pc) fetchPlayFile(playPackPath(pc)).catch(() => undefined)
+}
 
 function PlayPage() {
   return (

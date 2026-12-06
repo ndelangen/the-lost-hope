@@ -50,7 +50,12 @@ data changes.
 - The store knows no object's details, only references: an inventory entry is an item ref with a
   count, and an effect is a ref to a rule, spell, campaign effect record or the PC's own ability,
   with who put it there. Names, durations and rules text are read from the data and the library
-  (`effectFacts` in `src/lib/player-sheet-build.ts`), so an effect has to be prepped first.
+  (`effectFacts` in `src/lib/play-pack.ts`), so an effect has to be prepped first.
+- `/play` loads no library books. The build writes each playable PC's sheet, the party's spells,
+  the campaign effects and their companion into `/play-pack/<pc>.json`, and the bag's item list
+  into `/play-pack/catalogue.json` and `catalogue-abouts.json` (`scripts/play-packs.ts`, built by
+  `src/lib/play-pack-build.ts`; `vite dev` serves them live). Keep the screen's imports off the
+  library, the name tables and the fight tracker: whatever it needs goes into the pack.
 - What PCs hold (items and coins) lives only on their sheets: a campaign item's `currentOwner` and
   `carriedBy` name NPCs and groups, never a PC. Item and PC pages read PC holders through
   `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own

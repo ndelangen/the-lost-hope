@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { applyChange, freshSheet, type SheetFields } from '../../convex/model'
+import { effectFacts } from './play-pack'
 import {
   addCondition,
   addItem,
@@ -11,13 +12,18 @@ import {
   toggleAttunement,
   type PlayState,
 } from './player-sheet'
-import { effectFacts } from './player-sheet-build'
 import { changeOf, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
 const sheet = testPaladinSheet()
 const NOW = 1_700_000_000_000
-const explain = effectFacts(sheet)
+const explain = effectFacts({
+  sheet,
+  spells: Object.fromEntries(
+    Object.entries(sheet.sheetSpells).map(([key, spell]) => [key, spell.entry]),
+  ),
+  effects: {},
+})
 
 /** What the store holds after the player's actions, and what the sheet then shows. */
 function played(stored: SheetFields, ...actions: ((state: PlayState) => PlayState)[]) {

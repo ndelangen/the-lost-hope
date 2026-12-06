@@ -688,13 +688,6 @@ export function applyTurnBoundary<V extends Values>(
   return { values: next as V, notes }
 }
 
-// --- Concentration ------------------------------------------------------------------------------
-
-/** Concentration save DC after taking damage: 10 or half the damage, whichever is higher, up to 30. */
-export function concentrationDc(damage: number) {
-  return Math.min(30, Math.max(10, Math.floor(damage / 2)))
-}
-
 // --- Death saves --------------------------------------------------------------------------------
 
 export function recordDeathSave(saves: DeathSaves, result: 'success' | 'failure', count = 1) {
