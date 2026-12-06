@@ -114,6 +114,13 @@ export const sheetFields = {
   coins,
   exhaustion: v.number(),
   heroicInspiration: v.boolean(),
+  /**
+   * DM tokens: rewards the DM hands out, spent for advantage or on a magic item. They belong to
+   * the character and are never handed on. A sheet without the field has none.
+   */
+  dmTokens: v.optional(v.number()),
+  /** Curse tokens: the DM's to cash in when something goes wrong. A sheet without the field has none. */
+  curseTokens: v.optional(v.number()),
 }
 
 export const sheet = v.object({
@@ -136,6 +143,8 @@ export const steppedField = v.union(
   v.literal('tempHp'),
   v.literal('spentPactSlots'),
   v.literal('exhaustion'),
+  v.literal('dmTokens'),
+  v.literal('curseTokens'),
 )
 export type SteppedField = Infer<typeof steppedField>
 
@@ -198,6 +207,8 @@ export function checkFields(fields: Partial<SheetFields>): void {
   if (fields.tempHp !== undefined) wholeAtLeastZero(fields.tempHp, 'tempHp')
   if (fields.spentPactSlots !== undefined) wholeAtLeastZero(fields.spentPactSlots, 'spentPactSlots')
   if (fields.exhaustion !== undefined) wholeInRange(fields.exhaustion, MAX_EXHAUSTION, 'exhaustion')
+  if (fields.dmTokens !== undefined) wholeAtLeastZero(fields.dmTokens, 'dmTokens')
+  if (fields.curseTokens !== undefined) wholeAtLeastZero(fields.curseTokens, 'curseTokens')
   if (fields.deathSaves) {
     wholeInRange(fields.deathSaves.successes, MAX_DEATH_SAVES, 'deathSaves.successes')
     wholeInRange(fields.deathSaves.failures, MAX_DEATH_SAVES, 'deathSaves.failures')
@@ -388,6 +399,8 @@ export const sheetChange = v.object({
       tempHp: optionalStep,
       spentPactSlots: optionalStep,
       exhaustion: optionalStep,
+      dmTokens: optionalStep,
+      curseTokens: optionalStep,
     }),
   ),
   /** Steps for the spent counters. */
@@ -423,7 +436,7 @@ export const sheetChange = v.object({
 
 export type SheetChange = Infer<typeof sheetChange>
 
-const STEPPED = ['hp', 'tempHp', 'spentPactSlots', 'exhaustion'] as const
+const STEPPED = ['hp', 'tempHp', 'spentPactSlots', 'exhaustion', 'dmTokens', 'curseTokens'] as const
 const COUNTERS = ['spentSlots', 'spentUses', 'spentPools', 'spentHitDice'] as const
 const COIN_KINDS = ['cp', 'sp', 'gp', 'pp'] as const
 
@@ -440,7 +453,7 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
   const next: SheetFields = { ...fields }
   for (const field of STEPPED) {
     const by = change.step?.[field]
-    if (by !== undefined) next[field] = step(next[field], by, field)
+    if (by !== undefined) next[field] = step(next[field] ?? 0, by, field)
   }
   for (const { counter, key, by } of change.spent ?? [])
     next[counter] = stepSpent(next[counter], key, by)
@@ -501,7 +514,9 @@ export function changeBetween(before: SheetFields, after: SheetFields): SheetCha
   const change: SheetChange = {}
 
   const stepped = STEPPED.flatMap((field) =>
-    after[field] === before[field] ? [] : [[field, after[field] - before[field]] as const],
+    (after[field] ?? 0) === (before[field] ?? 0)
+      ? []
+      : [[field, (after[field] ?? 0) - (before[field] ?? 0)] as const],
   )
   if (stepped.length) change.step = Object.fromEntries(stepped)
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { addEffect, cast, type PlayState } from './player-sheet'
 import {
   availability,
-  groupActions,
+  actionsByCost,
   isOutOfCombat,
   sheetActions,
   spellGroup,
@@ -47,10 +47,13 @@ describe('what Devan can do', () => {
   })
 
   it('puts every attack, spell, use, pool and potion in one of the three groups', () => {
-    const groups = groupActions(actions())
-    expect(groups.map((group) => group.key)).toEqual(['damage', 'healing', 'utility'])
     const names = Object.fromEntries(
-      groups.map((group) => [group.key, group.actions.map((action) => action.name)]),
+      (['damage', 'healing', 'utility'] as const).map((group) => [
+        group,
+        actions()
+          .filter((action) => action.group === group)
+          .map((action) => action.name),
+      ]),
     )
     expect(names.damage).toEqual([
       'Steve, Mace of Returning',
@@ -74,6 +77,19 @@ describe('what Devan can do', () => {
       'Detect Magic',
       'Shield of Faith',
     ])
+  })
+
+  it('lists everything by what it costs on a turn, damage first within each', () => {
+    const lists = actionsByCost(actions())
+    expect(lists.map((list) => list.cost)).toEqual(['action', 'bonus', 'reaction', 'longer'])
+    expect(lists.flatMap((list) => list.actions)).toHaveLength(actions().length)
+    for (const list of lists) {
+      const order = list.actions.map((action) =>
+        ['damage', 'healing', 'utility'].indexOf(action.group),
+      )
+      expect(order).toEqual(order.toSorted((left, right) => left - right))
+    }
+    expect(lists[1]!.actions.map((action) => action.name)).toContain('Divine Smite')
   })
 
   it('shows what each costs on a turn', () => {

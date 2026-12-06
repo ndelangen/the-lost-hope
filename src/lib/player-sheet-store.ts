@@ -43,7 +43,7 @@ export type EffectFacts = Omit<PlayEffect, 'id' | 'by' | 'about'>
 /** Reads what an effect is from the record its reference names. */
 export type ExplainEffect = (about: EffectAbout) => EffectFacts
 
-function playEffectOf(effect: Effect, explain: ExplainEffect): PlayEffect {
+export function playEffectOf(effect: Effect, explain: ExplainEffect): PlayEffect {
   const about = { kind: ABOUT_KINDS[effect.about.ref], key: effect.about.key }
   return {
     id: effect.id,
@@ -93,6 +93,8 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
     spentHitDice: numberKeys(fields.spentHitDice),
     inspiration: fields.heroicInspiration,
     exhaustion: fields.exhaustion,
+    dmTokens: fields.dmTokens ?? 0,
+    curseTokens: fields.curseTokens ?? 0,
     ...(fields.companion ? { companion: fields.companion } : {}),
     ...(held ? { concentration: { spell: held.spell.key, level: held.level } } : {}),
     ...(fields.concentrationCheck ? { concentrationCheck: fields.concentrationCheck } : {}),
@@ -152,6 +154,8 @@ export function fieldsOf(state: PlayState): SheetFields {
     coins: state.coins,
     exhaustion: state.exhaustion,
     heroicInspiration: state.inspiration,
+    dmTokens: state.dmTokens,
+    curseTokens: state.curseTokens,
   }
 }
 

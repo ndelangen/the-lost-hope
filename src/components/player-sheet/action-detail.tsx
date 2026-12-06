@@ -64,7 +64,7 @@ export function ActionDetail({
         </p>
       )}
       <Hint>
-        {TURN_COSTS[action.cost].label}: {TURN_COSTS[action.cost].hint.toLowerCase()}
+        {TURN_COSTS[action.cost].label}: {TURN_COSTS[action.cost].hint.toLowerCase()}.
       </Hint>
       {action.kind === 'attack' ? (
         <AttackDetail action={action} availability={availability} tab={tab} />

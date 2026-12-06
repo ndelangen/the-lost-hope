@@ -11,6 +11,7 @@ import {
   Sword,
   UserPlus,
   Users,
+  UsersRound,
 } from 'lucide-react'
 
 import { entityHref, sortedSessions } from '#/lib/campaign'
@@ -37,6 +38,9 @@ export function DmQuickLinks({ stackAt = 'lg' }: { stackAt?: 'lg' | 'xl' | 'neve
     >
       <Link to="/dm" className={linkClass}>
         <LayoutDashboard className="size-4" /> Dashboard
+      </Link>
+      <Link to="/dm/players" className={linkClass}>
+        <UsersRound className="size-4" /> Players
       </Link>
       <Link to="/dm/scenes" className={linkClass}>
         <Swords className="size-4" /> Scenes

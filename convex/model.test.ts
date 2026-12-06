@@ -51,6 +51,7 @@ describe('step', () => {
   it('stops at the max it is given', () => expect(step(20, 10, 'hp', 24)).toBe(24))
   it('caps exhaustion at 6 by itself', () => expect(step(5, 3, 'exhaustion')).toBe(6))
   it('refuses a fractional step', () => expect(() => step(3, 0.5, 'hp')).toThrow(/whole number/))
+  it('never takes more tokens than there are', () => expect(step(1, -2, 'dmTokens')).toBe(0))
 })
 
 describe('stepSpent', () => {
@@ -165,6 +166,29 @@ describe('checkFields', () => {
       hiddenFromPlayer: false,
     }
     expect(() => checkFields({ effects: [effect, effect] })).toThrow(/unique/)
+  })
+})
+
+describe('tokens', () => {
+  it('start absent, which counts as none, and step from there', () => {
+    const sheet = freshSheet(20)
+    expect(sheet.dmTokens).toBeUndefined()
+    const awarded = applyChange(sheet, { step: { dmTokens: 2, curseTokens: 1 } }, 0)
+    expect(awarded).toMatchObject({ dmTokens: 2, curseTokens: 1 })
+    expect(applyChange(awarded, { step: { curseTokens: -1 } }, 0).curseTokens).toBe(0)
+  })
+
+  it('are undone by the change the other way round, from a sheet without the fields', () => {
+    const before = freshSheet(20)
+    const after = applyChange(before, { step: { dmTokens: 1 } }, 0)
+    expect(changeBetween(before, after)).toEqual({ step: { dmTokens: 1 } })
+    expect(changeBetween(after, before)).toEqual({ step: { dmTokens: -1 } })
+    expect(changeBetween(before, { ...before, dmTokens: 0, curseTokens: 0 })).toBeUndefined()
+  })
+
+  it('must be whole and 0 or more', () => {
+    expect(() => checkFields({ dmTokens: -1 })).toThrow(/dmTokens/)
+    expect(() => checkFields({ curseTokens: 1.5 })).toThrow(/curseTokens/)
   })
 })
 

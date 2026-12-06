@@ -37,7 +37,7 @@ data changes.
 
 ## Live store
 
-- PC sheet state (HP, spent slots and uses, effects, inventory, coins) lives in Convex, project
+- PC sheet state (HP, spent slots and uses, effects, inventory, coins, DM and curse tokens) lives in Convex, project
   `the-lost-hope`. `convex/` holds its schema and functions; the character's build stays in
   `src/data/pcs`. Local dev and the public site both use the production deployment, set in
   `src/lib/live-store/deployment.ts`.
@@ -63,6 +63,10 @@ data changes.
 - A push to main ships it: the `deploy` job in `.github/workflows/ci.yml` runs `convex deploy`
   (with the `CONVEX_DEPLOY_KEY` secret) and then publishes the site, so the store's functions are
   live before the site that calls them. Do not deploy production by hand.
+- A change to stored sheet data ships in two releases: first optional fields and a migration
+  mutation, then the required shape without it. The deploy key cannot run mutations, so the
+  migration is run once by hand (`bunx convex run <module>:<name> --prod`) only with Norbert's OK,
+  between the two releases. Prefer optional fields that read as a default, which need none.
 
 ## Repository map
 
