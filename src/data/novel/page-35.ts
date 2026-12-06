@@ -30,6 +30,18 @@ export default createPage({
         { event: refs.events.n2_e221, art: { from: 'event', index: 2 } },
       ],
     },
-    { layout: 'cinema', panels: [{ event: refs.events.n2_e222, art: { from: 'event' } }] },
+    {
+      layout: 'cinema',
+      panels: [
+        {
+          event: refs.events.n2_e222,
+          art: { from: 'event' },
+          review: {
+            fix: 'regenerate',
+            note: 'Reads as a jumble: Devan swings a sword instead of Steve, Cassian just stands in a doorway, the defenders look like ordinary Tempest soldiers, and a broken sphere fills the left. Show the two bow rooms being cleared: Devan pushing into the next fight with Steve, Cassian casting from the doorway behind him, Auren in the other room, Swift slipping into cover.',
+          },
+        },
+      ],
+    },
   ],
 })
