@@ -27,6 +27,7 @@ import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalog
 import { api } from '../../../convex/_generated/api'
 import type { SheetChange } from '../../../convex/model'
 import { LiveStoreProvider } from './live-store-provider'
+import { PcHoldings } from './pc-holdings'
 
 const PCS = campaignPickablePcs().filter((pc) => pc.playable)
 
@@ -174,6 +175,7 @@ function Party({ open, onOpen }: ScreenProps) {
             onGiveItem={(item) => hand(pc, itemGift(item, inventory, name, newContainerId))}
             onGiveCoins={(amount, coin) => hand(pc, coinGift(amount, coin, name))}
             said={spoken}
+            held={<PcHoldings pc={pc} />}
           />
         ) : panel === 'buy' ? (
           <PcBuyPanel

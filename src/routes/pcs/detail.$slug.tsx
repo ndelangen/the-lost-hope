@@ -8,7 +8,6 @@ import { EntityContext } from '#/components/entity-context'
 import { EntityCorrectionSubmission } from '#/components/entity-correction-submission'
 import { EntityDetail } from '#/components/entity-page'
 import { ImageViewer } from '#/components/image-viewer'
-import { LivePcHoldings } from '#/components/live-holdings'
 import { PortraitGallery } from '#/components/portrait-gallery'
 import { Inline, Stack } from '#/components/ui/layout'
 import { Pill } from '#/components/ui/pill'
@@ -38,7 +37,6 @@ function PcPage() {
   const pc = entity.data
   const level = pcLevel(pc)
   const memberships = characterMemberships(pc)
-  const key = entityRefForSlug('pc', slug)?.key
 
   return (
     <EntityDetail
@@ -125,7 +123,6 @@ function PcPage() {
       <Stack gap="2xl">
         <CharacterMemberships items={memberships} />
         <EffectList entries={effectsOn('pc', entity.slug)} />
-        {key ? <LivePcHoldings pc={key} /> : null}
         {pc.notes ? <ContentRenderer content={pc.notes} /> : null}
       </Stack>
     </EntityDetail>
