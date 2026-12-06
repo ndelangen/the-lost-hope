@@ -1,4 +1,4 @@
-import { Minus, Plus, TriangleAlert, X } from 'lucide-react'
+import { Plus, TriangleAlert, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { RuleExplanation } from '#/components/rule-term'
@@ -7,7 +7,7 @@ import type { LastingEffect } from '#/lib/player-sheet-build'
 import { ruleRef } from '#/lib/rules'
 import { cn } from '#/lib/utils'
 
-import { PlayButton, RoundButton, Tag } from './controls'
+import { PlayButton, Tag } from './controls'
 import { useHelp } from './help'
 import { CompactRow, Hint, Inline, RowList, SheetSection } from './layout'
 import { TONE_TEXT } from './tones'
@@ -37,7 +37,6 @@ export function EffectsSection({
   standing,
   onEnd,
   onAdd,
-  onExhaustion,
 }: {
   effects: readonly PlayEffect[]
   exhaustion: number
@@ -52,8 +51,6 @@ export function EffectsSection({
   standing: (effect: PlayEffect) => readonly string[]
   onEnd: (effect: PlayEffect) => void
   onAdd: (condition: { key: string; name: string }) => void
-  /** One level of exhaustion more (1) or less (-1). */
-  onExhaustion: (by: number) => void
 }) {
   const help = useHelp()
   const have = new Set(effects.map((effect) => effect.name))
@@ -133,22 +130,10 @@ export function EffectsSection({
               <Inline>
                 {help ? <RuleExplanation rule={ruleRef('exhaustion')} /> : null}
                 <p className="text-sm">
-                  Already worked into the numbers on your sheet. A long rest takes one level off.
+                  Your DM sets it. Already worked into the numbers on your sheet. A long rest takes
+                  one level off.
                   {exhaustion >= MAX_EXHAUSTION ? <b> At level 6 you die.</b> : null}
                 </p>
-                <div className="flex items-center gap-2">
-                  <RoundButton aria-label="One level less" onClick={() => onExhaustion(-1)}>
-                    <Minus aria-hidden />
-                  </RoundButton>
-                  <b className="min-w-[70px] text-center tabular-nums">Level {exhaustion}</b>
-                  <RoundButton
-                    aria-label="One level more"
-                    disabled={exhaustion >= MAX_EXHAUSTION}
-                    onClick={() => onExhaustion(1)}
-                  >
-                    <Plus aria-hidden />
-                  </RoundButton>
-                </div>
               </Inline>
             </CompactRow>
           ) : null}
@@ -203,14 +188,6 @@ export function EffectsSection({
                 {condition.name}
               </button>
             ))}
-            <button
-              type="button"
-              disabled={exhaustion >= MAX_EXHAUSTION}
-              onClick={() => onExhaustion(1)}
-              className="bg-card min-h-11 cursor-pointer rounded-xl border-2 px-2.5 py-1 text-left text-sm font-semibold disabled:cursor-default disabled:opacity-40"
-            >
-              Exhaustion +1{exhaustion ? ` (now ${exhaustion})` : ''}
-            </button>
           </div>
         </Inline>
       ) : null}

@@ -100,6 +100,10 @@ export type PlayState = {
   inspiration: boolean
   /** Exhaustion level, 0 to 6. */
   exhaustion: number
+  /** DM tokens: the DM's rewards. One buys Advantage on a roll; they are never handed on. */
+  dmTokens: number
+  /** Curse tokens: the DM cashes one in to make something go wrong. Only the DM takes them off. */
+  curseTokens: number
   /** The companion: a summoned one while it is at your side, a kept one once something happened to it. */
   companion?: CompanionState
   concentration?: Concentration
@@ -170,6 +174,8 @@ export function freshState(rules: PlayRules): PlayState {
     spentHitDice: {},
     inspiration: false,
     exhaustion: 0,
+    dmTokens: 0,
+    curseTokens: 0,
     effects: [],
     prepared: [],
     bag: [],
@@ -551,21 +557,20 @@ export function regain(
 
 // --- Inspiration and exhaustion -----------------------------------------------------------------
 
-export function toggleInspiration(state: PlayState): Change {
-  return say(
-    { ...state, inspiration: !state.inspiration },
-    state.inspiration ? 'You used your Heroic Inspiration.' : 'You have Heroic Inspiration.',
-  )
+/** Heroic Inspiration is the DM's to give; the player only spends it. */
+export function spendInspiration(state: PlayState): Change {
+  if (!state.inspiration) return say(state)
+  return say({ ...state, inspiration: false }, 'You used your Heroic Inspiration.')
 }
 
-/** Exhaustion goes up or down a level at a time. Level 6 kills. */
-export function changeExhaustion(state: PlayState, by: number): Change {
-  const exhaustion = clamp(state.exhaustion + by, MAX_EXHAUSTION)
-  if (exhaustion === state.exhaustion) return say(state)
+/** A DM token buys Advantage on one roll. */
+export function spendDmToken(state: PlayState): Change {
+  if (state.dmTokens < 1) return say(state, 'You have no DM tokens.')
+  const dmTokens = state.dmTokens - 1
   return say(
-    { ...state, exhaustion },
-    exhaustion === 0 ? 'You’re no longer exhausted.' : `Exhaustion ${exhaustion}.`,
-    exhaustion === MAX_EXHAUSTION && 'At level 6 you die.',
+    { ...state, dmTokens },
+    'You spent a DM token: roll with Advantage.',
+    `${dmTokens} left.`,
   )
 }
 

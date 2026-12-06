@@ -37,7 +37,7 @@ data changes.
 
 ## Live store
 
-- PC sheet state (HP, spent slots and uses, effects, inventory, coins) lives in Convex, project
+- PC sheet state (HP, spent slots and uses, effects, inventory, coins, DM and curse tokens) lives in Convex, project
   `the-lost-hope`. `convex/` holds its schema and functions; the character's build stays in
   `src/data/pcs`. Local dev and the public site both use the production deployment, set in
   `src/lib/live-store/deployment.ts`.

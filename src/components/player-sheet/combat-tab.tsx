@@ -8,7 +8,6 @@ import {
   adjustPact,
   adjustSlot,
   adjustUses,
-  changeExhaustion,
   endEffect,
   newEffectId,
   pactLeft,
@@ -169,7 +168,6 @@ export function CombatTab({
             const id = newEffectId()
             act((current) => addCondition(current, id, condition.key, condition.name))
           }}
-          onExhaustion={(by) => act((current) => changeExhaustion(current, by), { keepOpen: true })}
         />
         {sheet.slots.length || sheet.pact ? (
           <SheetSection

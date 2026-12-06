@@ -22,6 +22,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as BeastsIndexRouteImport } from './routes/beasts/index'
 import { Route as DmIndexRouteImport } from './routes/dm/index'
 import { Route as DmNowRouteImport } from './routes/dm/now'
+import { Route as DmPlayersRouteImport } from './routes/dm/players'
 import { Route as EffectsIndexRouteImport } from './routes/effects/index'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as GamesIndexRouteImport } from './routes/games/index'
@@ -135,6 +136,11 @@ const DmIndexRoute = DmIndexRouteImport.update({
 const DmNowRoute = DmNowRouteImport.update({
   id: '/now',
   path: '/now',
+  getParentRoute: () => DmRouteRoute,
+} as any)
+const DmPlayersRoute = DmPlayersRouteImport.update({
+  id: '/players',
+  path: '/players',
   getParentRoute: () => DmRouteRoute,
 } as any)
 const EffectsIndexRoute = EffectsIndexRouteImport.update({
@@ -395,6 +401,7 @@ export interface FileRoutesByFullPath {
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
+  '/dm/players': typeof DmPlayersRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
@@ -458,6 +465,7 @@ export interface FileRoutesByTo {
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
+  '/dm/players': typeof DmPlayersRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
@@ -523,6 +531,7 @@ export interface FileRoutesById {
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
+  '/dm/players': typeof DmPlayersRoute
   '/letters/book-of-gruumsh': typeof LettersBookOfGruumshRoute
   '/letters/jim': typeof LettersJimRoute
   '/letters/still-alive': typeof LettersStillAliveRoute
@@ -589,6 +598,7 @@ export interface FileRouteTypes {
     | '/questions'
     | '/search'
     | '/dm/now'
+    | '/dm/players'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
     | '/letters/still-alive'
@@ -652,6 +662,7 @@ export interface FileRouteTypes {
     | '/questions'
     | '/search'
     | '/dm/now'
+    | '/dm/players'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
     | '/letters/still-alive'
@@ -716,6 +727,7 @@ export interface FileRouteTypes {
     | '/questions'
     | '/search'
     | '/dm/now'
+    | '/dm/players'
     | '/letters/book-of-gruumsh'
     | '/letters/jim'
     | '/letters/still-alive'
@@ -910,6 +922,13 @@ declare module '@tanstack/react-router' {
       path: '/now'
       fullPath: '/dm/now'
       preLoaderRoute: typeof DmNowRouteImport
+      parentRoute: typeof DmRouteRoute
+    }
+    '/dm/players': {
+      id: '/dm/players'
+      path: '/players'
+      fullPath: '/dm/players'
+      preLoaderRoute: typeof DmPlayersRouteImport
       parentRoute: typeof DmRouteRoute
     }
     '/effects/': {
@@ -1260,6 +1279,7 @@ declare module '@tanstack/react-router' {
 
 interface DmRouteRouteChildren {
   DmNowRoute: typeof DmNowRoute
+  DmPlayersRoute: typeof DmPlayersRoute
   DmIndexRoute: typeof DmIndexRoute
   DmArcsSlugRoute: typeof DmArcsSlugRoute
   DmGamesSlugRoute: typeof DmGamesSlugRoute
@@ -1278,6 +1298,7 @@ interface DmRouteRouteChildren {
 
 const DmRouteRouteChildren: DmRouteRouteChildren = {
   DmNowRoute: DmNowRoute,
+  DmPlayersRoute: DmPlayersRoute,
   DmIndexRoute: DmIndexRoute,
   DmArcsSlugRoute: DmArcsSlugRoute,
   DmGamesSlugRoute: DmGamesSlugRoute,
