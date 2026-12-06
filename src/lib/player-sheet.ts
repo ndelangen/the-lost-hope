@@ -1,5 +1,6 @@
 import type { EffectSaveMoment } from '#/definitions/status-effect'
 
+import { ON_YOU } from '../../convex/model'
 import { concentrationDc } from './concentration'
 import type { AbilityId } from './rules'
 
@@ -68,7 +69,13 @@ export const MAX_EXHAUSTION = 6
  */
 export type CompanionState = { level: number; damage: number; spent: Record<string, number> }
 
-export type BagEntry = { item: string; count: number; attuned?: true }
+/** Where the character keeps things. Every character has `On you`, which can't be taken away. */
+export type PlayContainer = { id: string; name: string }
+
+/** Some of one item in one container (`in`, its id). */
+export type BagEntry = { item: string; in: string; count: number; attuned?: true }
+
+export { ON_YOU }
 
 type Concentration = { spell: string; level: number }
 
@@ -102,6 +109,8 @@ export type PlayState = {
   lostConcentration?: Concentration
   effects: PlayEffect[]
   prepared: string[]
+  /** The character's containers, in the order they show. */
+  containers: PlayContainer[]
   bag: BagEntry[]
   coins: Record<Coin, number>
 }
@@ -165,6 +174,7 @@ export function freshState(rules: PlayRules): PlayState {
     exhaustion: 0,
     effects: [],
     prepared: [],
+    containers: [ON_YOU],
     bag: [],
     coins: { pp: 0, gp: 0, sp: 0, cp: 0 },
   }
@@ -755,32 +765,42 @@ export function changeCoins(state: PlayState, coin: Coin, amount: number): Chang
   )
 }
 
-/** One more of an item from the catalogue; a new item goes on top of the bag. */
-export function addItem(state: PlayState, item: string, name: string): Change {
-  const has = state.bag.some((entry) => entry.item === item)
+const sameEntry = (entry: BagEntry, item: string, held: string) =>
+  entry.item === item && entry.in === held
+
+const containerName = (state: PlayState, id: string) =>
+  state.containers.find((container) => container.id === id)?.name ?? 'your bag'
+
+/** How many of an item the character has, in all their containers. */
+export const countOf = (state: PlayState, item: string) =>
+  state.bag.reduce((sum, entry) => (entry.item === item ? sum + entry.count : sum), 0)
+
+/** One more of an item from the catalogue, into a container; a new item goes on top. */
+export function addItem(state: PlayState, item: string, name: string, into: string): Change {
+  const has = state.bag.some((entry) => sameEntry(entry, item, into))
   return say(
     {
       ...state,
       bag: has
         ? state.bag.map((entry) =>
-            entry.item === item ? { ...entry, count: entry.count + 1 } : entry,
+            sameEntry(entry, item, into) ? { ...entry, count: entry.count + 1 } : entry,
           )
-        : [{ item, count: 1 }, ...state.bag],
+        : [{ item, in: into, count: 1 }, ...state.bag],
     },
-    `Added ${name}.`,
+    `Added ${name} to ${containerName(state, into)}.`,
   )
 }
 
-export function removeItem(state: PlayState, item: string, name: string): Change {
+export function removeItem(state: PlayState, item: string, held: string, name: string): Change {
   return say(
-    { ...state, bag: state.bag.filter((entry) => entry.item !== item) },
-    `${name} is out of your bag.`,
+    { ...state, bag: state.bag.filter((entry) => !sameEntry(entry, item, held)) },
+    `${name} is out of ${containerName(state, held)}.`,
   )
 }
 
 /**
- * Use one of an item up: it leaves the bag, and what the player rolled for it heals them. With
- * no roll it went to someone else, or does something the sheet doesn't count.
+ * Use one of an item up: it leaves the bag, and what the player rolled for it heals them. One on
+ * them goes first. With no roll it went to someone else, or does something the sheet doesn't count.
  */
 export function useItem(
   state: PlayState,
@@ -789,7 +809,9 @@ export function useItem(
   name: string,
   rolled?: number,
 ): Change {
-  const entry = state.bag.find((candidate) => candidate.item === item)
+  const entry =
+    state.bag.find((candidate) => sameEntry(candidate, item, ON_YOU.id)) ??
+    state.bag.find((candidate) => candidate.item === item)
   if (!entry) return say(state)
   const bag =
     entry.count > 1
@@ -807,18 +829,48 @@ export function useItem(
 }
 
 /** One more or one less of an item, never below one: taking the last one out is `removeItem`. */
-export function adjustItem(state: PlayState, item: string, by: number): PlayState {
+export function adjustItem(state: PlayState, item: string, held: string, by: number): PlayState {
   return {
     ...state,
     bag: state.bag.map((entry) =>
-      entry.item === item ? { ...entry, count: Math.max(1, entry.count + by) } : entry,
+      sameEntry(entry, item, held) ? { ...entry, count: Math.max(1, entry.count + by) } : entry,
     ),
   }
 }
 
+/**
+ * Move all of an item from one container to another, where it joins any already there. Its
+ * attunement goes with it.
+ */
+export function moveItem(
+  state: PlayState,
+  item: string,
+  from: string,
+  to: string,
+  name: string,
+): Change {
+  const moving = state.bag.find((entry) => sameEntry(entry, item, from))
+  if (!moving || from === to) return say(state)
+  const there = state.bag.find((entry) => sameEntry(entry, item, to))
+  const attuned = moving.attuned || there?.attuned
+  const joined: BagEntry = {
+    item,
+    in: to,
+    count: moving.count + (there?.count ?? 0),
+    ...(attuned ? { attuned: true as const } : {}),
+  }
+  const rest = state.bag.filter((entry) => entry !== moving && entry !== there)
+  return say({ ...state, bag: [joined, ...rest] }, `Moved ${name} to ${containerName(state, to)}.`)
+}
+
 /** Start or end attunement. A fourth attunement does nothing: end one first. */
-export function toggleAttunement(state: PlayState, item: string, name: string): Change {
-  const entry = state.bag.find((candidate) => candidate.item === item)
+export function toggleAttunement(
+  state: PlayState,
+  item: string,
+  held: string,
+  name: string,
+): Change {
+  const entry = state.bag.find((candidate) => sameEntry(candidate, item, held))
   if (!entry || (!entry.attuned && attunedCount(state) >= ATTUNEMENT_LIMIT)) return say(state)
   const { attuned, ...plain } = entry
   return say(
@@ -829,6 +881,43 @@ export function toggleAttunement(state: PlayState, item: string, name: string): 
       ),
     },
     attuned ? `You ended your attunement to ${name}.` : `You’re attuned to ${name}.`,
+  )
+}
+
+/** A new container, named by the player, after the ones there are. */
+export function addContainer(state: PlayState, id: string, name: string): Change {
+  const trimmed = name.trim()
+  if (!trimmed) return say(state)
+  return say(
+    { ...state, containers: [...state.containers, { id, name: trimmed }] },
+    `Added ${trimmed}.`,
+  )
+}
+
+export function renameContainer(state: PlayState, id: string, name: string): Change {
+  const trimmed = name.trim()
+  const before = state.containers.find((container) => container.id === id)
+  if (!before || !trimmed || trimmed === before.name) return say(state)
+  return say(
+    {
+      ...state,
+      containers: state.containers.map((container) =>
+        container.id === id ? { id, name: trimmed } : container,
+      ),
+    },
+    `${before.name} is now ${trimmed}.`,
+  )
+}
+
+/** Take an empty container away. `On you` stays, and one with something in it does too. */
+export function removeContainer(state: PlayState, id: string): Change {
+  const container = state.containers.find((candidate) => candidate.id === id)
+  if (!container || id === ON_YOU.id) return say(state)
+  if (state.bag.some((entry) => entry.in === id))
+    return say(state, `Empty ${container.name} before you take it away.`)
+  return say(
+    { ...state, containers: state.containers.filter((candidate) => candidate.id !== id) },
+    `${container.name} is gone.`,
   )
 }
 

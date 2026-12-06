@@ -5,7 +5,6 @@ import type { Doc } from './_generated/dataModel'
 import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
 import {
   applyChange,
-  attune,
   checkFields,
   coin,
   effect,
@@ -18,7 +17,6 @@ import {
   spentCounter,
   step,
   steppedField,
-  stepItem,
   stepSpent,
   type SheetFields,
 } from './model'
@@ -58,17 +56,24 @@ export const get = query({
   handler: (ctx, args) => findSheet(ctx, args.pc),
 })
 
-/** The PCs who hold an item, with how many and whether they are attuned to it. */
+/** The PCs who hold an item, with how many in all their containers and whether they are attuned. */
 export const holders = query({
   args: { item: itemRef },
   handler: async (ctx, args) => {
     const id = itemId(args.item)
     const sheets = await ctx.db.query('sheets').collect()
-    return sheets.flatMap((sheet) =>
-      sheet.inventory
-        .filter((entry) => itemId(entry.item) === id)
-        .map(({ count, attuned }) => ({ pc: sheet.pc, count, attuned })),
-    )
+    return sheets.flatMap((sheet) => {
+      const held = sheet.inventory.filter((entry) => itemId(entry.item) === id)
+      return held.length
+        ? [
+            {
+              pc: sheet.pc,
+              count: held.reduce((sum, entry) => sum + entry.count, 0),
+              attuned: held.some((entry) => entry.attuned),
+            },
+          ]
+        : []
+    })
   },
 })
 
@@ -161,24 +166,6 @@ export const adjustCoins = mutation({
     if (!Number.isInteger(args.by)) throw new Error(`A step must be a whole number, not ${args.by}`)
     const coins = { ...sheet.coins, [args.coin]: Math.max(0, sheet.coins[args.coin] + args.by) }
     await save(ctx, sheet, { coins })
-  },
-})
-
-/** Adds items to the PC's inventory, or takes them away. */
-export const adjustItem = mutation({
-  args: { pc, item: itemRef, by: v.number() },
-  handler: async (ctx, args) => {
-    const sheet = await requireSheet(ctx, args.pc)
-    await save(ctx, sheet, { inventory: stepItem(sheet.inventory, args.item, args.by) })
-  },
-})
-
-/** Attunes the PC to an item they hold, or ends it. */
-export const setAttuned = mutation({
-  args: { pc, item: itemRef, attuned: v.boolean() },
-  handler: async (ctx, args) => {
-    const sheet = await requireSheet(ctx, args.pc)
-    await save(ctx, sheet, { inventory: attune(sheet.inventory, args.item, args.attuned) })
   },
 })
 

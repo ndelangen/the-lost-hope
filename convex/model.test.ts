@@ -7,6 +7,7 @@ import {
   checkFields,
   freshSheet,
   step,
+  ON_YOU,
   stepItem,
   stepSpent,
   type InventoryEntry,
@@ -16,7 +17,12 @@ import {
 
 const rope: ItemRef = { ref: 'equipment', key: 'rope' }
 const ring = (key: string): ItemRef => ({ ref: 'magicItem', key })
-const held = (item: ItemRef, attuned = false): InventoryEntry => ({ item, count: 1, attuned })
+const held = (item: ItemRef, attuned = false, into = ON_YOU.id): InventoryEntry => ({
+  item,
+  in: into,
+  count: 1,
+  attuned,
+})
 
 describe('freshSheet', () => {
   it('starts rested at the given HP with nothing spent or held', () => {
@@ -52,31 +58,40 @@ describe('stepSpent', () => {
 
 describe('stepItem', () => {
   it('adds a new item and merges more of it', () => {
-    const once = stepItem([], rope, 2)
-    expect(stepItem(once, rope, 1)).toEqual([{ item: rope, count: 3, attuned: false }])
+    const once = stepItem([], rope, ON_YOU.id, 2)
+    expect(stepItem(once, rope, ON_YOU.id, 1)).toEqual([
+      { item: rope, in: ON_YOU.id, count: 3, attuned: false },
+    ])
+  })
+
+  it('keeps the same item in two containers apart', () => {
+    const both = stepItem(stepItem([], rope, ON_YOU.id, 1), rope, 'pack', 2)
+    expect(both).toEqual([held(rope), { ...held(rope, false, 'pack'), count: 2 }])
   })
 
   it('removes an item whose count reaches 0', () => {
-    expect(stepItem([held(rope)], rope, -5)).toEqual([])
+    expect(stepItem([held(rope)], rope, ON_YOU.id, -5)).toEqual([])
   })
 
   it('ignores taking away an item the PC does not hold', () => {
-    expect(stepItem([], rope, -1)).toEqual([])
+    expect(stepItem([], rope, ON_YOU.id, -1)).toEqual([])
   })
 })
 
 describe('attune', () => {
   it('attunes to a held item', () => {
-    expect(attune([held(ring('a'))], ring('a'), true)).toEqual([held(ring('a'), true)])
+    expect(attune([held(ring('a'))], ring('a'), ON_YOU.id, true)).toEqual([held(ring('a'), true)])
   })
 
   it('refuses an item the PC does not hold', () => {
-    expect(() => attune([], ring('a'), true)).toThrow(/does not hold/)
+    expect(() => attune([], ring('a'), ON_YOU.id, true)).toThrow(/does not hold/)
   })
 
   it('refuses a fourth attunement', () => {
     const three = ['a', 'b', 'c'].map((key) => held(ring(key), true))
-    expect(() => attune([...three, held(ring('d'))], ring('d'), true)).toThrow(/At most 3/)
+    expect(() => attune([...three, held(ring('d'))], ring('d'), ON_YOU.id, true)).toThrow(
+      /At most 3/,
+    )
   })
 })
 
@@ -92,9 +107,9 @@ describe('checkFields', () => {
 
   it('refuses duplicate items, empty entries and duplicate effect ids', () => {
     expect(() => checkFields({ inventory: [held(rope), held(rope)] })).toThrow(/only once/)
-    expect(() => checkFields({ inventory: [{ item: rope, count: 0, attuned: false }] })).toThrow(
-      /count of 1 or more/,
-    )
+    expect(() =>
+      checkFields({ inventory: [{ item: rope, in: ON_YOU.id, count: 0, attuned: false }] }),
+    ).toThrow(/count of 1 or more/)
     const effect = {
       id: 'x',
       about: { ref: 'rule' as const, key: 'poisoned' },
@@ -171,6 +186,40 @@ describe('a change', () => {
     expect(back.concentration).toBeUndefined()
   })
 
+  it('adds, moves into and takes away containers, and undoes it', () => {
+    const pack = { id: 'pack', name: 'Backpack' }
+    const packed = { ...before, containers: [ON_YOU, pack] }
+    const moved = {
+      ...packed,
+      inventory: [held(ring('a'), true), { ...held(rope), in: 'pack' }],
+    }
+    const forward = changeBetween(before, moved)!
+    expect(forward.containers).toEqual({ put: [pack] })
+    expect(forward.items).toEqual([
+      { item: rope, in: ON_YOU.id, by: -1 },
+      { item: rope, in: 'pack', by: 1 },
+    ])
+    expect(applyChange(before, forward, NOW).inventory.toSorted(byKey)).toEqual(
+      moved.inventory.toSorted(byKey),
+    )
+    const back = applyChange(moved, changeBetween(moved, before)!, NOW)
+    expect(back.containers).toEqual([ON_YOU])
+    expect(back.inventory.toSorted(byKey)).toEqual(before.inventory.toSorted(byKey))
+  })
+
+  it('refuses to take away On you, or a container with something in it', () => {
+    const packed = {
+      ...before,
+      containers: [ON_YOU, { id: 'pack', name: 'Backpack' }],
+      inventory: [{ ...held(rope), in: 'pack' }],
+    }
+    expect(() => applyChange(packed, { containers: { remove: ['pack'] } }, NOW)).toThrow(/Empty/)
+    expect(() => applyChange(packed, { containers: { remove: [ON_YOU.id] } }, NOW)).toThrow(/stays/)
+    expect(() =>
+      applyChange(before, { items: [{ item: rope, in: 'nowhere', by: 1 }] }, NOW),
+    ).toThrow(/container the sheet doesn't have/)
+  })
+
   it('adds up with what another device changed meanwhile', () => {
     const damage = changeBetween(before, { ...before, hp: 25 })!
     const elsewhere = { ...before, hp: 20, effects: [...before.effects, { ...curse, id: 'c2' }] }
@@ -200,7 +249,11 @@ describe('a change', () => {
   })
 
   it('skips an attunement to an item that is gone', () => {
-    const gone = applyChange(before, { attuned: [{ item: ring('zz'), attuned: true }] }, NOW)
+    const gone = applyChange(
+      before,
+      { attuned: [{ item: ring('zz'), in: ON_YOU.id, attuned: true }] },
+      NOW,
+    )
     expect(gone.inventory).toEqual(before.inventory)
   })
 })

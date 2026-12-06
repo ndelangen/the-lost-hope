@@ -260066,7 +260066,9 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/arrow-right-left",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/bag-tab.tsx"
+      ]
     },
     {
       "id": "lucide/ArrowRightToLine",
@@ -304166,7 +304168,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/pencil",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/bag-tab.tsx"
+      ]
     },
     {
       "id": "lucide/PencilLine",
