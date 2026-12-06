@@ -109,6 +109,7 @@ export default createEquipment({
   },
   backpack: {
     name: 'Backpack',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 2, coin: 'gp' },
     weight: 5,
@@ -143,6 +144,7 @@ export default createEquipment({
   },
   barrel: {
     name: 'Barrel',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 2, coin: 'gp' },
     weight: 70,
@@ -152,6 +154,7 @@ export default createEquipment({
   },
   basket: {
     name: 'Basket',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 4, coin: 'sp' },
     weight: 2,
@@ -310,6 +313,7 @@ export default createEquipment({
   },
   case_crossbow_bolt: {
     name: 'Case, Crossbow Bolt',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 1, coin: 'gp' },
     weight: 1,
@@ -319,6 +323,7 @@ export default createEquipment({
   },
   case_map_or_scroll: {
     name: 'Case, Map or Scroll',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 1, coin: 'gp' },
     weight: 1,
@@ -360,6 +365,7 @@ export default createEquipment({
   },
   chest: {
     name: 'Chest',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 5, coin: 'gp' },
     weight: 25,
@@ -406,6 +412,7 @@ export default createEquipment({
   },
   component_pouch: {
     name: 'Component Pouch',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 25, coin: 'gp' },
     weight: 2,
@@ -1039,6 +1046,7 @@ export default createEquipment({
   },
   pouch: {
     name: 'Pouch',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 5, coin: 'sp' },
     weight: 1,
@@ -1074,6 +1082,7 @@ export default createEquipment({
   },
   quiver: {
     name: 'Quiver',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 1, coin: 'gp' },
     weight: 1,
@@ -1154,6 +1163,7 @@ export default createEquipment({
   },
   sack: {
     name: 'Sack',
+    container: true,
     category: 'Adventuring Gear',
     price: { amount: 1, coin: 'cp' },
     weight: 0.5,

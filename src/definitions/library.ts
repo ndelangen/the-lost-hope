@@ -248,6 +248,10 @@ export type ItemEffect = z.infer<typeof ItemEffect>
 /** A magic item as its publication prints it. */
 export const MagicItem = z.strictObject({
   name: z.string().trim().min(1),
+  container: z
+    .literal(true)
+    .optional()
+    .describe('It holds other items, such as a backpack or a Bag of Holding'),
   category: z.enum(ITEM_CATEGORIES),
   detail: z
     .string()
@@ -353,6 +357,10 @@ const ArmorStats = z.strictObject({
 export const Equipment = z
   .strictObject({
     name: z.string().trim().min(1),
+    container: z
+      .literal(true)
+      .optional()
+      .describe('It holds other items, such as a backpack or a Bag of Holding'),
     category: z.enum(EQUIPMENT_CATEGORIES),
     detail: z
       .string()

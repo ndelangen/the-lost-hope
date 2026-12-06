@@ -3,7 +3,7 @@ import type { PcSpell } from '#/definitions/stat-block'
 
 import { spells } from './library-spells'
 import { playablePc } from './pc-build'
-import { freshState, type PlayState } from './player-sheet'
+import { freshState, ON_YOU, type PlayState } from './player-sheet'
 import { buildSheet, lastingEffects, type Sheet } from './player-sheet-build'
 
 /**
@@ -63,10 +63,21 @@ export function testPaladinStart(sheet: Sheet): PlayState {
     ...freshState(sheet),
     prepared: [...TEST_PREPARED],
     bag: [
-      { item: 'item:steve_mace_of_returning', count: 1, attuned: true },
-      { item: 'equipment:shield', count: 1 },
-      { item: 'equipment:javelin', count: 7 },
-      { item: 'magicItem:potion_of_greater_healing', count: 2 },
+      {
+        id: `${ON_YOU}/item:steve_mace_of_returning`,
+        item: 'item:steve_mace_of_returning',
+        in: ON_YOU,
+        count: 1,
+        attuned: true,
+      },
+      { id: `${ON_YOU}/equipment:shield`, item: 'equipment:shield', in: ON_YOU, count: 1 },
+      { id: `${ON_YOU}/equipment:javelin`, item: 'equipment:javelin', in: ON_YOU, count: 7 },
+      {
+        id: `${ON_YOU}/magicItem:potion_of_greater_healing`,
+        item: 'magicItem:potion_of_greater_healing',
+        in: ON_YOU,
+        count: 2,
+      },
     ],
     coins: { pp: 0, gp: 40, sp: 12, cp: 0 },
     effects: [

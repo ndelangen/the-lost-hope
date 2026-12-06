@@ -44,10 +44,9 @@ function DmItemRoute() {
     ['Carried by', item.carriedBy],
     ['Made by', item.craftedBy],
   ] as const
-  const chips = [
-    facts.price ? ['Worth', formatItemPrice(facts.price)] : undefined,
-    item.quantity ? ['Quantity', String(item.quantity)] : undefined,
-  ].filter((fact): fact is [string, string] => fact !== undefined)
+  const chips = [facts.price ? ['Worth', formatItemPrice(facts.price)] : undefined].filter(
+    (fact): fact is [string, string] => fact !== undefined,
+  )
   const scenes = scenesMentioningItem(key)
   const events = reverseLinks('item', item.slug).filter((link) => link.entity.kind === 'event')
 

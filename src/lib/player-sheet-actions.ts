@@ -113,8 +113,11 @@ export function usableItems(
   catalogue: readonly CatalogueEntry[] | undefined,
 ): SheetAction[] {
   const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
-  return bag.flatMap((held): SheetAction[] => {
-    const entry = byId.get(held.item)
+  // The same item in two containers is one action, with every one of them counted.
+  const counts = new Map<string, number>()
+  for (const held of bag) counts.set(held.item, (counts.get(held.item) ?? 0) + held.count)
+  return [...counts].flatMap(([item, count]): SheetAction[] => {
+    const entry = byId.get(item)
     if (!entry?.use) return []
     return [
       {
@@ -125,7 +128,7 @@ export function usableItems(
         // Drinking a potion is a bonus action in the 2024 rules.
         cost: 'bonus',
         entry,
-        count: held.count,
+        count,
       },
     ]
   })

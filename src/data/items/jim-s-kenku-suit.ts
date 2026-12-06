@@ -9,6 +9,7 @@ export default createItem({
   currentOwner: null,
   carriedBy: null,
   craftedBy: null,
+  stack: true,
   notes: [
     ['The physical kenku disguise formerly worn by ', refs.pcs.jim, '.'],
     [

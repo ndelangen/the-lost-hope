@@ -5,11 +5,11 @@ import type { Doc } from './_generated/dataModel'
 import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
 import {
   applyChange,
-  attune,
   checkFields,
   coin,
   effect,
   freshSheet,
+  handOver,
   itemId,
   itemRef,
   sheetChange,
@@ -18,8 +18,8 @@ import {
   spentCounter,
   step,
   steppedField,
-  stepItem,
   stepSpent,
+  takeOut,
   type SheetFields,
 } from './model'
 
@@ -58,17 +58,24 @@ export const get = query({
   handler: (ctx, args) => findSheet(ctx, args.pc),
 })
 
-/** The PCs who hold an item, with how many and whether they are attuned to it. */
+/** The PCs who hold an item, with how many in all their containers and whether they are attuned. */
 export const holders = query({
   args: { item: itemRef },
   handler: async (ctx, args) => {
     const id = itemId(args.item)
     const sheets = await ctx.db.query('sheets').collect()
-    return sheets.flatMap((sheet) =>
-      sheet.inventory
-        .filter((entry) => itemId(entry.item) === id)
-        .map(({ count, attuned }) => ({ pc: sheet.pc, count, attuned })),
-    )
+    return sheets.flatMap((sheet) => {
+      const held = sheet.inventory.filter((entry) => itemId(entry.item) === id)
+      return held.length
+        ? [
+            {
+              pc: sheet.pc,
+              count: held.reduce((sum, entry) => sum + entry.count, 0),
+              attuned: held.some((entry) => entry.attuned),
+            },
+          ]
+        : []
+    })
   },
 })
 
@@ -111,6 +118,49 @@ export const change = mutation({
     const next = args.changes.reduce((current, entry) => applyChange(current, entry, now), fields)
     // Spread first so an optional field the changes cleared is written as undefined, which unsets it.
     await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
+  },
+})
+
+/** The PCs who have a live sheet: who another player can hand things to. */
+export const pcs = query({
+  args: {},
+  handler: async (ctx) => (await ctx.db.query('sheets').collect()).map((sheet) => sheet.pc),
+})
+
+/**
+ * One PC hands some of an item to another, in one write: the whole of a container with what is in
+ * it, or some of a stack. It lands on the other PC, unattuned. `unique` says the item is one of a
+ * kind, which the store can't tell by itself: then a PC who already has one can't take it.
+ */
+export const give = mutation({
+  args: { from: pc, to: pc, id: v.string(), count: v.number(), unique: v.boolean() },
+  handler: async (ctx, args) => {
+    if (args.from === args.to) throw new Error('Giving to yourself changes nothing')
+    const giver = await requireSheet(ctx, args.from)
+    const taker = await requireSheet(ctx, args.to)
+    const { rest, handed } = takeOut(giver.inventory, args.id, args.count)
+    const inventory = handOver(taker.inventory, handed, args.unique)
+    await save(ctx, giver, { inventory: rest })
+    await save(ctx, taker, { inventory })
+  },
+})
+
+/** One PC hands coins of one kind to another, in one write; never more than they have. */
+export const giveCoins = mutation({
+  args: { from: pc, to: pc, coin, amount: v.number() },
+  handler: async (ctx, args) => {
+    if (args.from === args.to) throw new Error('Giving to yourself changes nothing')
+    if (!Number.isInteger(args.amount) || args.amount < 1)
+      throw new Error(`Give a whole number of coins, not ${args.amount}`)
+    const giver = await requireSheet(ctx, args.from)
+    const taker = await requireSheet(ctx, args.to)
+    if (giver.coins[args.coin] < args.amount)
+      throw new Error(`Not enough: ${giver.coins[args.coin]} ${args.coin}`)
+    const purse = (sheet: Doc<'sheets'>, by: number) => ({
+      coins: { ...sheet.coins, [args.coin]: sheet.coins[args.coin] + by },
+    })
+    await save(ctx, giver, purse(giver, -args.amount))
+    await save(ctx, taker, purse(taker, args.amount))
   },
 })
 
@@ -161,24 +211,6 @@ export const adjustCoins = mutation({
     if (!Number.isInteger(args.by)) throw new Error(`A step must be a whole number, not ${args.by}`)
     const coins = { ...sheet.coins, [args.coin]: Math.max(0, sheet.coins[args.coin] + args.by) }
     await save(ctx, sheet, { coins })
-  },
-})
-
-/** Adds items to the PC's inventory, or takes them away. */
-export const adjustItem = mutation({
-  args: { pc, item: itemRef, by: v.number() },
-  handler: async (ctx, args) => {
-    const sheet = await requireSheet(ctx, args.pc)
-    await save(ctx, sheet, { inventory: stepItem(sheet.inventory, args.item, args.by) })
-  },
-})
-
-/** Attunes the PC to an item they hold, or ends it. */
-export const setAttuned = mutation({
-  args: { pc, item: itemRef, attuned: v.boolean() },
-  handler: async (ctx, args) => {
-    const sheet = await requireSheet(ctx, args.pc)
-    await save(ctx, sheet, { inventory: attune(sheet.inventory, args.item, args.attuned) })
   },
 })
 

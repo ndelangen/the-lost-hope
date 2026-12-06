@@ -17,7 +17,9 @@ import {
 } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import {
+  COIN_NAMES,
   conditionsOf,
+  type Coin,
   deathSave,
   dropToOneInstead,
   endConcentration,
@@ -62,7 +64,13 @@ import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
 import { SheetHeader } from './sheet-header'
 import { StatusBanner } from './status-banner'
-import { showConcentration, type TabProps } from './tab-props'
+import {
+  showConcentration,
+  type Friend,
+  type GiveCoinsTo,
+  type GiveTo,
+  type TabProps,
+} from './tab-props'
 import { TermsProvider } from './terms'
 import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
@@ -222,7 +230,21 @@ function LiveSheet({
     [live.fields, sheet.maxHp, explain],
   )
   if (!state) return LOADING
-  return <PlaySheet pack={pack} state={state} saving={live} onApply={live.apply} {...device} />
+  const friends = PICKABLE.filter(
+    (pc) => pc.playable && pc.key !== sheet.key && live.withSheets?.includes(pc.key),
+  ).map(({ key, name }) => ({ key, name }))
+  return (
+    <PlaySheet
+      pack={pack}
+      state={state}
+      saving={live}
+      onApply={live.apply}
+      friends={friends}
+      onGive={live.give}
+      onGiveCoins={live.giveCoins}
+      {...device}
+    />
+  )
 }
 
 /** One character's sheet: the header that is always in reach, the tab showing, and the tab bar. */
@@ -232,6 +254,9 @@ function PlaySheet({
   settings,
   saving,
   onApply,
+  friends,
+  onGive,
+  onGiveCoins,
   onSetting,
   onSwitch,
 }: {
@@ -243,6 +268,10 @@ function PlaySheet({
   saving: { unsaved: number; offline: boolean; refused: number }
   /** Send changes to the live store, in order. An undo is the inverse of what was sent. */
   onApply: (changes: readonly SheetChange[]) => void
+  /** The other characters at the table with a sheet: who the player can hand things to. */
+  friends: readonly Friend[]
+  onGive: (to: string, id: string, count: number, unique: boolean) => Promise<unknown>
+  onGiveCoins: (to: string, coin: Coin, amount: number) => Promise<unknown>
   onSetting: (setting: Partial<PlaySettings>) => void
   onSwitch: () => void
 }) {
@@ -304,6 +333,32 @@ function PlaySheet({
   const quiet: TabProps['quiet'] = (change) => {
     const forward = changeOf(state, change(state))
     if (forward) onApply([forward])
+  }
+  /** Hand an item to another character. It can't be undone here: they can hand it back. */
+  const give: GiveTo = (to, entry, name, count, unique) => {
+    setOpen(undefined)
+    onGive(to.key, entry.id, count, unique)
+      .then(() =>
+        setToast({ message: `Gave ${count > 1 ? `${count} ` : ''}${name} to ${to.name}.` }),
+      )
+      .catch((error: unknown) =>
+        setToast({
+          message: /already have/.test(String(error))
+            ? `${to.name} already has ${name}.`
+            : `${name} couldn’t be given. Try again.`,
+        }),
+      )
+  }
+  const giveCoins: GiveCoinsTo = (to, coin, amount) => {
+    const name = COIN_NAMES[coin].toLowerCase()
+    if (amount > state.coins[coin]) {
+      setToast({ message: `You only have ${state.coins[coin]} ${name}.` })
+      return
+    }
+    setOpen(undefined)
+    onGiveCoins(to.key, coin, amount)
+      .then(() => setToast({ message: `Gave ${amount} ${name} to ${to.name}.` }))
+      .catch(() => setToast({ message: `The ${name} couldn’t be given. Try again.` }))
   }
   /** Take a change back, and every change after it: their inverses go to the store together. */
   const undo = (id: number) => {
@@ -518,7 +573,13 @@ function PlaySheet({
           ) : showing === 'roleplay' ? (
             <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
           ) : showing === 'bag' ? (
-            <BagTab {...tab} catalogue={catalogue} />
+            <BagTab
+              {...tab}
+              catalogue={catalogue}
+              friends={friends}
+              onGive={give}
+              onGiveCoins={giveCoins}
+            />
           ) : (
             <RestTab
               {...tab}

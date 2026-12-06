@@ -8,4 +8,5 @@ export default createItem({
   currentOwner: null,
   carriedBy: null,
   craftedBy: null,
+  stack: true,
 })

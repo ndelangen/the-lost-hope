@@ -62,8 +62,18 @@ export const companion = v.object({
   spent: v.record(v.string(), v.number()),
 })
 
+/** Where a character keeps what they wear or hold. Every other container is an item. */
+export const ON_YOU = 'on-you'
+
+/**
+ * Some of one item, in a container: on the character, or in an item they have that holds things
+ * (a Backpack, a Bag of Holding). A container is an entry of its own, one item, with its own id.
+ */
 export const inventoryEntry = v.object({
+  id: v.string(),
   item: itemRef,
+  /** `on-you`, or the id of the entry it is in. */
+  in: v.string(),
   count: v.number(),
   attuned: v.boolean(),
 })
@@ -211,11 +221,20 @@ export function checkFields(fields: Partial<SheetFields>): void {
     if (ids.size !== fields.effects.length) throw new Error('Effect ids must be unique')
   }
   if (fields.inventory) {
-    const items = new Set(fields.inventory.map(({ item }) => itemId(item)))
-    if (items.size !== fields.inventory.length) throw new Error('Each item may appear only once')
+    const byId = new Map(fields.inventory.map((entry) => [entry.id, entry]))
+    if (byId.size !== fields.inventory.length) throw new Error('Inventory ids must be unique')
     for (const entry of fields.inventory) {
-      if (wholeAtLeastZero(entry.count, `inventory ${itemId(entry.item)}`) === 0) {
-        throw new Error(`An inventory entry needs a count of 1 or more: ${itemId(entry.item)}`)
+      if (wholeAtLeastZero(entry.count, `inventory ${entry.id}`) === 0) {
+        throw new Error(`An inventory entry needs a count of 1 or more: ${entry.id}`)
+      }
+      // Up through the containers it is in, to the character, without coming back round.
+      const seen = new Set([entry.id])
+      for (let at = entry.in; at !== ON_YOU;) {
+        const container = byId.get(at)
+        if (!container) throw new Error(`${entry.id} is in ${at}, which the sheet doesn't have`)
+        if (seen.has(at)) throw new Error(`${entry.id} is inside itself`)
+        seen.add(at)
+        at = container.in
       }
     }
     const attunedCount = fields.inventory.filter((entry) => entry.attuned).length
@@ -251,13 +270,22 @@ export function stepSpent(
   return next === 0 ? rest : { ...rest, [key]: next }
 }
 
-/** Adds items to the inventory, or takes them away; an entry at 0 leaves it. */
-export function stepItem(inventory: InventoryEntry[], item: ItemRef, by: number): InventoryEntry[] {
+/**
+ * The id of a stack of an item in a container. Two devices adding the same item to the same
+ * container add to one stack. A container gets an id of its own.
+ */
+export const stackId = (item: ItemRef, into: string) => `${into}/${itemId(item)}`
+
+/** Adds to an inventory entry, or takes from it; a new entry starts; one at 0 leaves. */
+export function stepItem(
+  inventory: InventoryEntry[],
+  entry: Pick<InventoryEntry, 'id' | 'item' | 'in'>,
+  by: number,
+): InventoryEntry[] {
   wholeStep(by)
-  const id = itemId(item)
-  const index = inventory.findIndex((entry) => itemId(entry.item) === id)
+  const index = inventory.findIndex(({ id }) => id === entry.id)
   if (index === -1) {
-    return by > 0 ? [...inventory, { item, count: by, attuned: false }] : inventory
+    return by > 0 ? [...inventory, { ...entry, count: by, attuned: false }] : inventory
   }
   const count = Math.max(0, inventory[index].count + by)
   return count === 0
@@ -268,15 +296,71 @@ export function stepItem(inventory: InventoryEntry[], item: ItemRef, by: number)
 /** Attunes to an item the PC holds, or ends the attunement; at most three at once. */
 export function attune(
   inventory: InventoryEntry[],
-  item: ItemRef,
+  id: string,
   attuned: boolean,
 ): InventoryEntry[] {
-  const id = itemId(item)
-  const index = inventory.findIndex((entry) => itemId(entry.item) === id)
+  const index = inventory.findIndex((entry) => entry.id === id)
   if (index === -1) throw new Error(`The PC does not hold ${id}`)
   const next = inventory.with(index, { ...inventory[index], attuned })
   checkFields({ inventory: next })
   return next
+}
+
+/** An entry and everything inside it, however deep. */
+function withContents(inventory: InventoryEntry[], id: string): InventoryEntry[] {
+  const found = inventory.filter((entry) => entry.id === id)
+  for (let at = 0; at < found.length; at++)
+    found.push(...inventory.filter((entry) => entry.in === found[at]!.id))
+  return found
+}
+
+/**
+ * Takes `count` of an entry out of a PC's inventory to hand to someone: all of a container, with
+ * what is in it, or some of a stack. Returns what is left and what goes, attunement ended.
+ */
+export function takeOut(inventory: InventoryEntry[], id: string, count: number) {
+  const entry = inventory.find((candidate) => candidate.id === id)
+  if (!entry) throw new Error(`The PC does not hold ${id}`)
+  if (!Number.isInteger(count) || count < 1 || count > entry.count)
+    throw new Error(`Can't give ${count} of ${entry.count}`)
+  const going = withContents(inventory, id)
+  const leaving = new Set(going.map((item) => item.id))
+  const rest =
+    going.length === 1 && count < entry.count
+      ? inventory.map((item) => (item.id === id ? { ...item, count: item.count - count } : item))
+      : inventory.filter((item) => !leaving.has(item.id))
+  const handed = going.map((item) => ({
+    ...item,
+    attuned: false,
+    ...(item.id === id ? { count } : {}),
+  }))
+  return { rest, handed }
+}
+
+/**
+ * Puts what another PC handed over on this one: the item itself on them, what is inside it where
+ * it was. A stack joins one of the same item they already have on them. With `unique`, a PC who
+ * already has the item can't take another.
+ */
+export function handOver(
+  inventory: InventoryEntry[],
+  handed: InventoryEntry[],
+  unique: boolean,
+): InventoryEntry[] {
+  const [given, ...inside] = handed
+  if (!given) return inventory
+  if (unique && inventory.some((entry) => itemId(entry.item) === itemId(given.item)))
+    throw new Error(`They already have ${itemId(given.item)}`)
+  if (inside.length || given.id !== stackId(given.item, given.in)) {
+    const next = [...inventory, { ...given, in: ON_YOU }, ...inside]
+    checkFields({ inventory: next })
+    return next
+  }
+  return stepItem(
+    inventory,
+    { id: stackId(given.item, ON_YOU), item: given.item, in: ON_YOU },
+    given.count,
+  )
 }
 
 function wholeStep(by: number) {
@@ -312,9 +396,13 @@ export const sheetChange = v.object({
   coins: v.optional(
     v.object({ cp: optionalStep, sp: optionalStep, gp: optionalStep, pp: optionalStep }),
   ),
-  /** Items that join the inventory, or leave it. */
-  items: v.optional(v.array(v.object({ item: itemRef, by: v.number() }))),
-  attuned: v.optional(v.array(v.object({ item: itemRef, attuned: v.boolean() }))),
+  /** Inventory entries that grow or shrink; one that isn't there yet starts with what it is. */
+  items: v.optional(
+    v.array(v.object({ id: v.string(), item: itemRef, in: v.string(), by: v.number() })),
+  ),
+  /** Entries that go into another container, with whatever is inside them. */
+  moves: v.optional(v.array(v.object({ id: v.string(), to: v.string() }))),
+  attuned: v.optional(v.array(v.object({ id: v.string(), attuned: v.boolean() }))),
   addEffects: v.optional(v.array(effect)),
   /** Ids of the effects that end. */
   endEffects: v.optional(v.array(v.string())),
@@ -366,11 +454,14 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
     }
     next.coins = purse
   }
-  for (const { item, by } of change.items ?? []) next.inventory = stepItem(next.inventory, item, by)
+  for (const { by, ...entry } of change.items ?? [])
+    next.inventory = stepItem(next.inventory, entry, by)
+  for (const { id, to } of change.moves ?? [])
+    next.inventory = next.inventory.map((entry) => (entry.id === id ? { ...entry, in: to } : entry))
   for (const entry of change.attuned ?? []) {
     // The item may have left the inventory on another device since: nothing to attune to.
-    if (next.inventory.some((held) => itemId(held.item) === itemId(entry.item)))
-      next.inventory = attune(next.inventory, entry.item, entry.attuned)
+    if (next.inventory.some((held) => held.id === entry.id))
+      next.inventory = attune(next.inventory, entry.id, entry.attuned)
   }
   if (change.endEffects?.length) {
     const ended = new Set(change.endEffects)
@@ -431,22 +522,27 @@ export function changeBetween(before: SheetFields, after: SheetFields): SheetCha
   )
   if (purse.length) change.coins = Object.fromEntries(purse)
 
-  const held = new Map(before.inventory.map((entry) => [itemId(entry.item), entry]))
-  const kept = new Set(after.inventory.map((entry) => itemId(entry.item)))
+  const held = new Map(before.inventory.map((entry) => [entry.id, entry]))
+  const kept = new Set(after.inventory.map(({ id }) => id))
   const items = [
     ...before.inventory
-      .filter((entry) => !kept.has(itemId(entry.item)))
-      .map((entry) => ({ item: entry.item, by: -entry.count })),
+      .filter((entry) => !kept.has(entry.id))
+      .map((entry) => ({ id: entry.id, item: entry.item, in: entry.in, by: -entry.count })),
     ...after.inventory.flatMap((entry) => {
-      const by = entry.count - (held.get(itemId(entry.item))?.count ?? 0)
-      return by === 0 ? [] : [{ item: entry.item, by }]
+      const by = entry.count - (held.get(entry.id)?.count ?? 0)
+      return by === 0 ? [] : [{ id: entry.id, item: entry.item, in: entry.in, by }]
     }),
   ]
   if (items.length) change.items = items
+  const moves = after.inventory.flatMap((entry) => {
+    const was = held.get(entry.id)
+    return was && was.in !== entry.in ? [{ id: entry.id, to: entry.in }] : []
+  })
+  if (moves.length) change.moves = moves
   const attuned = after.inventory.flatMap((entry) =>
-    entry.attuned === (held.get(itemId(entry.item))?.attuned ?? false)
+    entry.attuned === (held.get(entry.id)?.attuned ?? false)
       ? []
-      : [{ item: entry.item, attuned: entry.attuned }],
+      : [{ id: entry.id, attuned: entry.attuned }],
   )
   if (attuned.length) change.attuned = attuned
 

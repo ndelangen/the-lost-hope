@@ -7347,6 +7347,7 @@ export default createMagicItems({
   },
   handy_scroll_quiver: {
     name: 'Handy Scroll Quiver',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'common',
     text: [
@@ -10610,6 +10611,7 @@ export default createMagicItems({
   },
   plunderers_sea_chest: {
     name: "Plunderer's Sea Chest",
+    container: true,
     category: 'Wondrous Item',
     rarity: 'rare',
     text: [
@@ -13456,6 +13458,7 @@ export default createMagicItems({
   },
   smugglers_bag: {
     name: "Smuggler's Bag",
+    container: true,
     category: 'Wondrous Item',
     rarity: 'common',
     text: [

@@ -103,7 +103,9 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
     prepared: fields.prepared.map((spell) => spell.key),
     bag: fields.inventory
       .map((entry) => ({
+        id: entry.id,
         item: itemId(entry.item),
+        in: entry.in,
         count: entry.count,
         ...(entry.attuned ? { attuned: true as const } : {}),
       }))
@@ -140,7 +142,9 @@ export function fieldsOf(state: PlayState): SheetFields {
     prepared: state.prepared.map(spellRef),
     inventory: state.bag
       .map((entry) => ({
+        id: entry.id,
         item: itemRefOf(entry.item),
+        in: entry.in,
         count: entry.count,
         attuned: entry.attuned === true,
       }))

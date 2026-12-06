@@ -106,6 +106,7 @@ export default createMagicItems({
   },
   documancy_satchel: {
     name: 'Documancy Satchel',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'varies',
     text: [
@@ -177,6 +178,7 @@ export default createMagicItems({
   },
   living_loot_satchel: {
     name: 'Living Loot Satchel',
+    container: true,
     category: 'Wondrous Item',
     rarity: 'varies',
     text: [

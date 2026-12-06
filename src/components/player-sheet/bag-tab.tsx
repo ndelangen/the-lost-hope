@@ -1,4 +1,4 @@
-import { Backpack, Link, Minus, Plus, Search, X } from 'lucide-react'
+import { ArrowRightLeft, Backpack, HandHelping, Link, Minus, Plus, Search, X } from 'lucide-react'
 import { useState } from 'react'
 
 import {
@@ -10,8 +10,13 @@ import {
   changeCoins,
   COIN_NAMES,
   COINS,
+  inside,
+  moveItem,
+  moveTargets,
+  ON_YOU,
   removeItem,
   toggleAttunement,
+  type BagEntry,
   type Coin,
 } from '#/lib/player-sheet'
 import {
@@ -23,7 +28,7 @@ import { cn } from '#/lib/utils'
 
 import { PlayButton, Stepper, Tag } from './controls'
 import { Hint, Inline, RowList, SheetSection } from './layout'
-import { COLUMN, type TabProps } from './tab-props'
+import { COLUMN, type Friend, type GiveCoinsTo, type GiveTo, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
@@ -37,9 +42,13 @@ const COIN_FACE: Record<Coin, string> = {
 const FIELD =
   'border-input bg-background focus:outline-primary h-[50px] w-full rounded-xl border-2 px-3 text-[17px] font-semibold focus:outline-2 focus:outline-offset-1'
 
+/** A new container's id: unique on this sheet, made on this device. */
+const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+
 /**
- * The Bag tab: coins you count up and down, and your items. Items can only come from the
- * campaign's own list, found by searching it; magic ones can be attuned, three at most.
+ * The Bag tab: coins you count up and down, and your containers with the items in each. Items can
+ * only come from the campaign's own list, found by searching it; magic ones can be attuned, three
+ * at most.
  */
 export function BagTab({
   state,
@@ -48,15 +57,21 @@ export function BagTab({
   act,
   quiet,
   catalogue,
+  friends,
+  onGive,
+  onGiveCoins,
 }: TabProps & {
   /** Every item a bag can hold; undefined while the list loads. */
   catalogue: readonly CatalogueEntry[] | undefined
+  /** The other characters at the table, who can be handed things. */
+  friends: readonly Friend[]
+  onGive: GiveTo
+  onGiveCoins: GiveCoinsTo
 }) {
-  const [query, setQuery] = useState('')
   const [coinAmount, setCoinAmount] = useState('')
-  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
   const attuned = attunedCount(state)
-  const adding = open === 'bag:add'
+  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const containers = placesOf(state, byId, (entry) => byId.get(entry.item)?.name ?? '…')
 
   return (
     <>
@@ -126,6 +141,28 @@ export function BagTab({
                           <Minus aria-hidden /> You spent it
                         </PlayButton>
                       </div>
+                      {friends.length ? (
+                        <div className="grid gap-2">
+                          <small className="text-muted-foreground text-[13px] font-semibold">
+                            Give it to
+                          </small>
+                          <div className="flex flex-wrap gap-2">
+                            {friends.map((friend) => (
+                              <PlayButton
+                                key={friend.key}
+                                size="sm"
+                                disabled={!(amount > 0)}
+                                onClick={() => {
+                                  onGiveCoins(friend, coin, amount)
+                                  if (amount <= state.coins[coin]) setCoinAmount('')
+                                }}
+                              >
+                                <HandHelping aria-hidden /> {friend.name}
+                              </PlayButton>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
                     </Inline>
                   ) : null}
                 </li>
@@ -136,165 +173,402 @@ export function BagTab({
       </div>
 
       <div className={COLUMN}>
-        <SheetSection
-          title={
-            <>
-              <Backpack aria-hidden /> Your bag
-            </>
-          }
-          count={
-            <span className={cn('inline-flex items-center gap-1', TONE_TEXT.attune)}>
-              <Link aria-hidden className="size-3.5" />
-              <Term at="attune" term="attune">
-                Attuned
-              </Term>{' '}
-              <span className="tabular-nums">
-                {attuned} of {ATTUNEMENT_LIMIT}
-              </span>
-            </span>
-          }
-        >
-          <TermNote at="attune" />
-          <PlayButton block aria-expanded={adding} onClick={() => onOpen('bag:add')}>
-            <Plus aria-hidden /> Add an item
-          </PlayButton>
-          {adding ? (
-            <Inline boxed>
-              <div className="flex items-center gap-2">
-                <Search aria-hidden className="text-muted-foreground size-5 shrink-0" />
-                <input
-                  // oxlint-disable-next-line jsx-a11y/no-autofocus -- the search opened because the player asked for it
-                  autoFocus
-                  className={FIELD}
-                  type="search"
-                  placeholder="Search the item list"
-                  aria-label="Search the item list"
-                  autoComplete="off"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              </div>
-              {catalogue ? (
-                <SearchResults
-                  hits={searchCatalogue(catalogue, query)}
-                  total={catalogue.length}
-                  searching={Boolean(query.trim())}
-                  countOf={(id) => state.bag.find((entry) => entry.item === id)?.count}
-                  onAdd={(entry) =>
-                    act((current) => addItem(current, entry.id, entry.name), { keepOpen: true })
-                  }
-                />
-              ) : (
-                <p className="text-muted-foreground">Loading the item list…</p>
-              )}
-              <Hint>
-                Items come from the campaign’s list. Missing something? Ask your DM to add it.
-              </Hint>
-            </Inline>
-          ) : null}
-          <RowList>
-            {state.bag.length === 0 ? (
-              <li className="bg-muted/60 p-3 text-[15px]">Your bag is empty.</li>
-            ) : null}
-            {state.bag.map((held) => {
-              const entry = byId.get(held.item)
-              const name = entry?.name ?? (catalogue ? 'Unknown item' : '…')
-              const id = `bag:${held.item}:info`
-              const full = !held.attuned && attuned >= ATTUNEMENT_LIMIT
-              return (
-                <li key={held.item}>
-                  <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
-                    <button
-                      type="button"
-                      aria-expanded={open === id}
-                      onClick={() => onOpen(id)}
-                      className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
-                    >
-                      <b className="block leading-tight">{name}</b>
-                      <small className="text-muted-foreground mt-px block text-[13px]">
-                        {entry ? CATALOGUE_TYPE_LABELS[entry.type] : ''}
-                        {entry?.attunement ? (
-                          held.attuned ? (
-                            <>
-                              {' · '}
-                              <span className={TONE_TEXT.attune}>attuned</span>
-                            </>
-                          ) : (
-                            ' · needs attunement'
-                          )
-                        ) : null}
-                      </small>
-                    </button>
-                    <Stepper
-                      value={held.count}
-                      label={name}
-                      onChange={(by) => {
-                        if (held.count + by <= 0)
-                          act((current) => removeItem(current, held.item, name))
-                        else quiet((current) => adjustItem(current, held.item, by))
-                      }}
-                    />
-                  </div>
-                  {open === id ? (
-                    <Inline>
-                      {entry?.about ? <p>{entry.about}</p> : null}
-                      {entry?.attunement ? (
-                        <>
-                          <PlayButton
-                            block
-                            tone={held.attuned ? 'attune' : undefined}
-                            aria-pressed={Boolean(held.attuned)}
-                            disabled={full}
-                            onClick={() =>
-                              act((current) => toggleAttunement(current, held.item, name), {
-                                keepOpen: true,
-                              })
-                            }
-                          >
-                            <Link aria-hidden />{' '}
-                            {held.attuned ? 'Attuned. Tap to end it' : 'Attune to this'}
-                          </PlayButton>
-                          {full ? (
-                            <Hint>
-                              You’re attuned to {ATTUNEMENT_LIMIT} items already. End one first.
-                            </Hint>
-                          ) : null}
-                        </>
-                      ) : null}
-                      <div>
-                        <PlayButton
-                          size="sm"
-                          variant="plain"
-                          onClick={() => act((current) => removeItem(current, held.item, name))}
-                        >
-                          <X aria-hidden /> Remove from your bag
-                        </PlayButton>
-                      </div>
-                    </Inline>
-                  ) : null}
-                </li>
-              )
-            })}
-          </RowList>
-        </SheetSection>
+        <p className="flex items-center gap-1.5 text-[15px]">
+          <span className={cn('inline-flex items-center gap-1', TONE_TEXT.attune)}>
+            <Link aria-hidden className="size-4" />
+            <Term at="attune" term="attune">
+              Attuned
+            </Term>
+          </span>
+          <span className="tabular-nums">
+            {attuned} of {ATTUNEMENT_LIMIT}
+          </span>
+        </p>
+        <TermNote at="attune" />
+        {containers.map((container) => (
+          <ContainerSection
+            key={container.id}
+            container={container}
+            containers={containers}
+            tab={{ state, open, onOpen, act, quiet }}
+            catalogue={catalogue}
+            byId={byId}
+            friends={friends}
+            onGive={onGive}
+          />
+        ))}
       </div>
     </>
   )
 }
 
-/** What the item search found: tap one to put it in the bag. */
+/** A place things are kept: the character, or a container they have. */
+type Place = { id: string; name: string; path: string[] }
+
+/** The character, then every container they have, each right after the one holding it. */
+function placesOf(
+  state: TabProps['state'],
+  byId: ReadonlyMap<string, CatalogueEntry>,
+  nameOf: (entry: BagEntry) => string,
+): Place[] {
+  const places: Place[] = []
+  const visit = (id: string, name: string, path: string[]) => {
+    places.push({ id, name, path })
+    for (const entry of inside(state, id))
+      // Something inside makes it a container even before the item list says so.
+      if (byId.get(entry.item)?.container || inside(state, entry.id).length)
+        visit(entry.id, nameOf(entry), [...path, name])
+  }
+  visit(ON_YOU, 'On you', [])
+  return places
+}
+
+/** One container: what is in it, adding to it, and moving things out of it. */
+function ContainerSection({
+  container,
+  containers,
+  tab: { state, open, onOpen, act, quiet },
+  catalogue,
+  byId,
+  friends,
+  onGive,
+}: {
+  container: Place
+  containers: readonly Place[]
+  tab: Pick<TabProps, 'state' | 'open' | 'onOpen' | 'act' | 'quiet'>
+  catalogue: readonly CatalogueEntry[] | undefined
+  byId: ReadonlyMap<string, CatalogueEntry>
+  friends: readonly Friend[]
+  onGive: GiveTo
+}) {
+  const [query, setQuery] = useState('')
+  /** Whether a stack goes to someone one at a time or all at once. */
+  const [givingAll, setGivingAll] = useState(false)
+  const attuned = attunedCount(state)
+  const held = inside(state, container.id)
+  const at = `bag:${container.id}`
+  const adding = open === `${at}:add`
+  const items = held.reduce((sum, entry) => sum + entry.count, 0)
+  const placeName = (id: string) => containers.find((place) => place.id === id)?.name ?? 'your bag'
+  const where = (id: string) => (id === ON_YOU ? 'on you' : `in ${placeName(id)}`)
+
+  return (
+    <SheetSection
+      id={`bag-${container.id}`}
+      title={
+        <>
+          <Backpack aria-hidden /> {container.name}
+          {container.path.length > 1 ? (
+            <span className="font-semibold tracking-normal normal-case">
+              in {container.path.at(-1)}
+            </span>
+          ) : null}
+        </>
+      }
+      count={<span className="tabular-nums">{items === 1 ? '1 item' : `${items} items`}</span>}
+    >
+      <RowList>
+        {held.map((entryHeld) => {
+          const entry = byId.get(entryHeld.item)
+          const itemName = entry?.name ?? (catalogue ? 'Unknown item' : '…')
+          const id = `${at}:${entryHeld.id}:info`
+          const full = !entryHeld.attuned && attuned >= ATTUNEMENT_LIMIT
+          const holds = entry?.container ? inside(state, entryHeld.id) : []
+          const stack = entryHeld.count > 1 && !entry?.unique && !entry?.container
+          const targets = moveTargets(
+            state,
+            entryHeld.id,
+            containers.map((place) => place.id).filter((place) => place !== ON_YOU),
+          )
+          return (
+            <li key={entryHeld.id}>
+              <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
+                <button
+                  type="button"
+                  aria-expanded={open === id}
+                  onClick={() => onOpen(id)}
+                  className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
+                >
+                  <b className="flex items-center gap-1.5 leading-tight">
+                    {entry?.container ? (
+                      <Backpack aria-hidden className="text-muted-foreground size-4 shrink-0" />
+                    ) : null}
+                    {itemName}
+                  </b>
+                  <small className="text-muted-foreground mt-px block text-[13px]">
+                    {entry ? CATALOGUE_TYPE_LABELS[entry.type] : ''}
+                    {entry?.container
+                      ? ` · holds ${holds.length === 1 ? '1 thing' : `${holds.length} things`}`
+                      : ''}
+                    {entry?.attunement ? (
+                      entryHeld.attuned ? (
+                        <>
+                          {' · '}
+                          <span className={TONE_TEXT.attune}>attuned</span>
+                        </>
+                      ) : (
+                        ' · needs attunement'
+                      )
+                    ) : null}
+                  </small>
+                </button>
+                {entry?.unique || entry?.container ? null : (
+                  <Stepper
+                    value={entryHeld.count}
+                    label={itemName}
+                    onChange={(by) => {
+                      if (entryHeld.count + by <= 0)
+                        act((current) => removeItem(current, entryHeld.id, itemName))
+                      else quiet((current) => adjustItem(current, entryHeld.id, by))
+                    }}
+                  />
+                )}
+              </div>
+              {open === id ? (
+                <Inline>
+                  {entry?.about ? <p>{entry.about}</p> : null}
+                  {entry?.container ? (
+                    <PlayButton
+                      size="sm"
+                      onClick={() =>
+                        document
+                          .getElementById(`bag-${entryHeld.id}`)
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }
+                    >
+                      <Backpack aria-hidden /> See what’s inside
+                    </PlayButton>
+                  ) : null}
+                  {entry?.attunement ? (
+                    <>
+                      <PlayButton
+                        block
+                        tone={entryHeld.attuned ? 'attune' : undefined}
+                        aria-pressed={Boolean(entryHeld.attuned)}
+                        disabled={full}
+                        onClick={() =>
+                          act((current) => toggleAttunement(current, entryHeld.id, itemName), {
+                            keepOpen: true,
+                          })
+                        }
+                      >
+                        <Link aria-hidden />{' '}
+                        {entryHeld.attuned ? 'Attuned. Tap to end it' : 'Attune to this'}
+                      </PlayButton>
+                      {full ? (
+                        <Hint>
+                          You’re attuned to {ATTUNEMENT_LIMIT} items already. End one first.
+                        </Hint>
+                      ) : null}
+                    </>
+                  ) : null}
+                  {targets.length ? (
+                    <div className="grid gap-2">
+                      <small className="text-muted-foreground text-[13px] font-semibold">
+                        Move{' '}
+                        {entry?.container
+                          ? 'it, and what’s inside,'
+                          : entryHeld.count > 1 && !entry?.unique
+                            ? `all ${entryHeld.count}`
+                            : 'it'}{' '}
+                        to
+                      </small>
+                      <div className="flex flex-wrap gap-2">
+                        {targets.map((target) => (
+                          <PlayButton
+                            key={target}
+                            size="sm"
+                            onClick={() =>
+                              act((current) =>
+                                moveItem(
+                                  current,
+                                  entryHeld.id,
+                                  { id: target, name: placeName(target) },
+                                  itemName,
+                                  Boolean(entry?.container),
+                                ),
+                              )
+                            }
+                          >
+                            <ArrowRightLeft aria-hidden /> {placeName(target)}
+                          </PlayButton>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                  {friends.length ? (
+                    <GiveSection
+                      friends={friends}
+                      what={
+                        entry?.container
+                          ? 'it, and what’s inside,'
+                          : stack && givingAll
+                            ? `all ${entryHeld.count}`
+                            : stack
+                              ? 'one'
+                              : 'it'
+                      }
+                      choice={
+                        stack
+                          ? { all: givingAll, count: entryHeld.count, onAll: setGivingAll }
+                          : undefined
+                      }
+                      onGive={(friend) =>
+                        onGive(
+                          friend,
+                          entryHeld,
+                          itemName,
+                          stack && givingAll ? entryHeld.count : stack ? 1 : entryHeld.count,
+                          Boolean(entry?.unique),
+                        )
+                      }
+                    />
+                  ) : null}
+                  <div>
+                    <PlayButton
+                      size="sm"
+                      variant="plain"
+                      onClick={() => act((current) => removeItem(current, entryHeld.id, itemName))}
+                    >
+                      <X aria-hidden /> Take it out of your bag
+                    </PlayButton>
+                    {holds.length ? <Hint>Empty it first: move what’s inside.</Hint> : null}
+                  </div>
+                </Inline>
+              ) : null}
+            </li>
+          )
+        })}
+        <li>
+          <button
+            type="button"
+            aria-expanded={adding}
+            onClick={() => onOpen(`${at}:add`)}
+            className="text-muted-foreground hover:text-foreground flex min-h-[52px] w-full cursor-pointer items-center gap-2 px-3 text-left font-semibold"
+          >
+            <Plus aria-hidden className="size-5" />{' '}
+            {container.id === ON_YOU ? 'Add an item' : `Put something in ${container.name}`}
+          </button>
+        </li>
+      </RowList>
+      {adding ? (
+        <Inline boxed>
+          <div className="flex items-center gap-2">
+            <Search aria-hidden className="text-muted-foreground size-5 shrink-0" />
+            <input
+              // oxlint-disable-next-line jsx-a11y/no-autofocus -- the search opened because the player asked for it
+              autoFocus
+              className={FIELD}
+              type="search"
+              placeholder="Search the item list"
+              aria-label="Search the item list"
+              autoComplete="off"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+          {catalogue ? (
+            <SearchResults
+              hits={searchCatalogue(catalogue, query)}
+              total={catalogue.length}
+              searching={Boolean(query.trim())}
+              tagOf={(entry) => {
+                if (entry.unique) {
+                  const elsewhere = state.bag.find((candidate) => candidate.item === entry.id)
+                  if (!elsewhere) return 'add'
+                  return elsewhere.in === container.id ? 'you have it' : where(elsewhere.in)
+                }
+                if (entry.container) return 'add'
+                const have = held.find((candidate) => candidate.item === entry.id)?.count
+                return have ? `you have ${have}` : 'add'
+              }}
+              onAdd={(entry) =>
+                act(
+                  (current) =>
+                    addItem(
+                      current,
+                      entry.id,
+                      entry.name,
+                      { id: container.id, name: container.name },
+                      { ...entry, newId: newContainerId() },
+                      where,
+                    ),
+                  { keepOpen: true },
+                )
+              }
+            />
+          ) : (
+            <p className="text-muted-foreground">Loading the item list…</p>
+          )}
+          <Hint>
+            Items come from the campaign’s list. Missing something? Ask your DM to add it.
+          </Hint>
+        </Inline>
+      ) : null}
+    </SheetSection>
+  )
+}
+
+/** Handing an item to another character at the table: one of a stack, or all of it. */
+function GiveSection({
+  friends,
+  what,
+  choice,
+  onGive,
+}: {
+  friends: readonly Friend[]
+  /** What goes, as the label says it: `one`, `all 7`, `it`. */
+  what: string
+  choice?: { all: boolean; count: number; onAll: (all: boolean) => void }
+  onGive: (friend: Friend) => void
+}) {
+  return (
+    <div className="grid gap-2">
+      <small className="text-muted-foreground text-[13px] font-semibold">Give {what} to</small>
+      {choice ? (
+        <div className="flex gap-2">
+          <PlayButton
+            size="sm"
+            aria-pressed={!choice.all}
+            className={cn(!choice.all && 'border-primary')}
+            onClick={() => choice.onAll(false)}
+          >
+            One
+          </PlayButton>
+          <PlayButton
+            size="sm"
+            aria-pressed={choice.all}
+            className={cn(choice.all && 'border-primary')}
+            onClick={() => choice.onAll(true)}
+          >
+            All {choice.count}
+          </PlayButton>
+        </div>
+      ) : null}
+      <div className="flex flex-wrap gap-2">
+        {friends.map((friend) => (
+          <PlayButton key={friend.key} size="sm" onClick={() => onGive(friend)}>
+            <HandHelping aria-hidden /> {friend.name}
+          </PlayButton>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** What the item search found: tap one to put it in the container. */
 function SearchResults({
   hits,
   total,
   searching,
-  countOf,
+  tagOf,
   onAdd,
 }: {
   hits: readonly CatalogueEntry[]
   total: number
   searching: boolean
-  /** How many of an item the bag already holds. */
-  countOf: (id: string) => number | undefined
+  /** What a result says it is to this container: `add`, `you have 2`, `in Backpack`. */
+  tagOf: (entry: CatalogueEntry) => string
   onAdd: (entry: CatalogueEntry) => void
 }) {
   if (!hits.length) return <p className="text-muted-foreground">Nothing on the list matches.</p>
@@ -302,7 +576,6 @@ function SearchResults({
     <>
       <RowList>
         {hits.map((entry) => {
-          const have = countOf(entry.id)
           return (
             <li key={entry.id}>
               <button
@@ -322,7 +595,7 @@ function SearchResults({
                       .join(' · ')}
                   </small>
                 </span>
-                <Tag>{have ? `you have ${have}` : 'add'}</Tag>
+                <Tag>{tagOf(entry)}</Tag>
                 <Plus aria-hidden className="size-5 shrink-0" />
               </button>
             </li>
