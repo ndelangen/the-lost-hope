@@ -25,9 +25,19 @@ export default createEvent({
       's. They passed tied-up figures they took for dead. One Snatcher escaped alone in a pod.',
     ],
     [
+      refs.pcs.swift_starblade,
+      ' opened the crystal-room door with Mage Hand. He briefly lost contact with his parrot, ',
+      refs.beasts.captain_squawk,
+      ', when it flew inside. The connection returned when the parrot came back, and the door later slid shut on its own.',
+    ],
+    [
       refs.pcs.auren,
       ' questioned the last Breaker, who said there were two or three enemies on the bridge. He then killed the Breaker and took four shields. The party stopped without opening the bridge.',
     ],
+  ],
+  illustrations: [
+    '/assets/scenes/ride-the-lightning-barracks-fight.webp',
+    '/assets/scenes/swift-opens-the-crystal-room-door.webp',
   ],
   background: [
     [
