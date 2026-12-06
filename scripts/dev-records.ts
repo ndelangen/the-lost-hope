@@ -152,6 +152,7 @@ type EditRequest = {
   create?: unknown
   make?: unknown
   art?: unknown
+  ddbImport?: unknown
 }
 
 const isEdit = (edit: unknown): edit is RecordEdit => {
@@ -181,8 +182,18 @@ async function handle(server: ViteDevServer, request: IncomingMessage, response:
   if (request.method !== 'POST') return send(response, 405, { error: 'POST edits here' })
   if (!allowed(request)) return send(response, 403, { error: 'Not allowed from this page' })
   try {
-    const { kind, key, edits, create: input, make, art } = (await readJson(request)) as EditRequest
+    const {
+      kind,
+      key,
+      edits,
+      create: input,
+      make,
+      art,
+      ddbImport,
+    } = (await readJson(request)) as EditRequest
     if (typeof art === 'string') return send(response, 200, artState(art))
+    if (typeof ddbImport === 'string')
+      return send(response, ...(await importDraft(server, ddbImport)))
     if (make !== undefined) {
       const result = await makeLibraryItem(server, make)
       return send(response, result.status, result.body)
@@ -239,6 +250,21 @@ async function handle(server: ViteDevServer, request: IncomingMessage, response:
 }
 
 type Outcome = { status: number; body: unknown }
+
+/**
+ * A PC's D&D Beyond import as a draft for the review page: an anonymous read of the public sheet,
+ * matched to the PC's data. Saving it is an ordinary edit request.
+ */
+async function importDraft(server: ViteDevServer, key: string): Promise<[number, unknown]> {
+  const { draftPcImport } = (await server.ssrLoadModule(
+    '/scripts/ddb-import-draft.ts',
+  )) as typeof import('./ddb-import-draft.ts')
+  try {
+    return [200, await draftPcImport(key)]
+  } catch (error) {
+    return [422, { error: (error as Error).message }]
+  }
+}
 
 /** Every name already taken: record keys and slugs of every kind, since slugs are shared. */
 async function takenIdentities(server: ViteDevServer) {

@@ -18,6 +18,14 @@ export const CAMPAIGN_ITEM_CATEGORIES = [
   ...new Set<CampaignItemCategory>([...MAGIC_ITEM_CATEGORIES, ...EQUIPMENT_CATEGORIES]),
 ] as [CampaignItemCategory, ...CampaignItemCategory[]]
 
+/**
+ * Who holds an item in the data: an NPC, a group, a vehicle. What a PC holds lives in the live
+ * store, on their sheet, so a PC is never a holder here.
+ */
+const Holder = EntityRefSchema.refine((ref) => ref.ref !== 'pc', {
+  message: 'A PC holds items on their live sheet, not in the data: give it to them there',
+})
+
 const Item = deriveSlug(
   z
     .strictObject({
@@ -47,11 +55,11 @@ const Item = deriveSlug(
         .describe(
           'What it is worth, for an item with no library entry: one price, or a range when that varies',
         ),
-      currentOwner: EntityRefSchema.nullable().describe(
-        'The current owner of the item, or null when ownership is unknown',
+      currentOwner: Holder.nullable().describe(
+        'The NPC or group that owns the item, or null when a PC holds it or the owner is unknown',
       ),
-      carriedBy: EntityRefSchema.nullable().describe(
-        'The character currently carrying the item, or null when that is unknown',
+      carriedBy: Holder.nullable().describe(
+        'The NPC or group carrying the item, or null when a PC holds it or that is unknown',
       ),
       craftedBy: EntityRefSchema.nullable().describe(
         'The entity that crafted the item, or null when its maker is unknown',

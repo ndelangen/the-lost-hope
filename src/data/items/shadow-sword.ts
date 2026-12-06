@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/shadow-sword.webp',
   icon: 'gi/GiAncientSword',
   category: 'Weapon',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

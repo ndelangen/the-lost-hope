@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/dagger-of-the-zodiac-signs.webp',
   icon: 'gi/GiBroadDagger',
   category: 'Weapon',
-  currentOwner: refs.pcs.auren,
-  carriedBy: refs.pcs.auren,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

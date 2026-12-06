@@ -8,7 +8,7 @@ export default createPC({
   avatar: '/assets/pcs/revin.png',
   status: 'retired',
   species: 'Dwarf',
-  class: 'Monk',
+  classes: [{ class: 'monk' }],
   memberships: [
     {
       organization: refs.organizations.adventurers_guild,

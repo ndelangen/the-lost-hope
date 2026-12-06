@@ -1,0 +1,203 @@
+/* oxlint-disable no-underscore-dangle -- Convex names every document's id `_id` */
+import { v } from 'convex/values'
+
+import type { Doc } from './_generated/dataModel'
+import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
+import {
+  applyChange,
+  attune,
+  checkFields,
+  coin,
+  effect,
+  freshSheet,
+  itemId,
+  itemRef,
+  sheetChange,
+  sheetFields,
+  spellRef,
+  spentCounter,
+  step,
+  steppedField,
+  stepItem,
+  stepSpent,
+  type SheetFields,
+} from './model'
+
+const pc = v.string()
+
+/** Every optional field of a sheet, unset: what a change that cleared one has to write. */
+const clearedOptionals = {
+  down: undefined,
+  concentration: undefined,
+  concentrationCheck: undefined,
+  lostConcentration: undefined,
+  companion: undefined,
+} satisfies Partial<Record<keyof SheetFields, undefined>>
+
+async function findSheet(ctx: QueryCtx, key: string) {
+  return ctx.db
+    .query('sheets')
+    .withIndex('by_pc', (q) => q.eq('pc', key))
+    .unique()
+}
+
+async function requireSheet(ctx: MutationCtx, key: string): Promise<Doc<'sheets'>> {
+  const sheet = await findSheet(ctx, key)
+  if (!sheet) throw new Error(`No live sheet for ${key} yet: create it first`)
+  return sheet
+}
+
+async function save(ctx: MutationCtx, sheet: Doc<'sheets'>, change: Partial<SheetFields>) {
+  checkFields(change)
+  await ctx.db.patch(sheet._id, { ...change, updatedAt: Date.now() })
+}
+
+/** One PC's live sheet state, or null before it is created. */
+export const get = query({
+  args: { pc },
+  handler: (ctx, args) => findSheet(ctx, args.pc),
+})
+
+/** The PCs who hold an item, with how many and whether they are attuned to it. */
+export const holders = query({
+  args: { item: itemRef },
+  handler: async (ctx, args) => {
+    const id = itemId(args.item)
+    const sheets = await ctx.db.query('sheets').collect()
+    return sheets.flatMap((sheet) =>
+      sheet.inventory
+        .filter((entry) => itemId(entry.item) === id)
+        .map(({ count, attuned }) => ({ pc: sheet.pc, count, attuned })),
+    )
+  },
+})
+
+/**
+ * Starts a PC's live sheet rested, at the given HP (their max HP from the build) and with the
+ * spells the build has them prepare.
+ */
+export const create = mutation({
+  args: { pc, hp: v.number(), prepared: v.optional(v.array(spellRef)) },
+  handler: async (ctx, args) => {
+    const existing = await findSheet(ctx, args.pc)
+    if (existing) return existing._id
+    return ctx.db.insert('sheets', {
+      pc: args.pc,
+      ...freshSheet(args.hp),
+      prepared: args.prepared ?? [],
+      updatedAt: Date.now(),
+    })
+  },
+})
+
+/** Sets whole fields at once: `{ hp: 12 }`, `{ deathSaves: { successes: 1, failures: 0 } }`. */
+export const set = mutation({
+  args: { pc, fields: v.object(sheetFields).partial() },
+  handler: async (ctx, args) => {
+    await save(ctx, await requireSheet(ctx, args.pc), args.fields)
+  },
+})
+
+/**
+ * Applies a player's action, or several in order, as one write: the whole of it lands or none of
+ * it. An undo is the same call with the changes the other way round.
+ */
+export const change = mutation({
+  args: { pc, changes: v.array(sheetChange) },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    const now = Date.now()
+    const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
+    const next = args.changes.reduce((current, entry) => applyChange(current, entry, now), fields)
+    // Spread first so an optional field the changes cleared is written as undefined, which unsets it.
+    await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
+  },
+})
+
+/** Ends concentration. */
+export const endConcentration = mutation({
+  args: { pc },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await ctx.db.patch(sheet._id, {
+      concentration: undefined,
+      concentrationCheck: undefined,
+      updatedAt: Date.now(),
+    })
+  },
+})
+
+/** Steps HP, temp HP, spent pact slots or exhaustion; never below 0, nor above `max` when given. */
+export const adjust = mutation({
+  args: { pc, field: steppedField, by: v.number(), max: v.optional(v.number()) },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await save(ctx, sheet, { [args.field]: step(sheet[args.field], args.by, args.field, args.max) })
+  },
+})
+
+/** Steps one spent counter: a slot level, an ability's uses or pool, or a Hit Die size. */
+export const adjustSpent = mutation({
+  args: {
+    pc,
+    counter: spentCounter,
+    key: v.string(),
+    by: v.number(),
+    max: v.optional(v.number()),
+  },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await save(ctx, sheet, {
+      [args.counter]: stepSpent(sheet[args.counter], args.key, args.by, args.max),
+    })
+  },
+})
+
+/** Adds or takes away coins of one kind; never below 0. */
+export const adjustCoins = mutation({
+  args: { pc, coin, by: v.number() },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    if (!Number.isInteger(args.by)) throw new Error(`A step must be a whole number, not ${args.by}`)
+    const coins = { ...sheet.coins, [args.coin]: Math.max(0, sheet.coins[args.coin] + args.by) }
+    await save(ctx, sheet, { coins })
+  },
+})
+
+/** Adds items to the PC's inventory, or takes them away. */
+export const adjustItem = mutation({
+  args: { pc, item: itemRef, by: v.number() },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await save(ctx, sheet, { inventory: stepItem(sheet.inventory, args.item, args.by) })
+  },
+})
+
+/** Attunes the PC to an item they hold, or ends it. */
+export const setAttuned = mutation({
+  args: { pc, item: itemRef, attuned: v.boolean() },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await save(ctx, sheet, { inventory: attune(sheet.inventory, args.item, args.attuned) })
+  },
+})
+
+/** Puts an effect on the PC. */
+export const addEffect = mutation({
+  args: { pc, effect: effect.omit('id') },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+    await save(ctx, sheet, { effects: [...sheet.effects, { ...args.effect, id }] })
+    return id
+  },
+})
+
+/** Takes an effect off the PC. */
+export const removeEffect = mutation({
+  args: { pc, id: v.string() },
+  handler: async (ctx, args) => {
+    const sheet = await requireSheet(ctx, args.pc)
+    await save(ctx, sheet, { effects: sheet.effects.filter(({ id }) => id !== args.id) })
+  },
+})

@@ -35,6 +35,30 @@ data changes.
   image rendering is deployment-only and guarded by Netlify's deploy environment. Local commands
   may generate the lightweight social-image path manifests only.
 
+## Live store
+
+- PC sheet state (HP, spent slots and uses, effects, inventory, coins) lives in Convex, project
+  `the-lost-hope`. `convex/` holds its schema and functions; the character's build stays in
+  `src/data/pcs`. Local dev and the public site both use the production deployment, set in
+  `src/lib/live-store/deployment.ts`.
+- Try a schema or function change on the dev deployment first: `bunx convex dev` pushes it and
+  regenerates `convex/_generated/` (commit it), and `VITE_LIVE_STORE_URL` in `.env.local` points
+  this checkout's app at that deployment. `/__store-test` in dev reads and writes one PC's HP.
+- The player sheet at `/play` is the store's first screen: `src/lib/player-sheet-store.ts` turns
+  a stored sheet into the sheet's own state and a player's action into one `sheets.change`
+  (steps and joins, so two devices add up); undo sends the inverse change.
+- The store knows no object's details, only references: an inventory entry is an item ref with a
+  count, and an effect is a ref to a rule, spell, campaign effect record or the PC's own ability,
+  with who put it there. Names, durations and rules text are read from the data and the library
+  (`effectFacts` in `src/lib/player-sheet-build.ts`), so an effect has to be prepped first.
+- What PCs hold (items and coins) lives only on their sheets: a campaign item's `currentOwner` and
+  `carriedBy` name NPCs and groups, never a PC. Item and PC pages read PC holders through
+  `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
+  chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
+- A push to main ships it: the `deploy` job in `.github/workflows/ci.yml` runs `convex deploy`
+  (with the `CONVEX_DEPLOY_KEY` secret) and then publishes the site, so the store's functions are
+  live before the site that calls them. Do not deploy production by hand.
+
 ## Repository map
 
 - `src/routes/`: TanStack Router file-based routes.

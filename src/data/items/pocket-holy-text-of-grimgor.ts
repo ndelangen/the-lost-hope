@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/pocket-holy-text-of-grimgor.webp',
   icon: 'gi/GiBookmarklet',
   category: 'Other',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

@@ -6,7 +6,7 @@ export default createItem({
   avatar: '/assets/items/ring-of-hunger.webp',
   icon: 'fa/FaRing',
   category: 'Ring',
-  currentOwner: refs.pcs.cassian_veyl,
+  currentOwner: null,
   carriedBy: null,
   craftedBy: null,
   notes: [

@@ -31,15 +31,13 @@ describe('Session 17 transcript import', () => {
         Object.values(refs.items).find(({ key }) => key.replaceAll('_', '-') === item.slug),
       )
     }
-    expect(items.cassian_s_replacement_bag_of_holding.currentOwner).toEqual(refs.pcs.cassian_veyl)
-    expect(items.cassian_s_replacement_bag_of_holding.carriedBy).toEqual(refs.pcs.cassian_veyl)
     expect(items.cassian_s_replacement_bag_of_holding.slug).not.toBe(items.bag_of_holding.slug)
     expect(events.n2_e192.notes.flat().join(' ')).toContain('All stored contents were gone')
     expect(events.n2_e193.notes.flat().join(' ')).toContain('no debt remained')
   })
 
-  it('keeps the artifact ring bound but no longer carried', () => {
-    expect(items.ring_of_hunger.currentOwner).toEqual(refs.pcs.cassian_veyl)
+  it('keeps the artifact ring with no one, once it disappeared', () => {
+    expect(items.ring_of_hunger.currentOwner).toBeNull()
     expect(items.ring_of_hunger.carriedBy).toBeNull()
     expect(events.n2_e192.notes.flat()).toContainEqual(refs.items.ring_of_hunger)
     expect(events.n2_e204.notes.flat()).toContainEqual(refs.items.ring_of_hunger)
@@ -64,7 +62,7 @@ describe('Session 17 transcript import', () => {
     expect(shipTheftNotes).toContain('discussed stealing a ship from the harbour')
     expect(shipTheftNotes).toContain('could not fly freely across the gap')
     expect(events.n2_e204.notes.flat()).toContainEqual(refs.pcs.devan)
-    expect(items.devan_s_plate_armour.carriedBy).toBeNull()
+    expect(items.devan_s_plate_armour.carriedBy).toEqual(refs.npcs.bessy)
     expect(quests.find_the_fiddler.status).toBe('open')
   })
 })

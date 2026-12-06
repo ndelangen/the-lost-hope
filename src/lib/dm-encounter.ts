@@ -1,12 +1,14 @@
 import type { DmContent } from '#/definitions/content'
 import type { EntityRef } from '#/definitions/kind'
 import { DEFAULT_AVATAR } from '#/definitions/media'
+import type { PC } from '#/definitions/pc'
 import type { Scene, SceneBeatFight, SceneOpponent } from '#/definitions/scene'
-import type { OwnOrSharedStatBlock, PcStatBlock } from '#/definitions/stat-block'
+import type { OwnOrSharedStatBlock } from '#/definitions/stat-block'
 import { effectsOn, type EntityOf } from '#/lib/campaign'
-import { PLAYER_VISIBLE_KEYS, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
+import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { resolveScene, resolveStatBlock, table } from '#/lib/dm-campaign'
 import { partyBudget, xpForCr, type DifficultyBudget } from '#/lib/encounter-difficulty'
+import { pcLevel, playablePc } from '#/lib/pc-build'
 import type { TurnOrderInput } from '#/lib/player-turn-order'
 import { deriveStatBlock, type AnyStatBlock, type DerivedStats } from '#/lib/stat-block'
 
@@ -36,21 +38,7 @@ function creatureRecord(source: CreatureRef): CreatureRecord | undefined {
 
 function pcRecord(source: EntityRef<'pc'>) {
   return Object.hasOwn(SOURCE_REGISTRIES.pc, source.key)
-    ? (
-        SOURCE_REGISTRIES.pc as Readonly<
-          Record<
-            string,
-            {
-              name: string
-              slug: string
-              avatar: string
-              url: string
-              level?: number
-              stats?: PcStatBlock
-            }
-          >
-        >
-      )[source.key]
+    ? (SOURCE_REGISTRIES.pc as Readonly<Record<string, PC>>)[source.key]
     : undefined
 }
 
@@ -87,8 +75,7 @@ export function combatantView(entry: RosterEntry, roster: readonly RosterEntry[]
   if (entry.kind === 'pc') {
     const record = pcRecord(entry.source)
     // A PC's stat block needs the character level for its proficiency bonus.
-    const stats =
-      record?.stats && record.level ? { ...record.stats, level: record.level } : undefined
+    const stats = record ? playablePc(record) : undefined
     const derived = stats ? playableStats(stats) : undefined
     return {
       id: entry.id,
@@ -326,7 +313,10 @@ export function encounterDifficulty(
   allies: ReadonlySet<string> = new Set(),
 ): { budget: DifficultyBudget; standingXp: number } {
   const budget = partyBudget(
-    roster.flatMap((entry) => (entry.kind === 'pc' ? [pcRecord(entry.source)?.level] : [])),
+    roster.flatMap((entry) => {
+      const record = entry.kind === 'pc' ? pcRecord(entry.source) : undefined
+      return record ? [pcLevel(record)] : []
+    }),
   )
   const standingXp = roster.reduce((sum, entry) => {
     if (entry.kind !== 'creature' || isOut(entry.id) || allies.has(sourceId(entry.source)))
@@ -352,10 +342,6 @@ export function turnOrderInputs(
       name: view.name,
       ...(entry.kind === 'creature' ? { letter: entry.letter } : {}),
       avatar: view.avatar,
-      met:
-        entry.kind === 'creature'
-          ? PLAYER_VISIBLE_KEYS[entry.source.ref].has(entry.source.key)
-          : true,
       hp: live.hp,
       maxHp: live.maxHp,
       out: Boolean(saved?.dead) || (entry.kind === 'creature' && live.hp === 0),

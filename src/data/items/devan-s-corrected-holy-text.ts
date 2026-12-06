@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/devan-s-corrected-holy-text.webp',
   icon: 'gi/GiSecretBook',
   category: 'Other',
-  currentOwner: refs.pcs.devan,
-  carriedBy: refs.pcs.devan,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

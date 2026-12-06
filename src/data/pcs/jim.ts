@@ -20,8 +20,7 @@ export default createPC({
   ],
   status: 'retired',
   species: 'Human (formerly disguised as a Kenku)',
-  class: 'Bard / Sorcerer',
-  subclass: 'College of Tragedy',
+  classes: [{ class: 'bard', subclass: 'College of Tragedy' }, { class: 'sorcerer' }],
   level: 5,
   stats: {
     size: 'medium',
@@ -29,7 +28,6 @@ export default createPC({
     ac: 14,
     armor: 'leather',
     maxHp: 32,
-    spellSlots: [4, 3, 2],
     speed: { walk: 30 },
     scores: { str: 10, dex: 16, con: 12, int: 12, wis: 10, cha: 16 },
     saves: { dex: 'proficient', cha: 'proficient' },

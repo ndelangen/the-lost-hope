@@ -51,11 +51,18 @@ export function proficiencyBonus(cr: ChallengeRating) {
 }
 
 /**
- * A PC's stat block with the character level that sets its proficiency bonus. PCs have no
- * legendary or lair actions; the `never` fields let code read those of any stat block.
+ * A PC's stat block with what its class levels give (`playablePc` in `./pc-build`): the character
+ * level that sets its proficiency bonus, Hit Point Dice and spell slots. PCs have no legendary or
+ * lair actions; the `never` fields let code read those of any stat block.
  */
 export type PlayablePcStats = PcStatBlock & {
   level: number
+  /** One entry per die size: `['3d8', '2d6']` for a multiclass. */
+  hitDice?: readonly string[]
+  /** Spell slots by level, 1st first: `[4, 2]` is four 1st-level and two 2nd-level. */
+  spellSlots?: readonly number[]
+  /** Pact Magic slots, all of one level, back on a short rest. */
+  pactSlots?: { level: number; count: number }
   legendary?: never
   lairActions?: never
 }

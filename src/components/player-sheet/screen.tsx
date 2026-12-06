@@ -1,0 +1,580 @@
+import { Backpack, BedDouble, Heart, MessagesSquare, Swords } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+
+import { ContentRenderer } from '#/components/content-renderer'
+import { AbilityTextView } from '#/components/dm/encounter/ability-text'
+import { LiveStoreProvider } from '#/components/live-store/live-store-provider'
+import { RuleExplanation } from '#/components/rule-term'
+import type { PrintedStatBlock } from '#/definitions/stat-block'
+import { items } from '#/lib/campaign'
+import { loadAllEquipment } from '#/lib/library-equipment'
+import { loadAllMagicItems } from '#/lib/library-magic-items'
+import { spells as librarySpells } from '#/lib/library-spells'
+import { loadMonsterPrinting } from '#/lib/load-monster'
+import type { OwnedCreature } from '#/lib/owned-creature'
+import { ownedCreatureOf } from '#/lib/owned-creatures'
+import {
+  conditionsOf,
+  deathSave,
+  dropToOneInstead,
+  endConcentration,
+  endEffect,
+  heal,
+  hpAfterDamage,
+  keepConcentration,
+  setTemp,
+  takeDamage,
+  undoDeath,
+  usesLeft,
+  type Change,
+  type PlayEffect,
+  type PlayState,
+  type PlayTab,
+} from '#/lib/player-sheet'
+import { campaignPickablePcs, effectFacts, sheetFor, type Sheet } from '#/lib/player-sheet-build'
+import { buildCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
+import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
+import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
+import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
+import { bonusNow, rollNotes } from '#/lib/player-sheet-rolls'
+import type { PlaySettings } from '#/lib/player-sheet-settings'
+import { changeOf, playStateOf } from '#/lib/player-sheet-store'
+import { termTexts } from '#/lib/player-sheet-terms'
+import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
+import { cn } from '#/lib/utils'
+
+import { BagTab } from './bag-tab'
+import { BottomSheet } from './bottom-sheet'
+import { CombatTab } from './combat-tab'
+import { CompanionCard } from './companion-card'
+import { ConcentrationSection } from './concentration-section'
+import { PlayButton } from './controls'
+import { HelpProvider } from './help'
+import { HistorySheet } from './history-sheet'
+import { HpDock } from './hp-dock'
+import { HpPad } from './hp-pad'
+import { Picker } from './picker'
+import { RemindersCard } from './reminders-card'
+import { RestTab } from './rest-tab'
+import { RolePlayTab } from './roleplay-tab'
+import { SettingsSheet } from './settings-sheet'
+import { SheetHeader } from './sheet-header'
+import { StatusBanner } from './status-banner'
+import { showConcentration, type TabProps } from './tab-props'
+import { TermsProvider } from './terms'
+import { TONE_TEXT } from './tones'
+import { UndoToast } from './undo-toast'
+import { useDeviceStore } from './use-device-store'
+import { useLiveSheet } from './use-live-sheet'
+
+/** The tabs of the bottom bar, in order. */
+const TABS: Record<PlayTab, { label: string; icon: ReactNode }> = {
+  combat: { label: 'Combat', icon: <Swords aria-hidden /> },
+  roleplay: { label: 'RolePlay', icon: <MessagesSquare aria-hidden /> },
+  bag: { label: 'Bag', icon: <Backpack aria-hidden /> },
+  rest: { label: 'Rest', icon: <BedDouble aria-hidden /> },
+}
+
+const CONDITIONS = CONDITION_KEYS.map((key) => ({ key, name: rules[key].name }))
+
+/** How long the undo toast stays. */
+const TOAST_MS = 9000
+
+const toTop = () => window.scrollTo({ top: 0 })
+
+/** What just changed, with the history entry that takes it back, when it can be. */
+type Toast = { message: string; undo?: number }
+
+/** One action on the live sheet, as the store applies it. */
+type SheetChange = NonNullable<ReturnType<typeof changeOf>>
+
+/** The moment that just happened and what wants remembering at it. */
+type Fired = { trigger: PlayTrigger; reminders: PlayReminder[] }
+
+/** Every item a bag can hold. The library's books load once, after the sheet is on screen. */
+function useCatalogue(enabled: boolean) {
+  const [catalogue, setCatalogue] = useState<readonly CatalogueEntry[]>()
+  useEffect(() => {
+    if (!enabled) return
+    let current = true
+    void Promise.all([loadAllEquipment(), loadAllMagicItems()]).then(([equipment, magicItems]) => {
+      if (current) setCatalogue(buildCatalogue(items, equipment, magicItems))
+    })
+    return () => {
+      current = false
+    }
+  }, [enabled])
+  return catalogue
+}
+
+/** The library creature a companion spell summons: only its own book loads. */
+function useCompanionCreature(source: Sheet['companionSource']) {
+  const [creature, setCreature] = useState<{ printed: PrintedStatBlock; owned: OwnedCreature }>()
+  useEffect(() => {
+    if (source?.kind !== 'library') return
+    let current = true
+    void loadMonsterPrinting(
+      { ref: 'monster', key: source.monster },
+      { ref: 'publication', key: source.publication },
+    ).then((loaded) => {
+      const owned = loaded?.owned
+        ? ownedCreatureOf(loaded.owned.publication, loaded.owned.monster)
+        : undefined
+      if (current && loaded && owned) setCreature({ printed: loaded.printing.stats, owned })
+    })
+    return () => {
+      current = false
+    }
+  }, [source])
+  return creature
+}
+
+/** Who can be picked: fixed for as long as the page is open. */
+const PICKABLE = campaignPickablePcs()
+
+const LOADING = <p className="text-muted-foreground p-6">Loading your sheet…</p>
+
+/**
+ * The player sheet: pick your character once, then play them from a phone. The sheet keeps
+ * count; the dice stay on the table. The character comes from the campaign data, their state
+ * from the live store, and the pick and settings stay on this device.
+ */
+export function PlayerSheetScreen() {
+  const [device, updateDevice] = useDeviceStore()
+  const sheet = useMemo(() => (device?.pc ? sheetFor(device.pc) : undefined), [device?.pc])
+
+  return (
+    <div className="bg-background text-foreground min-h-dvh text-base leading-snug">
+      {!device ? (
+        LOADING
+      ) : sheet ? (
+        <LiveStoreProvider>
+          <LiveSheet
+            // Another character is another sheet: nothing open or remembered carries over.
+            key={sheet.key}
+            sheet={sheet}
+            settings={device.settings}
+            onSetting={(setting) =>
+              updateDevice((current) => ({
+                ...current,
+                settings: { ...current.settings, ...setting },
+              }))
+            }
+            onSwitch={() => updateDevice((current) => ({ ...current, pc: null }))}
+          />
+        </LiveStoreProvider>
+      ) : (
+        <Picker
+          pcs={PICKABLE}
+          onPick={(key) => updateDevice((current) => ({ ...current, pc: key }))}
+        />
+      )}
+    </div>
+  )
+}
+
+/** One character's sheet as the live store holds it, once it has loaded. */
+function LiveSheet({
+  sheet,
+  ...device
+}: Pick<Parameters<typeof PlaySheet>[0], 'sheet' | 'settings' | 'onSetting' | 'onSwitch'>) {
+  const live = useLiveSheet(sheet.key, sheet.maxHp, sheet.startsPrepared)
+  const explain = useMemo(() => effectFacts(sheet), [sheet])
+  const state = useMemo(
+    () => (live.fields ? playStateOf(live.fields, sheet.maxHp, explain) : undefined),
+    [live.fields, sheet.maxHp, explain],
+  )
+  if (!state) return LOADING
+  return <PlaySheet sheet={sheet} state={state} saving={live} onApply={live.apply} {...device} />
+}
+
+/** One character's sheet: the header that is always in reach, the tab showing, and the tab bar. */
+function PlaySheet({
+  sheet,
+  state,
+  settings,
+  saving,
+  onApply,
+  onSetting,
+  onSwitch,
+}: {
+  sheet: Sheet
+  state: PlayState
+  /** The player's own settings, kept on this device. */
+  settings: PlaySettings
+  /** Whether the live store has every change: how many wait, and how many it refused. */
+  saving: { unsaved: number; offline: boolean; refused: number }
+  /** Send changes to the live store, in order. An undo is the inverse of what was sent. */
+  onApply: (changes: readonly SheetChange[]) => void
+  onSetting: (setting: Partial<PlaySettings>) => void
+  onSwitch: () => void
+}) {
+  const [showing, setShowing] = useState<PlayTab>('combat')
+  const [padOpen, setPadOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const { hpControl, help } = settings
+  const [reviewing, setReviewing] = useState(false)
+  const [open, setOpen] = useState<string>()
+  const [choosing, setChoosing] = useState(false)
+  const [afterRest, setAfterRest] = useState(false)
+  const [toast, setToast] = useState<Toast>()
+  const [history, setHistory] = useState<readonly HistoryEntry[]>([])
+  const [fired, setFired] = useState<Fired>()
+  const catalogue = useCatalogue(true)
+  const creature = useCompanionCreature(sheet.companionSource)
+  const terms = useMemo(() => termTexts(sheet), [sheet])
+  const companionLevel = state.companion?.level
+  const companionStats = useMemo(() => {
+    const source = sheet.companionSource
+    if (source?.kind === 'beast') return beastBlock(source.stats)
+    return creature && companionLevel && source
+      ? companionBlock(creature.printed, creature.owned, sheet, companionLevel, source.option)
+      : undefined
+  }, [creature, companionLevel, sheet])
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(undefined), TOAST_MS)
+    return () => clearTimeout(timer)
+  }, [toast])
+
+  // A change the store refused was taken back on screen: say so, once per refusal.
+  const refusedBefore = useRef(saving.refused)
+  useEffect(() => {
+    if (saving.refused === refusedBefore.current) return
+    refusedBefore.current = saving.refused
+    setToast({ message: 'That change couldn’t be saved, so it was taken back.' })
+  }, [saving.refused])
+
+  const act: TabProps['act'] = (change, how) => {
+    const next = change(state)
+    const forward = changeOf(state, next.state)
+    if (!forward && !next.said) return
+    if (!how?.keepOpen) setOpen(undefined)
+    if (!forward) {
+      setToast({ message: next.said })
+      return
+    }
+    // What takes it back is the same change the other way round.
+    const remembered = remember(history, next.said, changeOf(next.state, state) ?? {})
+    setHistory(remembered)
+    setToast({ message: next.said, undo: remembered[0]!.id })
+    onApply([forward])
+    if (!how?.fires) return
+    const reminders = remindersFor(how.fires, sheet, next.state, how.context)
+    setFired(reminders.length ? { trigger: how.fires, reminders } : undefined)
+  }
+  const quiet: TabProps['quiet'] = (change) => {
+    const forward = changeOf(state, change(state))
+    if (forward) onApply([forward])
+  }
+  /** Take a change back, and every change after it: their inverses go to the store together. */
+  const undo = (id: number) => {
+    const undone = undoTo(history, id)
+    if (!undone) return
+    onApply(undone.changes)
+    setHistory(undone.history)
+    setToast(undefined)
+    setFired(undefined)
+  }
+  const onOpen = useCallback(
+    (id: string) => setOpen((current) => (current === id ? undefined : id)),
+    [],
+  )
+  /** A change from the HP pad, which closes behind it. */
+  const fromPad = (change: Change, damage = false) => {
+    setPadOpen(false)
+    const dropped = state.hp > 0 && change.state.hp === 0
+    act(() => change, damage ? { fires: dropped ? 'wouldDie' : 'damaged' } : undefined)
+    // Dropping to 0 HP can't wait: bring the death saves into view. Nor can a concentration save.
+    if (dropped) toTop()
+    else if (change.state.concentrationCheck && !state.concentrationCheck)
+      setTimeout(showConcentration)
+  }
+  const showTab = (tab: PlayTab) => {
+    setOpen(undefined)
+    setChoosing(false)
+    setAfterRest(false)
+    setShowing(tab)
+    toTop()
+  }
+
+  const describeEffect = (effect: PlayEffect): ReactNode => {
+    const about = effect.about
+    const named = conditionsOf(effect).filter((key): key is RuleKey => key in rules)
+    if (named.length) return named.map((key) => <RuleExplanation key={key} rule={ruleRef(key)} />)
+    if (about?.kind === 'spell') {
+      // Someone else's spell on you isn't on your own list: the library explains it.
+      const spell =
+        sheet.sheetSpells[about.key]?.entry ??
+        (Object.hasOwn(librarySpells, about.key) ? librarySpells[about.key] : undefined)
+      return spell ? (
+        <ContentRenderer content={spell.text.slice(0, 1)} className="text-[15px]" />
+      ) : null
+    }
+    if (about?.kind === 'ability') {
+      const ability = sheet.usable.find((candidate) => candidate.key === about.key)
+      return ability ? (
+        <p>
+          <AbilityTextView text={ability.text} block={sheet.block} />
+        </p>
+      ) : null
+    }
+    return null
+  }
+
+  const tab: TabProps = { sheet, state, open, onOpen, act, quiet }
+  const hpPad = {
+    hp: state.hp,
+    maxHp: sheet.maxHp,
+    temp: state.temp,
+    afterDamage: (amount: number) => hpAfterDamage(state, amount),
+    disabled: state.dead,
+    onDamage: (amount: number) => fromPad(takeDamage(state, sheet, amount), true),
+    onHeal: (amount: number) => fromPad(heal(state, sheet, amount)),
+    onTemp: (amount: number) => fromPad(setTemp(state, amount)),
+    onClearTemp: () => fromPad(setTemp(state, 0)),
+  }
+  const closePad = useCallback(() => setPadOpen(false), [])
+  const closeSettings = useCallback(() => setSettingsOpen(false), [])
+  const closeHistory = useCallback(() => setReviewing(false), [])
+  const dropToOne =
+    sheet.dropToOne && usesLeft(state, sheet, sheet.dropToOne) > 0
+      ? sheet.limited[sheet.dropToOne]
+      : undefined
+  const down = state.dead || state.stable || Boolean(state.dying)
+  const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
+  const conNotes = rollNotes(state, { kind: 'save', ability: 'con' })
+  const summoning = sheet.companion?.spell ? sheet.sheetSpells[sheet.companion.spell] : undefined
+  const companion =
+    sheet.companion && (summoning || !sheet.companion.spell) ? (
+      <CompanionCard
+        name={sheet.companion.name}
+        spellName={summoning?.name}
+        block={companionStats}
+        tab={tab}
+        onSummon={() => {
+          if (!summoning) return
+          // The summoning spell is a row of the Combat panel: go there and open it.
+          setShowing('combat')
+          setOpen(`combat:spell:${summoning.key}`)
+        }}
+      />
+    ) : null
+
+  return (
+    <HelpProvider value={help}>
+      {/* Remounting on a tab change closes whatever rule word was open on the tab left behind. */}
+      <TermsProvider key={showing} texts={terms}>
+        <SheetHeader
+          name={sheet.name}
+          line={sheet.line}
+          avatar={sheet.avatar}
+          hp={state.hp}
+          maxHp={sheet.maxHp}
+          temp={state.temp}
+          ac={sheet.ac}
+          armor={sheet.armor}
+          padOpen={padOpen}
+          loose={padOpen && hpControl === 'inline'}
+          unsaved={saving.unsaved}
+          offline={saving.offline}
+          changes={history.length}
+          settingsOpen={settingsOpen}
+          onHistory={() => setReviewing(true)}
+          onSettings={() => setSettingsOpen(true)}
+          onTogglePad={
+            hpControl === 'dock'
+              ? undefined
+              : () => {
+                  setPadOpen((value) => !value)
+                  if (!padOpen && hpControl === 'inline') toTop()
+                }
+          }
+          onSwitch={() => {
+            setPadOpen(false)
+            setOpen(undefined)
+            onSwitch()
+          }}
+        >
+          {padOpen && hpControl === 'inline' ? <HpPad {...hpPad} /> : null}
+        </SheetHeader>
+
+        <main
+          className={cn(
+            'mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5',
+            hpControl === 'dock' ? 'pb-[190px]' : 'pb-[120px]',
+          )}
+        >
+          {down ? (
+            <div className="grid gap-2.5 md:col-span-2">
+              <StatusBanner
+                dying={state.dying}
+                stable={state.stable}
+                dead={state.dead}
+                dropToOne={dropToOne?.name}
+                onRoll={(roll) => act((current) => deathSave(current, roll))}
+                onDropToOne={() =>
+                  act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))
+                }
+                onUndoDeath={() => act(undoDeath)}
+              />
+            </div>
+          ) : null}
+          {fired ? (
+            <RemindersCard
+              trigger={fired.trigger}
+              reminders={fired.reminders}
+              action={(reminder) => {
+                const effect = state.effects.find((candidate) => candidate.id === reminder.effect)
+                return effect ? (
+                  <span className="mt-1.5 block">
+                    <PlayButton
+                      size="sm"
+                      onClick={() => {
+                        act((current) => endEffect(current, effect.id), { keepOpen: true })
+                        setFired((current) =>
+                          current && current.reminders.length > 1
+                            ? {
+                                ...current,
+                                reminders: current.reminders.filter(
+                                  (candidate) => candidate.id !== reminder.id,
+                                ),
+                              }
+                            : undefined,
+                        )
+                      }}
+                    >
+                      {effect.name} ended
+                    </PlayButton>
+                  </span>
+                ) : null
+              }}
+              onDismiss={(id) =>
+                setFired((current) => {
+                  const reminders = current?.reminders.filter((reminder) => reminder.id !== id)
+                  return current && reminders?.length ? { ...current, reminders } : undefined
+                })
+              }
+              onClose={() => setFired(undefined)}
+            />
+          ) : null}
+          {held || showing === 'combat' ? (
+            <ConcentrationSection
+              spell={held}
+              check={state.concentrationCheck}
+              conSave={bonusNow(sheet.conSave, conNotes)}
+              notes={conNotes}
+              onStop={() => act((current) => endConcentration(current, sheet, false))}
+              onKeep={() => quiet(keepConcentration)}
+              onLose={() => act((current) => endConcentration(current, sheet, true))}
+            />
+          ) : null}
+          {showing === 'combat' ? (
+            <CombatTab
+              {...tab}
+              catalogue={catalogue}
+              conditions={CONDITIONS}
+              describeEffect={describeEffect}
+              companion={companion}
+            />
+          ) : showing === 'roleplay' ? (
+            <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
+          ) : showing === 'bag' ? (
+            <BagTab {...tab} catalogue={catalogue} />
+          ) : (
+            <RestTab
+              {...tab}
+              choosing={choosing}
+              afterRest={afterRest}
+              onChoosing={(value) => {
+                setChoosing(value)
+                setAfterRest(false)
+                setOpen(undefined)
+              }}
+              onLongRest={() => {
+                setChoosing(true)
+                setAfterRest(true)
+                toTop()
+              }}
+            />
+          )}
+        </main>
+
+        {toast ? (
+          <UndoToast
+            message={toast.message}
+            aboveDock={hpControl === 'dock'}
+            onUndo={toast.undo === undefined ? undefined : () => undo(toast.undo!)}
+          />
+        ) : null}
+
+        {hpControl === 'dock' ? <HpDock {...hpPad} /> : null}
+        {padOpen && hpControl === 'sheet' ? (
+          <BottomSheet label="Change hit points" onClose={closePad} className="border-emerald-400">
+            <div className="flex items-center gap-2 px-1">
+              <Heart aria-hidden className={cn('size-6 shrink-0', TONE_TEXT.heal)} />
+              <b className="text-[30px] leading-none font-extrabold tabular-nums">{state.hp}</b>
+              <span className="text-muted-foreground tabular-nums">/ {sheet.maxHp} HP</span>
+              {state.temp ? (
+                <span className={cn('text-sm font-bold tabular-nums', TONE_TEXT.temp)}>
+                  +{state.temp} temp
+                </span>
+              ) : null}
+              <button
+                type="button"
+                onClick={closePad}
+                className="text-muted-foreground ml-auto min-h-11 cursor-pointer px-2 text-[13px] font-semibold"
+              >
+                Close
+              </button>
+            </div>
+            <HpPad {...hpPad} />
+          </BottomSheet>
+        ) : null}
+
+        <nav className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur">
+          <div className="mx-auto flex max-w-[560px] px-1 md:max-w-[880px] md:px-5">
+            {(Object.keys(TABS) as PlayTab[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-current={showing === key ? 'page' : undefined}
+                onClick={() => showTab(key)}
+                className={cn(
+                  'grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-transparent text-center text-xs font-bold [&_svg]:size-6',
+                  showing === key ? 'border-t-primary text-foreground' : 'text-muted-foreground',
+                )}
+              >
+                {TABS[key].icon}
+                {TABS[key].label}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        {reviewing ? (
+          <HistorySheet
+            history={history}
+            onUndo={(id) => {
+              undo(id)
+              setReviewing(false)
+            }}
+            onClose={closeHistory}
+          />
+        ) : null}
+        {settingsOpen ? (
+          <SettingsSheet
+            settings={settings}
+            onChange={(setting) => {
+              // The keypad belongs to the way of changing HP being left.
+              if (setting.hpControl) setPadOpen(false)
+              onSetting(setting)
+            }}
+            onClose={closeSettings}
+          />
+        ) : null}
+      </TermsProvider>
+    </HelpProvider>
+  )
+}

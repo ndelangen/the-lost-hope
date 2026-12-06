@@ -5,7 +5,7 @@ export default createScene({
   name: 'Onana sends the party on',
   location: refs.locations.master_of_puppets_commanders_office,
   illustrations: ['/assets/scenes/onana-sends-the-party-on.webp'],
-  npcs: [refs.npcs.onana_tempest],
+  npcs: [refs.npcs.onana_tempest, refs.npcs.crowy],
   setup: [
     [
       'The war was a defeat for the ',
@@ -16,6 +16,13 @@ export default createScene({
     ],
     [
       'The sky islands are too busy for visitors. Everyone is making repairs, and the islands are switching to a war economy: shops are closing down, the shipyard is expanding, and people are turning to making war assets.',
+    ],
+    [
+      'The peaceful life on the sky islands has come to an end. To root out ',
+      refs.organizations.the_eyeless_hand,
+      ', ',
+      refs.npcs.onana_tempest,
+      ' has to purge his own nation and run it as a police state for the foreseeable future. It breaks his heart, and the players can see it.',
     ],
     [
       'The party handed ',
@@ -71,39 +78,46 @@ export default createScene({
             ],
           ],
         },
+        {
+          speaker: refs.npcs.onana_tempest,
+          say: [
+            [
+              'I am now forced to carry out a cleansing of our whole nation. I suggest you don’t stay too long. This will be very ugly.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'He is truly, visibly distraught about it. To remove ',
+              refs.organizations.the_eyeless_hand,
+              ' he has to turn his islands into a police state, and he hates it. Let the players see it.',
+            ],
+          ],
+        },
       ],
     },
     {
-      title: 'Little Purple, as she is',
+      title: 'A debt, and your ship back',
       lines: [
         {
           speaker: refs.npcs.onana_tempest,
           say: [
             [
-              'You’ll have your ship back. I hope you don’t mind that we already started to ready it for combat. You can have it as-is.',
+              'The ',
+              refs.organizations.tempest_family,
+              ' owes you a debt for returning ',
+              refs.vehicles.ride_the_lightning,
+              ' to us.',
             ],
-          ],
-        },
-        {
-          do: [
+            ['Look, I understand you want payment for your work, and you deserve it.'],
             [
-              refs.beasts.wolfie,
-              ' and ',
-              refs.npcs.crowy,
-              ' are aboard ',
-              refs.vehicles.little_purple,
-              ', where they stayed behind during the boarding: ',
-              refs.beasts.wolfie,
-              ' asleep and ',
-              refs.npcs.crowy,
-              ' passed out from exhaustion. The people of ',
-              refs.npcs.onana_tempest,
-              ' have taken good care of both. ',
-              refs.npcs.crowy,
-              ' is recovering well and will fly again in a few days. ',
-              refs.beasts.sir_fabulous,
-              ' is aboard too, where the party left him.',
+              'I am constrained right now, but I am sending a letter to ',
+              refs.npcs.light_13th_marshal,
+              '. There will be a matching reward.',
             ],
+            ['Meanwhile your ship has received some upgrades, and I am returning it to you.'],
+            ['This really is the best I can do right now.'],
           ],
         },
         {
@@ -116,21 +130,30 @@ export default createScene({
           ],
         },
       ],
-    },
-    {
-      title: 'A debt',
-      lines: [
+      outcomes: [
         {
-          speaker: refs.npcs.onana_tempest,
-          say: [
+          icon: 'gi/GiRopeCoil',
+          when: [['They freed the four ', refs.npcs.tempest_soldier, 's in the Barracks.']],
+          response: [
             [
-              'The ',
-              refs.organizations.tempest_family,
-              ' owes you a debt for returning ',
-              refs.vehicles.ride_the_lightning,
-              ' to us.',
+              '“',
+              refs.npcs.captain_garran,
+              ' tells me four men walked off that ship who were written down as dead. That’s four letters I won’t have to write. Thank you for that.”',
             ],
-            ['But the real reward is it not falling into enemy hands.'],
+          ],
+        },
+        {
+          icon: 'gi/GiShakingHands',
+          when: [
+            [refs.npcs.durgan_ashfang, ' went home by pod with ', refs.pcs.devan, '’s blessing.'],
+          ],
+          response: [
+            [
+              '“And the orc. ',
+              refs.npcs.captain_garran,
+              ' says you vouched for him. I hope you’re right about him.” A shrug. “If not, he’s one man in a pod.”',
+            ],
+            ['Both lines are drafts.'],
           ],
         },
       ],
@@ -245,7 +268,9 @@ export default createScene({
           when: [['They want to buy supplies before they leave.']],
           response: [
             [
-              'Most shops are shut, or selling only to the shipyard now. What they can still find is your call; keep it to basics, and pricey.',
+              'Most shops are shut, or selling only to the shipyard now. What is still on sale is in ',
+              refs.scenes.the_sky_islands_at_war,
+              '.',
             ],
           ],
         },
@@ -254,7 +279,9 @@ export default createScene({
           when: [['They ask what the debt is worth, or when it will be paid.']],
           response: [
             [
-              '“When we are on our feet again, the family will remember. Come back then.” He promises nothing more today.',
+              '“The reward will come through ',
+              refs.npcs.light_13th_marshal,
+              '. When we are on our feet again, the family will remember too.” He promises nothing more today.',
             ],
           ],
         },
@@ -324,7 +351,7 @@ export default createScene({
               '. In ',
               refs.locations.rustmoor,
               ' that booth is not connected yet, as in ',
-              refs.scenes.hex_loses_patience,
+              refs.scenes.hex_is_waiting,
               '.',
             ],
           ],
@@ -353,6 +380,9 @@ export default createScene({
               refs.vehicles.ride_the_lightning,
               ' to us, as they promised. They have shown courage, strength and a strong mind. Attached you will see their answers to the questions you wished me to ask. It is my humble opinion they might be ready to endure your test.',
             ],
+            [
+              'They have earned a reward my nation cannot pay today. I ask you to grant them one that matches their deeds.',
+            ],
             ['Whilst we rebuild, perhaps we could renegotiate having a guildhall here, again.”'],
             [
               'A broken seal cannot be hidden. ',
@@ -363,8 +393,70 @@ export default createScene({
         },
       ],
     },
+    {
+      title: 'Back to Little Purple',
+      lines: [
+        {
+          say: [
+            [
+              'At the dock, ',
+              refs.vehicles.little_purple,
+              ' waits where you left her, though she doesn’t look quite the same: two more cannons along her sides, and a hatch in the deck where a storeroom used to be. ',
+              refs.beasts.wolfie,
+              ' is asleep across the gangplank. ',
+              refs.npcs.crowy,
+              ' hops along the rail, one wing still a little stiff.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.crowy,
+          say: [['Took your time. They fed me fish. Terrible fish. I ate all of it.']],
+        },
+        {
+          do: [
+            [
+              refs.beasts.wolfie,
+              ' and ',
+              refs.npcs.crowy,
+              ' stayed behind aboard her during the boarding: ',
+              refs.beasts.wolfie,
+              ' asleep and ',
+              refs.npcs.crowy,
+              ' passed out from exhaustion. The people of ',
+              refs.npcs.onana_tempest,
+              ' have taken good care of both. ',
+              refs.npcs.crowy,
+              ' is recovering well and will fly again in a few days. ',
+              refs.beasts.sir_fabulous,
+              ' is aboard too, where the party left him.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'The wording here is a draft. When they cast off, they head north, to ',
+              refs.locations.rustmoor,
+              ', unless they want to stay a while (below).',
+            ],
+          ],
+        },
+      ],
+    },
   ],
   outcomes: [
+    {
+      icon: 'gi/GiNightSleep',
+      when: [['They want to stay a while on the sky islands.']],
+      response: [
+        [
+          'They may, for as many nights as they like: run ',
+          refs.scenes.the_sky_islands_at_war,
+          '.',
+        ],
+      ],
+    },
     {
       icon: 'gi/GiSunset',
       when: [
@@ -401,7 +493,7 @@ export default createScene({
           ' is waiting in the guildhall of ',
           refs.locations.rustmoor,
           ': ',
-          refs.scenes.hex_loses_patience,
+          refs.scenes.hex_is_waiting,
           ' comes after it.',
         ],
       ],

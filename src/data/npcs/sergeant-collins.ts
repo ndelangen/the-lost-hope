@@ -29,6 +29,15 @@ export default createNPC({
       ': his superior and the one who taught him to fight. One on one he is still the stronger of the two.',
     ],
     [
+      'The squad was a war-band of holy warriors of the ',
+      refs.organizations.church_of_gruumsh,
+      '. When he calls ',
+      refs.pcs.devan,
+      ' a coward he means it as the church does: by its creed your blood belongs to the war-band, and abandoning it in a fight is the deepest shame. Yet the creed lets a warrior leave with his chief’s blessing, and he gave that blessing himself in ',
+      refs.events.n2_e026,
+      '.',
+    ],
+    [
       'He is as hungry for glory as ',
       refs.pcs.devan,
       '. He died, and ',
@@ -47,6 +56,9 @@ export default createNPC({
       ', him with it. How they died does not matter. ',
       refs.npcs.the_father,
       ' revived him to give him a new chance at glory.',
+    ],
+    [
+      'The revival was clean: he is fully alive, not undead, and Divine Sense shows nothing on him.',
     ],
     [
       'His memory of ',

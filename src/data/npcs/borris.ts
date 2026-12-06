@@ -7,6 +7,13 @@ export default createNPC({
   location: refs.locations.borris_s_gambling_den,
   species: 'unknown',
   notes: [['A recurring crime boss and friend of ', refs.pcs.devan, '.']],
+  motivations: [
+    [
+      'He wants to become the crime boss of ',
+      refs.locations.rustmoor,
+      '. He has only just arrived and has no crew there yet, so he is looking for one. Every criminal sent his way makes him stronger, and he remembers who sent them: the more the party sends, the more grateful he is.',
+    ],
+  ],
   stats: {
     size: 'medium',
     type: 'humanoid',

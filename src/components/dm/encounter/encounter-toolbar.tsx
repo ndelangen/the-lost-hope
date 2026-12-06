@@ -9,6 +9,7 @@ import {
   NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
+  Repeat,
   RotateCcw,
   Undo2,
   UserPlus,
@@ -25,7 +26,8 @@ const MENU_ITEM =
 /**
  * The encounter's one bar, in one row: whose turn it is, the tools (adding to the fight, the prep
  * notes, the DM screen and the rarer housekeeping), and the step to the next turn at the far right.
- * On a narrow screen the status takes its own row above the tools and the step.
+ * On a narrow screen the status takes its own row above the tools and the step. With turn tracking
+ * off there is no round, no turn and no step: only the fight's name and the tools.
  */
 export function EncounterToolbar({
   name,
@@ -35,6 +37,7 @@ export function EncounterToolbar({
   running,
   canStepBack,
   onStep,
+  tracking,
   onAdd,
   notesOpen,
   onToggleNotes,
@@ -52,6 +55,8 @@ export function EncounterToolbar({
   running: boolean
   canStepBack: boolean
   onStep: (step: 1 | -1) => void
+  /** Whether the DM steps through turns, and turning that on and off. */
+  tracking: { on: boolean; set: (on: boolean) => void }
   onAdd: () => void
   /** Absent when the fight has no prep notes. */
   notesOpen: boolean | undefined
@@ -65,7 +70,13 @@ export function EncounterToolbar({
 }) {
   return (
     <div className="border-border bg-card grid grid-cols-[minmax(0,1fr)] items-center gap-3 rounded-2xl border-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
-      <TurnStatus name={name} round={round} activeName={activeName} running={running} />
+      <TurnStatus
+        name={name}
+        round={round}
+        activeName={activeName}
+        running={running}
+        tracking={tracking.on}
+      />
       {/* Below sm the tools and the step share a row, and the step wraps under the tools on a phone. */}
       <div className="flex flex-wrap items-center justify-between gap-3 sm:contents">
         <fieldset aria-label="Fight tools" className="flex min-w-0 items-center border-0 p-0">
@@ -112,28 +123,36 @@ export function EncounterToolbar({
           >
             <BookOpen aria-hidden />
           </IconButton>
-          <MoreMenu sceneSlug={sceneSlug} running={running} onReset={onReset} onClear={onClear} />
+          <MoreMenu
+            sceneSlug={sceneSlug}
+            running={running}
+            tracking={tracking}
+            onReset={onReset}
+            onClear={onClear}
+          />
         </fieldset>
-        <div className="ml-auto flex items-center">
-          <IconButton
-            size="lg"
-            label="Previous turn"
-            disabled={!canStepBack}
-            onClick={() => onStep(-1)}
-            className="rounded-r-none"
-          >
-            <Undo2 aria-hidden />
-          </IconButton>
-          <ActionButton
-            size="lg"
-            tone="primary"
-            disabled={!running}
-            onClick={() => onStep(1)}
-            className="min-w-44 rounded-l-none"
-          >
-            Next turn <ArrowRight aria-hidden />
-          </ActionButton>
-        </div>
+        {tracking.on ? (
+          <div className="ml-auto flex items-center">
+            <IconButton
+              size="lg"
+              label="Previous turn"
+              disabled={!canStepBack}
+              onClick={() => onStep(-1)}
+              className="rounded-r-none"
+            >
+              <Undo2 aria-hidden />
+            </IconButton>
+            <ActionButton
+              size="lg"
+              tone="primary"
+              disabled={!running}
+              onClick={() => onStep(1)}
+              className="min-w-44 rounded-l-none"
+            >
+              Next turn <ArrowRight aria-hidden />
+            </ActionButton>
+          </div>
+        ) : null}
       </div>
     </div>
   )
@@ -155,12 +174,17 @@ function TurnStatus({
   round,
   activeName,
   running,
+  tracking,
 }: {
   name: string
   round: number
   activeName: string | undefined
   running: boolean
+  tracking: boolean
 }) {
+  // Without turns there is no round or turn to report: only the fight's name.
+  if (!tracking)
+    return <p className="min-w-0 truncate text-2xl font-bold">{running ? name : 'No fight yet'}</p>
   return (
     <div className="min-w-0">
       <p className="text-muted-foreground truncate text-sm font-semibold tracking-wide uppercase">
@@ -176,11 +200,13 @@ function TurnStatus({
 function MoreMenu({
   sceneSlug,
   running,
+  tracking,
   onReset,
   onClear,
 }: {
   sceneSlug: string | undefined
   running: boolean
+  tracking: { on: boolean; set: (on: boolean) => void }
   onReset: () => void
   onClear: () => void
 }) {
@@ -223,6 +249,15 @@ function MoreMenu({
           role="menu"
           className="border-border bg-background absolute top-full right-0 z-50 mt-2 grid w-64 gap-1 rounded-xl border-2 p-1.5 shadow-xl"
         >
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={tracking.on}
+            className={MENU_ITEM}
+            onClick={choose(() => tracking.set(!tracking.on))}
+          >
+            <Repeat aria-hidden /> {tracking.on ? 'Stop tracking turns' : 'Track turns and rounds'}
+          </button>
           <button
             type="button"
             role="menuitem"

@@ -9,7 +9,12 @@ export default createScene({
     refs.locations.ride_the_lightning_main_deck,
     refs.locations.ride_the_lightning_gun_deck,
   ],
-  npcs: [refs.npcs.captain_garran, refs.npcs.tempest_soldier],
+  npcs: [
+    refs.npcs.captain_garran,
+    refs.npcs.tempest_soldier,
+    refs.npcs.tempest_sailor,
+    refs.npcs.dust_lost_sailor,
+  ],
   setup: [
     [
       'The party holds the helm of ',
@@ -55,12 +60,10 @@ export default createScene({
           response: [
             [
               'His soldiers take the helm and the guns, and the party loses control of the ship. ',
-              refs.npcs.captain_garran,
-              ' looks over the wreckage: “I’ve seen worse.” ',
               refs.vehicles.ride_the_lightning,
               ' rejoins the line of ',
               refs.npcs.onana_tempest,
-              ', and he keeps his promise: run ',
+              ', and he keeps his promise. Play the handover in the beats below, then run ',
               refs.scenes.onana_sends_the_party_on,
               '.',
             ],
@@ -157,6 +160,165 @@ export default createScene({
               ],
             },
           ],
+        },
+      ],
+    },
+    {
+      title: 'Handing over the wheel',
+      onlyIf: [['They let him board.']],
+      lines: [
+        {
+          note: [
+            [
+              'The handover goes in short stages, and any of them can be skipped. The wording of the lines is a draft: say them in your own words.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              refs.npcs.captain_garran,
+              ' comes up to the bridge, looks over the wreckage and puts a hand on the wheel next to whoever holds it.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.captain_garran,
+          say: [['I’ve seen worse.'], ['I’ll take her from here. You’ve done the hard part.']],
+        },
+        {
+          do: [
+            [
+              'When they let go, any freed ',
+              refs.npcs.tempest_soldier,
+              's salute the party, the ',
+              refs.npcs.tempest_sailor,
+              's cheer, and one shouts down the hatch: “She’s home!”',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiHourglass',
+          when: [['They hesitate.']],
+          response: [
+            ['“I’m not asking twice, but I’m also not in a hurry. Take your time letting go.”'],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'The prisoners and the lost',
+      onlyIf: [['They let him board.']],
+      lines: [
+        {
+          do: [
+            [
+              'His soldiers lead every ',
+              refs.npcs.dust_lost_sailor,
+              ' away, gently, like sleepwalkers.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiConversation',
+          when: [['They ask what happens to them.']],
+          response: [
+            [
+              '“Healers first. Then we find out who they were. Some of them were ours.” Quieter: “I don’t know if any of them come back from that.”',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShakingHands',
+          when: [[refs.npcs.durgan_ashfang, ' is still aboard.']],
+          response: [
+            ['“Orc. Hand soldier.” He looks at ', refs.pcs.devan, ': “Yours?”'],
+            [
+              refs.npcs.captain_garran,
+              ' goes with whatever ',
+              refs.pcs.devan,
+              ' says. Vouched for, ',
+              refs.npcs.durgan_ashfang,
+              ' walks free and may take a pod home later. If not, he is held with the others. Letting ',
+              refs.pcs.devan,
+              ' decide is a draft.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Crossing over',
+      onlyIf: [['They let him board.']],
+      lines: [
+        {
+          say: [
+            [
+              'You walk the boarding plank from ',
+              refs.vehicles.ride_the_lightning,
+              ' to ',
+              refs.vehicles.master_of_puppets,
+              '. Below you, between the two hulls, there is nothing but sky, and very far down, sea. Around you the fleet is a mess: one cruiser burns from stern to mast, another drifts with no crew at the guns. Over ',
+              refs.locations.nimbus,
+              ', smoke is still rising.',
+            ],
+          ],
+        },
+        {
+          speaker: refs.npcs.tempest_soldier,
+          say: [['Was that you? On the Lightning?'], ['Thanks.']],
+        },
+        {
+          note: [['A soldier asks as they pass, and nods before the thanks.']],
+        },
+      ],
+    },
+    {
+      title: 'The wait',
+      onlyIf: [['They let him board.']],
+      lines: [
+        {
+          do: [
+            [
+              'They are shown into a small wardroom aboard ',
+              refs.vehicles.master_of_puppets,
+              ', with water and bread.',
+            ],
+          ],
+        },
+        {
+          say: [
+            [
+              'Through the porthole you watch launches go back and forth. Every so often someone runs past the door shouting numbers: ships, men, crystals.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'A pause for the players to talk, two or three minutes: ',
+              refs.npcs.silas_wren,
+              '’s boast about ',
+              refs.locations.fairhaven,
+              ', ',
+              refs.npcs.sergeant_collins,
+              ', ',
+              refs.npcs.durgan_ashfang,
+              '. ',
+              refs.pcs.swift_starblade,
+              ' may sulk about the ship.',
+            ],
+          ],
+        },
+        {
+          say: [['A knock. “Master Onana will see you now. He has a few minutes.”']],
+        },
+        {
+          do: [['Run ', refs.scenes.onana_sends_the_party_on, '.']],
         },
       ],
     },
