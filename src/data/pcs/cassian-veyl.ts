@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createPC } from '#/definitions/pc.ts'
 
@@ -8,17 +9,13 @@ export default createPC({
   avatar: '/assets/pcs/cassian.jpg',
   status: 'active',
   species: 'Sheep-like humanoid',
-  class: 'Warlock',
-  subclass: 'Great Old One Patron',
-  level: 5,
+  classes: [{ class: 'warlock', subclass: 'Great Old One Patron', level: 5 }],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 16,
     armor: 'mage armor',
     maxHp: 43,
-    hitDice: ['5d8'],
-    pactSlots: { level: 3, count: 2 },
     speed: { walk: 30 },
     scores: { str: 8, dex: 15, con: 16, int: 11, wis: 10, cha: 18 },
     saves: { wis: 'proficient', cha: 'proficient' },
@@ -32,18 +29,126 @@ export default createPC({
       persuasion: 'proficient',
       sleight_of_hand: 'proficient',
     },
+    proficiencies: {
+      armor: ['light'],
+      weapons: ['simple'],
+      tools: [libraryRefs.equipment.forgery_kit],
+    },
+    spells: [
+      {
+        spell: libraryRefs.spells.eldritch_blast,
+        class: 'warlock',
+        ability: 'eldritch-blast',
+      },
+      {
+        spell: libraryRefs.spells.minor_illusion,
+        class: 'warlock',
+        ability: 'minor-illusion',
+      },
+      {
+        spell: libraryRefs.spells.hex,
+        class: 'warlock',
+        ability: 'hex',
+      },
+      {
+        spell: libraryRefs.spells.misty_step,
+        class: 'warlock',
+        ability: 'misty-step',
+      },
+      {
+        spell: libraryRefs.spells.suggestion,
+        class: 'warlock',
+        ability: 'suggestion',
+      },
+      {
+        spell: libraryRefs.spells.invisibility,
+        class: 'warlock',
+        ability: 'invisibility',
+      },
+      {
+        spell: libraryRefs.spells.counterspell,
+        class: 'warlock',
+        ability: 'counterspell',
+      },
+      {
+        spell: libraryRefs.spells.dissonant_whispers,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'dissonant-whispers',
+      },
+      {
+        spell: libraryRefs.spells.hideous_laughter,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'hideous-laughter',
+      },
+      {
+        spell: libraryRefs.spells.detect_thoughts,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'detect-thoughts',
+      },
+      {
+        spell: libraryRefs.spells.phantasmal_force,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'phantasmal-force',
+      },
+      {
+        spell: libraryRefs.spells.clairvoyance,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'clairvoyance',
+      },
+      {
+        spell: libraryRefs.spells.guidance,
+        class: 'warlock',
+        alwaysPrepared: true,
+      },
+      {
+        spell: libraryRefs.spells.mage_hand,
+        class: 'warlock',
+        alwaysPrepared: true,
+      },
+      {
+        spell: libraryRefs.spells.prestidigitation,
+        class: 'warlock',
+        alwaysPrepared: true,
+      },
+      {
+        spell: libraryRefs.spells.detect_magic,
+        class: 'warlock',
+        alwaysPrepared: true,
+      },
+      {
+        spell: libraryRefs.spells.comprehend_languages,
+        class: 'warlock',
+        alwaysPrepared: true,
+      },
+      {
+        spell: libraryRefs.spells.mage_armor,
+        class: 'warlock',
+        alwaysPrepared: true,
+        free: 'at will',
+      },
+    ],
     abilities: [
       {
         key: 'spellcasting',
         name: 'Pact Magic',
         timing: 'trait',
         icon: 'gi/GiScrollUnfurled',
-        text: [
-          'You cast warlock spells with Charisma (save ',
-          { dc: 'cha' },
-          '). Magical Cunning: once per long rest a 1-minute rite brings one pact slot back. Your Book of Shadows (Pact of the Tome) holds Guidance, Mage Hand, Prestidigitation, Comprehend Languages and Detect Magic.',
-        ],
+        text: ['You cast warlock spells with Charisma (save ', { dc: 'cha' }, ').'],
         effects: [],
+      },
+      {
+        key: 'magical-cunning',
+        name: 'Magical Cunning',
+        timing: 'action',
+        icon: 'gi/GiPentacle',
+        text: ['A 1-minute rite brings one pact slot back.'],
+        uses: 1,
+        recharge: 'Long rest',
       },
       {
         key: 'eldritch-mind',
@@ -394,7 +499,8 @@ export default createPC({
       },
     ],
   },
-  languages: ['Sylvan', 'Undercommon'],
+  languages: ['Common', 'Draconic', 'Elvish', 'Sylvan', 'Undercommon'],
+  companions: [{ beast: refs.beasts.wolfie }],
   memberships: [
     {
       organization: refs.organizations.adventurers_guild,

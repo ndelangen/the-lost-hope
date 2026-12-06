@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest'
+
+import { applyChange, freshSheet, type SheetFields } from '../../convex/model'
+import {
+  addCondition,
+  addItem,
+  cast,
+  deathSave,
+  longRest,
+  takeDamage,
+  toggleAttunement,
+  type PlayState,
+} from './player-sheet'
+import { effectFacts } from './player-sheet-build'
+import { changeOf, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
+import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
+
+const sheet = testPaladinSheet()
+const NOW = 1_700_000_000_000
+const explain = effectFacts(sheet)
+
+/** What the store holds after the player's actions, and what the sheet then shows. */
+function played(stored: SheetFields, ...actions: ((state: PlayState) => PlayState)[]) {
+  let fields = stored
+  for (const action of actions) {
+    const before = playStateOf(fields, sheet.maxHp, explain)
+    const change = changeOf(before, action(before))
+    if (change) fields = applyChange(fields, change, NOW)
+  }
+  return { fields, state: playStateOf(fields, sheet.maxHp, explain) }
+}
+
+describe('the sheet and the live store', () => {
+  it('reads a fresh stored sheet as a rested character', () => {
+    expect(playStateOf(freshSheet(60), 60, explain)).toMatchObject({
+      hp: 60,
+      stable: false,
+      dead: false,
+      effects: [],
+      bag: [],
+    })
+    expect(playStateOf(freshSheet(60), 60, explain).dying).toBeUndefined()
+  })
+
+  it('says the same thing both ways round', () => {
+    const state = testPaladinStart(sheet)
+    expect(playStateOf(fieldsOf(state), sheet.maxHp, explain)).toEqual(state)
+  })
+
+  it('never shows an effect the DM hides from the player, and never ends it', () => {
+    const curse = {
+      id: 'c1',
+      about: { ref: 'effect' as const, key: 'curse' },
+      source: 'dm' as const,
+      hiddenFromPlayer: true,
+    }
+    const stored = { ...freshSheet(60), effects: [curse] }
+    expect(playStateOf(stored, 60, explain).effects).toEqual([])
+    const { fields, state } = played(
+      stored,
+      (current) => addCondition(current, 'p1', 'prone', 'Prone').state,
+      (current) => longRest(current, sheet).state,
+    )
+    expect(state.effects.map((effect) => effect.name)).toEqual(['Prone'])
+    expect(fields.effects.map((effect) => effect.about.key)).toEqual(['curse', 'prone'])
+    expect(fields.effects[1]).toMatchObject({
+      source: 'player',
+      about: { ref: 'rule', key: 'prone' },
+    })
+  })
+
+  it('stores a cast as a spent slot and a concentration with the store’s own start', () => {
+    const { fields, state } = played(
+      fieldsOf(testPaladinStart(sheet)),
+      (current) => cast(current, sheet, 'bless', 'slot', 1).state,
+      (current) => takeDamage(current, sheet, 12).state,
+    )
+    expect(fields).toMatchObject({
+      hp: 48,
+      spentSlots: { '1': 1 },
+      concentration: { spell: { ref: 'spell', key: 'bless' }, level: 1, started: NOW },
+      concentrationCheck: { damage: 12, dc: 10 },
+    })
+    expect(state.concentration).toEqual({ spell: 'bless', level: 1 })
+  })
+
+  it('keeps death saves, and what came of them, across devices', () => {
+    const { fields, state } = played(
+      freshSheet(60),
+      (current) => takeDamage(current, sheet, 60).state,
+      (current) => deathSave(current, 'success').state,
+    )
+    expect(fields).toMatchObject({ hp: 0, deathSaves: { successes: 1, failures: 0 } })
+    expect(state.dying).toEqual({ successes: 1, failures: 0 })
+    const stable = played(
+      fields,
+      (current) => deathSave(current, 'success').state,
+      (current) => deathSave(current, 'success').state,
+    )
+    expect(stable.fields.down).toBe('stable')
+    expect(stable.state).toMatchObject({ stable: true, dead: false })
+    expect(stable.state.dying).toBeUndefined()
+  })
+
+  it('adds an item by its ref, newest on top, and attunes to it', () => {
+    const { fields, state } = played(
+      fieldsOf(testPaladinStart(sheet)),
+      (current) => addItem(current, 'magicItem:cloak_of_protection', 'Cloak of Protection').state,
+      (current) =>
+        toggleAttunement(current, 'magicItem:cloak_of_protection', 'Cloak of Protection').state,
+    )
+    expect(fields.inventory.at(-1)).toEqual({
+      item: { ref: 'magicItem', key: 'cloak_of_protection' },
+      count: 1,
+      attuned: true,
+    })
+    expect(state.bag[0]).toEqual({
+      item: 'magicItem:cloak_of_protection',
+      count: 1,
+      attuned: true,
+    })
+    expect(itemRefOf('item:a:b')).toEqual({ ref: 'item', key: 'a:b' })
+    expect(() => itemRefOf('campaign:x')).toThrow(/Not an item id/)
+  })
+
+  it('takes a change back by applying it the other way round', () => {
+    const start = fieldsOf(testPaladinStart(sheet))
+    const before = playStateOf(start, sheet.maxHp, explain)
+    const after = longRest(takeDamage(before, sheet, 20).state, sheet).state
+    const hurt = takeDamage(before, sheet, 20).state
+    const stored = applyChange(start, changeOf(before, hurt)!, NOW)
+    const undone = applyChange(stored, changeOf(hurt, before)!, NOW)
+    expect(playStateOf(undone, sheet.maxHp, explain)).toEqual(before)
+    expect(after.hp).toBe(sheet.maxHp)
+  })
+
+  it('never shows more hit points than the build allows', () => {
+    expect(playStateOf(freshSheet(99), 60, explain).hp).toBe(60)
+  })
+})

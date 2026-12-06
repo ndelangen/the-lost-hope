@@ -200,6 +200,7 @@ import the_rustmoor_midden from './the-rustmoor-midden.ts'
 import the_southern_ocean from './the-southern-ocean.ts'
 import the_sullen_monk from './the-sullen-monk.ts'
 import the_sundered_march from './the-sundered-march.ts'
+import the_turret from './the-turret.ts'
 import thornwall_gap from './thornwall-gap.ts'
 import thornwall_maze from './thornwall-maze.ts'
 import three_sky_kingdoms from './three-sky-kingdoms.ts'
@@ -377,6 +378,7 @@ export default {
   the_blackstone,
   the_sullen_monk,
   the_crater_bridge,
+  the_turret,
   puzzle_room,
   penelope_s_alchemy_shop,
   penelope_s_underground_workshop,

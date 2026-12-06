@@ -10,11 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Char91__storeTestChar93RouteImport } from './routes/[__store-test]'
 import { Route as IconsRouteImport } from './routes/[_]icons'
 import { Route as DisplayRouteImport } from './routes/display'
 import { Route as DmRouteRouteImport } from './routes/dm/route'
 import { Route as IntroRouteImport } from './routes/intro'
 import { Route as NovelRouteImport } from './routes/novel'
+import { Route as PlayRouteImport } from './routes/play'
 import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as BeastsIndexRouteImport } from './routes/beasts/index'
@@ -67,12 +69,17 @@ import { Route as PcsDetailSlugRouteImport } from './routes/pcs/detail.$slug'
 import { Route as QuestsDetailSlugRouteImport } from './routes/quests/detail.$slug'
 import { Route as SessionsDetailSlugRouteImport } from './routes/sessions/detail.$slug'
 import { Route as VehiclesDetailSlugRouteImport } from './routes/vehicles/detail.$slug'
-import { Route as PcsDetailSlugPlayRouteImport } from './routes/pcs/detail.$slug_.play'
+import { Route as DmPcsSlugImportRouteImport } from './routes/dm/pcs/$slug.import'
 import { Route as PcsDetailJimConnectionsRouteImport } from './routes/pcs/detail.jim.connections'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91__storeTestChar93Route = Char91__storeTestChar93RouteImport.update({
+  id: '/__store-test',
+  path: '/__store-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IconsRoute = IconsRouteImport.update({
@@ -98,6 +105,11 @@ const IntroRoute = IntroRouteImport.update({
 const NovelRoute = NovelRouteImport.update({
   id: '/novel',
   path: '/novel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuestionsRoute = QuestionsRouteImport.update({
@@ -360,10 +372,10 @@ const VehiclesDetailSlugRoute = VehiclesDetailSlugRouteImport.update({
   path: '/vehicles/detail/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PcsDetailSlugPlayRoute = PcsDetailSlugPlayRouteImport.update({
-  id: '/pcs/detail/$slug_/play',
-  path: '/pcs/detail/$slug/play',
-  getParentRoute: () => rootRouteImport,
+const DmPcsSlugImportRoute = DmPcsSlugImportRouteImport.update({
+  id: '/pcs/$slug/import',
+  path: '/pcs/$slug/import',
+  getParentRoute: () => DmRouteRoute,
 } as any)
 const PcsDetailJimConnectionsRoute = PcsDetailJimConnectionsRouteImport.update({
   id: '/pcs/detail/jim/connections',
@@ -374,10 +386,12 @@ const PcsDetailJimConnectionsRoute = PcsDetailJimConnectionsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dm': typeof DmRouteRouteWithChildren
+  '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
+  '/play': typeof PlayRoute
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
@@ -430,15 +444,17 @@ export interface FileRoutesByFullPath {
   '/dm/scenes/': typeof DmScenesIndexRoute
   '/library/$type/': typeof LibraryTypeIndexRoute
   '/library/spells/': typeof LibrarySpellsIndexRoute
-  '/pcs/detail/$slug/play': typeof PcsDetailSlugPlayRoute
+  '/dm/pcs/$slug/import': typeof DmPcsSlugImportRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
+  '/play': typeof PlayRoute
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
@@ -491,17 +507,19 @@ export interface FileRoutesByTo {
   '/dm/scenes': typeof DmScenesIndexRoute
   '/library/$type': typeof LibraryTypeIndexRoute
   '/library/spells': typeof LibrarySpellsIndexRoute
-  '/pcs/detail/$slug/play': typeof PcsDetailSlugPlayRoute
+  '/dm/pcs/$slug/import': typeof DmPcsSlugImportRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dm': typeof DmRouteRouteWithChildren
+  '/__store-test': typeof Char91__storeTestChar93Route
   '/_icons': typeof IconsRoute
   '/display': typeof DisplayRoute
   '/intro': typeof IntroRoute
   '/novel': typeof NovelRoute
+  '/play': typeof PlayRoute
   '/questions': typeof QuestionsRoute
   '/search': typeof SearchRoute
   '/dm/now': typeof DmNowRoute
@@ -554,7 +572,7 @@ export interface FileRoutesById {
   '/dm/scenes/': typeof DmScenesIndexRoute
   '/library/$type/': typeof LibraryTypeIndexRoute
   '/library/spells/': typeof LibrarySpellsIndexRoute
-  '/pcs/detail/$slug_/play': typeof PcsDetailSlugPlayRoute
+  '/dm/pcs/$slug/import': typeof DmPcsSlugImportRoute
   '/pcs/detail/jim/connections': typeof PcsDetailJimConnectionsRoute
 }
 export interface FileRouteTypes {
@@ -562,10 +580,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dm'
+    | '/__store-test'
     | '/_icons'
     | '/display'
     | '/intro'
     | '/novel'
+    | '/play'
     | '/questions'
     | '/search'
     | '/dm/now'
@@ -618,15 +638,17 @@ export interface FileRouteTypes {
     | '/dm/scenes/'
     | '/library/$type/'
     | '/library/spells/'
-    | '/pcs/detail/$slug/play'
+    | '/dm/pcs/$slug/import'
     | '/pcs/detail/jim/connections'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/__store-test'
     | '/_icons'
     | '/display'
     | '/intro'
     | '/novel'
+    | '/play'
     | '/questions'
     | '/search'
     | '/dm/now'
@@ -679,16 +701,18 @@ export interface FileRouteTypes {
     | '/dm/scenes'
     | '/library/$type'
     | '/library/spells'
-    | '/pcs/detail/$slug/play'
+    | '/dm/pcs/$slug/import'
     | '/pcs/detail/jim/connections'
   id:
     | '__root__'
     | '/'
     | '/dm'
+    | '/__store-test'
     | '/_icons'
     | '/display'
     | '/intro'
     | '/novel'
+    | '/play'
     | '/questions'
     | '/search'
     | '/dm/now'
@@ -741,17 +765,19 @@ export interface FileRouteTypes {
     | '/dm/scenes/'
     | '/library/$type/'
     | '/library/spells/'
-    | '/pcs/detail/$slug_/play'
+    | '/dm/pcs/$slug/import'
     | '/pcs/detail/jim/connections'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DmRouteRoute: typeof DmRouteRouteWithChildren
+  Char91__storeTestChar93Route: typeof Char91__storeTestChar93Route
   IconsRoute: typeof IconsRoute
   DisplayRoute: typeof DisplayRoute
   IntroRoute: typeof IntroRoute
   NovelRoute: typeof NovelRoute
+  PlayRoute: typeof PlayRoute
   QuestionsRoute: typeof QuestionsRoute
   SearchRoute: typeof SearchRoute
   LettersBookOfGruumshRoute: typeof LettersBookOfGruumshRoute
@@ -790,7 +816,6 @@ export interface RootRouteChildren {
   VehiclesDetailSlugRoute: typeof VehiclesDetailSlugRoute
   LibraryTypeIndexRoute: typeof LibraryTypeIndexRoute
   LibrarySpellsIndexRoute: typeof LibrarySpellsIndexRoute
-  PcsDetailSlugPlayRoute: typeof PcsDetailSlugPlayRoute
   PcsDetailJimConnectionsRoute: typeof PcsDetailJimConnectionsRoute
 }
 
@@ -801,6 +826,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__store-test': {
+      id: '/__store-test'
+      path: '/__store-test'
+      fullPath: '/__store-test'
+      preLoaderRoute: typeof Char91__storeTestChar93RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_icons': {
@@ -836,6 +868,13 @@ declare module '@tanstack/react-router' {
       path: '/novel'
       fullPath: '/novel'
       preLoaderRoute: typeof NovelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/questions': {
@@ -1202,12 +1241,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesDetailSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pcs/detail/$slug_/play': {
-      id: '/pcs/detail/$slug_/play'
-      path: '/pcs/detail/$slug/play'
-      fullPath: '/pcs/detail/$slug/play'
-      preLoaderRoute: typeof PcsDetailSlugPlayRouteImport
-      parentRoute: typeof rootRouteImport
+    '/dm/pcs/$slug/import': {
+      id: '/dm/pcs/$slug/import'
+      path: '/pcs/$slug/import'
+      fullPath: '/dm/pcs/$slug/import'
+      preLoaderRoute: typeof DmPcsSlugImportRouteImport
+      parentRoute: typeof DmRouteRoute
     }
     '/pcs/detail/jim/connections': {
       id: '/pcs/detail/jim/connections'
@@ -1234,6 +1273,7 @@ interface DmRouteRouteChildren {
   DmVehiclesSlugRoute: typeof DmVehiclesSlugRoute
   DmArcsIndexRoute: typeof DmArcsIndexRoute
   DmScenesIndexRoute: typeof DmScenesIndexRoute
+  DmPcsSlugImportRoute: typeof DmPcsSlugImportRoute
 }
 
 const DmRouteRouteChildren: DmRouteRouteChildren = {
@@ -1251,6 +1291,7 @@ const DmRouteRouteChildren: DmRouteRouteChildren = {
   DmVehiclesSlugRoute: DmVehiclesSlugRoute,
   DmArcsIndexRoute: DmArcsIndexRoute,
   DmScenesIndexRoute: DmScenesIndexRoute,
+  DmPcsSlugImportRoute: DmPcsSlugImportRoute,
 }
 
 const DmRouteRouteWithChildren =
@@ -1259,10 +1300,12 @@ const DmRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DmRouteRoute: DmRouteRouteWithChildren,
+  Char91__storeTestChar93Route: Char91__storeTestChar93Route,
   IconsRoute: IconsRoute,
   DisplayRoute: DisplayRoute,
   IntroRoute: IntroRoute,
   NovelRoute: NovelRoute,
+  PlayRoute: PlayRoute,
   QuestionsRoute: QuestionsRoute,
   SearchRoute: SearchRoute,
   LettersBookOfGruumshRoute: LettersBookOfGruumshRoute,
@@ -1301,7 +1344,6 @@ const rootRouteChildren: RootRouteChildren = {
   VehiclesDetailSlugRoute: VehiclesDetailSlugRoute,
   LibraryTypeIndexRoute: LibraryTypeIndexRoute,
   LibrarySpellsIndexRoute: LibrarySpellsIndexRoute,
-  PcsDetailSlugPlayRoute: PcsDetailSlugPlayRoute,
   PcsDetailJimConnectionsRoute: PcsDetailJimConnectionsRoute,
 }
 export const routeTree = rootRouteImport

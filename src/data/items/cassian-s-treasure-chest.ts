@@ -6,7 +6,7 @@ export default createItem({
   avatar: '/assets/items/cassian-s-treasure-chest.webp',
   icon: 'gi/GiChest',
   category: 'Wondrous Item',
-  currentOwner: refs.pcs.cassian_veyl,
+  currentOwner: null,
   carriedBy: null,
   craftedBy: null,
   notes: [

@@ -1,0 +1,175 @@
+import { describe, expect, it } from 'vitest'
+
+import { addEffect, cast, type PlayState } from './player-sheet'
+import {
+  availability,
+  groupActions,
+  isOutOfCombat,
+  sheetActions,
+  spellGroup,
+  turnCost,
+  usableItems,
+} from './player-sheet-actions'
+import type { CatalogueEntry } from './player-sheet-catalogue'
+import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
+
+const sheet = testPaladinSheet()
+const start = (): PlayState => ({ ...testPaladinStart(sheet), effects: [] })
+const catalogue: CatalogueEntry[] = [
+  {
+    id: 'magicItem:potion_of_greater_healing',
+    name: 'Potion of Greater Healing',
+    type: 'magic',
+    attunement: false,
+    about: '',
+    use: { heals: '4d4+4' },
+  },
+]
+const actions = (state = start()) => sheetActions(sheet, state, catalogue)
+const named = (name: string, state = start()) =>
+  actions(state).find((action) => action.name === name)!
+
+describe('what Devan can do', () => {
+  it('reads what something costs from its timing', () => {
+    expect(turnCost('Action')).toBe('action')
+    expect(turnCost('bonus action')).toBe('bonus')
+    expect(turnCost('Bonus Action, which you take immediately after hitting')).toBe('bonus')
+    expect(turnCost('Reaction, when you are hit')).toBe('reaction')
+    expect(turnCost('10 minutes')).toBe('longer')
+  })
+
+  it('reads a spell’s group from what its text does', () => {
+    expect(spellGroup('A creature you touch regains a number of Hit Points equal to 2d8.')).toBe(
+      'healing',
+    )
+    expect(spellGroup('The target takes an extra 2d8 Radiant damage.')).toBe('damage')
+    expect(spellGroup('You bless up to three creatures.')).toBe('utility')
+  })
+
+  it('puts every attack, spell, use, pool and potion in one of the three groups', () => {
+    const groups = groupActions(actions())
+    expect(groups.map((group) => group.key)).toEqual(['damage', 'healing', 'utility'])
+    const names = Object.fromEntries(
+      groups.map((group) => [group.key, group.actions.map((action) => action.name)]),
+    )
+    expect(names.damage).toEqual([
+      'Steve, Mace of Returning',
+      'Warhammer',
+      'Longsword',
+      'Javelin',
+      'Extra Attack',
+      'Divine Smite',
+    ])
+    expect(names.healing).toEqual([
+      'Lay on Hands',
+      'Cure Wounds',
+      'Aid',
+      'Lesser Restoration',
+      'Potion of Greater Healing',
+    ])
+    expect(names.utility).toEqual([
+      'Channel Divinity: Divine Sense',
+      'Find Steed',
+      'Bless',
+      'Detect Magic',
+      'Shield of Faith',
+    ])
+  })
+
+  it('shows what each costs on a turn', () => {
+    expect(named('Divine Smite').cost).toBe('bonus')
+    expect(named('Lay on Hands').cost).toBe('bonus')
+    expect(named('Bless').cost).toBe('action')
+    expect(named('Potion of Greater Healing').cost).toBe('bonus')
+  })
+
+  it('lists only the potions that are in the bag', () => {
+    expect(usableItems([{ item: 'equipment:javelin', count: 7 }], catalogue)).toEqual([])
+    expect(usableItems(start().bag, undefined)).toEqual([])
+  })
+
+  it('knows what belongs outside a fight', () => {
+    const outside = actions()
+      .filter((action) => isOutOfCombat(action, sheet))
+      .map((action) => action.name)
+    expect(outside).toEqual(['Channel Divinity: Divine Sense', 'Find Steed', 'Detect Magic'])
+  })
+})
+
+describe('whether it can be done right now', () => {
+  it('can do everything when rested', () => {
+    expect(actions().every((action) => availability(action, sheet, start()).can)).toBe(true)
+  })
+
+  it('dims a spell with no slot left, and keeps the free cast for last', () => {
+    const empty = { ...start(), spentSlots: { 1: 4, 2: 2 } }
+    expect(availability(named('Bless'), sheet, empty)).toMatchObject({
+      can: false,
+      short: 'No slot left',
+    })
+    expect(availability(named('Divine Smite'), sheet, empty).can).toBe(true)
+    const smitten = cast(empty, sheet, 'divine_smite', 'free', 1).state
+    expect(availability(named('Divine Smite'), sheet, smitten)).toMatchObject({
+      can: false,
+      why: 'Free cast used and no slot left: back after a long rest.',
+    })
+  })
+
+  it('counts a ritual as a way to cast only outside a fight', () => {
+    const empty = { ...start(), spentSlots: { 1: 4, 2: 2 } }
+    const detect = named('Detect Magic')
+    expect(availability(detect, sheet, empty, 'fight').can).toBe(false)
+    expect(availability(detect, sheet, empty, 'roleplay').can).toBe(true)
+  })
+
+  it('dims a used-up ability and an empty pool, and says when they are back', () => {
+    const spent = {
+      ...start(),
+      spentUses: { 'divine-sense': 2 },
+      spentPools: { 'lay-on-hands': 25 },
+    }
+    expect(availability(named('Channel Divinity: Divine Sense'), sheet, spent)).toMatchObject({
+      can: false,
+      short: 'Used up',
+      why: 'Used up: Back after a long rest; 1 comes back on a short rest.',
+    })
+    expect(availability(named('Lay on Hands'), sheet, spent)).toMatchObject({
+      can: false,
+      short: 'Empty',
+    })
+  })
+
+  it('dims everything at 0 HP or while a condition stops you acting', () => {
+    const down = { ...start(), hp: 0 }
+    expect(actions().some((action) => availability(action, sheet, down).can)).toBe(false)
+    const stunned = addEffect(start(), {
+      id: 'stunned',
+      name: 'Stunned',
+      duration: '',
+      by: 'dm',
+      about: { kind: 'condition', key: 'stunned' },
+    })
+    expect(availability(named('Warhammer'), sheet, stunned)).toMatchObject({
+      can: false,
+      short: 'Can’t act',
+    })
+  })
+
+  it('notes what is on you on an attack, and leaves other actions alone', () => {
+    const poisoned = addEffect(start(), {
+      id: 'poisoned',
+      name: 'Poisoned',
+      duration: '',
+      by: 'dm',
+      about: { kind: 'condition', key: 'poisoned' },
+    })
+    expect(availability(named('Warhammer'), sheet, poisoned)).toMatchObject({
+      can: true,
+      notes: [{ short: 'Disadvantage' }],
+    })
+    expect(availability(named('Lay on Hands'), sheet, poisoned)).toMatchObject({
+      can: true,
+      notes: [],
+    })
+  })
+})

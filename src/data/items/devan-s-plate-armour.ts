@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/devan-s-plate-armour.webp',
   icon: 'gi/GiBreastplate',
   category: 'Armor',
-  currentOwner: refs.pcs.devan,
-  carriedBy: null,
+  currentOwner: null,
+  carriedBy: refs.npcs.bessy,
   craftedBy: null,
   notes: [
     [

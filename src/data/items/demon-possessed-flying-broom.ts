@@ -6,7 +6,7 @@ export default createItem({
   avatar: '/assets/items/demon-possessed-flying-broom.webp',
   icon: 'gi/GiMagicBroom',
   category: 'Wondrous Item',
-  currentOwner: refs.pcs.swift_starblade,
+  currentOwner: null,
   carriedBy: null,
   craftedBy: null,
   notes: [

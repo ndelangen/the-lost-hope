@@ -1,0 +1,70 @@
+import { useCallback, useMemo, useSyncExternalStore } from 'react'
+
+import { DEFAULT_SETTINGS, readSettings, type PlaySettings } from '#/lib/player-sheet-settings'
+
+/**
+ * What the player sheet keeps on this device: who the player is and their own settings. The
+ * character's sheet itself lives in the live store.
+ */
+export type DeviceStore = {
+  pc: string | null
+  /** The player's own preferences. */
+  settings: PlaySettings
+}
+
+const STORAGE_KEY = 'lost-hope:player-sheet:v1'
+/** Tells every reader in this window that the store changed; `storage` only reaches others. */
+const CHANGE_EVENT = 'lost-hope:player-sheet'
+/** What the first client frame sees, before the browser's storage is read. */
+const NOT_LOADED = Symbol('not loaded')
+
+const EMPTY: DeviceStore = { pc: null, settings: DEFAULT_SETTINGS }
+
+function readRaw(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function parse(raw: string | null): DeviceStore {
+  try {
+    const stored = JSON.parse(raw ?? 'null') as Partial<DeviceStore> | null
+    if (!stored || typeof stored !== 'object') return EMPTY
+    return {
+      pc: typeof stored.pc === 'string' ? stored.pc : null,
+      settings: readSettings(stored.settings),
+    }
+  } catch {
+    return EMPTY
+  }
+}
+
+function subscribe(onChange: () => void) {
+  addEventListener('storage', onChange)
+  addEventListener(CHANGE_EVENT, onChange)
+  return () => {
+    removeEventListener('storage', onChange)
+    removeEventListener(CHANGE_EVENT, onChange)
+  }
+}
+
+/** This device's pick and settings, undefined until the browser's storage is read after mount. */
+export function useDeviceStore() {
+  const raw = useSyncExternalStore<string | null | typeof NOT_LOADED>(
+    subscribe,
+    readRaw,
+    () => NOT_LOADED,
+  )
+  const store = useMemo(() => (raw === NOT_LOADED ? undefined : parse(raw)), [raw])
+  const update = useCallback((change: (current: DeviceStore) => DeviceStore) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(change(parse(readRaw()))))
+    } catch {
+      // Private windows or blocked storage: nothing is kept.
+    }
+    dispatchEvent(new Event(CHANGE_EVENT))
+  }, [])
+  return [store, update] as const
+}

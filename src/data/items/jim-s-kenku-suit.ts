@@ -6,10 +6,9 @@ export default createItem({
   avatar: '/assets/items/jim-s-kenku-suit.webp',
   icon: 'gi/GiClothes',
   category: 'Other',
-  currentOwner: refs.pcs.swift_starblade,
+  currentOwner: null,
   carriedBy: null,
   craftedBy: null,
-  quantity: 2,
   notes: [
     ['The physical kenku disguise formerly worn by ', refs.pcs.jim, '.'],
     [

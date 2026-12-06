@@ -8,9 +8,7 @@ export default createPC({
   avatar: 'https://www.dndbeyond.com/avatars/52821/990/1581111423-155753427.jpeg',
   status: 'retired',
   species: 'Human',
-  class: 'Druid',
-  subclass: 'Circle of Wildfire',
-  level: 5,
+  classes: [{ class: 'druid', subclass: 'Circle of Wildfire', level: 5 }],
   notes: [
     [
       'Came from ',

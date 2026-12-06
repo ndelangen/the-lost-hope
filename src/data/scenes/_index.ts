@@ -3,12 +3,14 @@ import boarded_by_the_battle_cruiser from './boarded-by-the-battle-cruiser.ts'
 import boarding_ride_the_lightning from './boarding-ride-the-lightning.ts'
 import bob_returns_cassian_s_ring from './bob-returns-cassian-s-ring.ts'
 import boozy_asks_cassian_about_the_dead from './boozy-asks-cassian-about-the-dead.ts'
+import borris_settles_in_at_the_turret from './borris-settles-in-at-the-turret.ts'
 import borris_shutters_the_casino from './borris-shutters-the-casino.ts'
 import chaos_on_the_sky_islands from './chaos-on-the-sky-islands.ts'
+import collins_s_challenge from './collins-s-challenge.ts'
 import fix_s_last_delivery from './fix-s-last-delivery.ts'
 import four_stomps_under_the_moon from './four-stomps-under-the-moon.ts'
 import garran_comes_for_the_cruiser from './garran-comes-for-the-cruiser.ts'
-import hex_loses_patience from './hex-loses-patience.ts'
+import hex_is_waiting from './hex-is-waiting.ts'
 import light_walks_auren_through_fajanet from './light-walks-auren-through-fajanet.ts'
 import onana_calls_the_party_to_war from './onana-calls-the-party-to-war.ts'
 import onana_sends_the_party_on from './onana-sends-the-party-on.ts'
@@ -26,11 +28,15 @@ import the_ents_hold_the_shipyard from './the-ents-hold-the-shipyard.ts'
 import the_green_beam_over_the_sky_islands from './the-green-beam-over-the-sky-islands.ts'
 import the_green_pulse_over_the_sky_islands from './the-green-pulse-over-the-sky-islands.ts'
 import the_hand_comes_for_jim from './the-hand-comes-for-jim.ts'
+import the_helm from './the-helm.ts'
 import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.ts'
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
+import the_sky_islands_at_war from './the-sky-islands-at-war.ts'
 import two_crews_one_crystal from './two-crews-one-crystal.ts'
+import whose_ship_now from './whose-ship-now.ts'
 
 export default {
+  borris_settles_in_at_the_turret,
   borris_shutters_the_casino,
   the_hand_comes_for_jim,
   the_green_pulse_over_the_sky_islands,
@@ -45,14 +51,18 @@ export default {
   onana_calls_the_party_to_war,
   boarding_ride_the_lightning,
   taking_back_a_battle_cruiser,
+  collins_s_challenge,
+  the_helm,
+  whose_ship_now,
   garran_comes_for_the_cruiser,
   onana_sends_the_party_on,
+  the_sky_islands_at_war,
   fix_s_last_delivery,
   four_stomps_under_the_moon,
   light_walks_auren_through_fajanet,
   swift_s_silver_container_opens,
   the_bard_s_new_song,
-  hex_loses_patience,
+  hex_is_waiting,
   questions_for_light,
   a_fleet_on_an_empty_sea,
   bob_returns_cassian_s_ring,

@@ -12,6 +12,7 @@
     "output/**",
     "library-workers/**",
     "src/routeTree.gen.ts",
+    "convex/_generated/**",
     "src/icon-catalog/catalog.json",
     "src/lib/sims/ride-the-lightning.json",
     "src/icon-catalog/upstream/*.json",

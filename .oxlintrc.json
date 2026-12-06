@@ -12,7 +12,13 @@
     "unicorn/filename-case": "off",
     "jsx-a11y/media-has-caption": "off"
   },
-  "ignorePatterns": ["dist/**", "node_modules/**", "output/**", "src/routeTree.gen.ts"],
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "output/**",
+    "src/routeTree.gen.ts",
+    "convex/_generated/**"
+  ],
   "env": {
     "browser": true,
     "es2022": true

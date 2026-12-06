@@ -6,8 +6,8 @@ export default createItem({
   avatar: '/assets/items/swift-s-silver-container.webp',
   icon: 'gi/GiLockedChest',
   category: 'Wondrous Item',
-  currentOwner: refs.pcs.swift_starblade,
-  carriedBy: refs.pcs.swift_starblade,
+  currentOwner: null,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [

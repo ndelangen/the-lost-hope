@@ -363,6 +363,11 @@ export default createScene({
             [
               'Their reward is the one he promised as “something legendary”: a plain map of the world, nothing magical. He hands it over as if it were priceless.',
             ],
+            [
+              'At the table, this is the moment to give the players the map of the ',
+              refs.locations.world,
+              ' on the site: from now on it is Bob’s map in their hands. In the story it stays plain paper; for the players it is the live map that fills in as they travel and as you prep new places.',
+            ],
           ],
         },
         {
