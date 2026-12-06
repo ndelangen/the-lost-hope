@@ -337,7 +337,7 @@ describe('items', () => {
       items.serpent_eclipse_trial_disk.slug,
     ])
     expect(items.nimbus_dungeon_stamp_card.carriedBy).toBeNull()
-    expect(items.nimbus_dungeon_stamp_card.quantity).toBe(1)
+    expect(items.nimbus_dungeon_stamp_card.stack).toBeUndefined()
     expect(items.purple_dragon_horn.currentOwner).toBeNull()
     expect(items.purple_dragon_horn.carriedBy).toBeNull()
     expect(items.purple_dragon_horn.notes?.flat()).toContainEqual(

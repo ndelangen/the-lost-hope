@@ -1,4 +1,4 @@
-import type { Change, PlayState } from '#/lib/player-sheet'
+import type { BagEntry, Change, PlayState } from '#/lib/player-sheet'
 import type { Sheet } from '#/lib/player-sheet-build'
 import type { PlayTrigger, TriggerContext } from '#/lib/player-sheet-reminders'
 
@@ -29,3 +29,15 @@ export const COLUMN = 'contents md:grid md:min-w-0 md:content-start md:gap-[18px
 export const CONCENTRATION_ID = 'concentration'
 export const showConcentration = () =>
   document.getElementById(CONCENTRATION_ID)?.scrollIntoView({ block: 'center' })
+
+/** Another character at the table, who can be handed things. */
+export type Friend = { key: string; name: string }
+
+/** Hand `count` of an entry to another character; `unique` when the item is one of a kind. */
+export type GiveTo = (
+  to: Friend,
+  entry: BagEntry,
+  name: string,
+  count: number,
+  unique: boolean,
+) => void

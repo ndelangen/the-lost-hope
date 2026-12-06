@@ -306,6 +306,63 @@ export function attune(
   return next
 }
 
+/** An entry and everything inside it, however deep. */
+function withContents(inventory: InventoryEntry[], id: string): InventoryEntry[] {
+  const found = inventory.filter((entry) => entry.id === id)
+  for (let at = 0; at < found.length; at++)
+    found.push(...inventory.filter((entry) => entry.in === found[at]!.id))
+  return found
+}
+
+/**
+ * Takes `count` of an entry out of a PC's inventory to hand to someone: all of a container, with
+ * what is in it, or some of a stack. Returns what is left and what goes, attunement ended.
+ */
+export function takeOut(inventory: InventoryEntry[], id: string, count: number) {
+  const entry = inventory.find((candidate) => candidate.id === id)
+  if (!entry) throw new Error(`The PC does not hold ${id}`)
+  if (!Number.isInteger(count) || count < 1 || count > entry.count)
+    throw new Error(`Can't give ${count} of ${entry.count}`)
+  const going = withContents(inventory, id)
+  const leaving = new Set(going.map((item) => item.id))
+  const rest =
+    going.length === 1 && count < entry.count
+      ? inventory.map((item) => (item.id === id ? { ...item, count: item.count - count } : item))
+      : inventory.filter((item) => !leaving.has(item.id))
+  const handed = going.map((item) => ({
+    ...item,
+    attuned: false,
+    ...(item.id === id ? { count } : {}),
+  }))
+  return { rest, handed }
+}
+
+/**
+ * Puts what another PC handed over on this one: the item itself on them, what is inside it where
+ * it was. A stack joins one of the same item they already have on them. With `unique`, a PC who
+ * already has the item can't take another.
+ */
+export function handOver(
+  inventory: InventoryEntry[],
+  handed: InventoryEntry[],
+  unique: boolean,
+): InventoryEntry[] {
+  const [given, ...inside] = handed
+  if (!given) return inventory
+  if (unique && inventory.some((entry) => itemId(entry.item) === itemId(given.item)))
+    throw new Error(`They already have ${itemId(given.item)}`)
+  if (inside.length || given.id !== stackId(given.item, given.in)) {
+    const next = [...inventory, { ...given, in: ON_YOU }, ...inside]
+    checkFields({ inventory: next })
+    return next
+  }
+  return stepItem(
+    inventory,
+    { id: stackId(given.item, ON_YOU), item: given.item, in: ON_YOU },
+    given.count,
+  )
+}
+
 function wholeStep(by: number) {
   if (!Number.isInteger(by)) throw new Error(`A step must be a whole number, not ${by}`)
 }

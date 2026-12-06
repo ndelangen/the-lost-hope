@@ -9,7 +9,6 @@ export default createItem({
   currentOwner: refs.organizations.beasts_and_dwarf,
   carriedBy: null,
   craftedBy: null,
-  quantity: 1,
   notes: [
     [
       'A single stamp card authorizing the party’s first sponsored dungeon. Its official name, geographic coverage, and any wider stamp or reward rules are unconfirmed.',
