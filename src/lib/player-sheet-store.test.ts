@@ -9,6 +9,7 @@ import {
   deathSave,
   longRest,
   takeDamage,
+  stackId,
   toggleAttunement,
   ON_YOU,
   type PlayState,
@@ -110,23 +111,31 @@ describe('the sheet and the live store', () => {
   })
 
   it('adds an item by its ref, newest on top, and attunes to it', () => {
+    const cloak = stackId('magicItem:cloak_of_protection', ON_YOU)
     const { fields, state } = played(
       fieldsOf(testPaladinStart(sheet)),
       (current) =>
-        addItem(current, 'magicItem:cloak_of_protection', 'Cloak of Protection', ON_YOU.id).state,
-      (current) =>
-        toggleAttunement(current, 'magicItem:cloak_of_protection', ON_YOU.id, 'Cloak of Protection')
-          .state,
+        addItem(
+          current,
+          'magicItem:cloak_of_protection',
+          'Cloak of Protection',
+          { id: ON_YOU, name: 'you' },
+          { newId: 'x' },
+          () => '',
+        ).state,
+      (current) => toggleAttunement(current, cloak, 'Cloak of Protection').state,
     )
     expect(fields.inventory.at(-1)).toEqual({
+      id: cloak,
       item: { ref: 'magicItem', key: 'cloak_of_protection' },
-      in: ON_YOU.id,
+      in: ON_YOU,
       count: 1,
       attuned: true,
     })
     expect(state.bag[0]).toEqual({
+      id: cloak,
       item: 'magicItem:cloak_of_protection',
-      in: ON_YOU.id,
+      in: ON_YOU,
       count: 1,
       attuned: true,
     })

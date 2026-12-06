@@ -101,9 +101,9 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
       .filter((effect) => !effect.hiddenFromPlayer)
       .map((effect) => playEffectOf(effect, explain)),
     prepared: fields.prepared.map((spell) => spell.key),
-    containers: fields.containers,
     bag: fields.inventory
       .map((entry) => ({
+        id: entry.id,
         item: itemId(entry.item),
         in: entry.in,
         count: entry.count,
@@ -140,9 +140,9 @@ export function fieldsOf(state: PlayState): SheetFields {
       ? { companion: { ...state.companion, spent: spentOf(state.companion.spent) } }
       : {}),
     prepared: state.prepared.map(spellRef),
-    containers: state.containers,
     inventory: state.bag
       .map((entry) => ({
+        id: entry.id,
         item: itemRefOf(entry.item),
         in: entry.in,
         count: entry.count,

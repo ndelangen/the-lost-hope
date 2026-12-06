@@ -304168,9 +304168,7 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/pencil",
-      "usedIn": [
-        "src/components/player-sheet/bag-tab.tsx"
-      ]
+      "usedIn": []
     },
     {
       "id": "lucide/PencilLine",

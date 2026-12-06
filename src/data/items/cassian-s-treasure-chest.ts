@@ -9,6 +9,7 @@ export default createItem({
   currentOwner: null,
   carriedBy: null,
   craftedBy: null,
+  container: true,
   notes: [
     [
       'A magical chest created by the Treasure card. Only ',

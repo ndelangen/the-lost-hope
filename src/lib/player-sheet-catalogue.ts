@@ -32,6 +32,8 @@ export type CatalogueEntry = {
    * container, and shows no count for it.
    */
   unique?: true
+  /** It holds other items: a Backpack, a Bag of Holding. Each one is its own container. */
+  container?: true
   /** What it is, in a sentence or two. May be empty. */
   about: string
   /** Something you use up in a fight, such as a potion: what it is for, and the dice it heals. */
@@ -90,7 +92,7 @@ const byName = (left: CatalogueEntry, right: CatalogueEntry) => left.name.locale
  */
 export function buildCatalogue(
   campaignItems: Readonly<
-    Record<string, Pick<Item, 'name' | 'library' | 'notes' | 'category' | 'quantity'>>
+    Record<string, Pick<Item, 'name' | 'library' | 'notes' | 'category' | 'quantity' | 'container'>>
   >,
   equipment: ReadonlyMap<string, Equipment>,
   magicItems: ReadonlyMap<string, MagicItem>,
@@ -105,6 +107,9 @@ export function buildCatalogue(
       type: 'campaign',
       attunement: Boolean(magic?.attunement) || /requires attunement/i.test(notes),
       ...(item.quantity === undefined ? { unique: true as const } : {}),
+      ...(item.container || magic?.container || gear?.container
+        ? { container: true as const }
+        : {}),
       about:
         firstParagraph(item.notes) ||
         (magic ? magicAbout(magic) : gear ? equipmentAbout(gear) : (item.category ?? '')),
@@ -116,6 +121,7 @@ export function buildCatalogue(
     name: item.name,
     type: 'gear',
     attunement: false,
+    ...(item.container ? { container: true as const } : {}),
     about: equipmentAbout(item),
   }))
   const magic = [...magicItems].map(([key, item]): CatalogueEntry => ({
@@ -123,6 +129,7 @@ export function buildCatalogue(
     name: item.name,
     type: 'magic',
     attunement: Boolean(item.attunement),
+    ...(item.container ? { container: true as const } : {}),
     about: magicAbout(item),
     ...(magicUse(item) ? { use: magicUse(item) } : {}),
   }))

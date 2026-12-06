@@ -2,12 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import {
   addCondition,
-  addContainer,
   countOf,
   moveItem,
+  moveTargets,
+  stackId,
   ON_YOU,
-  removeContainer,
-  renameContainer,
   addEffect,
   addItem,
   adjustItem,
@@ -329,60 +328,103 @@ describe('bag', () => {
     expect(changeCoins(state, 'gp', -15).state.coins.gp).toBe(25)
   })
 
+  const here = { id: ON_YOU, name: 'you' }
+  const plain = (newId = 'x') => ({ newId })
+  const where = (container: string) => (container === ON_YOU ? 'on you' : `in ${container}`)
+
   it('stacks an item you already have in a container and puts a new one on top', () => {
-    const one = addItem(fresh(), 'equipment:torch', 'Torch', ON_YOU.id).state
-    const two = addItem(one, 'equipment:torch', 'Torch', ON_YOU.id).state
-    expect(two.bag).toEqual([{ item: 'equipment:torch', in: ON_YOU.id, count: 2 }])
-    expect(addItem(two, 'equipment:rope', 'Rope', ON_YOU.id).state.bag[0]?.item).toBe(
+    const one = addItem(fresh(), 'equipment:torch', 'Torch', here, plain(), where).state
+    const two = addItem(one, 'equipment:torch', 'Torch', here, plain(), where).state
+    const torches = stackId('equipment:torch', ON_YOU)
+    expect(two.bag).toEqual([{ id: torches, item: 'equipment:torch', in: ON_YOU, count: 2 }])
+    expect(addItem(two, 'equipment:rope', 'Rope', here, plain(), where).state.bag[0]?.item).toBe(
       'equipment:rope',
     )
-    expect(adjustItem(two, 'equipment:torch', ON_YOU.id, -5).bag[0]?.count).toBe(1)
-    expect(removeItem(two, 'equipment:torch', ON_YOU.id, 'Torch').state.bag).toEqual([])
+    expect(adjustItem(two, torches, -5).bag[0]?.count).toBe(1)
+    expect(removeItem(two, torches, 'Torch').state.bag).toEqual([])
   })
 
   it('holds a unique item once, wherever it is', () => {
-    const packed = addContainer(fresh(), 'pack', 'Backpack').state
-    const one = addItem(packed, 'item:steve', 'Steve', 'pack', true).state
-    const again = addItem(one, 'item:steve', 'Steve', ON_YOU.id, true)
-    expect(again.state).toBe(one)
-    expect(again.said).toBe('You already have Steve, in Backpack.')
+    const packed = addItem(
+      fresh(),
+      'pack',
+      'Backpack',
+      here,
+      { container: true, newId: 'p1' },
+      where,
+    )
+    const into = { id: 'p1', name: 'Backpack' }
+    const one = addItem(
+      packed.state,
+      'item:steve',
+      'Steve',
+      into,
+      { unique: true, newId: 'x' },
+      where,
+    )
+    expect(one.said).toBe('Added Steve to Backpack.')
+    const again = addItem(
+      one.state,
+      'item:steve',
+      'Steve',
+      here,
+      { unique: true, newId: 'x' },
+      where,
+    )
+    expect(again.state).toBe(one.state)
+    expect(again.said).toBe('You already have Steve, in p1.')
   })
 
-  it('keeps items in containers, moves them with their attunement, and removes empty ones', () => {
-    const packed = addContainer(fresh(), 'pack', 'Backpack ').state
-    expect(packed.containers).toEqual([ON_YOU, { id: 'pack', name: 'Backpack' }])
-    const torches = addItem(packed, 'torch', 'Torch', ON_YOU.id).state
-    const more = addItem(addItem(torches, 'torch', 'Torch', 'pack').state, 'torch', 'Torch', 'pack')
-    expect(countOf(more.state, 'torch')).toBe(3)
-    const ring = toggleAttunement(
-      addItem(more.state, 'ring', 'Ring', ON_YOU.id).state,
-      'ring',
-      ON_YOU.id,
-      'Ring',
-    ).state
-    const moved = moveItem(ring, 'ring', ON_YOU.id, 'pack', 'Ring')
+  it('makes each container its own entry, nests them, and moves things with their attunement', () => {
+    const container = (newId: string) => ({ container: true, newId })
+    let state = addItem(fresh(), 'pack', 'Backpack', here, container('p1'), where).state
+    state = addItem(state, 'pack', 'Backpack', here, container('p2'), where).state
+    state = addItem(state, 'holding', 'Bag of Holding', here, container('h1'), where).state
+    expect(state.bag.map((entry) => entry.id)).toEqual(['h1', 'p2', 'p1'])
+    const pack = { id: 'p1', name: 'Backpack' }
+    state = addItem(state, 'torch', 'Torch', here, plain(), where).state
+    state = addItem(state, 'torch', 'Torch', pack, plain(), where).state
+    state = addItem(state, 'torch', 'Torch', pack, plain(), where).state
+    expect(countOf(state, 'torch')).toBe(3)
+    state = addItem(state, 'ring', 'Ring', here, plain(), where).state
+    state = toggleAttunement(state, stackId('ring', ON_YOU), 'Ring').state
+    const moved = moveItem(state, stackId('ring', ON_YOU), pack, 'Ring', false)
     expect(moved.said).toBe('Moved Ring to Backpack.')
-    expect(moved.state.bag[0]).toEqual({ item: 'ring', in: 'pack', count: 1, attuned: true })
-    const joined = moveItem(moved.state, 'torch', ON_YOU.id, 'pack', 'Torch').state
+    expect(moved.state.bag[0]).toEqual({
+      id: stackId('ring', 'p1'),
+      item: 'ring',
+      in: 'p1',
+      count: 1,
+      attuned: true,
+    })
+    const joined = moveItem(moved.state, stackId('torch', ON_YOU), pack, 'Torch', false).state
     expect(joined.bag.filter((entry) => entry.item === 'torch')).toEqual([
-      { item: 'torch', in: 'pack', count: 3 },
+      { id: stackId('torch', 'p1'), item: 'torch', in: 'p1', count: 3 },
     ])
-    expect(removeContainer(joined, 'pack').said).toBe('Empty Backpack before you take it away.')
-    expect(removeContainer(joined, ON_YOU.id).state).toBe(joined)
-    expect(removeContainer(packed, 'pack').state.containers).toEqual([ON_YOU])
-    expect(renameContainer(packed, 'pack', 'Rucksack').state.containers[1]?.name).toBe('Rucksack')
+    // The backpack goes into the Bag of Holding, with what is in it; the bag can't go in the pack.
+    const holding = { id: 'h1', name: 'Bag of Holding' }
+    const nested = moveItem(joined, 'p1', holding, 'Backpack', true).state
+    expect(nested.bag.find((entry) => entry.id === 'p1')?.in).toBe('h1')
+    expect(countOf(nested, 'torch')).toBe(3)
+    expect(moveTargets(nested, 'h1', ['p1', 'p2', 'h1'])).toEqual(['p2'])
+    expect(moveItem(nested, 'h1', pack, 'Bag of Holding', true).state).toBe(nested)
+    expect(removeItem(nested, 'p1', 'Backpack').said).toBe('Empty Backpack first.')
+    expect(removeItem(nested, 'p2', 'Backpack').state.bag.some((entry) => entry.id === 'p2')).toBe(
+      false,
+    )
   })
 
   it('attunes to three items at most', () => {
-    const bag = ['a', 'b', 'c', 'd'].map((item) => ({ item, in: ON_YOU.id, count: 1 }))
+    const bag = ['a', 'b', 'c', 'd'].map((item) => ({ id: item, item, in: ON_YOU, count: 1 }))
     let state = fresh({ bag })
-    for (const item of ['a', 'b', 'c']) state = toggleAttunement(state, item, ON_YOU.id, item).state
-    expect(toggleAttunement(state, 'd', ON_YOU.id, 'd').state).toBe(state)
-    const ended = toggleAttunement(state, 'a', ON_YOU.id, 'a')
+    for (const item of ['a', 'b', 'c']) state = toggleAttunement(state, item, item).state
+    expect(toggleAttunement(state, 'd', 'd').state).toBe(state)
+    const ended = toggleAttunement(state, 'a', 'a')
     expect(ended.said).toBe('You ended your attunement to a.')
-    expect(toggleAttunement(ended.state, 'd', ON_YOU.id, 'd').state.bag[3]).toEqual({
+    expect(toggleAttunement(ended.state, 'd', 'd').state.bag[3]).toEqual({
+      id: 'd',
       item: 'd',
-      in: ON_YOU.id,
+      in: ON_YOU,
       count: 1,
       attuned: true,
     })
@@ -500,11 +542,10 @@ describe('counts, inspiration and exhaustion', () => {
 
   it('uses an item up, healing what was rolled for it', () => {
     const bag = [
-      { item: 'potion', in: 'pack', count: 1 },
-      { item: 'potion', in: ON_YOU.id, count: 1 },
+      { id: 'pack/potion', item: 'potion', in: 'pack', count: 1 },
+      { id: 'on-you/potion', item: 'potion', in: ON_YOU, count: 1 },
     ]
-    const containers = [ON_YOU, { id: 'pack', name: 'Backpack' }]
-    const drunk = useItem(fresh({ hp: 30, bag, containers }), rules, 'potion', 'Potion', 12)
+    const drunk = useItem(fresh({ hp: 30, bag }), rules, 'potion', 'Potion', 12)
     // One on you goes first.
     expect(drunk.state).toMatchObject({ hp: 42, bag: [{ item: 'potion', in: 'pack', count: 1 }] })
     expect(useItem(drunk.state, rules, 'potion', 'Potion').state.bag).toEqual([])
