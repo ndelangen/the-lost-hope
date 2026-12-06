@@ -387,6 +387,20 @@ export default createMagicItems({
     ],
     effects: [
       {
+        key: 'cursed',
+        name: 'Curse of the Forgotten One',
+        lands: { on: 'failed-save', save: 'con', dc: 'user-spell' },
+        text: [
+          "While cursed in this way, the target can't regain hit points and has vulnerability to necrotic damage.",
+        ],
+        lasts: { kind: 'until-removed' },
+        ends: {
+          cure: [
+            'A greater restoration, remove curse, or similar spell ends the curse on the target.',
+          ],
+        },
+      },
+      {
         key: 'possessed',
         name: 'Possessed',
         lands: { on: 'failed-save', save: 'cha', dc: 20 },

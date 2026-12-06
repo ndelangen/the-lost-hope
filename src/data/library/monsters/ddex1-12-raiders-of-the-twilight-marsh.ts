@@ -7,6 +7,99 @@ const { rules } = campaignRefs
 export default createPublicationMonsters({
   publication: refs.publications.ddex1_12_raiders_of_the_twilight_marsh,
   monsters: {
+    half_dragon_troll: {
+      name: 'Half-Dragon Troll',
+      alignment: 'chaotic evil',
+      languages: ['Draconic', 'Giant'],
+      stats: {
+        size: 'large',
+        type: 'giant',
+        cr: '5',
+        ac: 15,
+        armor: 'natural armor',
+        hitDice: '8d10',
+        printed: { passivePerception: 11, skills: { perception: 1 } },
+        speed: { walk: 30 },
+        scores: { str: 18, dex: 13, con: 20, int: 7, wis: 9, cha: 7 },
+        senses: { darkvision: 60, blindsight: 10 },
+        damageResistances: [rules.acid],
+        abilities: [
+          {
+            key: 'keen-smell',
+            name: 'Keen Smell',
+            timing: 'trait',
+            icon: 'gi/GiNoseSide',
+            text: [
+              'The half-dragon troll has advantage on Wisdom (Perception) checks that rely on smell.',
+            ],
+          },
+          {
+            key: 'regeneration',
+            name: 'Regeneration',
+            timing: 'trait',
+            icon: 'gi/GiPaw',
+            text: [
+              'The half-dragon troll regains 10 hit points at the start of its turn. If the troll takes acid or fire damage, this trait doesn’t function at the start of the troll’s next turn. The troll dies only if it starts its turn with 0 hit points and doesn’t regenerate.',
+            ],
+          },
+          {
+            key: 'multiattack',
+            name: 'Multiattack',
+            timing: 'action',
+            icon: 'gi/GiPaw',
+            text: [
+              'The half-dragon troll makes three attacks: one with its bite and two with its claws.',
+            ],
+          },
+          {
+            key: 'bite',
+            name: 'Bite',
+            timing: 'action',
+            icon: 'gi/GiFangs',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 5,
+              damage: [{ dice: '1d6', type: rules.piercing, addModifier: true }],
+            },
+          },
+          {
+            key: 'claw',
+            name: 'Claw',
+            timing: 'action',
+            icon: 'gi/GiClaws',
+            intent: 'damage',
+            attack: {
+              kind: 'melee',
+              ability: 'str',
+              reach: 5,
+              damage: [{ dice: '2d6', type: rules.slashing, addModifier: true }],
+            },
+          },
+          {
+            key: 'acid-breath',
+            name: 'Acid Breath',
+            timing: 'action',
+            icon: 'gi/GiDragonBreath',
+            intent: 'damage',
+            save: {
+              ability: 'dex',
+              dc: 'dex',
+              target: { area: { shape: rules.line, size: 15, width: 5 } },
+              onFail: {
+                damage: [{ dice: '5d8', type: rules.acid }],
+              },
+              onSuccess: 'half',
+              printedDc: 11,
+            },
+            text: ['The half-dragon troll exhales acid in a 15-foot line that is 5 feet wide.'],
+            uses: 1,
+            recharge: 'Recharge 5–6',
+          },
+        ],
+      },
+    },
     kobold_berserker: {
       name: 'Kobold Berserker',
       tags: ['kobold'],
