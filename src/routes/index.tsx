@@ -7,14 +7,11 @@ import { ContentRenderer } from '#/components/content-renderer'
 import { EntityKindPill } from '#/components/entity-kind-pill'
 import { LocationReference } from '#/components/location-reference'
 import { PcReference } from '#/components/pc-reference'
-import { useDeviceStore } from '#/components/player-sheet/use-device-store'
 import { QuestReference } from '#/components/quest-reference'
 import { ResponsiveImage } from '#/components/responsive-image'
 import { Avatar } from '#/components/ui/avatar'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
 import { Grid, Inline, Stack } from '#/components/ui/layout'
-import pcRecords from '#/data/pcs/_index'
-import type { PC } from '#/definitions/pc'
 import {
   INDEXED_COLLECTIONS,
   COLLECTION_LABELS,
@@ -50,9 +47,6 @@ const quietLinkClass = 'text-primary font-medium hover:underline'
  */
 function HomePage() {
   const [query, setQuery] = useState('')
-  const [device] = useDeviceStore()
-  const pcs: Readonly<Record<string, PC>> = pcRecords
-  const player = device?.pc ? pcs[device.pc] : undefined
 
   const latestSession = sortedSessions()[0]
   const latestEvent = sortedEvents()[0]
@@ -82,23 +76,11 @@ function HomePage() {
             preload={false}
             className="group border-primary bg-primary text-primary-foreground focus-visible:ring-ring/50 flex min-h-18 items-center gap-3 rounded-xl border px-4 py-3 shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
-            {player ? (
-              <Avatar
-                src={player.avatar}
-                sizes="44px"
-                maxWidth={128}
-                loading="eager"
-                className="border-primary-foreground/40 size-11 border-2"
-              />
-            ) : (
-              <span className="bg-primary-foreground/15 flex size-11 shrink-0 items-center justify-center rounded-full">
-                <Dices className="size-5" aria-hidden />
-              </span>
-            )}
+            <span className="bg-primary-foreground/15 flex size-11 shrink-0 items-center justify-center rounded-full">
+              <Dices className="size-5" aria-hidden />
+            </span>
             <span className="grid min-w-0 flex-1">
-              <span className="truncate text-lg font-semibold">
-                {player ? `Play as ${player.name}` : 'Play'}
-              </span>
+              <span className="truncate text-lg font-semibold">Play</span>
               <span className="text-primary-foreground/70 text-sm">Open your character sheet</span>
             </span>
             <ArrowRight
