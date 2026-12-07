@@ -328474,6 +328474,7 @@
         "src/components/player-screen/pointing-view.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/effects-section.tsx",
+        "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/hp-dock.tsx",
         "src/components/player-sheet/reminders-card.tsx"
       ]

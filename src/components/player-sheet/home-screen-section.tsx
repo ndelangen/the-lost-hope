@@ -7,8 +7,9 @@ import {
   Share,
   Smartphone,
   SquarePlus,
+  X,
 } from 'lucide-react'
-import { useMemo, useSyncExternalStore, type ReactNode } from 'react'
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import {
   homeScreenOffer,
@@ -20,20 +21,80 @@ import {
 } from '#/lib/home-screen'
 
 import { PlayButton } from './controls'
+import { useDeviceStore } from './use-device-store'
 
 const GROUP_TITLE = 'text-muted-foreground text-xs font-bold tracking-wider uppercase'
 const CARD = 'bg-card flex w-full items-start gap-2.5 rounded-2xl border px-3 py-2.5 text-left'
 const NOTE = 'text-muted-foreground text-[13px] leading-snug'
 
-/** The Settings section that tells the player how to put the sheet on their home screen. */
-export function HomeScreenSection() {
+/** How this browser puts the sheet on the home screen, kept up to date as Android's offer comes. */
+function useHomeScreenOffer() {
   const prompt = useSyncExternalStore(
     subscribeInstallPrompt,
     installPromptState,
     installPromptState,
   )
   const place = useMemo(() => homeScreenPlace(readHomeScreenSignals()), [])
-  const offer = homeScreenOffer(place, prompt)
+  return { place, offer: homeScreenOffer(place, prompt) }
+}
+
+/**
+ * The offer on the sheet itself, on a phone, until the player adds the sheet or says "Not now".
+ * One short row, so the first screen still shows the damage abilities; on Android it installs in
+ * one tap, elsewhere "Show me" opens the steps under it. Settings keeps the way back.
+ */
+export function HomeScreenPrompt() {
+  const { place, offer } = useHomeScreenOffer()
+  const [device, update] = useDeviceStore()
+  const [open, setOpen] = useState(false)
+  if (
+    !offer ||
+    offer === 'installed' ||
+    place === 'desktop' ||
+    !device ||
+    device.homeScreenDeclined
+  )
+    return null
+  return (
+    <section aria-label="Home screen" className="grid gap-2 md:col-span-2">
+      <div className="bg-card flex items-center gap-2 rounded-2xl border py-1.5 pr-1.5 pl-3">
+        <Smartphone aria-hidden className="size-5 shrink-0" />
+        <p className="min-w-0 flex-1 text-[14px] leading-tight font-bold">
+          Put your sheet on your home screen
+        </p>
+        {offer === 'install-button' ? (
+          <PlayButton size="sm" variant="primary" onClick={() => void promptInstall()}>
+            <Download aria-hidden />
+            Install
+          </PlayButton>
+        ) : (
+          <PlayButton size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? 'Hide' : 'Show me'}
+          </PlayButton>
+        )}
+        <PlayButton
+          size="sm"
+          variant="plain"
+          aria-label="Not now"
+          className="px-2"
+          onClick={() => update((current) => ({ ...current, homeScreenDeclined: true }))}
+        >
+          <X aria-hidden />
+        </PlayButton>
+      </div>
+      {open && offer !== 'install-button' ? (
+        <>
+          <HomeScreenCard offer={offer} />
+          <p className={NOTE}>You can find this again in Settings.</p>
+        </>
+      ) : null}
+    </section>
+  )
+}
+
+/** The Settings section that tells the player how to put the sheet on their home screen. */
+export function HomeScreenSection() {
+  const { offer } = useHomeScreenOffer()
   if (!offer) return null
 
   return (

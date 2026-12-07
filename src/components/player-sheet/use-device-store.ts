@@ -12,6 +12,8 @@ export type DeviceStore = {
   unlocked: boolean
   /** The DM pages have been opened on this device, so its header offers the way back to them. */
   dm: boolean
+  /** The player said "Not now" to the offer to put the sheet on the home screen. */
+  homeScreenDeclined: boolean
   /** The player's own preferences. */
   settings: PlaySettings
 }
@@ -22,7 +24,13 @@ const CHANGE_EVENT = 'lost-hope:player-sheet'
 /** What the first client frame sees, before the browser's storage is read. */
 const NOT_LOADED = Symbol('not loaded')
 
-const EMPTY: DeviceStore = { pc: null, unlocked: false, dm: false, settings: DEFAULT_SETTINGS }
+const EMPTY: DeviceStore = {
+  pc: null,
+  unlocked: false,
+  dm: false,
+  homeScreenDeclined: false,
+  settings: DEFAULT_SETTINGS,
+}
 
 function readRaw(): string | null {
   try {
@@ -40,6 +48,7 @@ function parse(raw: string | null): DeviceStore {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
       unlocked: stored.unlocked === true,
       dm: stored.dm === true,
+      homeScreenDeclined: stored.homeScreenDeclined === true,
       settings: readSettings(stored.settings),
     }
   } catch {

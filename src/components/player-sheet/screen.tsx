@@ -55,6 +55,7 @@ import { ConcentrationSection } from './concentration-section'
 import { PlayButton } from './controls'
 import { HelpProvider } from './help'
 import { HistorySheet } from './history-sheet'
+import { HomeScreenPrompt } from './home-screen-section'
 import { HpDock } from './hp-dock'
 import { HpPad } from './hp-pad'
 import { Picker } from './picker'
@@ -528,7 +529,9 @@ function PlaySheet({
                 onUndoDeath={() => act(undoDeath)}
               />
             </div>
-          ) : null}
+          ) : (
+            <HomeScreenPrompt />
+          )}
           {fired ? (
             <RemindersCard
               trigger={fired.trigger}
