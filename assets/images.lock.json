@@ -13752,6 +13752,7 @@
   "assets/images/maps/fajanet-guildhall.png": {"sha256":"8a9b5d9d982b44435c53cf02688293890eee93914513e4ee4ff154146ffdd72d","bytes":2968484},
   "assets/images/maps/fajanet-tunnels.png": {"sha256":"bbb8192796b830123cf915f0c559566322dcd456b28761f16ed87d4415726cfc","bytes":2395931},
   "assets/images/maps/fajanet.png": {"sha256":"18232ecb87826aa92a2b444529a02a2eb523165078bf4a5527ebbcee8e266a23","bytes":12579984},
+  "assets/images/maps/forest-near-badesh.png": {"sha256":"716a1643f6e4a56da1a1ad2b1ef86d53d50d9c9fd01b804042bcc460e7765898","bytes":3602971},
   "assets/images/maps/gruumsh-temple-blood-hall.png": {"sha256":"ceec534794cc371d9e7abbcae9153b1d93ea997eb18b92498c597159e338b363","bytes":2917880},
   "assets/images/maps/gruumsh-temple-library.png": {"sha256":"a202b5a85a3fc28662e3ffcdaa6c9f1f49a4e249d735c275099c72047635dbc8","bytes":2479523},
   "assets/images/maps/gruumsh-temple-main-hall.png": {"sha256":"8532e3c449be44c2f9a40c6e477fd866acae4ba52131d545a483f0b3caf42caa","bytes":2426535},

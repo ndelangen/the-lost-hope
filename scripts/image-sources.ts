@@ -1190,6 +1190,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/fajanet-tunnels.png',
   },
   {
+    id: 'location-map-forest-near-badesh',
+    role: 'map',
+    logicalSource: '/assets/maps/forest-near-badesh.jpg',
+    repositoryPath: 'assets/images/maps/forest-near-badesh.png',
+  },
+  {
     id: 'location-map-borris-s-gambling-den',
     role: 'map',
     logicalSource: '/assets/maps/borris-s-gambling-den.jpg',
