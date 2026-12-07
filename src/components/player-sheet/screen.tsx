@@ -76,6 +76,7 @@ import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
 import { useDeviceStore } from './use-device-store'
 import { useLiveSheet } from './use-live-sheet'
+import { useTyping } from './use-typing'
 
 /** The tabs of the bottom bar, in order. */
 const TABS: Record<PlayTab, { label: string; icon: ReactNode }> = {
@@ -284,6 +285,8 @@ function PlaySheet({
   onSwitch: () => void
 }) {
   const [showing, setShowing] = useState<PlayTab>('combat')
+  // The phone's keyboard covers the bottom of the screen: the bars fixed there step aside.
+  const typing = useTyping()
   const [padOpen, setPadOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const { hpControl, help } = settings
@@ -607,7 +610,7 @@ function PlaySheet({
           )}
         </main>
 
-        {toast ? (
+        {toast && !typing ? (
           <UndoToast
             message={toast.message}
             aboveDock={hpControl === 'dock'}
@@ -615,7 +618,11 @@ function PlaySheet({
           />
         ) : null}
 
-        {hpControl === 'dock' ? <HpDock {...hpPad} /> : null}
+        {hpControl === 'dock' ? (
+          <div hidden={typing}>
+            <HpDock {...hpPad} />
+          </div>
+        ) : null}
         {padOpen && hpControl === 'sheet' ? (
           <BottomSheet label="Change hit points" onClose={closePad} className="border-emerald-400">
             <div className="flex items-center gap-2 px-1">
@@ -639,7 +646,10 @@ function PlaySheet({
           </BottomSheet>
         ) : null}
 
-        <nav className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <nav
+          hidden={typing}
+          className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur"
+        >
           <div className="mx-auto flex max-w-[560px] px-1 md:max-w-[880px] md:px-5">
             {(Object.keys(TABS) as PlayTab[]).map((key) => (
               <button
