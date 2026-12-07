@@ -68,7 +68,7 @@ export function SheetHeader({
     <header
       className={cn(
         'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
-        loose ? 'static' : 'sticky top-0',
+        loose ? 'static' : 'sticky top-[env(safe-area-inset-top)]',
       )}
     >
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">

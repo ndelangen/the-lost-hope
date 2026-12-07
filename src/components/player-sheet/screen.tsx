@@ -192,7 +192,12 @@ export function PlayerSheetScreen() {
   }, [picking])
 
   return (
-    <div className="bg-background text-foreground min-h-dvh text-base leading-snug">
+    <div className="bg-background text-foreground min-h-dvh pt-[env(safe-area-inset-top)] text-base leading-snug">
+      {/* Opened from the home screen, the page runs under the clock and battery: keep that strip clear. */}
+      <div
+        aria-hidden
+        className="bg-background fixed inset-x-0 top-0 z-40 h-[env(safe-area-inset-top)]"
+      />
       {!device || (device.pc && pack === undefined) ? (
         LOADING
       ) : pack === 'failed' ? (

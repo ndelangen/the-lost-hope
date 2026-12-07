@@ -18,7 +18,17 @@ const PlayerSheetScreen = lazy(() =>
 
 export const Route = createFileRoute('/play')({
   ssr: false,
-  head: () => ({ meta: [{ title: 'Player sheet | The Lost Hope' }] }),
+  head: () => ({
+    meta: [
+      { title: 'Player sheet | The Lost Hope' },
+      // Opened from the home screen, the sheet fills the whole screen, so its tab bar sits on the
+      // bottom edge. Its bars keep clear of the clock and the home bar with the safe-area insets.
+      {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      },
+    ],
+  }),
   loader: loadStoredPack,
   component: PlayPage,
 })
