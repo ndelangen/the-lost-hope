@@ -2477,6 +2477,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/swift-opens-the-crystal-room-door.webp',
   },
   {
+    id: 'scenes-we-hope-you-ll-be-back',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/we-hope-you-ll-be-back.webp',
+    repositoryPath: 'assets/images/content/scenes/we-hope-you-ll-be-back.webp',
+  },
+  {
     id: 'scenes-auren-questions-the-last-hand-breaker',
     role: 'illustration',
     logicalSource: '/assets/scenes/auren-questions-the-last-hand-breaker.webp',
