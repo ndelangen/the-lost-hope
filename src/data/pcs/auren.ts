@@ -5,7 +5,7 @@ import { create as createPC } from '#/definitions/pc.ts'
 export default createPC({
   name: 'Auren',
   player: 'matthieu16hollander',
-  url: 'https://www.dndbeyond.com/characters/113079072',
+  url: 'https://www.dndbeyond.com/characters/173923351',
   avatar: '/assets/pcs/auren.jpg',
   status: 'active',
   species: 'Warforged',
@@ -33,7 +33,7 @@ export default createPC({
     },
     damageResistances: [refs.rules.poison],
     spells: [
-      { spell: libraryRefs.spells.shocking_grasp, class: 'artificer', ability: 'shocking-grasp' },
+      { spell: libraryRefs.spells.shocking_grasp, class: 'wizard', ability: 'shocking-grasp' },
       {
         spell: libraryRefs.spells.magic_missile,
         class: 'artificer',
@@ -47,7 +47,7 @@ export default createPC({
         ability: 'thunderwave',
       },
       { spell: libraryRefs.spells.faerie_fire, class: 'artificer', ability: 'faerie-fire' },
-      { spell: libraryRefs.spells.grease, class: 'artificer', ability: 'grease' },
+      { spell: libraryRefs.spells.grease, class: 'wizard', ability: 'grease' },
       { spell: libraryRefs.spells.hideous_laughter, class: 'wizard', ability: 'hideous-laughter' },
       {
         spell: libraryRefs.spells.entangle,
@@ -57,6 +57,10 @@ export default createPC({
       },
       { spell: libraryRefs.spells.cure_wounds, class: 'artificer', ability: 'cure-wounds' },
       { spell: libraryRefs.spells.shield, class: 'wizard', ability: 'shield' },
+      { spell: libraryRefs.spells.sanctuary, class: 'artificer' },
+      { spell: libraryRefs.spells.longstrider, class: 'artificer' },
+      { spell: libraryRefs.spells.protection_from_evil_and_good, class: 'wizard' },
+      { spell: libraryRefs.spells.feather_fall, class: 'wizard' },
     ],
     abilities: [
       {
@@ -343,25 +347,6 @@ export default createPC({
         icon: 'lucide/Shield',
         text: [
           'When you are hit or targeted by Magic Missile, +5 AC until the start of your next turn, and Magic Missile does nothing to you. Uses a 1st-level slot.',
-        ],
-      },
-      {
-        key: 'absorb-elements',
-        name: 'Absorb Elements',
-        timing: 'reaction',
-        icon: 'gi/GiShieldReflect',
-        text: [
-          'When you take ',
-          refs.rules.acid,
-          ', ',
-          refs.rules.cold,
-          ', ',
-          refs.rules.fire,
-          ', ',
-          refs.rules.lightning,
-          ' or ',
-          refs.rules.thunder,
-          ' damage, you have resistance to it until the start of your next turn, and your next melee hit deals an extra 1d6 of that type. Uses a 1st-level slot.',
         ],
       },
     ],
