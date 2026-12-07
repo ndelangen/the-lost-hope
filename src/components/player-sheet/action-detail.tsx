@@ -1,6 +1,7 @@
 import { Minus, Plus, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 
+import { AreaDiagram } from '#/components/area-diagram'
 import { ContentRenderer } from '#/components/content-renderer'
 import { AbilitySteps } from '#/components/dm/encounter/ability-steps'
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
@@ -89,7 +90,13 @@ export function ActionDetail({
  * what a failure does, with your DC worked in; otherwise its own words.
  */
 function AbilityText({ ability, sheet }: { ability: SheetAbility; sheet: Sheet }) {
-  if (ability.steps?.length) return <AbilitySteps steps={ability.steps} block={sheet.block} />
+  if (ability.steps?.length)
+    return (
+      <>
+        <AbilitySteps steps={ability.steps} block={sheet.block} />
+        {ability.area ? <AreaDiagram shape={ability.area.shape} area={ability.area} /> : null}
+      </>
+    )
   return ability.text.length ? (
     <p>
       <AbilityTextView text={ability.text} block={sheet.block} />
@@ -208,6 +215,7 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
         className="text-[15px]"
       />
       {numbers ? <p className="text-[15px] font-semibold">{numbers}</p> : null}
+      {spell.area ? <AreaDiagram shape={spell.area.shape} area={spell.area} /> : null}
       {long ? (
         <div>
           <button

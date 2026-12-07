@@ -1,11 +1,13 @@
 import { Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { ReactNode } from 'react'
 
+import { AreaDiagram } from '#/components/area-diagram'
 import { SpellUnfold } from '#/components/spell-term'
 import type { EntityRef } from '#/definitions/kind'
 import type { Ability } from '#/definitions/stat-block'
 import { ABILITY_ICONS } from '#/lib/ability-icons'
 import { attackReach } from '#/lib/ability-index'
+import type { AreaShape } from '#/lib/area-grid'
 import type { DerivedStatBlock } from '#/lib/dm-ability-text'
 import type { UseCount } from '#/lib/encounter'
 import { plainStatParts } from '#/lib/stat-block'
@@ -131,6 +133,13 @@ export function AbilityDetail({
   const summary = block.abilities[ability.key]?.summary
   const steps = block.steps?.[ability.key]
   const reach = attackReach(ability)
+  // An emanation's squares depend on the creature's size, which its steps' term already draws.
+  const area =
+    ability.save &&
+    'area' in ability.save.target &&
+    ability.save.target.area.shape.key !== 'emanation'
+      ? ability.save.target.area
+      : undefined
   return (
     <div
       className={cn(
@@ -157,6 +166,12 @@ export function AbilityDetail({
           </p>
         )}
       </div>
+      {area ? (
+        <AreaDiagram
+          shape={area.shape.key as AreaShape}
+          area={{ size: area.size, ...(area.width ? { width: area.width } : {}) }}
+        />
+      ) : null}
       {spell ? <SpellUnfold spell={spell} /> : null}
       {/* The steps already say when it comes back. */}
       {note || (ability.recharge && !steps) ? (

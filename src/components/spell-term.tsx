@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 
+import { AreaDiagram } from '#/components/area-diagram'
 import { ContentRenderer } from '#/components/content-renderer'
 import { HoverPreview } from '#/components/ui/hover-preview'
 import { spellNames } from '#/data/generated/spell-names'
 import type { EntityRef } from '#/definitions/kind'
 import type { Spell } from '#/definitions/library'
 import { loadSpell } from '#/lib/load-spell'
+import { spellArea } from '#/lib/spell-area'
 
 /**
  * A spell named in rules text: hover, focus, or tap shows the full spell. Spell text loads on
@@ -48,8 +50,9 @@ export function SpellTerm({ spell: ref }: { spell: EntityRef<'spell'> }) {
   )
 }
 
-/** A spell's name, level, casting facts and its text as the book prints it. */
+/** A spell's name, level, casting facts, its text as the book prints it, and its area drawn. */
 function SpellFacts({ spell, label }: { spell: Spell; label: string }) {
+  const area = spellArea(spell.text)
   return (
     <>
       <span className="flex items-baseline justify-between gap-3">
@@ -60,6 +63,7 @@ function SpellFacts({ spell, label }: { spell: Spell; label: string }) {
         {spell.castingTime} · {spell.range} · {spell.components} · {spell.duration}
       </span>
       <ContentRenderer content={spell.text} />
+      {area ? <AreaDiagram shape={area.shape} area={area} /> : null}
     </>
   )
 }

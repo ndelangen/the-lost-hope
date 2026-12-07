@@ -21,6 +21,7 @@ import {
 } from './player-sheet-actions'
 import { sheetChecks, type SheetCheck } from './player-sheet-checks'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
+import { spellArea, type SpellArea } from './spell-area'
 import {
   damageLabel,
   deriveAttack,
@@ -44,6 +45,8 @@ export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text'> & {
    * catches, the save and your DC, and what a failure does. Its text is in the steps.
    */
   steps?: readonly DmStep[]
+  /** The area of effect its save catches, to draw on the grid. */
+  area?: SpellArea
   group: ActionGroup
   cost: TurnCost
 }
@@ -67,6 +70,8 @@ export type SheetSpell = RulesSpell & {
   group: ActionGroup
   /** It is cast right after you hit with a weapon, such as a smite. */
   afterHit?: true
+  /** The area of effect its text names, to draw on the grid. */
+  area?: SpellArea
   /** Its text has you make a spell attack. */
   spellAttack?: true
   /** The save its targets make against your DC, e.g. "Wisdom". */
@@ -154,6 +159,15 @@ function sheetAbility(ability: Ability, stats: PlayablePcStats): SheetAbility {
     ...(ability.save && !ability.attack
       ? { steps: abilitySteps(ability, stats, ability.timing).slice(1) }
       : {}),
+    ...(ability.save && 'area' in ability.save.target
+      ? {
+          area: {
+            shape: ability.save.target.area.shape.key as SpellArea['shape'],
+            size: ability.save.target.area.size,
+            ...(ability.save.target.area.width ? { width: ability.save.target.area.width } : {}),
+          },
+        }
+      : {}),
     when: ability.timing === 'trait' ? 'happens by itself' : capitalized(ability.timing),
     group: ability.attack ? 'damage' : groupOfIntent(ability.intent),
     cost: turnCost(ability.timing),
@@ -177,6 +191,7 @@ function sheetSpell(
   const paragraphs = entry.text.map(contentToText)
   const higher = paragraphs.find((paragraph) => HIGHER_LEVELS.test(paragraph))
   const save = paragraphs.map((paragraph) => SAVE.exec(paragraph)).find(Boolean)
+  const area = spellArea(paragraphs)
   return {
     key,
     name: entry.name,
@@ -199,6 +214,7 @@ function sheetSpell(
       ? { spellAttack: true as const }
       : {}),
     ...(save ? { save: save[1]! } : {}),
+    ...(area ? { area } : {}),
   }
 }
 
