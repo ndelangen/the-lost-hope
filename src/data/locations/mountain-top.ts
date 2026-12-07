@@ -19,5 +19,5 @@ export default createLocation({
       '.',
     ],
   ],
-  map: { url: '/assets/locations/mountain-top.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/mountain-top.jpg', width: 1536, height: 1024 },
 })

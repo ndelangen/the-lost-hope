@@ -15,5 +15,4 @@ export default createLocation({
       '. Its physical nature was never established and is not expected to be revisited.',
     ],
   ],
-  map: { url: '/assets/locations/the-green-light.png', width: 1200, height: 800 },
 })
