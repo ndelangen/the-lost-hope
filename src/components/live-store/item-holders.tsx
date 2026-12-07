@@ -78,7 +78,7 @@ export function DmItemHolders(props: DmItemHoldersProps) {
   )
 }
 
-const PCS = campaignPickablePcs().filter((pc) => pc.playable)
+const PCS = campaignPickablePcs()
 
 function GiveToPc({ item, owner, carrier }: DmItemHoldersProps) {
   const create = useMutation(api.sheets.create)

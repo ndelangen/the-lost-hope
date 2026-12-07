@@ -7,7 +7,7 @@ import { campaignPickablePcs } from '#/lib/play-pickable'
 
 import { api } from '../../../convex/_generated/api'
 
-const PCS = campaignPickablePcs().filter((pc) => pc.playable)
+const PCS = campaignPickablePcs()
 
 /** Every playable PC's pack, by key: undefined while it is fetched, null when it can't be read. */
 function usePacks() {

@@ -11,11 +11,8 @@ import { campaignPickablePcs } from './play-pickable'
 import { sheetFor, type Sheet } from './player-sheet-build'
 import { buildCatalogue } from './player-sheet-catalogue'
 
-/** The characters a pack is made for: everyone a player can pick who has a build. */
-export const playPackKeys = () =>
-  campaignPickablePcs()
-    .filter((pc) => pc.playable)
-    .map((pc) => pc.key)
+/** The characters a pack is made for: everyone a player can pick. */
+export const playPackKeys = () => campaignPickablePcs().map((pc) => pc.key)
 
 /** One character's pack, from the campaign data and the library as they are now. */
 export async function buildPlayPack(key: string): Promise<PlayPack | undefined> {

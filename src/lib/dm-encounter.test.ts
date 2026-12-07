@@ -4,6 +4,7 @@ import { refs } from '#/data/generated/refs.ts'
 import { Scene, SceneBeatFight, type SceneBeat } from '#/definitions/scene'
 
 import {
+  fightParty,
   combatantPlans,
   encounterDifficulty,
   presetScenes,
@@ -32,6 +33,16 @@ const scene = (beats: SceneBeat[]) =>
     setup: [['A keep.']],
     beats,
   })
+
+describe('fightParty', () => {
+  it('offers only active PCs who have a sheet', () => {
+    expect(fightParty().map(({ source }) => source.key)).toEqual(
+      expect.arrayContaining(['auren', 'cassian_veyl', 'devan', 'swift_starblade']),
+    )
+    for (const key of ['fix', 'mr_peace', 'jim'])
+      expect(fightParty().some(({ source }) => source.key === key)).toBe(false)
+  })
+})
 
 describe('sceneFights', () => {
   const parsed = scene([

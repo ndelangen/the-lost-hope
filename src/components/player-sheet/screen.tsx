@@ -180,15 +180,14 @@ export function PlayerSheetScreen() {
     const asked = new URLSearchParams(location.search).get('pc')
     if (!asked) return
     history.replaceState(history.state, '', location.pathname)
-    if (PICKABLE.some((pc) => pc.key === asked && pc.playable))
+    if (PICKABLE.some((pc) => pc.key === asked))
       updateDevice((current) => ({ ...current, pc: asked }))
   }, [updateDevice])
 
   // While the player picks, every pack loads: the sheet opens the moment they tap.
   useEffect(() => {
     if (!picking) return
-    for (const pc of PICKABLE)
-      if (pc.playable) fetchPlayFile(playPackPath(pc.key)).catch(() => undefined)
+    for (const pc of PICKABLE) fetchPlayFile(playPackPath(pc.key)).catch(() => undefined)
   }, [picking])
 
   return (
@@ -240,7 +239,7 @@ function LiveSheet({
   )
   if (!state) return LOADING
   const friends = PICKABLE.filter(
-    (pc) => pc.playable && pc.key !== sheet.key && live.withSheets?.includes(pc.key),
+    (pc) => pc.key !== sheet.key && live.withSheets?.includes(pc.key),
   ).map(({ key, name }) => ({ key, name }))
   return (
     <PlaySheet

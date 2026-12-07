@@ -130,28 +130,25 @@ describe('Devan’s sheet', () => {
 })
 
 describe('the picker', () => {
-  it('hides retired characters and marks those without a build', () => {
+  it('hides retired characters and those without a build', () => {
     const { stats: _stats, ...unbuilt } = pcs.devan
     const picked = pickablePcs({
       b: { ...pcs.devan, name: 'Bea', status: 'active' },
       a: { ...pcs.devan, name: 'Abe', status: 'retired' },
       c: { ...unbuilt, name: 'Ada', status: 'occasional' },
     })
-    expect(picked.map((pc) => [pc.name, pc.playable])).toEqual([
-      ['Ada', false],
-      ['Bea', true],
-    ])
+    expect(picked.map((pc) => pc.name)).toEqual(['Bea'])
   })
 
-  it('lists the campaign’s characters at the table, with a sheet for each one that has a build', () => {
+  it('lists the campaign’s characters at the table who have a sheet', () => {
     const picked = campaignPickablePcs()
-    expect(picked.filter((pc) => pc.playable).map((pc) => pc.key)).toEqual([
+    expect(picked.map((pc) => pc.key)).toEqual([
       'auren',
       'cassian_veyl',
       'devan',
       'swift_starblade',
     ])
-    for (const pc of picked) expect(Boolean(sheetFor(pc.key))).toBe(pc.playable)
+    for (const pc of picked) expect(sheetFor(pc.key)).toBeDefined()
     // Jim is retired: no sheet, even though his numbers are in the data.
     expect(sheetFor('jim')).toBeUndefined()
   })

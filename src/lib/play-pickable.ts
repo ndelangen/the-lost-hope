@@ -9,23 +9,20 @@ export type PickablePc = {
   name: string
   line: string
   avatar?: string
-  /** Whether the campaign data holds a build to make a sheet from. */
-  playable: boolean
 }
 
 /**
- * The characters a player can pick: everyone still at the table (active or occasional), by name.
- * One without a build in the data is listed, but has no sheet to open yet.
+ * The characters a player can pick: everyone still at the table (active or occasional) whose build
+ * is in the data, so they have a sheet, by name.
  */
 export function pickablePcs(all: Readonly<Record<string, PC>>): PickablePc[] {
   return Object.entries(all)
-    .filter(([, pc]) => pc.status !== 'retired')
+    .filter(([, pc]) => pc.status !== 'retired' && playablePc(pc))
     .map(([key, pc]) => ({
       key,
       name: pc.name,
       line: pcStatLine(pc),
       avatar: pc.avatar,
-      playable: Boolean(playablePc(pc)),
     }))
     .toSorted((left, right) => left.name.localeCompare(right.name))
 }

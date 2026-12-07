@@ -10,7 +10,7 @@ import { resolveScene } from '#/lib/dm-campaign'
 import {
   combatantView,
   creatureCandidate,
-  currentParty,
+  fightParty,
   encounterCandidates,
   encounterDifficulty,
   presetScenes,
@@ -112,7 +112,7 @@ export function LiveFight({
       candidates.flatMap(({ source }) => (source.ref === 'pc' ? [] : [creatureCandidate(source)])),
     [candidates],
   )
-  const party = useMemo(currentParty, [])
+  const party = useMemo(fightParty, [])
   const [drawer, setDrawer] = useState<EncounterDrawer>()
   // What just happened at the last turn boundary, and reminders the DM has answered.
   const [turnNotes, setTurnNotes] = useState<TurnNote[]>([])

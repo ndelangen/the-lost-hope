@@ -185,8 +185,17 @@ export type PartyMember = { source: EntityRef<'pc'>; name: string; avatar?: stri
 
 /** The current party: every active PC in the campaign. */
 export function currentParty(): PartyMember[] {
+  return partyMembers((pc) => pc.status === 'active')
+}
+
+/** The PCs the DM can bring into a fight: the current party, without anyone who has no sheet. */
+export function fightParty(): PartyMember[] {
+  return partyMembers((pc) => pc.status === 'active' && Boolean(playablePc(pc)))
+}
+
+function partyMembers(include: (pc: PC) => boolean): PartyMember[] {
   return Object.entries(SOURCE_REGISTRIES.pc)
-    .filter(([, pc]) => pc.status === 'active')
+    .filter(([, pc]) => include(pc))
     .map(([key, pc]) => ({
       source: { ref: 'pc' as const, key },
       name: pc.name,
