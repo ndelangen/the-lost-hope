@@ -13769,6 +13769,7 @@
   "assets/images/maps/master-of-puppets-gun-deck.png": {"sha256":"cd682af9ef582f494839fbbd3b0ef16f8de4698e84eb86d5b5e10f4a5fa94daa","bytes":5285004},
   "assets/images/maps/master-of-puppets-main-deck.png": {"sha256":"a633523d6260d073c667cfbfa68d8a34fbf345de4250a96452c35ac6c2d65991","bytes":5194226},
   "assets/images/maps/mountain-cliff.png": {"sha256":"59c4c2c057365eb6c51a658e2f25ca921c2e5ba428e6574974c1d85039b81341","bytes":4359719},
+  "assets/images/maps/mountain-top.png": {"sha256":"1cb769c7e32afb71da933970eb8ebad9d830c91581f4fe2fddb59f153a7ca8e0","bytes":3018943},
   "assets/images/maps/night-mothers-church.png": {"sha256":"1f38f7c103c890f3b6b2b5d2585939e5cc902e74feff3da8a7334a05d4150c6a","bytes":2984915},
   "assets/images/maps/nimbus-harbour-ferry-quay.png": {"sha256":"13d5d76c2dc963632947c1e29ef6a5588074ae6fccf958ba0d89bae0f6362715","bytes":3592323},
   "assets/images/maps/nimbus-harbour.png": {"sha256":"ef37825a9a6c9b0a1da421fd7b11609ec44b0570d945cdd91e8930bc1e01e50c","bytes":3725542},

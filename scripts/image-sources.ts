@@ -1208,6 +1208,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/mountain-cliff.png',
   },
   {
+    id: 'location-map-mountain-top',
+    role: 'map',
+    logicalSource: '/assets/maps/mountain-top.jpg',
+    repositoryPath: 'assets/images/maps/mountain-top.png',
+  },
+  {
     id: 'location-map-borris-s-gambling-den',
     role: 'map',
     logicalSource: '/assets/maps/borris-s-gambling-den.jpg',
