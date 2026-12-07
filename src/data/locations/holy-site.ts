@@ -17,12 +17,12 @@ export default createLocation({
       '.',
     ],
     [
-      'A holy site between ',
+      'A holy site in a cave inside the mountain, between ',
       refs.locations.mountain_cliff,
       ' and the ',
       refs.locations.puzzle_room,
       '.',
     ],
   ],
-  map: { url: '/assets/locations/holy-site-mountains.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/holy-site.jpg', width: 1536, height: 1024 },
 })

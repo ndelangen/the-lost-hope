@@ -7,6 +7,6 @@ export default createLocation({
   icon: 'gi/GiShower',
   type: 'district',
   parent: refs.locations.fajanet_guildhall,
-  at: [600, 400],
+  at: [175, 680],
   notes: [['A bathroom inside the ', refs.locations.fajanet_guildhall, '.']],
 })
