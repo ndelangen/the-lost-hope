@@ -793,6 +793,7 @@ export const refs = {
     the_withering: ref('card', 'the_withering'),
   },
   games: {
+    bubbles: ref('game', 'bubbles'),
     the_fiddler_s_draw: ref('game', 'the_fiddler_s_draw'),
     twenty_one: ref('game', 'twenty_one'),
   },
