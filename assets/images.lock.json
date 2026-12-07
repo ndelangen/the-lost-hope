@@ -13750,6 +13750,7 @@
   "assets/images/maps/ethium.png": {"sha256":"fd415ad51aa1a7c1001b7715b61cf6cb5b56ed30e16bdc351b3ea74dd4d95231","bytes":9736689},
   "assets/images/maps/fairhaven.png": {"sha256":"0f2102ce222e05d14ea11dfcd6583ac8355f1faf602b90d2bb41d9e72ab4e971","bytes":13522010},
   "assets/images/maps/fajanet-guildhall.png": {"sha256":"8a9b5d9d982b44435c53cf02688293890eee93914513e4ee4ff154146ffdd72d","bytes":2968484},
+  "assets/images/maps/fajanet-tunnels.png": {"sha256":"bbb8192796b830123cf915f0c559566322dcd456b28761f16ed87d4415726cfc","bytes":2395931},
   "assets/images/maps/fajanet.png": {"sha256":"18232ecb87826aa92a2b444529a02a2eb523165078bf4a5527ebbcee8e266a23","bytes":12579984},
   "assets/images/maps/gruumsh-temple-blood-hall.png": {"sha256":"ceec534794cc371d9e7abbcae9153b1d93ea997eb18b92498c597159e338b363","bytes":2917880},
   "assets/images/maps/gruumsh-temple-library.png": {"sha256":"a202b5a85a3fc28662e3ffcdaa6c9f1f49a4e249d735c275099c72047635dbc8","bytes":2479523},
