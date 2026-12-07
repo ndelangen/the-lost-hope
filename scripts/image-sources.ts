@@ -1226,6 +1226,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/the-nest.png',
   },
   {
+    id: 'location-map-trapdoor',
+    role: 'map',
+    logicalSource: '/assets/maps/trapdoor.jpg',
+    repositoryPath: 'assets/images/maps/trapdoor.png',
+  },
+  {
     id: 'location-map-borris-s-gambling-den',
     role: 'map',
     logicalSource: '/assets/maps/borris-s-gambling-den.jpg',
