@@ -1,4 +1,5 @@
 import a_fleet_on_an_empty_sea from './a-fleet-on-an-empty-sea.ts'
+import a_game_of_bubbles from './a-game-of-bubbles.ts'
 import boarded_by_the_battle_cruiser from './boarded-by-the-battle-cruiser.ts'
 import boarding_ride_the_lightning from './boarding-ride-the-lightning.ts'
 import bob_returns_cassian_s_ring from './bob-returns-cassian-s-ring.ts'
@@ -70,6 +71,7 @@ export default {
   a_fleet_on_an_empty_sea,
   welcomed_like_royalty,
   stories_on_the_stage,
+  a_game_of_bubbles,
   we_hope_you_ll_be_back,
   bob_returns_cassian_s_ring,
   boozy_asks_cassian_about_the_dead,

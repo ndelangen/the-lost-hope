@@ -74,6 +74,15 @@ export default createArc({
       scene: refs.scenes.stories_on_the_stage,
     },
     {
+      name: 'A game of Bubbles',
+      hook: [
+        [
+          'A few fishers playing dice wave the party over to their table. Will they sit down and play?',
+        ],
+      ],
+      scene: refs.scenes.a_game_of_bubbles,
+    },
+    {
       name: 'Loopholes in the laws',
       hook: [['The laws are exact words. Can the party get someone out without breaking them?']],
       notes: [

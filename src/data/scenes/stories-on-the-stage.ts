@@ -105,35 +105,6 @@ export default createScene({
         },
       ],
     },
-    {
-      title: 'Dice after the show',
-      lines: [
-        {
-          do: [
-            [
-              'As the hall empties, a few fishers round a low table on the first balcony wave the party over. Shells rattle on the table: they are shaking dice under them.',
-            ],
-          ],
-        },
-        {
-          speaker: refs.npcs.caves_of_steel_fisher,
-          say: [
-            [
-              'You’ve got pearls now! Come, sit, play Bubbles with us. We’ll teach you. Nobody minds losing, we just like the company.',
-            ],
-          ],
-        },
-        {
-          note: [
-            [
-              'Optional, and as short as the table likes: a round or two of ',
-              refs.games.bubbles,
-              ' before bed. The fishers love explaining the rules, cheer every good bluff, and lose their pearls happily.',
-            ],
-          ],
-        },
-      ],
-    },
   ],
   outcomes: [
     {
