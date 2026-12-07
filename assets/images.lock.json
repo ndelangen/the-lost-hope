@@ -13760,6 +13760,7 @@
   "assets/images/maps/gruumsh-war-temple.png": {"sha256":"8ba29db7c9925e83be0bbb6059736693b16621786cd9de9d11f2672226e8c587","bytes":3407062},
   "assets/images/maps/hekra.png": {"sha256":"0607666a22966a5d543c55461d17f2ac5076587ff3248e390ff69adc2144006e","bytes":9156742},
   "assets/images/maps/hekragoth.png": {"sha256":"253ef57befe523de91b4c285b0e6a3187ce16459b00f4c465bb0383121872958","bytes":9245415},
+  "assets/images/maps/holy-site.png": {"sha256":"e630926373348eb2175d4c3acb5ddffb58995495b0c35ad7e17f285e47ea57ff","bytes":3609189},
   "assets/images/maps/jim-s-room-at-skynet-s-second-best-inn.png": {"sha256":"44eacf387627d29ccc0cb05839072855c3194d25a2d85e596f987dcda3ab21d9","bytes":2589089},
   "assets/images/maps/khardum.png": {"sha256":"34df278d54f135317bfe455ee18d1337e66cb4ab9a890734ee343214cec17be4","bytes":9139511},
   "assets/images/maps/korga.png": {"sha256":"646b323f6be2206602c885dd8d7329c0243c0620fd3d1085ae25e2da39773fdf","bytes":9106227},
