@@ -16,7 +16,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       <select
         ref={ref}
         className={cn(
-          'border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/30 h-10 w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border pr-9 pl-3 text-sm font-medium outline-none transition-[color,box-shadow,border-color] focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50',
+          'border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/30 h-10 w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border pr-9 pl-3 text-base font-medium sm:text-sm outline-none transition-[color,box-shadow,border-color] focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50',
           className,
         )}
         {...props}
