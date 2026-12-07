@@ -19,6 +19,8 @@ todos.json
 public/assets/generated-images/
 public/logo192.png
 public/logo512.png
+public/logo-maskable-512.png
+public/apple-touch-icon.png
 public/favicon.ico
 public/social-previews/
 public/_redirects

@@ -172,6 +172,25 @@ function appIcon(source: Buffer, size: number): Promise<Buffer> {
 }
 
 /**
+ * The home-screen icon Android may cut to a circle or a squircle: the mark shrunk into the middle
+ * 70%, so no mask clips the scythe or the shadow.
+ */
+async function maskableAppIcon(source: Buffer, size: number): Promise<Buffer> {
+  const inner = Math.round(size * 0.7)
+  const margin = Math.round((size - inner) / 2)
+  return sharp(await appIcon(source, inner))
+    .extend({
+      top: margin,
+      bottom: margin,
+      left: margin,
+      right: margin,
+      background: APP_ICON_BACKGROUND,
+    })
+    .png({ compressionLevel: 9 })
+    .toBuffer()
+}
+
+/**
  * The app icons and favicon, drawn from the guild-tattoo logo. The favicon's small sizes use the
  * same mark cropped close, so it fills the few pixels it has.
  */
@@ -179,9 +198,11 @@ async function generateOpaqueAppIcons(): Promise<void> {
   const [logo, small] = await Promise.all(
     ['logo.svg', 'logo-small.svg'].map((file) => readFile(join(ROOT, 'assets/images/app', file))),
   )
-  const [logo192, logo512, ...favicon] = await Promise.all([
+  const [logo192, logo512, maskable512, appleTouch, ...favicon] = await Promise.all([
     appIcon(logo, 192),
     appIcon(logo, 512),
+    maskableAppIcon(logo, 512),
+    appIcon(logo, 180),
     appIcon(small, 16),
     appIcon(small, 24),
     appIcon(small, 32),
@@ -190,6 +211,8 @@ async function generateOpaqueAppIcons(): Promise<void> {
   await Promise.all([
     writeFile(join(ROOT, 'public/logo192.png'), logo192),
     writeFile(join(ROOT, 'public/logo512.png'), logo512),
+    writeFile(join(ROOT, 'public/logo-maskable-512.png'), maskable512),
+    writeFile(join(ROOT, 'public/apple-touch-icon.png'), appleTouch),
     writeFile(join(ROOT, 'public/favicon.ico'), await pngToIco(favicon)),
   ])
 }

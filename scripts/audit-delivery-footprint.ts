@@ -161,6 +161,8 @@ async function auditGeneratedImages(): Promise<void> {
   await Promise.all([
     assertOpaque(join(OUTPUT_DIRECTORY, 'logo192.png')),
     assertOpaque(join(OUTPUT_DIRECTORY, 'logo512.png')),
+    assertOpaque(join(OUTPUT_DIRECTORY, 'logo-maskable-512.png')),
+    assertOpaque(join(OUTPUT_DIRECTORY, 'apple-touch-icon.png')),
     assertOpaqueIco(join(OUTPUT_DIRECTORY, 'favicon.ico')),
   ])
   assert(

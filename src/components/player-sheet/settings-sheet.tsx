@@ -6,6 +6,7 @@ import { cn } from '#/lib/utils'
 
 import { BottomSheet } from './bottom-sheet'
 import { PlayButton } from './controls'
+import { HomeScreenSection } from './home-screen-section'
 
 const GROUP_TITLE = 'text-muted-foreground text-xs font-bold tracking-wider uppercase'
 const ROW =
@@ -87,6 +88,8 @@ export function SettingsSheet({
           onToggle={() => onChange({ help: !settings.help })}
         />
       </section>
+
+      <HomeScreenSection />
     </BottomSheet>
   )
 }

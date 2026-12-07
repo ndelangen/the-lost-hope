@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 
 import { storedPc } from '#/components/player-sheet/use-device-store'
 import { SecretCodeGate } from '#/components/secret-code-gate'
+import { listenForInstallPrompt } from '#/lib/home-screen'
 import { fetchPlayFile, playPackPath } from '#/lib/play-pack'
 
 /**
@@ -16,6 +17,9 @@ const PlayerSheetScreen = lazy(() =>
   })),
 )
 
+// Android's install offer comes once, early: keep it for the Settings pane's Install button.
+listenForInstallPrompt()
+
 export const Route = createFileRoute('/play')({
   ssr: false,
   head: () => ({
@@ -27,7 +31,14 @@ export const Route = createFileRoute('/play')({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1, viewport-fit=cover',
       },
+      // Put on a home screen, the sheet opens as its own app; on an iPhone the page runs under
+      // the clock, which the screen's top inset keeps clear.
+      { name: 'mobile-web-app-capable', content: 'yes' },
+      { name: 'apple-mobile-web-app-capable', content: 'yes' },
+      { name: 'apple-mobile-web-app-title', content: 'Lost Hope' },
+      { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
     ],
+    links: [{ rel: 'manifest', href: '/play.webmanifest' }],
   }),
   loader: loadStoredPack,
   component: PlayPage,
