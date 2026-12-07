@@ -58,6 +58,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/vehicles/celesta.webp',
   },
   {
+    id: 'vehicles-the-fairhaven-boat',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/the-fairhaven-boat.webp',
+    repositoryPath: 'assets/images/content/vehicles/the-fairhaven-boat.webp',
+  },
+  {
     id: 'vehicles-caves-of-steel-subship',
     role: 'avatar',
     logicalSource: '/assets/vehicles/caves-of-steel-subship.webp',
