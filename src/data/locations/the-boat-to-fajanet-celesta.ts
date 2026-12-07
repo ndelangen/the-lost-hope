@@ -21,5 +21,5 @@ export default createLocation({
       '.',
     ],
   ],
-  map: { url: '/assets/locations/the-boat.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/celesta-deck.jpg', width: 1536, height: 1024 },
 })
