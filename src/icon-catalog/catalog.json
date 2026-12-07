@@ -134337,7 +134337,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/energy-shield.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -136972,6 +136973,7 @@
       "usedIn": [
         "src/data/locations/feywild.ts",
         "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx",
         "src/lib/location-icons.tsx"
       ]
     },
@@ -148651,7 +148653,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/gauntlet.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -172323,7 +172326,8 @@
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/lightning-arc.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -175833,6 +175837,7 @@
       "usedIn": [
         "src/data/items/steve-mace-of-returning.ts",
         "src/data/pcs/devan.ts",
+        "src/lib/ability-icons.tsx",
         "src/lib/item-icons.tsx",
         "src/lib/stat-block.test.ts"
       ]
@@ -176425,6 +176430,7 @@
       "usedIn": [
         "src/data/organizations/lucky-palm.ts",
         "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx",
         "src/lib/organization-icons.tsx"
       ]
     },
@@ -206734,7 +206740,8 @@
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/robot-golem.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -213666,6 +213673,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/shaking-hands.html",
       "usedIn": [
+        "src/data/scenes/a-game-of-bubbles.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
@@ -215177,7 +215185,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/shield-reflect.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -234766,6 +234775,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/take-my-money.html",
       "usedIn": [
+        "src/data/scenes/a-game-of-bubbles.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-clogged-mill.ts",
@@ -239160,7 +239170,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/thunder-blade.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -239268,7 +239279,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/thunder-struck.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -248866,7 +248878,8 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/vine-whip.html",
       "usedIn": [
         "src/data/library/monsters/arcana-unleashed.ts",
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -270285,6 +270298,7 @@
         "src/components/dm/shop/shop-panel.tsx",
         "src/components/library/creature-option-toggles.tsx",
         "src/components/player-screen/jims-letter-words-control.tsx",
+        "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/player-sheet/settings-sheet.tsx"
       ]
@@ -277110,7 +277124,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/compass",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/home-screen-section.tsx"
+      ]
     },
     {
       "id": "lucide/Component",
@@ -280104,7 +280120,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/download",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/home-screen-section.tsx"
+      ]
     },
     {
       "id": "lucide/DraftingCompass",
@@ -280870,7 +280888,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/ellipsis-vertical",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/home-screen-section.tsx"
+      ]
     },
     {
       "id": "lucide/EmiratiDirham",
@@ -291553,7 +291573,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/info",
       "usedIn": [
-        "src/components/dm/scene-script.tsx"
+        "src/components/dm/scene-script.tsx",
+        "src/components/player-sheet/home-screen-section.tsx"
       ]
     },
     {
@@ -310392,7 +310413,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/share",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/home-screen-section.tsx"
+      ]
     },
     {
       "id": "lucide/Share2",
@@ -312548,7 +312571,9 @@
       "classification": "marked-for-deletion",
       "classificationReason": "Manually marked for deletion from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/smartphone",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/home-screen-section.tsx"
+      ]
     },
     {
       "id": "lucide/SmartphoneCharging",
@@ -318433,7 +318458,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/square-plus",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/home-screen-section.tsx"
+      ]
     },
     {
       "id": "lucide/SquarePower",

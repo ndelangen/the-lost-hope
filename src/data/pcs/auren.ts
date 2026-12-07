@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createPC } from '#/definitions/pc.ts'
 
@@ -31,6 +32,32 @@ export default createPC({
       perception: 'proficient',
     },
     damageResistances: [refs.rules.poison],
+    spells: [
+      { spell: libraryRefs.spells.shocking_grasp, class: 'artificer', ability: 'shocking-grasp' },
+      {
+        spell: libraryRefs.spells.magic_missile,
+        class: 'artificer',
+        alwaysPrepared: true,
+        ability: 'magic-missile',
+      },
+      {
+        spell: libraryRefs.spells.thunderwave,
+        class: 'artificer',
+        alwaysPrepared: true,
+        ability: 'thunderwave',
+      },
+      { spell: libraryRefs.spells.faerie_fire, class: 'artificer', ability: 'faerie-fire' },
+      { spell: libraryRefs.spells.grease, class: 'artificer', ability: 'grease' },
+      { spell: libraryRefs.spells.hideous_laughter, class: 'wizard', ability: 'hideous-laughter' },
+      {
+        spell: libraryRefs.spells.entangle,
+        class: 'artificer',
+        free: { uses: 1, recharge: 'Long rest' },
+        ability: 'entangle',
+      },
+      { spell: libraryRefs.spells.cure_wounds, class: 'artificer', ability: 'cure-wounds' },
+      { spell: libraryRefs.spells.shield, class: 'wizard', ability: 'shield' },
+    ],
     abilities: [
       {
         key: 'constructed-resilience',

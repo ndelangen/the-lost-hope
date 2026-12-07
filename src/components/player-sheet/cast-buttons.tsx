@@ -35,6 +35,8 @@ export function CastButtons({
   const best = suggestedCast(options)
   const pact = options.some((option) => option.kind === 'pact')
   const { Icon, tone } = GROUP_LOOK[spell.group]
+  // A cantrip or an at-will spell never runs out, so it shows no count.
+  const unlimited = spell.level === 0 || Boolean(spell.atWill)
   return (
     <div className="grid gap-1.5">
       {spell.concentration ? (
@@ -98,12 +100,18 @@ export function CastButtons({
                   ? `Level ${option.level} slot`
                   : option.kind === 'pact'
                     ? `Level ${option.level} pact slot`
-                    : HOW[option.kind]}
+                    : option.kind === 'free' && unlimited
+                      ? 'Cast it'
+                      : HOW[option.kind]}
               </span>
               <small className="text-muted-foreground text-xs font-semibold tabular-nums">
                 {option.kind === 'ritual'
                   ? '10 minutes longer, no slot'
-                  : `${option.left} of ${option.max} left`}
+                  : option.kind === 'free' && unlimited
+                    ? spell.level === 0
+                      ? 'A cantrip: no slot, as often as you like'
+                      : 'No slot, as often as you like'
+                    : `${option.left} of ${option.max} left`}
                 {bigger && spell.higherLevels ? ` · ${spell.higherLevels}` : ''}
               </small>
             </PlayButton>

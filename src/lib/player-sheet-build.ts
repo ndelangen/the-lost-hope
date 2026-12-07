@@ -7,6 +7,7 @@ import type { Spell } from '#/definitions/library'
 import type { PC } from '#/definitions/pc'
 import type { CreatureAbility, PcSpell, StatBlock } from '#/definitions/stat-block'
 
+import { abilitySteps, type DmStep } from './ability-steps'
 import { contentToText, effectsOn, pcStatLine } from './campaign'
 import { spells as librarySpells } from './library-spells'
 import { playablePc, preparedLimitOf, proficiencyLines } from './pc-build'
@@ -38,6 +39,11 @@ type Ability = z.infer<typeof CreatureAbility>
 export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text'> & {
   /** "Bonus action", or how a trait shows up. */
   when: string
+  /**
+   * What happens when you use it, step by step, for one that makes its targets save: who it
+   * catches, the save and your DC, and what a failure does. Its text is in the steps.
+   */
+  steps?: readonly DmStep[]
   group: ActionGroup
   cost: TurnCost
 }
@@ -61,6 +67,10 @@ export type SheetSpell = RulesSpell & {
   group: ActionGroup
   /** It is cast right after you hit with a weapon, such as a smite. */
   afterHit?: true
+  /** Its text has you make a spell attack. */
+  spellAttack?: true
+  /** The save its targets make against your DC, e.g. "Wisdom". */
+  save?: string
 }
 
 /** A lasting effect the campaign put on the character, such as a card's mark. */
@@ -129,15 +139,21 @@ export type Sheet = PlayRules & {
 }
 
 const HIGHER_LEVELS = /^Using a Higher-Level Spell Slot\.\s*/
+/** The first save a spell's text calls for, e.g. "Wisdom saving throw". */
+const SAVE = /\b(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw/
 
 const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
-function sheetAbility(ability: Ability): SheetAbility {
+function sheetAbility(ability: Ability, stats: PlayablePcStats): SheetAbility {
   return {
     key: ability.key,
     name: ability.name,
     icon: ability.icon,
     text: ability.text,
+    // The sheet says what it costs on its own, so the steps start after that.
+    ...(ability.save && !ability.attack
+      ? { steps: abilitySteps(ability, stats, ability.timing).slice(1) }
+      : {}),
     when: ability.timing === 'trait' ? 'happens by itself' : capitalized(ability.timing),
     group: ability.attack ? 'damage' : groupOfIntent(ability.intent),
     cost: turnCost(ability.timing),
@@ -160,6 +176,7 @@ function sheetSpell(
 ): SheetSpell {
   const paragraphs = entry.text.map(contentToText)
   const higher = paragraphs.find((paragraph) => HIGHER_LEVELS.test(paragraph))
+  const save = paragraphs.map((paragraph) => SAVE.exec(paragraph)).find(Boolean)
   return {
     key,
     name: entry.name,
@@ -178,6 +195,10 @@ function sheetSpell(
     group: spellGroup(paragraphs[0] ?? ''),
     ...(/\bRitual\b/.test(entry.castingTime) ? { ritual: true as const } : {}),
     ...(/after hitting/i.test(entry.castingTime) ? { afterHit: true as const } : {}),
+    ...(paragraphs.some((paragraph) => /spell attack/i.test(paragraph))
+      ? { spellAttack: true as const }
+      : {}),
+    ...(save ? { save: save[1]! } : {}),
   }
 }
 
@@ -301,12 +322,18 @@ export function buildSheet(input: {
     sheetSpells,
     usable: limitedAbilities
       .filter((ability) => ability.timing !== 'trait')
-      .map((ability) => ({ ...sheetAbility(ability), lingers: lingering(ability) })),
-    automatic: limitedAbilities.filter((ability) => ability.timing === 'trait').map(sheetAbility),
-    features: active.filter((ability) => ability.timing !== 'trait').map(sheetAbility),
-    traits: active.filter((ability) => ability.timing === 'trait').map(sheetAbility),
+      .map((ability) => ({ ...sheetAbility(ability, stats), lingers: lingering(ability) })),
+    automatic: limitedAbilities
+      .filter((ability) => ability.timing === 'trait')
+      .map((ability) => sheetAbility(ability, stats)),
+    features: active
+      .filter((ability) => ability.timing !== 'trait')
+      .map((ability) => sheetAbility(ability, stats)),
+    traits: active
+      .filter((ability) => ability.timing === 'trait')
+      .map((ability) => sheetAbility(ability, stats)),
     healingPools: pools.map((ability) => ({
-      ...sheetAbility(ability),
+      ...sheetAbility(ability, stats),
       max: ability.pool!,
       curesPoison: ability.text.some((token) => isRuleRef(token) && token.key === 'poisoned'),
     })),
@@ -316,7 +343,7 @@ export function buildSheet(input: {
       .map((ability) => {
         const attack = deriveAttack(ability.attack!, stats)
         return {
-          ...sheetAbility(ability),
+          ...sheetAbility(ability, stats),
           bonus: attack.bonus,
           roll: attack.damage.map((damage) => damage.roll).join(' + '),
           damage: attack.damage

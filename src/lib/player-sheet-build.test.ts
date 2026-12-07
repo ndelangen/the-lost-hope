@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import items from '#/data/items/_index'
 import pcs from '#/data/pcs/_index'
 
+import { plainSteps } from './ability-steps'
 import { loadAllEquipment } from './library-equipment'
 import { loadAllMagicItems } from './library-magic-items'
 import { campaignPickablePcs, pickablePcs } from './play-pickable'
@@ -180,12 +181,44 @@ describe('the other characters’ sheets', () => {
     ])
   })
 
+  it('gives Auren his spells from the library, with the save his targets make', () => {
+    const auren = sheetFor('auren')!
+    expect(auren.sheetSpells.hideous_laughter).toMatchObject({
+      level: 1,
+      concentration: true,
+      save: 'Wisdom',
+    })
+    expect(auren.sheetSpells.shocking_grasp).toMatchObject({ spellAttack: true })
+    expect(auren.alwaysPrepared).toEqual(['shocking_grasp', 'magic_missile', 'thunderwave'])
+    expect(auren.startsPrepared).toContain('hideous_laughter')
+    expect(auren.features.map((ability) => ability.key)).not.toContain('hideous-laughter')
+  })
+
+  it('explains an ability that makes its targets save, step by step with the DC', () => {
+    const cassian = sheetFor('cassian_veyl')!
+    const sliver = cassian.features.find((ability) => ability.key === 'mind-sliver')!
+    expect(plainSteps(sliver.steps!)).toEqual([
+      'Pick one creature within 60 ft.',
+      'The target rolls a DC 15 Intelligence saving throw: d20 + its Intelligence save bonus. 15 or higher succeeds.',
+      expect.stringMatching(/^Fail: take 7 psychic damage \(or roll 2d6\)/),
+      'Success: nothing happens.',
+    ])
+  })
+
   it('builds Swift’s sheet', () => {
     expect(sheetFor('swift_starblade')).toMatchObject({ name: 'Swift Starblade' })
   })
 })
 
 describe('the sheet’s item catalogue', () => {
+  it('says what a magic item does, past the line of facts its book prints first', async () => {
+    const catalogue = buildCatalogue({}, new Map(), await loadAllMagicItems())
+    const staff = catalogue.find(
+      (entry) => entry.id === 'magicItem:staff_of_defense_lost_mine_of_phandelver',
+    )!
+    expect(staff.about).toMatch(/^Staff, rare · This slender, hollow staff/)
+  })
+
   it('names every item by the ref the live store keeps, and finds items by name', async () => {
     const catalogue = buildCatalogue(items, await loadAllEquipment(), await loadAllMagicItems())
     expect(catalogue.map((entry) => itemRefOf(entry.id).ref)).toEqual(

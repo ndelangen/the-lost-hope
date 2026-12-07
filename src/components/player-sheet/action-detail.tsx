@@ -2,6 +2,7 @@ import { Minus, Plus, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
+import { AbilitySteps } from '#/components/dm/encounter/ability-steps'
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import {
   adjustUses,
@@ -83,12 +84,29 @@ export function ActionDetail({
   )
 }
 
+/**
+ * What an ability does: for one that makes its targets save, the steps from who it catches to
+ * what a failure does, with your DC worked in; otherwise its own words.
+ */
 function AbilityText({ ability, sheet }: { ability: SheetAbility; sheet: Sheet }) {
+  if (ability.steps?.length) return <AbilitySteps steps={ability.steps} block={sheet.block} />
   return ability.text.length ? (
     <p>
       <AbilityTextView text={ability.text} block={sheet.block} />
     </p>
   ) : null
+}
+
+/** Your own numbers for a spell: what you add to its attack roll, or the DC its targets save against. */
+function spellNumbers(spell: SheetSpell, sheet: Sheet): string | undefined {
+  const attack = spell.spellAttack && sheet.spellAttack !== undefined
+  const parts = [
+    ...(attack ? [`roll a d20 ${signed(sheet.spellAttack!)} to hit`] : []),
+    ...(spell.save && sheet.spellSaveDc !== undefined
+      ? [`targets make a ${spell.save} save against your DC ${sheet.spellSaveDc}`]
+      : []),
+  ]
+  return parts.length ? `For you: ${parts.join('; ')}.` : undefined
 }
 
 /** The attack's numbers with what is on you worked in, and what a hit lets you add. */
@@ -170,6 +188,7 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
     `Lasts: ${spell.entry.duration}`,
   ]
   const long = spell.entry.text.length > SPELL_LEAD
+  const numbers = spellNumbers(spell, sheet)
   return (
     <>
       <CastButtons
@@ -188,6 +207,7 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
         content={whole ? spell.entry.text : spell.entry.text.slice(0, SPELL_LEAD)}
         className="text-[15px]"
       />
+      {numbers ? <p className="text-[15px] font-semibold">{numbers}</p> : null}
       {long ? (
         <div>
           <button

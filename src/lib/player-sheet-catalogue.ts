@@ -58,6 +58,13 @@ export function healingDice(name: string, text: string): string | undefined {
 const firstParagraph = (content: unknown) =>
   Array.isArray(content) && content.length > 0 ? contentToText(content[0]) : ''
 
+/** A line of facts a book prints above an item's description: "Weight · 3 lb". */
+const FACT_LINE = /^[^.]{1,60}·[^.]{1,40}$/
+
+/** The item's first paragraph that says what it is or does, past any line of facts. */
+const firstDescription = (content: readonly unknown[]) =>
+  content.map(contentToText).find((paragraph) => paragraph && !FACT_LINE.test(paragraph)) ?? ''
+
 function equipmentAbout(item: Equipment) {
   const weapon = item.weapon
   const stats = weapon
@@ -81,7 +88,9 @@ function magicUse(item: MagicItem): CatalogueEntry['use'] {
 }
 
 function magicAbout(item: MagicItem) {
-  return [`${item.category}, ${item.rarity}`, firstParagraph(item.text)].filter(Boolean).join(' · ')
+  return [`${item.category}, ${item.rarity}`, firstDescription(item.text)]
+    .filter(Boolean)
+    .join(' · ')
 }
 
 const byName = (left: CatalogueEntry, right: CatalogueEntry) => left.name.localeCompare(right.name)

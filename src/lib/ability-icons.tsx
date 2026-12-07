@@ -12,6 +12,17 @@ import {
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import {
+  GiEnergyShield,
+  GiFairyWand,
+  GiGauntlet,
+  GiLightningArc,
+  GiMaceHead,
+  GiMagicPalm,
+  GiRobotGolem,
+  GiShieldReflect,
+  GiThunderBlade,
+  GiThunderStruck,
+  GiVineWhip,
   GiAngelWings,
   GiBatWing,
   GiBattleAxe,
@@ -119,6 +130,17 @@ type AbilityIcon = ComponentType<{ className?: string; 'aria-hidden'?: boolean }
 
 /** Curated icon-catalog registry for stat-block abilities. Icons depict the individual ability. */
 export const ABILITY_ICONS: Record<string, AbilityIcon> = {
+  'gi/GiEnergyShield': GiEnergyShield,
+  'gi/GiFairyWand': GiFairyWand,
+  'gi/GiGauntlet': GiGauntlet,
+  'gi/GiLightningArc': GiLightningArc,
+  'gi/GiMaceHead': GiMaceHead,
+  'gi/GiMagicPalm': GiMagicPalm,
+  'gi/GiRobotGolem': GiRobotGolem,
+  'gi/GiShieldReflect': GiShieldReflect,
+  'gi/GiThunderBlade': GiThunderBlade,
+  'gi/GiThunderStruck': GiThunderStruck,
+  'gi/GiVineWhip': GiVineWhip,
   'gi/GiAnthem': GiAnthem,
   'gi/GiFootTrip': GiFootTrip,
   'gi/GiKnightBanner': GiKnightBanner,
