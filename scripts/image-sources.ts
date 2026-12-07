@@ -52,6 +52,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/vehicles/the-flying-whale.webp',
   },
   {
+    id: 'vehicles-celesta',
+    role: 'avatar',
+    logicalSource: '/assets/vehicles/celesta.webp',
+    repositoryPath: 'assets/images/content/vehicles/celesta.webp',
+  },
+  {
     id: 'vehicles-caves-of-steel-subship',
     role: 'avatar',
     logicalSource: '/assets/vehicles/caves-of-steel-subship.webp',
