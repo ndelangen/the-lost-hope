@@ -24,6 +24,9 @@ export default createGame({
       'Whoever just lost a die says who bids first in the next round. In the first round, the guest says. Both roll again.',
     ],
     ['Down to one die, you lose, and the winner takes both stakes.'],
+    [
+      'Onlookers may bet pearls on either player with a friend of the fisher, at even money: a winning bet doubles its pearls.',
+    ],
   ],
   dealing: [
     [
