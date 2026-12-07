@@ -1,6 +1,8 @@
 import { Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { ReactNode } from 'react'
 
+import { SpellUnfold } from '#/components/spell-term'
+import type { EntityRef } from '#/definitions/kind'
 import type { Ability } from '#/definitions/stat-block'
 import { ABILITY_ICONS } from '#/lib/ability-icons'
 import { attackReach } from '#/lib/ability-index'
@@ -108,11 +110,14 @@ export function AbilityDetail({
   uses,
   block,
   describe,
+  spell,
   className,
   children,
 }: {
   title: ReactNode
   ability: Ability
+  /** The library spell this ability writes out, which the DM can unfold and read whole. */
+  spell?: EntityRef<'spell'>
   note?: string
   uses?: AbilityUses
   block: DerivedStatBlock
@@ -152,6 +157,7 @@ export function AbilityDetail({
           </p>
         )}
       </div>
+      {spell ? <SpellUnfold spell={spell} /> : null}
       {/* The steps already say when it comes back. */}
       {note || (ability.recharge && !steps) ? (
         <p className="text-muted-foreground text-sm">

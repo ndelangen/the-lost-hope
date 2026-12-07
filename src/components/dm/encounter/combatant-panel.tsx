@@ -2,6 +2,7 @@ import { ExternalLink, Heart, RotateCcw, ScrollText, Shield, UserMinus } from 'l
 import type { ReactNode } from 'react'
 
 import { RuleTerm } from '#/components/rule-term'
+import { SpellTerm } from '#/components/spell-term'
 import { refs } from '#/data/generated/refs'
 import type { Ability } from '#/definitions/stat-block'
 import { abilityIndex } from '#/lib/ability-index'
@@ -10,6 +11,7 @@ import type { CombatantView } from '#/lib/dm-encounter'
 import type { LiveStats, UseCount } from '#/lib/encounter'
 import type { AbilityId } from '#/lib/encounter-combat'
 import { hpFraction } from '#/lib/encounter-focus'
+import { pcSpellLinks } from '#/lib/pc-spell-links'
 import { cn } from '#/lib/utils'
 
 import { AbilityQuickList } from '../ability-quick-list'
@@ -79,6 +81,7 @@ export function CombatantPanel({
   const focus = useDensity() === 'focus'
   const { stats, derived: block } = combatant
   const abilities = stats?.abilities ?? []
+  const spellLinks = pcSpellLinks(stats)
   const open = abilities.find((ability) => abilityKey(ability.timing, ability.name) === openAbility)
   // Legendary and lair actions have a row of their own above the roster.
   const quickGroups = stats
@@ -107,6 +110,7 @@ export function CombatantPanel({
           }
         }
         block={block!}
+        spell={spellLinks.byAbility[open.key]}
         describe={describeReferences(stats!, block!, counts, actions.use)}
       >
         {applyEffects ? (
@@ -260,6 +264,18 @@ export function CombatantPanel({
             detail={detail}
           />
         </div>
+      ) : null}
+
+      {spellLinks.unwritten.length ? (
+        <p className={cn('leading-relaxed', focus ? 'text-base' : 'text-sm')}>
+          <span className="text-muted-foreground font-semibold">Also knows: </span>
+          {spellLinks.unwritten.map((spell, index) => (
+            <span key={spell.key}>
+              {index ? ', ' : null}
+              <SpellTerm spell={spell} />
+            </span>
+          ))}
+        </p>
       ) : null}
 
       {stats && block ? (

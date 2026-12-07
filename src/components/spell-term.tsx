@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
 import { HoverPreview } from '#/components/ui/hover-preview'
@@ -29,15 +29,7 @@ export function SpellTerm({ spell: ref }: { spell: EntityRef<'spell'> }) {
       content={
         loaded ? (
           <span className="grid max-w-md gap-1.5 py-0.5 text-sm leading-snug font-normal">
-            <span className="flex items-baseline justify-between gap-3">
-              <strong className="text-base">{loaded.spell.name}</strong>
-              <span className="text-muted-foreground text-xs">{loaded.label}</span>
-            </span>
-            <span className="text-muted-foreground text-xs">
-              {loaded.spell.castingTime} · {loaded.spell.range} · {loaded.spell.components} ·{' '}
-              {loaded.spell.duration}
-            </span>
-            <ContentRenderer content={loaded.spell.text} />
+            <SpellFacts spell={loaded.spell} label={loaded.label} />
           </span>
         ) : (
           name
@@ -53,5 +45,60 @@ export function SpellTerm({ spell: ref }: { spell: EntityRef<'spell'> }) {
         {name}
       </button>
     </HoverPreview>
+  )
+}
+
+/** A spell's name, level, casting facts and its text as the book prints it. */
+function SpellFacts({ spell, label }: { spell: Spell; label: string }) {
+  return (
+    <>
+      <span className="flex items-baseline justify-between gap-3">
+        <strong className="text-base">{spell.name}</strong>
+        <span className="text-muted-foreground text-xs">{label}</span>
+      </span>
+      <span className="text-muted-foreground text-xs">
+        {spell.castingTime} · {spell.range} · {spell.components} · {spell.duration}
+      </span>
+      <ContentRenderer content={spell.text} />
+    </>
+  )
+}
+
+/**
+ * The library spell an ability writes out, folded under it: open it to read the whole spell. Its
+ * text loads when opened.
+ */
+export function SpellUnfold({ spell: ref }: { spell: EntityRef<'spell'> }) {
+  const [open, setOpen] = useState(false)
+  const [loaded, setLoaded] = useState<{ spell: Spell; label: string } | undefined>()
+  useEffect(() => {
+    if (!open || loaded) return
+    let live = true
+    void Promise.all([loadSpell(ref), import('#/lib/spell-level-label')]).then(
+      ([spell, { spellLevelLabel }]) => {
+        if (live && spell) setLoaded({ spell, label: spellLevelLabel(spell) })
+      },
+    )
+    return () => {
+      live = false
+    }
+  }, [open, loaded, ref])
+  const name = spellNames[ref.key] ?? ref.key
+  return (
+    <div className="grid gap-1.5">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="cursor-pointer justify-self-start text-sm font-semibold underline underline-offset-2"
+      >
+        {open ? `Hide the spell` : `Read the whole spell: ${name}`}
+      </button>
+      {open ? (
+        <div className="border-border grid gap-1.5 border-l-2 pl-3 text-sm leading-snug">
+          {loaded ? <SpellFacts spell={loaded.spell} label={loaded.label} /> : <span>{name}…</span>}
+        </div>
+      ) : null}
+    </div>
   )
 }
