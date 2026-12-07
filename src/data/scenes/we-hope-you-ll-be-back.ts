@@ -4,6 +4,7 @@ import { create as createScene } from '#/definitions/scene.ts'
 export default createScene({
   name: 'We hope you’ll be back',
   location: refs.locations.the_abyss,
+  illustrations: ['/assets/scenes/we-hope-you-ll-be-back.webp'],
   npcs: [refs.npcs.caves_of_steel_fisher],
   setup: [
     [
@@ -19,6 +20,7 @@ export default createScene({
   beats: [
     {
       title: 'We hope you’ll be back',
+      illustrations: ['/assets/scenes/we-hope-you-ll-be-back.webp'],
       lines: [
         {
           do: [

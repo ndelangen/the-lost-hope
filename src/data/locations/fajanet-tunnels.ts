@@ -9,5 +9,5 @@ export default createLocation({
   parent: refs.locations.fajanet,
   at: [660, 900],
   notes: [['A network of underground tunnels, reached via ', refs.locations.trapdoor, '.']],
-  map: { url: '/assets/locations/fajanet-tunnels.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/fajanet-tunnels.jpg', width: 1536, height: 1024 },
 })
