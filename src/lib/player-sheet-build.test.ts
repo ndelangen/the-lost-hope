@@ -189,9 +189,13 @@ describe('the other characters’ sheets', () => {
       save: 'Wisdom',
     })
     expect(auren.sheetSpells.shocking_grasp).toMatchObject({ spellAttack: true })
-    expect(auren.alwaysPrepared).toEqual(['shocking_grasp', 'magic_missile', 'thunderwave'])
-    // He knows more 1st-level spells than he can prepare, so a new sheet lets him choose.
-    expect(auren.startsPrepared).toEqual([])
+    expect(auren.alwaysPrepared).toEqual([
+      'shocking_grasp',
+      'magic_missile',
+      'thunderwave',
+      'entangle',
+    ])
+    expect(auren.startsPrepared).toContain('hideous_laughter')
     expect(auren.features.map((ability) => ability.key)).not.toContain('hideous-laughter')
   })
 

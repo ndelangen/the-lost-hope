@@ -52,6 +52,7 @@ export default createPC({
       {
         spell: libraryRefs.spells.entangle,
         class: 'artificer',
+        alwaysPrepared: true,
         free: { uses: 1, recharge: 'Long rest' },
         ability: 'entangle',
       },
