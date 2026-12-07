@@ -5,7 +5,6 @@ export default createPC({
   name: 'Revin "klapper" Grumblefist',
   player: 'Matthijs',
   url: 'https://www.dndbeyond.com/characters/159958404',
-  avatar: '/assets/pcs/revin.png',
   status: 'retired',
   species: 'Dwarf',
   classes: [{ class: 'monk' }],
