@@ -141,10 +141,10 @@ export default createNPC({
   stats: {
     size: 'medium',
     type: 'humanoid',
-    cr: '15',
+    cr: '14',
     ac: 16,
     armor: 'mage armor',
-    hitDice: '41d8',
+    hitDice: '34d8',
     speed: {
       walk: 30,
     },
@@ -210,7 +210,7 @@ export default createNPC({
         icon: 'gi/GiWizardStaff',
         intent: 'damage',
         text: [
-          'Four ',
+          'Three ',
           {
             ability: 'necrotic-burst',
           },
@@ -264,7 +264,7 @@ export default createNPC({
           ability: 'con',
           dc: 'int',
           target: { area: { shape: refs.rules.sphere, size: 60 }, range: 150 },
-          onFail: { damage: [{ dice: '10d8', type: refs.rules.necrotic }] },
+          onFail: { damage: [{ dice: '8d8', type: refs.rules.necrotic }] },
           onSuccess: 'half',
         },
         uses: 1,
@@ -313,7 +313,7 @@ export default createNPC({
     source: {
       adaptedFrom: ['srd-2024_archmage'],
       changes:
-        'A long-lived but fading necromancer, the weakest of the thirteen marshals in land, army and influence, but personally a Necromancer Archmage (Arcana Unleashed, CR 15). Necrotic instead of force bursts, and no undead to command or create (he has no army). His strength goes into holding the rift, so he keeps only two Legendary Resistances and a weaker Grant a Favour. He can bring one of his adventurers back from death once a day. His true species is unknown.',
+        'A long-lived but fading necromancer, the weakest of the thirteen marshals in land, army and influence, but personally close to a Necromancer Archmage (Arcana Unleashed, CR 15), pulled down to CR 14: fewer hit points, three bursts and a 6th-level Circle of Death. Necrotic instead of force bursts, and no undead to command or create (he has no army). His strength goes into holding the rift, so he keeps only two Legendary Resistances and a weaker Grant a Favour. He can bring one of his adventurers back from death once a day. His true species is unknown.',
     },
   },
 })
