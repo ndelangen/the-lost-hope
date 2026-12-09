@@ -92,7 +92,11 @@ export default createArc({
           ' has all five stones and speaks QUIET without a sound?',
         ],
       ],
-      notes: [['Not decided yet.']],
+      notes: [
+        [
+          'Behind the door is the second leak, sealed long before the Second Great War (see the leaking shadow arc). What opening the door does is not decided yet.',
+        ],
+      ],
     },
   ],
 })
