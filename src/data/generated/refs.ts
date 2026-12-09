@@ -316,6 +316,7 @@ export const refs = {
     faceless_shadow: ref('npc', 'faceless_shadow'),
     frog_medicine_man_of_verdant_haven: ref('npc', 'frog_medicine_man_of_verdant_haven'),
     giggles: ref('npc', 'giggles'),
+    gnome_dust_harvesters: ref('npc', 'gnome_dust_harvesters'),
     goblin_grass_keepers: ref('npc', 'goblin_grass_keepers'),
     gridswald: ref('npc', 'gridswald'),
     gruumsh_high_priest: ref('npc', 'gruumsh_high_priest'),

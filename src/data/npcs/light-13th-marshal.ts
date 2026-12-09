@@ -58,7 +58,11 @@ export default createNPC({
       ' easier. He warns every party at the start of a meeting that the conversation has a price they are not paying. He keeps no secrets from a recruited party, so he says who pays as soon as they ask directly: what he is always writing, or what happens while he is not writing.',
     ],
     [
-      'He produces Arcane Dust and supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand. Only ',
+      'Arcane Dust comes only from ',
+      refs.locations.fajanet,
+      ', where ',
+      refs.npcs.gnome_dust_harvesters,
+      ' gather it, and he supplies it to the other twelve marshals, and to no one else. That is the deal. Stopping at once is impossible. He tried to stop production before: enough marshals united against him that his land and people were invaded, and he had to concede. Now he supplies it as they demand. Only ',
       refs.npcs.the_1st_marshal,
       ' refuses her share.',
     ],
@@ -69,6 +73,11 @@ export default createNPC({
       'He is not allowed to hold land. After the invasion his land was taken from him in plain view, and the public believes all of it is gone. In truth he keeps one small sliver, ',
       refs.locations.fajanet,
       ', only because the twelve could not agree how to divide it, how to enforce the ban, or who would answer for the shadow if they took it. Few people even know Fajanet exists. So the rumours are mostly true: what the world sees and what is real differ only by that sliver.',
+    ],
+    [
+      'He is the weakest of the thirteen marshals, and the twelve have already beaten him once, in the invasion. They keep him alive only because he regulates the rift: the thin place at ',
+      refs.locations.fajanet,
+      ' where the Entropy Plane leaks through. He threatens that if he dies, one of two things happens: the rift opens and the shadow spreads over their lands, or the Dust stops, because only he holds the leak steady and only he can open the portals that deliver it. They cannot be sure which. Neither is acceptable to any marshal, though some care more than others, and for different reasons.',
     ],
     [
       'Corruption among the marshals is rampant and open. A secondary market in Dust exists, and there is nothing he can do about it.',
@@ -107,7 +116,6 @@ export default createNPC({
       refs.events.n2_e025,
       '), he said he had no idea what they meant. That was a lie.',
     ],
-    ['Still open: why the twelve cannot simply kill him.'],
   ],
   memberships: [
     {

@@ -15,14 +15,9 @@ export default createNPC({
   ],
   background: [
     [
-      'They are the Dust collectors of ',
-      refs.locations.fajanet,
-      '. In the morning the shadow condenses on their grass, and they gather the Dust it leaves.',
-    ],
-    [
-      'They go inside at night. In the early morning they wait for the shadow to condense into Dust: once it has, it no longer takes anyone. Then they come out and do their routine of cleaning and upkeeping the grass. Writing protects only against Arcane Dust, and ',
-      refs.npcs.light_13th_marshal,
-      ' writes them first. Every night their names, thoughts and dreams are the first lines in his books. That is the deal: they harvest the Dust, and he remembers them. Because what he remembers he holds, they partly belong to him, and that is part of why they guard their turf so fiercely.',
+      'They keep the grass. The Dust that condenses on it at dawn is gathered by ',
+      refs.npcs.gnome_dust_harvesters,
+      ', not by them.',
     ],
   ],
   stats: {

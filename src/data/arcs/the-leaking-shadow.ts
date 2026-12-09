@@ -40,6 +40,13 @@ export default createArc({
       'Entropy here is disconnection, not rot: being lost, isolated, alone and detached, losing yourself and your ties to others, giving up, emotions decaying, empathy fading, until only an emotionless husk is left. The Dust does exactly this to its users. Arcane Dust is entropy gone solid, something like voidstone.',
     ],
     [
+      'The name hides it. ',
+      refs.npcs.gnome_dust_harvesters,
+      ' harvest the condensed voidstone and named it Arcane Dust, so that nobody would ask where it comes from. It powers the machines of the world. Infusing it into energy crystals is new, experimental and unstable: ',
+      refs.vehicles.ride_the_lightning,
+      ' is one such hybrid.',
+    ],
+    [
       'There used to be a second leak, near ',
       refs.locations.verdant_haven,
       '. It was closed long before the Second Great War, before anyone had learned to make Dust, so ',

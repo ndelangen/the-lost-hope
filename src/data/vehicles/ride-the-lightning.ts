@@ -40,7 +40,7 @@ export default createVehicle({
       ', comes out to find that almost no time has passed outside.',
     ],
     [
-      'Whoever looks at the crystal very carefully can see that it is infused with Arcane Dust. The ship is a hybrid of the two ways of powering large machinery, and crystals are the more antiquated of the two.',
+      'Whoever looks at the crystal very carefully can see that it is infused with Arcane Dust. The ship is a hybrid of the two ways of powering large machinery, and crystals are the more antiquated of the two. Infusing Dust into a crystal is new, experimental and unstable.',
     ],
   ],
 })

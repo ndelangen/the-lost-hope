@@ -34,6 +34,7 @@ import faceless_shadow from './faceless-shadow.ts'
 import flyn_etchersen from './flyn-etchersen.ts'
 import frog_medicine_man_of_verdant_haven from './frog-medicine-man-of-verdant-haven.ts'
 import giggles from './giggles.ts'
+import gnome_dust_harvesters from './gnome-dust-harvesters.ts'
 import goblin_grass_keepers from './goblin-grass-keepers.ts'
 import gridswald from './gridswald.ts'
 import grimgor_the_bloody from './grimgor-the-bloody.ts'
@@ -159,6 +160,7 @@ export default {
   faceless_shadow,
   frog_medicine_man_of_verdant_haven,
   giggles,
+  gnome_dust_harvesters,
   goblin_grass_keepers,
   gridswald,
   gruumsh_high_priest,
