@@ -17,6 +17,12 @@ export default createNPC({
       rank: '12th Marshal',
     },
   ],
+  background: [
+    ['Its army includes ', refs.organizations.drakemoor_dino_riders, '.'],
+    [
+      'Of all the marshals it is the most interested in the ability of Arcane Dust to warp time. How that works is not known yet.',
+    ],
+  ],
   stats: {
     size: 'gargantuan',
     type: 'dragon',

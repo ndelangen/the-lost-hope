@@ -214,8 +214,8 @@ Build one only when the party pushes on it.
   - _Context:_ Roberto implicated Mortimer in the Hand’s gradual takeover during the interrogation that ended in his death. His splinter-cell claim is settled (it is the Father’s cover story), but the Mortimer part is not.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
-- **What is the Continent of the Dead?**
-  - _Context:_ Roberto claimed that it lies across the Sea of Unknown, but the reliability and meaning of the name are unconfirmed.
+- **Who is the lich of the Continent of the Dead, and where is its phylactery?**
+  - _Context:_ Settled 2026-12-09: the continent is the realm of the 3rd Marshal, a lich whose undead burn Arcane Dust; the land was killed to make it undying, and killing it lets the land live again. Its name, what it was before, and where its phylactery is are not decided.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
 - **What is the unidentified floating island near the snowy mountain peak?**
@@ -513,3 +513,15 @@ Build one only when the party pushes on it.
 - What did Jim know about Light, and how did the Hand track the party?
   - Jim’s decoded farewell warns that Light knows more than he tells them. Separately, Auren says he obtained Hand documents recording the party’s movements. Neither statement reveals Light’s hidden plan or confirms that Roberto’s pages themselves reveal a location.
   - Part 1, 01:35 through 01:42. Both remain attributed accounts, with no DM explanation imported into player events.
+
+- **How does Arcane Dust warp time, and where do Drakemoor's dinosaurs come from?**
+  - _Context:_ The 12th Marshal is the marshal most interested in Dust's ability to warp time, and the Drakemoor Dino Riders are part of its army. The DM chose to keep how it works a mystery for now (2026-12-09).
+  - _Session:_ none
+
+- **What is the dark blot in the night sky?**
+  - _Context:_ Fajanet has an observatory, and astronomers there and elsewhere, and many NPCs, remark that the night sky shows something like a dark blot. Nothing more is decided (2026-12-09).
+  - _Session:_ none
+
+- **What are the names of the 2nd to 10th Marshals, and what does Silencio make that the other dwarf realms need?**
+  - _Context:_ The seats were settled on 2026-12-09 (see Marshals' Court) with titles only: world trees, lich, elders' moot, deep king, High Jarl, Shah, Archon, machine mind, orc marshal. Each dwarf realm makes something the others cannot do without; Silencio's good is not chosen.
+  - _Session:_ none

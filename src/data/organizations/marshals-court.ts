@@ -1,3 +1,4 @@
+import { refs } from '#/data/generated/refs.ts'
 import { create as createOrganization } from '#/definitions/organization.ts'
 
 export default createOrganization({
@@ -9,6 +10,49 @@ export default createOrganization({
   ],
   background: [
     ['A marshal’s number is its seniority on the Court: the 1st joined first, the 13th last.'],
+    [
+      'The seats in order: ',
+      refs.npcs.the_1st_marshal,
+      ' of ',
+      refs.locations.tombe,
+      '; the 2nd, the world trees of ',
+      refs.locations.khardum,
+      '; the 3rd, the lich of the ',
+      refs.locations.continent_of_the_dead,
+      '; the 4th, the elders’ moot of ',
+      refs.locations.ehoz,
+      '; the 5th, the deep king of ',
+      refs.locations.silencio,
+      '; the 6th, the High Jarl of ',
+      refs.locations.hekragoth,
+      '; the 7th, the Shah of ',
+      refs.locations.vharzakar,
+      '; the 8th, the Archon of ',
+      refs.locations.aetherion,
+      '; the 9th, the machine mind of ',
+      refs.locations.korgar,
+      '; the 10th, the orc marshal of ',
+      refs.locations.selane,
+      '; ',
+      refs.npcs.the_11th_marshal,
+      ' of ',
+      refs.locations.the_marshal_s_waters,
+      '; ',
+      refs.npcs.the_12th_marshal,
+      ' of ',
+      refs.locations.drakemoor,
+      '; and ',
+      refs.npcs.light_13th_marshal,
+      '. A number belongs to the seat, so a realm keeps it when its ruler changes.',
+    ],
+    [
+      'The six dwarf marshals (Ehoz, Silencio, Hekragoth, Vharzakar, Aetherion and Korgar), whose dwarves and machines won the Second Great War over the elves, are the main stage of the world. They are caught in a stalemate, like a cold war, with feuds between them. The other marshals barely matter.',
+    ],
+    [
+      'The stalemate holds from two sides. Arcane Dust cannot be hoarded and ',
+      refs.npcs.light_13th_marshal,
+      ' delivers each marshal’s share, so nobody can build up for a decisive first strike: each fears the others’ surprise attack, keeps its fleets ready, and burns more Dust. And each dwarf realm makes something the others cannot do without, so war with one cuts all of them off. They feud through trade, spying and border raids instead.',
+    ],
     [
       'The marshals themselves meet rarely, if at all, these days. The party is unlikely ever to attend; they would only hear the Court referred to.',
     ],

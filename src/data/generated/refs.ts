@@ -668,6 +668,10 @@ export const refs = {
     the_crown_of_tombe: ref('organization', 'the_crown_of_tombe'),
     les_echappes: ref('organization', 'les_echappes'),
     the_knights_of_the_crown: ref('organization', 'the_knights_of_the_crown'),
+    drakemoor_dino_riders: ref('organization', 'drakemoor_dino_riders'),
+    hell_s_brokers: ref('organization', 'hell_s_brokers'),
+    the_vharzakar_hive: ref('organization', 'the_vharzakar_hive'),
+    the_wandering_elves: ref('organization', 'the_wandering_elves'),
   },
   items: {
     nimbus_casino_vip_card: ref('item', 'nimbus_casino_vip_card'),

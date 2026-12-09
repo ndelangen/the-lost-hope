@@ -16,7 +16,9 @@ export default createArc({
     [
       'Pillar: twelve marshals each hold a piece of the world and burn Dust to stop the others winning, so nobody is allowed to win and nothing has needed inventing since the Second Great War. The exception is ',
       refs.npcs.the_1st_marshal,
-      ', which takes no Dust and stays out of it. Only the 1st, 11th and 12th have faces yet.',
+      ', which takes no Dust and stays out of it. The six dwarf marshals and their cold war are the main stage (see ',
+      refs.organizations.marshals_court,
+      ').',
     ],
   ],
   notes: [

@@ -20,4 +20,12 @@ export default createLocation({
       '; the reliability of this claim is unconfirmed.',
     ],
   ],
+  background: [
+    [
+      'The realm of the 3rd Marshal, a lich. Its armies and servants are undead that burn Arcane Dust like fuel, since Dust is entropy turned solid. They need no food, and the lich wants more Dust every year. There are no souls left here to save.',
+    ],
+    [
+      'The land was killed to make the lich undying: that is the curse. Killing the lich lets the land live again. Finding its phylactery is the hard part.',
+    ],
+  ],
 })
