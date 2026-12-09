@@ -43,7 +43,7 @@ export default createOrganization({
       refs.locations.drakemoor,
       '; and ',
       refs.npcs.light_13th_marshal,
-      '. A number belongs to the seat, so a realm keeps it when its ruler changes.',
+      '. A number belongs to the seat, so a realm keeps it when its ruler changes. The names of the 2nd to 10th Marshals are not chosen yet.',
     ],
     [
       'The six dwarf marshals (Ehoz, Silencio, Hekragoth, Vharzakar, Aetherion and Korgar), whose dwarves and machines won the Second Great War over the elves, are the main stage of the world. They are caught in a stalemate, like a cold war, with feuds between them. The other marshals barely matter.',
@@ -51,7 +51,7 @@ export default createOrganization({
     [
       'The stalemate holds from two sides. Arcane Dust cannot be hoarded and ',
       refs.npcs.light_13th_marshal,
-      ' delivers each marshal’s share, so nobody can build up for a decisive first strike: each fears the others’ surprise attack, keeps its fleets ready, and burns more Dust. And each dwarf realm makes something the others cannot do without, so war with one cuts all of them off. They feud through trade, spying and border raids instead.',
+      ' delivers each marshal’s share, so nobody can build up for a decisive first strike: each fears the others’ surprise attack, keeps its fleets ready, and burns more Dust. And each dwarf realm makes something the others cannot do without, so war with one cuts all of them off. They feud through trade, spying and border raids instead. What Silencio makes for the others is not chosen yet.',
     ],
     [
       'The marshals themselves meet rarely, if at all, these days. The party is unlikely ever to attend; they would only hear the Court referred to.',

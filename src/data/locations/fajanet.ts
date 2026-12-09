@@ -18,7 +18,7 @@ export default createLocation({
   ],
   background: [
     [
-      'Fajanet has an observatory. Its astronomers, like those at observatories elsewhere and many ordinary people, see something like a dark blot in the night sky.',
+      'Fajanet has an observatory. Its astronomers, like those at observatories elsewhere and many ordinary people, see something like a dark blot in the night sky. What it is has not been decided.',
     ],
   ],
   illustration: '/assets/locations/fajanet-illustration.webp',
