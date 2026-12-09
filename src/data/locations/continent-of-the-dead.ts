@@ -22,10 +22,14 @@ export default createLocation({
   ],
   background: [
     [
-      'The realm of the 3rd Marshal, a lich. Its armies and servants are undead that burn Arcane Dust like fuel, since Dust is entropy turned solid. They need no food, and the lich wants more Dust every year. There are no souls left here to save.',
+      'Its coasts are held by Violet Fungus Necrohulks, so no landing by sea survives. Inland, a Gulthias Blight and the blights it seeds kill the land: that is the curse, spreading. Their servants are blights and drained husks that drink Arcane Dust through their roots. There are no souls left here to save.',
     ],
     [
-      'The land was killed to make the lich undying: that is the curse. Killing the lich lets the land live again. Finding its phylactery is the hard part.',
+      'At the heart of the continent is the realm of the 3rd Marshal, the evil there. It burns Arcane Dust to wear a second thin place into the world. ',
+      refs.npcs.light_13th_marshal,
+      ' holds ',
+      refs.locations.fajanet,
+      ' steady, but the day he puts down his pen, the 3rd Marshal opens its own rift with no one to regulate it. It must be killed before Light’s plan can succeed. What it is has not been decided.',
     ],
   ],
 })

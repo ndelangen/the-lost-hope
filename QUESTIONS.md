@@ -214,8 +214,8 @@ Build one only when the party pushes on it.
   - _Context:_ Roberto implicated Mortimer in the Hand’s gradual takeover during the interrogation that ended in his death. His splinter-cell claim is settled (it is the Father’s cover story), but the Mortimer part is not.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
-- **Who is the lich of the Continent of the Dead, and where is its phylactery?**
-  - _Context:_ Settled 2026-12-09: the continent is the realm of the 3rd Marshal, a lich whose undead burn Arcane Dust; the land was killed to make it undying, and killing it lets the land live again. Its name, what it was before, and where its phylactery is are not decided.
+- **What is the 3rd Marshal, the evil at the heart of the Continent of the Dead?**
+  - _Context:_ Settled 2026-12-09: Violet Fungus Necrohulks hold the coasts, a Gulthias Blight and its blights kill the land, and at the heart the 3rd Marshal burns Arcane Dust to wear open a second rift, which it would open the day Light puts down his pen, so it must be killed first. What it is (a lich was set aside) is not decided.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
 - **What is the unidentified floating island near the snowy mountain peak?**
@@ -523,5 +523,5 @@ Build one only when the party pushes on it.
   - _Session:_ none
 
 - **What are the names of the 2nd to 10th Marshals, and what does Silencio make that the other dwarf realms need?**
-  - _Context:_ The seats were settled on 2026-12-09 (see Marshals' Court) with titles only: world trees, lich, elders' moot, deep king, High Jarl, Shah, Archon, machine mind, orc marshal. Each dwarf realm makes something the others cannot do without; Silencio's good is not chosen.
+  - _Context:_ The seats were settled on 2026-12-09 (see Marshals' Court) with titles only: world trees, the heart's evil, elders' moot, deep king, High Jarl, Shah, Archon, machine mind, orc marshal. Each dwarf realm makes something the others cannot do without; Silencio's good is not chosen.
   - _Session:_ none

@@ -17,7 +17,7 @@ export default createOrganization({
       refs.locations.tombe,
       '; the 2nd, the world trees of ',
       refs.locations.khardum,
-      '; the 3rd, the lich of the ',
+      '; the 3rd, the evil at the heart of the ',
       refs.locations.continent_of_the_dead,
       '; the 4th, the elders’ moot of ',
       refs.locations.ehoz,
