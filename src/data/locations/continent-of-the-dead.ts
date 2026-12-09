@@ -25,11 +25,11 @@ export default createLocation({
       'Its coasts are held by Violet Fungus Necrohulks, so no landing by sea survives. Inland, a Gulthias Blight and the blights it seeds kill the land: that is the curse, spreading. Their servants are blights and drained husks that drink Arcane Dust through their roots. There are no souls left here to save.',
     ],
     [
-      'At the heart of the continent is the realm of the 3rd Marshal, the evil there. It burns Arcane Dust to wear a second thin place into the world. ',
+      'At the heart of the continent is the realm of the 3rd Marshal, the evil there. It burns Arcane Dust to wear a second thin place into the world, a rift of its own, and that rift is not ready yet. ',
       refs.npcs.light_13th_marshal,
-      ' holds ',
+      ' holds the rift at ',
       refs.locations.fajanet,
-      ' steady, but the day he puts down his pen, the 3rd Marshal opens its own rift with no one to regulate it. It must be killed before Light’s plan can succeed. What it is has not been decided.',
+      '. If he shuts it, he forces the 3rd Marshal’s hand: it must attempt its own rift before it is ready, which could open a much bigger rift than intended. So it must be killed before Light’s plan can succeed. What it is has not been decided.',
     ],
   ],
 })

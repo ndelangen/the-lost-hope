@@ -215,7 +215,7 @@ Build one only when the party pushes on it.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
 - **What is the 3rd Marshal, the evil at the heart of the Continent of the Dead?**
-  - _Context:_ Settled 2026-12-09: Violet Fungus Necrohulks hold the coasts, a Gulthias Blight and its blights kill the land, and at the heart the 3rd Marshal burns Arcane Dust to wear open a second rift, which it would open the day Light puts down his pen, so it must be killed first. What it is (a lich was set aside) is not decided.
+  - _Context:_ Settled 2026-12-09: Violet Fungus Necrohulks hold the coasts, a Gulthias Blight and its blights kill the land, and at the heart the 3rd Marshal burns Arcane Dust to wear open a second rift that is not ready yet; if Light shuts his rift at Fajanet, it is forced to attempt early and could open a much bigger rift than intended, so it must be killed first. What it is (a lich was set aside) is not decided.
   - _Session:_ 9 ([n2-e076](/events/devan-interrogates-and-kills-roberto))
 
 - **What is the unidentified floating island near the snowy mountain peak?**
