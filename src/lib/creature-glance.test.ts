@@ -32,7 +32,8 @@ describe('creature glance', () => {
       {
         group: 'turn',
         name: 'Shield Bash',
-        summary: '+7, 9 bludgeoning · A Large or smaller target is Prone.',
+        summary:
+          '+7, 9 bludgeoning · A Large or smaller target must pass a DC 15 Dexterity save or fall Prone.',
       },
       {
         group: 'reaction',

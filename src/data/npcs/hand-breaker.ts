@@ -76,7 +76,7 @@ export default createNPC({
         text: [
           'A Large or smaller target must pass a ',
           { dc: 'str', save: 'dex' },
-          ' Dexterity save or be ',
+          ' Dexterity save or fall ',
           { effect: 'knocked-prone' },
           '.',
         ],
