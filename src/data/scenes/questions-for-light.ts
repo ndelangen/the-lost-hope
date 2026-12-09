@@ -369,6 +369,28 @@ export default createScene({
       ],
     },
     {
+      icon: 'gi/GiPathDistance',
+      when: [['They ask him where ', refs.pcs.jim, ' is.']],
+      response: [
+        [
+          '“I can track every adventurer by their tattoo. ',
+          refs.pcs.jim,
+          '’s is right outside the guildhall in Rustmoor, the one you came through.”',
+        ],
+        [
+          'It is true, and it is all the tattoo tells him. It sits on ',
+          refs.pcs.jim,
+          '’s cut-out tongue, in the box ',
+          refs.pcs.fix,
+          ' is holding outside the ',
+          refs.locations.rustmoor_guildhall,
+          ' (',
+          refs.scenes.fix_s_last_delivery,
+          '). If they go out now, they find her there.',
+        ],
+      ],
+    },
+    {
       icon: 'gi/GiHoodedFigure',
       when: [['They ask who ', refs.npcs.the_father, ' is.']],
       response: [

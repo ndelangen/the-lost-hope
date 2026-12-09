@@ -14,8 +14,8 @@ const round = (dc: number) => ({
 
 export default createScene({
   name: 'Fix’s last delivery',
-  location: refs.locations.skynet_s_second_best_inn,
-  alternateLocations: [refs.locations.rustmoor],
+  location: refs.locations.rustmoor_guildhall,
+  alternateLocations: [refs.locations.skynet_s_second_best_inn],
   illustrations: ['/assets/scenes/fix-s-last-delivery.webp'],
   setup: [
     [
@@ -23,12 +23,20 @@ export default createScene({
       refs.organizations.the_eyeless_hand,
       ' sends ',
       refs.pcs.fix,
-      ' to find them, against her will. The inn is a stand-in: play it wherever they are.',
+      ' to find them, against her will. She waits with the box right outside the ',
+      refs.locations.rustmoor_guildhall,
+      '. If the party has gone elsewhere by then, the inn is a stand-in: play it wherever they are.',
     ],
     [
       'It comes on the party’s second evening in ',
       refs.locations.rustmoor,
-      ', or wherever else they have gone by then. ',
+      ', or sooner if they go out to her: asked where ',
+      refs.pcs.jim,
+      ' is, ',
+      refs.npcs.light_13th_marshal,
+      ' tells them his tattoo is right outside the guildhall (',
+      refs.scenes.questions_for_light,
+      '). ',
       refs.pcs.auren,
       ' never met ',
       refs.pcs.jim,
