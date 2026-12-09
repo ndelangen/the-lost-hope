@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createNPC } from '#/definitions/npc.ts'
 
@@ -140,22 +141,23 @@ export default createNPC({
   stats: {
     size: 'medium',
     type: 'humanoid',
-    cr: '12',
-    ac: 15,
+    cr: '15',
+    ac: 16,
     armor: 'mage armor',
-    hitDice: '20d8',
+    hitDice: '41d8',
     speed: {
       walk: 30,
     },
     scores: {
-      str: 8,
-      dex: 12,
+      str: 10,
+      dex: 16,
       con: 12,
       int: 22,
       wis: 20,
       cha: 16,
     },
     saves: {
+      con: 'proficient',
       int: 'proficient',
       wis: 'proficient',
     },
@@ -186,6 +188,13 @@ export default createNPC({
         effects: [],
       },
       {
+        key: 'magic-resistance',
+        name: 'Magic Resistance',
+        timing: 'trait',
+        icon: 'gi/GiEnergyShield',
+        text: [refs.rules.advantage, ' on saving throws against spells and other magical effects.'],
+      },
+      {
         key: 'legendary-resistance',
         name: 'Legendary Resistance',
         timing: 'trait',
@@ -201,11 +210,15 @@ export default createNPC({
         icon: 'gi/GiWizardStaff',
         intent: 'damage',
         text: [
-          'Three ',
+          'Four ',
           {
             ability: 'necrotic-burst',
           },
-          ' attacks.',
+          ' attacks. He can replace one of them with ',
+          {
+            ability: 'blight',
+          },
+          '.',
         ],
       },
       {
@@ -220,11 +233,25 @@ export default createNPC({
           range: [120, 120],
           damage: [
             {
-              dice: '4d10',
+              dice: '3d10',
               type: refs.rules.necrotic,
               addModifier: true,
             },
           ],
+        },
+      },
+      {
+        key: 'blight',
+        name: 'Blight',
+        timing: 'action',
+        icon: 'gi/GiDeathSkull',
+        intent: 'damage',
+        save: {
+          ability: 'con',
+          dc: 'int',
+          target: { creatures: 1, range: 30 },
+          onFail: { damage: [{ dice: '8d8', type: refs.rules.necrotic }] },
+          onSuccess: 'half',
         },
       },
       {
@@ -237,7 +264,7 @@ export default createNPC({
           ability: 'con',
           dc: 'int',
           target: { area: { shape: refs.rules.sphere, size: 60 }, range: 150 },
-          onFail: { damage: [{ dice: '8d8', type: refs.rules.necrotic }] },
+          onFail: { damage: [{ dice: '10d8', type: refs.rules.necrotic }] },
           onSuccess: 'half',
         },
         uses: 1,
@@ -268,22 +295,25 @@ export default createNPC({
         ],
       },
       {
-        key: 'grim-harvest',
-        name: 'Grim Harvest',
+        key: 'protective-magic',
+        name: 'Protective Magic',
         timing: 'reaction',
-        icon: 'gi/GiDeathSkull',
-        intent: 'healing',
+        icon: 'gi/GiShieldReflect',
         text: [
-          'Once per turn, when he kills a creature with necrotic damage, he regains 2d8 ',
-          refs.rules.hit_points,
-          '.',
+          'He casts ',
+          libraryRefs.spells.counterspell,
+          ' or ',
+          libraryRefs.spells.shield,
+          ' in response to its trigger.',
         ],
+        uses: 3,
+        recharge: 'Long rest',
       },
     ],
     source: {
       adaptedFrom: ['srd-2024_archmage'],
       changes:
-        'A long-lived but fading necromancer, weakest of the thirteen marshals: the attacks of the Necromancer Wizard (Monsters of the Multiverse) at a marshal’s level, with no undead servants (he has no army). His strength goes into holding the rift, so he keeps only two Legendary Resistances, one Circle of Death a day, and a weaker Grant a Favour. He can bring one of his adventurers back from death once a day. His true species is unknown.',
+        'A long-lived but fading necromancer, the weakest of the thirteen marshals in land, army and influence, but personally a Necromancer Archmage (Arcana Unleashed, CR 15). Necrotic instead of force bursts, and no undead to command or create (he has no army). His strength goes into holding the rift, so he keeps only two Legendary Resistances and a weaker Grant a Favour. He can bring one of his adventurers back from death once a day. His true species is unknown.',
     },
   },
 })
