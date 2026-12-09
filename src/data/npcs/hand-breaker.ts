@@ -73,12 +73,18 @@ export default createNPC({
           ability: 'str',
           damage: [{ dice: '2d4', type: refs.rules.bludgeoning, addModifier: true }],
         },
-        text: ['A Large or smaller target is ', { effect: 'knocked-prone' }, '.'],
+        text: [
+          'A Large or smaller target must pass a ',
+          { dc: 'str', save: 'dex' },
+          ' Dexterity save or be ',
+          { effect: 'knocked-prone' },
+          '.',
+        ],
         effects: [
           {
             key: 'knocked-prone',
             name: 'Knocked prone',
-            lands: { on: 'hit' },
+            lands: { on: 'save', save: 'dex', dc: 'str' },
             conditions: [refs.rules.prone],
             lasts: { kind: 'until-removed' },
           },
@@ -95,7 +101,7 @@ export default createNPC({
     source: {
       adaptedFrom: ['srd-2024_gladiator'],
       changes:
-        'A Hand enforcer sent to bring down big targets: a chain flail instead of spears, a shield bash that knocks a Large target prone too, and it can knock out instead of kill.',
+        'A Hand enforcer sent to bring down big targets: a chain flail instead of spears, a shield bash that knocks a Large target prone too unless it passes a Dexterity save, and it can knock out instead of kill.',
     },
   },
 })
