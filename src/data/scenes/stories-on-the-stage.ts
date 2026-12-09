@@ -63,9 +63,6 @@ export default createScene({
             [
               'The people keep pressing for real stories, true ones, not tall tales. That is the hidden aim: the characters tell their true backstories, and the rest of the party hears them too, often for the first time. If a story sounds made up, the crowd calls out for the true one.',
             ],
-            [
-              'When a player tells a real, character-defining story, that character gains a level. A short anecdote earns pearls, not the level.',
-            ],
             ['What the party tells them is all the people will ever have of the outside.'],
             ['Keep time, and rate each story as it is told.'],
           ],
