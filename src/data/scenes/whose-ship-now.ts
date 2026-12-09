@@ -65,6 +65,15 @@ export default createScene({
             ],
           ],
         },
+        {
+          note: [
+            [
+              'The reward for taking ',
+              refs.vehicles.ride_the_lightning,
+              ': every PC gains a level, from 5 to 6. Tell the players at the end of the session, and they level up their sheets before the next one.',
+            ],
+          ],
+        },
       ],
     },
     {
