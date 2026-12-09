@@ -189,7 +189,12 @@ describe('the other characters’ sheets', () => {
       save: 'Wisdom',
     })
     expect(auren.sheetSpells.shocking_grasp).toMatchObject({ spellAttack: true })
-    expect(auren.alwaysPrepared).toEqual(['shocking_grasp', 'magic_missile', 'thunderwave'])
+    expect(auren.alwaysPrepared).toEqual([
+      'shocking_grasp',
+      'magic_missile',
+      'thunderwave',
+      'entangle',
+    ])
     expect(auren.startsPrepared).toContain('hideous_laughter')
     expect(auren.features.map((ability) => ability.key)).not.toContain('hideous-laughter')
   })

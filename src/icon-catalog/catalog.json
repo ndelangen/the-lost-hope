@@ -215185,7 +215185,6 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/shield-reflect.html",
       "usedIn": [
-        "src/data/pcs/auren.ts",
         "src/lib/ability-icons.tsx"
       ]
     },
