@@ -47,6 +47,13 @@ export default createNPC({
   ],
   background: [
     [
+      'He was an adventurer of the ',
+      refs.organizations.adventurers_guild,
+      ' and a close ally of ',
+      refs.npcs.light_13th_marshal,
+      ', who trusted him too soon and told him the secret of writing people down. He found a way to change, subtly, how people are reconnected to the material plane: he alters their memories slightly, to align them with his goals.',
+    ],
+    [
       'He can raise people from the dead easily, through necromancers who work for him. Death is no escape from him, and a deal with those necromancers puts a person under his control, as it did ',
       refs.pcs.fix,
       '.',
@@ -77,11 +84,7 @@ export default createNPC({
       ' accepts that place, he gets it. If he keeps resisting, he is treated as a tool, kept alive only for his skill, and the moment he can be replaced he is killed.',
     ],
     ['Everything below is working ideas from brainstorming. Not settled.'],
-    [
-      'He may be a past adventurer who learned the secret of ',
-      refs.npcs.light_13th_marshal,
-      ' and the shadow. He pushes more drug use to learn more, and in that way rivals Light.',
-    ],
+    ['He pushes more drug use to learn more, and in that way rivals Light.'],
     [
       '',
       refs.organizations.the_eyeless_hand,

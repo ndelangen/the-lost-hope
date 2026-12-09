@@ -23,6 +23,11 @@ export default createOrganization({
       'Through the guild Light looks for people who can align with him: people willing to do a temporary evil, working against peace, so that he can then do a very great evil and end Arcane Dust for good. He needs them in the right places, to help keep the world balanced at the moment he stops writing and to make sure no united front forms against him.',
     ],
     [
+      'The guild has two layers. The public one is what people join: its members get jobs across the world. It is a facade, a public organization for the one below to hide behind. It is also the training ground that filters who may enter the organization below: who can be trusted. Light is careful because he once trusted someone too soon, the adventurer who became ',
+      refs.npcs.the_father,
+      '.',
+    ],
+    [
       'Light keeps track of every member. The guild posts ordinary jobs everywhere, and they earn him favours. It also makes it normal for guild members to travel far and wide.',
     ],
     [
