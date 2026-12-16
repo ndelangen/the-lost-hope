@@ -84042,7 +84042,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ants.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/organizations/the-vharzakar-hive.ts"
+      ]
     },
     {
       "id": "gi/GiAnubis",
@@ -124294,6 +124296,7 @@
         "src/data/library/monsters/waterdeep-dragon-heist.ts",
         "src/data/library/monsters/waterdeep-dungeon-of-the-mad-mage.ts",
         "src/data/npcs/celeste.ts",
+        "src/data/npcs/light-13th-marshal.ts",
         "src/data/pcs/cassian-veyl.ts",
         "src/data/pcs/jim.ts",
         "src/data/rules/damage-types.ts",
@@ -125484,7 +125487,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/devil-mask.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/organizations/hell-s-brokers.ts"
+      ]
     },
     {
       "id": "gi/GiDew",
@@ -134337,6 +134342,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/energy-shield.html",
       "usedIn": [
+        "src/data/npcs/light-13th-marshal.ts",
         "src/data/pcs/auren.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -159776,7 +159782,6 @@
       "usedIn": [
         "src/data/beasts/ghast.ts",
         "src/data/npcs/gruumsh-high-priest.ts",
-        "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/npcs/the-12th-marshal.ts",
         "src/data/pcs/devan.ts",
@@ -188602,7 +188607,9 @@
       "classification": "useful",
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/old-wagon.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/organizations/the-wandering-elves.ts"
+      ]
     },
     {
       "id": "gi/GiOlive",
@@ -200452,7 +200459,6 @@
         "src/data/npcs/hex.ts",
         "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/knukkles.ts",
-        "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/lord-malachar.ts",
         "src/data/npcs/misha.ts",
         "src/data/npcs/onana-tempest.ts",
@@ -213620,6 +213626,7 @@
         "src/data/events/n2-e127.ts",
         "src/data/locations/serpent-eclipse-shadow-arena.ts",
         "src/data/npcs/hand-spellbinder.ts",
+        "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
@@ -215186,6 +215193,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/shield-reflect.html",
       "usedIn": [
+        "src/data/npcs/light-13th-marshal.ts",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -218038,6 +218046,7 @@
       "usedIn": [
         "src/data/npcs/blackbeard.ts",
         "src/data/npcs/grimgor-the-bloody.ts",
+        "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/lord-malachar.ts",
         "src/data/vehicles/kill-em-all.ts",
         "src/lib/ability-icons.tsx",
@@ -231589,7 +231598,6 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/sunbeams.html",
       "usedIn": [
         "src/data/beasts/sir-fabulous-divine-steed.ts",
-        "src/data/npcs/light-13th-marshal.ts",
         "src/data/pcs/devan.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/player-sheet-build.test.ts"
@@ -247738,7 +247746,9 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/velociraptor.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/organizations/drakemoor-dino-riders.ts"
+      ]
     },
     {
       "id": "gi/GiVelociraptorTracks",
@@ -254838,6 +254848,7 @@
         "src/data/library/owned/dragonlance-shadow-of-the-dragon-queen/hrigg-roundrook.ts",
         "src/data/library/owned/dragonlance-shadow-of-the-dragon-queen/tem-temble.ts",
         "src/data/npcs/frog-medicine-man-of-verdant-haven.ts",
+        "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/the-1st-marshal.ts",
         "src/data/pcs/swift-starblade.ts",
         "src/lib/ability-icons.tsx"
