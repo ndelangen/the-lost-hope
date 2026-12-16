@@ -12,5 +12,5 @@ export default createLocation({
     ['A working-class tavern.'],
     ['A ground-floor common room with second-floor rooms for travelers.'],
   ],
-  map: { url: '/assets/locations/the-tavern.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/the-nest.jpg', width: 1536, height: 1024 },
 })

@@ -9,5 +9,5 @@ export default createLocation({
   parent: refs.locations.reve,
   at: [1880, 1360],
   notes: [['A puzzle room with 5 elements chasing each other.']],
-  map: { url: '/assets/locations/puzzle-room-mountain.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/puzzle-room.jpg', width: 1536, height: 1024 },
 })

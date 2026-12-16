@@ -7,6 +7,6 @@ export default createLocation({
   icon: 'gi/GiStalactites',
   type: 'dungeon',
   parent: refs.locations.fajanet_tunnels,
-  at: [350, 400],
+  at: [740, 640],
   notes: [['A side passage in the ', refs.locations.fajanet_tunnels, '.']],
 })

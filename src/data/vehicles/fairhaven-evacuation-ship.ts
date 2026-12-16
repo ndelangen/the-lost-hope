@@ -4,6 +4,7 @@ import { create as createVehicle } from '#/definitions/vehicle.ts'
 export default createVehicle({
   name: 'Fairhaven Evacuation Ship',
   icon: 'lucide/Ship',
+  avatar: '/assets/vehicles/fairhaven-evacuation-ship.webp',
   class: 'sailing-ship',
   travels: ['sea'],
   owner: null,

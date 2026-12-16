@@ -9498,6 +9498,7 @@ type Keys = {
     | 'potion_of_greater_invisibility'
     | 'potion_of_growth'
     | 'potion_of_growth_srd_5_1'
+    | 'potion_of_healing'
     | 'potion_of_heroism'
     | 'potion_of_heroism_srd_5_1'
     | 'potion_of_hill_giant_strength'

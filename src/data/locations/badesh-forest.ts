@@ -17,5 +17,5 @@ export default createLocation({
       '.',
     ],
   ],
-  map: { url: '/assets/locations/forest-near-badesh.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/forest-near-badesh.jpg', width: 1536, height: 1024 },
 })

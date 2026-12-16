@@ -9,5 +9,5 @@ export default createLocation({
   parent: refs.locations.reve,
   at: [980, 1150],
   notes: [['A clifftop bearing a sign whose message was never recorded.']],
-  map: { url: '/assets/locations/the-mountain-cliff.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/mountain-cliff.jpg', width: 1536, height: 1024 },
 })

@@ -18,5 +18,5 @@ export default createLocation({
       "'s office, where shelves upon shelves are packed with paperwork.",
     ],
   ],
-  map: { url: '/assets/locations/fajanet-guildhall.png', width: 1200, height: 800 },
+  map: { url: '/assets/maps/fajanet-guildhall.jpg', width: 1536, height: 1024 },
 })
