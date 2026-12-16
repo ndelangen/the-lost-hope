@@ -53,7 +53,20 @@ export default createArc({
       refs.locations.fajanet,
       ' has always been the only source of Arcane Dust. It is where the map stones of ',
       refs.pcs.cassian_veyl,
-      ' lead: behind Gamora Quill’s hidden door. Who closed it, and how, is still open.',
+      ' lead: behind Gamora Quill’s hidden door.',
+    ],
+    [
+      'The people of ',
+      refs.locations.verdant_haven,
+      ' closed the second leak, and they keep it closed. Entropy is disconnection, so a leak closes where people belong together. They settled around it, sat up together through the nights, and stayed. Their connectedness is the seal, and it would wear thin again if the village fell apart.',
+    ],
+    [
+      refs.locations.fajanet,
+      ' could be sealed the same way. Its five-day festival kept the nights safe for this reason (',
+      refs.events.n2_e025,
+      '). It is never allowed to go on for long, because a night without shadow is a morning without Dust, and the marshals demand their Dust. If the party makes ',
+      refs.locations.fajanet,
+      ' a place where people belong, with festival after festival, the rift closes for good. Nobody has to be sacrificed.',
     ],
     [
       'In the morning the shadow condenses into tiny droplets, which solidify into the silvery Dust. Once it has condensed, it no longer takes anyone. It likes to collect on living things with a lot of surface area. Grass is superbly good at collecting it, which is why the grass is an important part of ',

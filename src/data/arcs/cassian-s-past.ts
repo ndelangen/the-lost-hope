@@ -55,7 +55,7 @@ export default createArc({
           ', the settlement warded from every map: the stones point to what no map shows. Only with all five does it point anywhere. The fronts carry pale coastline outlines only, with nothing to show which way is up. The letters are on the backs: together they are a passcode that opens Gamora’s hidden door in Verdant Haven, the one door there only she uses.',
         ],
         [
-          'The cipher is “pairs cancel”: lay all five backs together, and every letter that appears on two stones cancels out. The five left over spell QUIET. The backs: centre G Q C V; top left G U A S; top right V I M S R; bottom left C E A N; bottom right T M N R. To open the door you speak the password into a hole, but the trick is to pretend to speak and stay silent. Whether it is a door or a portal is not decided.',
+          'The cipher is “pairs cancel”: lay all five backs together, and every letter that appears on two stones cancels out. The five left over spell QUIET. The backs: centre G Q C V; top left G U A S; top right V I M S R; bottom left C E A N; bottom right T M N R. To open the door you speak the password into a hole, but the trick is to pretend to speak and stay silent.',
         ],
         [
           refs.pcs.cassian_veyl,
@@ -94,7 +94,7 @@ export default createArc({
       ],
       notes: [
         [
-          'Behind the door is the second leak, sealed long before the Second Great War (see the leaking shadow arc). What opening the door does is not decided yet.',
+          'The stones lead to a puzzle that is already solved: how to seal a rift permanently. How it was done is on the leaking shadow arc. It is a door, not a portal. Opening it is safe. Behind it is the sealed leak, with a long table and the names of everyone who ever sat up there. Gamora Quill guards the proof.',
         ],
       ],
     },
