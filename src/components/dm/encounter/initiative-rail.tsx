@@ -122,7 +122,7 @@ export function InitiativeRail({
                       </span>
                     </span>
                     {/* The badges give way to the name first: one row, at least two badges wide, scrolling sideways. */}
-                    <span className="flex min-w-14 shrink-[20] overflow-x-auto [scrollbar-width:thin] empty:hidden">
+                    <span className="flex min-w-14 shrink-[20] [scrollbar-width:thin] overflow-x-auto empty:hidden">
                       <ConditionBadges
                         conditions={row.combat.conditions}
                         appliedEffects={row.combat.appliedEffects}

@@ -7,6 +7,7 @@
   "prHourlyLimit": 1,
   "minimumReleaseAge": "3 days",
   "automerge": false,
+  "rangeStrategy": "bump",
   "dependencyDashboard": {
     "enabled": true
   },
@@ -31,6 +32,11 @@
       "groupName": "Vitest",
       "groupSlug": "vitest",
       "minimumGroupSize": 2
+    },
+    {
+      "description": "Held back until we fix what they break: oxlint's newer rules flag existing code, lucide-react dropped an icon name our catalog uses, and jsdom 31.3 crashes the delivery audit under Bun.",
+      "matchPackageNames": ["oxlint", "lucide-react", "jsdom"],
+      "dependencyDashboardApproval": true
     },
     {
       "description": "The typescript package stays on 6.x for the TypeScript API that Netlify's Vite plugin needs (via typescript-estree). Type checking runs on TypeScript 7 through the typescript-7 alias.",

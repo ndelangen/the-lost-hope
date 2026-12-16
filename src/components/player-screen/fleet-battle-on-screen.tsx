@@ -188,7 +188,7 @@ function FleetLegend({
   return (
     <aside
       aria-label="Legend"
-      className="relative z-10 flex w-[min(30vw,34rem)] shrink-0 flex-col gap-[1.6vh] overflow-y-auto border-l border-teal-400/20 bg-[rgb(4_14_20/0.92)] px-[1.4vw] py-[3vh] font-mono uppercase [scrollbar-width:none] portrait:max-h-[42dvh] portrait:w-full portrait:border-t portrait:border-l-0 portrait:px-4 portrait:py-3"
+      className="relative z-10 flex w-[min(30vw,34rem)] shrink-0 [scrollbar-width:none] flex-col gap-[1.6vh] overflow-y-auto border-l border-teal-400/20 bg-[rgb(4_14_20/0.92)] px-[1.4vw] py-[3vh] font-mono uppercase portrait:max-h-[42dvh] portrait:w-full portrait:border-t portrait:border-l-0 portrait:px-4 portrait:py-3"
     >
       <p className="text-[clamp(0.75rem,1.5vh,1.2rem)] tracking-[0.35em] text-teal-300/60">
         Legend · lost {counts.lost}

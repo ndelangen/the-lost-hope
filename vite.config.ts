@@ -172,7 +172,13 @@ const config = defineConfig(({ mode }) => {
       viteReact(),
       // The site has no edge functions. Netlify's edge emulator starts Deno with --allow-scripts,
       // which Deno 2.9 rejects, so leave it off to keep `bun run dev` working.
-      ...netlifyOutsideModuleRequests(netlify({ dev: { edgeFunctions: { enabled: false } } })),
+      // The correction form has its own function, so the page server's catch-all leaves it alone.
+      ...netlifyOutsideModuleRequests(
+        netlify({
+          config: { excludedPath: '/api/corrections/submit' },
+          dev: { edgeFunctions: { enabled: false } },
+        }),
+      ),
     ],
   }
 })

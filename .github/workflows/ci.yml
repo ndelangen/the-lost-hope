@@ -116,7 +116,7 @@ jobs:
           retention-days: 14
 
       - name: Build
-        run: bunx vite build && bun scripts/configure-netlify-server.ts
+        run: bunx vite build
 
       - name: Delivery footprint audit
         run: bun run audit:delivery

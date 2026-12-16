@@ -33,11 +33,11 @@ function pageOutputPath(path: string): string {
 
 async function audit(): Promise<void> {
   const handler = await readFile(
-    join(OUTPUT_DIRECTORY, '../../.netlify/v1/functions/server.mjs'),
+    join(OUTPUT_DIRECTORY, '../../.netlify/v1/functions/netlify-vite-plugin.mjs'),
     'utf8',
   )
   assert(
-    handler.includes('excludedPath: "/api/corrections/submit"'),
+    /"excludedPath": \[[^\]]*"\/api\/corrections\/submit"/.test(handler),
     'The SSR catch-all must leave the correction endpoint to its own function',
   )
   const errors = validatePublicPageDescriptors()
