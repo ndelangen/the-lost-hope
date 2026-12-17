@@ -34,7 +34,12 @@ export default createLocation({
     [
       'The lich cannot attack ',
       refs.npcs.light_13th_marshal,
-      ': it would face the wrath of all the other marshals for destroying the source of the Dust. It is slowly weakening, because no souls are left on its continent, so now and then it orders a ship full of people. Who sends those ships, and where its phylactery is, have not been decided.',
+      ': it would face the wrath of all the other marshals for destroying the source of the Dust. It is slowly weakening, because no souls are left on its continent, so now and then it orders a ship full of people. Where its phylactery is has not been decided.',
+    ],
+    [
+      'Several slavers around the world sell it those people, and ',
+      refs.npcs.charles_tempest,
+      ' is one of them. He knows only that the buyer pays well and that the ships never come back. Stopping one slaver hurts the lich, but does not end it.',
     ],
   ],
 })
