@@ -8,8 +8,10 @@ export default createEvent({
   mark: { type: 'avatar', of: refs.pcs.devan },
   notes: [
     [
+      refs.pcs.auren,
+      ' raised the power to half and, with the two sailors on the bridge, signalled ',
       refs.vehicles.master_of_puppets,
-      ' drew alongside. ',
+      '. She drew alongside. ',
       refs.npcs.captain_garran,
       ' congratulated the party, sent his soldiers aboard to take charge, and summoned them to meet ',
       refs.npcs.onana_tempest,
@@ -20,4 +22,5 @@ export default createEvent({
       '’s frozen body across with him.',
     ],
   ],
+  illustrations: ['/assets/scenes/garran-comes-for-the-cruiser.webp'],
 })

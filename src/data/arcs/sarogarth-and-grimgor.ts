@@ -42,6 +42,19 @@ export default createArc({
       events: [refs.events.n2_e194, refs.events.n2_e197],
     },
     {
+      name: 'Durgan’s frozen body',
+      hook: [
+        [
+          refs.pcs.devan,
+          ' carries the frozen body of ',
+          refs.npcs.durgan_ashfang,
+          ' and wants to bring him to a temple to have him revived. Can anyone still do that?',
+        ],
+      ],
+      npcs: [refs.npcs.durgan_ashfang],
+      events: [refs.events.n2_e227, refs.events.n2_e230],
+    },
+    {
       name: 'South beyond Nimbus',
       status: 'parked',
       hook: [['', refs.pcs.devan, ' senses a direction south of Nimbus. What lies there?']],

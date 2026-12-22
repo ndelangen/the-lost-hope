@@ -8,6 +8,14 @@ export default createEvent({
   mark: { type: 'avatar', of: refs.pcs.devan },
   notes: [
     [
+      refs.pcs.swift_starblade,
+      ' sent ',
+      refs.beasts.captain_squawk,
+      ' through the doorway to scout. The parrot saw the bridge before ',
+      refs.npcs.sergeant_collins,
+      ' cut it down.',
+    ],
+    [
       refs.npcs.sergeant_collins,
       ', the commander who taught ',
       refs.pcs.devan,
@@ -15,5 +23,12 @@ export default createEvent({
       refs.locations.fairhaven,
       '.',
     ],
+    [
+      refs.pcs.devan,
+      ' answered that it had been a tactical retreat, and that it was ',
+      refs.npcs.sergeant_collins,
+      ' who got men killed by always charging in. He challenged him for the command.',
+    ],
   ],
+  illustrations: ['/assets/scenes/collins-s-challenge.webp'],
 })

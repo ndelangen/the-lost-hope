@@ -21,4 +21,5 @@ export default createEvent({
       ' and looked at him without recognition.',
     ],
   ],
+  illustrations: ['/assets/scenes/the-helm.webp'],
 })

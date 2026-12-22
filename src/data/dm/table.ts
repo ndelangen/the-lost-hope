@@ -16,6 +16,12 @@ export default createTable({
     refs.scenes.the_party_reunites_on_the_docks,
     refs.scenes.onana_calls_the_party_to_war,
     refs.scenes.boarding_ride_the_lightning,
+    refs.scenes.taking_back_a_battle_cruiser,
+    refs.scenes.collins_s_challenge,
+    refs.scenes.the_helm,
+    refs.scenes.whose_ship_now,
+    refs.scenes.garran_comes_for_the_cruiser,
+    refs.scenes.onana_sends_the_party_on,
   ],
   likely: [],
   ready: [

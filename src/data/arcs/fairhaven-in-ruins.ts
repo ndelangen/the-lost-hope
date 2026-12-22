@@ -66,6 +66,7 @@ export default createArc({
         ],
       ],
       npcs: [refs.npcs.giggles],
+      scene: refs.scenes.the_helm,
       events: [refs.events.n2_e225, refs.events.n2_e227],
       notes: [
         [

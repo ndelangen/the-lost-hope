@@ -118,9 +118,10 @@ export default createArc({
     },
     {
       name: 'Impounded',
+      status: 'closed',
       hook: [['', refs.npcs.onana_tempest, ' is seizing every vessel for the war, theirs too.']],
       scene: refs.scenes.boarded_by_the_battle_cruiser,
-      events: [refs.events.n2_e215, refs.events.n2_e219],
+      events: [refs.events.n2_e215, refs.events.n2_e219, refs.events.n2_e232],
       notes: [
         [
           'The party met ',
@@ -210,6 +211,7 @@ export default createArc({
     {
       name: 'A fleet at war with itself',
       status: 'closed',
+      scene: refs.scenes.taking_back_a_battle_cruiser,
       events: [
         refs.events.n2_e220,
         refs.events.n2_e222,
@@ -225,11 +227,13 @@ export default createArc({
     {
       name: 'Whose cruiser now?',
       status: 'closed',
+      scene: refs.scenes.garran_comes_for_the_cruiser,
       events: [refs.events.n2_e230],
     },
     {
       name: 'A debt and a word of advice',
       status: 'closed',
+      scene: refs.scenes.onana_sends_the_party_on,
       events: [refs.events.n2_e232],
     },
     {

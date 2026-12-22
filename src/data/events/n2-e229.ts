@@ -11,7 +11,7 @@ export default createEvent({
       refs.pcs.cassian_veyl,
       ' returned to the barracks and checked the shapes under the blankets. They were four bound ',
       refs.npcs.tempest_soldier,
-      's, alive and barely able to walk. He cut them loose and sent them toward the bow through the rooms the party had cleared.',
+      's, alive and barely able to walk. He cut them loose and sent them through the cleared rooms to the rest of the party.',
     ],
   ],
 })
