@@ -9,7 +9,7 @@ export default createVehicle({
   travels: ['air', 'sea'],
   size: { length: 34, beam: 9, decks: 2 },
   armament: [
-    { count: 2, weapon: 'cannon' },
+    { count: 4, weapon: 'cannon' },
     { count: 1, weapon: 'boarding cannon', mount: 'bow' },
   ],
   owner: refs.organizations.beasts_and_dwarf,
