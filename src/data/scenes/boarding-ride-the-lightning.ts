@@ -76,11 +76,7 @@ export default createScene({
       lines: [
         {
           do: [
-            [
-              'The boarding is round one of the fight, so run it in the encounter of ',
-              refs.scenes.taking_back_a_battle_cruiser,
-              ', not of this scene: open that one before the first launch and keep it for the rest of the fight. It has the enemies and the ship’s rooms.',
-            ],
+            ['The boarders start in the two bow entry rooms.'],
             ['The enemies in the sectors about to be hit roll ', refs.rules.initiative, ' too.'],
             [
               'For this round, skip every enemy who rolled higher than the best roll of a player. They were just wandering about, perhaps looking out of a window: rolling too high costs them their first turn.',
@@ -178,22 +174,18 @@ export default createScene({
     },
     {
       title: 'Aboard',
-      lines: [{ do: [['Run ', refs.scenes.taking_back_a_battle_cruiser, ' from the bow.']] }],
-    },
-  ],
-  outcomes: [
-    {
-      icon: 'gi/GiCancel',
-      when: [['They refuse to go.']],
-      response: [
-        [
-          refs.npcs.onana_tempest,
-          ' reminds them of their promise. If they still refuse, ',
-          refs.npcs.captain_garran,
-          ' sends his own boarders, and ',
-          refs.vehicles.ride_the_lightning,
-          ' tears them apart.',
-        ],
+      lines: [
+        {
+          note: [
+            [
+              'The boarding and fights at the bow are in ',
+              refs.events.n2_e221,
+              ' and ',
+              refs.events.n2_e222,
+              '.',
+            ],
+          ],
+        },
       ],
     },
   ],

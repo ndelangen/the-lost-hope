@@ -159,6 +159,7 @@ export default createArc({
     },
     {
       name: 'The Tempests go to war',
+      status: 'closed',
       hook: [
         [
           refs.npcs.onana_tempest,
@@ -172,9 +173,11 @@ export default createArc({
         [
           'The party accepted the recovery mission. The party could not tell which of their thoughts ',
           refs.npcs.onana_tempest,
-          ' had probed. The promised return and repair of ',
+          ' had probed. He kept his promise to return ',
           refs.vehicles.little_purple,
-          ' and any further reward remain outstanding.',
+          ' in ',
+          refs.events.n2_e232,
+          '.',
         ],
       ],
     },
@@ -206,73 +209,53 @@ export default createArc({
     },
     {
       name: 'A fleet at war with itself',
-      hook: [
-        [
-          'Some of the twenty battle-cruisers answer to ',
-          refs.organizations.the_eyeless_hand,
-          '. Can the party take one back?',
-        ],
-      ],
-      scene: refs.scenes.taking_back_a_battle_cruiser,
-      events: [refs.events.n2_e220, refs.events.n2_e222, refs.events.n2_e223],
-      notes: [
-        [
-          'Resume at the unopened bridge. The party has yet to enter the crystal room or explore the lower deck.',
-        ],
+      status: 'closed',
+      events: [
+        refs.events.n2_e220,
+        refs.events.n2_e222,
+        refs.events.n2_e223,
+        refs.events.n2_e224,
+        refs.events.n2_e225,
+        refs.events.n2_e227,
+        refs.events.n2_e228,
+        refs.events.n2_e229,
+        refs.events.n2_e231,
       ],
     },
     {
       name: 'Whose cruiser now?',
-      hook: [
-        [
-          refs.npcs.captain_garran,
-          ' wants to take over the cruiser the party just won back. Will they hand it over, or run with it?',
-        ],
-      ],
-      scene: refs.scenes.garran_comes_for_the_cruiser,
+      status: 'closed',
+      events: [refs.events.n2_e230],
     },
     {
       name: 'A debt and a word of advice',
-      hook: [
-        [
-          'If the party hands the cruiser over, ',
-          refs.npcs.onana_tempest,
-          ' gives ',
-          refs.vehicles.little_purple,
-          ' back with two more cannons and a man-cannon, with ',
-          refs.beasts.wolfie,
-          ' and ',
-          refs.npcs.crowy,
-          ' aboard, and sends them away with one piece of advice: go to the nearest guildhall, north in ',
-          refs.locations.rustmoor,
-          '. Do they take it?',
-        ],
-      ],
-      scene: refs.scenes.onana_sends_the_party_on,
+      status: 'closed',
+      events: [refs.events.n2_e232],
     },
     {
-      name: 'A letter instead of a fleet',
+      name: 'The rest of the reward',
       hook: [
         [
-          'Either way, ',
           refs.npcs.onana_tempest,
-          ' writes to ',
+          ' says ',
           refs.npcs.light_13th_marshal,
-          ' about the party. If they handed the cruiser over, he gives them the letter to deliver by hand; if they ran, he sends it to ',
-          refs.locations.fajanet,
-          ' with ',
-          refs.vehicles.little_purple,
-          ', ',
-          refs.beasts.wolfie,
-          ' and ',
-          refs.npcs.crowy,
-          ', and ',
-          refs.npcs.light_13th_marshal,
-          ' hands it to them. What do they make of being observed? And if they ran with the cruiser, do they bring her home?',
+          ' will give the party the rest of their reward when they reach him. What does he have for them?',
         ],
       ],
       npcs: [refs.npcs.onana_tempest],
       scene: refs.scenes.questions_for_light,
+      events: [refs.events.n2_e232],
+    },
+    {
+      name: 'The purge on the sky islands',
+      hook: [
+        [
+          refs.npcs.onana_tempest,
+          ' ordered a purge across the sky islands. What will the party find if they return?',
+        ],
+      ],
+      scene: refs.scenes.the_sky_islands_at_war,
+      events: [refs.events.n2_e231, refs.events.n2_e233],
     },
   ],
 })

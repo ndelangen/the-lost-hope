@@ -6,7 +6,7 @@ export default createQuest({
   icon: 'gi/GiComa',
   type: 'mystery',
   notes: [[refs.pcs.devan, ' must discover what part of himself is missing or dormant.']],
-  status: 'open',
+  status: 'resolved',
   clues: [
     [
       refs.events.n2_e105,
@@ -20,11 +20,15 @@ export default createQuest({
       refs.effects.something_missing_or_dormant,
       '.',
     ],
+  ],
+  conclusion: [
     [
-      'Open: what part of ',
+      refs.events.n2_e226,
+      ' revealed that ',
       refs.pcs.devan,
-      ' was affected, is it missing or merely dormant, what caused the loss, and what consequences or recovery conditions does it have?',
+      ' lost his bond with ',
+      refs.npcs.durgan_ashfang,
+      '.',
     ],
   ],
-  conclusion: [],
 })

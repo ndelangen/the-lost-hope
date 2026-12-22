@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { SKY_ISLAND_OUTLINES } from '#/components/player-screen/sky-island-outlines'
 import { useFleetRoster } from '#/components/player-screen/use-fleet-roster'
 import { refs } from '#/data/generated/refs'
+import type { Event } from '#/definitions/event'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import {
   add,
@@ -75,8 +76,19 @@ function point(key: string): Vec {
  * by one, and fight it out with cannon hails and heavy shots until only the survivors remain.
  * Press R on the player screen to play it again.
  */
-export function FleetBattleOnScreen({ owner }: { owner: string }) {
-  const roster = useFleetRoster(owner)
+export function FleetBattleOnScreen({
+  owner,
+  battle,
+}: {
+  owner: string
+  battle?: Pick<Event, 'slug' | 'visualizations'>
+}) {
+  const replay =
+    battle ??
+    Object.values(SOURCE_REGISTRIES.event).find((event) =>
+      event.visualizations.some((visualization) => visualization.fleet.key === owner),
+    )
+  const roster = useFleetRoster(owner, replay)
   return roster ? <FleetBattle roster={roster} /> : null
 }
 

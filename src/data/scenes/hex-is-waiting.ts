@@ -9,11 +9,7 @@ export default createScene({
   setup: [
     [
       refs.npcs.hex,
-      ' is facilitating the construction of the guildhall the party goes to on the advice of ',
-      refs.npcs.onana_tempest,
-      ' in ',
-      refs.scenes.onana_sends_the_party_on,
-      '. They have been members for a while and still have not asked ',
+      ' is overseeing the new guildhall. The party has been in the guild for a while and still has not asked ',
       refs.npcs.light_13th_marshal,
       ' a single hard question.',
     ],

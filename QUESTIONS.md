@@ -263,12 +263,6 @@ Build one only when the party pushes on it.
   - _Why asking:_ The inn’s response, any repair costs or other consequences, and the exact extent of the room damage may become relevant later.
   - _Session:_ 12 ([n2-e106](/events/detail/jim-s-lightning-curse-reveals-his-human-identity))
 
-- **What part of Devan went missing or fell asleep during the Fiddler’s game?**
-  - _Context:_ [Devan](/pcs/detail/devan) felt that a part of himself was absent and dormant, but the card’s exact target and consequences were not revealed.
-  - _DM answer (not yet known to the party):_ he lost his bond with his best mate [Durgan Ashfang](/npcs/detail/durgan-ashfang), who is lost forever. Recorded on Durgan.
-  - _Why asking:_ This is tracked as the open mystery [What Did Devan Lose to the Fiddler?](/quests/detail/what-did-devan-lose-to-the-fiddler). Still open: when and how the party finds out, and whether anything else of Devan's went with it.
-  - _Session:_ 12 ([n2-e105](/events/detail/the-party-plays-three-rounds-with-the-fiddler))
-
 - **Which card gave Cassian his unidentified curse?**
   - _Context:_ In the Fiddler's first game, [Cassian](/pcs/detail/cassian-veyl) left with [Cassian's Unidentified Curse](/effects/detail/cassian-s-unidentified-curse): +1 to spell attack rolls, but every opponent had advantage on attack rolls against him. The [Gruumsh high priest](/npcs/detail/gruumsh-high-priest) lifted it on day 21. His other day 20 draws are recorded (Fool, Bargain, Library, Donjon). No card in the 55-card deck matches the curse exactly; The Champion (+1 to attacks and damage, enemies spot you more easily) is the closest. It is not The Hunger, which he drew on day 24 and which gave him a life drain.
   - _Why asking:_ The effect still names only the deck as its cause. Ask the players which card it was.

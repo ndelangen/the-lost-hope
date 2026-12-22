@@ -7,4 +7,5 @@ export default createVehicle({
   owner: refs.organizations.tempest_family,
   class: 'battle-cruiser',
   travels: ['air'],
+  status: 'destroyed',
 })

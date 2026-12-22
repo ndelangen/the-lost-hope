@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 
 import { refs } from '#/data/generated/refs'
+import type { Event } from '#/definitions/event'
 import type { EntityRef } from '#/definitions/kind'
 import { activePcs, entityRefForSlug, sortedEvents } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
@@ -31,8 +32,8 @@ export function resolveNamed(ref: EntityRef) {
 const BOARDING_INITIATIVE = [
   refs.pcs.swift_starblade,
   refs.pcs.cassian_veyl,
-  refs.pcs.devan,
   refs.pcs.auren,
+  refs.pcs.devan,
 ]
 
 /** The party's portraits in initiative order. */
@@ -47,8 +48,12 @@ function partyInInitiativeOrder(): string[] {
     .map(({ avatar }) => avatar)
 }
 
-function fleetSightings(): FleetSighting[] {
-  const events = sortedEvents().map((event) => event.data)
+type FleetBattleEvent = Pick<Event, 'slug' | 'visualizations'>
+
+function fleetSightings(through?: string): FleetSighting[] {
+  const history = sortedEvents().map((event) => event.data)
+  const start = history.findIndex((event) => event.slug === through)
+  const events = start < 0 ? history : history.slice(start)
   const sightings: FleetSighting[] = []
   const partyAt = events[0]?.location
   if (partyAt?.ref === 'location') {
@@ -75,15 +80,15 @@ function fleetSightings(): FleetSighting[] {
 }
 
 /** An organization's fleet, with the party and the commander pinned to the ships they are on. */
-export function useFleetRoster(owner: string): FleetRoster | undefined {
-  return useMemo(
-    () =>
-      fleetRoster(
-        owner,
-        SOURCE_REGISTRIES.vehicle,
-        resolveNamed,
-        markersAboard(fleetSightings(), SOURCE_REGISTRIES.location),
-      ),
-    [owner],
-  )
+export function useFleetRoster(owner: string, battle?: FleetBattleEvent): FleetRoster | undefined {
+  return useMemo(() => {
+    const visualization = battle?.visualizations.find((record) => record.fleet.key === owner)
+    return fleetRoster(
+      owner,
+      SOURCE_REGISTRIES.vehicle,
+      resolveNamed,
+      markersAboard(fleetSightings(battle?.slug), SOURCE_REGISTRIES.location),
+      new Map(visualization?.controllers.map(({ ship, by }) => [ship.key, by])),
+    )
+  }, [owner, battle])
 }

@@ -64,6 +64,12 @@ export const EventVisualization = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('fleet-battle'),
     fleet: entityRefOf('organization').describe('The organization whose fleet fought'),
+    controllers: z
+      .array(z.strictObject({ ship: entityRefOf('vehicle'), by: EntityRefSchema }))
+      .default([])
+      .describe(
+        'Who controlled a ship during this battle when that differs from its current roster',
+      ),
   }),
 ])
 

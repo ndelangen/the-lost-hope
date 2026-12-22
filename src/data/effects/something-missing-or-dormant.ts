@@ -10,9 +10,13 @@ export default createEffect({
   rules: [
     [
       refs.pcs.devan,
-      ' feels that an unidentified part of himself has gone missing or fallen asleep. What changed and how to recover it is the open question of ',
-      refs.quests.what_did_devan_lose_to_the_fiddler,
-      '.',
+      ' lost his bond with ',
+      refs.npcs.durgan_ashfang,
+      ' at the table of ',
+      refs.npcs.the_fiddler,
+      '. ',
+      refs.events.n2_e226,
+      ' revealed what was missing.',
     ],
   ],
 })

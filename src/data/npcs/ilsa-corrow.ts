@@ -23,9 +23,9 @@ export default createNPC({
     [
       'The Finger of ',
       refs.organizations.the_eyeless_hand,
-      ' who holds the helm of ',
+      ' who seized ',
       refs.vehicles.ride_the_lightning,
-      '. She took the cruiser by feeding its crew Arcane Dust until they lost themselves, and now she steers them with her voice.',
+      '. She fed its crew Arcane Dust until they lost themselves and followed her voice.',
     ],
   ],
   stats: {

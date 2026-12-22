@@ -221,8 +221,28 @@ import n2_e220 from './n2-e220.ts'
 import n2_e221 from './n2-e221.ts'
 import n2_e222 from './n2-e222.ts'
 import n2_e223 from './n2-e223.ts'
+import n2_e224 from './n2-e224.ts'
+import n2_e225 from './n2-e225.ts'
+import n2_e226 from './n2-e226.ts'
+import n2_e227 from './n2-e227.ts'
+import n2_e228 from './n2-e228.ts'
+import n2_e229 from './n2-e229.ts'
+import n2_e230 from './n2-e230.ts'
+import n2_e231 from './n2-e231.ts'
+import n2_e232 from './n2-e232.ts'
+import n2_e233 from './n2-e233.ts'
 
 export default {
+  n2_e233,
+  n2_e232,
+  n2_e231,
+  n2_e230,
+  n2_e229,
+  n2_e228,
+  n2_e227,
+  n2_e226,
+  n2_e225,
+  n2_e224,
   n2_e223,
   n2_e222,
   n2_e221,

@@ -64,15 +64,9 @@ export default createArc({
     },
     {
       name: 'What Devan lost',
-      status: 'parked',
-      hook: [
-        [
-          '',
-          refs.pcs.devan,
-          ' lost something at the first game. When does the party find out what?',
-        ],
-      ],
-      npcs: [refs.npcs.the_fiddler],
+      status: 'closed',
+      npcs: [refs.npcs.the_fiddler, refs.npcs.durgan_ashfang],
+      events: [refs.events.n2_e105, refs.events.n2_e226],
     },
   ],
 })

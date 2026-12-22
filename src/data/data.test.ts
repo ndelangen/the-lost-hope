@@ -299,26 +299,34 @@ describe('items', () => {
     expect(icons.every((icon) => icon in ITEM_ICONS)).toBe(true)
   })
 
-  it('splits the Tempest battle-cruisers evenly with the Eyeless Hand', () => {
-    const controlled = Object.values(SOURCE_REGISTRIES.vehicle).filter(
+  it('records the ten seized cruisers and the later recovery of Ride the Lightning', () => {
+    const seized = Object.values(SOURCE_REGISTRIES.vehicle).filter(
       (vehicle) => vehicle.controlledBy?.key === refs.organizations.the_eyeless_hand.key,
     )
-
-    expect(controlled).toHaveLength(10)
-    expect(
-      controlled.every((vehicle) => vehicle.owner?.key === refs.organizations.tempest_family.key),
-    ).toBe(true)
+    expect(seized).toHaveLength(9)
+    expect(seized.every((vehicle) => vehicle.status === 'destroyed')).toBe(true)
+    expect(SOURCE_REGISTRIES.vehicle.ride_the_lightning.controlledBy).toBeUndefined()
+    expect(events.n2_e221.visualizations[0]?.controllers).toContainEqual({
+      ship: refs.vehicles.ride_the_lightning,
+      by: refs.organizations.the_eyeless_hand,
+    })
   })
 
-  it('records six cruisers lost on each side of the fleet war', () => {
+  it('records three Tempest cruisers remaining in service after the fleet war', () => {
     const cruisers = Object.values(SOURCE_REGISTRIES.vehicle).filter(
-      (vehicle) => vehicle.class === 'battle-cruiser',
+      (vehicle) =>
+        vehicle.class === 'battle-cruiser' &&
+        vehicle.owner?.key === refs.organizations.tempest_family.key,
     )
-    const lost = cruisers.filter((vehicle) => vehicle.status === 'destroyed')
 
     expect(cruisers).toHaveLength(21)
-    expect(lost.filter((vehicle) => vehicle.controlledBy)).toHaveLength(6)
-    expect(lost.filter((vehicle) => !vehicle.controlledBy)).toHaveLength(6)
+    expect(cruisers.filter((ship) => ship.status === 'destroyed')).toHaveLength(17)
+    expect(
+      cruisers
+        .filter((ship) => ship.status === undefined)
+        .map(({ name }) => name)
+        .sort(),
+    ).toEqual(['Master of Puppets', 'Ride the Lightning', 'Seek and Destroy'])
   })
 
   it('names no PC as an item holder: what PCs hold is on their live sheets', () => {
@@ -1065,6 +1073,6 @@ describe('campaign chronology', () => {
   })
 
   it('returns the latest event first', () => {
-    expect(sortedEvents()[0]?.data).toBe(events.n2_e223)
+    expect(sortedEvents()[0]?.data).toBe(events.n2_e233)
   })
 })
