@@ -895,6 +895,7 @@ export const refs = {
     whose_ship_now: ref('scene', 'whose_ship_now'),
     garran_comes_for_the_cruiser: ref('scene', 'garran_comes_for_the_cruiser'),
     onana_sends_the_party_on: ref('scene', 'onana_sends_the_party_on'),
+    crowy_catches_up: ref('scene', 'crowy_catches_up'),
     the_sky_islands_at_war: ref('scene', 'the_sky_islands_at_war'),
     fix_s_last_delivery: ref('scene', 'fix_s_last_delivery'),
     four_stomps_under_the_moon: ref('scene', 'four_stomps_under_the_moon'),

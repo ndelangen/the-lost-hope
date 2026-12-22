@@ -8,6 +8,7 @@ import borris_settles_in_at_the_turret from './borris-settles-in-at-the-turret.t
 import borris_shutters_the_casino from './borris-shutters-the-casino.ts'
 import chaos_on_the_sky_islands from './chaos-on-the-sky-islands.ts'
 import collins_s_challenge from './collins-s-challenge.ts'
+import crowy_catches_up from './crowy-catches-up.ts'
 import fix_s_last_delivery from './fix-s-last-delivery.ts'
 import four_stomps_under_the_moon from './four-stomps-under-the-moon.ts'
 import garran_comes_for_the_cruiser from './garran-comes-for-the-cruiser.ts'
@@ -60,6 +61,7 @@ export default {
   whose_ship_now,
   garran_comes_for_the_cruiser,
   onana_sends_the_party_on,
+  crowy_catches_up,
   the_sky_islands_at_war,
   fix_s_last_delivery,
   four_stomps_under_the_moon,

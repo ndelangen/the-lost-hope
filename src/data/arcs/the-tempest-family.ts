@@ -251,6 +251,21 @@ export default createArc({
       events: [refs.events.n2_e232],
     },
     {
+      name: 'A heading for Rustmoor',
+      hook: [
+        [
+          refs.npcs.crowy,
+          ' tells the party the nearest guildhall is in ',
+          refs.locations.rustmoor,
+          '. Do they go there to reach ',
+          refs.npcs.light_13th_marshal,
+          '?',
+        ],
+      ],
+      scene: refs.scenes.crowy_catches_up,
+      events: [refs.events.n2_e232],
+    },
+    {
       name: 'The purge on the sky islands',
       hook: [
         [

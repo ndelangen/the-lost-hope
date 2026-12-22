@@ -25,6 +25,7 @@ export default createTable({
   ],
   likely: [],
   ready: [
+    refs.scenes.crowy_catches_up,
     refs.scenes.a_fleet_on_an_empty_sea,
     refs.scenes.the_sky_islands_at_war,
     refs.scenes.welcomed_like_royalty,

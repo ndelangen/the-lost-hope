@@ -251,11 +251,9 @@ export default createScene({
         {
           note: [
             [
-              'One gentle nudge a day: there is nothing to do; the letter of ',
-              refs.npcs.onana_tempest,
-              ' for ',
+              'One gentle nudge a day: there is nothing to do; ',
               refs.npcs.light_13th_marshal,
-              ' is meant to be delivered by hand; ',
+              ' has the rest of their reward; ',
               refs.npcs.crowy,
               ': “I’ve counted the fish. There are no more fish. Can we go now?”',
             ],
