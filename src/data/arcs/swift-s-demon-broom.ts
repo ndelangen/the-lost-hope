@@ -57,7 +57,17 @@ export default createArc({
           '. He has not answered.',
         ],
       ],
-      events: [refs.events.n2_e208, refs.events.n2_e219],
+      events: [refs.events.n2_e208, refs.events.n2_e219, refs.events.n2_e227],
+      notes: [
+        [
+          refs.npcs.silas_wren,
+          ' also offered ',
+          refs.pcs.swift_starblade,
+          ' the recovered cruiser’s captaincy if he helped the Hand keep it. The party handed the cruiser over in ',
+          refs.events.n2_e230,
+          '.',
+        ],
+      ],
     },
   ],
 })

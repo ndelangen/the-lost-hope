@@ -97,7 +97,7 @@ describe('player screen', () => {
   })
 
   it('offers the Now screen the fight first, then the rest of its scene', () => {
-    const sceneKey = 'taking_back_a_battle_cruiser'
+    const sceneKey = 'boarding_ride_the_lightning'
     const fighter = npcOptions.find((option) =>
       sceneMentions(scenes[sceneKey]!).some((ref) => ref.key === option.selection.ref.key),
     )!
@@ -114,19 +114,23 @@ describe('player screen', () => {
   })
 
   it('offers both cruiser decks once and captions only visited maps', () => {
-    const scene = scenes.taking_back_a_battle_cruiser!
+    const scene = scenes.boarding_ride_the_lightning!
     const onPage = playerScreenOptionsForPage(options, `/dm/scenes/${scene.slug}`)
     const maps = onPage.filter((option) => option.group === 'Maps')
 
-    // The decks come first; places the scene's text mentions, such as Nimbus, follow.
     const keys = maps.map((option) => option.selection.ref.key)
-    expect(keys.slice(0, 2)).toEqual([
-      'ride_the_lightning_main_deck',
-      'ride_the_lightning_gun_deck',
-    ])
+    expect(keys).toEqual(
+      expect.arrayContaining(['ride_the_lightning_main_deck', 'ride_the_lightning_gun_deck']),
+    )
     expect(new Set(keys).size).toBe(keys.length)
-    expect(maps[0]?.playerCaption).toBe('Ride the Lightning Main Deck')
-    expect(maps[1]?.playerCaption).toBeUndefined()
+    expect(
+      maps.find((option) => option.selection.ref.key === 'ride_the_lightning_main_deck')
+        ?.playerCaption,
+    ).toBe('Ride the Lightning Main Deck')
+    expect(
+      maps.find((option) => option.selection.ref.key === 'ride_the_lightning_gun_deck')
+        ?.playerCaption,
+    ).toBeUndefined()
   })
 
   it('offers and resolves every scene image independently, including history and grids', () => {

@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { refs } from '#/data/generated/refs.ts'
 import { Scene, SceneBeatFight, type SceneBeat } from '#/definitions/scene'
+import * as campaign from '#/lib/dm-campaign'
 
 import {
   fightParty,
@@ -123,36 +124,42 @@ describe('a beat’s fight', () => {
 })
 
 describe('combatantPlans', () => {
-  const cruiser = { ref: 'scene', key: 'taking_back_a_battle_cruiser' } as const
-  const breaker = { ref: 'npc', key: 'hand_breaker' } as const
+  const sceneRef = refs.scenes.the_crew_that_never_left
 
-  it('offers the remaining cruiser fights without the completed barracks fight', () => {
-    const presets = presetScenes(cruiser).find(({ ref }) => ref.key === cruiser.key)?.presets
-
-    expect(presets?.map(({ title }) => title)).not.toContain('The Barracks')
-    expect(presets?.map(({ title }) => title)).not.toContain('The Helm')
-  })
-
-  it('runs the Helm as a fight of its own', () => {
-    const helm = { ref: 'scene', key: 'the_helm' } as const
-    const presets = presetScenes(helm).find(({ ref }) => ref.key === helm.key)?.presets
-    expect(presets?.find(({ title }) => title === 'The Helm')?.preset.creatures).toContainEqual(
-      refs.npcs.ilsa_corrow,
-    )
+  it('offers the remaining staged fights without the cruiser encounters', () => {
+    const presets = presetScenes(sceneRef)
+    expect(
+      presets.find(({ ref }) => ref.key === sceneRef.key)?.presets.map(({ title }) => title),
+    ).toEqual(['Through the deck', 'The captain’s cabin'])
+    expect(
+      presets.some(({ ref }) => ['taking_back_a_battle_cruiser', 'the_helm'].includes(ref.key)),
+    ).toBe(false)
   })
 
   it('shows the plan of every fight a creature is in until one is brought in', () => {
-    const encounter = { ...emptyEncounter(), scene: cruiser }
-    const snatcher = refs.npcs.cloaked_snatcher
-    expect(combatantPlans(encounter, snatcher).map((p) => p.fight)).toEqual([
-      'The batteries',
-      'The lower deck',
+    const plan = SceneBeatFight.parse({
+      opponents: [{ creature: guard, plan: [['Watch the door.']] }],
+    })
+    const preparedScene = scene([
+      beat('The gate', { fight: plan }),
+      beat('The hall', { fight: plan }),
     ])
-    const onLowerDeck = { ...encounter, joined: { [fightKey(cruiser, 'The lower deck')]: 1 } }
-    expect(combatantPlans(onLowerDeck, snatcher).map((p) => p.fight)).toEqual(['The lower deck'])
+    if (!preparedScene.success) throw preparedScene.error
+    const lookup = vi.spyOn(campaign, 'resolveScene').mockReturnValue(preparedScene.data)
+    try {
+      const encounter = { ...emptyEncounter(), scene: sceneRef }
+      expect(combatantPlans(encounter, guard).map(({ fight }) => fight)).toEqual([
+        'The gate',
+        'The hall',
+      ])
+      const inTheHall = { ...encounter, joined: { [fightKey(sceneRef, 'The hall')]: 1 } }
+      expect(combatantPlans(inTheHall, guard).map(({ fight }) => fight)).toEqual(['The hall'])
+    } finally {
+      lookup.mockRestore()
+    }
   })
 
   it('has nothing without a scene', () => {
-    expect(combatantPlans(emptyEncounter(), breaker)).toEqual([])
+    expect(combatantPlans(emptyEncounter(), guard)).toEqual([])
   })
 })

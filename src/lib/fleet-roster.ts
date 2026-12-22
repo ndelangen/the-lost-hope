@@ -72,6 +72,7 @@ export function fleetRoster(
   vehicles: Readonly<Record<string, Vehicle>>,
   resolve: ResolveNamed,
   aboard: ReadonlyMap<string, FleetMarker[]> = new Map(),
+  controllers: ReadonlyMap<string, EntityRef> = new Map(),
 ): FleetRoster | undefined {
   const owner = resolve({ ref: 'organization', key: ownerKey })
   if (!owner) return undefined
@@ -96,7 +97,8 @@ export function fleetRoster(
       building.push(ship)
       continue
     }
-    const controller = vehicle.controlledBy ?? { ref: 'organization', key: ownerKey }
+    const controller = controllers.get(key) ??
+      vehicle.controlledBy ?? { ref: 'organization', key: ownerKey }
     const id = `${controller.ref}:${controller.key}`
     if (!sides.has(id)) {
       const named = resolve(controller)

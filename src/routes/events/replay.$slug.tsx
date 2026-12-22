@@ -34,7 +34,7 @@ function ReplayPage() {
     <div className="fixed inset-0 overflow-hidden bg-black text-white">
       {inBrowser ? (
         <Suspense fallback={null}>
-          <FleetBattleOnScreen owner={visualization.fleet.key} />
+          <FleetBattleOnScreen owner={visualization.fleet.key} battle={entity.data} />
         </Suspense>
       ) : null}
       <Link

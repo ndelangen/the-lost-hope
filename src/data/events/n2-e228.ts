@@ -1,0 +1,19 @@
+import { refs } from '#/data/generated/refs.ts'
+import { create as createEvent } from '#/definitions/event.ts'
+
+export default createEvent({
+  name: 'Ilsa escapes and Ride the Lightning’s guns fall silent',
+  day: 24,
+  location: refs.locations.ride_the_lightning_main_deck,
+  mark: { type: 'avatar', of: refs.pcs.devan },
+  notes: [
+    [
+      refs.npcs.ilsa_corrow,
+      ' threatened to cast another Fireball unless the party let her leave. To protect his companions, ',
+      refs.pcs.devan,
+      ' swore on his former teacher’s life that she could go. Corrow fled in a bow escape pod. ',
+      refs.npcs.silas_wren,
+      '’s image vanished, the guns below fell silent, and the party held the bridge.',
+    ],
+  ],
+})

@@ -59,6 +59,7 @@ export default createEvent({
           '.',
         ],
       ],
+      outcome: { type: 'cameTrue', event: refs.events.n2_e232 },
     },
   ],
   illustrations: ['/assets/scenes/onana-sends-the-party-to-recover-ride-the-lightning.webp'],

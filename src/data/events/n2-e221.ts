@@ -11,7 +11,15 @@ export default createEvent({
     '/assets/scenes/boarding-ball-loading.webp',
     '/assets/scenes/boarding-ball-impact.webp',
   ],
-  visualizations: [{ kind: 'fleet-battle', fleet: refs.organizations.tempest_family }],
+  visualizations: [
+    {
+      kind: 'fleet-battle',
+      fleet: refs.organizations.tempest_family,
+      controllers: [
+        { ship: refs.vehicles.ride_the_lightning, by: refs.organizations.the_eyeless_hand },
+      ],
+    },
+  ],
   notes: [
     [
       'From the ',

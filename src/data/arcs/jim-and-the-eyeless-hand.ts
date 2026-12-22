@@ -69,7 +69,7 @@ export default createArc({
       ],
       npcs: [refs.npcs.the_father],
       scene: refs.scenes.the_hand_comes_for_jim,
-      events: [refs.events.n2_e206, refs.events.n2_e208, refs.events.n2_e218],
+      events: [refs.events.n2_e206, refs.events.n2_e208, refs.events.n2_e218, refs.events.n2_e227],
       notes: [
         [
           refs.npcs.silas_wren,

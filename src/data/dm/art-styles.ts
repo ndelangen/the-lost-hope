@@ -153,7 +153,7 @@ export default create({
       refs.events.n2_e144,
       refs.scenes.onana_calls_the_party_to_war,
       refs.events.n2_e133,
-      refs.scenes.taking_back_a_battle_cruiser,
+      refs.events.n2_e223,
       refs.events.n2_e094,
       refs.events.n2_e048,
       refs.events.n2_e205,
@@ -173,11 +173,7 @@ export default create({
       'The vessel fills most of the square and still reads as a small thumbnail.',
       'No text, labels, frames or watermarks.',
     ],
-    references: [
-      refs.scenes.boarded_by_the_battle_cruiser,
-      refs.scenes.taking_back_a_battle_cruiser,
-      refs.scenes.a_fleet_on_an_empty_sea,
-    ],
+    references: [refs.scenes.boarded_by_the_battle_cruiser, refs.scenes.a_fleet_on_an_empty_sea],
   },
   item: {
     name: 'Item',

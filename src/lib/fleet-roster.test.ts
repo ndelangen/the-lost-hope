@@ -48,6 +48,13 @@ describe('fleetRoster', () => {
     expect(roster?.sides[1]?.ships.map((entry) => entry.name)).toEqual(['Seized', 'Sunk'])
   })
 
+  it('uses the controller at the time of a battle for a recovered ship', () => {
+    const roster = fleetRoster('navy', items, resolve, new Map(), new Map([['flagship', rebels]]))
+
+    expect(roster?.sides[0]?.ships.map(({ key }) => key)).toEqual(['wreck'])
+    expect(roster?.sides[1]?.ships.map(({ key }) => key)).toContain('flagship')
+  })
+
   it('pins tracked people to the ship they were last seen aboard', () => {
     const aboard = new Map([['seized', [{ id: 'party', label: 'The party', avatars: [] }]]])
     const roster = fleetRoster('navy', items, resolve, aboard)

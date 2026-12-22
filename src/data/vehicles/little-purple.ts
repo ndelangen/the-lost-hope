@@ -8,7 +8,10 @@ export default createVehicle({
   class: 'airship',
   travels: ['air', 'sea'],
   size: { length: 34, beam: 9, decks: 2 },
-  armament: [{ count: 2, weapon: 'cannon' }],
+  armament: [
+    { count: 2, weapon: 'cannon' },
+    { count: 1, weapon: 'boarding cannon', mount: 'bow' },
+  ],
   owner: refs.organizations.beasts_and_dwarf,
   notes: [
     [

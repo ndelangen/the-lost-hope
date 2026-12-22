@@ -42,11 +42,11 @@ export default createEvent({
   ],
   background: [
     [
-      'The Breaker’s count hints that ',
+      'The Breaker’s count was a hint that ',
       refs.npcs.silas_wren,
-      ' is only a projection and that ',
+      ' was a projection and that ',
       refs.npcs.durgan_ashfang,
-      ' can be persuaded to switch sides.',
+      ' could still be persuaded to switch sides at the bridge.',
     ],
   ],
 })

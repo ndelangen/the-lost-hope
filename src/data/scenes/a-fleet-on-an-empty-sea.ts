@@ -22,11 +22,11 @@ export default createScene({
       'The tone is upbeat but oppressed. The people have very, very little, but they live as happily as they can, welcome the party warmly, and should come across as innocent bystanders.',
     ],
     [
-      'This is what happens next once the party leaves the sky islands, however they leave. Usually that is aboard ',
+      'If their course after ',
+      refs.events.n2_e233,
+      ' takes them over these waters, begin at dusk. They lose their bearings and ',
       refs.vehicles.little_purple,
-      ', or aboard ',
-      refs.vehicles.ride_the_lightning,
-      ' if they ran off with her: dusk, bearings lost, and the ship drifts out over open sea. If they leave some other way, they still end up flying over this ocean.',
+      ' drifts out over the open sea.',
     ],
     [
       'Play it as a short visit, about one session: the catch here, then ',

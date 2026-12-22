@@ -6,6 +6,7 @@ import fairhaven_shadows from './fairhaven-shadows.ts'
 import from_fajanet_to_fairhaven from './from-fajanet-to-fairhaven.ts'
 import heroes_and_rivals from './heroes-and-rivals.ts'
 import quests_for_the_exotic_animal_dealer from './quests-for-the-exotic-animal-dealer.ts'
+import taking_back_ride_the_lightning from './taking-back-ride-the-lightning.ts'
 import the_death_of_a_dungeon from './the-death-of-a-dungeon.ts'
 import the_fajanet_festival from './the-fajanet-festival.ts'
 import the_fall_of_fairhaven from './the-fall-of-fairhaven.ts'
@@ -19,6 +20,7 @@ import the_tempest_bargain from './the-tempest-bargain.ts'
 import verdant_haven_to_shadowpeak from './verdant-haven-to-shadowpeak.ts'
 
 export default {
+  taking_back_ride_the_lightning,
   aboard_ride_the_lightning,
   the_pulse_and_the_boarding,
   the_ghost_and_the_gambler,

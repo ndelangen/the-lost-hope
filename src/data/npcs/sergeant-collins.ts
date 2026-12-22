@@ -6,21 +6,7 @@ export default createNPC({
   avatar: '/assets/npcs/sergeant-collins-portrait.webp',
   species: 'Orc',
   secretMemberships: [
-    { organization: refs.organizations.the_eyeless_hand, status: 'active', rank: 'Member' },
-  ],
-  motivations: [
-    [
-      'Take his revenge on ',
-      refs.pcs.devan,
-      ', who he remembers fleeing ',
-      refs.locations.fairhaven,
-      ' while the squad died. ',
-      refs.npcs.the_father,
-      ' promised him that chance if he works for him.',
-    ],
-    [
-      'Glory. He was given a second life, so he means to be twice as glorious in it. He is fixed on that course and does not see that he is being steered further and further.',
-    ],
+    { organization: refs.organizations.the_eyeless_hand, status: 'former', rank: 'Member' },
   ],
   background: [
     [
@@ -42,11 +28,11 @@ export default createNPC({
       refs.pcs.devan,
       '. He died, and ',
       refs.npcs.the_father,
-      ' brought him back from death. He serves ',
+      ' brought him back from death. He served ',
       refs.organizations.the_eyeless_hand,
-      ' by choice and is not on Arcane Dust: he remembers ',
+      ' by choice and was free of Arcane Dust. He remembered ',
       refs.pcs.devan,
-      ' and can talk to him.',
+      ' when they met again.',
     ],
     [
       'The squad was stationed in ',
@@ -58,7 +44,7 @@ export default createNPC({
       ' revived him to give him a new chance at glory.',
     ],
     [
-      'The revival was clean: he is fully alive, not undead, and Divine Sense shows nothing on him.',
+      'The revival was clean: he returned fully alive, with no trace of undeath for Divine Sense to detect.',
     ],
     [
       'His memory of ',
@@ -78,11 +64,6 @@ export default createNPC({
       ' with the party rather than the squad, and did sail away, loading civilians onto the ship in ',
       refs.events.n2_e069,
       '. The edit keeps the ship and cuts the rescue. Who wrote it is deliberately left open.',
-    ],
-    [
-      'He is filled with anger and hate, and his memories are twisted, but the connection to ',
-      refs.pcs.devan,
-      ' is still there. Pointing out the gaps in his memory can still reach him.',
     ],
   ],
   stats: {

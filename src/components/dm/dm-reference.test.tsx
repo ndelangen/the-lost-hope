@@ -71,9 +71,8 @@ describe('DM references', () => {
   })
 
   it('marks a record the party has not met, and keeps the name', async () => {
-    const text = (
-      await renderOnDmPage([['The ', { ref: 'npc', key: 'tempest_soldier' }, 's lie tied up.']])
-    ).textContent
-    expect(text).toBe('The Tempest Soldier (players have not met yet)s lie tied up.')
+    const text = (await renderOnDmPage([['They see ', { ref: 'npc', key: 'knukkles' }, '.']]))
+      .textContent
+    expect(text).toBe('They see Knukkles (players have not met yet).')
   })
 })

@@ -24,13 +24,9 @@ export default createScene({
   ],
   setup: [
     [
-      'The party gave ',
-      refs.vehicles.ride_the_lightning,
-      ' back and has seen ',
-      refs.npcs.onana_tempest,
-      ' (',
-      refs.scenes.onana_sends_the_party_on,
-      '), but they want to stay a while before they fly on. Play this only if they gave the ship back.',
+      'For a return visit to the islands after ',
+      refs.events.n2_e233,
+      '. The party already saw the purge begin as they left.',
     ],
     [
       'They may stay the night, or several nights: as long as they like. The whole nation is recovering and has switched to war, so there is little to do and the shops are very basic.',
@@ -59,7 +55,7 @@ export default createScene({
     {
       title: 'The sweep',
       lines: [
-        { do: [['Read this the first time they see it:']] },
+        { do: [['If they return while the sweep is still under way:']] },
         {
           say: [
             [

@@ -76,9 +76,10 @@ describe('campaign knowledge', () => {
     expect(playerRecord).not.toMatch(/Silas Wren|Durgan Ashfang/)
     expect(dmTimeline).toMatch(/\[DM-only background\].*Silas Wren.*Durgan Ashfang/)
     expect(links(event, 'outgoing')).toContain(
-      'Durgan Ashfang (refs.npcs.durgan_ashfang) via background [DM-only]',
+      'Silas Wren (refs.npcs.silas_wren) via background [DM-only]',
     )
-    expect(cruiserPlot).toContain('Resume at the unopened bridge')
+    expect(cruiserPlot).toContain('A fleet at war with itself [closed]')
+    expect(cruiserPlot).toContain('S20, day 24: Durgan and Collins fall on the bridge')
     expect(cruiserPlot).toContain('S19, day 24: Hand Breakers meet the party')
   })
 
