@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createNPC } from '#/definitions/npc.ts'
 
@@ -61,6 +62,7 @@ export default createNPC({
       darkvision: 60,
     },
     damageResistances: [refs.rules.lightning],
+    spellSlots: [4, 3, 3, 3, 1],
     abilities: [
       {
         key: 'unending-breath',
@@ -81,7 +83,7 @@ export default createNPC({
         text: [
           'A 9th-level bard who works with words and deals, not songs. Spell save ',
           { dc: 'cha' },
-          '. His spell slots are 1st ×4, 2nd ×3, 3rd ×3, 4th ×3 and 5th ×1. The uses on his spells are how those slots split in a day; he can give up one casting for another of the same level or lower. ',
+          '. He casts any of his spells from any slot of its level or higher. ',
           { ability: 'message' },
           ', ',
           { ability: 'minor-illusion' },
@@ -196,8 +198,7 @@ export default createNPC({
             ],
           },
         },
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.zone_of_truth,
         effects: [],
       },
       {
@@ -210,8 +211,7 @@ export default createNPC({
           refs.rules.concentration,
           ') he reads the surface thoughts of one creature within 30 ft. No save, and it does not notice. As an action he can switch to another creature, or use Probe Mind on the one he is reading.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.detect_thoughts,
       },
       {
         key: 'probe-mind',
@@ -249,8 +249,7 @@ export default createNPC({
           refs.rules.thunder,
           ' damage. It cannot cast a spell that needs spoken words, which is most spells. Nobody rolls anything: a creature gets out of it by walking out of the area.',
         ],
-        uses: 3,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.silence,
         effects: [],
       },
       {
@@ -289,12 +288,11 @@ export default createNPC({
         timing: 'action',
         icon: 'gi/GiBreakingChain',
         text: [
-          'Chooses one creature, object or magical effect up to 120 ft. away. Every spell of 4th level or lower on it ends. For each stronger spell he rolls d20 ',
+          'Chooses one creature, object or magical effect up to 120 ft. away. Every spell of 3rd level or lower on it ends, or of the slot’s level when he uses a bigger one. For each stronger spell he rolls d20 ',
           { mod: 'cha' },
           ' against 10 + that spell’s level, and the spell ends if he matches or beats it.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.dispel_magic,
       },
       {
         key: 'dimension-door',
@@ -306,8 +304,7 @@ export default createNPC({
           refs.rules.force,
           ' damage and stay where they were.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.dimension_door,
       },
       {
         key: 'mislead',
@@ -323,8 +320,7 @@ export default createNPC({
           { speed: 'walk', times: 2 },
           ' and make it gesture, speak and behave as he likes. He sees and hears through the double as if he stood where it is. His invisibility ends as soon as he attacks, deals damage or casts a spell; the double stays.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.mislead,
         effects: [],
       },
       {
@@ -360,8 +356,7 @@ export default createNPC({
         text: [
           'For 1 hour he understands the literal meaning of any language he hears or sees signed. He also understands writing he is touching, at about 1 minute a page. It does not decode ciphers or secret messages, and it does not let him speak the language.',
         ],
-        uses: 2,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.comprehend_languages,
       },
       {
         key: 'identify',
@@ -371,8 +366,7 @@ export default createNPC({
         text: [
           'Takes 1 minute of touching an object, so not in a fight. He learns what a magic item does, how to use it, whether it needs attunement and how many charges it has. He also learns which spells are on the object, or on a creature if he touches a creature instead.',
         ],
-        uses: 2,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.identify,
       },
       {
         key: 'sending',
@@ -382,8 +376,7 @@ export default createNPC({
         text: [
           'Sends a message of 25 words or fewer to a creature he has met or had described to him, at any distance. The creature hears it in its mind, knows it is him, and can answer at once in 25 words or fewer. To a creature on another plane of existence there is a 5 percent chance it does not arrive.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.sending,
       },
       {
         key: 'tongues',
@@ -393,8 +386,7 @@ export default createNPC({
         text: [
           'Touches a creature. For 1 hour it understands every spoken or signed language it hears or sees. When it speaks, any creature that knows at least one language and can hear it understands what it says.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.tongues,
       },
       {
         key: 'parry',

@@ -50,6 +50,7 @@ import {
   setLetter,
   setStat,
   setUses,
+  slotKey,
   spendUse,
   startDying,
   stepTurn,
@@ -69,6 +70,7 @@ import {
 import { focusShortcut, type EncounterDrawer } from '#/lib/encounter-focus'
 import { pcKeyOf, sheetInFight, splitTargets, type SheetInFight } from '#/lib/encounter-live-pcs'
 import { enemyLetters } from '#/lib/player-turn-order'
+import { isCreature } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
 import { AddEnemiesSheet } from './add-enemies-sheet'
@@ -463,6 +465,14 @@ export function LiveFight({
     />
   )
 
+  /** A creature's own spell slots, by level: a PC's are on their sheet. */
+  const slotsOf = (row: RosterRow) =>
+    row.stats && isCreature(row.stats)
+      ? (row.stats.spellSlots ?? []).map((max, index) =>
+          remainingUses(max, values[row.id], slotKey(index + 1))!,
+        )
+      : []
+
   const panelFor = (row: RosterRow) => {
     const { counts, actions } = controlsFor(row)
     return (
@@ -471,6 +481,8 @@ export function LiveFight({
         isActive={row.id === active}
         live={row.live}
         fromSheet={sheets.has(row.id)}
+        sheetSlots={sheets.get(row.id)?.slots}
+        slots={slotsOf(row)}
         counts={counts}
         openAbility={openAbility}
         actions={actions}

@@ -25,14 +25,15 @@ describe('ability index', () => {
 
   it('carries what a button needs: name, icon, kind, uses and where to jump', () => {
     const entries = abilityIndex(stats(onana)).flatMap((group) => group.entries)
-    expect(entries.find((entry) => entry.key === 'silence')).toEqual({
-      key: 'silence',
-      name: 'Silence',
-      icon: 'gi/GiSilence',
-      kind: 'other',
-      uses: 3,
-      anchor: abilityAnchor('silence'),
+    expect(entries.find((entry) => entry.key === 'business-is-business')).toMatchObject({
+      key: 'business-is-business',
+      name: 'Business Is Business',
+      icon: 'gi/GiMoneyStack',
+      uses: 1,
+      anchor: abilityAnchor('business-is-business'),
     })
+    // A spell cast from slots is limited by the slots, not by uses of its own.
+    expect(entries.find((entry) => entry.key === 'silence')).not.toHaveProperty('uses')
     expect(entries.find((entry) => entry.key === 'rapier')).toMatchObject({ kind: 'melee' })
     expect(entries.find((entry) => entry.key === 'rapier')).not.toHaveProperty('uses')
   })

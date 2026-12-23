@@ -415,6 +415,9 @@ export function liveStats(start: StartingStats | undefined, saved: CombatantValu
   } satisfies LiveStats
 }
 
+/** What a caster's slots of one level are counted under, beside its abilities' uses. */
+export const slotKey = (level: number) => `slot:${level}`
+
 export type UseCount = { uses: number; maxUses: number }
 
 /** Remaining and maximum uses for a limited ability or legendary pool, if it is limited. */

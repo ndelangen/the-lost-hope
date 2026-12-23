@@ -56,6 +56,13 @@ export default createPC({
         free: { uses: 1, recharge: 'Long rest' },
         ability: 'entangle',
       },
+      {
+        spell: libraryRefs.spells.armor_of_agathys,
+        class: 'artificer',
+        alwaysPrepared: true,
+        free: { uses: 1, recharge: 'Long rest' },
+        ability: 'armor-of-agathys',
+      },
       { spell: libraryRefs.spells.cure_wounds, class: 'artificer', ability: 'cure-wounds' },
       { spell: libraryRefs.spells.shield, class: 'wizard', ability: 'shield' },
       { spell: libraryRefs.spells.sanctuary, class: 'artificer' },

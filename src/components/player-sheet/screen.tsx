@@ -95,7 +95,7 @@ const TOAST_MS = 9000
 const toTop = () => window.scrollTo({ top: 0 })
 
 /** What just changed, with the history entry that takes it back, when it can be. */
-type Toast = { message: string; undo?: number }
+type Toast = { message: string; note?: string; undo?: number }
 
 /** One action on the live sheet, as the store applies it. */
 type SheetChange = NonNullable<ReturnType<typeof changeOf>>
@@ -341,7 +341,7 @@ function PlaySheet({
     // What takes it back is the same change the other way round.
     const remembered = remember(history, next.said, changeOf(next.state, state) ?? {})
     setHistory(remembered)
-    setToast({ message: next.said, undo: remembered[0]!.id })
+    setToast({ message: next.said, note: how?.note, undo: remembered[0]!.id })
     onApply([forward])
     if (!how?.fires) return
     const reminders = remindersFor(how.fires, sheet, next.state, how.context)
@@ -621,6 +621,7 @@ function PlaySheet({
         {toast && !typing ? (
           <UndoToast
             message={toast.message}
+            note={toast.note}
             aboveDock={hpControl === 'dock'}
             onUndo={toast.undo === undefined ? undefined : () => undo(toast.undo!)}
           />

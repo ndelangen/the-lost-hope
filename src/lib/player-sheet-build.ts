@@ -22,6 +22,7 @@ import {
 import { sheetChecks, type SheetCheck } from './player-sheet-checks'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
+import { atSlotLevel } from './spell-levels'
 import {
   damageLabel,
   deriveAttack,
@@ -65,8 +66,8 @@ export type SheetSpell = RulesSpell & {
   icon?: string
   /** The first part of the casting time, e.g. "Bonus Action". */
   time: string
-  /** What a bigger slot adds, from the spell's own text. */
-  higherLevels?: string
+  /** What it does with a slot of each level the character has, where the level matters. */
+  atLevel?: Readonly<Record<number, string>>
   group: ActionGroup
   /** It is cast right after you hit with a weapon, such as a smite. */
   afterHit?: true
@@ -143,7 +144,6 @@ export type Sheet = PlayRules & {
     | { kind: 'beast'; stats: StatBlock }
 }
 
-const HIGHER_LEVELS = /^Using a Higher-Level Spell Slot\.\s*/
 /** The first save a spell's text calls for, e.g. "Wisdom saving throw". */
 const SAVE = /\b(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw/
 
@@ -187,9 +187,16 @@ function sheetSpell(
   entry: Spell,
   free: PcSpell['free'],
   icon: string | undefined,
+  slots: { levels: readonly number[]; modifier?: number },
 ): SheetSpell {
   const paragraphs = entry.text.map(contentToText)
-  const higher = paragraphs.find((paragraph) => HIGHER_LEVELS.test(paragraph))
+  const atLevel = Object.fromEntries(
+    slots.levels.flatMap((level) => {
+      if (entry.level === 0 || level < entry.level) return []
+      const does = atSlotLevel(entry, level, slots.modifier)
+      return does ? [[level, does]] : []
+    }),
+  )
   const save = paragraphs.map((paragraph) => SAVE.exec(paragraph)).find(Boolean)
   const area = spellArea(paragraphs)
   return {
@@ -205,7 +212,7 @@ function sheetSpell(
     entry,
     ...(icon ? { icon } : {}),
     time: entry.castingTime.split(',')[0]!,
-    ...(higher ? { higherLevels: higher.replace(HIGHER_LEVELS, '') } : {}),
+    ...(Object.keys(atLevel).length ? { atLevel } : {}),
     // The first paragraph says what the spell does; later ones may hold a summoned stat block.
     group: spellGroup(paragraphs[0] ?? ''),
     ...(/\bRitual\b/.test(entry.castingTime) ? { ritual: true as const } : {}),
@@ -259,6 +266,15 @@ export function buildSheet(input: {
     return entry
   }
   const buildSpells = stats.spells ?? []
+  const casting = spellcastingAbility(stats.abilities)
+  const slots = {
+    // The spell's own level counts too: a free cast or a ritual is cast at it.
+    levels: Array.from(
+      { length: Math.max(stats.spellSlots?.length ?? 0, stats.pactSlots?.level ?? 0) },
+      (_, index) => index + 1,
+    ),
+    ...(casting ? { modifier: block.modifier[casting] } : {}),
+  }
   const sheetSpells = Object.fromEntries(
     buildSpells.map(({ spell, free, ability }) => [
       spell.key,
@@ -267,6 +283,7 @@ export function buildSheet(input: {
         spellOf(spell.key),
         free,
         stats.abilities.find((candidate) => candidate.key === ability)?.icon,
+        slots,
       ),
     ]),
   )
@@ -305,7 +322,6 @@ export function buildSheet(input: {
     (ability) =>
       !ability.attack && !ability.uses && !ability.pool && ability.key !== 'spellcasting',
   )
-  const casting = spellcastingAbility(stats.abilities)
   const dropToOne = limitedAbilities.find((ability) => ability.key === 'relentless-endurance')
 
   return {

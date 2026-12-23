@@ -5,11 +5,13 @@ import {
   availability,
   actionsByCost,
   isOutOfCombat,
+  oneSlotNote,
   sheetActions,
   spellGroup,
   turnCost,
   usableItems,
 } from './player-sheet-actions'
+import { sheetFor } from './player-sheet-build'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
@@ -189,5 +191,17 @@ describe('whether it can be done right now', () => {
       can: true,
       notes: [],
     })
+  })
+})
+
+describe('the one-slot-a-turn reminder', () => {
+  const { sheetSpells } = sheetFor('auren')!
+
+  it('comes after a cast on your turn that spent a slot, and only then', () => {
+    expect(oneSlotNote(sheetSpells.magic_missile!, 'slot')).toMatch(/^That’s your one spell slot/)
+    expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'pact')).toBeDefined()
+    expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'free')).toBeUndefined()
+    // Shield is a reaction, mostly on someone else's turn.
+    expect(oneSlotNote(sheetSpells.shield!, 'slot')).toBeUndefined()
   })
 })

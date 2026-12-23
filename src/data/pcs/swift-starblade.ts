@@ -50,6 +50,7 @@ export default createPC({
       { spell: libraryRefs.spells.minor_illusion, class: 'rogue', ability: 'minor-illusion' },
       { spell: libraryRefs.spells.magic_missile, class: 'rogue', ability: 'magic-missile' },
       { spell: libraryRefs.spells.shield, class: 'rogue', ability: 'shield' },
+      { spell: libraryRefs.spells.catapult_xanathar, class: 'rogue', ability: 'catapult' },
       { spell: libraryRefs.spells.find_familiar, class: 'rogue', ability: 'find-familiar' },
     ],
     abilities: [

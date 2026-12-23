@@ -53,6 +53,8 @@ export type DmPcView = {
   effects: DmEffect[]
   /** The spell they concentrate on. */
   concentration?: string
+  /** Spell slots by level and Pact Magic slots, full ones too; empty for one who has none. */
+  slots: Spent[]
   /** Slots, uses, pools and Hit Dice that are not full; empty when nothing is spent. */
   spent: Spent[]
   exhaustion: number
@@ -75,7 +77,7 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
   const { sheet } = pack
   const explain = effectFacts(pack)
   const state = playStateOf(fields, sheet.maxHp, explain)
-  const limits: Spent[] = [
+  const slots: Spent[] = [
     ...sheet.slots.map((max, index) => ({
       name: `${ORDINAL[index]} slots`,
       left: slotsLeft(state, sheet, index + 1),
@@ -84,6 +86,9 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
     ...(sheet.pact
       ? [{ name: 'Pact slots', left: pactLeft(state, sheet), max: sheet.pact.count }]
       : []),
+  ]
+  const limits: Spent[] = [
+    ...slots,
     ...Object.values(sheet.limited).map((limited) => ({
       name: limited.name,
       left: usesLeft(state, sheet, limited.key),
@@ -130,6 +135,7 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
     ...(state.concentration
       ? { concentration: pack.spells[state.concentration.spell]?.name ?? state.concentration.spell }
       : {}),
+    slots,
     spent: limits.filter((limit) => limit.max > 0 && limit.left < limit.max),
     exhaustion: state.exhaustion,
     canTire: state.exhaustion < MAX_EXHAUSTION,

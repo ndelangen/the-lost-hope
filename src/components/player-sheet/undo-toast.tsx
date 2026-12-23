@@ -5,10 +5,13 @@ import { cn } from '#/lib/utils'
 /** What just changed, said once above the tabs, with one tap to take it back. */
 export function UndoToast({
   message,
+  note,
   onUndo,
   aboveDock,
 }: {
   message: string
+  /** Something to remember now, under the message. */
+  note?: string
   onUndo?: () => void
   /** Something else sits on top of the tabs: say it above that. */
   aboveDock?: boolean
@@ -24,7 +27,10 @@ export function UndoToast({
       )}
     >
       <output className="bg-foreground text-background pointer-events-auto flex w-full max-w-[536px] items-center gap-2.5 rounded-2xl py-2 pr-2 pl-3.5 text-sm font-semibold shadow-[0_10px_30px_rgb(0_0_0/0.5)] md:max-w-[520px]">
-        <span className="min-w-0 flex-1">{message}</span>
+        <span className="min-w-0 flex-1">
+          {message}
+          {note ? <span className="block text-[13px] font-normal opacity-80">{note}</span> : null}
+        </span>
         {onUndo ? (
           <button
             type="button"

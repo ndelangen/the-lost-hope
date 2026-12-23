@@ -182872,7 +182872,8 @@
       "usedIn": [
         "src/data/npcs/onana-tempest.ts",
         "src/data/npcs/stefanio.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/ability-index.test.ts"
       ]
     },
     {
@@ -216948,8 +216949,7 @@
         "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/onana-tempest.ts",
         "src/data/pcs/cassian-veyl.ts",
-        "src/lib/ability-icons.tsx",
-        "src/lib/ability-index.test.ts"
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -270751,6 +270751,7 @@
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
         "src/components/player-sheet/layout.tsx",
+        "src/components/player-sheet/slot-line.tsx",
         "src/components/ui/select.tsx"
       ]
     },
@@ -312951,7 +312952,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sparkle",
       "usedIn": [
-        "src/components/player-sheet/combat-tab.tsx"
+        "src/components/dm/encounter/spell-slots.tsx",
+        "src/components/player-sheet/slot-line.tsx"
       ]
     },
     {
@@ -324460,9 +324462,9 @@
         "src/components/dm/scene-script.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/action-row.tsx",
-        "src/components/player-sheet/combat-tab.tsx",
         "src/components/player-sheet/history-sheet.tsx",
         "src/components/player-sheet/sheet-header.tsx",
+        "src/components/player-sheet/slot-line.tsx",
         "src/components/player-sheet/undo-toast.tsx"
       ]
     },

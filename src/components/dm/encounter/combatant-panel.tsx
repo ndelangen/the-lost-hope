@@ -8,9 +8,10 @@ import type { Ability } from '#/definitions/stat-block'
 import { abilityIndex } from '#/lib/ability-index'
 import { abilityKey } from '#/lib/ability-key'
 import type { CombatantView } from '#/lib/dm-encounter'
-import type { LiveStats, UseCount } from '#/lib/encounter'
+import { slotKey, type LiveStats, type UseCount } from '#/lib/encounter'
 import type { AbilityId } from '#/lib/encounter-combat'
 import { hpFraction } from '#/lib/encounter-focus'
+import type { SheetInFight } from '#/lib/encounter-live-pcs'
 import { pcSpellLinks } from '#/lib/pc-spell-links'
 import { cn } from '#/lib/utils'
 
@@ -26,6 +27,7 @@ import { HpBar } from './hp-bar'
 import { EditableNumber, HpControl } from './hp-control'
 import { IconButton } from './icon-button'
 import { LetterControl } from './letter-control'
+import { SheetSlots, SlotCast, SlotCounts } from './spell-slots'
 import { SavingThrows, StatBlockHeadline, StatFacts, StatSource } from './stat-block-sections'
 
 export type UseActions = {
@@ -49,6 +51,8 @@ export function CombatantPanel({
   isActive,
   live,
   fromSheet = false,
+  sheetSlots,
+  slots = [],
   counts,
   openAbility,
   actions,
@@ -62,6 +66,10 @@ export function CombatantPanel({
   live: LiveStats
   /** A PC whose hit points come from their live sheet: the player changes them, not the DM. */
   fromSheet?: boolean
+  /** A PC's spell slots from their live sheet, to read. */
+  sheetSlots?: SheetInFight['slots']
+  /** A creature's own spell slots, 1st level first, which the DM spends. */
+  slots?: readonly UseCount[]
   counts: Readonly<Record<string, UseCount | undefined>>
   openAbility: string | undefined
   actions: CombatantActions
@@ -93,6 +101,8 @@ export function CombatantPanel({
       counts[abilityKey(ability.timing, ability.name)]?.uses,
     ]),
   )
+  const casting = spellcastingDc(abilities)
+  const castingAbility = casting?.dc
   const openKey = open ? abilityKey(open.timing, open.name) : undefined
   const openCount = openKey ? counts[openKey] : undefined
   const detail =
@@ -113,6 +123,17 @@ export function CombatantPanel({
         spell={spellLinks.byAbility[open.key]}
         describe={describeReferences(stats!, block!, counts, actions.use)}
       >
+        {open.slotSpell ? (
+          <SlotCast
+            key={`cast:${open.key}`}
+            caster={combatant.name}
+            onItsTurn={open.timing !== 'reaction'}
+            spell={open.slotSpell}
+            slots={slots}
+            modifier={castingAbility && block!.modifier[castingAbility]}
+            onCast={(level) => actions.use(slotKey(level), slots[level - 1]!)}
+          />
+        ) : null}
         {applyEffects ? (
           <AbilityEffect
             key={open.key}
@@ -130,7 +151,7 @@ export function CombatantPanel({
     onAdjustHp:
       combatant.tracked && !fromSheet && live.hp !== undefined ? actions.adjustHp : undefined,
     status: addStatus,
-    casterDc: spellSaveDc(abilities, block),
+    casterDc: casting && (casting.printed ?? block?.saveDc[casting.dc]),
     effects: applyEffects,
     fromSheet,
   }
@@ -242,6 +263,14 @@ export function CombatantPanel({
                 )}
               />
             </div>
+            {sheetSlots?.length ? <SheetSlots slots={sheetSlots} /> : null}
+            {slots.length ? (
+              <SlotCounts
+                caster={combatant.name}
+                slots={slots}
+                onSet={(level, field, value) => actions.setUses(slotKey(level), field, value)}
+              />
+            ) : null}
           </div>
         </div>
       ) : null}
@@ -318,18 +347,14 @@ function SheetHp({ live }: { live: LiveStats }) {
   )
 }
 
-/** The caster's spell save DC: the DC its spellcasting trait names, when it has one. */
-function spellSaveDc(
-  abilities: readonly Ability[],
-  block: CombatantView['derived'],
-): number | undefined {
-  const casting = abilities.find(
-    (ability) => ability.key === 'spellcasting' || /spellcasting|pact magic/i.test(ability.name),
-  )
-  const token = casting?.text.find(
-    (candidate): candidate is { dc: AbilityId; printed?: number } =>
-      typeof candidate === 'object' && 'dc' in candidate,
-  )
-  if (!token) return undefined
-  return token.printed ?? block?.saveDc[token.dc]
+/** The save DC a caster's spellcasting trait names, and so the ability it casts with. */
+function spellcastingDc(abilities: readonly Ability[]) {
+  return abilities
+    .find(
+      (ability) => ability.key === 'spellcasting' || /spellcasting|pact magic/i.test(ability.name),
+    )
+    ?.text.find(
+      (candidate): candidate is { dc: AbilityId; printed?: number } =>
+        typeof candidate === 'object' && 'dc' in candidate,
+    )
 }

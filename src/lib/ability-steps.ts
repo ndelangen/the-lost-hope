@@ -451,6 +451,10 @@ function usesStep(ability: Ability, you: boolean): DmStep | undefined {
     }
   }
   if (you) return undefined
+  if (ability.slotSpell)
+    return {
+      parts: [text('Each casting spends one '), term('spell_slot', 'spell slot'), text('.')],
+    }
   if (ability.uses === undefined) return undefined
   const times = ability.uses === 1 ? 'once' : `${ability.uses} times`
   const rest = ability.recharge?.toLowerCase()

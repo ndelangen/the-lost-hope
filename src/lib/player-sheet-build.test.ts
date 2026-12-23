@@ -194,6 +194,7 @@ describe('the other characters’ sheets', () => {
       'magic_missile',
       'thunderwave',
       'entangle',
+      'armor_of_agathys',
     ])
     expect(auren.startsPrepared).toContain('hideous_laughter')
     expect(auren.features.map((ability) => ability.key)).not.toContain('hideous-laughter')

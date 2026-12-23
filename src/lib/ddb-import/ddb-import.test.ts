@@ -116,11 +116,7 @@ describe('drafting the import into a PC', () => {
 
   it('lists names the library lacks instead of inventing refs', () => {
     const draft = draftImport(record(cassian), readSheet(sheetOf(cassianSheet)), catalog)
-    expect(draft.unmatched.spells).toEqual([
-      'Mind Sliver (cantrip, Warlock)',
-      'Armor of Agathys (level 1, Warlock)',
-      'Hunger of Hadar (level 3, Warlock)',
-    ])
+    expect(draft.unmatched.spells).toEqual(['Mind Sliver (cantrip, Warlock)'])
     const swiftDraft = draftImport(record(swift), readSheet(sheetOf(swiftSheet)), catalog)
     expect(swiftDraft.unmatched.proficiencies).toEqual(['Weighted Chain', 'Bola'])
   })

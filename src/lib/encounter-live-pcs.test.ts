@@ -13,6 +13,7 @@ const view: DmPcView = {
   hpLevel: 'hurt',
   deathSaves: { successes: 0, failures: 0 },
   effects: [{ id: 'e1', name: 'Prone', detail: 'from you', hidden: false }],
+  slots: [{ name: '1st slots', left: 3, max: 4 }],
   spent: [],
   exhaustion: 0,
   canTire: true,
@@ -46,6 +47,7 @@ describe('sheetInFight', () => {
     const shown = sheetInFight({ ...view, concentration: 'Bless' }, undefined)
     expect(shown.concentration).toEqual({ on: 'Bless' })
     expect(shown.effects).toEqual(view.effects)
+    expect(shown.slots).toEqual(view.slots)
     expect(shown.live).not.toHaveProperty('ac')
   })
 })

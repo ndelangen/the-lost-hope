@@ -23,6 +23,7 @@ import {
 } from '#/lib/player-sheet'
 import {
   backText,
+  oneSlotNote,
   TURN_COSTS,
   type Availability,
   type SheetAction,
@@ -163,6 +164,7 @@ function AttackDetail({
                         onCast={(kind, level) =>
                           act((current) => cast(current, sheet, spell.key, kind, level), {
                             keepOpen: true,
+                            note: oneSlotNote(spell, kind),
                             fires: 'cast',
                             context: { spell: spell.key, level },
                           })
@@ -205,6 +207,7 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
         concentratingOn={held && held.key !== spell.key ? held.name : undefined}
         onCast={(kind: CastOption['kind'], level) =>
           act((current) => cast(current, sheet, spell.key, kind, level), {
+            note: oneSlotNote(spell, kind),
             fires: 'cast',
             context: { spell: spell.key, level },
           })

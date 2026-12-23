@@ -1,18 +1,13 @@
-import { Ban, Sparkle, Undo2 } from 'lucide-react'
+import { Ban } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { RuleTerm } from '#/components/rule-term'
 import {
   addCondition,
-  adjustPact,
-  adjustSlot,
   adjustUses,
   endEffect,
   newEffectId,
-  pactLeft,
-  regain,
-  slotsLeft,
   usesLeft,
   type PlayEffect,
 } from '#/lib/player-sheet'
@@ -31,13 +26,13 @@ import { cn } from '#/lib/utils'
 
 import { ActionList } from './action-list'
 import { ActionRow, CostMarker } from './action-row'
-import { Pips, PlayButton } from './controls'
+import { Pips } from './controls'
 import { EffectsSection } from './effects-section'
 import { Hint, Inline, RowList, SheetSection } from './layout'
 import { NumbersStrip } from './numbers-strip'
 import { SavesGrid } from './saves-grid'
+import { SlotLine } from './slot-line'
 import { COLUMN, type TabProps } from './tab-props'
-import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
 /** What anyone can do on their turn, in the order the rules list them. */
@@ -61,7 +56,7 @@ const BASIC_ACTIONS: readonly RuleKey[] = [
  * The Combat panel answers "what can I do right now?": everything you can do as three lists
  * (damage first and on screen without scrolling, then healing and utility), each row showing what
  * it costs on your turn and dimmed with the reason when it can't be done at this moment, beside
- * what is on you and your slots. Whose turn it is stays with the table.
+ * what is on you. The slots you have left stand right above. Whose turn it is stays with the table.
  */
 export function CombatTab({
   catalogue,
@@ -142,6 +137,7 @@ export function CombatTab({
           {blocked}
         </p>
       ) : null}
+      <SlotLine {...tab} />
       {/* Your action and your bonus action come first at every width: on a phone before what is
           on you, and from tablet width side by side across both columns. */}
       <div className="grid min-w-0 grid-cols-1 gap-[18px] md:col-span-2 md:grid-cols-2 md:items-start">
@@ -169,82 +165,6 @@ export function CombatTab({
             act((current) => addCondition(current, id, condition.key, condition.name))
           }}
         />
-        {sheet.slots.length || sheet.pact ? (
-          <SheetSection
-            title={
-              <>
-                <Sparkle aria-hidden />
-                <Term at="slots" term="slot">
-                  Spell slots
-                </Term>
-              </>
-            }
-          >
-            <TermNote at="slots" />
-            <ul className="bg-card divide-border m-0 list-none divide-y rounded-2xl border p-0">
-              {sheet.pact ? (
-                <li className="flex min-h-11 items-center gap-1 pr-1.5 pl-3">
-                  <b className="min-w-0 flex-1 text-[15px] leading-tight">
-                    Pact Magic, level {sheet.pact.level}{' '}
-                    <span className="text-muted-foreground text-[13px] font-semibold tabular-nums">
-                      {pactLeft(state, sheet)} of {sheet.pact.count}
-                    </span>
-                  </b>
-                  <Pips
-                    max={sheet.pact.count}
-                    left={pactLeft(state, sheet)}
-                    label="Pact Magic slot"
-                    onChange={(by) => quiet((current) => adjustPact(current, sheet, by))}
-                  />
-                  <PlayButton
-                    size="sm"
-                    variant="plain"
-                    aria-label="One Pact Magic slot back"
-                    disabled={state.spentPact <= 0}
-                    onClick={() => act((current) => regain(current, sheet, { pact: true }))}
-                  >
-                    <Undo2 aria-hidden /> +1
-                  </PlayButton>
-                </li>
-              ) : null}
-              {sheet.slots.map((max, index) => {
-                const level = index + 1
-                const left = slotsLeft(state, sheet, level)
-                return (
-                  // oxlint-disable-next-line react/no-array-index-key -- slot levels are positional
-                  <li key={index} className="flex min-h-11 items-center gap-1 pr-1.5 pl-3">
-                    <b className="min-w-0 flex-1 text-[15px] leading-tight">
-                      Level {level}{' '}
-                      <span className="text-muted-foreground text-[13px] font-semibold tabular-nums">
-                        {left} of {max}
-                      </span>
-                    </b>
-                    <Pips
-                      max={max}
-                      left={left}
-                      label={`Level ${level} slot`}
-                      onChange={(by) => quiet((current) => adjustSlot(current, sheet, level, by))}
-                    />
-                    <PlayButton
-                      size="sm"
-                      variant="plain"
-                      aria-label={`One level ${level} slot back`}
-                      disabled={left >= max}
-                      onClick={() => act((current) => regain(current, sheet, { slot: level }))}
-                    >
-                      <Undo2 aria-hidden /> +1
-                    </PlayButton>
-                  </li>
-                )
-              })}
-            </ul>
-            <Hint>
-              {sheet.pact ? 'Pact Magic slots come back after a short rest. ' : ''}
-              Casting spends a slot for you. “+1” gives one back: for a feature that returns a slot,
-              or a mis-tap.
-            </Hint>
-          </SheetSection>
-        ) : null}
       </div>
 
       <div className={COLUMN}>

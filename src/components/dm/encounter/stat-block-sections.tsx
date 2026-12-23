@@ -145,6 +145,11 @@ export function StatFacts({ stats, block }: { stats: AnyStatBlock; block: Derive
       ]),
     },
     {
+      key: 'slots',
+      label: <RuleTerm rule={refs.rules.spell_slot}>Spell slots</RuleTerm>,
+      value: stats.spellSlots?.map((count, index) => `level ${index + 1} ×${count}`).join(', '),
+    },
+    {
       key: 'vulnerable',
       label: <RuleTerm rule={refs.rules.vulnerability}>Vulnerable</RuleTerm>,
       value: termList(stats.damageVulnerabilities),

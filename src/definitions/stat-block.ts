@@ -331,6 +331,11 @@ const Ability = z.strictObject({
     .string()
     .optional()
     .describe('When the DM may mark it ready again, e.g. `Recharge 5–6`. Recharge stays manual.'),
+  slotSpell: entityRefOf('spell')
+    .optional()
+    .describe(
+      'The library spell this writes out, when a creature with `spellSlots` casts it from a slot. It has no `uses`: its slots are the limit',
+    ),
   cost: z
     .number()
     .int()
@@ -419,6 +424,7 @@ type AbilityBlock = {
   }[]
   legendary?: { actions: readonly Ability[] }
   lairActions?: readonly Ability[]
+  spellSlots?: readonly number[]
 }
 
 /** Ability keys are unique, saves are complete, and text only points at what the block has. */
@@ -516,6 +522,11 @@ function checkAbilities(block: AbilityBlock, context: z.RefinementCtx) {
     }
   }
   for (const ability of all) {
+    if (ability.slotSpell && (!block.spellSlots || ability.uses))
+      context.addIssue({
+        code: 'custom',
+        message: `${ability.name}: a spell cast from slots needs \`spellSlots\` on the stat block, and no \`uses\``,
+      })
     const save = ability.save
     if (save && 'area' in save.target) {
       const { shape, width } = save.target.area
@@ -664,6 +675,14 @@ const creatureShape = {
     .optional()
     .describe(
       'Hit points the book adds for each player character, as Drakkenheim bosses print "175 (10d20 + 70) plus 175 per player character"',
+    ),
+  spellSlots: z
+    .array(z.number().int().positive())
+    .min(1)
+    .max(9)
+    .optional()
+    .describe(
+      'Spell slots by level, 1st first, for a creature that casts from slots: `[4, 3]` is four 1st-level and three 2nd-level. The abilities it casts with them have `slotSpell`',
     ),
   printed: PrintedNumbers.optional().describe(
     'Numbers the book prints that its own statistics do not produce: the book wins',

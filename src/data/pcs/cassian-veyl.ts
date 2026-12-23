@@ -51,6 +51,17 @@ export default createPC({
         ability: 'hex',
       },
       {
+        spell: libraryRefs.spells.armor_of_agathys,
+        class: 'warlock',
+        ability: 'armor-of-agathys',
+      },
+      {
+        spell: libraryRefs.spells.hunger_of_hadar,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'hunger-of-hadar',
+      },
+      {
         spell: libraryRefs.spells.misty_step,
         class: 'warlock',
         ability: 'misty-step',

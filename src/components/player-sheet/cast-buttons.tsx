@@ -2,7 +2,6 @@ import { Focus } from 'lucide-react'
 
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
-import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
@@ -12,10 +11,20 @@ import { Term, TermNote } from './terms'
 
 const HOW = { free: 'Free cast', ritual: 'As a ritual' } as const
 
+/** What the spell does cast this way, where the level can matter. */
+function doesAt(spell: SheetSpell, { kind, level }: CastOption) {
+  const does = spell.atLevel?.[level]
+  if (does) return does
+  return (kind === 'slot' || kind === 'pact') && level > spell.level
+    ? `Same as level ${spell.level}`
+    : undefined
+}
+
 /**
- * The ways to cast one spell right now, each a button in the spell's group colour: the free
- * cast, the ritual, the Pact Magic slot and every slot level that fits, with what is left of it. A concentration
- * spell says what casting it does to the spell you are holding.
+ * The ways to cast one spell right now, one button each: the free cast, the ritual, the Pact Magic
+ * slot and every slot level that fits, with what is left of it and what the spell does at that
+ * level. The cheapest way has the spell's group colour. A concentration spell says what casting it
+ * does to the spell you are holding.
  */
 export function CastButtons({
   at,
@@ -79,20 +88,18 @@ export function CastButtons({
             : 'Slots come back after a long rest.'}
         </p>
       )}
-      <div className="grid grid-cols-2 gap-1.5">
+      <div className="grid gap-1.5">
         {options.map((option) => {
-          const bigger = option.kind !== 'ritual' && option.level > spell.level
+          const none = option.left <= 0
+          const does = none || option.kind === 'ritual' ? undefined : doesAt(spell, option)
           return (
             <PlayButton
               key={`${option.kind}:${option.level}`}
               size="sm"
               tone={option === best ? tone : undefined}
-              disabled={option.left <= 0}
+              disabled={none}
               onClick={() => onCast(option.kind, option.level)}
-              className={cn(
-                'grid justify-items-start gap-0 py-1.5 text-left',
-                bigger && 'col-span-2',
-              )}
+              className="grid min-h-12 grid-cols-[1fr_auto] items-center justify-normal gap-x-2 gap-y-0.5 py-1.5 text-left"
             >
               <span className="flex items-center gap-1.5">
                 <Icon aria-hidden />
@@ -109,11 +116,13 @@ export function CastButtons({
                   ? '10 minutes longer, no slot'
                   : option.kind === 'free' && unlimited
                     ? spell.level === 0
-                      ? 'A cantrip: no slot, as often as you like'
+                      ? 'A cantrip: no slot'
                       : 'No slot, as often as you like'
-                    : `${option.left} of ${option.max} left`}
-                {bigger && spell.higherLevels ? ` · ${spell.higherLevels}` : ''}
+                    : none
+                      ? 'None left'
+                      : `${option.left} of ${option.max} left`}
               </small>
+              {does ? <span className="col-span-2 text-[13px] font-semibold">{does}</span> : null}
             </PlayButton>
           )
         })}

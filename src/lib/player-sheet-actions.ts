@@ -1,4 +1,11 @@
-import { castOptions, poolLeft, usesLeft, type BagEntry, type PlayState } from './player-sheet'
+import {
+  castOptions,
+  poolLeft,
+  usesLeft,
+  type BagEntry,
+  type CastOption,
+  type PlayState,
+} from './player-sheet'
 import type { Sheet, SheetAbility, SheetAttack, SheetSpell } from './player-sheet-build'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { cantAct, rollNotes, type OnYou, type RollNote } from './player-sheet-rolls'
@@ -33,7 +40,7 @@ export function spellGroup(text: string): ActionGroup {
     )
   )
     return 'healing'
-  return /\d+d\d+ \w+ damage|extra \d+d\d+/i.test(text) ? 'damage' : 'utility'
+  return /\d+d\d+(?: \+ \d+)?\s+\w+\s+damage|extra \d+d\d+/i.test(text) ? 'damage' : 'utility'
 }
 
 /** What something costs on a turn, in the order the combat tab lists them. */
@@ -75,6 +82,18 @@ export type SheetAction = Base &
     | { kind: 'feature'; ability: SheetAbility }
     | { kind: 'item'; entry: CatalogueEntry; count: number }
   )
+
+/**
+ * What to say after a cast that spent a slot on your own turn: the 2024 rules let you spend one
+ * spell slot a turn. A cantrip, a free cast and a ritual spend none, and a reaction is mostly cast
+ * on someone else's turn.
+ */
+export function oneSlotNote(spell: SheetSpell, kind: CastOption['kind']): string | undefined {
+  const cost = turnCost(spell.time)
+  return (kind === 'slot' || kind === 'pact') && (cost === 'action' || cost === 'bonus')
+    ? 'That’s your one spell slot for this turn. Cantrips and free casts are still fine.'
+    : undefined
+}
 
 const byLevelThenName = (left: SheetSpell, right: SheetSpell) =>
   left.level - right.level || left.name.localeCompare(right.name)

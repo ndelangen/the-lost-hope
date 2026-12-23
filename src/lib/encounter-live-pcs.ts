@@ -13,6 +13,8 @@ export type SheetInFight = {
   concentration?: { on: string }
   /** Every effect on the sheet, hidden ones included, which the DM can end. */
   effects: DmPcView['effects']
+  /** The spell slots they have left, by level. */
+  slots: DmPcView['slots']
 }
 
 /** What the tracker shows of a PC: their sheet's numbers, with the AC the fight already knows. */
@@ -29,6 +31,7 @@ export function sheetInFight(view: DmPcView, ac: number | undefined): SheetInFig
     ...(view.down === 'dead' ? { dead: true } : {}),
     ...(view.concentration ? { concentration: { on: view.concentration } } : {}),
     effects: view.effects,
+    slots: view.slots,
   }
 }
 
