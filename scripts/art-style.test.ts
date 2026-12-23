@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
@@ -8,7 +8,7 @@ import { getRecord } from '#/lib/campaign-knowledge'
 import { REGISTRIES, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 
 import { artStyleBrief } from './art-style'
-import { portraitInputs, setFirstPortrait } from './dm-authoring'
+import { portraitInputs, registerPortrait, setFirstPortrait } from './dm-authoring'
 
 test('a scene keeps its house style and adds the ship’s current measurements and views', () => {
   const ship = SOURCE_REGISTRIES.vehicle.little_purple
@@ -118,6 +118,37 @@ test('a first portrait fills a missing or explicit placeholder without replacing
   expect(setFirstPortrait(name, '/assets/npcs/sailor.webp')).toBe(name + first + '\n')
   expect(setFirstPortrait('  avatar: DEFAULT_AVATAR,', '/assets/npcs/sailor.webp')).toBe(first)
   expect(() => setFirstPortrait(first, '/assets/npcs/other.webp')).toThrow('Could not set')
+})
+
+test('a failed portrait registration leaves the first install safe to retry', async ({
+  onTestFinished,
+}) => {
+  const root = mkdtempSync(path.join(tmpdir(), 'first-portrait-'))
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }))
+  const sources = path.join(root, 'scripts/image-sources.ts')
+  const record = path.join(root, 'src/data/npcs/fixture.ts')
+  const file = path.join(root, 'assets/images/content/npcs/fixture.webp')
+  for (const target of [sources, record]) mkdirSync(path.dirname(target), { recursive: true })
+  const registry = 'export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n]\n'
+  const npc = "createNPC({\n  name: 'Fixture',\n})\n"
+  writeFileSync(sources, registry)
+  writeFileSync(record, npc)
+  const image = Buffer.from('new portrait')
+  await expect(
+    registerPortrait(root, 'fixture', image, async () => {
+      throw new Error('format failed')
+    }),
+  ).rejects.toThrow('format failed')
+  expect(readFileSync(sources, 'utf8')).toBe(registry)
+  expect(readFileSync(record, 'utf8')).toBe(npc)
+  expect(existsSync(file)).toBe(false)
+  await registerPortrait(root, 'fixture', image, async () => {})
+  expect(readFileSync(record, 'utf8')).toContain("avatar: '/assets/npcs/fixture.webp'")
+  expect(readFileSync(sources, 'utf8')).toContain('assets/images/content/npcs/fixture.webp')
+  await expect(
+    registerPortrait(root, 'fixture', Buffer.from('other'), async () => {}),
+  ).rejects.toThrow('already uses')
+  expect(readFileSync(file)).toEqual(image)
 })
 
 test('the campaign server can read drawing choices without giving them to players', () => {

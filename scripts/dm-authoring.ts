@@ -11,7 +11,7 @@
  */
 import { execFile, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -213,16 +213,10 @@ async function installPortrait(slug: string, png: string, current?: string) {
   if (size.width !== size.height)
     throw new Error(`Portrait is ${size.width}×${size.height}, not square`)
 
-  const repositoryPath = `assets/images/content/npcs/${slug}.webp`
-  if (!current && ORIGINAL_IMAGE_SOURCES.some((entry) => entry.repositoryPath === repositoryPath))
-    throw new Error(
-      `Another image already uses ${repositoryPath}. Check the saved portrait in output/imagegen/npcs.`,
-    )
-  await mkdir(path.join(ROOT, 'assets/images/content/npcs'), { recursive: true })
   const image = await sharp(bytes).webp({ quality: ART_WEBP_QUALITY, effort: 6 }).toBuffer()
-  await writeFile(current ?? path.join(ROOT, repositoryPath), image, { flag: current ? 'w' : 'wx' })
+  if (current) await writeFile(current, image)
+  else await registerPortrait(ROOT, slug, image, (files) => run('bunx', ['oxfmt', ...files]))
 
-  if (!current) await registerPortrait(slug, repositoryPath)
   // Upload first: a repainted portrait differs from the lock, and generation refuses that.
   await run('bun', ['scripts/media-sync.ts']).catch(() => {
     throw new Error(
@@ -232,21 +226,50 @@ async function installPortrait(slug: string, png: string, current?: string) {
   await run('bun', ['scripts/generate-responsive-images.ts'])
 }
 
-async function registerPortrait(slug: string, repositoryPath: string) {
+/** A failed first install must leave Paint again free to claim the same filename. */
+export async function registerPortrait(
+  root: string,
+  slug: string,
+  image: Buffer,
+  format: (files: string[]) => Promise<void>,
+) {
+  const repositoryPath = `assets/images/content/npcs/${slug}.webp`
   const logicalSource = `/assets/npcs/${slug}.webp`
-  const sourcesPath = path.join(ROOT, 'scripts/image-sources.ts')
+  const sourcesPath = path.join(root, 'scripts/image-sources.ts')
   const sources = await readFile(sourcesPath, 'utf8')
-  if (!sources.includes(`'${repositoryPath}'`)) {
-    const marker = 'export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n'
-    if (!sources.includes(marker)) throw new Error('Could not find the image source list')
-    const entry = `  {\n    id: '${slug}',\n    role: 'avatar',\n    logicalSource: '${logicalSource}',\n    repositoryPath: '${repositoryPath}',\n  },\n`
-    await writeFile(sourcesPath, sources.replace(marker, marker + entry))
-  }
-
-  const recordPath = path.join(ROOT, 'src/data/npcs', `${slug}.ts`)
+  if (
+    sources.includes(`'${repositoryPath}'`) ||
+    ORIGINAL_IMAGE_SOURCES.some((entry) => entry.repositoryPath === repositoryPath)
+  )
+    throw new Error(
+      `Another image already uses ${repositoryPath}. Check the saved portrait in output/imagegen/npcs.`,
+    )
+  const marker = 'export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n'
+  if (!sources.includes(marker)) throw new Error('Could not find the image source list')
+  const entry = `  {\n    id: '${slug}',\n    role: 'avatar',\n    logicalSource: '${logicalSource}',\n    repositoryPath: '${repositoryPath}',\n  },\n`
+  const recordPath = path.join(root, 'src/data/npcs', `${slug}.ts`)
   const record = await readFile(recordPath, 'utf8')
-  await writeFile(recordPath, setFirstPortrait(record, logicalSource))
-  await run('bunx', ['oxfmt', sourcesPath, recordPath])
+  const updated = setFirstPortrait(record, logicalSource)
+  const destination = path.join(root, repositoryPath)
+  await mkdir(path.dirname(destination), { recursive: true })
+  const file = await open(destination, 'wx')
+  try {
+    try {
+      await file.writeFile(image)
+    } finally {
+      await file.close()
+    }
+    await writeFile(sourcesPath, sources.replace(marker, marker + entry))
+    await writeFile(recordPath, updated)
+    await format([sourcesPath, recordPath])
+  } catch (error) {
+    await Promise.all([
+      writeFile(sourcesPath, sources),
+      writeFile(recordPath, record),
+      rm(destination, { force: true }),
+    ])
+    throw error
+  }
 }
 
 export function setFirstPortrait(record: string, logicalSource: string) {
