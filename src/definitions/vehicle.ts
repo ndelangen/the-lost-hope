@@ -79,8 +79,11 @@ export type VehicleWeapon = z.infer<typeof VehicleWeapon>
 
 /** Drawing dimensions and model views supplement the vessel's size and armament. */
 const VehicleArtReference = z.strictObject({
-  from: entityRefOf('event').describe('First event showing this version of the vessel'),
+  from: entityRefOf('event').optional().describe('Event introducing a change of configuration'),
   model: MediaUrl.optional().describe('Scale model in binary glTF format, in metres'),
+  estimatedHull: VehicleSize.pick({ length: true, beam: true })
+    .optional()
+    .describe('Drawing dimensions in metres when the vessel has no recorded size'),
   guide: Content,
   metres: z.record(z.string().trim().min(1), Metres),
   views: z.array(Portrait).min(1),

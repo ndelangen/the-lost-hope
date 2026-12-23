@@ -49,7 +49,8 @@ bun run art:style illustration --cast pc:devan,pc:auren,pc:swift_starblade,pc:ca
 
 Use the record keys (`pc:`, `npc:` or `beast:`). For past scenes add `--portrait-day N` to select
 dated PC portraits. Check undated alternatives against the event. The flag only selects portraits.
-`--fetch` retrieves registered originals, including the portraits and any vessel model.
+`--fetch` retrieves registered originals, including portraits and vessel models. The command can
+also find unrevealed subjects by key or slug. Keep anything marked DM only out of player art.
 
 The command looks for local rigs in `~/Documents/Codex/The Lost Hope - Heroes/Scale.json`.
 Set `LOST_HOPE_HEROES` to the unpacked folder elsewhere. Use the current individual rigs in
@@ -67,7 +68,8 @@ dimension such as a door or rail. Mention missing references and how you checked
    detail, then the house style examples. Name each attachment's job in the prompt. The render
    sets the camera, poses, spacing and scale. The portraits set faces, hair and distinctive
    clothing. Name who holds each prop and in which hand. Send rendered images to the generator.
-   A path to a rig or a description alone cannot show the pose.
+   A path to a rig or a description alone cannot show the pose. If the attachment limit is tight,
+   combine the portraits on one sheet in shot order and keep the staging render separate.
 3. Compare the result at full size with the supplied references, one character at a time.
    Count the cast and check each face, build and outfit. Trace each arm through the shoulder,
    elbow and wrist. Check visible fingers, thumb placement, contact with props, and gaps between
@@ -80,14 +82,30 @@ until the DM approves them for use.
 
 ## Check a vessel
 
-When a vessel appears, even in the background or under the viewpoint character’s feet, include
-its slug. For example, run `bun run art:style illustration --vehicle little-purple --fetch`.
-Use the same flags for `vehicle`, `battlemap` and `locationIllustration`. Check the event against
-the date of the refit in the brief. For an earlier scene, look up the vessel at that point in
-the campaign. For a later scene, give the generator the closest model view for proportions
-and the style pictures for the finish. For a new viewpoint, open the GLB in Blender and render
-from the desired camera position. Each unit is one metre. Check the gun count, hatches, stairs and crew scale.
-For deck maps, align both plans at the same scale and check that connecting stairs coincide.
+Pass `--vehicle <slug>` once per distinct vessel record, including distant ships and the deck
+under the viewpoint character’s feet. For example, to stage a private comparison, run
+
+```sh
+bun run art:style illustration --vehicle little-purple --vehicle caves-of-steel-subship --fetch
+```
+
+Use the same flags for `vehicle`, `battlemap` and `locationIllustration`. Check each refit against
+the event order. For an earlier scene, find a view of the ship as it was then. In JSON, `vehicles`
+follows the command order and `hullComparisons` compares lengths with the shortest known hull.
+Use estimated dimensions for staging only.
+
+1. Import all available GLBs into one Blender scene with Draco support and one metre per unit.
+   When several ships share a record, duplicate its model for each ship. Measure the bare hull
+   against the brief. Exclude fittings, blisters and diving planes from the beam. Set the waterline
+   and leave a visible gap under a hovering keel. Place each crew on the right deck. Check boots,
+   rail height, gun count, hatches and stairs. For deck maps, align the stairs and hatches on
+   overhead views at the same scale.
+2. Render the intended camera and attach that view as the guide to scale and perspective.
+   Keep distant figures small. Use a separate close shot if faces need to read clearly.
+3. Compare the painting with the render. Perspective changes the visible lengths of the hulls,
+   so compare their endpoints in the frame. Check crew height against nearby rails. If only
+   the crew drifted, edit those figures and preserve the hulls. If the camera or scale is wrong,
+   correct the 3D scene and render again.
 
 ## Generate the picture
 

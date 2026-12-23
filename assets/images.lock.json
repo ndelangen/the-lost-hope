@@ -13847,5 +13847,6 @@
   "assets/images/maps/vharzakar.png": {"sha256":"b1b8fe0dc39eb43eedf9470a84e61a31137e14cf7d6ef42149f3ca4abd27b5b0","bytes":10099451},
   "assets/images/maps/wargol.png": {"sha256":"66ccddd65b0e36effe0ac5ba08d920df7010be7c3e38d4adabc77ccf4d83207c","bytes":9458977},
   "assets/images/maps/world.png": {"sha256":"104d043bb4aabf764c1386040474297cff2e772c3842771a40e6f3553a40045e","bytes":10597335},
+  "assets/models/caves-of-steel-subship.glb": {"sha256":"16e3d9e796e8e46bfdc56f3d1776a018123336d2485d7688ebf34352b4870703","bytes":4158012},
   "assets/models/little-purple.glb": {"sha256":"12afe4e6ff7a201dc1712b614b13b30d887385b4a3fc4afc5b4b7fbf9d4795f5","bytes":23275768}
 }

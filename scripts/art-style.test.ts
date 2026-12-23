@@ -7,16 +7,17 @@ import { expect, test } from 'vitest'
 import { getRecord } from '#/lib/campaign-knowledge'
 import { REGISTRIES, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 
-import { artStyleBrief } from './art-style'
+import { artStyleBrief, briefFiles } from './art-style'
 import { portraitInputs, registerPortrait, setFirstPortrait } from './dm-authoring'
 
 test('a scene keeps its house style and adds the ship’s current measurements and views', () => {
   const ship = SOURCE_REGISTRIES.vehicle.little_purple
   const style = artStyleBrief('illustration')
-  const brief = artStyleBrief('illustration', { vehicle: ship.slug })
-  expect(style?.vehicle).toBeUndefined()
+  const brief = artStyleBrief('illustration', { vehicles: [ship.slug] })
+  expect(style?.vehicles).toEqual([])
+  expect(brief?.hullComparisons).toEqual([])
   expect(brief?.references).toEqual(style?.references)
-  const subject = brief?.vehicle
+  const subject = brief?.vehicles[0]
   expect(subject?.model?.file).toMatch(/assets\/models\/little-purple\.glb$/)
   expect(subject?.from).toContain('refs.events.n2_e232')
   expect(subject?.armament).toEqual([
@@ -35,7 +36,62 @@ test('a scene keeps its house style and adds the ship’s current measurements a
       expect.stringMatching(/boarding-ball-loading\.webp$/),
     ]),
   )
-  expect(() => artStyleBrief('vehicle', { vehicle: 'unknown-vessel' })).toThrow('Unknown vehicle')
+  expect(() => artStyleBrief('vehicle', { vehicles: [ship.slug, 'unknown-vessel'] })).toThrow(
+    'Unknown vehicle',
+  )
+  expect(() => artStyleBrief('vehicle', { vehicles: [ship.slug, ship.slug] })).toThrow(
+    'Duplicate vehicle',
+  )
+})
+
+test('a joint shot keeps the ships in order and distinguishes the estimated hull from the refit', () => {
+  const sub = SOURCE_REGISTRIES.vehicle.caves_of_steel_subship
+  const purple = SOURCE_REGISTRIES.vehicle.little_purple
+  const brief = artStyleBrief('illustration', { vehicles: [sub.slug, purple.slug] })!
+  const [large, small] = brief.vehicles
+  expect(large.hull).toEqual({ length: 132, beam: 22, source: 'estimated' })
+  expect(sub.size).toBeUndefined()
+  expect(large.from).toBeUndefined()
+  expect(large.model?.file).toMatch(/assets\/models\/caves-of-steel-subship\.glb$/)
+  expect(large.views[0].file).toMatch(/a-fleet-on-an-empty-sea-subship\.webp$/)
+  expect(large.metres['Work deck rail height']).toBe(1.125)
+  expect(small.hull).toEqual({ length: 34, beam: 9, source: 'recorded' })
+  expect(small.from).toContain('refs.events.n2_e232')
+  expect(brief.hullComparisons).toEqual([expect.stringMatching(/3\.88 times.*estimated/)])
+  expect(brief.guide).toContainEqual(expect.stringContaining('crew height'))
+  expect(brief.references).toEqual(artStyleBrief('illustration')?.references)
+})
+
+test('the download includes every ship model and view along with the requested crew portrait', () => {
+  const brief = artStyleBrief('illustration', {
+    vehicles: ['little-purple', 'caves-of-steel-subship'],
+    cast: 'npc:caves_of_steel_fisher',
+  })!
+  const files = briefFiles(brief)
+  expect(files.map(({ file }) => path.basename(file))).toEqual(
+    expect.arrayContaining([
+      'little-purple.glb',
+      'caves-of-steel-subship.glb',
+      'upper.webp',
+      'a-fleet-on-an-empty-sea-subship.webp',
+      'caves-of-steel-fisher-portrait.webp',
+    ]),
+  )
+})
+
+test('the DM can stage an unrevealed crew without putting the art reference in the player archive', () => {
+  const brief = artStyleBrief('illustration', {
+    vehicles: ['caves-of-steel-subship'],
+    cast: 'npc:caves_of_steel_fisher,pc:devan',
+    portraitDay: 24,
+  })!
+  expect(brief.cast?.[0].portrait?.file).toMatch(/caves-of-steel-fisher-portrait\.webp$/)
+  expect(brief.cast?.[0].dmOnly).toBe(true)
+  expect(brief.cast?.[1].dmOnly).toBe(false)
+  expect(brief.vehicles[0].dmOnly).toBe(true)
+  expect(getRecord('vehicle:caves_of_steel_subship')).toContain('Work deck rail height')
+  expect(getRecord('vehicle:caves_of_steel_subship', false)).not.toContain('Work deck rail height')
+  expect(REGISTRIES.vehicle.caves_of_steel_subship).toBeUndefined()
 })
 
 test('a scene pairs the cast with local rigs in shot order and keeps the style examples separate', ({
@@ -56,12 +112,12 @@ test('a scene pairs the cast with local rigs in shot order and keeps the style e
   for (const file of ['devan.blend', 'devan.glb', 'auren.glb'])
     writeFileSync(path.join(directory, file), 'rig')
   const brief = artStyleBrief('illustration', {
-    vehicle: 'little-purple',
+    vehicles: ['little-purple'],
     cast: 'pc:devan,pc:auren,pc:swift_starblade,pc:cassian_veyl',
     figuresDirectory: directory,
   })!
   expect(brief.references).toEqual(artStyleBrief('illustration')?.references)
-  expect(brief.vehicle?.model?.file).toMatch(/little-purple\.glb$/)
+  expect(brief.vehicles[0].model?.file).toMatch(/little-purple\.glb$/)
   expect(brief.cast?.map((member) => path.basename(member.portrait!.file))).toEqual([
     'devan.webp',
     'auren.jpg',
