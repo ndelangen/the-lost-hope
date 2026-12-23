@@ -39,7 +39,8 @@ import {
   contentType,
   eachLimited,
   hashFile,
-  isOriginalRaster,
+  isModel,
+  isOriginalMedia,
   objectKey,
   objectUrl,
   pullOriginals,
@@ -87,6 +88,19 @@ const avatars = new Set(
 )
 const invalid: string[] = []
 for (const path of pending) {
+  if (isModel(path)) {
+    // oxlint-disable-next-line no-await-in-loop -- check each model before uploading originals
+    const header = Buffer.from(await file(join(ROOT, path)).slice(0, 12).arrayBuffer())
+    if (
+      header.length !== 12 ||
+      header.toString('utf8', 0, 4) !== 'glTF' ||
+      header.readUInt32LE(4) !== 2 ||
+      header.readUInt32LE(8) !== lock[path].bytes
+    ) {
+      invalid.push(`  ${path} has an invalid GLB 2.0 header`)
+    }
+    continue
+  }
   // oxlint-disable-next-line no-await-in-loop -- a handful of new files per run
   const metadata = await sharp(join(ROOT, path))
     .metadata()
@@ -184,12 +198,12 @@ if (derivedFailed.length > 0) {
 }
 
 if (adopt) {
-  const tracked = execFileSync('git', ['ls-files', '-z', 'assets/images'], {
+  const tracked = execFileSync('git', ['ls-files', '-z', 'assets/images', 'assets/models'], {
     cwd: ROOT,
     encoding: 'utf8',
   })
     .split('\0')
-    .filter((path) => path && isOriginalRaster(path))
+    .filter((path) => path && isOriginalMedia(path))
   const untracked = tracked.filter((path) => lock[path])
   if (untracked.length > 0) {
     execFileSync('git', ['rm', '--cached', '--quiet', '--', ...untracked], { cwd: ROOT })
@@ -198,7 +212,7 @@ if (adopt) {
   const unregistered = tracked.filter((path) => !lock[path])
   if (unregistered.length > 0) {
     console.warn(
-      `These rasters are in git but not registered in scripts/image-sources.ts, so they were left alone:\n${unregistered.map((path) => `  ${path}`).join('\n')}`,
+      `These originals are in git but not registered in scripts/image-sources.ts, so they were left alone:\n${unregistered.map((path) => `  ${path}`).join('\n')}`,
     )
   }
 }

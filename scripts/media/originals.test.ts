@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isOriginalRaster, objectKey, serializeLock } from './originals.ts'
+import { contentType, isOriginalMedia, objectKey, serializeLock } from './originals.ts'
 
 describe('original artwork lock', () => {
   it('writes one sorted entry per line that parses back unchanged', () => {
@@ -15,9 +15,18 @@ describe('original artwork lock', () => {
   })
 
   it('keeps app icons in git and everything else in R2', () => {
-    expect(isOriginalRaster('assets/images/app/logo512.png')).toBe(false)
-    expect(isOriginalRaster('assets/images/maps/skynet.PNG')).toBe(true)
-    expect(isOriginalRaster('assets/fonts/inter/Inter-Bold.ttf')).toBe(false)
+    expect(isOriginalMedia('assets/images/app/logo512.png')).toBe(false)
+    expect(isOriginalMedia('assets/images/maps/skynet.PNG')).toBe(true)
+    expect(isOriginalMedia('assets/fonts/inter/Inter-Bold.ttf')).toBe(false)
+  })
+
+  it('keeps GLB models in their own directory and uses the binary glTF media type', () => {
+    const path = 'assets/models/little-purple.glb'
+    expect(isOriginalMedia(path)).toBe(true)
+    expect(contentType(path)).toBe('model/gltf-binary')
+    expect(isOriginalMedia('assets/models/../private.glb')).toBe(false)
+    expect(isOriginalMedia('assets/models/ship.js')).toBe(false)
+    expect(isOriginalMedia('assets/images/ship.glb')).toBe(false)
   })
 
   it('names objects by content with a lower-case extension', () => {

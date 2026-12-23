@@ -45,6 +45,28 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     logicalSource: '/assets/vehicles/little-purple.webp',
     repositoryPath: 'assets/images/content/vehicles/little-purple.webp',
   },
+  // Model views are originals for artists. Pages only serve the finished paintings.
+  ...[
+    'bow',
+    'stern',
+    'profile',
+    'upper',
+    'lower',
+    'section',
+    'helm',
+    'carriage',
+    'closed',
+    'bay',
+    'passage',
+    'berth',
+    'crystal',
+  ].map((view) => ({
+    id: `vehicles-little-purple-${view}`,
+    role: 'illustration' as const,
+    logicalSource: `/assets/vehicles/little-purple/${view}.webp`,
+    repositoryPath: `assets/images/content/vehicles/little-purple/${view}.webp`,
+    archived: true,
+  })),
   {
     id: 'vehicles-the-flying-whale',
     role: 'avatar',
@@ -5199,6 +5221,15 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
 ]
 
 export const RESPONSIVE_IMAGE_SOURCES = ORIGINAL_IMAGE_SOURCES.filter((source) => !source.archived)
+
+// Source models share the originals store. Only images enter the resize pipeline.
+export const ORIGINAL_MEDIA_SOURCES = [
+  ...ORIGINAL_IMAGE_SOURCES,
+  {
+    logicalSource: '/assets/models/little-purple.glb',
+    repositoryPath: 'assets/models/little-purple.glb',
+  },
+]
 
 const SOURCE_BY_LOGICAL_PATH = new Map(
   RESPONSIVE_IMAGE_SOURCES.map((source) => [source.logicalSource, source]),

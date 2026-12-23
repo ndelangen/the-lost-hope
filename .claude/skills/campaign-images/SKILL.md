@@ -35,6 +35,15 @@ reference pictures the DM chose (`/dm/tools/art-styles` shows them). Before gene
 files: give those files to the image generator as visual references and follow the guide. Then
 compare the result side by side with the references and regenerate a poor match.
 
+When a vessel appears, even in the background or under the viewpoint character’s feet, include
+its slug. For example, run `bun run art:style illustration --vehicle little-purple --fetch`.
+Use the same flags for `vehicle`, `battlemap` and `locationIllustration`. Check the event against
+the date of the refit in the brief. For an earlier scene, look up the vessel at that point in
+the campaign. For a later scene, give the generator the closest model view for proportions
+and the style pictures for the finish. For a new viewpoint, open the GLB in Blender and render
+from the desired camera position. Each unit is one metre. Check the gun count, hatches, stairs and crew scale.
+For deck maps, align both plans at the same scale and check that connecting stairs coincide.
+
 Claude cannot paint images itself. Generate through Codex's built-in image generation, as the DM
 screen's portrait tool does (`runCodex` in `scripts/dm-authoring.ts`): run `codex exec` in a
 scratch folder that holds copies of the reference files, and install what it saves.
