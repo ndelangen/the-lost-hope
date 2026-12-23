@@ -16,4 +16,5 @@ export default createEvent({
       '.',
     ],
   ],
+  illustrations: ['/assets/scenes/collins-s-challenge.webp'],
 })

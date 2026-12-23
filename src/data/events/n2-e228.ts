@@ -16,4 +16,5 @@ export default createEvent({
       '’s image vanished, the guns below fell silent, and the party held the bridge.',
     ],
   ],
+  illustrations: ['/assets/scenes/ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent.webp'],
 })

@@ -19,4 +19,5 @@ export default createEvent({
       ' as the only surviving warships. He blamed an inside job and announced a purge across the sky islands.',
     ],
   ],
+  illustrations: ['/assets/scenes/onana-accounts-for-the-tempest-fleet.webp'],
 })

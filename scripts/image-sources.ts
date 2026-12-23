@@ -1017,6 +1017,64 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/scenes/borris-settles-in-at-the-turret.webp',
   },
   {
+    id: 'scenes-time-runs-faster-in-the-cruiser-s-crystal-room',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/time-runs-faster-in-the-cruiser-s-crystal-room.webp',
+    repositoryPath:
+      'assets/images/content/scenes/time-runs-faster-in-the-cruiser-s-crystal-room.webp',
+  },
+  {
+    id: 'scenes-durgan-and-collins-fall-on-the-bridge',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/durgan-and-collins-fall-on-the-bridge.webp',
+    repositoryPath: 'assets/images/content/scenes/durgan-and-collins-fall-on-the-bridge.webp',
+  },
+  {
+    id: 'scenes-durgan-and-collins-fall-on-the-bridge-2',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/durgan-and-collins-fall-on-the-bridge-2.webp',
+    repositoryPath: 'assets/images/content/scenes/durgan-and-collins-fall-on-the-bridge-2.webp',
+  },
+  {
+    id: 'scenes-durgan-and-collins-fall-on-the-bridge-3',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/durgan-and-collins-fall-on-the-bridge-3.webp',
+    repositoryPath: 'assets/images/content/scenes/durgan-and-collins-fall-on-the-bridge-3.webp',
+  },
+  {
+    id: 'scenes-ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent.webp',
+    repositoryPath:
+      'assets/images/content/scenes/ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent.webp',
+  },
+  {
+    id: 'scenes-cassian-frees-the-four-soldiers-in-the-barracks',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/cassian-frees-the-four-soldiers-in-the-barracks.webp',
+    repositoryPath:
+      'assets/images/content/scenes/cassian-frees-the-four-soldiers-in-the-barracks.webp',
+  },
+  {
+    id: 'scenes-onana-accounts-for-the-tempest-fleet',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/onana-accounts-for-the-tempest-fleet.webp',
+    repositoryPath: 'assets/images/content/scenes/onana-accounts-for-the-tempest-fleet.webp',
+  },
+  {
+    id: 'scenes-onana-returns-little-purple-and-points-the-party-to-light',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/onana-returns-little-purple-and-points-the-party-to-light.webp',
+    repositoryPath:
+      'assets/images/content/scenes/onana-returns-little-purple-and-points-the-party-to-light.webp',
+  },
+  {
+    id: 'scenes-little-purple-lifts-off-as-the-purge-begins',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/little-purple-lifts-off-as-the-purge-begins.webp',
+    repositoryPath: 'assets/images/content/scenes/little-purple-lifts-off-as-the-purge-begins.webp',
+  },
+  {
     id: 'scenes-the-helm',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-helm.webp',
