@@ -132,13 +132,15 @@ export default createScene({
           response: [['Play on: the fishers bring them alongside.']],
         },
         {
-          icon: 'gi/GiFalling',
+          icon: 'gi/GiPathDistance',
           when: [['They fly on past the fleet anyway.']],
           response: [
             [
-              'The magical crystal of ',
-              refs.vehicles.little_purple,
-              ' overheats, or whatever drives the ship they are on breaks down. They have to set down on the water to let it cool, right beside the fleet.',
+              'Let them go. They carry on south to ',
+              refs.locations.rustmoor,
+              ' and arrive in the evening, as the full moon rises: run ',
+              refs.scenes.bob_returns_cassian_s_ring,
+              '.',
             ],
           ],
         },
