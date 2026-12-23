@@ -185,73 +185,80 @@ function AttackDetail({
 /** How many paragraphs of a spell show before "Show the whole spell". */
 const SPELL_LEAD = 2
 
-/** The ways to cast a spell, then the spell as the library prints it. */
+/** The ways to cast a spell, then the library's text with the numbers of the level picked. */
 export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string; tab: Tab }) {
   const [whole, setWhole] = useState(false)
   const { sheet, state, act } = tab
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
-  const facts = [
-    `Level ${spell.level}`,
-    spell.entry.castingTime,
-    `Range: ${spell.entry.range}`,
-    `Lasts: ${spell.entry.duration}`,
-  ]
-  const long = spell.entry.text.length > SPELL_LEAD
   const numbers = spellNumbers(spell, sheet)
   return (
-    <>
-      <CastButtons
-        at={at}
-        spell={spell}
-        options={castOptions(state, sheet, spell.key)}
-        concentratingOn={held && held.key !== spell.key ? held.name : undefined}
-        onCast={(kind: CastOption['kind'], level) =>
-          act((current) => cast(current, sheet, spell.key, kind, level), {
-            note: oneSlotNote(spell, kind),
-            fires: 'cast',
-            context: { spell: spell.key, level },
-          })
-        }
-      />
-      <ContentRenderer
-        content={whole ? spell.entry.text : spell.entry.text.slice(0, SPELL_LEAD)}
-        className="text-[15px]"
-      />
-      {numbers ? <p className="text-[15px] font-semibold">{numbers}</p> : null}
-      {spell.area ? <AreaDiagram shape={spell.area.shape} area={spell.area} /> : null}
-      {long ? (
-        <div>
-          <button
-            type="button"
-            aria-expanded={whole}
-            onClick={() => setWhole(!whole)}
-            className="cursor-pointer text-sm font-bold underline underline-offset-2"
-          >
-            {whole ? 'Show less' : 'Show the whole spell'}
-          </button>
-        </div>
-      ) : null}
-      <div className="flex flex-wrap gap-1.5">
-        {facts.map((fact) => (
-          <span
-            key={fact}
-            className="bg-muted text-muted-foreground rounded-full border px-2 py-[3px] text-xs font-semibold"
-          >
-            {fact}
-          </span>
-        ))}
-        {spell.concentration ? (
-          <span
-            className={cn(
-              'bg-muted rounded-full border border-purple-400/50 px-2 py-[3px] text-xs font-semibold',
-              TONE_TEXT.conc,
-            )}
-          >
-            Concentration
-          </span>
-        ) : null}
-      </div>
-    </>
+    <CastButtons
+      at={at}
+      spell={spell}
+      options={castOptions(state, sheet, spell.key)}
+      concentratingOn={held && held.key !== spell.key ? held.name : undefined}
+      onCast={(kind: CastOption['kind'], level) =>
+        act((current) => cast(current, sheet, spell.key, kind, level), {
+          note: oneSlotNote(spell, kind),
+          fires: 'cast',
+          context: { spell: spell.key, level },
+        })
+      }
+    >
+      {(chosen) => {
+        const level = chosen?.level ?? spell.level
+        const text = spell.atLevel?.[level]?.text ?? spell.entry.text
+        const does = spell.atLevel?.[level]?.does
+        const facts = [
+          level > spell.level ? `Level ${spell.level}, cast at ${level}` : `Level ${spell.level}`,
+          spell.entry.castingTime,
+          `Range: ${spell.entry.range}`,
+          does?.startsWith('Lasts ') ? does : `Lasts: ${spell.entry.duration}`,
+        ]
+        return (
+          <>
+            <ContentRenderer
+              content={whole ? text : text.slice(0, SPELL_LEAD)}
+              className="text-[15px]"
+            />
+            {numbers ? <p className="text-[15px] font-semibold">{numbers}</p> : null}
+            {spell.area ? <AreaDiagram shape={spell.area.shape} area={spell.area} /> : null}
+            {text.length > SPELL_LEAD ? (
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={whole}
+                  onClick={() => setWhole(!whole)}
+                  className="cursor-pointer text-sm font-bold underline underline-offset-2"
+                >
+                  {whole ? 'Show less' : 'Show the whole spell'}
+                </button>
+              </div>
+            ) : null}
+            <div className="flex flex-wrap gap-1.5">
+              {facts.map((fact) => (
+                <span
+                  key={fact}
+                  className="bg-muted text-muted-foreground rounded-full border px-2 py-[3px] text-xs font-semibold"
+                >
+                  {fact}
+                </span>
+              ))}
+              {spell.concentration ? (
+                <span
+                  className={cn(
+                    'bg-muted rounded-full border border-purple-400/50 px-2 py-[3px] text-xs font-semibold',
+                    TONE_TEXT.conc,
+                  )}
+                >
+                  Concentration
+                </span>
+              ) : null}
+            </div>
+          </>
+        )
+      }}
+    </CastButtons>
   )
 }
 

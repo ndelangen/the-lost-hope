@@ -327261,6 +327261,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/wand-sparkles",
       "usedIn": [
+        "src/components/dm/encounter/spell-slots.tsx",
         "src/components/search/site-group-visual.ts"
       ]
     },

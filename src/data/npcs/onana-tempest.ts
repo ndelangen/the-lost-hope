@@ -288,7 +288,7 @@ export default createNPC({
         timing: 'action',
         icon: 'gi/GiBreakingChain',
         text: [
-          'Chooses one creature, object or magical effect up to 120 ft. away. Every spell of 3rd level or lower on it ends, or of the slot’s level when he uses a bigger one. For each stronger spell he rolls d20 ',
+          'Chooses one creature, object or magical effect up to 120 ft. away. Every spell of level 3 or lower on it ends. For each stronger spell he rolls d20 ',
           { mod: 'cha' },
           ' against 10 + that spell’s level, and the spell ends if he matches or beats it.',
         ],

@@ -211,11 +211,13 @@ function targetParts(save: Save, you: boolean, creature: number): DmStep {
   const { target } = save
   if ('creatures' in target) {
     const count = COUNT[target.creatures] ?? String(target.creatures)
+    // One word, such as "humanoid", says what kind of creature; a clause follows it.
+    const kind = target.which && !/\s/.test(target.which) ? `${target.which} ` : ''
     return {
       parts: [
         text('Pick '),
-        value(`${count} ${target.creatures === 1 ? 'creature' : 'creatures'}`),
-        ...(target.which ? [text(` ${target.which}`)] : []),
+        value(`${count} ${kind}${target.creatures === 1 ? 'creature' : 'creatures'}`),
+        ...(target.which && !kind ? [text(` ${target.which}`)] : []),
         text(' within '),
         value(`${target.range} ft.`),
         text('.'),
@@ -299,8 +301,10 @@ function saveSteps(save: Save, stats: AnyStatBlock): DmStep[] {
   const dc = save.printedDc ?? 8 + proficiencyOf(stats) + modifier(stats.scores[save.dc])
   const ability = rules[save.ability].name
   const who =
-    'creatures' in save.target && save.target.creatures === 1
-      ? 'The target rolls'
+    'creatures' in save.target
+      ? save.target.creatures === 1
+        ? 'The target rolls'
+        : 'Each target rolls'
       : 'Every creature in it rolls'
   const damage = deriveSaveDamage(save, stats)
   const conditions = save.onFail.conditions ?? []

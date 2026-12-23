@@ -27,7 +27,7 @@ import { HpBar } from './hp-bar'
 import { EditableNumber, HpControl } from './hp-control'
 import { IconButton } from './icon-button'
 import { LetterControl } from './letter-control'
-import { SheetSlots, SlotCast, SlotCounts } from './spell-slots'
+import { SheetSlots, SlotAbilityDetail, SlotCounts } from './spell-slots'
 import { SavingThrows, StatBlockHeadline, StatFacts, StatSource } from './stat-block-sections'
 
 export type UseActions = {
@@ -105,46 +105,55 @@ export function CombatantPanel({
   const castingAbility = casting?.dc
   const openKey = open ? abilityKey(open.timing, open.name) : undefined
   const openCount = openKey ? counts[openKey] : undefined
-  const detail =
-    open && openKey ? (
-      <AbilityDetail
-        title={open.name}
+  const effect =
+    open && applyEffects ? (
+      <AbilityEffect
+        key={open.key}
         ability={open}
-        uses={
-          openCount && {
-            count: openCount,
-            onUse: () => actions.use(openKey, openCount),
-            onRecharge: () => actions.recharge(openKey, openCount),
-            onSetUses: (value) => actions.setUses(openKey, 'uses', value),
-            onSetMaxUses: (value) => actions.setUses(openKey, 'maxUses', value),
-          }
-        }
         block={block!}
-        spell={spellLinks.byAbility[open.key]}
-        describe={describeReferences(stats!, block!, counts, actions.use)}
-      >
-        {open.slotSpell ? (
-          <SlotCast
-            key={`cast:${open.key}`}
-            caster={combatant.name}
-            onItsTurn={open.timing !== 'reaction'}
-            spell={open.slotSpell}
-            slots={slots}
-            modifier={castingAbility && block!.modifier[castingAbility]}
-            onCast={(level) => actions.use(slotKey(level), slots[level - 1]!)}
-          />
-        ) : null}
-        {applyEffects ? (
-          <AbilityEffect
-            key={open.key}
-            ability={open}
-            block={block!}
-            source={combatant.id}
-            sourceName={combatant.name}
-            actions={applyEffects}
-          />
-        ) : null}
-      </AbilityDetail>
+        source={combatant.id}
+        sourceName={combatant.name}
+        actions={applyEffects}
+      />
+    ) : null
+  const shared = open && {
+    ability: open,
+    block: block!,
+    spell: spellLinks.byAbility[open.key],
+    describe: describeReferences(stats!, block!, counts, actions.use),
+  }
+  const detail =
+    open && openKey && shared ? (
+      open.slotSpell ? (
+        <SlotAbilityDetail
+          key={`${combatant.id}:${open.key}`}
+          {...shared}
+          caster={combatant.name}
+          slotSpell={open.slotSpell}
+          stats={stats!}
+          slots={slots}
+          modifier={castingAbility && block!.modifier[castingAbility]}
+          onCast={(level) => actions.use(slotKey(level), slots[level - 1]!)}
+        >
+          {effect}
+        </SlotAbilityDetail>
+      ) : (
+        <AbilityDetail
+          {...shared}
+          title={open.name}
+          uses={
+            openCount && {
+              count: openCount,
+              onUse: () => actions.use(openKey, openCount),
+              onRecharge: () => actions.recharge(openKey, openCount),
+              onSetUses: (value) => actions.setUses(openKey, 'uses', value),
+              onSetMaxUses: (value) => actions.setUses(openKey, 'maxUses', value),
+            }
+          }
+        >
+          {effect}
+        </AbilityDetail>
+      )
     ) : null
   const acts: CombatantActsProps = {
     combatant,

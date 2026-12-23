@@ -3,6 +3,7 @@ import type { z } from 'zod'
 import beastRecords from '#/data/beasts/_index'
 import pcRecords from '#/data/pcs/_index'
 import type { Beast } from '#/definitions/beast'
+import type { Content } from '#/definitions/content'
 import type { Spell } from '#/definitions/library'
 import type { PC } from '#/definitions/pc'
 import type { CreatureAbility, PcSpell, StatBlock } from '#/definitions/stat-block'
@@ -22,7 +23,7 @@ import {
 import { sheetChecks, type SheetCheck } from './player-sheet-checks'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
-import { atSlotLevel } from './spell-levels'
+import { atSlotLevel, spellTextAt } from './spell-levels'
 import {
   damageLabel,
   deriveAttack,
@@ -66,8 +67,11 @@ export type SheetSpell = RulesSpell & {
   icon?: string
   /** The first part of the casting time, e.g. "Bonus Action". */
   time: string
-  /** What it does with a slot of each level the character has, where the level matters. */
-  atLevel?: Readonly<Record<number, string>>
+  /**
+   * What it does with a slot of each level the character has, where the level matters, and its
+   * text with that level's numbers where they are not the printed ones.
+   */
+  atLevel?: Readonly<Record<number, { does: string; text?: Content }>>
   group: ActionGroup
   /** It is cast right after you hit with a weapon, such as a smite. */
   afterHit?: true
@@ -194,7 +198,8 @@ function sheetSpell(
     slots.levels.flatMap((level) => {
       if (entry.level === 0 || level < entry.level) return []
       const does = atSlotLevel(entry, level, slots.modifier)
-      return does ? [[level, does]] : []
+      const text = spellTextAt(entry, level)
+      return does ? [[level, { does, ...(text ? { text } : {}) }]] : []
     }),
   )
   const save = paragraphs.map((paragraph) => SAVE.exec(paragraph)).find(Boolean)

@@ -1,16 +1,20 @@
-import { Sparkle } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { Sparkle, WandSparkles } from 'lucide-react'
+import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react'
 
+import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { RuleTerm } from '#/components/rule-term'
 import { refs } from '#/data/generated/refs'
 import type { EntityRef } from '#/definitions/kind'
 import type { Spell } from '#/definitions/library'
+import { playableStats } from '#/lib/dm-encounter'
 import type { UseCount } from '#/lib/encounter'
 import type { SheetInFight } from '#/lib/encounter-live-pcs'
 import { loadSpell } from '#/lib/load-spell'
-import { atSlotLevel } from '#/lib/spell-levels'
+import { abilityAtSlotLevel, atSlotLevel } from '#/lib/spell-levels'
+import type { AnyStatBlock } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
+import { AbilityDetail } from './ability-controls'
 import { useDensity } from './density'
 import { EditableNumber } from './hp-control'
 import { ActionButton } from './icon-button'
@@ -85,78 +89,124 @@ export function SlotCounts({
 }
 
 /**
- * Casting a spell from a creature's slots: one button per level that fits, with what is left of it
- * and what the spell does at that level. After a cast on its own turn it says the rule once.
+ * An ability a creature casts from its slots: the level picked on top changes the numbers in the
+ * steps, and Cast spends a slot of that level. After a cast on its own turn it says the
+ * one-slot rule once.
  */
-export function SlotCast({
+export function SlotAbilityDetail({
   caster,
-  onItsTurn,
-  spell: ref,
+  ability,
+  slotSpell,
+  stats,
+  block,
   slots,
   modifier,
   onCast,
-}: {
+  children,
+  ...detail
+}: Omit<ComponentProps<typeof AbilityDetail>, 'title' | 'ability' | 'lead' | 'uses'> & {
   caster: string
-  /** It takes an action or a bonus action, so it is cast on the caster's own turn. */
-  onItsTurn: boolean
-  spell: EntityRef<'spell'>
+  ability: AnyStatBlock['abilities'][number]
+  /** The library spell the ability writes out. */
+  slotSpell: EntityRef<'spell'>
+  stats: AnyStatBlock
   slots: readonly UseCount[]
   /** The caster's spellcasting modifier, for a spell that adds it. */
   modifier?: number
   onCast: (level: number) => void
 }) {
   const [spell, setSpell] = useState<Spell>()
+  const [picked, setPicked] = useState<number>()
   const [casts, setCasts] = useState(0)
   const [reminding, setReminding] = useState(false)
   useEffect(() => {
     let current = true
-    void loadSpell(ref).then((loaded) => current && setSpell(loaded))
+    void loadSpell(slotSpell).then((loaded) => current && setSpell(loaded))
     return () => {
       current = false
     }
-  }, [ref])
+  }, [slotSpell])
   useEffect(() => {
     if (!casts) return
     const timer = setTimeout(() => setReminding(false), REMINDER_MS)
     return () => clearTimeout(timer)
   }, [casts])
-  if (!spell) return null
+
   const levels = slots.flatMap(({ uses }, index) =>
-    index + 1 >= spell.level ? [{ level: index + 1, left: uses }] : [],
+    spell && index + 1 >= spell.level ? [{ level: index + 1, left: uses }] : [],
   )
-  const lowest = levels.find(({ left }) => left > 0)?.level
+  const chosen =
+    levels.find(({ level }) => level === picked) ?? levels.find(({ left }) => left > 0) ?? levels[0]
+  const cast = useMemo(() => {
+    if (!spell || !chosen || chosen.level === spell.level) return { ability, block }
+    const raised = abilityAtSlotLevel(ability, spell, chosen.level)
+    const abilities = stats.abilities.map((other) => (other.key === raised.key ? raised : other))
+    return { ability: raised, block: playableStats({ ...stats, abilities } as AnyStatBlock) }
+    // oxlint-disable-next-line react/exhaustive-deps -- only the chosen level's number matters
+  }, [ability, block, stats, spell, chosen?.level])
+  const does =
+    spell &&
+    chosen &&
+    (atSlotLevel(spell, chosen.level, modifier) ??
+      (chosen.level > spell.level ? `Same as at level ${spell.level}` : undefined))
+
   return (
-    <div className="grid gap-2">
-      <div className="flex flex-wrap gap-2">
-        {levels.map(({ level, left }) => (
+    <AbilityDetail
+      {...detail}
+      title={ability.name}
+      ability={cast.ability}
+      block={cast.block}
+      lead={
+        spell && chosen ? (
+          <div className="grid gap-2">
+            {levels.length > 1 ? (
+              <CastLevelToggle
+                spell={ability.name}
+                levels={levels.map(({ level, left }) => ({
+                  id: String(level),
+                  label: `Level ${level}`,
+                  left: `${left} left`,
+                  out: left === 0,
+                }))}
+                chosen={String(chosen.level)}
+                onChoose={(id) => setPicked(Number(id))}
+              />
+            ) : null}
+            {does ? (
+              <p aria-live="polite" className="font-bold">
+                {does}
+              </p>
+            ) : null}
+          </div>
+        ) : null
+      }
+    >
+      {chosen ? (
+        <div className="flex flex-wrap items-center gap-3">
           <ActionButton
-            key={level}
-            tone={level === lowest ? 'primary' : 'outline'}
-            disabled={left === 0}
-            className="h-auto min-h-12 py-1.5"
+            tone="primary"
+            disabled={chosen.left === 0}
             onClick={() => {
-              onCast(level)
-              setReminding(onItsTurn)
+              // Keep showing what was cast, even when that was the last slot of its level.
+              setPicked(chosen.level)
+              onCast(chosen.level)
+              setReminding(ability.timing !== 'reaction')
               setCasts((count) => count + 1)
             }}
           >
-            <span className="grid justify-items-start text-left leading-tight">
-              <span>
-                Cast at level {level} · {left === 0 ? 'none left' : `${left} left`}
-              </span>
-              <span className="text-xs font-normal opacity-80">
-                {atSlotLevel(spell, level, modifier) ??
-                  (level > spell.level ? `Same as level ${spell.level}` : 'The spell as written')}
-              </span>
-            </span>
+            <WandSparkles aria-hidden /> Cast at level {chosen.level}
           </ActionButton>
-        ))}
-      </div>
+          <span className="text-muted-foreground text-sm">
+            {chosen.left === 0 ? 'No slot of this level left' : `${chosen.left} left`}
+          </span>
+        </div>
+      ) : null}
       <p aria-live="polite" className="text-sm font-semibold empty:hidden">
         {reminding
           ? `That was ${caster}’s one spell slot for this turn. Cantrips are still fine, and a reaction on someone else’s turn can use another.`
           : null}
       </p>
-    </div>
+      {children}
+    </AbilityDetail>
   )
 }
