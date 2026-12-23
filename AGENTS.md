@@ -125,8 +125,9 @@ move its file into `output/agent-requests/done/`.
   reference pictures for each kind of art (portraits, maps, illustrations, items, library
   creatures). The styles and their references live in `src/data/dm/art-styles.ts`.
 - For returning characters, pass `--cast` in shot order and `--fetch`. Add `--portrait-day N`
-  for past scenes and `--vehicle <slug>` when a vessel appears. Follow `campaign-images` to
-  stage available 3D models, attach the available views and portraits, and check each figure before use.
+  for past scenes. Pass `--vehicle <slug>` once per distinct vessel record. Follow `campaign-images`
+  to stage ships and figures together in metres. Attach the camera render and portraits, then
+  check the painting against the render for hull proportions, crew height and poses.
 - Original artwork and the resized JPEGs pages show both live in Cloudflare R2 (bucket
   `thelosthope-media-src`, served at `https://lost-hope-media.dune.zone`), not git or the deploy.
   Place approved art under `assets/images/` and register it in `scripts/image-sources.ts`; git

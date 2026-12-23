@@ -5226,6 +5226,10 @@ export const RESPONSIVE_IMAGE_SOURCES = ORIGINAL_IMAGE_SOURCES.filter((source) =
 export const ORIGINAL_MEDIA_SOURCES = [
   ...ORIGINAL_IMAGE_SOURCES,
   {
+    logicalSource: '/assets/models/caves-of-steel-subship.glb',
+    repositoryPath: 'assets/models/caves-of-steel-subship.glb',
+  },
+  {
     logicalSource: '/assets/models/little-purple.glb',
     repositoryPath: 'assets/models/little-purple.glb',
   },

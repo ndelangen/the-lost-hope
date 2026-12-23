@@ -5,7 +5,7 @@
  *   bun run art:style              lists the styles
  *   bun run art:style portrait     the guide and reference files as Markdown
  *   bun run art:style portrait --json
- *   bun run art:style illustration --cast pc:devan,pc:auren --vehicle little-purple --fetch
+ *   bun run art:style illustration --vehicle little-purple --vehicle caves-of-steel-subship --fetch
  *   bun run art:style illustration --cast pc:jim --portrait-day 20
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -16,7 +16,8 @@ import artStyles from '#/data/dm/art-styles'
 import { DEFAULT_AVATAR } from '#/definitions/media'
 import { artStyleReferences, type LibraryArtEntry } from '#/lib/art-styles'
 import { eventMarkVisual, resolveRef } from '#/lib/campaign'
-import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
+import { PLAYER_VISIBLE_KEYS, SOURCE_REGISTRIES } from '#/lib/campaign-registries'
+import { resolveSourceRef } from '#/lib/dm-campaign'
 import { sourceText } from '#/lib/dm-prep-brief'
 import { vehicleSpecs, weaponCount } from '#/lib/vehicle-view'
 
@@ -47,22 +48,44 @@ function referenceFile(name: string, url: string) {
 }
 
 function vehicleBrief(slug: string) {
-  const ship = Object.values(SOURCE_REGISTRIES.vehicle).find((record) => record.slug === slug)
-  if (!ship) throw new Error(`Unknown vehicle "${slug}"`)
+  const entry = Object.entries(SOURCE_REGISTRIES.vehicle).find(([, ship]) => ship.slug === slug)
+  if (!entry) throw new Error(`Unknown vehicle "${slug}"`)
+  const [key, ship] = entry
   const art = ship.artReference
+  const hull = ship.size ?? art?.estimatedHull
   return {
+    slug,
     name: ship.name,
+    dmOnly: !PLAYER_VISIBLE_KEYS.vehicle.has(key),
+    hull: hull && {
+      length: hull.length,
+      beam: hull.beam,
+      source: ship.size ? 'recorded' : 'estimated',
+    },
     specs: vehicleSpecs(ship),
     armament: ship.armament.map((weapon) =>
       [weaponCount(weapon), weapon.mount, sourceText(weapon.deck)].filter(Boolean).join(', '),
     ),
     notes: sourceText(ship.notes),
     model: art?.model ? referenceFile('3D model in metres', art.model) : undefined,
-    from: art && sourceText(art.from),
+    from: art?.from && sourceText(art.from),
     guide: art?.guide.map(sourceText) ?? [],
     metres: art?.metres ?? {},
     views: art?.views.map((view) => referenceFile(view.description, view.url)) ?? [],
   }
+}
+
+function compareHulls(ships: ReturnType<typeof vehicleBrief>[]) {
+  const known = ships.flatMap(({ name, hull }) => (hull ? [{ name, ...hull }] : []))
+  if (known.length < 2) return []
+  const shortest = known.reduce((a, b) => (a.length <= b.length ? a : b))
+  return known
+    .filter((ship) => ship !== shortest)
+    .map((ship) => {
+      const ratio = (ship.length / shortest.length).toFixed(2)
+      const estimated = ship.source === 'estimated' || shortest.source === 'estimated'
+      return `${ship.name} is ${ratio} times the length of ${shortest.name} at model scale${estimated ? ' (estimated)' : ''}.`
+    })
 }
 
 function castBrief(cast: string, day?: number, directory?: string) {
@@ -74,37 +97,42 @@ function castBrief(cast: string, day?: number, directory?: string) {
     if ((ref !== 'pc' && ref !== 'npc' && ref !== 'beast') || !key || extra !== undefined)
       throw new Error(`Expected pc:key, npc:key or beast:key in --cast, got "${record}"`)
     const of = { ref, key } as const
-    const subject = resolveRef(of)
-    if (!subject || !('avatar' in subject.data)) throw new Error(`Unknown character "${record}"`)
+    const subject = resolveSourceRef(of)
+    if (!subject) throw new Error(`Unknown character "${record}"`)
+    const player = resolveRef(of)
     const visual =
-      day === undefined ? undefined : eventMarkVisual({ mark: { type: 'avatar', of }, day })
-    const url = visual?.type === 'avatar' ? visual.url : subject.data.avatar
-    const name = subject.data.name
+      day !== undefined && ref === 'pc'
+        ? eventMarkVisual({ mark: { type: 'avatar', of }, day })
+        : undefined
+    const url = visual?.type === 'avatar' ? visual.url : subject.avatar
+    const name = subject.name
     const portrait =
       url && url !== DEFAULT_AVATAR && originals.has(url) ? referenceFile(name, url) : undefined
     const model = figures.get(record)
-    const recorded = subject.kind === 'pc' ? subject.data.height : undefined
+    const recorded = player?.kind === 'pc' ? player.data.height : undefined
     const height = recorded ?? model?.height
     const scale =
       height === undefined
         ? undefined
         : { metres: height, source: recorded ? 'recorded' : 'estimated' }
-    return { record, name, portrait, model: model?.file, scale }
+    return { record, name, dmOnly: !player, portrait, model: model?.file, scale }
   })
 }
 
 type ArtOptions = {
-  vehicle?: string
+  vehicles?: string[]
   cast?: string
   portraitDay?: number
   figuresDirectory?: string
 }
 
-/** Separate the cast and the ship from the examples that set the painting style. */
+/** Keep subjects and their dimensions separate from the examples that set the painting style. */
 export function artStyleBrief(key: string, options: ArtOptions = {}) {
   const style = artStyles[key]
   if (!style) return undefined
-  const { vehicle, cast, portraitDay, figuresDirectory } = options
+  const { vehicles: slugs = [], cast, portraitDay, figuresDirectory } = options
+  if (new Set(slugs).size !== slugs.length) throw new Error('Duplicate vehicle in --vehicle')
+  const vehicles = slugs.map(vehicleBrief)
   if (portraitDay !== undefined && (!cast || !Number.isSafeInteger(portraitDay) || portraitDay < 1))
     throw new Error('Use --portrait-day with --cast and a positive campaign day')
   const references = artStyleReferences(style, libraryRecords()).flatMap((picture) =>
@@ -119,8 +147,19 @@ export function artStyleBrief(key: string, options: ArtOptions = {}) {
     references,
     cast: cast === undefined ? undefined : castBrief(cast, portraitDay, figuresDirectory),
     portraitDay,
-    vehicle: vehicle === undefined ? undefined : vehicleBrief(vehicle),
+    vehicles,
+    hullComparisons: compareHulls(vehicles),
   }
+}
+
+export function briefFiles(brief: NonNullable<ReturnType<typeof artStyleBrief>>) {
+  const files = [...brief.references]
+  for (const member of brief.cast ?? []) if (member.portrait) files.push(member.portrait)
+  for (const ship of brief.vehicles) {
+    files.push(...ship.views)
+    if (ship.model) files.push(ship.model)
+  }
+  return files
 }
 
 function printPictures(pictures: ReturnType<typeof referenceFile>[]) {
@@ -136,7 +175,7 @@ if (import.meta.main) {
   } = parseArgs({
     allowPositionals: true,
     options: {
-      vehicle: { type: 'string' },
+      vehicle: { type: 'string', multiple: true },
       cast: { type: 'string' },
       'portrait-day': { type: 'string' },
       json: { type: 'boolean' },
@@ -148,7 +187,7 @@ if (import.meta.main) {
     process.exit(0)
   }
   const brief = artStyleBrief(key, {
-    vehicle: values.vehicle,
+    vehicles: values.vehicle,
     cast: values.cast,
     portraitDay: values['portrait-day'] === undefined ? undefined : Number(values['portrait-day']),
   })
@@ -157,12 +196,10 @@ if (import.meta.main) {
     process.exit(1)
   }
   if (values.fetch) {
-    const files = [...brief.references, ...(brief.vehicle?.views ?? [])]
-    for (const member of brief.cast ?? []) if (member.portrait) files.push(member.portrait)
-    if (brief.vehicle?.model) files.push(brief.vehicle.model)
-    const { edited, failed } = await pullOriginals(
-      files.map(({ file }) => path.relative(ROOT, file)),
-    )
+    const files = briefFiles(brief)
+    const { edited, failed } = await pullOriginals([
+      ...new Set(files.map(({ file }) => path.relative(ROOT, file))),
+    ])
     if (failed.length) throw new Error(failed.join('\n'))
     for (const file of edited) console.warn(`Keeping the locally edited reference at ${file}`)
     for (const reference of files) {
@@ -179,8 +216,10 @@ if (import.meta.main) {
     if (brief.cast) {
       console.log('\n## Cast in shot order\n')
       if (brief.portraitDay) console.log(`Portraits for campaign day ${brief.portraitDay}\n`)
-      for (const { name, record, portrait, model, scale } of brief.cast) {
+      for (const { name, record, portrait, model, scale, dmOnly } of brief.cast) {
         console.log(`### ${name} (${record})\n`)
+        if (dmOnly)
+          console.log('- DM only. Keep this character out of player artwork until revealed.')
         if (portrait) printPictures([portrait])
         else console.log('- No registered portrait. Check the character record.')
         if (scale) console.log(`- Standing height ${scale.metres.toFixed(2)} m (${scale.source})`)
@@ -191,11 +230,20 @@ if (import.meta.main) {
     }
     console.log('\n## House style examples\n')
     printPictures(brief.references)
-    const ship = brief.vehicle
-    if (ship) {
+    if (brief.hullComparisons.length) {
+      console.log('\n## Hull lengths in the same scene\n')
+      for (const line of brief.hullComparisons) console.log(`- ${line}`)
+    }
+    for (const ship of brief.vehicles) {
       console.log(`\n## ${ship.name}\n`)
+      if (ship.dmOnly)
+        console.log('DM only. Keep this vessel out of player artwork until revealed.')
       if (ship.from) console.log(`Use this configuration from “${ship.from}” onward.\n`)
       console.log(ship.specs.map(({ label, value }) => `${label} ${value}`).join(' · '))
+      if (ship.hull?.source === 'estimated')
+        console.log(
+          `- Estimated hull for staging only · ${ship.hull.length} m long × ${ship.hull.beam} m wide`,
+        )
       for (const weapon of ship.armament) console.log(`- ${weapon}`)
       if (ship.notes) console.log(ship.notes)
       for (const line of ship.guide) console.log(`- ${line}`)

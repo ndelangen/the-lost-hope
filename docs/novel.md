@@ -106,10 +106,11 @@ your bearings, and `search` finds a record by name.
 
 - Follow [Stage a scene or a returning character](../.claude/skills/campaign-images/SKILL.md#stage-a-scene-or-a-returning-character)
   before painting a new or replacement panel. Run `bun run art:style illustration --fetch`
-  with `--cast` in shot order and `--portrait-day` set to the event's campaign day. Include
-  `--vehicle <slug>` when a ship appears. Check the refit against the event order even within a day.
-- Where models exist, use the panel's shape for the 3D camera and attach the staged view for
-  poses and scale. Use portraits for likeness and the house examples for the finish. Check each figure at full size
+  with `--cast` in shot order and `--portrait-day` set to the event's campaign day. Pass
+  `--vehicle <slug>` once per distinct vessel record. Check refits against the event order even within a day.
+- Stage the available ships and figures together in metres. Use the panel's shape for the 3D
+  camera and attach the staged view for poses and scale. Use portraits for likeness and the
+  house examples for the finish. Check each figure at full size
   and in the reader. For an extension, preserve the existing poses and camera.
 - **Size:** generate at the size `novel:art` gives, which is 1536 px on the long side in the
   panel's shape. Panels can be tall, wide or slanted. Keep faces and the key action well inside the
