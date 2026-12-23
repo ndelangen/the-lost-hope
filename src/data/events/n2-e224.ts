@@ -18,4 +18,5 @@ export default createEvent({
       ' found metallic flecks and a dark energy in the crystal. He suspected the infusion was distorting time. The party lowered the power to its lowest setting, bringing the cruiser to a standstill and time in the room back into step with the deck outside.',
     ],
   ],
+  illustrations: ['/assets/scenes/time-runs-faster-in-the-cruiser-s-crystal-room.webp'],
 })

@@ -30,4 +30,5 @@ export default createEvent({
       ],
     },
   ],
+  illustrations: ['/assets/scenes/onana-returns-little-purple-and-points-the-party-to-light.webp'],
 })

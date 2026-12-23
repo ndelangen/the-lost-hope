@@ -21,4 +21,5 @@ export default createEvent({
       ' took off to get them away from the purge.',
     ],
   ],
+  illustrations: ['/assets/scenes/little-purple-lifts-off-as-the-purge-begins.webp'],
 })

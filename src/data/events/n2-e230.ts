@@ -20,4 +20,5 @@ export default createEvent({
       '’s frozen body across with him.',
     ],
   ],
+  illustrations: ['/assets/scenes/garran-comes-for-the-cruiser.webp'],
 })
