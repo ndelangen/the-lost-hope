@@ -5,18 +5,22 @@
  *   bun run art:style              lists the styles
  *   bun run art:style portrait     the guide and reference files as Markdown
  *   bun run art:style portrait --json
- *   bun run art:style illustration --vehicle little-purple --fetch
+ *   bun run art:style illustration --cast pc:devan,pc:auren --vehicle little-purple --fetch
+ *   bun run art:style illustration --cast pc:jim --portrait-day 20
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 
 import artStyles from '#/data/dm/art-styles'
+import { DEFAULT_AVATAR } from '#/definitions/media'
 import { artStyleReferences, type LibraryArtEntry } from '#/lib/art-styles'
+import { eventMarkVisual, resolveRef } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 import { sourceText } from '#/lib/dm-prep-brief'
 import { vehicleSpecs, weaponCount } from '#/lib/vehicle-view'
 
+import { localFigures } from './art-figures'
 import { ORIGINAL_MEDIA_SOURCES } from './image-sources'
 import { pullOriginals } from './media/originals'
 
@@ -61,10 +65,48 @@ function vehicleBrief(slug: string) {
   }
 }
 
-/** Keep the subject's proportions separate from the examples that set the painting style. */
-export function artStyleBrief(key: string, vehicle?: string) {
+function castBrief(cast: string, day?: number, directory?: string) {
+  const figures = localFigures(directory)
+  const records = cast.split(',').map((record) => record.trim())
+  if (new Set(records).size !== records.length) throw new Error('Duplicate character in --cast')
+  return records.map((record) => {
+    const [ref, key, extra] = record.split(':')
+    if ((ref !== 'pc' && ref !== 'npc' && ref !== 'beast') || !key || extra !== undefined)
+      throw new Error(`Expected pc:key, npc:key or beast:key in --cast, got "${record}"`)
+    const of = { ref, key } as const
+    const subject = resolveRef(of)
+    if (!subject || !('avatar' in subject.data)) throw new Error(`Unknown character "${record}"`)
+    const visual =
+      day === undefined ? undefined : eventMarkVisual({ mark: { type: 'avatar', of }, day })
+    const url = visual?.type === 'avatar' ? visual.url : subject.data.avatar
+    const name = subject.data.name
+    const portrait =
+      url && url !== DEFAULT_AVATAR && originals.has(url) ? referenceFile(name, url) : undefined
+    const model = figures.get(record)
+    const recorded = subject.kind === 'pc' ? subject.data.height : undefined
+    const height = recorded ?? model?.height
+    const scale =
+      height === undefined
+        ? undefined
+        : { metres: height, source: recorded ? 'recorded' : 'estimated' }
+    return { record, name, portrait, model: model?.file, scale }
+  })
+}
+
+type ArtOptions = {
+  vehicle?: string
+  cast?: string
+  portraitDay?: number
+  figuresDirectory?: string
+}
+
+/** Separate the cast and the ship from the examples that set the painting style. */
+export function artStyleBrief(key: string, options: ArtOptions = {}) {
   const style = artStyles[key]
   if (!style) return undefined
+  const { vehicle, cast, portraitDay, figuresDirectory } = options
+  if (portraitDay !== undefined && (!cast || !Number.isSafeInteger(portraitDay) || portraitDay < 1))
+    throw new Error('Use --portrait-day with --cast and a positive campaign day')
   const references = artStyleReferences(style, libraryRecords()).flatMap((picture) =>
     picture ? [referenceFile(picture.name, picture.src)] : [],
   )
@@ -75,6 +117,8 @@ export function artStyleBrief(key: string, vehicle?: string) {
     canvas: style.canvas,
     guide: style.guide,
     references,
+    cast: cast === undefined ? undefined : castBrief(cast, portraitDay, figuresDirectory),
+    portraitDay,
     vehicle: vehicle === undefined ? undefined : vehicleBrief(vehicle),
   }
 }
@@ -91,19 +135,30 @@ if (import.meta.main) {
     values,
   } = parseArgs({
     allowPositionals: true,
-    options: { vehicle: { type: 'string' }, json: { type: 'boolean' }, fetch: { type: 'boolean' } },
+    options: {
+      vehicle: { type: 'string' },
+      cast: { type: 'string' },
+      'portrait-day': { type: 'string' },
+      json: { type: 'boolean' },
+      fetch: { type: 'boolean' },
+    },
   })
   if (!key) {
     for (const [name, style] of Object.entries(artStyles)) console.log(`${name}\t${style.name}`)
     process.exit(0)
   }
-  const brief = artStyleBrief(key, values.vehicle)
+  const brief = artStyleBrief(key, {
+    vehicle: values.vehicle,
+    cast: values.cast,
+    portraitDay: values['portrait-day'] === undefined ? undefined : Number(values['portrait-day']),
+  })
   if (!brief) {
     console.error(`No art style "${key}". Styles: ${Object.keys(artStyles).join(', ')}`)
     process.exit(1)
   }
   if (values.fetch) {
     const files = [...brief.references, ...(brief.vehicle?.views ?? [])]
+    for (const member of brief.cast ?? []) if (member.portrait) files.push(member.portrait)
     if (brief.vehicle?.model) files.push(brief.vehicle.model)
     const { edited, failed } = await pullOriginals(
       files.map(({ file }) => path.relative(ROOT, file)),
@@ -121,7 +176,20 @@ if (import.meta.main) {
     console.log(`# ${brief.name}\n\n${brief.use}\n`)
     console.log(`Canvas: ${brief.canvas.width}×${brief.canvas.height} px\n`)
     console.log(brief.guide.map((line) => `- ${line}`).join('\n'))
-    console.log('\n## Reference pictures\n')
+    if (brief.cast) {
+      console.log('\n## Cast in shot order\n')
+      if (brief.portraitDay) console.log(`Portraits for campaign day ${brief.portraitDay}\n`)
+      for (const { name, record, portrait, model, scale } of brief.cast) {
+        console.log(`### ${name} (${record})\n`)
+        if (portrait) printPictures([portrait])
+        else console.log('- No registered portrait. Check the character record.')
+        if (scale) console.log(`- Standing height ${scale.metres.toFixed(2)} m (${scale.source})`)
+        if (model) console.log(`- Pose in metres and render a reference — ${model}`)
+        else console.log('- No local rig found. Use an approved view or the portrait.')
+        console.log()
+      }
+    }
+    console.log('\n## House style examples\n')
     printPictures(brief.references)
     const ship = brief.vehicle
     if (ship) {

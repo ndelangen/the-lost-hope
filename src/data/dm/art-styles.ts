@@ -18,6 +18,7 @@ export default create({
       'Set in a place that says who they are (their shop, ship, temple), softly out of focus behind them.',
       'Warm amber and candle light balanced with cool daylight or sky blue; no flat or white backgrounds.',
       'Characterful, lived-in faces; clothing, props and species details from the record’s notes.',
+      'For a returning character, match the portrait for that point in the story. Use an available 3D view to check the profile and proportions. Borrow only the painting style from the examples.',
       'No text, frames, borders or watermarks.',
     ],
     references: [
@@ -141,7 +142,9 @@ export default create({
     canvas: { width: 1536, height: 1024 },
     guide: [
       'Painterly cinematic moment, 3:2 landscape, caught mid-action or mid-conversation.',
-      'The PCs and NPCs involved look like their portraits: same faces, hair, clothes and gear.',
+      'Show only the cast and gear present at this moment. Attach each character’s portrait for that day in shot order so faces, hair and clothing stay recognisable.',
+      'When 3D models exist, pose them together at the same scale and attach a render from the intended viewpoint. Otherwise give positions and a known dimension for scale. Use the house examples for brushwork and lighting alone.',
+      'Check each figure against its references. Look closely at profiles, shoulders, wrists, fingers, grips and where feet meet the ground. After a correction, check the whole picture again.',
       'One clear story beat per picture; the key object or gesture sits near the centre.',
       'Caves of Steel subships always match the look described on the Caves of Steel Subship record and its model picture.',
       'Warm interior light or dramatic weather and magic light outside.',
@@ -169,6 +172,7 @@ export default create({
       'The whole vessel in its own element (sky, sea or under the waves), three-quarter view from slightly above so deck and hull side both show.',
       'Painterly cinematic finish like the scene illustrations, golden-hour or dramatic light; never on parchment.',
       'Its decks, masts, gun ports and turrets match its deck maps and the size, decks and armament on its record.',
+      'Use a scale view of the vessel as it appeared on the day of the scene. Check the crew against the rails, stairs and wheel.',
       'Tiny crew at the rails and clouds or waves around it show its real size.',
       'The vessel fills most of the square and still reads as a small thumbnail.',
       'No text, labels, frames or watermarks.',

@@ -124,6 +124,9 @@ move its file into `output/agent-requests/done/`.
 - Generate new art in the house style: `bun run art:style <style>` prints the guide and the
   reference pictures for each kind of art (portraits, maps, illustrations, items, library
   creatures). The styles and their references live in `src/data/dm/art-styles.ts`.
+- For returning characters, pass `--cast` in shot order and `--fetch`. Add `--portrait-day N`
+  for past scenes and `--vehicle <slug>` when a vessel appears. Follow `campaign-images` to
+  stage available 3D models, attach the available views and portraits, and check each figure before use.
 - Original artwork and the resized JPEGs pages show both live in Cloudflare R2 (bucket
   `thelosthope-media-src`, served at `https://lost-hope-media.dune.zone`), not git or the deploy.
   Place approved art under `assets/images/` and register it in `scripts/image-sources.ts`; git

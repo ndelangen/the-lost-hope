@@ -11,7 +11,7 @@
  */
 import { execFile, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -20,6 +20,7 @@ import { promisify } from 'node:util'
 import sharp from 'sharp'
 import type { Plugin, ViteDevServer } from 'vite'
 
+import { DEFAULT_AVATAR } from '../src/definitions/media.ts'
 import {
   NPC_DRAFT_JSON_SCHEMA,
   NpcDraft,
@@ -31,7 +32,7 @@ import {
   npcSourceFile,
 } from '../src/lib/npc-authoring.ts'
 import { GENERATED_REFS_PATH, generateRefs } from './generate-refs.ts'
-import { ART_WEBP_QUALITY } from './image-sources.ts'
+import { ART_WEBP_QUALITY, ORIGINAL_IMAGE_SOURCES } from './image-sources.ts'
 
 type PortraitJob = { description: string } & (
   | { state: 'running'; startedAt: number }
@@ -42,7 +43,11 @@ type PortraitJob = { description: string } & (
 const DRAFT_TIMEOUT_MS = 3 * 60_000
 const PORTRAIT_TIMEOUT_MS = 10 * 60_000
 
-type Registries = Record<string, Readonly<Record<string, { name: string; slug?: string }>>>
+type Registries = Record<
+  string,
+  Readonly<Record<string, { name: string; slug?: string; avatar?: string }>>
+>
+type PortraitSubject = { key: string; slug: string; name: string; avatar?: string }
 
 const ROOT = process.cwd()
 /**
@@ -200,38 +205,18 @@ async function run(command: string, args: string[]) {
   })
 }
 
-/** Registers a square portrait and points the NPC record at it. */
-async function installPortrait(slug: string, png: string) {
+/** Repaint the current portrait in place. The bare slug can belong to an earlier portrait. */
+async function installPortrait(slug: string, png: string, current?: string) {
   const bytes = await readFile(png)
   const size = pngSize(bytes)
   if (!size) throw new Error('Codex did not produce a PNG')
   if (size.width !== size.height)
     throw new Error(`Portrait is ${size.width}×${size.height}, not square`)
 
-  const repositoryPath = `assets/images/content/npcs/${slug}.webp`
-  const logicalSource = `/assets/npcs/${slug}.webp`
-  await mkdir(path.join(ROOT, 'assets/images/content/npcs'), { recursive: true })
-  await sharp(bytes)
-    .webp({ quality: ART_WEBP_QUALITY, effort: 6 })
-    .toFile(path.join(ROOT, repositoryPath))
+  const image = await sharp(bytes).webp({ quality: ART_WEBP_QUALITY, effort: 6 }).toBuffer()
+  if (current) await writeFile(current, image)
+  else await registerPortrait(ROOT, slug, image, (files) => run('bunx', ['oxfmt', ...files]))
 
-  const sourcesPath = path.join(ROOT, 'scripts/image-sources.ts')
-  const sources = await readFile(sourcesPath, 'utf8')
-  if (!sources.includes(`'${repositoryPath}'`)) {
-    const marker = 'export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n'
-    if (!sources.includes(marker)) throw new Error('Could not find the image source list')
-    const entry = `  {\n    id: '${slug}',\n    role: 'avatar',\n    logicalSource: '${logicalSource}',\n    repositoryPath: '${repositoryPath}',\n  },\n`
-    await writeFile(sourcesPath, sources.replace(marker, marker + entry))
-  }
-
-  const recordPath = path.join(ROOT, 'src/data/npcs', `${slug}.ts`)
-  const record = await readFile(recordPath, 'utf8')
-  if (!/^ {2}avatar:/m.test(record)) {
-    const withAvatar = record.replace(/(\n {2}name: .*\n)/, `$1  avatar: '${logicalSource}',\n`)
-    if (withAvatar === record) throw new Error('Could not set the avatar on the NPC record')
-    await writeFile(recordPath, withAvatar)
-  }
-  await run('bunx', ['oxfmt', sourcesPath, recordPath])
   // Upload first: a repainted portrait differs from the lock, and generation refuses that.
   await run('bun', ['scripts/media-sync.ts']).catch(() => {
     throw new Error(
@@ -239,6 +224,65 @@ async function installPortrait(slug: string, png: string) {
     )
   })
   await run('bun', ['scripts/generate-responsive-images.ts'])
+}
+
+/** A failed first install must leave Paint again free to claim the same filename. */
+export async function registerPortrait(
+  root: string,
+  slug: string,
+  image: Buffer,
+  format: (files: string[]) => Promise<void>,
+) {
+  const repositoryPath = `assets/images/content/npcs/${slug}.webp`
+  const logicalSource = `/assets/npcs/${slug}.webp`
+  const sourcesPath = path.join(root, 'scripts/image-sources.ts')
+  const sources = await readFile(sourcesPath, 'utf8')
+  if (
+    sources.includes(`'${repositoryPath}'`) ||
+    ORIGINAL_IMAGE_SOURCES.some((entry) => entry.repositoryPath === repositoryPath)
+  )
+    throw new Error(
+      `Another image already uses ${repositoryPath}. Check the saved portrait in output/imagegen/npcs.`,
+    )
+  const marker = 'export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [\n'
+  if (!sources.includes(marker)) throw new Error('Could not find the image source list')
+  const entry = `  {\n    id: '${slug}',\n    role: 'avatar',\n    logicalSource: '${logicalSource}',\n    repositoryPath: '${repositoryPath}',\n  },\n`
+  const recordPath = path.join(root, 'src/data/npcs', `${slug}.ts`)
+  const record = await readFile(recordPath, 'utf8')
+  const updated = setFirstPortrait(record, logicalSource)
+  const destination = path.join(root, repositoryPath)
+  await mkdir(path.dirname(destination), { recursive: true })
+  const file = await open(destination, 'wx')
+  try {
+    try {
+      await file.writeFile(image)
+    } finally {
+      await file.close()
+    }
+    await writeFile(sourcesPath, sources.replace(marker, marker + entry))
+    await writeFile(recordPath, updated)
+    await format([sourcesPath, recordPath])
+  } catch (error) {
+    await Promise.all([
+      writeFile(sourcesPath, sources),
+      writeFile(recordPath, record),
+      rm(destination, { force: true }),
+    ])
+    throw error
+  }
+}
+
+export function setFirstPortrait(record: string, logicalSource: string) {
+  const field = `  avatar: '${logicalSource}',`
+  const updated = /^ {2}avatar:/m.test(record)
+    ? record.replace(/^ {2}avatar: (.+),$/m, (line, value: string) =>
+        ['DEFAULT_AVATAR', `'${DEFAULT_AVATAR}'`, JSON.stringify(DEFAULT_AVATAR)].includes(value)
+          ? field
+          : line,
+      )
+    : record.replace(/(\n {2}name: .*\n)/, `$1${field}\n`)
+  if (updated === record) throw new Error('Could not set the avatar on the NPC record')
+  return updated
 }
 
 /**
@@ -267,12 +311,37 @@ type ArtStyleBrief = {
 async function portraitStyle(): Promise<ArtStyleBrief> {
   const { stdout } = await promisify(execFile)(
     'bun',
-    ['scripts/art-style.ts', 'portrait', '--json'],
+    ['scripts/art-style.ts', 'portrait', '--json', '--fetch'],
     {
       cwd: ROOT,
     },
   )
   return JSON.parse(stdout) as ArtStyleBrief
+}
+
+/** A returning NPC can also be one of the house examples. Give that image just one job. */
+export function portraitInputs(style: ArtStyleBrief, avatar?: string) {
+  const source =
+    avatar &&
+    ORIGINAL_IMAGE_SOURCES.find(
+      (entry) => entry.role === 'avatar' && entry.logicalSource === avatar,
+    )
+  if (
+    avatar &&
+    avatar !== DEFAULT_AVATAR &&
+    (!source || !/^assets\/images\/content\/npcs\/[\w-]+\.webp$/.test(source.repositoryPath))
+  )
+    throw new Error('Check the registered NPC portrait before replacing this image.')
+  const identity = source
+    ? {
+        file: path.join(ROOT, source.repositoryPath),
+        name: `subject${path.extname(source.repositoryPath)}`,
+      }
+    : undefined
+  const references = style.references
+    .filter(({ present, file }) => present && file !== identity?.file)
+    .map(({ file }, index) => ({ file, name: `reference-${index + 1}${path.extname(file)}` }))
+  return { identity, references }
 }
 
 export function dmAuthoringPlugin(): Plugin {
@@ -281,23 +350,27 @@ export function dmAuthoringPlugin(): Plugin {
    * the reference avatars, so the write-enabled run cannot touch the checkout; the app installs
    * the result.
    */
-  function startPortrait(npc: { key: string; slug: string; name: string }, description: string) {
+  function startPortrait(npc: PortraitSubject, description: string) {
     if (portraits.get(npc.key)?.state === 'running') return
     portraits.set(npc.key, { state: 'running', startedAt: Date.now(), description })
     paintPortrait(npc, description)
   }
 
   /** The painting itself, for a job already marked running. */
-  function paintPortrait(npc: { key: string; slug: string; name: string }, description: string) {
+  function paintPortrait(npc: PortraitSubject, description: string) {
     const { key, slug } = npc
     void (async () => {
       const scratch = await mkdtemp(path.join(tmpdir(), 'dm-portrait-'))
       try {
         const style = await portraitStyle()
-        const references = style.references
-          .filter(({ present }) => present)
-          .map(({ file }, index) => ({ file, name: `reference-${index + 1}${path.extname(file)}` }))
+        const { identity, references } = portraitInputs(style, npc.avatar)
         if (references.length === 0) throw new Error('The portrait style has no reference files')
+        if (identity) {
+          const { pullOriginals } = await import('./media/originals.ts')
+          const { failed } = await pullOriginals([path.relative(ROOT, identity.file)])
+          if (failed.length) throw new Error(failed.join('\n'))
+          await copyFile(identity.file, path.join(scratch, identity.name))
+        }
         await Promise.all(
           references.map(({ file, name }) => copyFile(file, path.join(scratch, name))),
         )
@@ -308,7 +381,12 @@ export function dmAuthoringPlugin(): Plugin {
           prompt: [
             `Generate a square portrait for ${npc.name}, an NPC in a fantasy campaign, with your built-in image generation tool.`,
             `Look: ${description}`,
-            `Match the painted style of the reference portraits in this folder (${references.map(({ name }) => name).join(', ')}). Copy their look, not their subjects.`,
+            ...(identity
+              ? [
+                  `Attach ${identity.name} as the likeness of ${npc.name}. Keep the face and distinctive features unless the requested changes say otherwise.`,
+                ]
+              : []),
+            `Use ${references.map(({ name }) => name).join(', ')} only for painting style and lighting. Keep other characters out of the picture.`,
             'House style:',
             ...style.guide.map((line) => `- ${line}`),
             'Save exactly one square PNG named portrait.png in this folder.',
@@ -319,7 +397,7 @@ export function dmAuthoringPlugin(): Plugin {
         const kept = path.join(ROOT, 'output/imagegen/npcs', `${slug}.png`)
         await mkdir(path.dirname(kept), { recursive: true })
         await copyFile(out, kept)
-        await exclusive(() => installPortrait(slug, kept))
+        await exclusive(() => installPortrait(slug, kept, identity?.file))
         portraits.set(key, { state: 'done', description })
       } catch (error) {
         portraits.set(key, { state: 'failed', error: (error as Error).message, description })
@@ -475,9 +553,22 @@ export function dmAuthoringPlugin(): Plugin {
             if (!body.key || !body.description?.trim()) {
               return send(response, 422, { error: 'Say how the portrait should look' })
             }
-            const npc = ((await registries(server)).npc ?? {})[body.key]
+            const npcs = (await registries(server)).npc ?? {}
+            const npc = npcs[body.key]
             if (!npc?.slug) return send(response, 404, { error: `Unknown NPC ${body.key}` })
-            startPortrait({ key: body.key, slug: npc.slug, name: npc.name }, body.description)
+            if (
+              npc.avatar &&
+              npc.avatar !== DEFAULT_AVATAR &&
+              Object.values(npcs).some((other) => other !== npc && other.avatar === npc.avatar)
+            )
+              return send(response, 409, {
+                error:
+                  'Another NPC shares this portrait. Give them separate images before repainting.',
+              })
+            startPortrait(
+              { key: body.key, slug: npc.slug, name: npc.name, avatar: npc.avatar },
+              body.description,
+            )
             return send(response, 202, portraits.get(body.key))
           }
 
