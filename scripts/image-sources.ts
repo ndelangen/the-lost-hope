@@ -3822,6 +3822,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       'assets/images/content/scenes/devan-and-cassian-ride-to-the-crowded-ferry-landing-novel.webp',
   },
   {
+    id: 'scenes-auren-delivers-little-purple',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/auren-delivers-little-purple.webp',
+    repositoryPath: 'assets/images/content/scenes/auren-delivers-little-purple.webp',
+  },
+  {
+    id: 'scenes-little-purple-escapes-the-cruiser',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/little-purple-escapes-the-cruiser.webp',
+    repositoryPath: 'assets/images/content/scenes/little-purple-escapes-the-cruiser.webp',
+  },
+  {
     id: 'scenes-the-party-reunites-and-helps-rescue-nimbus-residents-novel',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-party-reunites-and-helps-rescue-nimbus-residents-novel.webp',
@@ -3869,6 +3881,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       '/assets/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.webp',
     repositoryPath:
       'assets/images/content/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.webp',
+  },
+  {
+    id: 'scenes-boarding-ball-strikes-ride-the-lightning',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/boarding-ball-strikes-ride-the-lightning.webp',
+    repositoryPath: 'assets/images/content/scenes/boarding-ball-strikes-ride-the-lightning.webp',
   },
   {
     id: 'scenes-the-party-clears-ride-the-lightning-s-boarding-rooms',
