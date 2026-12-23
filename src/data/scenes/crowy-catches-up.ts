@@ -49,7 +49,7 @@ export default createScene({
             [
               'You want ',
               refs.npcs.light_13th_marshal,
-              '? Then go to a guildhall. The nearest one is north, in ',
+              '? Then go to a guildhall. The nearest one is south, in ',
               refs.locations.rustmoor,
               '.',
             ],
@@ -85,12 +85,31 @@ export default createScene({
           when: [['They ask how far it is.']],
           response: [
             [
-              '“North. Over the water. I am a crow, not a map.” Keep it vague: at dusk they lose their bearings, which leads into ',
+              '“South. Over the water. I am a crow, not a map.” Keep it vague: at dusk they lose their bearings, which leads into ',
               refs.scenes.a_fleet_on_an_empty_sea,
               '.',
             ],
           ],
         },
+      ],
+    },
+  ],
+  outcomes: [
+    {
+      icon: 'gi/GiPathDistance',
+      when: [['They set course south.']],
+      response: [
+        [
+          'Run ',
+          refs.scenes.a_fleet_on_an_empty_sea,
+          ': the way to ',
+          refs.locations.rustmoor,
+          ' crosses ',
+          refs.locations.the_marshal_s_waters,
+          ', and the fishing fleet of ',
+          refs.locations.the_caves_of_steel,
+          ' is the stop on the way.',
+        ],
       ],
     },
   ],

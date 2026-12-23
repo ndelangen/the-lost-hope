@@ -169,7 +169,7 @@ export default createScene({
           speaker: refs.npcs.caves_of_steel_fisher,
           say: [
             [
-              'Something huge went over yesterday, north, in the clouds. Bigger than any whale. Sadly it didn’t stop to tell stories.',
+              'Something huge went over yesterday, south, in the clouds. Bigger than any whale. Sadly it didn’t stop to tell stories.',
             ],
           ],
         },
