@@ -15,15 +15,17 @@ import { DERIVED_PATH, derivedDigest, derivedUrl, readDerived } from './media/de
 import {
   LOCK_PATH,
   eachLimited,
-  isOriginalRaster,
+  isOriginalMedia,
   objectUrl,
   readLock,
   registeredPaths,
 } from './media/originals.ts'
 
-const tracked = execFileSync('git', ['ls-files', '-z', 'assets/images'], { encoding: 'utf8' })
+const tracked = execFileSync('git', ['ls-files', '-z', 'assets/images', 'assets/models'], {
+  encoding: 'utf8',
+})
   .split('\0')
-  .filter((path) => path && isOriginalRaster(path))
+  .filter((path) => path && isOriginalMedia(path))
 
 const base = process.env.MEDIA_GATE_BASE?.trim() || undefined
 

@@ -13722,6 +13722,19 @@
   "assets/images/content/vehicles/celesta.webp": {"sha256":"324d91c6cb69cc764412a1d97d427fbcd147cc678e74c64e56534de08615593e","bytes":397614},
   "assets/images/content/vehicles/fairhaven-evacuation-ship.webp": {"sha256":"fec4a45053e0ff1534f90c78405e31eac3953732044034b9fa9695a4a129071b","bytes":435860},
   "assets/images/content/vehicles/little-purple.webp": {"sha256":"c409c39b685c320d7215f58edd8a143a47d080a6c4c204b5bb265e76a6427d92","bytes":278346},
+  "assets/images/content/vehicles/little-purple/bay.webp": {"sha256":"3ee7ef2f5f536fef2f825af8ddf23868d2dc467763fc15a030b4daf368d83304","bytes":134238},
+  "assets/images/content/vehicles/little-purple/berth.webp": {"sha256":"07522bdeb09f79b76f5f05be193eeed3226b877cd1aea77a9e1c07dabc422558","bytes":107246},
+  "assets/images/content/vehicles/little-purple/bow.webp": {"sha256":"3b883158a3cba0f191e67900775fd2f8c9743c818a159519f102fb6eae8e9930","bytes":294198},
+  "assets/images/content/vehicles/little-purple/carriage.webp": {"sha256":"eaf4f25d995e4862302d7e226492a8a23622a3471437363b34dd843540149a51","bytes":175140},
+  "assets/images/content/vehicles/little-purple/closed.webp": {"sha256":"c54c8d593f6f70ed7c09ded4bd131d99faf8cd17ccc918b8645dde437bf692a3","bytes":169602},
+  "assets/images/content/vehicles/little-purple/crystal.webp": {"sha256":"eec876417dd217fd4143a6355d8ad59722d2ee671326f8411a11ff42136ae663","bytes":111928},
+  "assets/images/content/vehicles/little-purple/helm.webp": {"sha256":"bbd776ceccc24939c6cf90c56957feb3e2a34afddf5b3371b687d3fa6e6d0dc8","bytes":213324},
+  "assets/images/content/vehicles/little-purple/lower.webp": {"sha256":"2853a72773fe5b4244db58bf91a9bdaf852c9239a981555cfaef1e09439dbc07","bytes":191912},
+  "assets/images/content/vehicles/little-purple/passage.webp": {"sha256":"dcb4e3aeb40ca03797db11744b68b5a1548fe0a924a9c159e3168eabb53fccaf","bytes":102892},
+  "assets/images/content/vehicles/little-purple/profile.webp": {"sha256":"f1cd2bb2f4f361fd67a9d77a92e9f8c9cf35909ac272b23ab5a3e4844ac95b88","bytes":164706},
+  "assets/images/content/vehicles/little-purple/section.webp": {"sha256":"7b6e5289520aa0db779abd678e2b1fc0ba43eb3a5b787fb1dd671871506035fd","bytes":134580},
+  "assets/images/content/vehicles/little-purple/stern.webp": {"sha256":"555b4cc0a009bc68883b302684671d3a41da8b0c24df4ddba078e2a7ab1a211f","bytes":212666},
+  "assets/images/content/vehicles/little-purple/upper.webp": {"sha256":"ad3211de6b31d4551eb547043bdd3936f666823319cb5c0b2149fb7e32d3a677","bytes":179170},
   "assets/images/content/vehicles/master-of-puppets.webp": {"sha256":"3eab09ab6a4f061693f0fd99ca987bdbd5b5e23009d1bffd39d4a6fd3db80366","bytes":315474},
   "assets/images/content/vehicles/ride-the-lightning.webp": {"sha256":"92df0837d407d7664bdca8e728131e874e190ac147f1a47cca480ada06115347","bytes":275522},
   "assets/images/content/vehicles/the-fairhaven-boat.webp": {"sha256":"e54bc011895a859d71a2ebe98cfc91549b79f5f0e7ddcd3f06df39003be156dc","bytes":439788},
@@ -13833,5 +13846,6 @@
   "assets/images/maps/vharza.png": {"sha256":"9866c12cc47a037dafc9b2743417d8e9ef8e7dd82f4ea4399de7af19faeae30f","bytes":9605546},
   "assets/images/maps/vharzakar.png": {"sha256":"b1b8fe0dc39eb43eedf9470a84e61a31137e14cf7d6ef42149f3ca4abd27b5b0","bytes":10099451},
   "assets/images/maps/wargol.png": {"sha256":"66ccddd65b0e36effe0ac5ba08d920df7010be7c3e38d4adabc77ccf4d83207c","bytes":9458977},
-  "assets/images/maps/world.png": {"sha256":"104d043bb4aabf764c1386040474297cff2e772c3842771a40e6f3553a40045e","bytes":10597335}
+  "assets/images/maps/world.png": {"sha256":"104d043bb4aabf764c1386040474297cff2e772c3842771a40e6f3553a40045e","bytes":10597335},
+  "assets/models/little-purple.glb": {"sha256":"12afe4e6ff7a201dc1712b614b13b30d887385b4a3fc4afc5b4b7fbf9d4795f5","bytes":23275768}
 }
