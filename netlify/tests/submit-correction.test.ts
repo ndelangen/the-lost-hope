@@ -321,4 +321,75 @@ describe('POST /api/corrections/submit', () => {
     expect(JSON.stringify(failureLog.mock.calls)).not.toContain('Roberto')
     expect(JSON.stringify(failureLog.mock.calls)).not.toContain('GitHub included')
   })
+
+  describe('answers to character suggestions', () => {
+    const answer = {
+      accessCode: 'fajanet',
+      context: {
+        type: 'suggestion',
+        pc: { key: 'devan', name: 'Devan' },
+        key: 'fighting-style',
+        question: 'Pick a fighting style\n\nYou have none yet.',
+        choice: 'Dueling',
+      },
+      text: '',
+    }
+    const answering = (createIssue = createIssueMock()) => ({
+      createIssue,
+      // No correction digest: the table's own code is enough for these.
+      handler: createCorrectionSubmissionHandler({
+        expectedAccessCodeHash: '',
+        createIssue,
+        log: logMock(),
+      }),
+    })
+
+    it('opens one labelled issue with the question, the pick and the player’s words', async () => {
+      const { createIssue, handler } = answering()
+      const response = await handler(requestFor({ ...answer, text: 'Ask @Jim?' }), {
+        requestId: 'answer-1',
+      })
+      expect(response.status).toBe(201)
+      expect(createIssue).toHaveBeenCalledExactlyOnceWith({
+        owner: 'ndelangen',
+        repo: 'the-lost-hope',
+        title: 'Character feedback: Devan, fighting-style',
+        body: [
+          'Suggestion `fighting-style` for `refs.pcs.devan`',
+          '',
+          '> Pick a fighting style',
+          '> ',
+          '> You have none yet.',
+          '',
+          '## The player’s answer',
+          '',
+          '**Chose:** Dueling',
+          '',
+          'Ask @\u200bJim?',
+        ].join('\n'),
+        labels: ['character-feedback'],
+      })
+    })
+
+    it('takes a pick alone or words alone, but not neither', async () => {
+      const { handler } = answering()
+      const send = async (body: unknown) =>
+        (await handler(requestFor(body), { requestId: 'answer-2' })).status
+      const context = { ...answer.context, choice: null }
+      expect(await send(answer)).toBe(201)
+      expect(await send({ ...answer, context, text: 'No.' })).toBe(201)
+      expect(await send({ ...answer, context })).toBe(400)
+    })
+
+    it('refuses a wrong code and a malformed character', async () => {
+      const { createIssue, handler } = answering()
+      const send = async (body: unknown) =>
+        (await handler(requestFor(body), { requestId: 'answer-3' })).status
+      expect(await send({ ...answer, accessCode: 'nope' })).toBe(401)
+      expect(
+        await send({ ...answer, context: { ...answer.context, pc: { key: 'a`b', name: 'A' } } }),
+      ).toBe(400)
+      expect(createIssue).not.toHaveBeenCalled()
+    })
+  })
 })

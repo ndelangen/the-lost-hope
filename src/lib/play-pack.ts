@@ -1,5 +1,6 @@
 import type { Spell } from '#/definitions/library'
 import type { PrintedStatBlock } from '#/definitions/stat-block'
+import type { Suggestion } from '#/definitions/suggestion'
 
 import type { OwnedCreature } from './owned-creature'
 import type { EffectAbout } from './player-sheet'
@@ -20,6 +21,8 @@ export type PlayPack = {
   /** The campaign's effect records, by key: what the DM may put on the character. */
   effects: Readonly<Record<string, { name: string; text: string }>>
   companion?: { printed: PrintedStatBlock; owned: OwnedCreature }
+  /** What we would like the player to look at in their character. */
+  suggestions: readonly Suggestion[]
 }
 
 /** Where the site serves a character's pack. */

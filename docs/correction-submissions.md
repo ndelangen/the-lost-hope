@@ -5,6 +5,12 @@ time to `POST /api/corrections/submit`. The Netlify Function creates a review-on
 `ndelangen/the-lost-hope`; it never applies campaign changes. `QUESTIONS.md` remains the sole source
 for the questions page.
 
+The same Function takes players' answers to the suggestions for their character
+(`src/data/suggestions/`, shown at `/play#suggestions`). Those need no shared correction code: the
+table's secret code (`src/lib/secret-code.ts`), which already opens `/play`, is enough. They get the
+label `character-feedback`. In `vite dev`, `scripts/character-feedback.ts` answers the endpoint and
+keeps the issue as a file in `output/character-feedback/` instead of opening it.
+
 ## GitHub App
 
 Create a private GitHub App owned by `ndelangen` with:

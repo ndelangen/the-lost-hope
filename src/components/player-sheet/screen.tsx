@@ -1,3 +1,4 @@
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Backpack, BedDouble, Heart, MessagesSquare, Swords } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
@@ -5,6 +6,7 @@ import { ContentRenderer } from '#/components/content-renderer'
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { LiveStoreProvider } from '#/components/live-store/live-store-provider'
 import { RuleExplanation } from '#/components/rule-term'
+import { openSuggestions, SUGGESTIONS_HASH } from '#/lib/character-suggestions'
 import {
   effectFacts,
   fetchPlayFile,
@@ -65,6 +67,7 @@ import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
 import { SheetHeader } from './sheet-header'
 import { StatusBanner } from './status-banner'
+import { SuggestionsScreen } from './suggestions-screen'
 import {
   showConcentration,
   type Friend,
@@ -176,12 +179,17 @@ export function PlayerSheetScreen() {
   const { pack, retry } = usePlayPack(device?.pc)
   const sheet = pack && pack !== 'failed' ? pack.sheet : undefined
   const picking = device !== undefined && !device.pc
+  const navigate = useNavigate()
+  // The suggestions have an address of their own, so the DM can send a player straight to them.
+  const atSuggestions = useLocation({ select: ({ hash }) => hash === SUGGESTIONS_HASH })
+  const showSuggestions = (show: boolean) =>
+    void navigate({ to: '/play', hash: show ? SUGGESTIONS_HASH : '', replace: !show })
 
   // The DM's "Play as" opens the sheet at `?pc=<key>`: that character becomes this device's pick.
   useEffect(() => {
     const asked = new URLSearchParams(location.search).get('pc')
     if (!asked) return
-    history.replaceState(history.state, '', location.pathname)
+    history.replaceState(history.state, '', location.pathname + location.hash)
     if (PICKABLE.some((pc) => pc.key === asked))
       updateDevice((current) => ({ ...current, pc: asked }))
   }, [updateDevice])
@@ -220,7 +228,29 @@ export function PlayerSheetScreen() {
               }))
             }
             onSwitch={() => updateDevice((current) => ({ ...current, pc: null }))}
+            suggestions={{
+              total: pack.suggestions.length,
+              open: openSuggestions(pack.suggestions, device.answers[sheet.key]).length,
+            }}
+            onSuggestions={() => showSuggestions(true)}
           />
+          {atSuggestions ? (
+            <SuggestionsScreen
+              pc={{ key: sheet.key, name: sheet.name, avatar: sheet.avatar }}
+              suggestions={pack.suggestions}
+              answers={device.answers[sheet.key] ?? {}}
+              onAnswered={(key, answer) =>
+                updateDevice((current) => ({
+                  ...current,
+                  answers: {
+                    ...current.answers,
+                    [sheet.key]: { ...current.answers[sheet.key], [key]: answer },
+                  },
+                }))
+              }
+              onClose={() => showSuggestions(false)}
+            />
+          ) : null}
         </LiveStoreProvider>
       ) : (
         <Picker
@@ -236,7 +266,10 @@ export function PlayerSheetScreen() {
 function LiveSheet({
   pack,
   ...device
-}: Pick<Parameters<typeof PlaySheet>[0], 'pack' | 'settings' | 'onSetting' | 'onSwitch'>) {
+}: Pick<
+  Parameters<typeof PlaySheet>[0],
+  'pack' | 'settings' | 'onSetting' | 'onSwitch' | 'suggestions' | 'onSuggestions'
+>) {
   const { sheet } = pack
   const live = useLiveSheet(sheet.key, sheet.maxHp, sheet.startsPrepared)
   const explain = useMemo(() => effectFacts(pack), [pack])
@@ -274,6 +307,8 @@ function PlaySheet({
   onGiveCoins,
   onSetting,
   onSwitch,
+  suggestions,
+  onSuggestions,
 }: {
   pack: PlayPack
   state: PlayState
@@ -289,6 +324,9 @@ function PlaySheet({
   onGiveCoins: (to: string, coin: Coin, amount: number) => Promise<unknown>
   onSetting: (setting: Partial<PlaySettings>) => void
   onSwitch: () => void
+  /** How many suggestions there are for this character, and how many are unanswered. */
+  suggestions: { total: number; open: number }
+  onSuggestions: () => void
 }) {
   const [showing, setShowing] = useState<PlayTab>('combat')
   // The phone's keyboard covers the bottom of the screen: the bars fixed there step aside.
@@ -602,6 +640,8 @@ function PlaySheet({
           ) : (
             <RestTab
               {...tab}
+              suggestions={suggestions}
+              onSuggestions={onSuggestions}
               choosing={choosing}
               afterRest={afterRest}
               onChoosing={(value) => {

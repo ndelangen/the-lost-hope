@@ -6,6 +6,7 @@ import { defineConfig, loadEnv } from 'vite'
 import type { Connect, Plugin } from 'vite'
 
 import { agentRequestsPlugin } from './scripts/agent-requests.ts'
+import { characterFeedbackPlugin } from './scripts/character-feedback.ts'
 import { devRecordsPlugin } from './scripts/dev-records.ts'
 import { dmAuthoringPlugin } from './scripts/dm-authoring.ts'
 import { generateRefs, REFERENCE_SOURCE_PATHS } from './scripts/generate-refs.ts'
@@ -150,6 +151,7 @@ const config = defineConfig(({ mode }) => {
       dmAuthoringPlugin(),
       devRecordsPlugin(),
       agentRequestsPlugin(),
+      characterFeedbackPlugin(),
       playPacksPlugin(),
       iconModulesPlugin(),
       tanstackStart({

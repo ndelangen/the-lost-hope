@@ -11,7 +11,19 @@ type EntryCorrectionContext = {
   snapshot: EntrySnapshotV1
 }
 
-export type CorrectionContext = QuestionCorrectionContext | EntryCorrectionContext
+type SuggestionAnswerContext = {
+  type: 'suggestion'
+  pc: { key: string; name: string }
+  key: string
+  /** The suggestion as the player read it. */
+  question: string
+  choice: string | null
+}
+
+export type CorrectionContext =
+  | QuestionCorrectionContext
+  | EntryCorrectionContext
+  | SuggestionAnswerContext
 
 export type CorrectionSubmission = {
   accessCode: string
