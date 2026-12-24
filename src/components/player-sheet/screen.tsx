@@ -46,6 +46,7 @@ import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
+import { restLines, type RestLine } from '#/lib/player-sheet-rest'
 import {
   AC_SPELLS_FROM_OTHERS,
   acNow,
@@ -53,7 +54,7 @@ import {
   isBrief,
   rollNotes,
 } from '#/lib/player-sheet-rolls'
-import type { PlaySettings } from '#/lib/player-sheet-settings'
+import { togglePin, type PlaySettings } from '#/lib/player-sheet-settings'
 import { changeOf, playStateOf } from '#/lib/player-sheet-store'
 import { termTexts } from '#/lib/player-sheet-terms'
 import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
@@ -73,6 +74,7 @@ import { HpDock } from './hp-dock'
 import { HpPad } from './hp-pad'
 import { Picker } from './picker'
 import { RemindersCard } from './reminders-card'
+import { RestSummary } from './rest-summary'
 import { RestTab } from './rest-tab'
 import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
@@ -89,6 +91,7 @@ import {
 import { TermsProvider } from './terms'
 import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
+import { useAwake } from './use-awake'
 import { useDeviceStore } from './use-device-store'
 import { useLiveSheet } from './use-live-sheet'
 import { useTyping } from './use-typing'
@@ -244,6 +247,16 @@ export function PlayerSheetScreen() {
               open: openSuggestions(pack.suggestions, device.answers[sheet.key]).length,
             }}
             onSuggestions={() => showSuggestions(true)}
+            pins={device.pins[sheet.key] ?? []}
+            onPin={(id) =>
+              updateDevice((current) => ({
+                ...current,
+                pins: {
+                  ...current.pins,
+                  [sheet.key]: togglePin(current.pins[sheet.key] ?? [], id),
+                },
+              }))
+            }
           />
           {atSuggestions ? (
             <SuggestionsScreen
@@ -279,7 +292,14 @@ function LiveSheet({
   ...device
 }: Pick<
   Parameters<typeof PlaySheet>[0],
-  'pack' | 'settings' | 'onSetting' | 'onSwitch' | 'suggestions' | 'onSuggestions'
+  | 'pack'
+  | 'settings'
+  | 'onSetting'
+  | 'onSwitch'
+  | 'suggestions'
+  | 'onSuggestions'
+  | 'pins'
+  | 'onPin'
 >) {
   const { sheet } = pack
   const live = useLiveSheet(sheet.key, sheet.maxHp, sheet.startsPrepared)
@@ -320,6 +340,8 @@ function PlaySheet({
   onSwitch,
   suggestions,
   onSuggestions,
+  pins,
+  onPin,
 }: {
   pack: PlayPack
   state: PlayState
@@ -338,6 +360,9 @@ function PlaySheet({
   /** How many suggestions there are for this character, and how many are unanswered. */
   suggestions: { total: number; open: number }
   onSuggestions: () => void
+  /** The Combat actions the player pinned, by action id, kept on this device. */
+  pins: readonly string[]
+  onPin: (id: string) => void
 }) {
   const [showing, setShowing] = useState<PlayTab>('combat')
   // The phone's keyboard covers the bottom of the screen: the bars fixed there step aside.
@@ -346,6 +371,7 @@ function PlaySheet({
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [acOpen, setAcOpen] = useState(false)
   const { hpControl, help } = settings
+  useAwake(settings.awake)
   const [reviewing, setReviewing] = useState(false)
   const [open, setOpen] = useState<string>()
   const [choosing, setChoosing] = useState(false)
@@ -353,6 +379,7 @@ function PlaySheet({
   const [toast, setToast] = useState<Toast>()
   const [history, setHistory] = useState<readonly HistoryEntry[]>([])
   const [fired, setFired] = useState<Fired>()
+  const [rested, setRested] = useState<{ rest: 'short' | 'long'; lines: RestLine[] }>()
   const { sheet, companion: creature } = pack
   const catalogue = useCatalogue(showing === 'bag' || Boolean(open?.includes(':item:')))
   const terms = useMemo(() => termTexts(sheet), [sheet])
@@ -401,6 +428,11 @@ function PlaySheet({
     setToast({ message: next.said, note: how?.note, undo: remembered[0]!.id })
     onApply([forward])
     if (!how?.fires) return
+    if (how.fires === 'shortRest' || how.fires === 'longRest') {
+      const rest = how.fires === 'longRest' ? 'long' : 'short'
+      setRested({ rest, lines: restLines(state, next.state, sheet) })
+      toTop()
+    }
     const reminders = remindersFor(how.fires, sheet, next.state, how.context)
     setFired(reminders.length ? { trigger: how.fires, reminders } : undefined)
   }
@@ -442,6 +474,7 @@ function PlaySheet({
     setHistory(undone.history)
     setToast(undefined)
     setFired(undefined)
+    setRested(undefined)
   }
   const onOpen = useCallback(
     (id: string) => setOpen((current) => (current === id ? undefined : id)),
@@ -601,6 +634,7 @@ function PlaySheet({
           ) : (
             <HomeScreenPrompt />
           )}
+          {rested ? <RestSummary {...rested} onClose={() => setRested(undefined)} /> : null}
           {fired ? (
             <RemindersCard
               trigger={fired.trigger}
@@ -657,6 +691,8 @@ function PlaySheet({
               conditions={CONDITIONS}
               describeEffect={describeEffect}
               companion={companion}
+              pins={pins}
+              onPin={onPin}
               onPrepare={() => {
                 showTab('rest')
                 setChoosing(true)

@@ -633,6 +633,17 @@ export function spendInspiration(state: PlayState): Change {
   return say({ ...state, inspiration: false }, 'You used your Heroic Inspiration.')
 }
 
+/** A level of exhaustion more or less, between none and the last one. */
+export function adjustExhaustion(state: PlayState, by: 1 | -1): Change {
+  const exhaustion = clamp(state.exhaustion + by, MAX_EXHAUSTION)
+  if (exhaustion === state.exhaustion) return say(state)
+  return say(
+    { ...state, exhaustion },
+    exhaustion ? `Your exhaustion is ${exhaustion}.` : 'Your exhaustion is gone.',
+    exhaustion === MAX_EXHAUSTION && 'At level 6 you die: tell your DM.',
+  )
+}
+
 /** One more token, or a curse token less: the player keeps their own count. */
 export function adjustTokens(
   state: PlayState,

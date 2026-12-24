@@ -37,6 +37,7 @@ import {
   damageLabel,
   deriveAttack,
   deriveStatBlock,
+  proficiencyOf,
   type DerivedStats,
   type PlayablePcStats,
 } from './stat-block'
@@ -142,6 +143,8 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
   /** The use that keeps you at 1 HP when you would drop to 0, such as Relentless Endurance. */
   dropToOne?: string
   attacks: SheetAttack[]
+  /** What they hit with when a creature leaves their reach: the best melee weapon, or a fist. */
+  opportunity: SheetAttack
   sheetSpells: Readonly<Record<string, SheetSpell>>
   alwaysPrepared: string[]
   /** Every spell they may choose to prepare, whatever class it is for. */
@@ -207,6 +210,35 @@ function sheetAbility(ability: Ability, stats: PlayablePcStats): SheetAbility {
     when: ability.timing === 'trait' ? 'happens by itself' : capitalized(ability.timing),
     group: ability.attack ? 'damage' : groupOfIntent(ability.intent),
     cost: turnCost(ability.timing),
+  }
+}
+
+/** The best melee weapon by what it adds to hit, then by its damage; without one, a fist. */
+function opportunityAttack(
+  attacks: readonly (SheetAttack & { melee: boolean; average: number })[],
+  block: DerivedStats,
+  stats: PlayablePcStats,
+): SheetAttack {
+  const [best] = attacks
+    .filter((attack) => attack.melee)
+    .toSorted((left, right) => right.bonus - left.bonus || right.average - left.average)
+  if (best) {
+    const { melee: _melee, average: _average, ...attack } = best
+    return attack
+  }
+  const damage = String(Math.max(0, 1 + block.modifier.str))
+  return {
+    key: 'unarmed-strike',
+    name: 'Unarmed Strike',
+    icon: 'gi/GiFist',
+    text: [],
+    when: 'Reaction',
+    group: 'damage',
+    cost: 'reaction',
+    bonus: block.modifier.str + proficiencyOf(stats),
+    roll: damage,
+    damage: `${damage} bludgeoning`,
+    weapon: true,
   }
 }
 
@@ -395,6 +427,23 @@ export function buildSheet(input: {
     }),
   ])
   const pools = abilities.filter((ability) => ability.pool)
+  const attacks: (SheetAttack & { melee: boolean; average: number })[] = abilities
+    .filter((ability) => ability.attack)
+    .map((ability) => {
+      const attack = deriveAttack(ability.attack!, stats)
+      const spell = stats.spells?.some((entry) => entry.ability === ability.key)
+      return {
+        ...sheetAbility(ability, stats),
+        ...(spell ? {} : { weapon: true as const }),
+        bonus: attack.bonus,
+        roll: attack.damage.map((damage) => damage.roll).join(' + '),
+        damage: attack.damage
+          .map((damage) => `${damage.roll}${damage.type ? ` ${damageLabel(damage.type)}` : ''}`)
+          .join(' + '),
+        melee: ability.attack!.kind === 'melee' && !spell,
+        average: attack.damage.reduce((sum, damage) => sum + damage.amount, 0),
+      }
+    })
   const active = abilities.filter(
     (ability) =>
       !ability.attack && !ability.uses && !ability.pool && ability.key !== 'spellcasting',
@@ -459,21 +508,8 @@ export function buildSheet(input: {
       curesPoison: ability.text.some((token) => isRuleRef(token) && token.key === 'poisoned'),
     })),
     ...(dropToOne ? { dropToOne: dropToOne.key } : {}),
-    attacks: abilities
-      .filter((ability) => ability.attack)
-      .map((ability) => {
-        const attack = deriveAttack(ability.attack!, stats)
-        const spell = stats.spells?.find((entry) => entry.ability === ability.key)
-        return {
-          ...sheetAbility(ability, stats),
-          ...(spell ? {} : { weapon: true as const }),
-          bonus: attack.bonus,
-          roll: attack.damage.map((damage) => damage.roll).join(' + '),
-          damage: attack.damage
-            .map((damage) => `${damage.roll}${damage.type ? ` ${damageLabel(damage.type)}` : ''}`)
-            .join(' + '),
-        }
-      }),
+    attacks: attacks.map(({ melee: _melee, average: _average, ...attack }) => attack),
+    opportunity: opportunityAttack(attacks, block, stats),
     alwaysPrepared,
     known,
     startsPrepared: picked.length <= preparedLimit ? picked : [],

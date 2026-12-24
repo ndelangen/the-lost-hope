@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   addCondition,
+  adjustExhaustion,
   addSpellEffect,
   adjustTokens,
   gainInspiration,
@@ -770,5 +771,16 @@ describe('features at a rest', () => {
   it('gives Heroic Inspiration on a long rest only to those who have the trait', () => {
     expect(longRest(fresh(), { ...rules, inspiredByRest: true }).state.inspiration).toBe(true)
     expect(longRest(fresh(), rules).state.inspiration).toBe(false)
+  })
+})
+
+describe('exhaustion by hand', () => {
+  it('goes up and down between none and six, and says when it kills', () => {
+    const one = adjustExhaustion(fresh(), 1)
+    expect(one).toMatchObject({ state: { exhaustion: 1 }, said: 'Your exhaustion is 1.' })
+    expect(adjustExhaustion(one.state, -1).said).toBe('Your exhaustion is gone.')
+    expect(adjustExhaustion(fresh(), -1).said).toBe('')
+    expect(adjustExhaustion(fresh({ exhaustion: 5 }), 1).said).toContain('you die')
+    expect(adjustExhaustion(fresh({ exhaustion: 6 }), 1).state.exhaustion).toBe(6)
   })
 })

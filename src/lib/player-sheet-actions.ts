@@ -72,8 +72,9 @@ type Base = {
 }
 
 export type SheetAction = Base &
+  /** `lead` says when an attack that isn't yours to start can be made. */
   (
-    | { kind: 'attack'; attack: SheetAttack }
+    | { kind: 'attack'; attack: SheetAttack; lead?: string }
     | { kind: 'spell'; spell: SheetSpell }
     /** A limited ability the player uses on purpose. */
     | { kind: 'use'; ability: SheetAbility & { lingers?: string } }
@@ -162,6 +163,16 @@ export function sheetActions(
       cost: attack.cost,
       attack,
     })),
+    {
+      kind: 'attack',
+      id: 'attack:opportunity',
+      name: 'Opportunity Attack',
+      icon: sheet.opportunity.icon,
+      group: 'damage',
+      cost: 'reaction',
+      attack: sheet.opportunity,
+      lead: `When a creature you can see leaves your reach, you can attack it once with your ${sheet.opportunity.name}. Disengage, teleporting and being moved by someone else don’t count.`,
+    },
     ...sheet.features.map((entry): SheetAction => ability('feature', entry)),
     ...sheet.healingPools.map((pool): SheetAction => ({
       kind: 'pool',
@@ -201,6 +212,24 @@ export function actionsByCost(actions: readonly SheetAction[]) {
       .filter((action) => action.cost === cost)
       .toSorted((left, right) => rank(left) - rank(right)),
   }))
+}
+
+/**
+ * A list with its pins first. With a pin in it, the rest waits behind "show the rest", except the
+ * one that is open.
+ */
+export function pinnedFirst(
+  actions: readonly SheetAction[],
+  pins: readonly string[],
+  open?: string,
+): { shown: SheetAction[]; rest: SheetAction[] } {
+  const pinned = actions.filter((action) => pins.includes(action.id))
+  const others = actions.filter((action) => !pins.includes(action.id))
+  if (!pinned.length) return { shown: others, rest: [] }
+  return {
+    shown: [...pinned, ...others.filter((action) => action.id === open)],
+    rest: others.filter((action) => action.id !== open),
+  }
 }
 
 /** Whether something belongs outside a fight: a ritual, a slow cast, or a pick made by hand. */

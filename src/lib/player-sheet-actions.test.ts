@@ -6,6 +6,7 @@ import {
   actionsByCost,
   isOutOfCombat,
   oneSlotNote,
+  pinnedFirst,
   sheetActions,
   spellGroup,
   turnCost,
@@ -62,6 +63,7 @@ describe('what Devan can do', () => {
       'Warhammer',
       'Longsword',
       'Javelin',
+      'Opportunity Attack',
       'Extra Attack',
       'Divine Smite',
     ])
@@ -203,5 +205,32 @@ describe('the one-slot-a-turn reminder', () => {
     expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'free')).toBeUndefined()
     // Shield is a reaction, mostly on someone else's turn.
     expect(oneSlotNote(sheetSpells.shield!, 'slot')).toBeUndefined()
+  })
+})
+
+describe('opportunity attacks', () => {
+  it('is a reaction for everyone, with their best melee weapon', () => {
+    const found = ['devan', 'swift_starblade', 'auren', 'cassian_veyl'].map((key) => {
+      const action = sheetActions(sheetFor(key)!, { prepared: [], bag: [] }, undefined).find(
+        ({ id }) => id === 'attack:opportunity',
+      )
+      return action?.kind === 'attack' ? [action.cost, action.attack.name] : undefined
+    })
+    expect(found).toEqual([
+      ['reaction', 'Steve, Mace of Returning'],
+      ['reaction', 'Rapier'],
+      ['reaction', 'Thunder Gauntlets'],
+      ['reaction', 'Unarmed Strike'],
+    ])
+  })
+})
+
+describe('pins', () => {
+  it('puts pins first and the rest behind them, except the open one', () => {
+    const all = actions()
+    expect(pinnedFirst(all, [])).toEqual({ shown: all, rest: [] })
+    const { shown, rest } = pinnedFirst(all, ['spell:bless'], 'attack:warhammer')
+    expect(shown.map(({ id }) => id)).toEqual(['spell:bless', 'attack:warhammer'])
+    expect(rest).toHaveLength(all.length - 2)
   })
 })

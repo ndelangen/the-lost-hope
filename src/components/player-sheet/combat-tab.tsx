@@ -1,10 +1,11 @@
 import { Ban, ListChecks } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { RuleTerm } from '#/components/rule-term'
 import {
   addCondition,
+  adjustExhaustion,
   adjustUses,
   endEffect,
   newEffectId,
@@ -15,6 +16,7 @@ import {
   actionsByCost,
   availability,
   backText,
+  pinnedFirst,
   sheetActions,
   type TurnCost,
 } from '#/lib/player-sheet-actions'
@@ -49,7 +51,6 @@ const BASIC_ACTIONS: readonly RuleKey[] = [
   'utilize',
   'grapple',
   'shove',
-  'opportunity_attack',
 ]
 
 /**
@@ -64,6 +65,8 @@ export function CombatTab({
   describeEffect,
   companion,
   onPrepare,
+  pins,
+  onPin,
   ...tab
 }: TabProps & {
   /** Every item a bag can hold, for the potions in it; undefined while the list loads. */
@@ -76,8 +79,12 @@ export function CombatTab({
   companion: ReactNode
   /** Go and choose prepared spells. */
   onPrepare: () => void
+  /** What the player pinned, kept on this device. */
+  pins: readonly string[]
+  onPin: (id: string) => void
 }) {
   const { sheet, state, open, onOpen, act, quiet } = tab
+  const [showAll, setShowAll] = useState<readonly TurnCost[]>([])
   const blocked = state.dead ? 'You died.' : cantAct(state)
   const speed = speedNow(sheet.speed, state)
   const lists = actionsByCost(sheetActions(sheet, state, catalogue)).map((list) => ({
@@ -90,6 +97,9 @@ export function CombatTab({
   /** One turn cost's list. Only the action list shows when it is empty. */
   const costSection = (cost: TurnCost) => {
     const list = costList(cost)
+    const opened = open?.startsWith('combat:') ? open.slice('combat:'.length) : undefined
+    const { shown, rest } = pinnedFirst(list.actions, pins, opened)
+    const whole = showAll.includes(cost)
     if (!list.actions.length && cost !== 'action') return null
     return (
       <SheetSection
@@ -117,12 +127,30 @@ export function CombatTab({
           )}
         >
           <ActionList
-            actions={list.actions}
+            actions={whole ? [...shown, ...rest] : shown}
+            pins={pins}
+            onPin={(id) => {
+              // The list stays whole while you pick your pins.
+              if (!whole) setShowAll([...showAll, cost])
+              onPin(id)
+            }}
             place="combat"
             where="fight"
             tab={tab}
             empty="Nothing of yours takes your action. Anyone can still Dash, Dodge, Help or Hide."
           />
+          {rest.length ? (
+            <button
+              type="button"
+              aria-expanded={whole}
+              onClick={() =>
+                setShowAll(whole ? showAll.filter((each) => each !== cost) : [...showAll, cost])
+              }
+              className="text-muted-foreground min-h-11 w-full cursor-pointer text-[13px] font-semibold underline underline-offset-2"
+            >
+              {whole ? 'Show only my pins' : `Show ${rest.length} more`}
+            </button>
+          ) : null}
         </div>
       </SheetSection>
     )
@@ -179,6 +207,7 @@ export function CombatTab({
             const id = newEffectId()
             act((current) => addCondition(current, sheet, id, condition.key, condition.name))
           }}
+          onExhaustion={(by) => act((current) => adjustExhaustion(current, by), { keepOpen: true })}
         />
       </div>
 
@@ -253,8 +282,8 @@ export function CombatTab({
             </p>
           ) : null}
           <Hint>
-            Tap one to read what it does. Each is an action unless it says otherwise; Opportunity
-            Attack is a reaction.
+            Tap one to read what it does. Each is an action. Opportunity Attack is in your
+            reactions.
           </Hint>
         </SheetSection>
       </div>

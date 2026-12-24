@@ -141840,7 +141840,8 @@
         "src/data/npcs/knukkles.ts",
         "src/data/npcs/skynet-gang-leader.ts",
         "src/data/npcs/the-mountain.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/player-sheet-build.ts"
       ]
     },
     {
@@ -260037,7 +260038,8 @@
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/arrow-right",
       "usedIn": [
-        "src/components/dm/encounter/encounter-toolbar.tsx"
+        "src/components/dm/encounter/encounter-toolbar.tsx",
+        "src/components/player-sheet/rest-summary.tsx"
       ]
     },
     {
@@ -262968,6 +262970,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/bed-double",
       "usedIn": [
+        "src/components/player-sheet/rest-summary.tsx",
         "src/components/player-sheet/rest-tab.tsx",
         "src/components/player-sheet/screen.tsx",
         "src/lib/location-icons.tsx"
@@ -299940,6 +299943,7 @@
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/controls.tsx",
+        "src/components/player-sheet/effects-section.tsx",
         "src/components/player-sheet/numbers-strip.tsx"
       ]
     },
@@ -305313,6 +305317,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/pin",
       "usedIn": [
+        "src/components/player-sheet/action-list.tsx",
+        "src/components/player-sheet/action-row.tsx",
         "src/routes/dm/scenes/$slug.tsx"
       ]
     },
@@ -305352,7 +305358,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/pin-off",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/action-list.tsx"
+      ]
     },
     {
       "id": "lucide/Pipette",
@@ -320534,7 +320542,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sun",
       "usedIn": [
-        "src/components/campaign-shell/theme-toggle.tsx"
+        "src/components/campaign-shell/theme-toggle.tsx",
+        "src/components/player-sheet/settings-sheet.tsx"
       ]
     },
     {

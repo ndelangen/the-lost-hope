@@ -1,5 +1,5 @@
 import { Minus, Plus, Undo2 } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { AreaDiagram } from '#/components/area-diagram'
 import { ContentRenderer } from '#/components/content-renderer'
@@ -54,10 +54,13 @@ export function ActionDetail({
   action,
   availability,
   tab,
+  footer,
 }: {
   action: SheetAction
   availability: Availability
   tab: Tab
+  /** What the list itself lets you do with the row. */
+  footer?: ReactNode
 }) {
   return (
     <Inline>
@@ -82,6 +85,7 @@ export function ActionDetail({
       ) : (
         <AbilityText ability={action.ability} sheet={tab.sheet} />
       )}
+      {footer}
     </Inline>
   )
 }
@@ -131,6 +135,7 @@ function AttackDetail({
   const extras = remindersFor('hit', sheet, state, { attack: action.attack })
   return (
     <>
+      {action.lead ? <p>{action.lead}</p> : null}
       <p>
         Roll a d20 and add{' '}
         <b className="tabular-nums">{signed(bonusNow(action.attack.bonus, notes))}</b>. On a hit:{' '}
