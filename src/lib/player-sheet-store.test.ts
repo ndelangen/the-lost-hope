@@ -57,6 +57,18 @@ describe('a sheet stored before a level up', () => {
   })
 })
 
+describe('a spell held on yourself', () => {
+  it('comes back from the store with the effect it keeps on you', () => {
+    const how = { id: 'mine', duration: 'Concentration, up to 10 minutes' }
+    const { fields, state } = played(
+      freshSheet(44),
+      (current) => cast(current, sheet, 'shield_of_faith', 'slot', 1, how).state,
+    )
+    expect(fields.concentration).toMatchObject({ effect: 'mine' })
+    expect(state.concentration).toEqual({ spell: 'shield_of_faith', level: 1, effect: 'mine' })
+  })
+})
+
 describe('the sheet and the live store', () => {
   it('reads a fresh stored sheet as a rested character', () => {
     expect(playStateOf(freshSheet(60), 60, explain)).toMatchObject({

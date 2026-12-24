@@ -659,6 +659,17 @@ describe('a spell on yourself', () => {
     const noted = addSpellEffect(blessed(), 'faith', 'Shield of Faith', how).state
     expect(onYou(endConcentration(noted, rules, false).state)).toEqual(['faith'])
   })
+
+  it('stays when a friend holds it, though you held the same spell', () => {
+    const friends = { ...how, id: 'friend' }
+    const forSomeoneElse = cast(fresh(), rules, 'faith', 'slot', 1).state
+    const noted = addSpellEffect(forSomeoneElse, 'faith', 'Shield of Faith', friends).state
+    expect(onYou(endConcentration(noted, rules, false).state)).toEqual(['faith'])
+    const both = addSpellEffect(shielded(), 'faith', 'Shield of Faith', friends).state
+    expect(endConcentration(both, rules, true).state.effects.map(({ id }) => id)).toEqual([
+      'friend',
+    ])
+  })
 })
 
 describe('swapping prepared spells', () => {

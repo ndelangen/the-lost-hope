@@ -108,7 +108,8 @@ describe('what is on you does to your AC', () => {
   })
 
   it('drops your own spell when 0 HP ended its concentration', () => {
-    const down = { ...on([spell('haste', 'you')]), lostConcentration: { spell: 'haste' } }
+    const down = { ...on([spell('haste', 'you')]), lostConcentration: { effect: 'haste' } }
     expect(acNow(plate, down).ac).toBe(20)
+    expect(acNow(plate, { ...down, lostConcentration: { effect: 'mine' } }).ac).toBe(22)
   })
 })

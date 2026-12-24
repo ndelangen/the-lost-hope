@@ -245,15 +245,12 @@ it('opens a PC’s own sheet to play as them', () => {
 
 describe('effectPut', () => {
   const held = {
-    concentration: { spell: { ref: 'spell' as const, key: 'bless' }, level: 1, started: 0 },
-    effects: [
-      {
-        id: 'mine',
-        about: { ref: 'spell' as const, key: 'bless' },
-        source: 'player' as const,
-        hiddenFromPlayer: false,
-      },
-    ],
+    concentration: {
+      spell: { ref: 'spell' as const, key: 'bless' },
+      level: 1,
+      effect: 'mine',
+      started: 0,
+    },
   }
   const condition = (key: string) => ({
     about: { ref: 'rule' as const, key },

@@ -3,6 +3,7 @@ import {
   changeBetween,
   itemId,
   type Effect,
+  type HeldSpell,
   type ItemRef,
   type SheetChange,
   type SheetFields,
@@ -107,9 +108,9 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
     dmTokens: fields.dmTokens ?? 0,
     curseTokens: fields.curseTokens ?? 0,
     ...(fields.companion ? { companion: fields.companion } : {}),
-    ...(held ? { concentration: { spell: held.spell.key, level: held.level } } : {}),
+    ...(held ? { concentration: playHeld(held) } : {}),
     ...owedChecks(fields.concentrationCheck),
-    ...(lost ? { lostConcentration: { spell: lost.spell.key, level: lost.level } } : {}),
+    ...(lost ? { lostConcentration: playHeld(lost) } : {}),
     effects: fields.effects
       .filter((effect) => !effect.hiddenFromPlayer)
       .map((effect) => playEffectOf(effect, explain)),
@@ -128,6 +129,17 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
 }
 
 const spellRef = (key: string) => ({ ref: 'spell' as const, key })
+
+/** A held spell as the sheet has it, and back in the store's words. */
+const playHeld = ({ spell, level, effect }: HeldSpell) => ({
+  spell: spell.key,
+  level,
+  ...(effect ? { effect } : {}),
+})
+const storedHeld = ({ spell, ...held }: ReturnType<typeof playHeld>) => ({
+  ...held,
+  spell: spellRef(spell),
+})
 
 /** The saves still owed as one list: the store keeps the oldest, with the later ones on it. */
 function owedChecks(check: SheetFields['concentrationCheck']) {
@@ -157,11 +169,9 @@ export function fieldsOf(state: PlayState): SheetFields {
     spentPools: spentOf(state.spentPools),
     spentHitDice: spentOf(state.spentHitDice),
     effects: state.effects.map(storedEffectOf),
-    ...(held
-      ? { concentration: { spell: spellRef(held.spell), level: held.level, started: 0 } }
-      : {}),
+    ...(held ? { concentration: { ...storedHeld(held), started: 0 } } : {}),
     ...storedChecks(state.concentrationChecks),
-    ...(lost ? { lostConcentration: { spell: spellRef(lost.spell), level: lost.level } } : {}),
+    ...(lost ? { lostConcentration: storedHeld(lost) } : {}),
     ...(state.companion
       ? { companion: { ...state.companion, spent: spentOf(state.companion.spent) } }
       : {}),
