@@ -26,7 +26,7 @@ describe('what each PC may prepare', () => {
 
   it('offers a paladin the class list, without older printings', () => {
     const [paladin] = choices('devan')
-    expect(paladin).toHaveLength(25)
+    expect(paladin).toHaveLength(23)
     expect(paladin).toEqual(expect.arrayContaining(['compelled_duel', 'wrathful_smite', 'aid']))
     expect(paladin!.some((key) => key.endsWith('_srd_5_1'))).toBe(false)
   })

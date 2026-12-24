@@ -22,9 +22,9 @@ describe('Devan’s sheet', () => {
   it('reads his numbers from his stat block', () => {
     expect(sheet).toMatchObject({
       name: 'Devan',
-      line: 'Half-Orc Paladin 5',
-      maxHp: 60,
-      ac: 21,
+      line: 'Half-Orc Paladin 5 · Oath of Glory',
+      maxHp: 44,
+      ac: 20,
       slots: [4, 2],
       hitDice: [{ count: 5, die: 10 }],
       conModifier: 2,
@@ -50,15 +50,26 @@ describe('Devan’s sheet', () => {
     expect(sheet.automatic.map((ability) => ability.key)).toEqual(['relentless-endurance'])
     expect(sheet.dropToOne).toBe('relentless-endurance')
     expect(sheet.healingPools).toMatchObject([{ key: 'lay-on-hands', max: 25, curesPoison: true }])
-    expect(sheet.traits.map((ability) => ability.name)).toEqual(['Savage Attacks'])
+    expect(sheet.traits.map((ability) => ability.name)).toEqual([
+      'Savage Attacks',
+      'Channel Divinity: Inspiring Smite',
+    ])
     expect(sheet.features).toMatchObject([
       { name: 'Extra Attack', group: 'damage', cost: 'action' },
+      { name: 'Channel Divinity: Peerless Athlete', group: 'utility', cost: 'bonus' },
     ])
     expect(sheet.attacks[0]).toMatchObject({ group: 'damage', cost: 'action', roll: '1d10 + 5' })
   })
 
   it('takes his spells from his build and their facts from the library', () => {
-    expect(sheet.alwaysPrepared).toEqual(['divine_smite', 'find_steed'])
+    expect(sheet.alwaysPrepared).toEqual([
+      'divine_smite',
+      'find_steed',
+      'guiding_bolt',
+      'heroism',
+      'enhance_ability',
+      'magic_weapon',
+    ])
     // He chooses from the paladin list, up to 2nd level: more than he can prepare, so none to start.
     expect(sheet.known).toContain('shield_of_faith')
     expect(sheet.known.every((key) => sheet.sheetSpells[key]!.level <= 2)).toBe(true)

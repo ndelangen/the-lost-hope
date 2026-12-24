@@ -86,7 +86,7 @@ describe('the sheet and the live store', () => {
       (current) => takeDamage(current, sheet, 12).state,
     )
     expect(fields).toMatchObject({
-      hp: 48,
+      hp: 32,
       spentSlots: { '1': 1 },
       concentration: { spell: { ref: 'spell', key: 'bless' }, level: 1, started: NOW },
       concentrationCheck: { damage: 12, dc: 10 },
@@ -121,8 +121,8 @@ describe('the sheet and the live store', () => {
 
   it('keeps death saves, and what came of them, across devices', () => {
     const { fields, state } = played(
-      freshSheet(60),
-      (current) => takeDamage(current, sheet, 60).state,
+      freshSheet(sheet.maxHp),
+      (current) => takeDamage(current, sheet, sheet.maxHp).state,
       (current) => deathSave(current, 'success').state,
     )
     expect(fields).toMatchObject({ hp: 0, deathSaves: { successes: 1, failures: 0 } })

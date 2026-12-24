@@ -66,6 +66,7 @@ describe('what Devan can do', () => {
       'Opportunity Attack',
       'Extra Attack',
       'Divine Smite',
+      'Guiding Bolt',
     ])
     expect(names.healing).toEqual([
       'Lay on Hands',
@@ -75,8 +76,12 @@ describe('what Devan can do', () => {
       'Potion of Greater Healing',
     ])
     expect(names.utility).toEqual([
+      'Channel Divinity: Peerless Athlete',
       'Channel Divinity: Divine Sense',
       'Find Steed',
+      'Heroism',
+      'Enhance Ability',
+      'Magic Weapon',
       'Bless',
       'Detect Magic',
       'Shield of Faith',
