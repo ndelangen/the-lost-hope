@@ -64,8 +64,6 @@ export default create({
         [
           'It also says what he stands for. He is a wandering priest of the ',
           refs.organizations.church_of_gruumsh,
-          ', and he lost his squad at ',
-          refs.locations.fairhaven,
           '. Pick what fits him, not what hits hardest.',
         ],
       ],
@@ -87,7 +85,7 @@ export default create({
         {
           label: 'Oath of Vengeance',
           about: [
-            ['He hunts down those who did terrible things to the people he loved.'],
+            ['He hunts down those who did terrible things.'],
             [
               'You mark one enemy and attack it with ',
               refs.rules.advantage,
@@ -166,9 +164,9 @@ export default create({
       title: 'What did Devan do before he became an adventurer?',
       text: [
         [
-          'In the 2024 rules your background gives you a feat at level 1, and your sheet has neither. We think Guard fits best: it comes with Athletics, Perception and a board or card game, and Devan already has all three. In our story he also defended ',
-          refs.locations.fairhaven,
-          ' with his squad. Your ability scores and skills stay as they are.',
+          'In the 2024 rules your background gives you a feat at level 1, and your sheet has neither. We think Guard fits best: it comes with Athletics, Perception and a board or card game, and Devan already has all three. In our story he served in a squad under ',
+          refs.npcs.sergeant_collins,
+          ' before he joined the party. Your ability scores and skills stay as they are.',
         ],
       ],
       options: [
@@ -187,7 +185,7 @@ export default create({
           label: 'Soldier, with Savage Attacker',
           about: [
             [
-              'Once a turn, when you hit, you roll the weapon’s damage dice twice and keep the roll you like. Fits a life in the war-band.',
+              'Once a turn, when you hit, you roll the weapon’s damage dice twice and keep the roll you like. Fits his time in the squad.',
             ],
           ],
         },
