@@ -4,7 +4,7 @@ import { lazy, Suspense } from 'react'
 import { storedPc } from '#/components/player-sheet/use-device-store'
 import { SecretCodeGate } from '#/components/secret-code-gate'
 import { listenForInstallPrompt } from '#/lib/home-screen'
-import { fetchPlayFile, playPackPath } from '#/lib/play-pack'
+import { fetchPlayPack } from '#/lib/play-pack'
 
 /**
  * The player sheet: a player picks their character and plays them from a phone. It renders in
@@ -42,12 +42,30 @@ export const Route = createFileRoute('/play')({
   }),
   loader: loadStoredPack,
   component: PlayPage,
+  errorComponent: PlayError,
 })
 
 /** A returning player's pack starts loading alongside the screen's code, not after it. */
 function loadStoredPack() {
   const pc = storedPc()
-  if (pc) fetchPlayFile(playPackPath(pc)).catch(() => undefined)
+  if (pc) fetchPlayPack(pc).catch(() => undefined)
+}
+
+/** When the sheet breaks, such as on a page left open across a release: a fresh start fixes it. */
+function PlayError() {
+  return (
+    <div role="alert" className="grid max-w-[560px] gap-3 p-6">
+      <h1 className="text-xl font-extrabold">Your sheet stopped working</h1>
+      <p>Everything marked “Saved” is safe. Open the sheet again to go on.</p>
+      <button
+        type="button"
+        onClick={() => location.reload()}
+        className="bg-primary text-primary-foreground min-h-12 cursor-pointer rounded-xl px-4 font-bold"
+      >
+        Open it again
+      </button>
+    </div>
+  )
 }
 
 function PlayPage() {

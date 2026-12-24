@@ -18,6 +18,7 @@ import { testPaladinSheet } from './player-sheet-test-sheet'
 const sheet = testPaladinSheet()
 const pack: PlayPack = {
   suggestions: [],
+  build: 'test',
   sheet,
   spells: { bless: { name: 'Bless', duration: '1 minute', text: [] } },
   effects: { marked: { name: 'Marked by the Dust', text: 'Something follows you.' } },

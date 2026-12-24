@@ -2,7 +2,7 @@ import { useQuery } from 'convex/react'
 import { useEffect, useMemo, useState } from 'react'
 
 import { partyRows } from '#/lib/dm-party'
-import { fetchPlayFile, playPackPath, type PlayPack } from '#/lib/play-pack'
+import { fetchPlayPack, type PlayPack } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 
 import { api } from '../../../convex/_generated/api'
@@ -15,7 +15,7 @@ function usePacks() {
   useEffect(() => {
     let current = true
     for (const { key } of PCS) {
-      fetchPlayFile<PlayPack | null>(playPackPath(key))
+      fetchPlayPack(key)
         .catch(() => null)
         .then((pack) => current && setPacks((loaded) => ({ ...loaded, [key]: pack })))
     }

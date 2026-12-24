@@ -23,6 +23,8 @@ export type PlayPack = {
   companion?: { printed: PrintedStatBlock; owned: OwnedCreature }
   /** What we would like the player to look at in their character. */
   suggestions: readonly Suggestion[]
+  /** The build that made it. The page's code only reads a pack of its own build. */
+  build: string
 }
 
 /** Where the site serves a character's pack. */
@@ -54,6 +56,32 @@ export function fetchPlayFile<T>(path: string): Promise<T> {
     fetched.set(path, request)
   }
   return request as Promise<T>
+}
+
+const RELOADED_KEY = 'lost-hope:play-build'
+
+/**
+ * Read a character's pack, null when the site has none. A page left open across a release would
+ * read a pack its code doesn't know: it reloads itself once, onto the code that goes with the
+ * pack. When that doesn't help, the pack counts as failed.
+ */
+export async function fetchPlayPack(
+  key: string,
+  reload: () => void = () => location.reload(),
+): Promise<PlayPack | null> {
+  const pack = await fetchPlayFile<PlayPack | null>(playPackPath(key))
+  if (!pack || pack.build === PLAY_BUILD) return pack
+  let reloadedFor: string | null = pack.build
+  try {
+    reloadedFor = sessionStorage.getItem(RELOADED_KEY)
+    sessionStorage.setItem(RELOADED_KEY, pack.build)
+  } catch {
+    // Without storage it can't tell whether it reloaded before, so it doesn't.
+  }
+  fetched.delete(playPackPath(key))
+  if (reloadedFor === pack.build) throw new Error(`Pack ${key} is of another build`)
+  reload()
+  return new Promise(() => undefined)
 }
 
 /** How long a condition the player marks lasts: until they take it off. */

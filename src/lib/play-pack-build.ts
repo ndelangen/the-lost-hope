@@ -18,7 +18,7 @@ import { AC_SPELLS } from './player-sheet-rolls'
 export const playPackKeys = () => campaignPickablePcs().map((pc) => pc.key)
 
 /** One character's pack, from the campaign data and the library as they are now. */
-export async function buildPlayPack(key: string): Promise<PlayPack | undefined> {
+export async function buildPlayPack(key: string): Promise<Omit<PlayPack, 'build'> | undefined> {
   const sheet = sheetFor(key)
   if (!sheet) return undefined
 

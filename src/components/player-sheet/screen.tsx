@@ -10,9 +10,9 @@ import { openSuggestions, SUGGESTIONS_HASH } from '#/lib/character-suggestions'
 import {
   effectFacts,
   fetchPlayFile,
+  fetchPlayPack,
   PLAY_CATALOGUE_ABOUTS_PATH,
   PLAY_CATALOGUE_PATH,
-  playPackPath,
   type PlayCatalogue,
   type PlayCatalogueAbouts,
   type PlayPack,
@@ -130,7 +130,7 @@ function usePlayPack(key: string | null | undefined) {
   useEffect(() => {
     if (!key) return
     let current = true
-    void fetchPlayFile<PlayPack | null>(playPackPath(key)).then(
+    void fetchPlayPack(key).then(
       (pack) => current && setLoaded({ key, pack }),
       () => current && setLoaded({ key, pack: 'failed' }),
     )
@@ -211,7 +211,7 @@ export function PlayerSheetScreen() {
   // While the player picks, every pack loads: the sheet opens the moment they tap.
   useEffect(() => {
     if (!picking) return
-    for (const pc of PICKABLE) fetchPlayFile(playPackPath(pc.key)).catch(() => undefined)
+    for (const pc of PICKABLE) fetchPlayPack(pc.key).catch(() => undefined)
   }, [picking])
 
   return (
