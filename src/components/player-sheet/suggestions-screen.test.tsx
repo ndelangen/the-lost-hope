@@ -64,6 +64,17 @@ describe('SuggestionsScreen', () => {
     expect(screen.getByText('Who were you?')).toBeTruthy()
   })
 
+  it('lets the player take back a pick, and says that answers are public', async () => {
+    const { send } = open(false)
+    await screen.findByRole('alert')
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my pick' }))
+    expect(screen.getByLabelText<HTMLInputElement>('Dueling').checked).toBe(false)
+    expect(screen.getByText(/Anyone can read your answers on GitHub/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await waitFor(() => expect(send).toHaveBeenCalledTimes(2))
+    expect(JSON.parse(String(send.mock.calls[1]![1]?.body)).context.choice).toBeNull()
+  })
+
   it('keeps the answer on screen when sending fails', async () => {
     const { onAnswered } = open(false)
     expect((await screen.findByRole('alert')).textContent).toContain('didn’t send')

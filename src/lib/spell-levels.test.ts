@@ -26,6 +26,8 @@ describe('what a spell does at a slot level', () => {
     expect(at('hideous_laughter', 1)).toBe('1 creature')
     expect(at('invisibility', 3)).toBe('2 creatures')
     expect(at('command', 2)).toBe('2 creatures')
+    expect(at('bless', 1)).toBe('3 creatures')
+    expect(at('bane', 2)).toBe('4 creatures')
     expect(at('hold_person', 2)).toBe('1 humanoid')
     expect(at('dispel_magic', 4)).toBe('Ends spells up to level 4')
     expect(at('spiritual_weapon', 3, 4)).toBe('2d8 + 4 damage')

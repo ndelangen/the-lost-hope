@@ -279,6 +279,16 @@ function SuggestionCard({
                   </span>
                 </label>
               ))}
+              {choice ? (
+                <PlayButton
+                  size="sm"
+                  variant="plain"
+                  className="justify-self-start"
+                  onClick={() => setChoice(undefined)}
+                >
+                  Clear my pick
+                </PlayButton>
+              ) : null}
             </fieldset>
           ) : null}
           <label className="grid gap-1.5">
@@ -295,6 +305,9 @@ function SuggestionCard({
               onChange={(event) => setText(event.target.value)}
               className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/30 field-sizing-content min-h-[72px] w-full rounded-xl border-2 px-3 py-2 text-base outline-none focus-visible:ring-2"
             />
+            <span className="text-muted-foreground text-[13px]">
+              Anyone can read your answers on GitHub, so leave out anything private or secret.
+            </span>
           </label>
           {status === 'failed' ? (
             <p role="alert" className="text-destructive text-sm font-semibold">
