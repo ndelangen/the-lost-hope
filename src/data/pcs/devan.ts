@@ -74,6 +74,7 @@ export default createPC({
         name: 'Savage Attacks',
         timing: 'trait',
         icon: 'gi/GiFangs',
+        addsTo: 'critical hit',
         text: [
           'On a ',
           refs.rules.critical_hit,

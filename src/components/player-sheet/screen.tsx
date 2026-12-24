@@ -27,6 +27,7 @@ import {
   dropToOneInstead,
   endConcentration,
   endEffect,
+  hasCondition,
   heal,
   hpAfterDamage,
   keepConcentration,
@@ -45,7 +46,13 @@ import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
-import { AC_SPELLS_FROM_OTHERS, acNow, bonusNow, rollNotes } from '#/lib/player-sheet-rolls'
+import {
+  AC_SPELLS_FROM_OTHERS,
+  acNow,
+  bonusNow,
+  isBrief,
+  rollNotes,
+} from '#/lib/player-sheet-rolls'
 import type { PlaySettings } from '#/lib/player-sheet-settings'
 import { changeOf, playStateOf } from '#/lib/player-sheet-store'
 import { termTexts } from '#/lib/player-sheet-terms'
@@ -489,6 +496,10 @@ function PlaySheet({
     temp: state.temp,
     afterDamage: (amount: number) => hpAfterDamage(state, amount),
     disabled: state.dead,
+    resists: [
+      ...sheet.resistances,
+      ...(hasCondition(state.effects, 'petrified') ? ['all damage while Petrified'] : []),
+    ],
     atZero: state.hp === 0,
     killsOutright: (amount: number) => killsOutright(state, sheet, amount),
     onDamage: (amount: number, critical: boolean) =>
@@ -540,6 +551,8 @@ function PlaySheet({
           ac={armour.ac}
           normalAc={sheet.ac}
           onAc={() => setAcOpen(true)}
+          brief={armour.parts.filter(({ effect }) => isBrief(effect))}
+          onEnd={(effect) => act((current) => endEffect(current, effect.id))}
           padOpen={padOpen}
           loose={padOpen && hpControl === 'inline'}
           unsaved={saving.unsaved}

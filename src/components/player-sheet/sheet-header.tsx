@@ -1,10 +1,23 @@
-import { ArrowLeftRight, Cloud, CloudOff, Heart, Settings, ShieldPlus, Undo2 } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  Cloud,
+  CloudOff,
+  Heart,
+  Settings,
+  ShieldPlus,
+  Undo2,
+  X,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
+import type { PlayEffect } from '#/lib/player-sheet'
+import type { AcPart } from '#/lib/player-sheet-rolls'
+import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
+import { PlayButton } from './controls'
 import { TONE_TEXT } from './tones'
 
 const ICON_BUTTON =
@@ -33,6 +46,8 @@ export function SheetHeader({
   settingsOpen,
   onHistory,
   onSettings,
+  brief,
+  onEnd,
   onTogglePad,
   onSwitch,
   children,
@@ -58,6 +73,9 @@ export function SheetHeader({
   settingsOpen: boolean
   onHistory: () => void
   onSettings: () => void
+  /** What changes your AC for a round only, each with its own button to end it. */
+  brief: readonly AcPart[]
+  onEnd: (effect: PlayEffect) => void
   /** Leave out when hit points are changed somewhere else: the box then only shows them. */
   onTogglePad?: () => void
   onSwitch: () => void
@@ -207,6 +225,22 @@ export function SheetHeader({
             </b>
           </button>
         </div>
+        {brief.map(({ effect, by }) => (
+          <div
+            key={effect.id}
+            className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-amber-400 bg-amber-400/10 py-0.5 pr-1 pl-3 text-sm"
+          >
+            <span className="min-w-0 flex-1 truncate">
+              <b>
+                {effect.name} {signed(by)} AC
+              </b>{' '}
+              until your next turn
+            </span>
+            <PlayButton size="sm" aria-label={`${effect.name} ended`} onClick={() => onEnd(effect)}>
+              <X aria-hidden /> Ended
+            </PlayButton>
+          </div>
+        ))}
         {children}
       </div>
     </header>

@@ -59,6 +59,7 @@ export default createPC({
         name: 'Sneak Attack',
         timing: 'trait',
         icon: 'gi/GiDaggerRose',
+        addsTo: 'hit',
         intent: 'damage',
         text: [
           'Once per turn, an extra 3d6 damage when you hit with a finesse or ranged weapon and have ',
@@ -76,6 +77,7 @@ export default createPC({
         name: 'Cunning Strike',
         timing: 'trait',
         icon: 'gi/GiFootTrip',
+        addsTo: 'hit',
         text: [
           'When you deal Sneak Attack damage you can give up 1d6 of it for one effect: Trip (a Large or smaller target makes a Dexterity save against DC 14 or falls ',
           refs.rules.prone,
@@ -126,6 +128,7 @@ export default createPC({
         timing: 'action',
         icon: 'gi/GiBroadsword',
         intent: 'damage',
+        addsTo: 'hit',
         attack: {
           kind: 'melee',
           ability: 'dex',

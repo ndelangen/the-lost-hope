@@ -328532,6 +328532,7 @@
         "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/hp-dock.tsx",
         "src/components/player-sheet/reminders-card.tsx",
+        "src/components/player-sheet/sheet-header.tsx",
         "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },

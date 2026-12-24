@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { addEffect, cast, type PlayEffect, type PlayState } from './player-sheet'
+import { addEffect, cast, freshState, type PlayEffect, type PlayState } from './player-sheet'
+import { sheetFor, type Sheet } from './player-sheet-build'
 import { remindersFor, standingLines } from './player-sheet-reminders'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
@@ -15,11 +16,12 @@ const laughter: PlayEffect = {
   conditions: ['prone', 'incapacitated'],
   repeatSave: { moments: ['end-of-turn', 'damaged'], ability: 'wis', dc: 14 },
 }
+const attackOf = (of: Sheet, key: string) => of.attacks.find((attack) => attack.key === key)
 const from = (reminders: readonly { from: string }[]) => reminders.map((reminder) => reminder.from)
 
 describe('reminders at the moments the sheet knows', () => {
   it('offers the smite and the crit trait when you hit', () => {
-    const reminders = remindersFor('hit', sheet, start())
+    const reminders = remindersFor('hit', sheet, start(), { attack: attackOf(sheet, 'warhammer') })
     expect(from(reminders)).toEqual(['Divine Smite', 'Savage Attacks'])
     expect(reminders[0]).toMatchObject({ spell: 'divine_smite' })
     expect(reminders[0]!.text).toBe(
@@ -27,9 +29,20 @@ describe('reminders at the moments the sheet knows', () => {
     )
   })
 
+  it('knows what a rogue adds to a weapon, and that a spell attack takes none of it', () => {
+    const swift = sheetFor('swift_starblade')!
+    const hit = (key: string) =>
+      from(remindersFor('hit', swift, freshState(swift), { attack: attackOf(swift, key) }))
+    expect(hit('rapier')).toEqual(['Rapier', 'Sneak Attack', 'Cunning Strike'])
+    expect(hit('dagger')).toEqual(['Sneak Attack', 'Cunning Strike'])
+    expect(hit('fire-bolt')).toEqual([])
+  })
+
   it('adds the spell you are holding when it rides on a hit', () => {
     const state = { ...start(), concentration: { spell: 'divine_favor', level: 1 } }
-    expect(from(remindersFor('hit', sheet, state))).toContain('Divine Favor')
+    expect(
+      from(remindersFor('hit', sheet, state, { attack: attackOf(sheet, 'warhammer') })),
+    ).toContain('Divine Favor')
   })
 
   it('asks for the repeated save of an effect when you take damage', () => {

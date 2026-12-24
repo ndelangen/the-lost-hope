@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
-import { DamageNotes } from './damage-notes'
+import { damageTaken, DamageNotes } from './damage-notes'
 import { Hint } from './layout'
 import { NumberKeys } from './number-keys'
 import { Term, TermNote } from './terms'
@@ -29,6 +29,7 @@ export function HpDock({
   temp,
   afterDamage,
   disabled,
+  resists,
   atZero,
   killsOutright,
   onDamage,
@@ -43,6 +44,8 @@ export function HpDock({
   afterDamage: (amount: number) => number
   /** Nothing applies to the dead. */
   disabled: boolean
+  /** What the character takes half damage of. */
+  resists: readonly string[]
   /** At 0 HP, where a critical hit counts for two failed death saves. */
   atZero: boolean
   /** Whether a hit of this size kills without death saves. */
@@ -55,19 +58,22 @@ export function HpDock({
   const [kind, setKind] = useState<Kind>()
   const [digits, setDigits] = useState('')
   const [critical, setCritical] = useState(false)
+  const [half, setHalf] = useState(false)
   const amount = Number(digits || 0)
+  const taken = damageTaken(amount, half)
   const low = hp <= maxHp / 4
   const done = (apply: () => void) => {
     setKind(undefined)
     setDigits('')
     setCritical(false)
+    setHalf(false)
     apply()
   }
   const confirm: Record<Kind, { say: string; preview: string; apply: () => void }> = {
     damage: {
-      say: `Take ${amount} damage`,
-      preview: `${hp} → ${afterDamage(amount)} HP`,
-      apply: () => onDamage(amount, critical),
+      say: `Take ${taken} damage`,
+      preview: `${hp} → ${afterDamage(taken)} HP`,
+      apply: () => onDamage(taken, critical),
     },
     heal: {
       say: `Heal ${amount}`,
@@ -103,8 +109,12 @@ export function HpDock({
             </div>
             {kind === 'damage' ? (
               <DamageNotes
+                amount={amount}
+                half={half}
+                onHalf={setHalf}
+                resists={resists}
                 atZero={atZero}
-                fatal={amount > 0 && killsOutright(amount)}
+                fatal={taken > 0 && killsOutright(taken)}
                 critical={critical}
                 onCritical={setCritical}
               />
@@ -112,7 +122,7 @@ export function HpDock({
             <PlayButton
               block
               tone={KINDS[kind].tone}
-              disabled={!amount || disabled}
+              disabled={!(kind === 'damage' ? taken : amount) || disabled}
               onClick={() => done(confirm[kind].apply)}
               className="min-h-[58px] flex-col gap-px"
             >

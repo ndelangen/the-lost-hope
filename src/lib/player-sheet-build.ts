@@ -48,7 +48,7 @@ import {
 
 type Ability = z.infer<typeof CreatureAbility>
 
-export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text'> & {
+export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text' | 'addsTo'> & {
   /** "Bonus action", or how a trait shows up. */
   when: string
   /**
@@ -68,6 +68,8 @@ export type SheetAttack = SheetAbility & {
   damage: string
   /** The dice alone, for a line with little room: "1d10 + 5". */
   roll: string
+  /** Made with a weapon, not a spell's own attack: smites and Sneak Attack go with these. */
+  weapon?: true
 }
 
 /** What you cast with: the DC your targets save against, and what you add to a spell attack. */
@@ -188,6 +190,7 @@ function sheetAbility(ability: Ability, stats: PlayablePcStats): SheetAbility {
     name: ability.name,
     icon: ability.icon,
     text: ability.text,
+    ...(ability.addsTo ? { addsTo: ability.addsTo } : {}),
     // The sheet says what it costs on its own, so the steps start after that.
     ...(ability.save && !ability.attack
       ? { steps: abilitySteps(ability, stats, ability.timing).slice(1) }
@@ -460,8 +463,10 @@ export function buildSheet(input: {
       .filter((ability) => ability.attack)
       .map((ability) => {
         const attack = deriveAttack(ability.attack!, stats)
+        const spell = stats.spells?.find((entry) => entry.ability === ability.key)
         return {
           ...sheetAbility(ability, stats),
+          ...(spell ? {} : { weapon: true as const }),
           bonus: attack.bonus,
           roll: attack.damage.map((damage) => damage.roll).join(' + '),
           damage: attack.damage

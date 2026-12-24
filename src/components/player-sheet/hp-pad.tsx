@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
-import { DamageNotes } from './damage-notes'
+import { damageTaken, DamageNotes } from './damage-notes'
 import { Hint } from './layout'
 import { NumberKeys } from './number-keys'
 import { Term, TermNote } from './terms'
@@ -19,6 +19,7 @@ export function HpPad({
   temp,
   afterDamage,
   disabled,
+  resists,
   atZero,
   killsOutright,
   onDamage,
@@ -33,6 +34,8 @@ export function HpPad({
   afterDamage: (amount: number) => number
   /** Nothing applies to the dead. */
   disabled: boolean
+  /** What the character takes half damage of. */
+  resists: readonly string[]
   /** At 0 HP, where a critical hit counts for two failed death saves. */
   atZero: boolean
   /** Whether a hit of this size kills without death saves. */
@@ -44,23 +47,29 @@ export function HpPad({
 }) {
   const [digits, setDigits] = useState('')
   const [critical, setCritical] = useState(false)
+  const [half, setHalf] = useState(false)
   const amount = Number(digits || 0)
+  const taken = damageTaken(amount, half)
   const off = !amount || disabled
   return (
     <div className="bg-card grid gap-2 rounded-2xl border-2 border-emerald-400 p-2.5">
       <NumberKeys digits={digits} onDigits={setDigits} />
       <DamageNotes
+        amount={amount}
+        half={half}
+        onHalf={setHalf}
+        resists={resists}
         atZero={atZero}
-        fatal={amount > 0 && killsOutright(amount)}
+        fatal={taken > 0 && killsOutright(taken)}
         critical={critical}
         onCritical={setCritical}
       />
       <div className="grid grid-cols-3 gap-1.5">
         <Apply
           tone="hurt"
-          disabled={off}
-          onClick={() => onDamage(amount, critical)}
-          preview={amount ? `${hp} → ${afterDamage(amount)}` : ''}
+          disabled={off || !taken}
+          onClick={() => onDamage(taken, critical)}
+          preview={amount ? `${hp} → ${afterDamage(taken)}` : ''}
         >
           <Sword aria-hidden /> Damage
         </Apply>

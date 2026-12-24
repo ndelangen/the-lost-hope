@@ -128,7 +128,7 @@ function AttackDetail({
   const [hit, setHit] = useState(false)
   const { sheet, state, act } = tab
   const notes = availability.can ? availability.notes : []
-  const extras = remindersFor('hit', sheet, state)
+  const extras = remindersFor('hit', sheet, state, { attack: action.attack })
   return (
     <>
       <p>
@@ -137,7 +137,8 @@ function AttackDetail({
         <b className="tabular-nums">{action.attack.damage}</b>.
       </p>
       <RollNotes notes={notes} />
-      <AbilityText ability={action.attack} sheet={sheet} />
+      {/* What a hit adds shows with the hit. */}
+      {action.attack.addsTo ? null : <AbilityText ability={action.attack} sheet={sheet} />}
       {extras.length ? (
         <>
           <div>

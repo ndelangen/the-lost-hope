@@ -128,6 +128,7 @@ export default createPC({
         timing: 'action',
         icon: 'gi/GiGauntlet',
         intent: 'damage',
+        addsTo: 'hit',
         attack: {
           kind: 'melee',
           ability: 'int',

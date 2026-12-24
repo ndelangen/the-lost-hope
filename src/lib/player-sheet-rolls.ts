@@ -153,6 +153,8 @@ const AC_RULES: Readonly<Record<string, AcRule>> = {
 
 /** Every spell the sheet works into AC, by key. */
 export const AC_SPELLS: readonly string[] = Object.keys(AC_RULES)
+/** Whether an effect is over by your next turn, like Shield: worth ending with one tap. */
+export const isBrief = (effect: Pick<PlayEffect, 'duration'>) => /^1 round\b/i.test(effect.duration)
 /** The ones someone else can cast on you: Shield only protects its own caster. */
 export const AC_SPELLS_FROM_OTHERS = AC_SPELLS.filter((key) => key !== 'shield')
 export const changesAc = (spell: string) => Object.hasOwn(AC_RULES, spell)

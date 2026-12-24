@@ -331,6 +331,12 @@ const Ability = z.strictObject({
     .string()
     .optional()
     .describe('When the DM may mark it ready again, e.g. `Recharge 5–6`. Recharge stays manual.'),
+  addsTo: z
+    .enum(['hit', 'critical hit'])
+    .optional()
+    .describe(
+      'When its text matters right after an attack lands, so a player is reminded then: every hit, or only a critical one. On a trait it goes with weapon attacks; on an attack its own text is what a hit adds',
+    ),
   slotSpell: entityRefOf('spell')
     .optional()
     .describe(
