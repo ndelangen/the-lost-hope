@@ -6,7 +6,7 @@ export default createEvent({
   day: 24,
   location: refs.locations.skynet_sky_bridge_landing,
   mark: { type: 'icon', name: 'gi/GiShipWheel' },
-  illustrations: ['/assets/scenes/the-ents-hold-the-shipyard.webp'],
+  illustrations: ['/assets/scenes/auren-delivers-little-purple.webp'],
   notes: [
     [
       refs.pcs.auren,

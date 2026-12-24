@@ -48,4 +48,9 @@ export default createEvent({
       ' brought him round with a healing potion.',
     ],
   ],
+  illustrations: [
+    '/assets/scenes/durgan-and-collins-fall-on-the-bridge.webp',
+    '/assets/scenes/durgan-and-collins-fall-on-the-bridge-2.webp',
+    '/assets/scenes/durgan-and-collins-fall-on-the-bridge-3.webp',
+  ],
 })

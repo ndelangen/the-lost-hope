@@ -19,7 +19,7 @@ export const DM_FIELDS = {
   effect: ['background'],
   card: ['background'],
   game: ['houseEdge', 'dealing', 'background'],
-  vehicle: ['status', 'background'],
+  vehicle: ['status', 'background', 'artReference'],
 } as const satisfies Record<EntityKind, readonly string[]>
 
 export type DmField<K extends EntityKind> = (typeof DM_FIELDS)[K][number]

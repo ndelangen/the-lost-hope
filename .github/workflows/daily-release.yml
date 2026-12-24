@@ -1,0 +1,107 @@
+name: Daily release
+
+# Starts release.yml at 6:00 Amsterdam time, on days when main has something the last release did not.
+#
+# GitHub starts scheduled runs hours late and skips many (this repository's weekly run came 9 to 20
+# hours late in December 2026), so a single 6:00 schedule would release at a random time. The hourly
+# schedule below only gives chances to look. The first run to start between 1:00 and 6:00 that finds
+# something to release waits for 6:00. If none did, the first one between 6:00 and noon releases at
+# once. Every other run ends in seconds.
+#
+# A release started by hand since midnight takes the place of that morning's. One that failed does not
+# count, so the next run before noon, or the next morning, tries again. This run follows the release
+# it started and fails with it, which is what makes GitHub notify Norbert.
+on:
+  schedule:
+    - cron: '37 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+concurrency:
+  group: daily-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release what is new
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    outputs:
+      run: ${{ steps.start.outputs.run }}
+    env:
+      TZ: Europe/Amsterdam
+    steps:
+      - name: Release at 6:00 if something merged
+        id: start
+        run: |
+          stop() {
+            echo "::notice::No release: $1"
+            exit 0
+          }
+
+          stop_unless_new() {
+            local tip released
+            tip=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+            released=$(gh run list --workflow release.yml --branch main --status success --limit 1 \
+              --json headSha --jq '.[0].headSha // empty')
+            if [[ "$tip" == "$released" ]]; then
+              stop 'nothing merged since the last one.'
+            fi
+          }
+
+          now=$(date +%s)
+          departs=$(date -d 'today 06:00' +%s)
+          opens=$((departs - 5 * 3600))
+          closes=$(date -d 'today 12:00' +%s)
+          if ((now < opens || now >= closes)); then
+            stop 'they go out between 6:00 and noon, Amsterdam time.'
+          fi
+
+          stop_unless_new
+          if ((now < departs)); then
+            echo "Something is new. Waiting for 6:00."
+            sleep $((departs - now))
+            stop_unless_new
+          fi
+
+          midnight=$(date -u -d "@$(date -d 'today 00:00' +%s)" +%Y-%m-%dT%H:%M:%SZ)
+          today=$(gh run list --workflow release.yml --branch main --created ">=$midnight" --limit 50 \
+            --json status,conclusion --jq 'map(select(.status != "completed" or .conclusion == "success")) | length')
+          if ((today > 0)); then
+            stop 'there already was one today.'
+          fi
+
+          run=$(gh api --method POST "repos/$GH_REPO/actions/workflows/release.yml/dispatches" \
+            -f ref=main -F return_run_details=true --jq .workflow_run_id)
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Release started: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$run" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # A job of its own, so the long wait does not eat into the time limit for following the release.
+  follow:
+    name: Follow the release
+    needs: release
+    if: needs.release.outputs.run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Fail if the release fails
+        env:
+          RUN: ${{ needs.release.outputs.run }}
+        run: |
+          status=
+          until [[ "$status" == completed ]]; do
+            sleep 30
+            # One unanswered request must not fail this run while the release goes on.
+            status=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .status || true)
+          done
+          conclusion=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .conclusion)
+          if [[ "$conclusion" != success ]]; then
+            echo "::error::The release ended with $conclusion: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$RUN"
+            exit 1
+          fi

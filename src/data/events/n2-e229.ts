@@ -14,4 +14,5 @@ export default createEvent({
       's, alive and barely able to walk. He cut them loose and sent them through the cleared rooms to the rest of the party.',
     ],
   ],
+  illustrations: ['/assets/scenes/cassian-frees-the-four-soldiers-in-the-barracks.webp'],
 })
