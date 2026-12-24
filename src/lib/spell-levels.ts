@@ -29,7 +29,7 @@ type Growth =
   | { kind: 'either'; more: number; die: string; of: string }
   | { kind: 'flat'; amount: number; more: number }
   | { kind: 'darts'; count: number; each: string }
-  | { kind: 'targets'; noun: string }
+  | { kind: 'targets'; count: number; noun: string }
   | { kind: 'ends' }
   | { kind: 'summons'; ac: [number, number]; hp: [number, number] }
 
@@ -77,7 +77,15 @@ function growthOf(spell: LeveledSpell): Growth | undefined {
     }
 
   const targets = /(?:target|affect) one additional (\w+) for each/i.exec(higher)
-  if (targets) return { kind: 'targets', noun: targets[1]!.toLowerCase() }
+  if (targets) {
+    // Bless and Bane start with "up to three creatures"; the others with one.
+    const several = /\bup to (\w+) (?:creature|humanoid)s\b/i.exec(lead)
+    return {
+      kind: 'targets',
+      count: several ? countOf(several[1]!) : 1,
+      noun: targets[1]!.toLowerCase(),
+    }
+  }
 
   // Dispel Magic: "if the spell’s level is equal to or less than the level of the spell slot you use".
   if (/equal to or less than the level of the spell slot/i.test(higher)) return { kind: 'ends' }
@@ -132,8 +140,10 @@ export function atSlotLevel(
     }
     case 'darts':
       return `${growth.count + above} darts, ${growth.each}`
-    case 'targets':
-      return `${1 + above} ${growth.noun}${above === 0 ? '' : 's'}`
+    case 'targets': {
+      const count = growth.count + above
+      return `${count} ${growth.noun}${count === 1 ? '' : 's'}`
+    }
     case 'ends':
       return `Ends spells up to level ${level}`
     case 'summons':
