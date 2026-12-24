@@ -22,7 +22,15 @@ export default createEvent({
     ],
     [
       refs.npcs.ilsa_corrow,
-      ' caught her own side along with the party in a Cone of Cold. The blast killed ',
+      ' caught her own side along with the party in a Cone of Cold. It hit ',
+      refs.npcs.durgan_ashfang,
+      ', ',
+      refs.npcs.sergeant_collins,
+      ', ',
+      refs.pcs.devan,
+      ' and ',
+      refs.pcs.cassian_veyl,
+      '. The blast killed ',
       refs.npcs.durgan_ashfang,
       ' and left his body frozen. ',
       refs.pcs.auren,
@@ -47,5 +55,10 @@ export default createEvent({
       refs.pcs.auren,
       ' brought him round with a healing potion.',
     ],
+  ],
+  illustrations: [
+    '/assets/scenes/durgan-and-collins-fall-on-the-bridge.webp',
+    '/assets/scenes/durgan-and-collins-fall-on-the-bridge-2.webp',
+    '/assets/scenes/durgan-and-collins-fall-on-the-bridge-3.webp',
   ],
 })
