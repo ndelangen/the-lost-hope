@@ -24,7 +24,7 @@ describe('Devan’s sheet', () => {
       name: 'Devan',
       line: 'Half-Orc Paladin 5 · Oath of Glory',
       maxHp: 44,
-      ac: 20,
+      ac: 21,
       slots: [4, 2],
       hitDice: [{ count: 5, die: 10 }],
       conModifier: 2,

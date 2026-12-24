@@ -20,8 +20,8 @@ export default createPC({
   stats: {
     size: 'medium',
     type: 'humanoid',
-    ac: 20,
-    armor: 'plate, shield',
+    ac: 21,
+    armor: 'plate +1, shield',
     maxHp: 44,
     speed: { walk: 30 },
     scores: { str: 18, dex: 14, con: 14, int: 12, wis: 14, cha: 15 },

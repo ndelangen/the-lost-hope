@@ -7,13 +7,15 @@ export default createItem({
   icon: 'gi/GiBreastplate',
   category: 'Armor',
   currentOwner: null,
-  carriedBy: refs.npcs.bessy,
+  carriedBy: null,
   craftedBy: null,
   notes: [
     [
       'A commissioned suit of +1 plate armour, fitted by ',
       refs.npcs.bessy,
-      '. It has not yet been collected.',
+      '. ',
+      refs.pcs.devan,
+      ' has picked it up and wears it.',
     ],
   ],
 })

@@ -62,7 +62,7 @@ describe('Session 17 transcript import', () => {
     expect(shipTheftNotes).toContain('discussed stealing a ship from the harbour')
     expect(shipTheftNotes).toContain('could not fly freely across the gap')
     expect(events.n2_e204.notes.flat()).toContainEqual(refs.pcs.devan)
-    expect(items.devan_s_plate_armour.carriedBy).toEqual(refs.npcs.bessy)
+    expect(items.devan_s_plate_armour.carriedBy).toBeNull()
     expect(quests.find_the_fiddler.status).toBe('open')
   })
 })
