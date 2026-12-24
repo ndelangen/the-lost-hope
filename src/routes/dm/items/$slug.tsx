@@ -8,6 +8,7 @@ import { EntityReference } from '#/components/entity-reference'
 import { ForetoldList } from '#/components/foretold-list'
 import { LibraryImage } from '#/components/library/library-image'
 import { LiveDmItemHolders } from '#/components/live-holdings'
+import { ResponsiveImage } from '#/components/responsive-image'
 import type { EntityRef } from '#/definitions/kind'
 import { refLink, reverseLinks } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
@@ -57,6 +58,14 @@ function DmItemRoute() {
           {facts.library?.picture ? (
             <LibraryImage
               src={facts.library.picture}
+              alt=""
+              sizes="128px"
+              maxWidth={384}
+              className="size-32 shrink-0 rounded-2xl object-contain shadow-sm"
+            />
+          ) : item.avatar ? (
+            <ResponsiveImage
+              src={item.avatar}
               alt=""
               sizes="128px"
               maxWidth={384}
