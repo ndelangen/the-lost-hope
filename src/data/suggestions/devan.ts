@@ -54,70 +54,6 @@ export default create({
       ],
     },
     {
-      key: 'oath',
-      kind: 'choice',
-      title: 'Which oath did Devan swear?',
-      text: [
-        [
-          'Paladins swear an oath at level 3. It gives Devan spells that are always prepared and a new way to use Channel Divinity, which you can do twice before you need a rest. Your sheet has no oath now, but an older copy listed Inspiring Smite and Peerless Athlete. Those belong to the Oath of Glory.',
-        ],
-        [
-          'It also says what he stands for. He is a wandering priest of the ',
-          refs.organizations.church_of_gruumsh,
-          '. Pick what fits him, not what hits hardest.',
-        ],
-      ],
-      options: [
-        {
-          label: 'Oath of Glory',
-          about: [
-            [
-              'He proves himself through great deeds, and lifts his friends with him. That fits the church: “Strength is proven in struggle, never claimed.”',
-            ],
-            [
-              'After a Divine Smite you can hand out 2d8 + 5 ',
-              refs.rules.temporary_hit_points,
-              ' among friends nearby. Spells: Guiding Bolt, Heroism, Enhance Ability, Magic Weapon.',
-            ],
-          ],
-          recommended: true,
-        },
-        {
-          label: 'Oath of Vengeance',
-          about: [
-            ['He hunts down those who did terrible things.'],
-            [
-              'You mark one enemy and attack it with ',
-              refs.rules.advantage,
-              ' for a minute. When it falls, you mark the next. Spells: Bane, Hunter’s Mark, Hold Person, Misty Step. The strongest one against a single big enemy.',
-            ],
-          ],
-        },
-        {
-          label: 'Oath of Devotion',
-          about: [
-            ['He keeps his word, tells the truth and protects the weak.'],
-            [
-              'Steve glows and hits with +2 extra for 10 minutes. Spells: Protection from Evil and Good, Shield of Faith, Aid, Zone of Truth.',
-            ],
-          ],
-        },
-        {
-          label: 'Oath of the Ancients',
-          about: [
-            ['He protects life, joy and everything worth loving in the world.'],
-            [
-              'Vines hold the enemies around you in place if they fail a Strength save. Spells: Ensnaring Strike, Speak with Animals, Misty Step, Moonbeam.',
-            ],
-          ],
-        },
-        {
-          label: 'Not sure, help me choose',
-          about: [['Write what Devan cares about in the box below, and we’ll suggest one.']],
-        },
-      ],
-    },
-    {
       key: 'level-4-feat',
       kind: 'choice',
       title: 'Choose your level 4 improvement',
@@ -201,47 +137,6 @@ export default create({
           label: 'Something else',
           about: [['Describe it in the box below. One or two sentences is enough.']],
         },
-      ],
-    },
-    {
-      key: 'armor-class',
-      kind: 'check',
-      title: 'Which armour is Devan wearing now?',
-      text: [
-        [
-          'Your sheet says ',
-          refs.rules.armor_class,
-          ' 21. That counts the +1 plate that ',
-          refs.pcs.cassian_veyl,
-          ' paid for, but as far as we know ',
-          refs.npcs.bessy,
-          ' still has it in her stall. Until you pick it up you wear something else.',
-        ],
-      ],
-      options: [
-        { label: 'Normal plate and a shield: 20' },
-        {
-          label: 'Chain mail and a shield: 18',
-          about: [['The only other armour on your D&D Beyond sheet.']],
-        },
-        {
-          label: 'I already have the +1 plate: 21',
-          about: [['Write when you got it in the box below.']],
-        },
-      ],
-    },
-    {
-      key: 'hit-points',
-      kind: 'check',
-      title: 'Hit points: 44 by the table rule',
-      text: [
-        [
-          'At this table nobody rolls for hit points: everyone takes the fixed average for each level. For Devan that makes 10 at level 1 and 6 for each level after it, plus 2 per level for his Constitution. That is 44 now and 52 at level 6. The 60 on your sheet was typed in by hand.',
-        ],
-      ],
-      options: [
-        { label: 'OK, make it 44' },
-        { label: 'My 60 has a reason', about: [['Write it in the box below.']] },
       ],
     },
     {
