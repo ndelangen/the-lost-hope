@@ -131,6 +131,11 @@ export default createScene({
       ],
       outcomes: [
         {
+          icon: 'gi/GiBeerStein',
+          when: [[refs.pcs.devan, ' pulls out his ', refs.items.flask_of_never_ending_booze, '.']],
+          response: [['Run ', refs.scenes.a_taste_of_devan_s_flask, '.']],
+        },
+        {
           icon: 'gi/GiMagnifyingGlass',
           when: [
             ['They find, or ask about, the ', refs.locations.the_caves_of_steel_holding_area, '.'],

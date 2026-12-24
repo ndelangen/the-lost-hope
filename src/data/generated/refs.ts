@@ -908,6 +908,7 @@ export const refs = {
     welcomed_like_royalty: ref('scene', 'welcomed_like_royalty'),
     stories_on_the_stage: ref('scene', 'stories_on_the_stage'),
     a_game_of_bubbles: ref('scene', 'a_game_of_bubbles'),
+    a_taste_of_devan_s_flask: ref('scene', 'a_taste_of_devan_s_flask'),
     we_hope_you_ll_be_back: ref('scene', 'we_hope_you_ll_be_back'),
     bob_returns_cassian_s_ring: ref('scene', 'bob_returns_cassian_s_ring'),
     boozy_asks_cassian_about_the_dead: ref('scene', 'boozy_asks_cassian_about_the_dead'),
