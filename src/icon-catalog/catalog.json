@@ -270766,6 +270766,7 @@
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
         "src/components/player-sheet/layout.tsx",
+        "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/player-sheet/slot-line.tsx",
         "src/components/ui/select.tsx"
       ]
@@ -307422,7 +307423,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/repeat-2",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/prepared-chooser.tsx"
+      ]
     },
     {
       "id": "lucide/RepeatOff",

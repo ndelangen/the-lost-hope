@@ -15,6 +15,7 @@ import {
   adjustItem,
   adjustSlot,
   cast,
+  canToggle,
   castOptions,
   companionNow,
   changeCoins,
@@ -68,7 +69,7 @@ const rules: PlayRules = {
   ],
   conModifier: 2,
   companion: { spell: 'steed', name: 'Your steed' },
-  preparedLimit: 2,
+  preparing: [{ limit: 2, spells: ['bless', 'faith', 'aid', 'detect'], swapsOne: true }],
   spells: {
     smite: {
       key: 'smite',
@@ -650,5 +651,41 @@ describe('a spell on yourself', () => {
   it('stays when a friend holds it, whatever you concentrate on', () => {
     const noted = addSpellEffect(blessed(), 'faith', 'Shield of Faith', how).state
     expect(onYou(endConcentration(noted, rules, false).state)).toEqual(['faith'])
+  })
+})
+
+describe('swapping prepared spells', () => {
+  const list = rules.preparing[0]!
+  const full = fresh({ prepared: ['bless', 'faith'] })
+
+  it('picks freely until the list is full, then only with a swap', () => {
+    expect(canToggle(fresh({ prepared: ['bless'] }), list, 'bless')).toBe(true)
+    expect(canToggle(full, list, 'bless')).toBe(false)
+    expect(canToggle(full, list, 'aid')).toBe(false)
+    expect(canToggle(full, { ...list, swapsOne: false }, 'bless')).toBe(true)
+  })
+
+  it('swaps one spell and no second', () => {
+    const before = full.prepared
+    expect(canToggle(full, list, 'bless', before)).toBe(true)
+    const out = togglePrepared(full, rules, 'bless')
+    expect(canToggle(out, list, 'faith', before)).toBe(false)
+    expect(canToggle(out, list, 'bless', before)).toBe(true)
+    const swapped = togglePrepared(out, rules, 'aid')
+    expect(canToggle(swapped, list, 'aid', before)).toBe(true)
+    expect(canToggle(swapped, list, 'faith', before)).toBe(false)
+  })
+
+  it('counts each class against its own limit', () => {
+    const two = {
+      ...rules,
+      preparing: [
+        { limit: 1, spells: ['bless'], swapsOne: false },
+        { limit: 1, spells: ['aid', 'faith'], swapsOne: false },
+      ],
+    }
+    const one = togglePrepared(fresh(), two, 'aid')
+    expect(togglePrepared(one, two, 'faith').prepared).toEqual(['aid'])
+    expect(togglePrepared(one, two, 'bless').prepared).toEqual(['aid', 'bless'])
   })
 })

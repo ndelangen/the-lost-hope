@@ -3,6 +3,7 @@ import type { z } from 'zod'
 import beastRecords from '#/data/beasts/_index'
 import pcRecords from '#/data/pcs/_index'
 import type { Beast } from '#/definitions/beast'
+import { CLASS_NAMES } from '#/definitions/character-class'
 import type { Content } from '#/definitions/content'
 import type { Spell } from '#/definitions/library'
 import type { PC } from '#/definitions/pc'
@@ -11,8 +12,8 @@ import type { CreatureAbility, PcSpell, StatBlock } from '#/definitions/stat-blo
 import { abilitySteps, type DmStep } from './ability-steps'
 import { contentToText, effectsOn, pcStatLine } from './campaign'
 import { spells as librarySpells } from './library-spells'
-import { playablePc, preparedLimitOf, proficiencyLines } from './pc-build'
-import type { Limited, PlayRules, RulesSpell } from './player-sheet'
+import { playablePc, preparationsOf, proficiencyLines, type PrepareChange } from './pc-build'
+import type { Limited, PlayRules, PreparedList, RulesSpell } from './player-sheet'
 import {
   groupOfIntent,
   spellGroup,
@@ -23,6 +24,7 @@ import {
 import { sheetChecks, type SheetCheck } from './player-sheet-checks'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
+import { spellChoices } from './spell-choices'
 import { atSlotLevel, spellTextAt } from './spell-levels'
 import {
   damageLabel,
@@ -93,7 +95,19 @@ export type LastingEffect = {
   triggers: readonly { on: string; text: string }[]
 }
 
-export type Sheet = PlayRules & {
+/** What one class chooses its prepared spells from, and when it may change them. */
+export type SheetPreparing = PreparedList & {
+  /** "Warlock". */
+  name: string
+  change: PrepareChange
+  /** The choices are what is in the character's spellbook. */
+  spellbook?: true
+}
+
+export type Sheet = Omit<PlayRules, 'preparing'> & {
+  preparing: readonly SheetPreparing[]
+  /** How many spells every class prepares together. */
+  preparedLimit: number
   key: string
   name: string
   line: string
@@ -116,10 +130,11 @@ export type Sheet = PlayRules & {
   attacks: SheetAttack[]
   sheetSpells: Readonly<Record<string, SheetSpell>>
   alwaysPrepared: string[]
+  /** Every spell they may choose to prepare, whatever class it is for. */
   known: string[]
   /**
-   * What a new sheet starts with prepared: every known spell when the build lists no more than
-   * the character can prepare (the list is then their prepared spells), else none, to choose.
+   * What a new sheet starts with prepared: the spells the build names, when they are no more than
+   * the character can prepare, else none, to choose.
    */
   startsPrepared: string[]
   spellSaveDc?: number
@@ -270,7 +285,25 @@ export function buildSheet(input: {
     if (!entry) throw new Error(`Player sheet: the library has no spell ${spellKey}`)
     return entry
   }
-  const buildSpells = stats.spells ?? []
+  const named = stats.spells ?? []
+  const preparing: SheetPreparing[] = (preparationsOf(pc) ?? []).map((entry) => ({
+    name: CLASS_NAMES[entry.class],
+    limit: entry.limit,
+    spells: spellChoices(entry, named, spells),
+    swapsOne: entry.change.count === 'one',
+    change: entry.change,
+    ...(entry.class === 'wizard' ? { spellbook: true as const } : {}),
+  }))
+  const preparedLimit = preparing.reduce((sum, { limit }) => sum + limit, 0)
+  const known = preparing.flatMap((list) => list.spells)
+  // What the build says of a spell, then the rest of what their classes offer.
+  const namedKeys = new Set(named.map(({ spell }) => spell.key))
+  const buildSpells: Pick<PcSpell, 'spell' | 'alwaysPrepared' | 'free' | 'ability'>[] = [
+    ...named,
+    ...known
+      .filter((spellKey) => !namedKeys.has(spellKey))
+      .map((spellKey) => ({ spell: { ref: 'spell' as const, key: spellKey } })),
+  ]
   const casting = spellcastingAbility(stats.abilities)
   const slots = {
     // The spell's own level counts too: a free cast or a ritual is cast at it.
@@ -293,10 +326,10 @@ export function buildSheet(input: {
     ]),
   )
   // Cantrips and spells that are always prepared can be cast any day; the rest are prepared.
-  const isAlways = ({ spell, alwaysPrepared }: PcSpell) =>
+  const isAlways = ({ spell, alwaysPrepared }: Pick<PcSpell, 'spell' | 'alwaysPrepared'>) =>
     alwaysPrepared === true || spellOf(spell.key).level === 0
   const alwaysPrepared = buildSpells.filter(isAlways).map(({ spell }) => spell.key)
-  const known = buildSpells.filter((entry) => !isAlways(entry)).map(({ spell }) => spell.key)
+  const picked = named.filter((entry) => !isAlways(entry)).map(({ spell }) => spell.key)
   // A spell the stat block also writes out as an ability is shown once, as the spell.
   const writtenOut = new Set(buildSpells.flatMap(({ ability }) => (ability ? [ability] : [])))
   const abilities = stats.abilities.filter((ability) => !writtenOut.has(ability.key))
@@ -354,7 +387,8 @@ export function buildSheet(input: {
     conModifier: block.modifier.con,
     ...(stats.pactSlots ? { pact: stats.pactSlots } : {}),
     ...companion,
-    preparedLimit: preparedLimitOf(pc) ?? 0,
+    preparing,
+    preparedLimit,
     spells: sheetSpells,
     sheetSpells,
     usable: limitedAbilities
@@ -390,7 +424,7 @@ export function buildSheet(input: {
       }),
     alwaysPrepared,
     known,
-    startsPrepared: known.length <= (preparedLimitOf(pc) ?? 0) ? known : [],
+    startsPrepared: picked.length <= preparedLimit ? picked : [],
     ...(casting
       ? {
           spellSaveDc: block.saveDc[casting],

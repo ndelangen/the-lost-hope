@@ -199,11 +199,47 @@ export function pactSlotsOf(pc: Pc): { level: number; count: number } | undefine
   }
 }
 
-/** How many spells the PC prepares, every class's added up. Unknown while a class level is. */
-export function preparedLimitOf(pc: Pc): number | undefined {
+/** When a class changes its prepared spells, and how many at a time. */
+export type PrepareChange = { when: 'long rest' | 'level'; count: 'any' | 'one' }
+
+const PREPARE_CHANGE: Partial<Record<ClassKey, PrepareChange>> = {
+  artificer: { when: 'long rest', count: 'any' },
+  bard: { when: 'level', count: 'one' },
+  cleric: { when: 'long rest', count: 'any' },
+  druid: { when: 'long rest', count: 'any' },
+  fighter: { when: 'level', count: 'one' },
+  paladin: { when: 'long rest', count: 'one' },
+  ranger: { when: 'long rest', count: 'one' },
+  rogue: { when: 'level', count: 'one' },
+  sorcerer: { when: 'level', count: 'one' },
+  warlock: { when: 'level', count: 'one' },
+  wizard: { when: 'long rest', count: 'any' },
+}
+
+/** One class's prepared spells: how many, up to which level, and when they change. */
+export type ClassPreparation = {
+  class: ClassKey
+  limit: number
+  maxLevel: number
+  change: PrepareChange
+}
+
+/**
+ * How each of the PC's classes prepares spells, by its own level: a multiclass character prepares
+ * for each class as if it were their only one. Unknown while a class level is.
+ */
+export function preparationsOf(pc: Pc): ClassPreparation[] | undefined {
   const casters = (pc.classes ?? []).filter((entry) => casterOf(entry) || entry.class === 'warlock')
   if (casters.length === 0 || casters.some((entry) => !entry.level)) return undefined
-  return casters.reduce((sum, entry) => sum + (PREPARED[entry.class]?.[entry.level! - 1] ?? 0), 0)
+  return casters.map((entry) => {
+    const alone = { classes: [entry] }
+    return {
+      class: entry.class,
+      limit: PREPARED[entry.class]?.[entry.level! - 1] ?? 0,
+      maxLevel: pactSlotsOf(alone)?.level ?? spellSlotsOf(alone)?.length ?? 0,
+      change: PREPARE_CHANGE[entry.class]!,
+    }
+  })
 }
 
 /** The classes in one line: `Paladin 5`, `Artificer 3 / Wizard 2`, or `Bard / Sorcerer 5`. */

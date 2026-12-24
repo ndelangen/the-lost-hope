@@ -10,7 +10,7 @@ import {
   hitDiceOf,
   pactSlotsOf,
   pcLevel,
-  preparedLimitOf,
+  preparationsOf,
   proficiencyLines,
   spellSlotsOf,
 } from './pc-build'
@@ -70,10 +70,22 @@ describe('what class levels give a PC', () => {
   })
 
   it('counts the spells each class prepares', () => {
-    expect(preparedLimitOf(pcs.devan)).toBe(6)
-    expect(preparedLimitOf(pcs.cassian_veyl)).toBe(6)
-    expect(preparedLimitOf(pcs.swift_starblade)).toBe(4)
-    expect(preparedLimitOf(pcs.jim)).toBeUndefined()
+    const oneAt = (when: string) => ({ when, count: 'one' })
+    expect(preparationsOf(pcs.devan)).toEqual([
+      { class: 'paladin', limit: 6, maxLevel: 2, change: oneAt('long rest') },
+    ])
+    expect(preparationsOf(pcs.cassian_veyl)).toEqual([
+      { class: 'warlock', limit: 6, maxLevel: 3, change: oneAt('level') },
+    ])
+    expect(preparationsOf(pcs.swift_starblade)).toEqual([
+      { class: 'rogue', limit: 4, maxLevel: 1, change: oneAt('level') },
+    ])
+    // Each class of a multiclass prepares by its own level.
+    expect(preparationsOf(pcs.auren)).toMatchObject([
+      { class: 'artificer', limit: 4, maxLevel: 1 },
+      { class: 'wizard', limit: 5, maxLevel: 1 },
+    ])
+    expect(preparationsOf(pcs.jim)).toBeUndefined()
   })
 
   it('keeps class levels with one owner', () => {

@@ -138,6 +138,9 @@ export type RulesSpell = {
   ritual?: true
 }
 
+/** The spells one class chooses from, how many it prepares, and whether it may only swap one. */
+export type PreparedList = { limit: number; spells: readonly string[]; swapsOne: boolean }
+
 /** What the rules need to know about the character: the limits the state counts against. */
 export type PlayRules = {
   maxHp: number
@@ -156,7 +159,7 @@ export type PlayRules = {
    * stays with you, such as a wolf).
    */
   companion?: { name: string; spell?: string }
-  preparedLimit: number
+  preparing: readonly PreparedList[]
   spells: Readonly<Record<string, RulesSpell>>
 }
 
@@ -809,11 +812,33 @@ export function endEffect(state: PlayState, id: string): Change {
 
 // --- Prepared spells ----------------------------------------------------------------------------
 
-/** Tick or untick a prepared spell. Ticking past the limit does nothing: untick one first. */
+/** The prepared spells of one class. */
+export const preparedIn = (state: Pick<PlayState, 'prepared'>, list: PreparedList) =>
+  list.spells.filter((key) => state.prepared.includes(key))
+
+/**
+ * Whether a spell can be ticked or unticked now. A class picks freely until its list is full; one
+ * that may only swap one then needs a swap: `swapping` is what was prepared when it began.
+ */
+export function canToggle(
+  state: Pick<PlayState, 'prepared'>,
+  list: PreparedList,
+  key: string,
+  swapping?: readonly string[],
+): boolean {
+  const picked = preparedIn(state, list)
+  if (!picked.includes(key)) return picked.length < list.limit
+  if (!list.swapsOne) return true
+  if (!swapping) return picked.length < list.limit
+  return !swapping.includes(key) || swapping.every((before) => picked.includes(before))
+}
+
+/** Tick or untick a prepared spell. Ticking past its class's limit does nothing. */
 export function togglePrepared(state: PlayState, rules: PlayRules, spellKey: string): PlayState {
   if (state.prepared.includes(spellKey))
     return { ...state, prepared: state.prepared.filter((key) => key !== spellKey) }
-  if (state.prepared.length >= rules.preparedLimit) return state
+  const list = rules.preparing.find(({ spells }) => spells.includes(spellKey))
+  if (!list || preparedIn(state, list).length >= list.limit) return state
   return { ...state, prepared: [...state.prepared, spellKey] }
 }
 

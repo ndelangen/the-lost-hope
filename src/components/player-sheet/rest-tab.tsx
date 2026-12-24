@@ -39,7 +39,7 @@ export function RestTab({
   choosing: boolean
   afterRest: boolean
   onChoosing: (choosing: boolean) => void
-  /** The long rest is done: the sheet moves on to choosing prepared spells. */
+  /** The long rest is done, and a class of theirs may now change its prepared spells. */
   onLongRest: () => void
 }) {
   const [rolled, setRolled] = useState<Record<number, string>>({})
@@ -63,7 +63,8 @@ export function RestTab({
     ...(state.exhaustion ? ['and one level of exhaustion comes off'] : []),
   ]
 
-  const prepared = (
+  const choosesAfter = sheet.preparing.some(({ change }) => change.when === 'long rest')
+  const prepared = sheet.known.length ? (
     <PreparedChooser
       sheet={sheet}
       state={state}
@@ -72,7 +73,7 @@ export function RestTab({
       afterRest={afterRest}
       onChoosing={onChoosing}
     />
-  )
+  ) : null
 
   return (
     <>
@@ -196,8 +197,8 @@ export function RestTab({
               <h3 className="text-[15px] font-extrabold">A long rest gives you back</h3>
               <p>{backOnLongRest.join(', ')}.</p>
               <Hint>
-                Your temp HP and concentration end. Conditions stay until they’re over. Next you
-                choose your prepared spells.
+                Your temp HP and concentration end. Conditions stay until they’re over.
+                {choosesAfter ? ' Next you check your prepared spells.' : ''}
               </Hint>
               <PlayButton
                 block
@@ -205,7 +206,7 @@ export function RestTab({
                 disabled={state.dead}
                 onClick={() => {
                   act((current) => longRest(current, sheet), { fires: 'longRest' })
-                  onLongRest()
+                  if (choosesAfter) onLongRest()
                 }}
               >
                 Finish long rest
