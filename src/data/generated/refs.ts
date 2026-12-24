@@ -727,6 +727,7 @@ export const refs = {
     swifts_silver_container: ref('item', 'swifts_silver_container'),
     ring_of_hunger: ref('item', 'ring_of_hunger'),
     the_twin_caskets: ref('item', 'the_twin_caskets'),
+    shell_of_the_hundredth_ask: ref('item', 'shell_of_the_hundredth_ask'),
   },
   effects: {
     severed_bond_with_jim: ref('effect', 'severed_bond_with_jim'),

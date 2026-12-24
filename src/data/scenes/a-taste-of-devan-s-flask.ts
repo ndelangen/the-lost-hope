@@ -173,9 +173,9 @@ export default createScene({
         {
           note: [
             [
-              'His last offer is one sea treasure, handed down in his family: a ',
-              libraryRefs.magicItems.cloak_of_the_manta_ray,
-              '. He has nothing else to give.',
+              'His last offer is the only treasure he has: the ',
+              refs.items.shell_of_the_hundredth_ask,
+              '. He offers it as a keepsake with a story, not as magic.',
             ],
             ['He never fights, and nobody defends what he did.'],
           ],
@@ -188,7 +188,7 @@ export default createScene({
           response: [
             [
               refs.npcs.dobb,
-              ' hands over the cloak and hugs him. The flask stays in the Caves for good.',
+              ' hands over the shell and hugs him. The flask stays in the Caves for good.',
             ],
           ],
         },
