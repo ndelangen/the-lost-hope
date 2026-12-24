@@ -100,7 +100,7 @@ export default create({
             [
               'Worse: the Guardian’s ',
               refs.rules.temporary_hit_points,
-              ' only work once you are at half your hit points or lower. In return there’s no limit to how often.',
+              ' only work once you are at half your hit points or lower. In return there’s no limit to how often. You also prepare 5 artificer spells instead of 6.',
             ],
           ],
           recommended: true,
