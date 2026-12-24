@@ -26,6 +26,9 @@ export default createLocation({
       ', where everyone eats together. They live on fish, mold and seaweed. A symbol of three eyes, one above the other, is repeated in the art and decoration throughout.',
     ],
     [
+      'Their drink is made of seaweed too: lightly alcoholic and pretty unpleasant. There is also a 0.0 version, without the alcohol.',
+    ],
+    [
       'Its people look human, but not quite: pale skin, large dark eyes, faint gill slits at the neck and webbing between the fingers. They call the Marshal their master.',
     ],
     [
