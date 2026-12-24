@@ -13,7 +13,7 @@ export default createPC({
   stats: {
     size: 'medium',
     type: 'humanoid',
-    ac: 16,
+    ac: 15,
     armor: 'mage armor',
     maxHp: 43,
     speed: { walk: 30 },
