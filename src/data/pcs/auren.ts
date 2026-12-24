@@ -10,7 +10,7 @@ export default createPC({
   status: 'active',
   species: 'Warforged',
   classes: [
-    { class: 'artificer', subclass: 'Armorer', level: 3 },
+    { class: 'artificer', subclass: 'Armorer', level: 4 },
     { class: 'wizard', level: 2 },
   ],
   languages: ['Common', 'Draconic', 'Giant'],
@@ -20,9 +20,9 @@ export default createPC({
     type: 'humanoid',
     ac: 20,
     armor: 'arcane armor (scale mail), shield',
-    maxHp: 51,
+    maxHp: 61,
     speed: { walk: 30 },
-    scores: { str: 8, dex: 14, con: 16, int: 16, wis: 12, cha: 10 },
+    scores: { str: 8, dex: 14, con: 16, int: 18, wis: 12, cha: 10 },
     saves: { con: 'proficient', int: 'proficient' },
     skills: {
       arcana: 'expert',
@@ -115,6 +115,18 @@ export default createPC({
           ', ',
           { ability: 'booming-blade' },
           '.',
+        ],
+        effects: [],
+      },
+      {
+        key: 'infusions',
+        name: 'Infusions',
+        timing: 'trait',
+        icon: 'gi/GiGears',
+        text: [
+          'When you finish a long rest you can put your infusions in up to two items. You know four: Enhanced Defense (+1 AC, already counted), Enhanced Weapon (+1 to hit and damage), Mind Sharpener (4 charges: spend one when you fail a save to keep ',
+          refs.rules.concentration,
+          ', and you keep it) and Goggles of Night (you see 60 ft. in the dark). Enhanced Defense is in your scale mail.',
         ],
         effects: [],
       },
@@ -357,7 +369,7 @@ export default createPC({
         timing: 'bonus action',
         icon: 'gi/GiEnergyShield',
         text: [
-          'You gain 3 temporary ',
+          'You gain 4 temporary ',
           refs.rules.hit_points,
           ', replacing any you have. You lose them if you take off the armor.',
         ],

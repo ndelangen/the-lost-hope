@@ -20,17 +20,17 @@ const pcWith = (classes: PC['classes'], level?: number) =>
 
 describe('what class levels give a PC', () => {
   it('adds the class levels up, or keeps the level while a multiclass split is unknown', () => {
-    expect(pcLevel(pcs.auren)).toBe(5)
+    expect(pcLevel(pcs.auren)).toBe(6)
     expect(pcLevel(pcs.jim)).toBe(5)
     expect(pcLevel(pcs.revin_grumblefist)).toBeUndefined()
-    expect(classLine(pcs.auren)).toBe('Artificer 3 / Wizard 2')
+    expect(classLine(pcs.auren)).toBe('Artificer 4 / Wizard 2')
     expect(classLine(pcs.jim)).toBe('Bard / Sorcerer 5')
     expect(classLine(pcs.devan)).toBe('Paladin 5')
   })
 
   it('gives Hit Point Dice per die size, and none while a class level is unknown', () => {
     expect(hitDiceOf(pcs.devan)).toEqual(['5d10'])
-    expect(hitDiceOf(pcs.auren)).toEqual(['3d8', '2d6'])
+    expect(hitDiceOf(pcs.auren)).toEqual(['4d8', '2d6'])
     expect(hitDiceOf(pcs.jim)).toBeUndefined()
     expect(
       hitDiceOf(
@@ -75,14 +75,14 @@ describe('what class levels give a PC', () => {
       { class: 'paladin', limit: 6, maxLevel: 2, change: oneAt('long rest') },
     ])
     expect(preparationsOf(pcs.cassian_veyl)).toEqual([
-      { class: 'warlock', limit: 6, maxLevel: 3, change: oneAt('level') },
+      { class: 'warlock', limit: 7, maxLevel: 3, change: oneAt('level') },
     ])
     expect(preparationsOf(pcs.swift_starblade)).toEqual([
       { class: 'rogue', limit: 4, maxLevel: 1, change: oneAt('level') },
     ])
     // Each class of a multiclass prepares by its own level.
     expect(preparationsOf(pcs.auren)).toMatchObject([
-      { class: 'artificer', limit: 4, maxLevel: 1 },
+      { class: 'artificer', limit: 5, maxLevel: 1 },
       { class: 'wizard', limit: 5, maxLevel: 1 },
     ])
     expect(preparationsOf(pcs.jim)).toBeUndefined()

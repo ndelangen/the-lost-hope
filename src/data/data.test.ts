@@ -247,10 +247,10 @@ describe('player-character status', () => {
     ).toBe(true)
   })
 
-  it('records the party at level 5 after Session 11', () => {
+  it('records the level each player has on their own sheet', () => {
     expect(
       [pcs.cassian_veyl, pcs.devan, pcs.jim, pcs.swift_starblade].map((pc) => pcLevel(pc)),
-    ).toEqual([5, 5, 5, 5])
+    ).toEqual([6, 5, 5, 5])
   })
 
   it('records Devan as a member of the Church of Gruumsh', () => {

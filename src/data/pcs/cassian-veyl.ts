@@ -9,13 +9,13 @@ export default createPC({
   avatar: '/assets/pcs/cassian.jpg',
   status: 'active',
   species: 'Sheep-like humanoid',
-  classes: [{ class: 'warlock', subclass: 'Great Old One Patron', level: 5 }],
+  classes: [{ class: 'warlock', subclass: 'Great Old One Patron', level: 6 }],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 15,
     armor: 'mage armor',
-    maxHp: 43,
+    maxHp: 51,
     speed: { walk: 30 },
     scores: { str: 8, dex: 15, con: 16, int: 11, wis: 10, cha: 18 },
     saves: { wis: 'proficient', cha: 'proficient' },
@@ -142,6 +142,7 @@ export default createPC({
         alwaysPrepared: true,
         free: 'at will',
       },
+      { spell: libraryRefs.spells.mirror_image, class: 'warlock' },
     ],
     abilities: [
       {
@@ -494,7 +495,41 @@ export default createPC({
         timing: 'bonus action',
         icon: 'gi/GiTelepathy',
         text: [
-          'You link minds with one creature you see within 30 ft.: they can talk telepathically up to 4 miles apart for 5 minutes.',
+          'You link minds with one creature you see within 30 ft.: they can talk telepathically up to 4 miles apart for 6 minutes.',
+        ],
+      },
+      {
+        key: 'clairvoyant-combatant',
+        name: 'Clairvoyant Combatant',
+        timing: 'bonus action',
+        icon: 'gi/GiBrain',
+        save: {
+          ability: 'wis',
+          dc: 'cha',
+          target: { creatures: 1, range: 30 },
+          onFail: { also: [{ effect: 'foreseen' }] },
+        },
+        text: [
+          'Part of ',
+          { ability: 'awakened-mind' },
+          ', when you link minds with a creature. To use it again before a rest, spend a pact slot.',
+        ],
+        uses: 1,
+        recharge: 'Short rest',
+        effects: [
+          {
+            key: 'foreseen',
+            name: 'Foreseen',
+            lands: { on: 'failed-save' },
+            text: [
+              'It has ',
+              refs.rules.disadvantage,
+              ' on attack rolls against you, and you have ',
+              refs.rules.advantage,
+              ' on attack rolls against it.',
+            ],
+            lasts: { kind: 'time', amount: '6', unit: 'minute' },
+          },
         ],
       },
       {

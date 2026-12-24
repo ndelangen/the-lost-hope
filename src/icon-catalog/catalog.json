@@ -148880,7 +148880,9 @@
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/gears.html",
       "usedIn": [
-        "src/data/library/monsters/eberron-forge-of-the-artificer.ts"
+        "src/data/library/monsters/eberron-forge-of-the-artificer.ts",
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {

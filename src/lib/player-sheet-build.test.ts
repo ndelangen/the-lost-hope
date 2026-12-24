@@ -180,7 +180,7 @@ describe('the other characters’ sheets', () => {
     const auren = sheetFor('auren')!
     expect(auren.slots).toEqual([4, 3])
     expect(auren.hitDice).toEqual([
-      { count: 3, die: 8 },
+      { count: 4, die: 8 },
       { count: 2, die: 6 },
     ])
   })
@@ -274,18 +274,18 @@ describe('a character with more than one class', () => {
         { class: 'wizard', level: 2 },
       ]) as PC,
     )
-    // Intelligence 16 and Wisdom 12, at proficiency +3.
+    // Intelligence 18 and Wisdom 12, at proficiency +3.
     expect(sheet.casters).toEqual([
       { name: 'Cleric', saveDc: 12, attack: 4 },
-      { name: 'Wizard', saveDc: 14, attack: 6 },
+      { name: 'Wizard', saveDc: 15, attack: 7 },
     ])
     expect(sheet.sheetSpells.bless!.yours).toEqual({ saveDc: 12, attack: 4 })
-    expect(sheet.sheetSpells.grease!.yours).toEqual({ saveDc: 14, attack: 6 })
+    expect(sheet.sheetSpells.grease!.yours).toEqual({ saveDc: 15, attack: 7 })
   })
 
   it('shares them where the classes cast alike, and knows Arcane Recovery', () => {
     const sheet = sheetFor('auren')!
-    expect(sheet.casters).toEqual([{ name: 'Artificer and Wizard', saveDc: 14, attack: 6 }])
+    expect(sheet.casters).toEqual([{ name: 'Artificer and Wizard', saveDc: 15, attack: 7 }])
     expect(sheet.slotRecovery).toEqual({ key: 'arcane-recovery', levels: 1 })
     expect(sheet.resistances).toEqual(['Poison'])
   })
