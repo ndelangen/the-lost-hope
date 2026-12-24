@@ -38,7 +38,7 @@ export default create({
       title: 'Which one rune does Auren carry?',
       text: [
         [
-          'Rune Shaper gives you one rune until level 9. Your sheet has the free spells of three: Fire, Stone and Storm. You cast your rune’s spell for free once per ',
+          'Rune Shaper gives you one rune until level 9. Your D&D Beyond sheet has the free spells of three: Fire, Stone and Storm. The sheet in this app still shows two older ones, and we’ll change it to the rune you pick. You cast your rune’s spell for free once per ',
           refs.rules.long_rest,
           ', and after that with a spell slot. Each time you gain a level you may swap it.',
         ],
