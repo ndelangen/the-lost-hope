@@ -137,6 +137,62 @@ export function bonusNow(bonus: number, notes: readonly RollNote[]) {
   return bonus - notes.reduce((sum, note) => sum + (note.penalty ?? 0), 0)
 }
 
+/** What a spell on you does to your AC: a number on top, a base without armour, or a lowest AC. */
+type AcRule = { add: number } | { unarmored: number } | { least: number }
+
+/** The spells that change the AC of whoever they are on, from the 2024 rules. */
+const AC_RULES: Readonly<Record<string, AcRule>> = {
+  shield: { add: 5 },
+  shield_of_faith: { add: 2 },
+  haste: { add: 2 },
+  warding_bond: { add: 1 },
+  slow: { add: -2 },
+  mage_armor: { unarmored: 13 },
+  barkskin: { least: 17 },
+}
+
+/** Every spell the sheet works into AC, by key. */
+export const AC_SPELLS: readonly string[] = Object.keys(AC_RULES)
+/** The ones someone else can cast on you: Shield only protects its own caster. */
+export const AC_SPELLS_FROM_OTHERS = AC_SPELLS.filter((key) => key !== 'shield')
+export const changesAc = (spell: string) => Object.hasOwn(AC_RULES, spell)
+
+/** One effect's part in your AC: what it adds to or takes off the number, 0 when it changes nothing. */
+export type AcPart = { effect: PlayEffect; by: number }
+
+/**
+ * Your AC right now, and what each spell on you does to it. The same spell twice counts once. A
+ * spell whose concentration dropping to 0 HP ended counts for nothing. Without armour comes
+ * first, then what is added, then the lowest AC a spell leaves you.
+ */
+export function acNow(
+  sheet: { ac: number; dexModifier: number },
+  on: Pick<OnYou, 'effects'> & { lostConcentration?: { spell: string } },
+): { ac: number; parts: AcPart[] } {
+  const seen = new Set<string>()
+  const counted = on.effects.flatMap((effect) => {
+    const { kind, key } = effect.about
+    if (kind !== 'spell' || !changesAc(key) || seen.has(key)) return []
+    if (effect.by === 'you' && key === on.lostConcentration?.spell) return []
+    seen.add(key)
+    return [{ effect, rule: AC_RULES[key]! }]
+  })
+  const order = (rule: AcRule) => ('unarmored' in rule ? 0 : 'add' in rule ? 1 : 2)
+  let ac = sheet.ac
+  const parts = counted
+    .toSorted((left, right) => order(left.rule) - order(right.rule))
+    .map(({ effect, rule }) => {
+      const next =
+        'add' in rule
+          ? ac + rule.add
+          : Math.max(ac, 'least' in rule ? rule.least : rule.unarmored + sheet.dexModifier)
+      const by = next - ac
+      ac = next
+      return { effect, by }
+    })
+  return { ac, parts }
+}
+
 /** The conditions under which you can't take actions, bonus actions or reactions. */
 const NO_ACTIONS = ['incapacitated', 'paralyzed', 'petrified', 'stunned', 'unconscious']
 /** The conditions that leave you with a Speed of 0. */

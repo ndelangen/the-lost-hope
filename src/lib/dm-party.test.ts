@@ -135,10 +135,12 @@ describe('the party list', () => {
 
 describe('what the DM puts on a PC', () => {
   it('offers the conditions and the campaign’s effects', () => {
-    const [conditions, campaign] = effectChoices(pack)
+    const spells = { slow: { name: 'Slow', duration: '1 minute', text: [] } }
+    const [conditions, protections, campaign] = effectChoices({ ...pack, spells })
+    expect(protections!.options).toEqual([{ value: 'spell:slow', name: 'Slow' }])
     expect(conditions!.options).toContainEqual({ value: 'rule:poisoned', name: 'Poisoned' })
     expect(campaign!.options).toEqual([{ value: 'effect:marked', name: 'Marked by the Dust' }])
-    expect(effectChoices({ effects: {} })).toHaveLength(1)
+    expect(effectChoices({ effects: {}, spells: {} })).toHaveLength(1)
   })
 
   it('turns a choice into an effect from the DM, hidden or shown', () => {
@@ -148,6 +150,7 @@ describe('what the DM puts on a PC', () => {
       hiddenFromPlayer: true,
     })
     expect(effectOfChoice('rule:prone', false)?.hiddenFromPlayer).toBe(false)
+    expect(effectOfChoice('spell:slow', false)?.about).toEqual({ ref: 'spell', key: 'slow' })
     expect(effectOfChoice('', false)).toBeUndefined()
     expect(effectOfChoice('spell:bless', false)).toBeUndefined()
   })

@@ -17,14 +17,14 @@ export type SheetInFight = {
   slots: DmPcView['slots']
 }
 
-/** What the tracker shows of a PC: their sheet's numbers, with the AC the fight already knows. */
-export function sheetInFight(view: DmPcView, ac: number | undefined): SheetInFight {
+/** What the tracker shows of a PC: their sheet's numbers, with the AC the DM set for this fight, if any. */
+export function sheetInFight(view: DmPcView, setAc: number | undefined): SheetInFight {
   return {
     live: {
       hp: view.hp,
       maxHp: view.maxHp,
       ...(view.temp > 0 ? { temp: view.temp } : {}),
-      ...(ac === undefined ? {} : { ac }),
+      ac: setAc ?? view.ac,
     },
     ...(view.down === 'dying' ? { dying: view.deathSaves } : {}),
     ...(view.down === 'stable' ? { stable: true } : {}),

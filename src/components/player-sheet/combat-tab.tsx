@@ -1,4 +1,4 @@
-import { Ban } from 'lucide-react'
+import { Ban, ListChecks } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
@@ -63,6 +63,7 @@ export function CombatTab({
   conditions,
   describeEffect,
   companion,
+  onPrepare,
   ...tab
 }: TabProps & {
   /** Every item a bag can hold, for the potions in it; undefined while the list loads. */
@@ -73,6 +74,8 @@ export function CombatTab({
   describeEffect: (effect: PlayEffect) => ReactNode
   /** The companion's part of the sheet, when the character has one. */
   companion: ReactNode
+  /** Go and choose prepared spells. */
+  onPrepare: () => void
 }) {
   const { sheet, state, open, onOpen, act, quiet } = tab
   const blocked = state.dead ? 'You died.' : cantAct(state)
@@ -137,7 +140,19 @@ export function CombatTab({
           {blocked}
         </p>
       ) : null}
-      <SlotLine {...tab} />
+      <div className="grid gap-1.5 md:col-span-2">
+        <SlotLine {...tab} />
+        {sheet.known.length ? (
+          <button
+            type="button"
+            onClick={onPrepare}
+            className="text-muted-foreground -my-1 flex min-h-9 cursor-pointer items-center gap-1.5 justify-self-end px-1 text-[13px] font-semibold underline underline-offset-2"
+          >
+            <ListChecks aria-hidden className="size-4" /> Prepared spells: {state.prepared.length}{' '}
+            of {sheet.preparedLimit}
+          </button>
+        ) : null}
+      </div>
       {/* Your action and your bonus action come first at every width: on a phone before what is
           on you, and from tablet width side by side across both columns. */}
       <div className="grid min-w-0 grid-cols-1 gap-[18px] md:col-span-2 md:grid-cols-2 md:items-start">

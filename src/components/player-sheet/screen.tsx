@@ -17,6 +17,7 @@ import {
 } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import {
+  addSpellEffect,
   COIN_NAMES,
   conditionsOf,
   type Coin,
@@ -27,6 +28,7 @@ import {
   heal,
   hpAfterDamage,
   keepConcentration,
+  newEffectId,
   setTemp,
   takeDamage,
   undoDeath,
@@ -40,13 +42,14 @@ import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
-import { bonusNow, rollNotes } from '#/lib/player-sheet-rolls'
+import { AC_SPELLS_FROM_OTHERS, acNow, bonusNow, rollNotes } from '#/lib/player-sheet-rolls'
 import type { PlaySettings } from '#/lib/player-sheet-settings'
 import { changeOf, playStateOf } from '#/lib/player-sheet-store'
 import { termTexts } from '#/lib/player-sheet-terms'
 import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
 import { cn } from '#/lib/utils'
 
+import { AcSheet } from './ac-sheet'
 import { BagTab } from './bag-tab'
 import { BottomSheet } from './bottom-sheet'
 import { CombatTab } from './combat-tab'
@@ -295,6 +298,7 @@ function PlaySheet({
   const typing = useTyping()
   const [padOpen, setPadOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [acOpen, setAcOpen] = useState(false)
   const { hpControl, help } = settings
   const [reviewing, setReviewing] = useState(false)
   const [open, setOpen] = useState<string>()
@@ -446,11 +450,13 @@ function PlaySheet({
   }
   const closePad = useCallback(() => setPadOpen(false), [])
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
+  const closeAc = useCallback(() => setAcOpen(false), [])
   const closeHistory = useCallback(() => setReviewing(false), [])
   const dropToOne =
     sheet.dropToOne && usesLeft(state, sheet, sheet.dropToOne) > 0
       ? sheet.limited[sheet.dropToOne]
       : undefined
+  const armour = acNow({ ac: sheet.ac, dexModifier: sheet.block.modifier.dex }, state)
   const down = state.dead || state.stable || Boolean(state.dying)
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
   const conNotes = rollNotes(state, { kind: 'save', ability: 'con' })
@@ -482,8 +488,9 @@ function PlaySheet({
           hp={state.hp}
           maxHp={sheet.maxHp}
           temp={state.temp}
-          ac={sheet.ac}
-          armor={sheet.armor}
+          ac={armour.ac}
+          normalAc={sheet.ac}
+          onAc={() => setAcOpen(true)}
           padOpen={padOpen}
           loose={padOpen && hpControl === 'inline'}
           unsaved={saving.unsaved}
@@ -588,6 +595,10 @@ function PlaySheet({
               conditions={CONDITIONS}
               describeEffect={describeEffect}
               companion={companion}
+              onPrepare={() => {
+                showTab('rest')
+                setChoosing(true)
+              }}
             />
           ) : showing === 'roleplay' ? (
             <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
@@ -678,6 +689,25 @@ function PlaySheet({
           </div>
         </nav>
 
+        {acOpen ? (
+          <AcSheet
+            ac={armour.ac}
+            normal={sheet.ac}
+            armor={sheet.armor}
+            parts={armour.parts}
+            spells={AC_SPELLS_FROM_OTHERS.flatMap((key) => {
+              const spell = pack.spells[key]
+              const there = armour.parts.some(({ effect }) => effect.about.key === key)
+              return spell && !there ? [{ key, name: spell.name, duration: spell.duration }] : []
+            })}
+            onEnd={(effect) => act((current) => endEffect(current, effect.id))}
+            onAdd={({ key, name, duration }) => {
+              const id = newEffectId()
+              act((current) => addSpellEffect(current, key, name, { id, duration }))
+            }}
+            onClose={closeAc}
+          />
+        ) : null}
         {reviewing ? (
           <HistorySheet
             history={history}

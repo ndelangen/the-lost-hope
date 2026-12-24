@@ -100,9 +100,9 @@ export type PlayState = {
   inspiration: boolean
   /** Exhaustion level, 0 to 6. */
   exhaustion: number
-  /** DM tokens: the DM's rewards. One buys Advantage on a roll; they are never handed on. */
+  /** DM tokens: rewards for good play. One buys Advantage on a roll; they are never handed on. */
   dmTokens: number
-  /** Curse tokens: the DM cashes one in to make something go wrong. Only the DM takes them off. */
+  /** Curse tokens: the DM cashes one in to make something go wrong. */
   curseTokens: number
   /** The companion: a summoned one while it is at your side, a kept one once something happened to it. */
   companion?: CompanionState
@@ -269,8 +269,8 @@ function healed(state: PlayState, rules: PlayRules, amount: number): PlayState {
   if (state.dead || amount <= 0) return state
   const hp = Math.min(rules.maxHp, state.hp + amount)
   if (state.hp > 0) return { ...state, hp }
-  const { dying: _dying, lostConcentration: _lost, ...up } = state
-  return { ...up, hp, stable: false }
+  const { dying: _dying, lostConcentration, ...up } = state
+  return withoutSpellOnYou({ ...up, hp, stable: false }, lostConcentration?.spell)
 }
 
 /** Any healing gets a character at 0 HP back up and ends the death saves. Not the dead. */
@@ -299,8 +299,12 @@ export type DeathRoll = 'success' | 'failure' | 'twenty' | 'one'
 export function deathSave(state: PlayState, roll: DeathRoll): Change {
   if (!state.dying || state.dead) return say(state)
   if (roll === 'twenty') {
-    const { dying: _dying, lostConcentration: _lost, ...up } = state
-    return say({ ...up, hp: 1 }, 'A 20!', 'You’re up with 1 HP.')
+    const { dying: _dying, lostConcentration, ...up } = state
+    return say(
+      withoutSpellOnYou({ ...up, hp: 1 }, lostConcentration?.spell),
+      'A 20!',
+      'You’re up with 1 HP.',
+    )
   }
   const successes = state.dying.successes + (roll === 'success' ? 1 : 0)
   const failures = Math.min(
@@ -360,6 +364,15 @@ export function dropToOneInstead(state: PlayState, rules: PlayRules, key: string
 
 // --- Concentration ------------------------------------------------------------------------------
 
+/** Without what a spell you cast put on you, once your concentration on it is over. */
+function withoutSpellOnYou(state: PlayState, spell: string | undefined): PlayState {
+  if (!spell || !state.effects.some((effect) => isYourSpell(effect, spell))) return state
+  return { ...state, effects: state.effects.filter((effect) => !isYourSpell(effect, spell)) }
+}
+
+const isYourSpell = (effect: PlayEffect, spell: string) =>
+  effect.by === 'you' && effect.about.kind === 'spell' && effect.about.key === spell
+
 /** The player made the saving throw. */
 export function keepConcentration(state: PlayState): PlayState {
   const { concentrationCheck: _check, ...rest } = state
@@ -372,7 +385,7 @@ export function endConcentration(state: PlayState, rules: PlayRules, lost: boole
   const { concentration, concentrationCheck: _check, ...rest } = state
   const name = spellName(rules, concentration.spell)
   return say(
-    rest,
+    withoutSpellOnYou(rest, concentration.spell),
     lost ? `Your concentration on ${name} ended.` : `You stopped concentrating on ${name}.`,
   )
 }
@@ -439,13 +452,17 @@ export function suggestedCast(options: readonly CastOption[]) {
   return options.find((option) => option.left > 0 && option.kind !== 'ritual')
 }
 
-/** Cast a spell: spend the free cast or the slot, and start concentrating when the spell asks. */
+/**
+ * Cast a spell: spend the free cast or the slot, and start concentrating when the spell asks.
+ * `onYou` puts the spell on yourself; casting it again replaces the one that was there.
+ */
 export function cast(
   state: PlayState,
   rules: PlayRules,
   spellKey: string,
   kind: CastOption['kind'],
   level: number,
+  onYou?: { id: string; duration: string },
 ): Change {
   const spell = rules.spells[spellKey]
   const option = castOptions(state, rules, spellKey).find(
@@ -470,7 +487,14 @@ export function cast(
               spentSlots: { ...state.spentSlots, [level]: (state.spentSlots[level] ?? 0) + 1 },
             }
   const summons = rules.companion?.spell === spellKey
-  const paid: PlayState = summons ? { ...spent, companion: { level, damage: 0, spent: {} } } : spent
+  const summoned: PlayState = summons
+    ? { ...spent, companion: { level, damage: 0, spent: {} } }
+    : spent
+  // A new concentration ends the old one, and what that spell had on you.
+  const cleared = spell.concentration
+    ? withoutSpellOnYou(summoned, state.concentration?.spell)
+    : summoned
+  const paid = onYou ? spellOnYou(cleared, spellKey, spell.name, onYou) : cleared
   const said = [
     kind === 'free'
       ? `You cast ${spell.name} for free.`
@@ -557,10 +581,27 @@ export function regain(
 
 // --- Inspiration and exhaustion -----------------------------------------------------------------
 
-/** Heroic Inspiration is the DM's to give; the player only spends it. */
+/** The DM awards Heroic Inspiration out loud; the player notes it on their sheet. */
+export function gainInspiration(state: PlayState): Change {
+  if (state.inspiration) return say(state)
+  return say({ ...state, inspiration: true }, 'You have Heroic Inspiration.')
+}
+
 export function spendInspiration(state: PlayState): Change {
   if (!state.inspiration) return say(state)
   return say({ ...state, inspiration: false }, 'You used your Heroic Inspiration.')
+}
+
+/** One more token, or a curse token less: the player keeps their own count. */
+export function adjustTokens(
+  state: PlayState,
+  kind: 'dmTokens' | 'curseTokens',
+  by: 1 | -1,
+): Change {
+  const count = Math.max(0, state[kind] + by)
+  if (count === state[kind]) return say(state)
+  const name = kind === 'dmTokens' ? 'DM token' : 'curse token'
+  return say({ ...state, [kind]: count }, `You have ${count} ${name}${count === 1 ? '' : 's'}.`)
 }
 
 /** A DM token buys Advantage on one roll. */
@@ -729,6 +770,32 @@ export function addCondition(state: PlayState, id: string, key: string, name: st
     }),
     `You’re ${name}.`,
   )
+}
+
+/** A spell on you, by your own hand: the one you cast, or a friend's you noted down. */
+function spellOnYou(
+  state: PlayState,
+  key: string,
+  name: string,
+  { id, duration }: { id: string; duration: string },
+): PlayState {
+  return addEffect(withoutSpellOnYou(state, key), {
+    id,
+    name,
+    duration,
+    by: 'you',
+    about: { kind: 'spell', key },
+  })
+}
+
+/** The player notes a spell someone else put on them. */
+export function addSpellEffect(
+  state: PlayState,
+  key: string,
+  name: string,
+  how: { id: string; duration: string },
+): Change {
+  return say(spellOnYou(state, key, name, how), `${name} is on you.`)
 }
 
 export function endEffect(state: PlayState, id: string): Change {
@@ -984,11 +1051,12 @@ export function longRest(state: PlayState, rules: PlayRules): Change {
   if (state.dead) return say(state)
   const {
     dying: _dying,
-    concentration: _concentration,
+    concentration,
     concentrationCheck: _check,
     lostConcentration: _lost,
-    ...kept
+    ...awake
   } = state
+  const kept = withoutSpellOnYou(awake, concentration?.spell)
   const exhaustion = Math.max(0, state.exhaustion - 1)
   // A kept companion rests with you and is whole again; a summoned one only gets its uses back.
   const { companion: _companion, ...unaccompanied } = kept

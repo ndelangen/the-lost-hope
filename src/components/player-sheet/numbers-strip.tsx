@@ -1,8 +1,14 @@
-import { Star } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Minus, Plus, Star } from 'lucide-react'
+import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { GiCursedStar, GiToken } from 'react-icons/gi'
 
-import { spendDmToken, spendInspiration } from '#/lib/player-sheet'
+import {
+  adjustTokens,
+  gainInspiration,
+  spendDmToken,
+  spendInspiration,
+  type PlayState,
+} from '#/lib/player-sheet'
 import { bonusNow, rollNotes, speedNow } from '#/lib/player-sheet-rolls'
 import type { RuleKey } from '#/lib/rules'
 import { signed } from '#/lib/stat-block'
@@ -15,7 +21,8 @@ import { TONE_TEXT } from './tones'
 /**
  * The numbers that are always on, at the top of the Combat and RolePlay panels: initiative,
  * speed, proficiency bonus, passive Perception and your spell numbers, each as it is right now
- * with what is on you worked in, Heroic Inspiration as a switch, and your DM and curse tokens.
+ * with what is on you worked in, Heroic Inspiration as a switch, and your DM and curse tokens,
+ * which you count yourself.
  */
 export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'state' | 'act'>) {
   const initiativeNotes = rollNotes(state, { kind: 'initiative' })
@@ -85,10 +92,10 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
         ))}
         <button
           type="button"
-          disabled={!state.inspiration}
-          onClick={() => act(spendInspiration)}
+          aria-pressed={state.inspiration}
+          onClick={() => act(state.inspiration ? spendInspiration : gainInspiration)}
           className={cn(
-            'bg-card col-span-2 flex min-h-11 min-w-0 cursor-pointer items-center disabled:cursor-default justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold md:col-span-1',
+            'bg-card col-span-2 flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold md:col-span-1',
             state.inspiration
               ? 'border-yellow-400 bg-yellow-400/20'
               : 'text-muted-foreground border-dashed',
@@ -101,59 +108,72 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
               state.inspiration && 'fill-yellow-400 text-yellow-500',
             )}
           />
-          {state.inspiration ? 'Inspired: tap to use' : 'No Inspiration'}
+          {state.inspiration ? 'Inspired: tap to use' : 'Tap when inspired'}
         </button>
       </div>
-      <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-[5px] md:grid-cols-2">
-        <button
-          type="button"
-          disabled={state.dmTokens === 0}
-          onClick={() => act(spendDmToken)}
+      <div className="grid grid-cols-2 gap-[5px]">
+        <div
           className={cn(
-            'bg-card flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold',
-            state.dmTokens
-              ? 'cursor-pointer border-amber-400 bg-amber-400/15'
-              : 'text-muted-foreground border-dashed',
+            'bg-card flex min-h-11 min-w-0 items-stretch overflow-hidden rounded-xl border',
+            state.dmTokens ? 'border-amber-400 bg-amber-400/15' : 'text-muted-foreground',
           )}
         >
-          <GiToken
-            aria-hidden
-            className={cn(
-              'size-5 shrink-0',
-              state.dmTokens > 0 && 'text-amber-600 dark:text-amber-300',
-            )}
-          />
-          {state.dmTokens ? (
-            <span>
+          <button
+            type="button"
+            disabled={state.dmTokens === 0}
+            onClick={() => act(spendDmToken)}
+            className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1 pl-2 text-left text-[13px] leading-tight font-bold disabled:cursor-default"
+          >
+            <GiToken
+              aria-hidden
+              className={cn(
+                'size-5 shrink-0',
+                state.dmTokens > 0 && 'text-amber-600 dark:text-amber-300',
+              )}
+            />
+            <span className="min-w-0">
               <span className="tabular-nums">{state.dmTokens}</span> DM{' '}
-              {state.dmTokens === 1 ? 'token' : 'tokens'}: spend for Advantage
+              {state.dmTokens === 1 ? 'token' : 'tokens'}
+              {state.dmTokens ? (
+                <span className="block text-[11px] font-semibold whitespace-nowrap">
+                  Tap: Advantage
+                </span>
+              ) : null}
             </span>
-          ) : (
-            'No DM tokens'
-          )}
-        </button>
-        <p
+          </button>
+          <TokenStep label="One DM token more" onClick={() => act(oneMoreDmToken)}>
+            <Plus aria-hidden />
+          </TokenStep>
+        </div>
+        <div
           className={cn(
-            'bg-card flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border px-1.5 text-[13px] leading-tight font-bold',
+            'bg-card flex min-h-11 min-w-0 items-stretch overflow-hidden rounded-xl border',
             state.curseTokens ? 'border-violet-400/60 bg-violet-400/10' : 'text-muted-foreground',
           )}
         >
-          <GiCursedStar
-            aria-hidden
-            className={cn(
-              'size-5 shrink-0',
-              state.curseTokens > 0 && 'text-violet-600 dark:text-violet-300',
-            )}
-          />
-          {state.curseTokens ? (
+          <TokenStep
+            label="One curse token less"
+            disabled={state.curseTokens === 0}
+            onClick={() => act(oneLessCurseToken)}
+          >
+            <Minus aria-hidden />
+          </TokenStep>
+          <p className="flex min-w-0 flex-1 items-center justify-center gap-1 text-[13px] leading-tight font-bold">
+            <GiCursedStar
+              aria-hidden
+              className={cn(
+                'size-5 shrink-0',
+                state.curseTokens > 0 && 'text-violet-600 dark:text-violet-300',
+              )}
+            />
             <span>
-              <span className="tabular-nums">{state.curseTokens}</span> curse{' '}
-              {state.curseTokens === 1 ? 'token' : 'tokens'}
+              <span className="tabular-nums">{state.curseTokens}</span> curse
             </span>
-          ) : (
-            'No curse tokens'
-          )}
-        </p>
+          </p>
+          <TokenStep label="One curse token more" onClick={() => act(oneMoreCurseToken)}>
+            <Plus aria-hidden />
+          </TokenStep>
+        </div>
       </div>
       {speed.notes.map((note) => (
         <p key={note} className={cn('text-[13px] font-semibold', TONE_TEXT.cond)}>
@@ -161,5 +181,27 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
         </p>
       ))}
     </section>
+  )
+}
+
+const oneMoreDmToken = (state: PlayState) => adjustTokens(state, 'dmTokens', 1)
+const oneMoreCurseToken = (state: PlayState) => adjustTokens(state, 'curseTokens', 1)
+const oneLessCurseToken = (state: PlayState) => adjustTokens(state, 'curseTokens', -1)
+
+/** One token more or less, at the edge of its count. */
+function TokenStep({
+  label,
+  ...props
+}: { label: string } & Pick<
+  ComponentPropsWithoutRef<'button'>,
+  'disabled' | 'onClick' | 'children'
+>) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className="text-foreground active:bg-muted grid w-11 shrink-0 cursor-pointer place-items-center disabled:cursor-default disabled:opacity-30 [&_svg]:size-5"
+      {...props}
+    />
   )
 }

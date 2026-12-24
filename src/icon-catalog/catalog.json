@@ -130062,10 +130062,7 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/drink-me.html",
-      "usedIn": [
-        "src/data/items/bottle-of-seaweed-booze.ts",
-        "src/lib/item-icons.tsx"
-      ]
+      "usedIn": []
     },
     {
       "id": "gi/GiDrippingBlade",
@@ -294712,6 +294709,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/list-checks",
       "usedIn": [
+        "src/components/player-sheet/combat-tab.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/quest-catalogue.tsx"
       ]
@@ -299929,7 +299927,8 @@
         "src/components/dm/shop/quantity-stepper.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/bag-tab.tsx",
-        "src/components/player-sheet/controls.tsx"
+        "src/components/player-sheet/controls.tsx",
+        "src/components/player-sheet/numbers-strip.tsx"
       ]
     },
     {
@@ -305774,10 +305773,12 @@
         "src/components/dm/players/pc-row.tsx",
         "src/components/dm/shop/add-from-library.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
+        "src/components/player-sheet/ac-sheet.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/controls.tsx",
-        "src/components/player-sheet/effects-section.tsx"
+        "src/components/player-sheet/effects-section.tsx",
+        "src/components/player-sheet/numbers-strip.tsx"
       ]
     },
     {
@@ -328507,6 +328508,7 @@
         "src/components/image-viewer.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",
+        "src/components/player-sheet/ac-sheet.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/effects-section.tsx",
         "src/components/player-sheet/home-screen-section.tsx",

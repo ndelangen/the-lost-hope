@@ -17,6 +17,7 @@ import {
   type Coin,
 } from './player-sheet'
 import type { CatalogueEntry } from './player-sheet-catalogue'
+import { AC_SPELLS_FROM_OTHERS, acNow, changesAc } from './player-sheet-rolls'
 import { itemRefOf, playEffectOf, playStateOf } from './player-sheet-store'
 import { CONDITION_KEYS, rules } from './rules'
 
@@ -44,6 +45,8 @@ export type DmPcView = {
   hp: number
   maxHp: number
   temp: number
+  /** Their AC right now, with the spells on them worked in. */
+  ac: number
   /** How full the HP bar is, 0 to 100. */
   hpPercent: number
   hpLevel: 'fine' | 'hurt' | 'critical'
@@ -113,6 +116,7 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
     hp: state.hp,
     maxHp: sheet.maxHp,
     temp: state.temp,
+    ac: acNow({ ac: sheet.ac, dexModifier: sheet.block.modifier.dex }, state).ac,
     hpPercent,
     hpLevel: hpPercent > 50 ? 'fine' : hpPercent > 25 ? 'hurt' : 'critical',
     ...(state.dead
@@ -172,11 +176,19 @@ export function partyRows(
 }
 
 /** What the DM can put on a PC, grouped for a picker; each value names the record. */
-export function effectChoices(pack: Pick<PlayPack, 'effects'>) {
+export function effectChoices(pack: Pick<PlayPack, 'effects' | 'spells'>) {
   return [
     {
       label: 'Conditions',
       options: CONDITION_KEYS.map((key) => ({ value: `rule:${key}`, name: rules[key].name })),
+    },
+    {
+      label: 'Spells that change AC',
+      options: AC_SPELLS_FROM_OTHERS.flatMap((key) =>
+        Object.hasOwn(pack.spells, key)
+          ? [{ value: `spell:${key}`, name: pack.spells[key]!.name }]
+          : [],
+      ).toSorted((left, right) => left.name.localeCompare(right.name)),
     },
     {
       label: 'Campaign effects',
@@ -191,9 +203,9 @@ export function effectChoices(pack: Pick<PlayPack, 'effects'>) {
 export function effectOfChoice(value: string, hidden: boolean) {
   const at = value.indexOf(':')
   const kind = value.slice(0, at)
-  const ref: 'rule' | 'effect' | undefined = kind === 'rule' || kind === 'effect' ? kind : undefined
+  const ref = (['rule', 'spell', 'effect'] as const).find((known) => known === kind)
   const key = value.slice(at + 1)
-  if (!ref || !key) return undefined
+  if (!ref || !key || (ref === 'spell' && !changesAc(key))) return undefined
   return { about: { ref, key }, source: 'dm' as const, hiddenFromPlayer: hidden }
 }
 

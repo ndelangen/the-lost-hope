@@ -15,7 +15,7 @@ import { rules } from './rules'
  */
 export type PlayPack = {
   sheet: Sheet
-  /** Every spell in the party's builds: what a friend may cast on this character. */
+  /** Every spell in the party's builds and every spell that changes AC: what may be on this character. */
   spells: Readonly<Record<string, Pick<Spell, 'name' | 'duration' | 'text'>>>
   /** The campaign's effect records, by key: what the DM may put on the character. */
   effects: Readonly<Record<string, { name: string; text: string }>>

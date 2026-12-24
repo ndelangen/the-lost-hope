@@ -197,13 +197,14 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
       spell={spell}
       options={castOptions(state, sheet, spell.key)}
       concentratingOn={held && held.key !== spell.key ? held.name : undefined}
-      onCast={(kind: CastOption['kind'], level) =>
-        act((current) => cast(current, sheet, spell.key, kind, level), {
+      onCast={(kind: CastOption['kind'], level, onYou) => {
+        const effect = onYou ? { id: newEffectId(), duration: spell.entry.duration } : undefined
+        act((current) => cast(current, sheet, spell.key, kind, level, effect), {
           note: oneSlotNote(spell, kind),
           fires: 'cast',
           context: { spell: spell.key, level },
         })
-      }
+      }}
     >
       {(chosen) => {
         const level = chosen?.level ?? spell.level

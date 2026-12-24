@@ -56,9 +56,11 @@ describe('Devan’s sheet', () => {
   })
 
   it('takes his spells from his build and their facts from the library', () => {
-    expect(Object.keys(sheet.sheetSpells)).toEqual(['divine_smite', 'find_steed'])
     expect(sheet.alwaysPrepared).toEqual(['divine_smite', 'find_steed'])
-    expect(sheet.known).toEqual([])
+    // He chooses from the paladin list, up to 2nd level: more than he can prepare, so none to start.
+    expect(sheet.known).toContain('shield_of_faith')
+    expect(sheet.known.every((key) => sheet.sheetSpells[key]!.level <= 2)).toBe(true)
+    expect(sheet.startsPrepared).toEqual([])
     // A 5th-level paladin prepares six spells.
     expect(sheet.preparedLimit).toBe(6)
     expect(sheet.sheetSpells.divine_smite).toMatchObject({

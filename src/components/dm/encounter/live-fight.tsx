@@ -163,11 +163,7 @@ export function LiveFight({
   for (const combatant of combatants) {
     const pc = pcKeyOf(combatant.id)
     const view = pc ? fightSheets?.views[pc] : undefined
-    if (view)
-      sheets.set(
-        combatant.id,
-        sheetInFight(view, liveStats(combatant.start, values[combatant.id]).ac),
-      )
+    if (view) sheets.set(combatant.id, sheetInFight(view, values[combatant.id]?.ac))
   }
   const allies = scene ? sceneAllies(scene) : undefined
   const letters = enemyLetters(turnOrderInputs(encounter, allies))

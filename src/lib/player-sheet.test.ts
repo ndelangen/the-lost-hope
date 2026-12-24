@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import {
   addCondition,
+  addSpellEffect,
+  adjustTokens,
+  gainInspiration,
   countOf,
   moveItem,
   moveTargets,
@@ -526,11 +529,25 @@ describe('counts, inspiration and exhaustion', () => {
     expect(regain(spent, rules, { slot: 2 }).state).toBe(spent)
   })
 
-  it('spends Heroic Inspiration, and cannot give it to yourself', () => {
+  it('notes Heroic Inspiration when the DM awards it, and spends it', () => {
+    expect(gainInspiration(fresh())).toMatchObject({
+      state: { inspiration: true },
+      said: 'You have Heroic Inspiration.',
+    })
     const spent = spendInspiration(fresh({ inspiration: true }))
     expect(spent.state.inspiration).toBe(false)
     expect(spent.said).toBe('You used your Heroic Inspiration.')
     expect(spendInspiration(fresh()).state.inspiration).toBe(false)
+  })
+
+  it('counts tokens one at a time, never below 0', () => {
+    expect(adjustTokens(fresh(), 'dmTokens', 1)).toMatchObject({
+      state: { dmTokens: 1 },
+      said: 'You have 1 DM token.',
+    })
+    expect(adjustTokens(fresh({ curseTokens: 1 }), 'curseTokens', -1).state.curseTokens).toBe(0)
+    const none = fresh()
+    expect(adjustTokens(none, 'curseTokens', -1).state).toBe(none)
   })
 
   it('spends a DM token for Advantage, and has none to spend at 0', () => {
@@ -603,5 +620,35 @@ describe('a companion you keep', () => {
   it('is whole again after a long rest', () => {
     const hurt = hurtCompanion(freshState(keeper), keeper, 7, 30).state
     expect(longRest(hurt, keeper).state.companion).toBeUndefined()
+  })
+})
+
+describe('a spell on yourself', () => {
+  const how = { id: 'one', duration: 'Concentration, up to 10 minutes' }
+  const shielded = () => cast(fresh(), rules, 'faith', 'slot', 1, how).state
+  const onYou = (state: PlayState) => state.effects.map(({ about }) => about.key)
+
+  it('goes on you when you cast it on yourself, once', () => {
+    expect(onYou(shielded())).toEqual(['faith'])
+    expect(onYou(cast(shielded(), rules, 'faith', 'slot', 1, how).state)).toEqual(['faith'])
+    expect(onYou(cast(fresh(), rules, 'faith', 'slot', 1).state)).toEqual([])
+  })
+
+  it('ends with your concentration: stopped, replaced or slept off', () => {
+    expect(onYou(endConcentration(shielded(), rules, true).state)).toEqual([])
+    expect(onYou(cast(shielded(), rules, 'bless', 'slot', 1).state)).toEqual([])
+    expect(onYou(longRest(shielded(), rules).state)).toEqual([])
+  })
+
+  it('ends when you get back up from 0 HP, unless you never hit 0', () => {
+    const down = takeDamage(shielded(), rules, 99).state
+    expect(onYou(heal(down, rules, 5).state)).toEqual([])
+    expect(onYou(deathSave(down, 'twenty').state)).toEqual([])
+    expect(onYou(dropToOneInstead(down, rules, 'relentless').state)).toEqual(['faith'])
+  })
+
+  it('stays when a friend holds it, whatever you concentrate on', () => {
+    const noted = addSpellEffect(blessed(), 'faith', 'Shield of Faith', how).state
+    expect(onYou(endConcentration(noted, rules, false).state)).toEqual(['faith'])
   })
 })

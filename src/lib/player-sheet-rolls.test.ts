@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { PlayEffect } from './player-sheet'
-import { bonusNow, cantAct, rollNotes, speedNow } from './player-sheet-rolls'
+import { acNow, bonusNow, cantAct, rollNotes, speedNow } from './player-sheet-rolls'
 
 const condition = (key: string, name: string): PlayEffect => ({
   id: 'one',
@@ -73,5 +73,42 @@ describe('whether you can act and move', () => {
     expect(speedNow(30, on([condition('grappled', 'Grappled')])).feet).toBe(0)
     expect(speedNow(30, on([condition('prone', 'Prone')]))).toMatchObject({ feet: 30 })
     expect(speedNow(30, on([condition('prone', 'Prone')])).notes).toHaveLength(1)
+  })
+})
+
+describe('what is on you does to your AC', () => {
+  const plate = { ac: 20, dexModifier: 2 }
+  const spell = (key: string, by: PlayEffect['by'] = 'dm'): PlayEffect => ({
+    id: key,
+    name: key,
+    duration: '',
+    by,
+    about: { kind: 'spell', key },
+  })
+
+  it('adds a spell while it is on you, and is normal again without it', () => {
+    expect(acNow(plate, on([spell('shield')])).ac).toBe(25)
+    expect(acNow(plate, on([spell('shield'), spell('slow')])).ac).toBe(23)
+    expect(acNow(plate, on([condition('prone', 'Prone'), spell('bless')]))).toEqual({
+      ac: 20,
+      parts: [],
+    })
+  })
+
+  it('counts the same spell once', () => {
+    expect(acNow(plate, on([spell('haste'), { ...spell('haste'), id: 'two' }])).ac).toBe(22)
+  })
+
+  it('takes Mage Armor and Barkskin only when they are better', () => {
+    const cloth = { ac: 12, dexModifier: 2 }
+    expect(acNow(cloth, on([spell('shield'), spell('mage_armor')])).ac).toBe(20)
+    expect(acNow(plate, on([spell('mage_armor')])).parts).toMatchObject([{ by: 0 }])
+    expect(acNow(cloth, on([spell('barkskin'), spell('shield_of_faith')])).ac).toBe(17)
+    expect(acNow(plate, on([spell('barkskin')])).ac).toBe(20)
+  })
+
+  it('drops your own spell when 0 HP ended its concentration', () => {
+    const down = { ...on([spell('haste', 'you')]), lostConcentration: { spell: 'haste' } }
+    expect(acNow(plate, down).ac).toBe(20)
   })
 })

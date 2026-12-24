@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
+import { changesAc } from '#/lib/player-sheet-rolls'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
@@ -38,7 +39,7 @@ function doesAt(spell: SheetSpell, { level }: CastOption) {
 /**
  * Casting one spell: pick the free cast, the ritual, the Pact Magic slot or a slot level on top,
  * see what the spell does that way, then cast it. A concentration spell says what casting it does
- * to the spell you are holding.
+ * to the spell you are holding. A spell that changes AC and can go on anyone asks who it is on.
  */
 export function CastButtons({
   at,
@@ -54,12 +55,16 @@ export function CastButtons({
   options: readonly CastOption[]
   /** The spell being concentrated on, which casting a concentration spell would end. */
   concentratingOn?: string
-  onCast: (kind: CastOption['kind'], level: number) => void
+  /** `onYou` when the spell changes your AC and is on yourself. */
+  onCast: (kind: CastOption['kind'], level: number, onYou: boolean) => void
   /** The rest of the spell, as it is cast the chosen way. */
   children?: (chosen: CastOption | undefined) => ReactNode
 }) {
   const [picked, setPicked] = useState<string>()
+  const [other, setOther] = useState(false)
   const best = suggestedCast(options)
+  const protects = changesAc(spell.key)
+  const asks = protects && spell.entry.range !== 'Self'
   const chosen = options.find((option) => idOf(option) === picked) ?? best ?? options[0]
   const pact = options.some((option) => option.kind === 'pact')
   const { Icon, tone } = GROUP_LOOK[spell.group]
@@ -129,6 +134,24 @@ export function CastButtons({
             : 'Slots come back after a long rest.'}
         </p>
       )}
+      {asks ? (
+        <fieldset
+          aria-label={`Who is ${spell.name} on?`}
+          className="m-0 grid min-w-0 grid-cols-2 gap-2 border-0 p-0"
+        >
+          {[false, true].map((someone) => (
+            <PlayButton
+              key={String(someone)}
+              size="sm"
+              aria-pressed={other === someone}
+              variant={other === someone ? 'primary' : 'filled'}
+              onClick={() => setOther(someone)}
+            >
+              {someone ? 'On someone else' : 'On me'}
+            </PlayButton>
+          ))}
+        </fieldset>
+      ) : null}
       {chosen ? (
         <PlayButton
           block
@@ -137,7 +160,7 @@ export function CastButtons({
           onClick={() => {
             // Keep showing what was cast, even when that was the last slot of its level.
             setPicked(idOf(chosen))
-            onCast(chosen.kind, chosen.level)
+            onCast(chosen.kind, chosen.level, protects && !(asks && other))
           }}
           className="justify-between text-left"
         >

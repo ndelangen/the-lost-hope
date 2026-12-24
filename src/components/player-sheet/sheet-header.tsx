@@ -12,7 +12,7 @@ const ICON_BUTTON =
 
 /**
  * The top of the sheet, always in reach: who you are, whether your changes are saved, your undo
- * history and settings, your hit points as one big button, and your AC. The HP pad opens right
+ * history and settings, your hit points as one big button, and your AC, which opens what makes it up. The HP pad opens right
  * under it.
  */
 export function SheetHeader({
@@ -23,7 +23,8 @@ export function SheetHeader({
   maxHp,
   temp,
   ac,
-  armor,
+  normalAc,
+  onAc,
   padOpen,
   loose,
   unsaved,
@@ -42,8 +43,10 @@ export function SheetHeader({
   hp: number
   maxHp: number
   temp: number
+  /** Your AC right now, and without the spells on you. */
   ac: number
-  armor?: string
+  normalAc: number
+  onAc: () => void
   padOpen: boolean
   /** Something taller than a phone is open under the header: scroll with the page, don't pin. */
   loose: boolean
@@ -182,15 +185,27 @@ export function SheetHeader({
               <i className="block h-full bg-sky-400" style={{ width: `${tempShare}%` }} />
             </span>
           </HpBox>
-          <div
-            title={armor}
-            className="bg-card grid min-w-[58px] place-items-center content-center rounded-2xl border-2 px-2 py-1"
+          <button
+            type="button"
+            aria-label={`Armour Class ${ac}${ac === normalAc ? '' : `, normally ${normalAc}`}. Tap for what makes it up.`}
+            onClick={onAc}
+            className={cn(
+              'bg-card grid min-w-[58px] cursor-pointer place-items-center content-center rounded-2xl border-2 px-2 py-1',
+              ac !== normalAc && 'border-amber-400',
+            )}
           >
             <span className="text-muted-foreground text-[11px] font-bold tracking-wider uppercase">
               AC
             </span>
-            <b className="text-[22px] leading-tight tabular-nums">{ac}</b>
-          </div>
+            <b
+              className={cn(
+                'text-[22px] leading-tight tabular-nums',
+                ac !== normalAc && TONE_TEXT.cond,
+              )}
+            >
+              {ac}
+            </b>
+          </button>
         </div>
         {children}
       </div>
