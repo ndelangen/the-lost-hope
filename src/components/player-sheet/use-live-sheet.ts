@@ -3,12 +3,25 @@ import { useConvexConnectionState, useMutation, useQuery } from 'convex/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type { Coin } from '#/lib/player-sheet'
+import { countedAt, UNRECORDED_MAX_HP } from '#/lib/player-sheet-store'
 
 import { api } from '../../../convex/_generated/api'
-import { applyChange, takeOut, type SheetChange, type SheetFields } from '../../../convex/model'
+import {
+  applyChange,
+  atMaxHp,
+  takeOut,
+  type SheetChange,
+  type SheetFields,
+} from '../../../convex/model'
 
 /** A change that has been waiting this long shows as not saved yet, even while connected. */
 const SLOW_MS = 1500
+
+/**
+ * The PCs whose hit points this page has matched to its own maximum. Once is enough: two pages
+ * open from different releases would otherwise keep changing it back and forth.
+ */
+const matched = new Set<string>()
 
 /**
  * One PC's sheet in the live store: what it holds now, and how to change it. The sheet is created
@@ -34,6 +47,12 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     } catch {
       // The store will refuse it too, and say why.
     }
+  })
+  const matchMaxHp = useMutation(api.sheets.matchMaxHp).withOptimisticUpdate((local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.pc })
+    if (!current) return
+    const { hp, maxHp: max } = atMaxHp(current, args.maxHp, args.unrecorded)
+    local.setQuery(api.sheets.get, { pc: args.pc }, { ...current, hp, maxHp: max })
   })
   const sendGift = useMutation(api.sheets.give).withOptimisticUpdate((local, args) => {
     const current = local.getQuery(api.sheets.get, { pc: args.from })
@@ -65,6 +84,13 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
         prepared: prepared.map((key) => ({ ref: 'spell' as const, key })),
       })
   }, [stored, create, pc, maxHp, prepared])
+
+  useEffect(() => {
+    if (!stored || stored.maxHp === maxHp || matched.has(pc)) return
+    matched.add(pc)
+    // Without it the sheet still counts right on screen, so a failure is not the player's to see.
+    matchMaxHp({ pc, maxHp, unrecorded: UNRECORDED_MAX_HP[pc] }).catch(() => undefined)
+  }, [stored, matchMaxHp, pc, maxHp])
 
   useEffect(() => {
     if (pending === 0) {
@@ -100,8 +126,8 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
   const fields = useMemo((): SheetFields | undefined => {
     if (!stored) return undefined
     const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...rest } = stored
-    return rest
-  }, [stored])
+    return countedAt(pc, rest, maxHp)
+  }, [stored, pc, maxHp])
   const offline = !connection.isWebSocketConnected
 
   return {

@@ -5,6 +5,7 @@ import type { Doc } from './_generated/dataModel'
 import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
 import {
   applyChange,
+  atMaxHp,
   checkFields,
   coin,
   effect,
@@ -94,6 +95,27 @@ export const create = mutation({
       prepared: args.prepared ?? [],
       updatedAt: Date.now(),
     })
+  },
+})
+
+/**
+ * Counts a sheet's hit points at the build's maximum, once that changed: see `atMaxHp`. Doing it
+ * again changes nothing.
+ */
+export const matchMaxHp = mutation({
+  args: { pc, maxHp: v.number(), unrecorded: v.optional(v.number()) },
+  handler: async (ctx, args) => {
+    const {
+      _id,
+      _creationTime,
+      pc: _pc,
+      updatedAt: _updatedAt,
+      ...fields
+    } = await requireSheet(ctx, args.pc)
+    const { hp, maxHp } = atMaxHp(fields, args.maxHp, args.unrecorded)
+    if (hp === fields.hp && maxHp === fields.maxHp) return
+    checkFields({ hp, maxHp })
+    await ctx.db.patch(_id, { hp, maxHp, updatedAt: Date.now() })
   },
 })
 

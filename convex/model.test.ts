@@ -5,6 +5,7 @@ import {
   attune,
   changeBetween,
   checkFields,
+  atMaxHp,
   freshSheet,
   handOver,
   step,
@@ -189,6 +190,34 @@ describe('tokens', () => {
   it('must be whole and 0 or more', () => {
     expect(() => checkFields({ dmTokens: -1 })).toThrow(/dmTokens/)
     expect(() => checkFields({ curseTokens: 1.5 })).toThrow(/curseTokens/)
+  })
+})
+
+describe('a new hit point maximum', () => {
+  it('keeps the damage taken when the maximum rises', () => {
+    expect(atMaxHp(freshSheet(51), 61)).toMatchObject({ hp: 61, maxHp: 61 })
+    expect(atMaxHp({ ...freshSheet(51), hp: 30 }, 61).hp).toBe(40)
+  })
+
+  it('comes back to the same number when a page with the older maximum counted in between', () => {
+    const hurt = { ...freshSheet(61), hp: 40 }
+    expect(atMaxHp(atMaxHp(hurt, 51), 61)).toEqual(hurt)
+  })
+
+  it('leaves someone at 0 there, and takes nobody to 0', () => {
+    expect(atMaxHp({ ...freshSheet(51), hp: 0 }, 61).hp).toBe(0)
+    expect(atMaxHp({ ...freshSheet(60), hp: 5 }, 44).hp).toBe(1)
+  })
+
+  it('caps a sheet that names no maximum, or counts from the one it is told', () => {
+    const { maxHp: _maxHp, ...older } = freshSheet(60)
+    expect(atMaxHp(older, 44)).toMatchObject({ hp: 44, maxHp: 44 })
+    expect(atMaxHp({ ...older, hp: 35 }, 44).hp).toBe(35)
+    expect(atMaxHp({ ...older, hp: 40 }, 61, 51).hp).toBe(50)
+  })
+
+  it('never lets a change raise hit points above it', () => {
+    expect(applyChange(freshSheet(44), { step: { hp: 16 } }, 0).hp).toBe(44)
   })
 })
 

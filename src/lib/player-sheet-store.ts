@@ -1,4 +1,5 @@
 import {
+  atMaxHp,
   changeBetween,
   itemId,
   type Effect,
@@ -69,6 +70,16 @@ const numberKeys = (record: Readonly<Record<string, number>>): Record<number, nu
 /** Counters as the store keeps them: by string key, and without the ones at 0. */
 const spentOf = (record: Readonly<Record<string | number, number>>): Record<string, number> =>
   Object.fromEntries(Object.entries(record).filter(([, count]) => count > 0))
+
+/**
+ * The maximum behind a sheet from before the store kept it, for the PCs who have levelled up
+ * since. Once every sheet has a `maxHp` this can go.
+ */
+export const UNRECORDED_MAX_HP: Readonly<Record<string, number>> = { auren: 51, cassian_veyl: 43 }
+
+/** A stored sheet with its hit points counted at the build's maximum. */
+export const countedAt = (pc: string, fields: SheetFields, maxHp: number): SheetFields =>
+  atMaxHp(fields, maxHp, UNRECORDED_MAX_HP[pc])
 
 /**
  * What the player sees of a stored sheet. Effects the DM hides from the player are left out, and

@@ -16,7 +16,7 @@ import {
   ON_YOU,
   type PlayState,
 } from './player-sheet'
-import { changeOf, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
+import { changeOf, countedAt, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
 const sheet = testPaladinSheet()
@@ -39,6 +39,23 @@ function played(stored: SheetFields, ...actions: ((state: PlayState) => PlayStat
   }
   return { fields, state: playStateOf(fields, sheet.maxHp, explain) }
 }
+
+describe('a sheet stored before a level up', () => {
+  const older = (hp: number): SheetFields => ({ ...freshSheet(hp), maxHp: undefined })
+
+  it('raises the hit points with the maximum, less the damage taken', () => {
+    expect(countedAt('auren', older(51), 61).hp).toBe(61)
+    expect(countedAt('cassian_veyl', older(40), 51).hp).toBe(48)
+  })
+
+  it('counts damage from the maximum, not from more hit points than that', () => {
+    const { fields } = played(countedAt('devan', older(60), 44), (state) => ({
+      ...state,
+      hp: state.hp - 10,
+    }))
+    expect(fields.hp).toBe(34)
+  })
+})
 
 describe('the sheet and the live store', () => {
   it('reads a fresh stored sheet as a rested character', () => {

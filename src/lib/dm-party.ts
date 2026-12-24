@@ -19,7 +19,7 @@ import {
 } from './player-sheet'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { AC_SPELLS_FROM_OTHERS, acNow, changesAc } from './player-sheet-rolls'
-import { itemRefOf, playEffectOf, playStateOf } from './player-sheet-store'
+import { countedAt, itemRefOf, playEffectOf, playStateOf } from './player-sheet-store'
 import { CONDITION_KEYS, rules } from './rules'
 
 /** Where the DM opens a PC's own sheet, to play an absent player's character. */
@@ -80,7 +80,7 @@ const ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
 export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcView {
   const { sheet } = pack
   const explain = effectFacts(pack)
-  const state = playStateOf(fields, sheet.maxHp, explain)
+  const state = playStateOf(countedAt(pc, fields, sheet.maxHp), sheet.maxHp, explain)
   const slots: Spent[] = [
     ...sheet.slots.map((max, index) => ({
       name: `${ORDINAL[index]} slots`,
