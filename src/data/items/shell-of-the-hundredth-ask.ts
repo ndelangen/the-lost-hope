@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Shell of the Hundredth Ask',
+  avatar: '/assets/items/shell-of-the-hundredth-ask.webp',
   icon: 'gi/GiTripleShells',
   category: 'Wondrous Item',
   currentOwner: refs.npcs.dobb,

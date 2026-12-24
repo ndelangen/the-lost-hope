@@ -3,6 +3,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Bottle of Seaweed Booze',
+  avatar: '/assets/items/bottle-of-seaweed-booze.webp',
   icon: 'gi/GiDrinkMe',
   category: 'Food and Drink',
   currentOwner: null,
