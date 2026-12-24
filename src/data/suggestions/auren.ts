@@ -65,6 +65,40 @@ export default create({
       ],
     },
     {
+      key: 'infusions',
+      kind: 'check',
+      title: 'Which infusions does Auren know?',
+      text: [
+        [
+          'An artificer of your level knows four infusions and can have two of them in use at the same time. We don’t have any of yours, so your sheet can’t show what they do. If you move to the new artificer, you choose magic items to make instead.',
+        ],
+      ],
+      options: [
+        {
+          label: 'I’ll name them',
+          about: [['Write them in the box below, and which two you use.']],
+        },
+        { label: 'Suggest some for me', about: [['We show you first.']] },
+      ],
+    },
+    {
+      key: 'tools',
+      kind: 'check',
+      title: 'Which tools did you choose?',
+      text: [
+        [
+          'Artificers are trained with thieves’ tools, tinker’s tools and one kind of artisan’s tools of their own choice. We don’t know which one you chose.',
+        ],
+      ],
+      options: [
+        {
+          label: 'I’ll name it',
+          about: [['Write it in the box below, for example woodcarver’s tools.']],
+        },
+        { label: 'I never chose, suggest one' },
+      ],
+    },
+    {
       key: 'tough',
       kind: 'check',
       title: 'Where does your Tough feat come from?',
