@@ -82,37 +82,6 @@ export default create({
       ],
     },
     {
-      key: 'artificer-version',
-      kind: 'choice',
-      title: 'Move to the new artificer?',
-      text: [
-        [
-          'The group plays by the 2024 rules, but Auren’s artificer still comes from the older book. You can move to the new one. We would do the work and show you the result first.',
-        ],
-      ],
-      options: [
-        {
-          label: 'Yes, move to the new one',
-          about: [
-            [
-              'Better: instead of infusions you make real magic items after a long rest, two at a time from four plans. You can make small tools and gear on the spot. You can switch between armour models, and there is a third one that makes you Large.',
-            ],
-            [
-              'Worse: the Guardian’s ',
-              refs.rules.temporary_hit_points,
-              ' only work once you are at half your hit points or lower. In return there’s no limit to how often. You also prepare 5 artificer spells instead of 6.',
-            ],
-          ],
-          recommended: true,
-        },
-        {
-          label: 'Keep the old one',
-          about: [['Nothing changes. It still works fine next to the 2024 rules.']],
-        },
-        { label: 'Tell me more first', about: [['Write what you want to know in the box below.']] },
-      ],
-    },
-    {
       key: 'tough',
       kind: 'check',
       title: 'Where does your Tough feat come from?',
@@ -138,48 +107,6 @@ export default create({
           label: 'Keep Intelligence 18 and drop Tough',
           about: [['49 hit points, and your spells and gauntlets stay as they are.']],
         },
-      ],
-    },
-    {
-      key: 'infusion-slot',
-      kind: 'idea',
-      title: 'You can have one more infusion working',
-      text: [
-        [
-          'You may have two infusions in use, and only Enhanced Defense is, on your scale mail. After a ',
-          refs.rules.long_rest,
-          ' you can add one of the other three you know. If you move to the new artificer, you choose magic items instead, and Goggles of Night is one of them.',
-        ],
-      ],
-      options: [
-        {
-          label: 'Goggles of Night',
-          about: [
-            ['You see 60 feet in the dark. Warforged can’t do that, so now you need a light.'],
-          ],
-          recommended: true,
-        },
-        {
-          label: 'Enhanced Weapon',
-          about: [
-            [
-              '+1 to hit and damage with your light crossbow. For your Thunder Gauntlets the rules aren’t clear, so ask Norbert first.',
-            ],
-          ],
-        },
-        {
-          label: 'Mind Sharpener',
-          about: [
-            [
-              'Four times, when you would lose ',
-              refs.rules.concentration,
-              ', you keep it. It goes on armour, so Enhanced Defense moves to your shield. Your ',
-              refs.rules.armor_class,
-              ' stays 20.',
-            ],
-          ],
-        },
-        { label: 'Leave it as it is' },
       ],
     },
   ],
