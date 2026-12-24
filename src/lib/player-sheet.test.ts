@@ -646,6 +646,7 @@ describe('a spell on yourself', () => {
     expect(onYou(heal(down, rules, 5).state)).toEqual([])
     expect(onYou(deathSave(down, 'twenty').state)).toEqual([])
     expect(onYou(dropToOneInstead(down, rules, 'relentless').state)).toEqual(['faith'])
+    expect(onYou(longRest(deathSave(down, 'success').state, rules).state)).toEqual([])
   })
 
   it('stays when a friend holds it, whatever you concentrate on', () => {

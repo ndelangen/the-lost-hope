@@ -1078,10 +1078,11 @@ export function longRest(state: PlayState, rules: PlayRules): Change {
     dying: _dying,
     concentration,
     concentrationCheck: _check,
-    lostConcentration: _lost,
+    lostConcentration,
     ...awake
   } = state
-  const kept = withoutSpellOnYou(awake, concentration?.spell)
+  // At 0 HP the spell has ended but stays noted, in case the drop is undone. The rest settles it.
+  const kept = withoutSpellOnYou(awake, (concentration ?? lostConcentration)?.spell)
   const exhaustion = Math.max(0, state.exhaustion - 1)
   // A kept companion rests with you and is whole again; a summoned one only gets its uses back.
   const { companion: _companion, ...unaccompanied } = kept
