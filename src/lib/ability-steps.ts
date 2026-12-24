@@ -38,7 +38,14 @@ export type DmStep = {
 }
 
 /** Where an ability sits in the stat block, which decides when the DM may use it. */
-type AbilitySource = 'action' | 'bonus action' | 'reaction' | 'trait' | 'legendary' | 'lair'
+type AbilitySource =
+  | 'action'
+  | 'bonus action'
+  | 'reaction'
+  | 'no action'
+  | 'trait'
+  | 'legendary'
+  | 'lair'
 
 const text = (value: string): StepPart => ({ kind: 'text', text: value })
 const value = (shown: string): StepPart => ({ kind: 'value', text: shown })
@@ -67,6 +74,8 @@ function playerTimingStep(source: AbilitySource): DmStep {
           text(', when the trigger below happens.'),
         ],
       }
+    case 'no action':
+      return { parts: [text('Costs no action.')] }
     case 'trait':
       return { parts: [text('Always on. No action needed.')] }
     default:
@@ -93,6 +102,8 @@ function timingStep(source: AbilitySource, stats: AnyStatBlock): DmStep {
           text(' when the trigger below happens.'),
         ],
       }
+    case 'no action':
+      return { who: 'dm', parts: [text('It doesn’t take an action.')] }
     case 'trait':
       return { parts: [text('Always on. It doesn’t take an action.')] }
     case 'legendary':
@@ -211,11 +222,13 @@ function targetParts(save: Save, you: boolean, creature: number): DmStep {
   const { target } = save
   if ('creatures' in target) {
     const count = COUNT[target.creatures] ?? String(target.creatures)
+    // One word, such as "humanoid", says what kind of creature; a clause follows it.
+    const kind = target.which && !/\s/.test(target.which) ? `${target.which} ` : ''
     return {
       parts: [
         text('Pick '),
-        value(`${count} ${target.creatures === 1 ? 'creature' : 'creatures'}`),
-        ...(target.which ? [text(` ${target.which}`)] : []),
+        value(`${count} ${kind}${target.creatures === 1 ? 'creature' : 'creatures'}`),
+        ...(target.which && !kind ? [text(` ${target.which}`)] : []),
         text(' within '),
         value(`${target.range} ft.`),
         text('.'),
@@ -299,8 +312,10 @@ function saveSteps(save: Save, stats: AnyStatBlock): DmStep[] {
   const dc = save.printedDc ?? 8 + proficiencyOf(stats) + modifier(stats.scores[save.dc])
   const ability = rules[save.ability].name
   const who =
-    'creatures' in save.target && save.target.creatures === 1
-      ? 'The target rolls'
+    'creatures' in save.target
+      ? save.target.creatures === 1
+        ? 'The target rolls'
+        : 'Each target rolls'
       : 'Every creature in it rolls'
   const damage = deriveSaveDamage(save, stats)
   const conditions = save.onFail.conditions ?? []
@@ -451,6 +466,10 @@ function usesStep(ability: Ability, you: boolean): DmStep | undefined {
     }
   }
   if (you) return undefined
+  if (ability.slotSpell)
+    return {
+      parts: [text('Each casting spends one '), term('spell_slot', 'spell slot'), text('.')],
+    }
   if (ability.uses === undefined) return undefined
   const times = ability.uses === 1 ? 'once' : `${ability.uses} times`
   const rest = ability.recharge?.toLowerCase()

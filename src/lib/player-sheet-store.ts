@@ -1,4 +1,5 @@
 import {
+  atMaxHp,
   changeBetween,
   itemId,
   type Effect,
@@ -71,6 +72,16 @@ const spentOf = (record: Readonly<Record<string | number, number>>): Record<stri
   Object.fromEntries(Object.entries(record).filter(([, count]) => count > 0))
 
 /**
+ * The maximum behind a sheet from before the store kept it, for the PCs who have levelled up
+ * since. Once every sheet has a `maxHp` this can go.
+ */
+export const UNRECORDED_MAX_HP: Readonly<Record<string, number>> = { auren: 51, cassian_veyl: 43 }
+
+/** A stored sheet with its hit points counted at the build's maximum. */
+export const countedAt = (pc: string, fields: SheetFields, maxHp: number): SheetFields =>
+  atMaxHp(fields, maxHp, UNRECORDED_MAX_HP[pc])
+
+/**
  * What the player sees of a stored sheet. Effects the DM hides from the player are left out, and
  * each other one reads its name and rules from the record it names. Hit points never show above
  * the build's maximum. The newest item is on top of the bag.
@@ -97,7 +108,7 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
     curseTokens: fields.curseTokens ?? 0,
     ...(fields.companion ? { companion: fields.companion } : {}),
     ...(held ? { concentration: { spell: held.spell.key, level: held.level } } : {}),
-    ...(fields.concentrationCheck ? { concentrationCheck: fields.concentrationCheck } : {}),
+    ...owedChecks(fields.concentrationCheck),
     ...(lost ? { lostConcentration: { spell: lost.spell.key, level: lost.level } } : {}),
     effects: fields.effects
       .filter((effect) => !effect.hiddenFromPlayer)
@@ -118,6 +129,19 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
 
 const spellRef = (key: string) => ({ ref: 'spell' as const, key })
 
+/** The saves still owed as one list: the store keeps the oldest, with the later ones on it. */
+function owedChecks(check: SheetFields['concentrationCheck']) {
+  if (!check) return {}
+  const { later = [], ...first } = check
+  return { concentrationChecks: [first, ...later] }
+}
+
+function storedChecks(checks: PlayState['concentrationChecks']) {
+  const [first, ...later] = checks ?? []
+  if (!first) return {}
+  return { concentrationCheck: { ...first, ...(later.length ? { later } : {}) } }
+}
+
 /** A sheet state in the store's words. A concentration's start is the store's to stamp. */
 export function fieldsOf(state: PlayState): SheetFields {
   const held = state.concentration
@@ -136,7 +160,7 @@ export function fieldsOf(state: PlayState): SheetFields {
     ...(held
       ? { concentration: { spell: spellRef(held.spell), level: held.level, started: 0 } }
       : {}),
-    ...(state.concentrationCheck ? { concentrationCheck: state.concentrationCheck } : {}),
+    ...storedChecks(state.concentrationChecks),
     ...(lost ? { lostConcentration: { spell: spellRef(lost.spell), level: lost.level } } : {}),
     ...(state.companion
       ? { companion: { ...state.companion, spent: spentOf(state.companion.spent) } }

@@ -21,6 +21,18 @@ const catalog = libraryCatalog()
 const sheetOf = (fixture: unknown) => parseSheetResponse(structuredClone(fixture))
 const record = (pc: unknown) => structuredClone(pc) as Parameters<typeof draftImport>[0]
 
+/** Cassian as he was at level 5, when the fixture was read. */
+const cassianAt5 = {
+  ...cassian,
+  classes: [{ ...cassian.classes![0]!, level: 5 }],
+  stats: {
+    ...cassian.stats!,
+    maxHp: 43,
+    spells: cassian.stats!.spells!.filter(({ spell }) => spell.key !== 'mirror_image'),
+    abilities: cassian.stats!.abilities.filter(({ key }) => key !== 'clairvoyant-combatant'),
+  },
+}
+
 describe('reading a D&D Beyond sheet', () => {
   it('sums scores, hit points and training from the choices the sheet stores', () => {
     const build = readSheet(sheetOf(cassianSheet))
@@ -105,7 +117,7 @@ describe('reading a D&D Beyond sheet', () => {
 describe('drafting the import into a PC', () => {
   it('changes nothing when the data already matches the sheet', () => {
     for (const [pc, sheet] of [
-      [cassian, cassianSheet],
+      [cassianAt5, cassianSheet],
       [swift, swiftSheet],
     ] as const) {
       const draft = draftImport(record(pc), readSheet(sheetOf(sheet)), catalog)
@@ -115,18 +127,14 @@ describe('drafting the import into a PC', () => {
   })
 
   it('lists names the library lacks instead of inventing refs', () => {
-    const draft = draftImport(record(cassian), readSheet(sheetOf(cassianSheet)), catalog)
-    expect(draft.unmatched.spells).toEqual([
-      'Mind Sliver (cantrip, Warlock)',
-      'Armor of Agathys (level 1, Warlock)',
-      'Hunger of Hadar (level 3, Warlock)',
-    ])
+    const draft = draftImport(record(cassianAt5), readSheet(sheetOf(cassianSheet)), catalog)
+    expect(draft.unmatched.spells).toEqual(['Mind Sliver (cantrip, Warlock)'])
     const swiftDraft = draftImport(record(swift), readSheet(sheetOf(swiftSheet)), catalog)
     expect(swiftDraft.unmatched.proficiencies).toEqual(['Weighted Chain', 'Bola'])
   })
 
   it('keeps languages learnt off the sheet', () => {
-    const draft = draftImport(record(cassian), readSheet(sheetOf(cassianSheet)), catalog)
+    const draft = draftImport(record(cassianAt5), readSheet(sheetOf(cassianSheet)), catalog)
     expect(draft.kept).toEqual([
       'Language Sylvan (not on the sheet)',
       'Language Undercommon (not on the sheet)',
@@ -141,8 +149,8 @@ describe('drafting the import into a PC', () => {
       definition: { name: 'Fly', level: 3 },
       usesSpellSlot: true,
     })
-    const draft = draftImport(record(cassian), readSheet(sheet), catalog)
-    const spellCount = cassian.stats!.spells!.length
+    const draft = draftImport(record(cassianAt5), readSheet(sheet), catalog)
+    const spellCount = cassianAt5.stats.spells!.length
     expect(draft.edits).toEqual([
       {
         op: 'set',
@@ -175,8 +183,8 @@ describe('drafting the import into a PC', () => {
     sheet.classSpells[0]!.spells = sheet.classSpells[0]!.spells.filter(
       (spell) => spell.definition.name !== 'Hex',
     )
-    const draft = draftImport(record(cassian), readSheet(sheet), catalog)
-    const at = cassian.stats!.spells!.findIndex((entry) => entry.spell.key === 'hex')
+    const draft = draftImport(record(cassianAt5), readSheet(sheet), catalog)
+    const at = cassianAt5.stats.spells!.findIndex((entry) => entry.spell.key === 'hex')
     expect(draft.edits).toEqual([
       {
         op: 'remove',

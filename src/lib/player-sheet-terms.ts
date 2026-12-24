@@ -27,7 +27,7 @@ export function termTexts(sheet: Sheet): Record<string, string> {
     slot: 'Casting a spell uses up one slot of the spell’s level or higher. A higher slot often makes the spell stronger. All your slots come back after a long rest.',
     death:
       'At 0 HP you roll a d20 at the start of each of your turns. 10 or higher is a success. Three successes and you’re stable; three failures and you die.',
-    prepared: `You know more spells than you can have ready. After a long rest you choose which ones are prepared; only those can be cast.${
+    prepared: `Your class has more spells than you can have ready. You choose which ones are prepared, and only those can be cast.${
       always.length
         ? ` ${always.join(' and ')} ${always.length === 1 ? 'is' : 'are'} always prepared and ${always.length === 1 ? 'doesn’t' : 'don’t'} count.`
         : ''

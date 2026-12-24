@@ -1,4 +1,4 @@
-import { Check, CircleHelp } from 'lucide-react'
+import { Check, CircleHelp, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { HP_CONTROLS, type PlaySettings } from '#/lib/player-sheet-settings'
@@ -7,6 +7,7 @@ import { cn } from '#/lib/utils'
 import { BottomSheet } from './bottom-sheet'
 import { PlayButton } from './controls'
 import { HomeScreenSection } from './home-screen-section'
+import { canStayAwake } from './use-awake'
 
 const GROUP_TITLE = 'text-muted-foreground text-xs font-bold tracking-wider uppercase'
 const ROW =
@@ -73,6 +74,23 @@ export function SettingsSheet({
           )
         })}
       </section>
+
+      {canStayAwake() ? (
+        <section className="grid gap-1.5">
+          <h3 className={GROUP_TITLE}>Screen</h3>
+          <SwitchRow
+            icon={<Sun aria-hidden className="size-5 shrink-0" />}
+            label="Keep the screen on"
+            description={
+              settings.awake
+                ? 'On: your phone doesn’t lock while the sheet is open. It uses more battery.'
+                : 'Off: your phone locks by itself, as usual.'
+            }
+            on={settings.awake}
+            onToggle={() => onChange({ awake: !settings.awake })}
+          />
+        </section>
+      ) : null}
 
       <section className="grid gap-1.5">
         <h3 className={GROUP_TITLE}>Help</h3>

@@ -236,6 +236,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/items/flask-of-never-ending-booze.webp',
   },
   {
+    id: 'items-bottle-of-seaweed-booze',
+    role: 'avatar',
+    logicalSource: '/assets/items/bottle-of-seaweed-booze.webp',
+    repositoryPath: 'assets/images/content/items/bottle-of-seaweed-booze.webp',
+  },
+  {
+    id: 'items-shell-of-the-hundredth-ask',
+    role: 'avatar',
+    logicalSource: '/assets/items/shell-of-the-hundredth-ask.webp',
+    repositoryPath: 'assets/images/content/items/shell-of-the-hundredth-ask.webp',
+  },
+  {
     id: 'items-explosive-goblin-excrement-bottle',
     role: 'avatar',
     logicalSource: '/assets/items/explosive-goblin-excrement-bottle.webp',

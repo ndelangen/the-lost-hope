@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import {
   addCondition,
+  adjustExhaustion,
+  addSpellEffect,
+  adjustTokens,
+  gainInspiration,
   countOf,
   moveItem,
   moveTargets,
@@ -12,6 +16,7 @@ import {
   adjustItem,
   adjustSlot,
   cast,
+  canToggle,
   castOptions,
   companionNow,
   changeCoins,
@@ -32,10 +37,13 @@ import {
   useItem,
   heal,
   hpAfterDamage,
+  keepConcentration,
   longRest,
+  recoverSlots,
   removeItem,
   setTemp,
   shortRest,
+  slotRecoveries,
   slotsLeft,
   spendHitDie,
   spendPool,
@@ -65,7 +73,7 @@ const rules: PlayRules = {
   ],
   conModifier: 2,
   companion: { spell: 'steed', name: 'Your steed' },
-  preparedLimit: 2,
+  preparing: [{ limit: 2, spells: ['bless', 'faith', 'aid', 'detect'], swapsOne: true }],
   spells: {
     smite: {
       key: 'smite',
@@ -97,12 +105,13 @@ describe('damage', () => {
   })
 
   it('asks for a Constitution save while concentrating: half the damage, at least 10', () => {
-    expect(takeDamage(blessed(), rules, 8).state.concentrationCheck).toEqual({ damage: 8, dc: 10 })
-    expect(takeDamage(blessed(), rules, 30).state.concentrationCheck).toEqual({
-      damage: 30,
-      dc: 15,
-    })
-    expect(takeDamage(fresh(), rules, 8).state.concentrationCheck).toBeUndefined()
+    expect(takeDamage(blessed(), rules, 8).state.concentrationChecks).toEqual([
+      { damage: 8, dc: 10 },
+    ])
+    expect(takeDamage(blessed(), rules, 30).state.concentrationChecks).toEqual([
+      { damage: 30, dc: 15 },
+    ])
+    expect(takeDamage(fresh(), rules, 8).state.concentrationChecks).toBeUndefined()
   })
 
   it('starts death saves at 0 HP and ends concentration', () => {
@@ -256,7 +265,7 @@ describe('casting', () => {
     )
     const lost = endConcentration(takeDamage(blessed(), rules, 5).state, rules, true)
     expect(lost.state.concentration).toBeUndefined()
-    expect(lost.state.concentrationCheck).toBeUndefined()
+    expect(lost.state.concentrationChecks).toBeUndefined()
   })
 
   it('fixes a slot count by hand within its limits', () => {
@@ -267,7 +276,7 @@ describe('casting', () => {
 
 describe('abilities, pools and effects', () => {
   it('spends a use and leaves a lingering ability on you', () => {
-    const { state } = spendUse(fresh(), rules, 'sense', {
+    const { state } = spendUse(fresh(), rules, 'sense', undefined, {
       id: 'sensing',
       duration: '10 minutes',
       about: { kind: 'ability', key: 'sense' },
@@ -289,7 +298,7 @@ describe('abilities, pools and effects', () => {
   })
 
   it('ends your own Poisoned for 5 points', () => {
-    const poisoned = addCondition(fresh(), 'p1', 'poisoned', 'Poisoned').state
+    const poisoned = addCondition(fresh(), rules, 'p1', 'poisoned', 'Poisoned').state
     const { state, said } = curePoison(poisoned, rules, 'hands')
     expect(state.effects).toEqual([])
     expect(state.spentPools.hands).toBe(5)
@@ -297,7 +306,7 @@ describe('abilities, pools and effects', () => {
   })
 
   it('ends one effect by its id and leaves the others', () => {
-    const both = addEffect(addCondition(fresh(), 'p1', 'prone', 'Prone').state, {
+    const both = addEffect(addCondition(fresh(), rules, 'p1', 'prone', 'Prone').state, {
       id: 'b1',
       name: 'Bless',
       duration: '1 minute',
@@ -465,6 +474,7 @@ describe('rests', () => {
         spentHitDice: { 10: 3 },
         exhaustion: 2,
       },
+      rules,
       'p1',
       'poisoned',
       'Poisoned',
@@ -481,7 +491,7 @@ describe('rests', () => {
       spentHitDice: {},
     })
     expect(state.concentration).toBeUndefined()
-    expect(state.concentrationCheck).toBeUndefined()
+    expect(state.concentrationChecks).toBeUndefined()
     expect(state.effects).toHaveLength(1)
   })
 })
@@ -526,11 +536,25 @@ describe('counts, inspiration and exhaustion', () => {
     expect(regain(spent, rules, { slot: 2 }).state).toBe(spent)
   })
 
-  it('spends Heroic Inspiration, and cannot give it to yourself', () => {
+  it('notes Heroic Inspiration when the DM awards it, and spends it', () => {
+    expect(gainInspiration(fresh())).toMatchObject({
+      state: { inspiration: true },
+      said: 'You have Heroic Inspiration.',
+    })
     const spent = spendInspiration(fresh({ inspiration: true }))
     expect(spent.state.inspiration).toBe(false)
     expect(spent.said).toBe('You used your Heroic Inspiration.')
     expect(spendInspiration(fresh()).state.inspiration).toBe(false)
+  })
+
+  it('counts tokens one at a time, never below 0', () => {
+    expect(adjustTokens(fresh(), 'dmTokens', 1)).toMatchObject({
+      state: { dmTokens: 1 },
+      said: 'You have 1 DM token.',
+    })
+    expect(adjustTokens(fresh({ curseTokens: 1 }), 'curseTokens', -1).state.curseTokens).toBe(0)
+    const none = fresh()
+    expect(adjustTokens(none, 'curseTokens', -1).state).toBe(none)
   })
 
   it('spends a DM token for Advantage, and has none to spend at 0', () => {
@@ -603,5 +627,160 @@ describe('a companion you keep', () => {
   it('is whole again after a long rest', () => {
     const hurt = hurtCompanion(freshState(keeper), keeper, 7, 30).state
     expect(longRest(hurt, keeper).state.companion).toBeUndefined()
+  })
+})
+
+describe('a spell on yourself', () => {
+  const how = { id: 'one', duration: 'Concentration, up to 10 minutes' }
+  const shielded = () => cast(fresh(), rules, 'faith', 'slot', 1, how).state
+  const onYou = (state: PlayState) => state.effects.map(({ about }) => about.key)
+
+  it('goes on you when you cast it on yourself, once', () => {
+    expect(onYou(shielded())).toEqual(['faith'])
+    expect(onYou(cast(shielded(), rules, 'faith', 'slot', 1, how).state)).toEqual(['faith'])
+    expect(onYou(cast(fresh(), rules, 'faith', 'slot', 1).state)).toEqual([])
+  })
+
+  it('ends with your concentration: stopped, replaced or slept off', () => {
+    expect(onYou(endConcentration(shielded(), rules, true).state)).toEqual([])
+    expect(onYou(cast(shielded(), rules, 'bless', 'slot', 1).state)).toEqual([])
+    expect(onYou(longRest(shielded(), rules).state)).toEqual([])
+  })
+
+  it('ends when you get back up from 0 HP, unless you never hit 0', () => {
+    const down = takeDamage(shielded(), rules, 99).state
+    expect(onYou(heal(down, rules, 5).state)).toEqual([])
+    expect(onYou(deathSave(down, 'twenty').state)).toEqual([])
+    expect(onYou(dropToOneInstead(down, rules, 'relentless').state)).toEqual(['faith'])
+    expect(onYou(longRest(deathSave(down, 'success').state, rules).state)).toEqual([])
+  })
+
+  it('stays when a friend holds it, whatever you concentrate on', () => {
+    const noted = addSpellEffect(blessed(), 'faith', 'Shield of Faith', how).state
+    expect(onYou(endConcentration(noted, rules, false).state)).toEqual(['faith'])
+  })
+})
+
+describe('swapping prepared spells', () => {
+  const list = rules.preparing[0]!
+  const full = fresh({ prepared: ['bless', 'faith'] })
+
+  it('picks freely until the list is full, then only with a swap', () => {
+    expect(canToggle(fresh({ prepared: ['bless'] }), list, 'bless')).toBe(true)
+    expect(canToggle(full, list, 'bless')).toBe(false)
+    expect(canToggle(full, list, 'aid')).toBe(false)
+    expect(canToggle(full, { ...list, swapsOne: false }, 'bless')).toBe(true)
+  })
+
+  it('swaps one spell and no second', () => {
+    const before = full.prepared
+    expect(canToggle(full, list, 'bless', before)).toBe(true)
+    const out = togglePrepared(full, rules, 'bless')
+    expect(canToggle(out, list, 'faith', before)).toBe(false)
+    expect(canToggle(out, list, 'bless', before)).toBe(true)
+    const swapped = togglePrepared(out, rules, 'aid')
+    expect(canToggle(swapped, list, 'aid', before)).toBe(true)
+    expect(canToggle(swapped, list, 'faith', before)).toBe(false)
+  })
+
+  it('counts each class against its own limit', () => {
+    const two = {
+      ...rules,
+      preparing: [
+        { limit: 1, spells: ['bless'], swapsOne: false },
+        { limit: 1, spells: ['aid', 'faith'], swapsOne: false },
+      ],
+    }
+    const one = togglePrepared(fresh(), two, 'aid')
+    expect(togglePrepared(one, two, 'faith').prepared).toEqual(['aid'])
+    expect(togglePrepared(one, two, 'bless').prepared).toEqual(['aid', 'bless'])
+  })
+})
+
+describe('what ends concentration', () => {
+  const brief = {
+    ...rules,
+    spells: { ...rules.spells, bless: { ...rules.spells.bless!, brief: true as const } },
+  }
+
+  it('ends it when a condition leaves you unable to act, not for any other', () => {
+    const stunned = addCondition(blessed(), rules, 'c', 'stunned', 'Stunned')
+    expect(stunned.state.concentration).toBeUndefined()
+    expect(stunned.said).toBe('You’re Stunned. Your concentration on Bless ended.')
+    expect(addCondition(blessed(), rules, 'c', 'prone', 'Prone').state.concentration?.spell).toBe(
+      'bless',
+    )
+  })
+
+  it('ends a spell of minutes on a short rest, and leaves one of hours', () => {
+    expect(shortRest(blessed(), brief).state.concentration).toBeUndefined()
+    expect(shortRest(blessed(), rules).state.concentration?.spell).toBe('bless')
+  })
+
+  it('asks for a save per hit, and drops them all when one fails', () => {
+    const twice = takeDamage(takeDamage(blessed(), rules, 8).state, rules, 30).state
+    expect(twice.concentrationChecks).toEqual([
+      { damage: 8, dc: 10 },
+      { damage: 30, dc: 15 },
+    ])
+    expect(keepConcentration(twice).concentrationChecks).toEqual([{ damage: 30, dc: 15 }])
+    expect(endConcentration(twice, rules, true).state.concentrationChecks).toBeUndefined()
+  })
+})
+
+describe('damage that kills', () => {
+  it('kills outright when what is left reaches the maximum, temp HP first', () => {
+    const hurt = fresh({ hp: 16, temp: 4 })
+    expect(takeDamage(hurt, rules, 79).state).toMatchObject({ hp: 0, dead: false })
+    expect(takeDamage(hurt, rules, 80).state).toMatchObject({ hp: 0, dead: true })
+    const down = takeDamage(fresh(), rules, 60).state
+    expect(takeDamage(down, rules, 59).state.dead).toBe(false)
+    expect(takeDamage(down, rules, 60).state.dead).toBe(true)
+  })
+
+  it('counts a critical hit at 0 HP as two failures', () => {
+    const down = takeDamage(fresh(), rules, 60).state
+    expect(takeDamage(down, rules, 5, true).state.dying?.failures).toBe(2)
+    expect(takeDamage({ ...down, stable: true }, rules, 5, true).state.dying?.failures).toBe(2)
+  })
+})
+
+describe('features at a rest', () => {
+  const wizard = (levels: number) => ({
+    ...rules,
+    slots: [4, 3, 2],
+    limited: {
+      ...rules.limited,
+      recovery: { key: 'recovery', name: 'Arcane Recovery', max: 1, shortRest: 'none' as const },
+    },
+    slotRecovery: { key: 'recovery', levels },
+  })
+
+  it('offers the ways to fill the recovered levels, once per long rest', () => {
+    const spent = fresh({ spentSlots: { 1: 2, 2: 1 } })
+    expect(slotRecoveries(spent, wizard(1))).toEqual([{ 1: 1 }])
+    expect(slotRecoveries(spent, wizard(2))).toEqual([{ 2: 1 }, { 1: 2 }])
+    expect(slotRecoveries(fresh(), wizard(2))).toEqual([])
+    const { state, said } = recoverSlots(spent, wizard(2), { 1: 2 })
+    expect(state.spentSlots).toEqual({ 1: 0, 2: 1 })
+    expect(said).toBe('Arcane Recovery: you got 2 level 1 slots back.')
+    expect(slotRecoveries(state, wizard(2))).toEqual([])
+    expect(longRest(state, wizard(2)).state.spentUses).toEqual({})
+  })
+
+  it('gives Heroic Inspiration on a long rest only to those who have the trait', () => {
+    expect(longRest(fresh(), { ...rules, inspiredByRest: true }).state.inspiration).toBe(true)
+    expect(longRest(fresh(), rules).state.inspiration).toBe(false)
+  })
+})
+
+describe('exhaustion by hand', () => {
+  it('goes up and down between none and six, and says when it kills', () => {
+    const one = adjustExhaustion(fresh(), 1)
+    expect(one).toMatchObject({ state: { exhaustion: 1 }, said: 'Your exhaustion is 1.' })
+    expect(adjustExhaustion(one.state, -1).said).toBe('Your exhaustion is gone.')
+    expect(adjustExhaustion(fresh(), -1).said).toBe('')
+    expect(adjustExhaustion(fresh({ exhaustion: 5 }), 1).said).toContain('you die')
+    expect(adjustExhaustion(fresh({ exhaustion: 6 }), 1).state.exhaustion).toBe(6)
   })
 })

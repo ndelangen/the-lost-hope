@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { LiveFightSheets } from '#/components/live-holdings'
 import type { FightSheets } from '#/components/live-store/fight-sheets'
-import { abilityKey } from '#/lib/ability-key'
+import { abilityKey, countedUses } from '#/lib/ability-key'
 import { buildAgentRequest } from '#/lib/agent-request'
 import { concentrationDc } from '#/lib/concentration'
 import { resolveScene } from '#/lib/dm-campaign'
@@ -50,6 +50,7 @@ import {
   setLetter,
   setStat,
   setUses,
+  slotKey,
   spendUse,
   startDying,
   stepTurn,
@@ -69,6 +70,7 @@ import {
 import { focusShortcut, type EncounterDrawer } from '#/lib/encounter-focus'
 import { pcKeyOf, sheetInFight, splitTargets, type SheetInFight } from '#/lib/encounter-live-pcs'
 import { enemyLetters } from '#/lib/player-turn-order'
+import { isCreature } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
 import { AddEnemiesSheet } from './add-enemies-sheet'
@@ -161,11 +163,7 @@ export function LiveFight({
   for (const combatant of combatants) {
     const pc = pcKeyOf(combatant.id)
     const view = pc ? fightSheets?.views[pc] : undefined
-    if (view)
-      sheets.set(
-        combatant.id,
-        sheetInFight(view, liveStats(combatant.start, values[combatant.id]).ac),
-      )
+    if (view) sheets.set(combatant.id, sheetInFight(view, values[combatant.id]?.ac))
   }
   const allies = scene ? sceneAllies(scene) : undefined
   const letters = enemyLetters(turnOrderInputs(encounter, allies))
@@ -340,8 +338,8 @@ export function LiveFight({
   ): { counts: Record<string, UseCount | undefined>; actions: CombatantActions } => ({
     counts: Object.fromEntries(
       (row.stats?.abilities ?? []).map((ability) => {
-        const key = abilityKey(ability.timing, ability.name)
-        return [key, remainingUses(ability.uses, values[row.id], key)]
+        const { key, uses } = countedUses(ability, row.stats?.abilities ?? [])
+        return [abilityKey(ability.timing, ability.name), remainingUses(uses, values[row.id], key)]
       }),
     ),
     actions: {
@@ -463,6 +461,14 @@ export function LiveFight({
     />
   )
 
+  /** A creature's own spell slots, by level: a PC's are on their sheet. */
+  const slotsOf = (row: RosterRow) =>
+    row.stats && isCreature(row.stats)
+      ? (row.stats.spellSlots ?? []).map((max, index) =>
+          remainingUses(max, values[row.id], slotKey(index + 1))!,
+        )
+      : []
+
   const panelFor = (row: RosterRow) => {
     const { counts, actions } = controlsFor(row)
     return (
@@ -471,6 +477,8 @@ export function LiveFight({
         isActive={row.id === active}
         live={row.live}
         fromSheet={sheets.has(row.id)}
+        sheetSlots={sheets.get(row.id)?.slots}
+        slots={slotsOf(row)}
         counts={counts}
         openAbility={openAbility}
         actions={actions}

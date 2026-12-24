@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createNPC } from '#/definitions/npc.ts'
 
@@ -95,6 +96,7 @@ export default createNPC({
       stealth: 'proficient',
     },
     senses: { blindsight: 30 },
+    spellSlots: [4, 3, 3],
     abilities: [
       {
         key: 'spellcasting',
@@ -104,13 +106,13 @@ export default createNPC({
         text: [
           'A 6th-level cleric of the Trickery domain. Spell save ',
           { dc: 'wis' },
-          '. His spell slots are 1st ×4, 2nd ×3 and 3rd ×3; the uses on his spells below are how those slots split in a fight. ',
+          '. He casts any of his spells from any slot of its level or higher. ',
           { ability: 'disguise-self' },
           ', ',
           { ability: 'invisibility' },
           ' and ',
           { ability: 'pass-without-trace' },
-          ' are for outside a fight and come out of the same slots, so each casting means one fewer of another spell of that level or higher. ',
+          ' are for outside a fight and come out of the same slots. ',
           { ability: 'sacred-flame' },
           ', ',
           { ability: 'guidance' },
@@ -188,8 +190,7 @@ export default createNPC({
             also: [{ effect: 'commanded' }],
           },
         },
-        uses: 2,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.command,
         effects: [
           {
             key: 'commanded',
@@ -217,8 +218,7 @@ export default createNPC({
             also: [{ effect: 'held' }],
           },
         },
-        uses: 2,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.hold_person,
         effects: [
           {
             key: 'held',
@@ -259,8 +259,7 @@ export default createNPC({
           },
           onSuccess: 'half',
         },
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.spirit_guardians,
         effects: [],
       },
       {
@@ -269,18 +268,18 @@ export default createNPC({
         timing: 'action',
         icon: 'gi/GiBreakingChain',
         text: [
-          'Chooses one creature, object or magical effect up to 120 ft. away. Every spell of 3rd level or lower on it ends. For each stronger spell he rolls d20 ',
+          'Chooses one creature, object or magical effect up to 120 ft. away. Every spell of level 3 or lower on it ends. For each stronger spell he rolls d20 ',
           { mod: 'wis' },
           ' against 10 + that spell’s level, and the spell ends if he matches or beats it.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.dispel_magic,
       },
       {
         key: 'invisibility',
         name: 'Invisibility',
         timing: 'action',
         icon: 'gi/GiInvisible',
+        slotSpell: libraryRefs.spells.invisibility,
         text: ['Touches himself or a willing creature, which turns ', { effect: 'invisible' }, '.'],
         effects: [
           {
@@ -302,6 +301,7 @@ export default createNPC({
         name: 'Pass without Trace',
         timing: 'action',
         icon: 'gi/GiFootprint',
+        slotSpell: libraryRefs.spells.pass_without_trace,
         text: [
           'For up to 1 hour (',
           refs.rules.concentration,
@@ -315,6 +315,7 @@ export default createNPC({
         name: 'Disguise Self',
         timing: 'action',
         icon: 'gi/GiDoubleFaceMask',
+        slotSpell: libraryRefs.spells.disguise_self,
         text: [
           'For 1 hour he, his clothes and his gear look different: up to 1 ft. shorter or taller, heavier or lighter, but still the same kind of body. It is an illusion, so a hand that touches it feels what is really there. A creature that uses its action to ',
           refs.rules.study,
@@ -382,8 +383,7 @@ export default createNPC({
           refs.rules.concentration,
           ').',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.spiritual_weapon,
       },
       {
         key: 'healing-word',
@@ -396,8 +396,7 @@ export default createNPC({
           { mod: 'wis' },
           ' HP.',
         ],
-        uses: 2,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.healing_word,
       },
       {
         key: 'mass-healing-word',
@@ -410,8 +409,7 @@ export default createNPC({
           { mod: 'wis' },
           ' HP. He uses it to stand knocked-down snatchers back up.',
         ],
-        uses: 1,
-        recharge: 'Long rest',
+        slotSpell: libraryRefs.spells.mass_healing_word,
       },
       {
         key: 'invoke-duplicity',

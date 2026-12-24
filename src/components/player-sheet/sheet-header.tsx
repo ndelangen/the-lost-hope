@@ -1,10 +1,23 @@
-import { ArrowLeftRight, Cloud, CloudOff, Heart, Settings, ShieldPlus, Undo2 } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  Cloud,
+  CloudOff,
+  Heart,
+  Settings,
+  ShieldPlus,
+  Undo2,
+  X,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
+import type { PlayEffect } from '#/lib/player-sheet'
+import type { AcPart } from '#/lib/player-sheet-rolls'
+import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
+import { PlayButton } from './controls'
 import { TONE_TEXT } from './tones'
 
 const ICON_BUTTON =
@@ -12,7 +25,7 @@ const ICON_BUTTON =
 
 /**
  * The top of the sheet, always in reach: who you are, whether your changes are saved, your undo
- * history and settings, your hit points as one big button, and your AC. The HP pad opens right
+ * history and settings, your hit points as one big button, and your AC, which opens what makes it up. The HP pad opens right
  * under it.
  */
 export function SheetHeader({
@@ -23,7 +36,8 @@ export function SheetHeader({
   maxHp,
   temp,
   ac,
-  armor,
+  normalAc,
+  onAc,
   padOpen,
   loose,
   unsaved,
@@ -32,6 +46,8 @@ export function SheetHeader({
   settingsOpen,
   onHistory,
   onSettings,
+  brief,
+  onEnd,
   onTogglePad,
   onSwitch,
   children,
@@ -42,8 +58,10 @@ export function SheetHeader({
   hp: number
   maxHp: number
   temp: number
+  /** Your AC right now, and without the spells on you. */
   ac: number
-  armor?: string
+  normalAc: number
+  onAc: () => void
   padOpen: boolean
   /** Something taller than a phone is open under the header: scroll with the page, don't pin. */
   loose: boolean
@@ -55,6 +73,9 @@ export function SheetHeader({
   settingsOpen: boolean
   onHistory: () => void
   onSettings: () => void
+  /** What changes your AC for a round only, each with its own button to end it. */
+  brief: readonly AcPart[]
+  onEnd: (effect: PlayEffect) => void
   /** Leave out when hit points are changed somewhere else: the box then only shows them. */
   onTogglePad?: () => void
   onSwitch: () => void
@@ -182,16 +203,44 @@ export function SheetHeader({
               <i className="block h-full bg-sky-400" style={{ width: `${tempShare}%` }} />
             </span>
           </HpBox>
-          <div
-            title={armor}
-            className="bg-card grid min-w-[58px] place-items-center content-center rounded-2xl border-2 px-2 py-1"
+          <button
+            type="button"
+            aria-label={`Armour Class ${ac}${ac === normalAc ? '' : `, normally ${normalAc}`}. Tap for what makes it up.`}
+            onClick={onAc}
+            className={cn(
+              'bg-card grid min-w-[58px] cursor-pointer place-items-center content-center rounded-2xl border-2 px-2 py-1',
+              ac !== normalAc && 'border-amber-400',
+            )}
           >
             <span className="text-muted-foreground text-[11px] font-bold tracking-wider uppercase">
               AC
             </span>
-            <b className="text-[22px] leading-tight tabular-nums">{ac}</b>
-          </div>
+            <b
+              className={cn(
+                'text-[22px] leading-tight tabular-nums',
+                ac !== normalAc && TONE_TEXT.cond,
+              )}
+            >
+              {ac}
+            </b>
+          </button>
         </div>
+        {brief.map(({ effect, by }) => (
+          <div
+            key={effect.id}
+            className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-amber-400 bg-amber-400/10 py-0.5 pr-1 pl-3 text-sm"
+          >
+            <span className="min-w-0 flex-1 truncate">
+              <b>
+                {effect.name} {signed(by)} AC
+              </b>{' '}
+              until your next turn
+            </span>
+            <PlayButton size="sm" aria-label={`${effect.name} ended`} onClick={() => onEnd(effect)}>
+              <X aria-hidden /> Ended
+            </PlayButton>
+          </div>
+        ))}
         {children}
       </div>
     </header>

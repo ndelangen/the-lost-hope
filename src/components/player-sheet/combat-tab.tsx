@@ -1,18 +1,14 @@
-import { Ban, Sparkle, Undo2 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Ban, ListChecks } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { RuleTerm } from '#/components/rule-term'
 import {
   addCondition,
-  adjustPact,
-  adjustSlot,
+  adjustExhaustion,
   adjustUses,
   endEffect,
   newEffectId,
-  pactLeft,
-  regain,
-  slotsLeft,
   usesLeft,
   type PlayEffect,
 } from '#/lib/player-sheet'
@@ -20,9 +16,11 @@ import {
   actionsByCost,
   availability,
   backText,
+  pinnedFirst,
   sheetActions,
   type TurnCost,
 } from '#/lib/player-sheet-actions'
+import type { SheetAbility } from '#/lib/player-sheet-build'
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { standingLines } from '#/lib/player-sheet-reminders'
 import { cantAct, speedNow } from '#/lib/player-sheet-rolls'
@@ -31,13 +29,13 @@ import { cn } from '#/lib/utils'
 
 import { ActionList } from './action-list'
 import { ActionRow, CostMarker } from './action-row'
-import { Pips, PlayButton } from './controls'
+import { Pips } from './controls'
 import { EffectsSection } from './effects-section'
 import { Hint, Inline, RowList, SheetSection } from './layout'
 import { NumbersStrip } from './numbers-strip'
 import { SavesGrid } from './saves-grid'
+import { SlotLine } from './slot-line'
 import { COLUMN, type TabProps } from './tab-props'
-import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
 /** What anyone can do on their turn, in the order the rules list them. */
@@ -54,20 +52,22 @@ const BASIC_ACTIONS: readonly RuleKey[] = [
   'utilize',
   'grapple',
   'shove',
-  'opportunity_attack',
 ]
 
 /**
  * The Combat panel answers "what can I do right now?": everything you can do as three lists
  * (damage first and on screen without scrolling, then healing and utility), each row showing what
  * it costs on your turn and dimmed with the reason when it can't be done at this moment, beside
- * what is on you and your slots. Whose turn it is stays with the table.
+ * what is on you. The slots you have left stand right above. Whose turn it is stays with the table.
  */
 export function CombatTab({
   catalogue,
   conditions,
   describeEffect,
   companion,
+  onPrepare,
+  pins,
+  onPin,
   ...tab
 }: TabProps & {
   /** Every item a bag can hold, for the potions in it; undefined while the list loads. */
@@ -78,8 +78,14 @@ export function CombatTab({
   describeEffect: (effect: PlayEffect) => ReactNode
   /** The companion's part of the sheet, when the character has one. */
   companion: ReactNode
+  /** Go and choose prepared spells. */
+  onPrepare: () => void
+  /** What the player pinned, kept on this device. */
+  pins: readonly string[]
+  onPin: (id: string) => void
 }) {
   const { sheet, state, open, onOpen, act, quiet } = tab
+  const [showAll, setShowAll] = useState<readonly TurnCost[]>([])
   const blocked = state.dead ? 'You died.' : cantAct(state)
   const speed = speedNow(sheet.speed, state)
   const lists = actionsByCost(sheetActions(sheet, state, catalogue)).map((list) => ({
@@ -87,11 +93,17 @@ export function CombatTab({
     ready: list.actions.filter((action) => availability(action, sheet, state).can).length,
   }))
   const costList = (cost: TurnCost) => lists.find((list) => list.cost === cost)!
-  const always = [...sheet.automatic, ...sheet.traits]
+  const always: readonly (SheetAbility & { spends?: string })[] = [
+    ...sheet.automatic,
+    ...sheet.traits,
+  ]
 
   /** One turn cost's list. Only the action list shows when it is empty. */
   const costSection = (cost: TurnCost) => {
     const list = costList(cost)
+    const opened = open?.startsWith('combat:') ? open.slice('combat:'.length) : undefined
+    const { shown, rest } = pinnedFirst(list.actions, pins, opened)
+    const whole = showAll.includes(cost)
     if (!list.actions.length && cost !== 'action') return null
     return (
       <SheetSection
@@ -119,12 +131,30 @@ export function CombatTab({
           )}
         >
           <ActionList
-            actions={list.actions}
+            actions={whole ? [...shown, ...rest] : shown}
+            pins={pins}
+            onPin={(id) => {
+              // The list stays whole while you pick your pins.
+              if (!whole) setShowAll([...showAll, cost])
+              onPin(id)
+            }}
             place="combat"
             where="fight"
             tab={tab}
             empty="Nothing of yours takes your action. Anyone can still Dash, Dodge, Help or Hide."
           />
+          {rest.length ? (
+            <button
+              type="button"
+              aria-expanded={whole}
+              onClick={() =>
+                setShowAll(whole ? showAll.filter((each) => each !== cost) : [...showAll, cost])
+              }
+              className="text-muted-foreground min-h-11 w-full cursor-pointer text-[13px] font-semibold underline underline-offset-2"
+            >
+              {whole ? 'Show only my pins' : `Show ${rest.length} more`}
+            </button>
+          ) : null}
         </div>
       </SheetSection>
     )
@@ -142,11 +172,25 @@ export function CombatTab({
           {blocked}
         </p>
       ) : null}
+      <div className="grid gap-1.5 md:col-span-2">
+        <SlotLine {...tab} />
+        {sheet.known.length ? (
+          <button
+            type="button"
+            onClick={onPrepare}
+            className="text-muted-foreground -my-1 flex min-h-9 cursor-pointer items-center gap-1.5 justify-self-end px-1 text-[13px] font-semibold underline underline-offset-2"
+          >
+            <ListChecks aria-hidden className="size-4" /> Prepared spells: {state.prepared.length}{' '}
+            of {sheet.preparedLimit}
+          </button>
+        ) : null}
+      </div>
       {/* Your action and your bonus action come first at every width: on a phone before what is
           on you, and from tablet width side by side across both columns. */}
       <div className="grid min-w-0 grid-cols-1 gap-[18px] md:col-span-2 md:grid-cols-2 md:items-start">
         {costSection('action')}
         {costSection('bonus')}
+        {costSection('free')}
       </div>
       <div className={COLUMN}>
         <EffectsSection
@@ -166,85 +210,10 @@ export function CombatTab({
           }
           onAdd={(condition) => {
             const id = newEffectId()
-            act((current) => addCondition(current, id, condition.key, condition.name))
+            act((current) => addCondition(current, sheet, id, condition.key, condition.name))
           }}
+          onExhaustion={(by) => act((current) => adjustExhaustion(current, by), { keepOpen: true })}
         />
-        {sheet.slots.length || sheet.pact ? (
-          <SheetSection
-            title={
-              <>
-                <Sparkle aria-hidden />
-                <Term at="slots" term="slot">
-                  Spell slots
-                </Term>
-              </>
-            }
-          >
-            <TermNote at="slots" />
-            <ul className="bg-card divide-border m-0 list-none divide-y rounded-2xl border p-0">
-              {sheet.pact ? (
-                <li className="flex min-h-11 items-center gap-1 pr-1.5 pl-3">
-                  <b className="min-w-0 flex-1 text-[15px] leading-tight">
-                    Pact Magic, level {sheet.pact.level}{' '}
-                    <span className="text-muted-foreground text-[13px] font-semibold tabular-nums">
-                      {pactLeft(state, sheet)} of {sheet.pact.count}
-                    </span>
-                  </b>
-                  <Pips
-                    max={sheet.pact.count}
-                    left={pactLeft(state, sheet)}
-                    label="Pact Magic slot"
-                    onChange={(by) => quiet((current) => adjustPact(current, sheet, by))}
-                  />
-                  <PlayButton
-                    size="sm"
-                    variant="plain"
-                    aria-label="One Pact Magic slot back"
-                    disabled={state.spentPact <= 0}
-                    onClick={() => act((current) => regain(current, sheet, { pact: true }))}
-                  >
-                    <Undo2 aria-hidden /> +1
-                  </PlayButton>
-                </li>
-              ) : null}
-              {sheet.slots.map((max, index) => {
-                const level = index + 1
-                const left = slotsLeft(state, sheet, level)
-                return (
-                  // oxlint-disable-next-line react/no-array-index-key -- slot levels are positional
-                  <li key={index} className="flex min-h-11 items-center gap-1 pr-1.5 pl-3">
-                    <b className="min-w-0 flex-1 text-[15px] leading-tight">
-                      Level {level}{' '}
-                      <span className="text-muted-foreground text-[13px] font-semibold tabular-nums">
-                        {left} of {max}
-                      </span>
-                    </b>
-                    <Pips
-                      max={max}
-                      left={left}
-                      label={`Level ${level} slot`}
-                      onChange={(by) => quiet((current) => adjustSlot(current, sheet, level, by))}
-                    />
-                    <PlayButton
-                      size="sm"
-                      variant="plain"
-                      aria-label={`One level ${level} slot back`}
-                      disabled={left >= max}
-                      onClick={() => act((current) => regain(current, sheet, { slot: level }))}
-                    >
-                      <Undo2 aria-hidden /> +1
-                    </PlayButton>
-                  </li>
-                )
-              })}
-            </ul>
-            <Hint>
-              {sheet.pact ? 'Pact Magic slots come back after a short rest. ' : ''}
-              Casting spends a slot for you. “+1” gives one back: for a feature that returns a slot,
-              or a mis-tap.
-            </Hint>
-          </SheetSection>
-        ) : null}
       </div>
 
       <div className={COLUMN}>
@@ -258,8 +227,8 @@ export function CombatTab({
             <RowList>
               {always.map((ability) => {
                 const id = `always:${ability.key}`
-                const limited = sheet.limited[ability.key]
-                const left = limited ? usesLeft(state, sheet, ability.key) : undefined
+                const limited = ability.spends ? sheet.limited[ability.spends] : undefined
+                const left = limited ? usesLeft(state, sheet, limited.key) : undefined
                 return (
                   <ActionRow
                     key={ability.key}
@@ -288,7 +257,7 @@ export function CombatTab({
                             left={left ?? 0}
                             label={ability.name}
                             onChange={(by) =>
-                              quiet((current) => adjustUses(current, sheet, ability.key, by))
+                              quiet((current) => adjustUses(current, sheet, limited.key, by))
                             }
                           />
                         </div>
@@ -318,8 +287,8 @@ export function CombatTab({
             </p>
           ) : null}
           <Hint>
-            Tap one to read what it does. Each is an action unless it says otherwise; Opportunity
-            Attack is a reaction.
+            Tap one to read what it does. Each is an action. Opportunity Attack is in your
+            reactions.
           </Hint>
         </SheetSection>
       </div>

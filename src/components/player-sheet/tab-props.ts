@@ -16,7 +16,13 @@ export type TabProps = {
    */
   act: (
     change: (state: PlayState) => Change,
-    options?: { keepOpen?: boolean; fires?: PlayTrigger; context?: TriggerContext },
+    options?: {
+      keepOpen?: boolean
+      fires?: PlayTrigger
+      context?: TriggerContext
+      /** Something to remember, said under what changed for as long as that shows. */
+      note?: string
+    },
   ) => void
   /** A change too small to announce, such as fixing a count. */
   quiet: (change: (state: PlayState) => PlayState) => void

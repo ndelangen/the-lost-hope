@@ -114,6 +114,7 @@ export function AbilityDetail({
   describe,
   spell,
   className,
+  lead,
   children,
 }: {
   title: ReactNode
@@ -126,6 +127,8 @@ export function AbilityDetail({
   /** Full text and Use for abilities this text refers to. */
   describe?: (key: string) => ReferencedAbility | undefined
   className?: string
+  /** What to choose before reading its steps, such as a spell's level. */
+  lead?: ReactNode
   /** Controls of the page's own for this ability, shown under its rules. */
   children?: ReactNode
 }) {
@@ -157,6 +160,7 @@ export function AbilityDetail({
           </p>
         ) : null}
       </div>
+      {lead}
       <div className={cn(focus ? 'text-base' : 'text-sm')}>
         {steps ? (
           <AbilitySteps steps={steps} block={block} describe={describe} />

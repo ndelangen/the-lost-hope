@@ -6,12 +6,14 @@ import { defineConfig, loadEnv } from 'vite'
 import type { Connect, Plugin } from 'vite'
 
 import { agentRequestsPlugin } from './scripts/agent-requests.ts'
+import { buildId } from './scripts/build-id.ts'
+import { characterFeedbackPlugin } from './scripts/character-feedback.ts'
 import { devRecordsPlugin } from './scripts/dev-records.ts'
 import { dmAuthoringPlugin } from './scripts/dm-authoring.ts'
 import { generateRefs, REFERENCE_SOURCE_PATHS } from './scripts/generate-refs.ts'
 import { iconModulesPlugin } from './scripts/icon-modules.ts'
 import { libraryCatalogPlugin } from './scripts/library-catalog.ts'
-import { playPacksPlugin } from './scripts/play-packs.ts'
+import { DEV_BUILD, playPacksPlugin } from './scripts/play-packs.ts'
 import { readPublicPagePaths } from './scripts/public-page-paths.ts'
 import { HANDOUT_PATHS } from './src/lib/handouts.ts'
 import { SITE_ORIGIN } from './src/lib/site-origin.ts'
@@ -84,7 +86,7 @@ function warmFirstRenderPlugin(): Plugin {
   }
 }
 
-const config = defineConfig(({ mode }) => {
+const config = defineConfig(({ mode, command }) => {
   const publicPagePaths = readPublicPagePaths(process.cwd())
   // Handouts are prerendered so their QR codes work on the live site, but stay out of the sitemap.
   const prerenderedPaths = new Set([...publicPagePaths, ...HANDOUT_PATHS])
@@ -120,6 +122,8 @@ const config = defineConfig(({ mode }) => {
       },
     },
     define: {
+      // `vite dev` serves the packs from the source as it is, so there they never differ.
+      PLAY_BUILD: JSON.stringify(command === 'serve' ? DEV_BUILD : buildId()),
       CORRECTIONS_ACCESS_CODE_DIGEST: JSON.stringify(accessCodeHash),
     },
     // Vite discovers these while serving the first page and then re-bundles dependencies and
@@ -150,6 +154,7 @@ const config = defineConfig(({ mode }) => {
       dmAuthoringPlugin(),
       devRecordsPlugin(),
       agentRequestsPlugin(),
+      characterFeedbackPlugin(),
       playPacksPlugin(),
       iconModulesPlugin(),
       tanstackStart({

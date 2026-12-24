@@ -9,10 +9,12 @@ const view: DmPcView = {
   hp: 12,
   maxHp: 40,
   temp: 0,
+  ac: 18,
   hpPercent: 30,
   hpLevel: 'hurt',
   deathSaves: { successes: 0, failures: 0 },
   effects: [{ id: 'e1', name: 'Prone', detail: 'from you', hidden: false }],
+  slots: [{ name: '1st slots', left: 3, max: 4 }],
   spent: [],
   exhaustion: 0,
   canTire: true,
@@ -22,7 +24,7 @@ const view: DmPcView = {
 }
 
 describe('sheetInFight', () => {
-  it("takes a PC's hit points from the sheet and keeps the fight's AC", () => {
+  it("takes a PC's hit points from the sheet, and the AC the DM set for the fight over the sheet's", () => {
     expect(sheetInFight({ ...view, temp: 5 }, 16).live).toEqual({
       hp: 12,
       maxHp: 40,
@@ -46,7 +48,8 @@ describe('sheetInFight', () => {
     const shown = sheetInFight({ ...view, concentration: 'Bless' }, undefined)
     expect(shown.concentration).toEqual({ on: 'Bless' })
     expect(shown.effects).toEqual(view.effects)
-    expect(shown.live).not.toHaveProperty('ac')
+    expect(shown.slots).toEqual(view.slots)
+    expect(shown.live.ac).toBe(18)
   })
 })
 

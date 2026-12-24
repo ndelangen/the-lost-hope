@@ -115,13 +115,14 @@ export default createArc({
       name: 'An old crystal mine',
       hook: [
         [
-          'The crystal of ',
           refs.vehicles.little_purple,
-          ' was never fully charged. That gives the party a reason to visit ',
+          ' is fully charged since ',
+          refs.events.n2_e232,
+          ', so she no longer needs a crystal. What else could bring the party to ',
           refs.locations.the_old_crystal_mine,
           ' when they reach ',
           refs.locations.rustmoor,
-          '. ',
+          '? ',
           refs.pcs.auren,
           ' can read the dwarven markings inside.',
         ],

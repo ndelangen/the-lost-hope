@@ -8,7 +8,11 @@ export default createEvent({
   mark: { type: 'avatar', of: refs.npcs.onana_tempest },
   notes: [
     [
-      'The party reported the fight at the helm. ',
+      'The party reported the fight at the helm and said they had let ',
+      refs.npcs.ilsa_corrow,
+      ' get away because they chose to save ',
+      refs.vehicles.ride_the_lightning,
+      '. ',
       refs.npcs.onana_tempest,
       ' told them ten of his twenty warships had been seized before his fleet could fire on the flying fortress. The fortress escaped south while his crews fought their own ships. He said ',
       refs.vehicles.ride_the_lightning,

@@ -7,6 +7,7 @@ import {
   addItem,
   cast,
   deathSave,
+  keepConcentration,
   longRest,
   spendDmToken,
   takeDamage,
@@ -15,7 +16,7 @@ import {
   ON_YOU,
   type PlayState,
 } from './player-sheet'
-import { changeOf, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
+import { changeOf, countedAt, fieldsOf, itemRefOf, playStateOf } from './player-sheet-store'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
 const sheet = testPaladinSheet()
@@ -38,6 +39,23 @@ function played(stored: SheetFields, ...actions: ((state: PlayState) => PlayStat
   }
   return { fields, state: playStateOf(fields, sheet.maxHp, explain) }
 }
+
+describe('a sheet stored before a level up', () => {
+  const older = (hp: number): SheetFields => ({ ...freshSheet(hp), maxHp: undefined })
+
+  it('raises the hit points with the maximum, less the damage taken', () => {
+    expect(countedAt('auren', older(51), 61).hp).toBe(61)
+    expect(countedAt('cassian_veyl', older(40), 51).hp).toBe(48)
+  })
+
+  it('counts damage from the maximum, not from more hit points than that', () => {
+    const { fields } = played(countedAt('devan', older(60), 44), (state) => ({
+      ...state,
+      hp: state.hp - 10,
+    }))
+    expect(fields.hp).toBe(34)
+  })
+})
 
 describe('the sheet and the live store', () => {
   it('reads a fresh stored sheet as a rested character', () => {
@@ -67,7 +85,7 @@ describe('the sheet and the live store', () => {
     expect(playStateOf(stored, 60, explain).effects).toEqual([])
     const { fields, state } = played(
       stored,
-      (current) => addCondition(current, 'p1', 'prone', 'Prone').state,
+      (current) => addCondition(current, sheet, 'p1', 'prone', 'Prone').state,
       (current) => longRest(current, sheet).state,
     )
     expect(state.effects.map((effect) => effect.name)).toEqual(['Prone'])
@@ -85,7 +103,7 @@ describe('the sheet and the live store', () => {
       (current) => takeDamage(current, sheet, 12).state,
     )
     expect(fields).toMatchObject({
-      hp: 48,
+      hp: 32,
       spentSlots: { '1': 1 },
       concentration: { spell: { ref: 'spell', key: 'bless' }, level: 1, started: NOW },
       concentrationCheck: { damage: 12, dc: 10 },
@@ -93,10 +111,35 @@ describe('the sheet and the live store', () => {
     expect(state.concentration).toEqual({ spell: 'bless', level: 1 })
   })
 
+  it('stores every save owed, and drops them one by one', () => {
+    const hit = (amount: number) => (current: PlayState) => takeDamage(current, sheet, amount).state
+    const steps = [
+      (current: PlayState) => cast(current, sheet, 'bless', 'slot', 1).state,
+      hit(12),
+      hit(30),
+    ]
+    const { fields, state } = played(fieldsOf(testPaladinStart(sheet)), ...steps)
+    expect(fields.concentrationCheck).toEqual({
+      damage: 12,
+      dc: 10,
+      later: [{ damage: 30, dc: 15 }],
+    })
+    expect(state.concentrationChecks).toHaveLength(2)
+    const once = played(fieldsOf(testPaladinStart(sheet)), ...steps, keepConcentration)
+    expect(once.fields.concentrationCheck).toEqual({ damage: 30, dc: 15 })
+    const twice = played(
+      fieldsOf(testPaladinStart(sheet)),
+      ...steps,
+      keepConcentration,
+      keepConcentration,
+    )
+    expect(twice.fields.concentrationCheck).toBeUndefined()
+  })
+
   it('keeps death saves, and what came of them, across devices', () => {
     const { fields, state } = played(
-      freshSheet(60),
-      (current) => takeDamage(current, sheet, 60).state,
+      freshSheet(sheet.maxHp),
+      (current) => takeDamage(current, sheet, sheet.maxHp).state,
       (current) => deathSave(current, 'success').state,
     )
     expect(fields).toMatchObject({ hp: 0, deathSaves: { successes: 1, failures: 0 } })

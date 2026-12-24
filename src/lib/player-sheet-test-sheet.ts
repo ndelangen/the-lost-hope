@@ -1,33 +1,11 @@
 import pcs from '#/data/pcs/_index'
-import type { PcSpell } from '#/definitions/stat-block'
 
 import { spells } from './library-spells'
 import { playablePc } from './pc-build'
 import { freshState, ON_YOU, type PlayState } from './player-sheet'
 import { buildSheet, lastingEffects, type Sheet } from './player-sheet-build'
 
-/**
- * FOR TESTS ONLY, not canon: Devan's build lists only Divine Smite and Find Steed until the D&D
- * Beyond import fills his spell list, so the sheet's casting, grouping and reminders are
- * tested on his sheet with these paladin spells from the library added.
- */
-const TEST_SPELLS = [
-  'bless',
-  'cure_wounds',
-  'shield_of_faith',
-  'command',
-  'detect_magic',
-  'divine_favor',
-  'heroism',
-  'protection_from_evil_and_good',
-  'searing_smite',
-  'aid',
-  'lesser_restoration',
-  'magic_weapon',
-  'shining_smite',
-]
-
-/** FOR TESTS ONLY: the spells of `TEST_SPELLS` that start prepared. */
+/** FOR TESTS ONLY, not canon: paladin spells he starts with prepared. */
 const TEST_PREPARED = [
   'bless',
   'cure_wounds',
@@ -37,18 +15,13 @@ const TEST_PREPARED = [
   'lesser_restoration',
 ]
 
-/** Devan's sheet with the test spells known. */
+/** Devan's sheet. */
 export function testPaladinSheet(): Sheet {
   const pc = pcs.devan
-  const stats = playablePc(pc)!
-  const extra: PcSpell[] = TEST_SPELLS.map((key) => ({
-    spell: { ref: 'spell', key },
-    class: 'paladin',
-  }))
   return buildSheet({
     key: 'devan',
     pc,
-    stats: { ...stats, spells: [...(stats.spells ?? []), ...extra] },
+    stats: playablePc(pc)!,
     spells,
     lasting: lastingEffects(pc.slug),
   })

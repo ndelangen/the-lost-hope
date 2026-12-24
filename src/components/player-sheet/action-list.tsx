@@ -1,4 +1,4 @@
-import { Focus } from 'lucide-react'
+import { Focus, Pin, PinOff } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { availability, type Availability, type SheetAction } from '#/lib/player-sheet-actions'
@@ -7,6 +7,7 @@ import { signed } from '#/lib/stat-block'
 
 import { ActionDetail } from './action-detail'
 import { ActionRow } from './action-row'
+import { PlayButton } from './controls'
 import { RowList } from './layout'
 import type { TabProps } from './tab-props'
 
@@ -37,6 +38,8 @@ export function ActionList({
   where,
   tab,
   empty,
+  pins,
+  onPin,
 }: {
   actions: readonly SheetAction[]
   /** Names the list among the others on screen, so only one row is open at a time. */
@@ -46,6 +49,9 @@ export function ActionList({
   tab: TabProps
   /** What to say when the list has nothing in it. */
   empty: string
+  /** The ids of what is pinned, and pinning by hand, where the list can be pinned. */
+  pins?: readonly string[]
+  onPin?: (id: string) => void
 }) {
   const { sheet, state, open, onOpen } = tab
   if (!actions.length)
@@ -59,10 +65,12 @@ export function ActionList({
       {actions.map((action) => {
         const can = availability(action, sheet, state, where)
         const id = `${place}:${action.id}`
+        const pinned = Boolean(pins?.includes(action.id))
         return (
           <ActionRow
             key={action.id}
             name={action.name}
+            pinned={pinned}
             icon={action.icon}
             group={action.group}
             summary={summaryOf(action, can)}
@@ -71,7 +79,21 @@ export function ActionList({
             open={open === id}
             onToggle={() => onOpen(id)}
           >
-            <ActionDetail action={action} availability={can} tab={tab} />
+            <ActionDetail
+              action={action}
+              availability={can}
+              tab={tab}
+              footer={
+                onPin ? (
+                  <div className="flex justify-end">
+                    <PlayButton size="sm" variant="plain" onClick={() => onPin(action.id)}>
+                      {pinned ? <PinOff aria-hidden /> : <Pin aria-hidden />}
+                      {pinned ? 'Unpin' : 'Pin to the top'}
+                    </PlayButton>
+                  </div>
+                ) : null
+              }
+            />
           </ActionRow>
         )
       })}

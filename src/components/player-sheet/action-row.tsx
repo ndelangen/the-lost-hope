@@ -1,4 +1,4 @@
-import { Circle, Hourglass, Triangle, TriangleAlert, Undo2 } from 'lucide-react'
+import { Circle, CircleDashed, Hourglass, Pin, Triangle, TriangleAlert, Undo2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { ABILITY_ICONS } from '#/lib/ability-icons'
@@ -19,6 +19,7 @@ export function ActionRow({
   icon,
   group,
   summary,
+  pinned,
   warned,
   dimmed,
   open,
@@ -31,6 +32,8 @@ export function ActionRow({
   group: ActionGroup
   /** The number to roll with, or what is left of it: "+8 · 1d10 + 5", "1 of 2". */
   summary?: ReactNode
+  /** The player keeps it at the top of its list. */
+  pinned?: boolean
   /** Something on you changes its roll. */
   warned?: boolean
   /** Why it can't be done right now, in a word or two. */
@@ -63,6 +66,9 @@ export function ActionRow({
       onToggle={onToggle}
       right={
         <>
+          {pinned ? (
+            <Pin aria-label="Pinned" className="text-muted-foreground size-3.5 shrink-0" />
+          ) : null}
           {dimmed ? (
             <span className="text-muted-foreground shrink-0 text-xs font-semibold">{dimmed}</span>
           ) : summary ? (
@@ -95,5 +101,6 @@ export function CostMarker({ cost }: { cost: TurnCost }) {
   if (cost === 'action') return <Circle aria-hidden className="fill-current" />
   if (cost === 'bonus') return <Triangle aria-hidden className="stroke-[2.5]" />
   if (cost === 'reaction') return <Undo2 aria-hidden />
+  if (cost === 'free') return <CircleDashed aria-hidden />
   return <Hourglass aria-hidden />
 }

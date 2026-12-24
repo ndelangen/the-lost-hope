@@ -1,4 +1,4 @@
-import { Plus, TriangleAlert, X } from 'lucide-react'
+import { Minus, Plus, TriangleAlert, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { RuleExplanation } from '#/components/rule-term'
@@ -37,6 +37,7 @@ export function EffectsSection({
   standing,
   onEnd,
   onAdd,
+  onExhaustion,
 }: {
   effects: readonly PlayEffect[]
   exhaustion: number
@@ -51,6 +52,8 @@ export function EffectsSection({
   standing: (effect: PlayEffect) => readonly string[]
   onEnd: (effect: PlayEffect) => void
   onAdd: (condition: { key: string; name: string }) => void
+  /** One level of exhaustion more or less. */
+  onExhaustion: (by: 1 | -1) => void
 }) {
   const help = useHelp()
   const have = new Set(effects.map((effect) => effect.name))
@@ -130,10 +133,21 @@ export function EffectsSection({
               <Inline>
                 {help ? <RuleExplanation rule={ruleRef('exhaustion')} /> : null}
                 <p className="text-sm">
-                  Your DM sets it. Already worked into the numbers on your sheet. A long rest takes
-                  one level off.
+                  Already worked into the numbers on your sheet. A long rest takes one level off.
                   {exhaustion >= MAX_EXHAUSTION ? <b> At level 6 you die.</b> : null}
                 </p>
+                <div className="flex flex-wrap gap-1.5">
+                  <PlayButton size="sm" onClick={() => onExhaustion(-1)}>
+                    <Minus aria-hidden /> One level less
+                  </PlayButton>
+                  <PlayButton
+                    size="sm"
+                    disabled={exhaustion >= MAX_EXHAUSTION}
+                    onClick={() => onExhaustion(1)}
+                  >
+                    <Plus aria-hidden /> One level more
+                  </PlayButton>
+                </div>
               </Inline>
             </CompactRow>
           ) : null}
@@ -188,6 +202,17 @@ export function EffectsSection({
                 {condition.name}
               </button>
             ))}
+            <button
+              type="button"
+              disabled={exhaustion >= MAX_EXHAUSTION}
+              onClick={() => onExhaustion(1)}
+              className={cn(
+                'bg-card min-h-11 cursor-pointer rounded-xl border-2 px-2.5 py-1 text-left text-sm font-semibold disabled:cursor-default disabled:opacity-40',
+                exhaustion > 0 && 'border-amber-400 bg-amber-400/15',
+              )}
+            >
+              {exhaustion ? `Exhaustion ${exhaustion}: one more` : 'Exhaustion'}
+            </button>
           </div>
         </Inline>
       ) : null}

@@ -9,6 +9,7 @@ import { effectFacts, type PlayPack } from './play-pack'
 import {
   COIN_NAMES,
   hitDiceLeft,
+  INCAPACITATING,
   MAX_EXHAUSTION,
   pactLeft,
   poolLeft,
@@ -17,7 +18,8 @@ import {
   type Coin,
 } from './player-sheet'
 import type { CatalogueEntry } from './player-sheet-catalogue'
-import { itemRefOf, playEffectOf, playStateOf } from './player-sheet-store'
+import { AC_SPELLS_FROM_OTHERS, acNow, changesAc } from './player-sheet-rolls'
+import { countedAt, itemRefOf, playEffectOf, playStateOf } from './player-sheet-store'
 import { CONDITION_KEYS, rules } from './rules'
 
 /** Where the DM opens a PC's own sheet, to play an absent player's character. */
@@ -44,6 +46,8 @@ export type DmPcView = {
   hp: number
   maxHp: number
   temp: number
+  /** Their AC right now, with the spells on them worked in. */
+  ac: number
   /** How full the HP bar is, 0 to 100. */
   hpPercent: number
   hpLevel: 'fine' | 'hurt' | 'critical'
@@ -53,6 +57,8 @@ export type DmPcView = {
   effects: DmEffect[]
   /** The spell they concentrate on. */
   concentration?: string
+  /** Spell slots by level and Pact Magic slots, full ones too; empty for one who has none. */
+  slots: Spent[]
   /** Slots, uses, pools and Hit Dice that are not full; empty when nothing is spent. */
   spent: Spent[]
   exhaustion: number
@@ -74,8 +80,8 @@ const ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
 export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcView {
   const { sheet } = pack
   const explain = effectFacts(pack)
-  const state = playStateOf(fields, sheet.maxHp, explain)
-  const limits: Spent[] = [
+  const state = playStateOf(countedAt(pc, fields, sheet.maxHp), sheet.maxHp, explain)
+  const slots: Spent[] = [
     ...sheet.slots.map((max, index) => ({
       name: `${ORDINAL[index]} slots`,
       left: slotsLeft(state, sheet, index + 1),
@@ -84,6 +90,9 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
     ...(sheet.pact
       ? [{ name: 'Pact slots', left: pactLeft(state, sheet), max: sheet.pact.count }]
       : []),
+  ]
+  const limits: Spent[] = [
+    ...slots,
     ...Object.values(sheet.limited).map((limited) => ({
       name: limited.name,
       left: usesLeft(state, sheet, limited.key),
@@ -108,6 +117,7 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
     hp: state.hp,
     maxHp: sheet.maxHp,
     temp: state.temp,
+    ac: acNow({ ac: sheet.ac, dexModifier: sheet.block.modifier.dex }, state).ac,
     hpPercent,
     hpLevel: hpPercent > 50 ? 'fine' : hpPercent > 25 ? 'hurt' : 'critical',
     ...(state.dead
@@ -130,6 +140,7 @@ export function dmPcView(pc: string, fields: SheetFields, pack: PlayPack): DmPcV
     ...(state.concentration
       ? { concentration: pack.spells[state.concentration.spell]?.name ?? state.concentration.spell }
       : {}),
+    slots,
     spent: limits.filter((limit) => limit.max > 0 && limit.left < limit.max),
     exhaustion: state.exhaustion,
     canTire: state.exhaustion < MAX_EXHAUSTION,
@@ -166,11 +177,19 @@ export function partyRows(
 }
 
 /** What the DM can put on a PC, grouped for a picker; each value names the record. */
-export function effectChoices(pack: Pick<PlayPack, 'effects'>) {
+export function effectChoices(pack: Pick<PlayPack, 'effects' | 'spells'>) {
   return [
     {
       label: 'Conditions',
       options: CONDITION_KEYS.map((key) => ({ value: `rule:${key}`, name: rules[key].name })),
+    },
+    {
+      label: 'Spells that change AC',
+      options: AC_SPELLS_FROM_OTHERS.flatMap((key) =>
+        Object.hasOwn(pack.spells, key)
+          ? [{ value: `spell:${key}`, name: pack.spells[key]!.name }]
+          : [],
+      ).toSorted((left, right) => left.name.localeCompare(right.name)),
     },
     {
       label: 'Campaign effects',
@@ -185,10 +204,36 @@ export function effectChoices(pack: Pick<PlayPack, 'effects'>) {
 export function effectOfChoice(value: string, hidden: boolean) {
   const at = value.indexOf(':')
   const kind = value.slice(0, at)
-  const ref: 'rule' | 'effect' | undefined = kind === 'rule' || kind === 'effect' ? kind : undefined
+  const ref = (['rule', 'spell', 'effect'] as const).find((known) => known === kind)
   const key = value.slice(at + 1)
-  if (!ref || !key) return undefined
+  if (!ref || !key || (ref === 'spell' && !changesAc(key))) return undefined
   return { about: { ref, key }, source: 'dm' as const, hiddenFromPlayer: hidden }
+}
+
+/**
+ * What putting an effect on a PC does to their sheet: a condition that leaves them Incapacitated also ends
+ * their concentration, and what that spell had on them.
+ */
+export function effectPut(
+  effect: Omit<SheetFields['effects'][number], 'id'>,
+  fields: Pick<SheetFields, 'concentration' | 'effects'>,
+  id: string,
+): SheetChange {
+  const { ref, key } = effect.about
+  const held = fields.concentration?.spell.key
+  const added = { addEffects: [{ ...effect, id }] }
+  const incapacitates = ref === 'rule' && INCAPACITATING.some((condition) => condition === key)
+  if (!held || !incapacitates) return added
+  return {
+    ...added,
+    endEffects: fields.effects
+      .filter(
+        (entry) =>
+          entry.source === 'player' && entry.about.ref === 'spell' && entry.about.key === held,
+      )
+      .map((entry) => entry.id),
+    set: { concentration: null, concentrationCheck: null },
+  }
 }
 
 type Gift = { change: SheetChange; said: string } | { refused: string }

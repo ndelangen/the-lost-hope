@@ -2,13 +2,16 @@ import { describe, expect, it } from 'vitest'
 
 import items from '#/data/items/_index'
 import pcs from '#/data/pcs/_index'
+import type { PC } from '#/definitions/pc'
 
 import { plainSteps } from './ability-steps'
 import { loadAllEquipment } from './library-equipment'
 import { loadAllMagicItems } from './library-magic-items'
+import { spells as librarySpells } from './library-spells'
+import { playablePc } from './pc-build'
 import { campaignPickablePcs, pickablePcs } from './play-pickable'
 import { castOptions, freshState } from './player-sheet'
-import { lingerOf, sheetFor } from './player-sheet-build'
+import { buildSheet, lingerOf, sheetFor } from './player-sheet-build'
 import { buildCatalogue, healingDice, searchCatalogue } from './player-sheet-catalogue'
 import { itemRefOf } from './player-sheet-store'
 import { testPaladinSheet } from './player-sheet-test-sheet'
@@ -19,15 +22,14 @@ describe('Devan’s sheet', () => {
   it('reads his numbers from his stat block', () => {
     expect(sheet).toMatchObject({
       name: 'Devan',
-      line: 'Half-Orc Paladin 5',
-      maxHp: 60,
+      line: 'Half-Orc Paladin 5 · Oath of Glory',
+      maxHp: 44,
       ac: 21,
       slots: [4, 2],
       hitDice: [{ count: 5, die: 10 }],
       conModifier: 2,
       speed: 30,
-      spellSaveDc: 13,
-      spellAttack: 5,
+      casters: [{ name: 'Paladin', saveDc: 13, attack: 5 }],
       conSave: 2,
     })
     expect(sheet.saves.filter((save) => save.proficient).map((save) => save.id)).toEqual([
@@ -43,8 +45,16 @@ describe('Devan’s sheet', () => {
       ['Longsword', 7, '1d8 + 4 slashing'],
       ['Javelin', 7, '1d6 + 4 piercing'],
     ])
-    expect(sheet.limited['divine-sense']).toMatchObject({ max: 2, shortRest: 'one' })
-    expect(sheet.usable.map((ability) => ability.key)).toEqual(['divine-sense'])
+    expect(sheet.limited['divine-sense']).toMatchObject({
+      name: 'Channel Divinity',
+      max: 2,
+      shortRest: 'one',
+    })
+    expect(sheet.usable.map(({ key, spends }) => [key, spends])).toEqual([
+      ['divine-sense', 'divine-sense'],
+      ['peerless-athlete', 'divine-sense'],
+      ['inspiring-smite', 'divine-sense'],
+    ])
     expect(sheet.automatic.map((ability) => ability.key)).toEqual(['relentless-endurance'])
     expect(sheet.dropToOne).toBe('relentless-endurance')
     expect(sheet.healingPools).toMatchObject([{ key: 'lay-on-hands', max: 25, curesPoison: true }])
@@ -56,9 +66,18 @@ describe('Devan’s sheet', () => {
   })
 
   it('takes his spells from his build and their facts from the library', () => {
-    expect(Object.keys(sheet.sheetSpells)).toEqual(['divine_smite', 'find_steed'])
-    expect(sheet.alwaysPrepared).toEqual(['divine_smite', 'find_steed'])
-    expect(sheet.known).toEqual([])
+    expect(sheet.alwaysPrepared).toEqual([
+      'divine_smite',
+      'find_steed',
+      'guiding_bolt',
+      'heroism',
+      'enhance_ability',
+      'magic_weapon',
+    ])
+    // He chooses from the paladin list, up to 2nd level: more than he can prepare, so none to start.
+    expect(sheet.known).toContain('shield_of_faith')
+    expect(sheet.known.every((key) => sheet.sheetSpells[key]!.level <= 2)).toBe(true)
+    expect(sheet.startsPrepared).toEqual([])
     // A 5th-level paladin prepares six spells.
     expect(sheet.preparedLimit).toBe(6)
     expect(sheet.sheetSpells.divine_smite).toMatchObject({
@@ -124,7 +143,7 @@ describe('Devan’s sheet', () => {
     expect(sheet.usable.find((ability) => ability.key === 'divine-sense')?.lingers).toBe(
       '10 minutes',
     )
-    expect(sheet.outOfCombat).toEqual(['find_steed', 'divine-sense'])
+    expect(sheet.outOfCombat).toEqual(['find_steed', 'divine-sense', 'peerless-athlete'])
     expect(lingerOf('For 1 minute, you have Advantage on attacks.')).toBe('1 minute')
     expect(lingerOf('The target is Frightened for 1 minute.')).toBeUndefined()
   })
@@ -176,7 +195,7 @@ describe('the other characters’ sheets', () => {
     const auren = sheetFor('auren')!
     expect(auren.slots).toEqual([4, 3])
     expect(auren.hitDice).toEqual([
-      { count: 3, die: 8 },
+      { count: 4, die: 8 },
       { count: 2, die: 6 },
     ])
   })
@@ -194,6 +213,8 @@ describe('the other characters’ sheets', () => {
       'magic_missile',
       'thunderwave',
       'entangle',
+      'armor_of_agathys',
+      'comprehend_languages',
     ])
     expect(auren.startsPrepared).toContain('hideous_laughter')
     expect(auren.features.map((ability) => ability.key)).not.toContain('hideous-laughter')
@@ -253,5 +274,34 @@ describe('the sheet’s item catalogue', () => {
     expect(hits[0]?.name).toBe('Javelin')
     expect(hits.length).toBeLessThanOrEqual(12)
     expect(searchCatalogue(catalogue, 'zzzz')).toEqual([])
+  })
+})
+
+describe('a character with more than one class', () => {
+  const pcOf = (classes: PC['classes']) => ({ ...pcs.auren, classes })
+  const build = (pc: PC) =>
+    buildSheet({ key: 'test', pc, stats: playablePc(pc)!, spells: librarySpells })
+
+  it('gives each casting ability its own numbers', () => {
+    const sheet = build(
+      pcOf([
+        { class: 'cleric', level: 3 },
+        { class: 'wizard', level: 2 },
+      ]) as PC,
+    )
+    // Intelligence 18 and Wisdom 12, at proficiency +3.
+    expect(sheet.casters).toEqual([
+      { name: 'Cleric', saveDc: 12, attack: 4 },
+      { name: 'Wizard', saveDc: 15, attack: 7 },
+    ])
+    expect(sheet.sheetSpells.bless!.yours).toEqual({ saveDc: 12, attack: 4 })
+    expect(sheet.sheetSpells.grease!.yours).toEqual({ saveDc: 15, attack: 7 })
+  })
+
+  it('shares them where the classes cast alike, and knows Arcane Recovery', () => {
+    const sheet = sheetFor('auren')!
+    expect(sheet.casters).toEqual([{ name: 'Artificer and Wizard', saveDc: 15, attack: 7 }])
+    expect(sheet.slotRecovery).toEqual({ key: 'arcane-recovery', levels: 1 })
+    expect(sheet.resistances).toEqual(['Poison'])
   })
 })

@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 
 import type { Config } from '@netlify/functions'
 
+import { isSecretCode } from '../../src/lib/secret-code'
 import { createGitHubIssue } from '../lib/github-issues'
 
 export const config: Config = {
@@ -18,7 +19,7 @@ export type IssueInput = {
   repo: 'the-lost-hope'
   title: string
   body: string
-  labels: ['submitted-correction']
+  labels: ['submitted-correction'] | ['character-feedback']
 }
 
 type HandlerContext = {
@@ -68,6 +69,22 @@ type CorrectionSubmission =
       }
       text: string
     }
+  | {
+      accessCode: string
+      context: SuggestionContext
+      /** What the player wrote themselves; empty when picking an option said it all. */
+      text: string
+    }
+
+/** A player's answer to one suggestion for their character. */
+type SuggestionContext = {
+  type: 'suggestion'
+  pc: { key: string; name: string }
+  key: string
+  /** The suggestion as the player read it. */
+  question: string
+  choice: string | null
+}
 
 const ENTITY_KINDS = [
   'beast',
@@ -98,6 +115,7 @@ const COLLECTION_PATH: Record<EntityKind, string> = {
 const MAX_REQUEST_BYTES = 65_536
 const MAX_SNAPSHOT_BYTES = 32_768
 const MAX_SNAPSHOT_DEPTH = 16
+const REGISTRY_KEY_PATTERN = /^[a-z0-9]+(?:_[a-z0-9]+)*$/
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 class InvalidSnapshotError extends Error {}
@@ -297,6 +315,35 @@ function canonicalizeSnapshot(value: unknown): EntrySnapshot | undefined {
   }
 }
 
+function singleLine(value: unknown, maximum: number): value is string {
+  return validBoundedString(value, 1, maximum) && !/[\n\r]/.test(value)
+}
+
+function parseSuggestionContext(context: Record<string, unknown>): SuggestionContext | undefined {
+  const { pc, key, question, choice } = context
+  if (
+    !hasExactKeys(context, ['type', 'pc', 'key', 'question', 'choice']) ||
+    !isRecord(pc) ||
+    !hasExactKeys(pc, ['key', 'name']) ||
+    !singleLine(pc.key, 64) ||
+    !REGISTRY_KEY_PATTERN.test(pc.key) ||
+    !singleLine(pc.name, 128) ||
+    !singleLine(key, 64) ||
+    !SLUG_PATTERN.test(key) ||
+    !validBoundedString(question, 1, 8_192) ||
+    !(choice === null || singleLine(choice, 80))
+  ) {
+    return
+  }
+  return {
+    type: 'suggestion',
+    pc: { key: pc.key, name: pc.name },
+    key,
+    question: normalizeLineEndings(question),
+    choice,
+  }
+}
+
 function parseSubmission(value: unknown): CorrectionSubmission | undefined {
   if (!isRecord(value) || !hasExactKeys(value, ['accessCode', 'context', 'text'])) return
   if (
@@ -313,11 +360,16 @@ function parseSubmission(value: unknown): CorrectionSubmission | undefined {
     [accessCode, text].some(hasUnexpectedControlCharacter) ||
     characterCount(accessCode) === 0 ||
     characterCount(accessCode) > 256 ||
-    characterCount(text) < 20 ||
     characterCount(text) > 16_384
   ) {
     return
   }
+
+  if (value.context.type === 'suggestion') {
+    const context = parseSuggestionContext(value.context)
+    return context && (context.choice || text) ? { accessCode, context, text } : undefined
+  }
+  if (characterCount(text) < 20) return
 
   if (
     value.context.type === 'question' &&
@@ -382,6 +434,25 @@ function issueForSubmission(submission: CorrectionSubmission): IssueInput {
     }
   }
 
+  if (submission.context.type === 'suggestion') {
+    const { pc, key, question, choice } = submission.context
+    return {
+      owner: 'ndelangen',
+      repo: 'the-lost-hope',
+      title: escapeMentions(`Character feedback: ${pc.name}, ${key}`),
+      body: [
+        `Suggestion \`${key}\` for \`refs.pcs.${pc.key}\``,
+        '',
+        quoteMarkdown(escapeMentions(question)),
+        '',
+        '## The player’s answer',
+        ...(choice ? ['', `**Chose:** ${escapeMentions(choice)}`] : []),
+        ...(submission.text ? ['', escapeMentions(submission.text)] : []),
+      ].join('\n'),
+      labels: ['character-feedback'],
+    }
+  }
+
   const json = JSON.stringify(submission.context.snapshot, null, 2)
   const fence = safeJsonFence(json)
   return {
@@ -408,7 +479,7 @@ function issueForSubmission(submission: CorrectionSubmission): IssueInput {
 function logMetadata(submission: CorrectionSubmission): Record<string, string | number> {
   return submission.context.type === 'question'
     ? { contextType: 'question', itemNumber: submission.context.itemNumber }
-    : { contextType: 'entry' }
+    : { contextType: submission.context.type }
 }
 
 export function createCorrectionSubmissionHandler({
@@ -458,12 +529,18 @@ export function createCorrectionSubmissionHandler({
     }
 
     const metadata = logMetadata(submission)
-    if (!/^[\da-f]{64}$/i.test(expectedAccessCodeHash)) {
+    // Suggestions are answered from the player sheet, which the table's secret code opens.
+    const suggestion = submission.context.type === 'suggestion'
+    if (suggestion && !isSecretCode(submission.accessCode)) {
+      log({ requestId: context.requestId, outcome: 'access_denied', ...metadata })
+      return jsonResponse({ ok: false, code: 'access_denied' }, 401)
+    }
+    if (!suggestion && !/^[\da-f]{64}$/i.test(expectedAccessCodeHash)) {
       log({ requestId: context.requestId, outcome: 'configuration_unavailable', ...metadata })
       return jsonResponse({ ok: false, code: 'submission_failed' }, 502)
     }
 
-    if (!accessCodeMatches(submission.accessCode, expectedAccessCodeHash)) {
+    if (!suggestion && !accessCodeMatches(submission.accessCode, expectedAccessCodeHash)) {
       log({ requestId: context.requestId, outcome: 'access_denied', ...metadata })
       return jsonResponse({ ok: false, code: 'access_denied' }, 401)
     }

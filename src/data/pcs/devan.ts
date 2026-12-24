@@ -16,18 +16,19 @@ export default createPC({
   status: 'active',
   species: 'Half-Orc',
   height: 2.1,
-  classes: [{ class: 'paladin', level: 5 }],
+  classes: [{ class: 'paladin', subclass: 'Oath of Glory', level: 5 }],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 21,
     armor: 'plate +1, shield',
-    maxHp: 60,
+    maxHp: 44,
     speed: { walk: 30 },
     scores: { str: 18, dex: 14, con: 14, int: 12, wis: 14, cha: 15 },
     saves: { wis: 'proficient', cha: 'proficient' },
     skills: {
       athletics: 'proficient',
+      intimidation: 'proficient',
       medicine: 'proficient',
       perception: 'proficient',
       persuasion: 'proficient',
@@ -53,6 +54,10 @@ export default createPC({
         free: { uses: 1, recharge: 'Long rest' },
         ability: 'find-steed',
       },
+      { spell: libraryRefs.spells.guiding_bolt, class: 'paladin', alwaysPrepared: true },
+      { spell: libraryRefs.spells.heroism, class: 'paladin', alwaysPrepared: true },
+      { spell: libraryRefs.spells.enhance_ability, class: 'paladin', alwaysPrepared: true },
+      { spell: libraryRefs.spells.magic_weapon, class: 'paladin', alwaysPrepared: true },
     ],
     abilities: [
       {
@@ -73,6 +78,7 @@ export default createPC({
         name: 'Savage Attacks',
         timing: 'trait',
         icon: 'gi/GiFangs',
+        addsTo: 'critical hit',
         text: [
           'On a ',
           refs.rules.critical_hit,
@@ -162,11 +168,7 @@ export default createPC({
         name: 'Spellcasting',
         timing: 'trait',
         icon: 'gi/GiHolySymbol',
-        text: [
-          'You cast paladin spells with Charisma (save ',
-          { dc: 'cha' },
-          '). No oath chosen yet, so you have no oath spells.',
-        ],
+        text: ['You cast paladin spells with Charisma (save ', { dc: 'cha' }, ').'],
         effects: [],
       },
       {
@@ -207,7 +209,33 @@ export default createPC({
           'For 10 minutes you know where every Celestial, Fiend and Undead within 60 ft. is, and any consecrated or desecrated place.',
         ],
         uses: 2,
+        usesName: 'Channel Divinity',
         recharge: 'Long rest; one comes back on a short rest',
+      },
+      {
+        key: 'peerless-athlete',
+        name: 'Channel Divinity: Peerless Athlete',
+        timing: 'bonus action',
+        icon: 'lucide/MoveUp',
+        text: [
+          'For 1 hour you have ',
+          refs.rules.advantage,
+          ' on Strength (Athletics) and Dexterity (Acrobatics) checks, and your long and high jumps are 10 ft. longer.',
+        ],
+        sharesUses: 'divine-sense',
+      },
+      {
+        key: 'inspiring-smite',
+        name: 'Channel Divinity: Inspiring Smite',
+        timing: 'no action',
+        intent: 'healing',
+        icon: 'gi/GiRallyTheTroops',
+        text: [
+          'Right after you cast Divine Smite, you can hand out 2d8 + 5 ',
+          refs.rules.temporary_hit_points,
+          ', divided as you like among creatures within 30 ft. of you, yourself included.',
+        ],
+        sharesUses: 'divine-sense',
       },
       {
         key: 'find-steed',
@@ -246,7 +274,6 @@ export default createPC({
     [
       'Identified from the D&D Beyond roster (player Balenorblighthammer, Half-Orc Paladin); the session-4 notes\' "orc paladin" is almost certainly him.',
     ],
-    ['Paladin oath/subclass not yet established.'],
     ['A heroic-minded adventurer who likes paperwork and is a poor swimmer.'],
   ],
 })

@@ -6,15 +6,20 @@ import {
   hitDiceLeft,
   hitDieHealing,
   longRest,
+  recoverSlots,
   shortRest,
   shortRestReturns,
+  slotPickText,
+  slotRecoveries,
   spendHitDie,
+  usesLeft,
 } from '#/lib/player-sheet'
 import { signed } from '#/lib/stat-block'
 
 import { Pips, PlayButton } from './controls'
 import { Hint, Inline, SheetSection } from './layout'
 import { PreparedChooser } from './prepared-chooser'
+import { SuggestionsLink } from './suggestions-link'
 import { COLUMN, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
@@ -34,13 +39,18 @@ export function RestTab({
   afterRest,
   onChoosing,
   onLongRest,
+  suggestions,
+  onSuggestions,
 }: TabProps & {
   /** The prepared-spells checklist is open, and whether a long rest opened it. */
   choosing: boolean
   afterRest: boolean
   onChoosing: (choosing: boolean) => void
-  /** The long rest is done: the sheet moves on to choosing prepared spells. */
+  /** The long rest is done, and a class of theirs may now change its prepared spells. */
   onLongRest: () => void
+  /** The suggestions for this character: how many there are, and how many are unanswered. */
+  suggestions: { total: number; open: number }
+  onSuggestions: () => void
 }) {
   const [rolled, setRolled] = useState<Record<number, string>>({})
   const returns = shortRestReturns(state, sheet)
@@ -60,10 +70,12 @@ export function RestTab({
     ...sheet.healingPools.map((pool) => pool.name),
     ...Object.values(sheet.limited).map((limited) => limited.name),
     'all hit dice',
+    ...(sheet.inspiredByRest && !state.inspiration ? ['Heroic Inspiration'] : []),
     ...(state.exhaustion ? ['and one level of exhaustion comes off'] : []),
   ]
 
-  const prepared = (
+  const choosesAfter = sheet.preparing.some(({ change }) => change.when === 'long rest')
+  const prepared = sheet.known.length ? (
     <PreparedChooser
       sheet={sheet}
       state={state}
@@ -72,12 +84,13 @@ export function RestTab({
       afterRest={afterRest}
       onChoosing={onChoosing}
     />
-  )
+  ) : null
 
   return (
     <>
       <div className={COLUMN}>
         {afterRest ? prepared : null}
+        <SuggestionsLink name={sheet.name} {...suggestions} onOpen={onSuggestions} />
         <SheetSection
           title={
             <>
@@ -166,13 +179,14 @@ export function RestTab({
                 )
               })}
               {state.hp >= sheet.maxHp ? <Hint>You’re at full hit points.</Hint> : null}
-              <h3 className="text-[15px] font-extrabold">2. Finish</h3>
+              {sheet.slotRecovery ? <SlotRecovery sheet={sheet} state={state} act={act} /> : null}
+              <h3 className="text-[15px] font-extrabold">{sheet.slotRecovery ? 3 : 2}. Finish</h3>
               <p className="text-sm">
                 {backOnShortRest.length
                   ? `Gives back ${backOnShortRest.join(' and ')}.`
                   : 'Nothing of yours is waiting for a short rest.'}{' '}
                 {waitForLongRest.length
-                  ? `${waitForLongRest.join(' and ')} wait${waitForLongRest.length === 1 ? 's' : ''} for a long rest.`
+                  ? `${waitForLongRest.join(' and ')} come back on a long rest.`
                   : null}
               </p>
               <PlayButton
@@ -196,8 +210,8 @@ export function RestTab({
               <h3 className="text-[15px] font-extrabold">A long rest gives you back</h3>
               <p>{backOnLongRest.join(', ')}.</p>
               <Hint>
-                Your temp HP and concentration end. Conditions stay until they’re over. Next you
-                choose your prepared spells.
+                Your temp HP and concentration end. Conditions stay until they’re over.
+                {choosesAfter ? ' Next you check your prepared spells.' : ''}
               </Hint>
               <PlayButton
                 block
@@ -205,7 +219,7 @@ export function RestTab({
                 disabled={state.dead}
                 onClick={() => {
                   act((current) => longRest(current, sheet), { fires: 'longRest' })
-                  onLongRest()
+                  if (choosesAfter) onLongRest()
                 }}
               >
                 Finish long rest
@@ -226,6 +240,40 @@ export function RestTab({
         </SheetSection>
         {afterRest ? null : prepared}
       </div>
+    </>
+  )
+}
+
+/** The step of a short rest that gives spell slots back, such as Arcane Recovery. */
+function SlotRecovery({ sheet, state, act }: Pick<TabProps, 'sheet' | 'state' | 'act'>) {
+  const { key } = sheet.slotRecovery!
+  const picks = slotRecoveries(state, sheet)
+  return (
+    <>
+      <h3 className="text-[15px] font-extrabold">2. {sheet.limited[key]!.name}, if you want</h3>
+      {picks.length ? (
+        <div className="grid gap-1.5">
+          {picks.map((pick) => (
+            <PlayButton
+              key={slotPickText(pick)}
+              block
+              size="sm"
+              onClick={() =>
+                act((current) => recoverSlots(current, sheet, pick), { keepOpen: true })
+              }
+            >
+              Get {slotPickText(pick)} back
+            </PlayButton>
+          ))}
+          <Hint>Once between long rests.</Hint>
+        </div>
+      ) : (
+        <Hint>
+          {usesLeft(state, sheet, key) > 0
+            ? 'You have no spent slot it can give back.'
+            : 'Used. It comes back on a long rest.'}
+        </Hint>
+      )}
     </>
   )
 }

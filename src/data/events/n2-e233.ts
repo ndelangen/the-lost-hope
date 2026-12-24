@@ -20,6 +20,12 @@ export default createEvent({
       refs.pcs.auren,
       ' took off to get them away from the purge.',
     ],
+    [
+      refs.pcs.cassian_veyl,
+      ' wants to rename her Gamora. She stays ',
+      refs.vehicles.little_purple,
+      ' until the new name is painted on.',
+    ],
   ],
   illustrations: ['/assets/scenes/little-purple-lifts-off-as-the-purge-begins.webp'],
 })

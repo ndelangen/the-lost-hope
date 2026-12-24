@@ -10,6 +10,7 @@ import path from 'node:path'
 
 import { createServer, type Plugin, type ViteDevServer } from 'vite'
 
+import { buildId } from './build-id.ts'
 import { iconModulesPlugin } from './icon-modules.ts'
 import { libraryCatalogPlugin } from './library-catalog.ts'
 
@@ -17,6 +18,8 @@ const ROUTE = /^\/play-pack\/([\w-]+)\.json$/u
 const CATALOGUE = 'catalogue'
 const ABOUTS = 'catalogue-abouts'
 const MODULE = '/src/lib/play-pack-build.ts'
+/** The build id in `vite dev`, for the packs and the page alike. */
+export const DEV_BUILD = 'dev'
 const OUT_DIR = 'dist/client/play-pack'
 
 type PlayPackModule = typeof import('../src/lib/play-pack-build.ts')
@@ -25,10 +28,11 @@ const load = (server: ViteDevServer) =>
   server.ssrLoadModule(MODULE) as unknown as Promise<PlayPackModule>
 
 /** One file's contents by its name: the catalogue, what its items are, or a character's pack. */
-async function contentsOf(module: PlayPackModule, name: string): Promise<unknown> {
+async function contentsOf(module: PlayPackModule, name: string, build: string): Promise<unknown> {
   if (name === CATALOGUE) return (await module.buildPlayCatalogue()).catalogue
   if (name === ABOUTS) return (await module.buildPlayCatalogue()).abouts
-  return module.buildPlayPack(name)
+  const pack = await module.buildPlayPack(name)
+  return pack && { ...pack, build }
 }
 
 /** Serves `/play-pack/<name>.json` in `vite dev`, built from the data as it is now. */
@@ -41,7 +45,7 @@ export function playPacksPlugin(): Plugin {
         const name = ROUTE.exec(request.url?.split('?')[0] ?? '')?.[1]
         if (!name) return next()
         void load(server)
-          .then((module) => contentsOf(module, name))
+          .then((module) => contentsOf(module, name, DEV_BUILD))
           .then((contents) => {
             response.statusCode = contents ? 200 : 404
             response.setHeader('content-type', 'application/json')
@@ -66,10 +70,11 @@ async function writePlayPacks() {
   })
   try {
     const module = await load(server)
+    const build = buildId()
     await mkdir(OUT_DIR, { recursive: true })
     await Promise.all(
       [CATALOGUE, ABOUTS, ...module.playPackKeys()].map(async (name) => {
-        const contents = await contentsOf(module, name)
+        const contents = await contentsOf(module, name, build)
         if (!contents) throw new Error(`Nothing to write for play pack ${name}`)
         const file = path.join(OUT_DIR, `${name}.json`)
         await writeFile(file, JSON.stringify(contents))

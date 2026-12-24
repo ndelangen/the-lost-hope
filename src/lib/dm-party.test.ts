@@ -6,6 +6,7 @@ import {
   dmPcView,
   effectChoices,
   effectOfChoice,
+  effectPut,
   itemGift,
   partyRows,
   playAsPath,
@@ -16,6 +17,8 @@ import { testPaladinSheet } from './player-sheet-test-sheet'
 
 const sheet = testPaladinSheet()
 const pack: PlayPack = {
+  suggestions: [],
+  build: 'test',
   sheet,
   spells: { bless: { name: 'Bless', duration: '1 minute', text: [] } },
   effects: { marked: { name: 'Marked by the Dust', text: 'Something follows you.' } },
@@ -135,10 +138,12 @@ describe('the party list', () => {
 
 describe('what the DM puts on a PC', () => {
   it('offers the conditions and the campaign’s effects', () => {
-    const [conditions, campaign] = effectChoices(pack)
+    const spells = { slow: { name: 'Slow', duration: '1 minute', text: [] } }
+    const [conditions, protections, campaign] = effectChoices({ ...pack, spells })
+    expect(protections!.options).toEqual([{ value: 'spell:slow', name: 'Slow' }])
     expect(conditions!.options).toContainEqual({ value: 'rule:poisoned', name: 'Poisoned' })
     expect(campaign!.options).toEqual([{ value: 'effect:marked', name: 'Marked by the Dust' }])
-    expect(effectChoices({ effects: {} })).toHaveLength(1)
+    expect(effectChoices({ effects: {}, spells: {} })).toHaveLength(1)
   })
 
   it('turns a choice into an effect from the DM, hidden or shown', () => {
@@ -148,6 +153,7 @@ describe('what the DM puts on a PC', () => {
       hiddenFromPlayer: true,
     })
     expect(effectOfChoice('rule:prone', false)?.hiddenFromPlayer).toBe(false)
+    expect(effectOfChoice('spell:slow', false)?.about).toEqual({ ref: 'spell', key: 'slow' })
     expect(effectOfChoice('', false)).toBeUndefined()
     expect(effectOfChoice('spell:bless', false)).toBeUndefined()
   })
@@ -235,4 +241,34 @@ describe('buying an item with DM tokens', () => {
 
 it('opens a PC’s own sheet to play as them', () => {
   expect(playAsPath('swift starblade')).toBe('/play?pc=swift%20starblade')
+})
+
+describe('effectPut', () => {
+  const held = {
+    concentration: { spell: { ref: 'spell' as const, key: 'bless' }, level: 1, started: 0 },
+    effects: [
+      {
+        id: 'mine',
+        about: { ref: 'spell' as const, key: 'bless' },
+        source: 'player' as const,
+        hiddenFromPlayer: false,
+      },
+    ],
+  }
+  const condition = (key: string) => ({
+    about: { ref: 'rule' as const, key },
+    source: 'dm' as const,
+    hiddenFromPlayer: false,
+  })
+
+  it('ends concentration, and its spell on the caster, with a condition that stops them acting', () => {
+    expect(effectPut(condition('stunned'), held, 'e1')).toEqual({
+      addEffects: [{ ...condition('stunned'), id: 'e1' }],
+      endEffects: ['mine'],
+      set: { concentration: null, concentrationCheck: null },
+    })
+    expect(effectPut(condition('prone'), held, 'e1')).toEqual({
+      addEffects: [{ ...condition('prone'), id: 'e1' }],
+    })
+  })
 })

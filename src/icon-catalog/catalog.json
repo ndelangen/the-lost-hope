@@ -81577,6 +81577,8 @@
       "usedIn": [
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -92710,7 +92712,9 @@
       "usedIn": [
         "src/data/locations/the-sullen-monk.ts",
         "src/data/npcs/barbara.ts",
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -104657,6 +104661,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/sbed/cancel.html",
       "usedIn": [
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -117402,14 +117407,18 @@
         "src/data/npcs/onana-tempest.ts",
         "src/data/pcs/cassian-veyl.ts",
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
@@ -117417,6 +117426,7 @@
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/dm-campaign.test.ts",
         "src/lib/outcome-icons.tsx",
@@ -120487,6 +120497,7 @@
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/the-clogged-mill.ts",
@@ -124295,6 +124306,7 @@
         "src/data/pcs/cassian-veyl.ts",
         "src/data/pcs/jim.ts",
         "src/data/rules/damage-types.ts",
+        "src/data/scenes/the-helm.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx",
         "src/lib/rule-icons.tsx"
@@ -128159,6 +128171,7 @@
       "usedIn": [
         "src/data/effects/mask.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/effect-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
@@ -130049,7 +130062,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/drink-me.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/bottle-of-seaweed-booze.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiDrippingBlade",
@@ -135029,6 +135045,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/eternal-love.html",
       "usedIn": [
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -137203,8 +137220,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/sbed/falling.html",
       "usedIn": [
-        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -138450,6 +138467,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/feathered-wing.html",
       "usedIn": [
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/scenes/we-hope-you-ll-be-back.ts",
@@ -141822,7 +141840,8 @@
         "src/data/npcs/knukkles.ts",
         "src/data/npcs/skynet-gang-leader.ts",
         "src/data/npcs/the-mountain.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/player-sheet-build.ts"
       ]
     },
     {
@@ -144598,6 +144617,7 @@
       "usedIn": [
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -148860,7 +148880,9 @@
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/gears.html",
       "usedIn": [
-        "src/data/library/monsters/eberron-forge-of-the-artificer.ts"
+        "src/data/library/monsters/eberron-forge-of-the-artificer.ts",
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -154443,6 +154465,8 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/hand.html",
       "usedIn": [
         "src/data/organizations/the-eyeless-hand.ts",
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/lib/organization-icons.tsx",
@@ -156440,6 +156464,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/health-potion.html",
       "usedIn": [
+        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -161256,6 +161281,7 @@
         "src/data/pcs/jim.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/ability-icons.tsx",
@@ -177093,6 +177119,7 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
@@ -182857,7 +182884,8 @@
       "usedIn": [
         "src/data/npcs/onana-tempest.ts",
         "src/data/npcs/stefanio.ts",
-        "src/lib/ability-icons.tsx"
+        "src/lib/ability-icons.tsx",
+        "src/lib/ability-index.test.ts"
       ]
     },
     {
@@ -186400,9 +186428,12 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/night-sleep.html",
       "usedIn": [
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/stories-on-the-stage.ts",
+        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -189161,6 +189192,7 @@
       "usedIn": [
         "src/data/locations/fairhaven-city-gate.ts",
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/sessions/arrival-in-fajanet.ts",
         "src/lib/location-icons.tsx",
@@ -192019,6 +192051,8 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/parachute.html",
       "usedIn": [
+        "src/data/scenes/taking-back-a-battle-cruiser.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -192540,9 +192574,12 @@
         "src/data/events/n2-e120.ts",
         "src/data/events/n2-e218.ts",
         "src/data/locations/the-northern-trail.ts",
+        "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
@@ -198342,8 +198379,10 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-clogged-mill.ts",
+        "src/data/scenes/the-helm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -203847,6 +203886,7 @@
       "usedIn": [
         "src/data/beasts/shambling-mound.ts",
         "src/data/npcs/captain-garran.ts",
+        "src/data/pcs/devan.ts",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -207715,6 +207755,8 @@
       "usedIn": [
         "src/data/events/n2-e143.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/lib/event-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -208660,6 +208702,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/run.html",
       "usedIn": [
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -212574,6 +212617,7 @@
         "src/data/events/n2-e217.ts",
         "src/data/items/devan-s-corrected-holy-text.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/lib/event-icons.tsx",
         "src/lib/item-icons.tsx",
@@ -213659,11 +213703,15 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/shaking-hands.html",
       "usedIn": [
         "src/data/scenes/a-game-of-bubbles.ts",
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
+        "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/picking-up-swift-at-nimbus.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-mill.ts",
+        "src/data/scenes/the-helm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -215699,7 +215747,9 @@
         "src/data/locations/skynet-airship-shipyard.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
+        "src/data/scenes/the-helm.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/whose-ship-now.ts",
         "src/data/sessions/the-tempest-bargain.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
@@ -215759,6 +215809,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ship-wreck.html",
       "usedIn": [
         "src/data/locations/the-crashed-battleship.ts",
+        "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -216467,6 +216518,7 @@
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -216912,8 +216964,7 @@
         "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/onana-tempest.ts",
         "src/data/pcs/cassian-veyl.ts",
-        "src/lib/ability-icons.tsx",
-        "src/lib/ability-index.test.ts"
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -223316,7 +223367,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/spell-book.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/pcs/auren.ts"
+      ]
     },
     {
       "id": "gi/GiSpermWhale",
@@ -228250,7 +228303,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/stars-stack.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/pcs/cassian-veyl.ts"
+      ]
     },
     {
       "id": "gi/GiStarStruck",
@@ -232029,6 +232084,7 @@
       "duplicateOf": "lucide/Sunset",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/sunset.html",
       "usedIn": [
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -234753,6 +234809,8 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/take-my-money.html",
       "usedIn": [
         "src/data/scenes/a-game-of-bubbles.ts",
+        "src/data/scenes/a-taste-of-devan-s-flask.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-crew-that-never-left.ts",
@@ -243931,7 +243989,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/triple-shells.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/shell-of-the-hundredth-ask.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiTripleSkulls",
@@ -255452,6 +255513,7 @@
         "src/data/locations/scam-yard-tagged-lots.ts",
         "src/data/locations/sylvaranth-trade-landing.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
+        "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -259979,7 +260041,8 @@
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/arrow-right",
       "usedIn": [
-        "src/components/dm/encounter/encounter-toolbar.tsx"
+        "src/components/dm/encounter/encounter-toolbar.tsx",
+        "src/components/player-sheet/rest-summary.tsx"
       ]
     },
     {
@@ -261416,8 +261479,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
       "usedIn": [
-        "src/components/player-sheet/bag-tab.tsx",
-        "src/components/player-sheet/screen.tsx"
+        "src/components/player-sheet/bag-tab.tsx"
       ]
     },
     {
@@ -262911,6 +262973,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/bed-double",
       "usedIn": [
+        "src/components/player-sheet/rest-summary.tsx",
         "src/components/player-sheet/rest-tab.tsx",
         "src/components/player-sheet/screen.tsx",
         "src/lib/location-icons.tsx"
@@ -270278,7 +270341,8 @@
         "src/components/player-screen/jims-letter-words-control.tsx",
         "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
-        "src/components/player-sheet/settings-sheet.tsx"
+        "src/components/player-sheet/settings-sheet.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },
     {
@@ -270712,6 +270776,9 @@
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
         "src/components/player-sheet/layout.tsx",
+        "src/components/player-sheet/prepared-chooser.tsx",
+        "src/components/player-sheet/slot-line.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx",
         "src/components/ui/select.tsx"
       ]
     },
@@ -270887,6 +270954,7 @@
         "src/components/locations-index.tsx",
         "src/components/novel/novel-reader.tsx",
         "src/components/player-screen/dock/parts.tsx",
+        "src/components/player-sheet/suggestions-link.tsx",
         "src/components/questions-page.tsx",
         "src/routes/dm/locations/$slug.tsx",
         "src/routes/index.tsx"
@@ -272319,7 +272387,10 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/circle-dashed",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/encounter/stat-block-sections.tsx",
+        "src/components/player-sheet/action-row.tsx"
+      ]
     },
     {
       "id": "lucide/CircleDashedCheck",
@@ -273831,6 +273902,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/circle-question-mark",
       "usedIn": [
+        "src/components/player-sheet/suggestions-screen.tsx",
         "src/components/quest-investigation.tsx"
       ]
     },
@@ -294183,6 +294255,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/lightbulb",
       "usedIn": [
+        "src/components/player-sheet/suggestions-screen.tsx",
         "src/components/search/site-group-visual.ts"
       ]
     },
@@ -294657,6 +294730,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/list-checks",
       "usedIn": [
+        "src/components/player-sheet/combat-tab.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/quest-catalogue.tsx"
       ]
@@ -299874,7 +299948,9 @@
         "src/components/dm/shop/quantity-stepper.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/bag-tab.tsx",
-        "src/components/player-sheet/controls.tsx"
+        "src/components/player-sheet/controls.tsx",
+        "src/components/player-sheet/effects-section.tsx",
+        "src/components/player-sheet/numbers-strip.tsx"
       ]
     },
     {
@@ -305247,6 +305323,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/pin",
       "usedIn": [
+        "src/components/player-sheet/action-list.tsx",
+        "src/components/player-sheet/action-row.tsx",
         "src/routes/dm/scenes/$slug.tsx"
       ]
     },
@@ -305286,7 +305364,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/pin-off",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/action-list.tsx"
+      ]
     },
     {
       "id": "lucide/Pipette",
@@ -305719,10 +305799,12 @@
         "src/components/dm/players/pc-row.tsx",
         "src/components/dm/shop/add-from-library.tsx",
         "src/components/dm/shop/quantity-stepper.tsx",
+        "src/components/player-sheet/ac-sheet.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/controls.tsx",
-        "src/components/player-sheet/effects-section.tsx"
+        "src/components/player-sheet/effects-section.tsx",
+        "src/components/player-sheet/numbers-strip.tsx"
       ]
     },
     {
@@ -307363,7 +307445,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/repeat-2",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/prepared-chooser.tsx"
+      ]
     },
     {
       "id": "lucide/RepeatOff",
@@ -309901,7 +309985,8 @@
       "usedIn": [
         "src/components/correction-form.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
-        "src/components/dm/encounter/send-to-claude-sheet.tsx"
+        "src/components/dm/encounter/send-to-claude-sheet.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },
     {
@@ -312180,7 +312265,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/signpost",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/suggestions-screen.tsx"
+      ]
     },
     {
       "id": "lucide/SignpostBig",
@@ -312419,6 +312506,7 @@
         "src/components/player-screen/fleet-battle-on-screen.tsx",
         "src/components/player-screen/fleet-roster-on-screen.tsx",
         "src/components/player-screen/turn-order-on-screen.tsx",
+        "src/components/player-sheet/damage-notes.tsx",
         "src/components/player-sheet/status-banner.tsx"
       ]
     },
@@ -312912,7 +313000,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sparkle",
       "usedIn": [
-        "src/components/player-sheet/combat-tab.tsx"
+        "src/components/dm/encounter/spell-slots.tsx",
+        "src/components/player-sheet/slot-line.tsx"
       ]
     },
     {
@@ -320459,7 +320548,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/sun",
       "usedIn": [
-        "src/components/campaign-shell/theme-toggle.tsx"
+        "src/components/campaign-shell/theme-toggle.tsx",
+        "src/components/player-sheet/settings-sheet.tsx"
       ]
     },
     {
@@ -324421,9 +324511,9 @@
         "src/components/dm/scene-script.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/action-row.tsx",
-        "src/components/player-sheet/combat-tab.tsx",
         "src/components/player-sheet/history-sheet.tsx",
         "src/components/player-sheet/sheet-header.tsx",
+        "src/components/player-sheet/slot-line.tsx",
         "src/components/player-sheet/undo-toast.tsx"
       ]
     },
@@ -327220,6 +327310,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/wand-sparkles",
       "usedIn": [
+        "src/components/dm/encounter/spell-slots.tsx",
         "src/components/search/site-group-visual.ts"
       ]
     },
@@ -328450,11 +328541,14 @@
         "src/components/image-viewer.tsx",
         "src/components/player-screen/player-screen-dock.tsx",
         "src/components/player-screen/pointing-view.tsx",
+        "src/components/player-sheet/ac-sheet.tsx",
         "src/components/player-sheet/bag-tab.tsx",
         "src/components/player-sheet/effects-section.tsx",
         "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/hp-dock.tsx",
-        "src/components/player-sheet/reminders-card.tsx"
+        "src/components/player-sheet/reminders-card.tsx",
+        "src/components/player-sheet/sheet-header.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },
     {

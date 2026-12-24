@@ -83,6 +83,19 @@ export default createArc({
       scene: refs.scenes.a_game_of_bubbles,
     },
     {
+      name: 'A drink from above',
+      hook: [
+        [
+          'If ',
+          refs.pcs.devan,
+          ' shares his ',
+          refs.items.flask_of_never_ending_booze,
+          ', the people want it badly. Does he sell it, or do they try to take it?',
+        ],
+      ],
+      scene: refs.scenes.a_taste_of_devan_s_flask,
+    },
+    {
       name: 'Loopholes in the laws',
       hook: [['The laws are exact words. Can the party get someone out without breaking them?']],
       notes: [

@@ -46,8 +46,13 @@ export const concentration = v.object({
   started: v.number(),
 })
 
-/** Damage taken while concentrating that still needs its saving throw. */
-export const concentrationCheck = v.object({ damage: v.number(), dc: v.number() })
+const damageCheck = v.object({ damage: v.number(), dc: v.number() })
+
+/**
+ * Damage taken while concentrating that still needs its saving throw: the oldest hit, and the
+ * later ones that each need their own.
+ */
+export const concentrationCheck = damageCheck.extend({ later: v.optional(v.array(damageCheck)) })
 
 /** Where a character at 0 HP ended up once the death saves were over. */
 export const down = v.union(v.literal('stable'), v.literal('dead'))
@@ -89,6 +94,11 @@ const spent = v.record(v.string(), v.number())
 /** Every field of a sheet a change can set; `pc` and `updatedAt` are the store's own. */
 export const sheetFields = {
   hp: v.number(),
+  /**
+   * The hit point maximum `hp` was last counted at. The build owns the maximum; this only tells
+   * how much damage `hp` stands for once the build's maximum changes.
+   */
+  maxHp: v.optional(v.number()),
   tempHp: v.number(),
   deathSaves,
   /** Set once the death saves are over; a character at 0 HP without it is still rolling them. */
@@ -165,6 +175,7 @@ export const ATTUNEMENT_LIMIT = 3
 export function freshSheet(hp: number): SheetFields {
   return {
     hp: wholeAtLeastZero(hp, 'hp'),
+    maxHp: hp,
     tempHp: 0,
     deathSaves: { successes: 0, failures: 0 },
     spentSlots: {},
@@ -179,6 +190,16 @@ export function freshSheet(hp: number): SheetFields {
     exhaustion: 0,
     heroicInspiration: false,
   }
+}
+
+/**
+ * A sheet counted at the build's maximum: the damage taken stays the same, so a level up raises
+ * the hit points with the maximum, and they never stand above it. Someone at 0 stays at 0, and
+ * nobody drops to 0 by it. `unrecorded` is the maximum behind a sheet that names none.
+ */
+export function atMaxHp(fields: SheetFields, maxHp: number, unrecorded = maxHp): SheetFields {
+  const damage = Math.max(0, (fields.maxHp ?? unrecorded) - fields.hp)
+  return { ...fields, maxHp, hp: fields.hp === 0 ? 0 : Math.max(1, maxHp - damage) }
 }
 
 function wholeAtLeastZero(value: number, name: string): number {
@@ -204,6 +225,7 @@ function wholeCounts(record: Record<string, number>, name: string) {
  */
 export function checkFields(fields: Partial<SheetFields>): void {
   if (fields.hp !== undefined) wholeAtLeastZero(fields.hp, 'hp')
+  if (fields.maxHp !== undefined) wholeAtLeastZero(fields.maxHp, 'maxHp')
   if (fields.tempHp !== undefined) wholeAtLeastZero(fields.tempHp, 'tempHp')
   if (fields.spentPactSlots !== undefined) wholeAtLeastZero(fields.spentPactSlots, 'spentPactSlots')
   if (fields.exhaustion !== undefined) wholeInRange(fields.exhaustion, MAX_EXHAUSTION, 'exhaustion')
@@ -223,8 +245,10 @@ export function checkFields(fields: Partial<SheetFields>): void {
     wholeCounts(fields.companion.spent, 'companion.spent')
   }
   if (fields.concentrationCheck) {
-    wholeAtLeastZero(fields.concentrationCheck.damage, 'concentrationCheck.damage')
-    wholeAtLeastZero(fields.concentrationCheck.dc, 'concentrationCheck.dc')
+    for (const check of [fields.concentrationCheck, ...(fields.concentrationCheck.later ?? [])]) {
+      wholeAtLeastZero(check.damage, 'concentrationCheck.damage')
+      wholeAtLeastZero(check.dc, 'concentrationCheck.dc')
+    }
   }
   if (fields.coins) wholeCounts(fields.coins, 'coins')
   if (fields.effects) {
@@ -455,6 +479,7 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
     const by = change.step?.[field]
     if (by !== undefined) next[field] = step(next[field] ?? 0, by, field)
   }
+  if (next.maxHp !== undefined) next.hp = Math.min(next.hp, next.maxHp)
   for (const { counter, key, by } of change.spent ?? [])
     next[counter] = stepSpent(next[counter], key, by)
   if (change.coins) {

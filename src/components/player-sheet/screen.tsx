@@ -1,3 +1,4 @@
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Backpack, BedDouble, Heart, MessagesSquare, Swords } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
@@ -5,18 +6,20 @@ import { ContentRenderer } from '#/components/content-renderer'
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { LiveStoreProvider } from '#/components/live-store/live-store-provider'
 import { RuleExplanation } from '#/components/rule-term'
+import { openSuggestions, SUGGESTIONS_HASH } from '#/lib/character-suggestions'
 import {
   effectFacts,
   fetchPlayFile,
+  fetchPlayPack,
   PLAY_CATALOGUE_ABOUTS_PATH,
   PLAY_CATALOGUE_PATH,
-  playPackPath,
   type PlayCatalogue,
   type PlayCatalogueAbouts,
   type PlayPack,
 } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import {
+  addSpellEffect,
   COIN_NAMES,
   conditionsOf,
   type Coin,
@@ -24,9 +27,12 @@ import {
   dropToOneInstead,
   endConcentration,
   endEffect,
+  hasCondition,
   heal,
   hpAfterDamage,
   keepConcentration,
+  killsOutright,
+  newEffectId,
   setTemp,
   takeDamage,
   undoDeath,
@@ -40,13 +46,21 @@ import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
-import { bonusNow, rollNotes } from '#/lib/player-sheet-rolls'
-import type { PlaySettings } from '#/lib/player-sheet-settings'
+import { restLines, type RestLine } from '#/lib/player-sheet-rest'
+import {
+  AC_SPELLS_FROM_OTHERS,
+  acNow,
+  bonusNow,
+  isBrief,
+  rollNotes,
+} from '#/lib/player-sheet-rolls'
+import { togglePin, type PlaySettings } from '#/lib/player-sheet-settings'
 import { changeOf, playStateOf } from '#/lib/player-sheet-store'
 import { termTexts } from '#/lib/player-sheet-terms'
 import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
 import { cn } from '#/lib/utils'
 
+import { AcSheet } from './ac-sheet'
 import { BagTab } from './bag-tab'
 import { BottomSheet } from './bottom-sheet'
 import { CombatTab } from './combat-tab'
@@ -60,11 +74,13 @@ import { HpDock } from './hp-dock'
 import { HpPad } from './hp-pad'
 import { Picker } from './picker'
 import { RemindersCard } from './reminders-card'
+import { RestSummary } from './rest-summary'
 import { RestTab } from './rest-tab'
 import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
 import { SheetHeader } from './sheet-header'
 import { StatusBanner } from './status-banner'
+import { SuggestionsScreen } from './suggestions-screen'
 import {
   showConcentration,
   type Friend,
@@ -75,6 +91,7 @@ import {
 import { TermsProvider } from './terms'
 import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
+import { useAwake } from './use-awake'
 import { useDeviceStore } from './use-device-store'
 import { useLiveSheet } from './use-live-sheet'
 import { useTyping } from './use-typing'
@@ -95,7 +112,7 @@ const TOAST_MS = 9000
 const toTop = () => window.scrollTo({ top: 0 })
 
 /** What just changed, with the history entry that takes it back, when it can be. */
-type Toast = { message: string; undo?: number }
+type Toast = { message: string; note?: string; undo?: number }
 
 /** One action on the live sheet, as the store applies it. */
 type SheetChange = NonNullable<ReturnType<typeof changeOf>>
@@ -113,7 +130,7 @@ function usePlayPack(key: string | null | undefined) {
   useEffect(() => {
     if (!key) return
     let current = true
-    void fetchPlayFile<PlayPack | null>(playPackPath(key)).then(
+    void fetchPlayPack(key).then(
       (pack) => current && setLoaded({ key, pack }),
       () => current && setLoaded({ key, pack: 'failed' }),
     )
@@ -176,12 +193,17 @@ export function PlayerSheetScreen() {
   const { pack, retry } = usePlayPack(device?.pc)
   const sheet = pack && pack !== 'failed' ? pack.sheet : undefined
   const picking = device !== undefined && !device.pc
+  const navigate = useNavigate()
+  // The suggestions have an address of their own, so the DM can send a player straight to them.
+  const atSuggestions = useLocation({ select: ({ hash }) => hash === SUGGESTIONS_HASH })
+  const showSuggestions = (show: boolean) =>
+    void navigate({ to: '/play', hash: show ? SUGGESTIONS_HASH : '', replace: !show })
 
   // The DM's "Play as" opens the sheet at `?pc=<key>`: that character becomes this device's pick.
   useEffect(() => {
     const asked = new URLSearchParams(location.search).get('pc')
     if (!asked) return
-    history.replaceState(history.state, '', location.pathname)
+    history.replaceState(history.state, '', location.pathname + location.hash)
     if (PICKABLE.some((pc) => pc.key === asked))
       updateDevice((current) => ({ ...current, pc: asked }))
   }, [updateDevice])
@@ -189,7 +211,7 @@ export function PlayerSheetScreen() {
   // While the player picks, every pack loads: the sheet opens the moment they tap.
   useEffect(() => {
     if (!picking) return
-    for (const pc of PICKABLE) fetchPlayFile(playPackPath(pc.key)).catch(() => undefined)
+    for (const pc of PICKABLE) fetchPlayPack(pc.key).catch(() => undefined)
   }, [picking])
 
   return (
@@ -220,7 +242,39 @@ export function PlayerSheetScreen() {
               }))
             }
             onSwitch={() => updateDevice((current) => ({ ...current, pc: null }))}
+            suggestions={{
+              total: pack.suggestions.length,
+              open: openSuggestions(pack.suggestions, device.answers[sheet.key]).length,
+            }}
+            onSuggestions={() => showSuggestions(true)}
+            pins={device.pins[sheet.key] ?? []}
+            onPin={(id) =>
+              updateDevice((current) => ({
+                ...current,
+                pins: {
+                  ...current.pins,
+                  [sheet.key]: togglePin(current.pins[sheet.key] ?? [], id),
+                },
+              }))
+            }
           />
+          {atSuggestions ? (
+            <SuggestionsScreen
+              pc={{ key: sheet.key, name: sheet.name, avatar: sheet.avatar }}
+              suggestions={pack.suggestions}
+              answers={device.answers[sheet.key] ?? {}}
+              onAnswered={(key, answer) =>
+                updateDevice((current) => ({
+                  ...current,
+                  answers: {
+                    ...current.answers,
+                    [sheet.key]: { ...current.answers[sheet.key], [key]: answer },
+                  },
+                }))
+              }
+              onClose={() => showSuggestions(false)}
+            />
+          ) : null}
         </LiveStoreProvider>
       ) : (
         <Picker
@@ -236,7 +290,17 @@ export function PlayerSheetScreen() {
 function LiveSheet({
   pack,
   ...device
-}: Pick<Parameters<typeof PlaySheet>[0], 'pack' | 'settings' | 'onSetting' | 'onSwitch'>) {
+}: Pick<
+  Parameters<typeof PlaySheet>[0],
+  | 'pack'
+  | 'settings'
+  | 'onSetting'
+  | 'onSwitch'
+  | 'suggestions'
+  | 'onSuggestions'
+  | 'pins'
+  | 'onPin'
+>) {
   const { sheet } = pack
   const live = useLiveSheet(sheet.key, sheet.maxHp, sheet.startsPrepared)
   const explain = useMemo(() => effectFacts(pack), [pack])
@@ -274,6 +338,10 @@ function PlaySheet({
   onGiveCoins,
   onSetting,
   onSwitch,
+  suggestions,
+  onSuggestions,
+  pins,
+  onPin,
 }: {
   pack: PlayPack
   state: PlayState
@@ -289,13 +357,21 @@ function PlaySheet({
   onGiveCoins: (to: string, coin: Coin, amount: number) => Promise<unknown>
   onSetting: (setting: Partial<PlaySettings>) => void
   onSwitch: () => void
+  /** How many suggestions there are for this character, and how many are unanswered. */
+  suggestions: { total: number; open: number }
+  onSuggestions: () => void
+  /** The Combat actions the player pinned, by action id, kept on this device. */
+  pins: readonly string[]
+  onPin: (id: string) => void
 }) {
   const [showing, setShowing] = useState<PlayTab>('combat')
   // The phone's keyboard covers the bottom of the screen: the bars fixed there step aside.
   const typing = useTyping()
   const [padOpen, setPadOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [acOpen, setAcOpen] = useState(false)
   const { hpControl, help } = settings
+  useAwake(settings.awake)
   const [reviewing, setReviewing] = useState(false)
   const [open, setOpen] = useState<string>()
   const [choosing, setChoosing] = useState(false)
@@ -303,6 +379,7 @@ function PlaySheet({
   const [toast, setToast] = useState<Toast>()
   const [history, setHistory] = useState<readonly HistoryEntry[]>([])
   const [fired, setFired] = useState<Fired>()
+  const [rested, setRested] = useState<{ rest: 'short' | 'long'; lines: RestLine[] }>()
   const { sheet, companion: creature } = pack
   const catalogue = useCatalogue(showing === 'bag' || Boolean(open?.includes(':item:')))
   const terms = useMemo(() => termTexts(sheet), [sheet])
@@ -311,7 +388,14 @@ function PlaySheet({
     const source = sheet.companionSource
     if (source?.kind === 'beast') return beastBlock(source.stats)
     return creature && companionLevel && source
-      ? companionBlock(creature.printed, creature.owned, sheet, companionLevel, source.option)
+      ? companionBlock(
+          creature.printed,
+          creature.owned,
+          sheet,
+          sheet.companion?.spell ? sheet.sheetSpells[sheet.companion.spell]?.yours : undefined,
+          companionLevel,
+          source.option,
+        )
       : undefined
   }, [creature, companionLevel, sheet])
 
@@ -341,9 +425,14 @@ function PlaySheet({
     // What takes it back is the same change the other way round.
     const remembered = remember(history, next.said, changeOf(next.state, state) ?? {})
     setHistory(remembered)
-    setToast({ message: next.said, undo: remembered[0]!.id })
+    setToast({ message: next.said, note: how?.note, undo: remembered[0]!.id })
     onApply([forward])
     if (!how?.fires) return
+    if (how.fires === 'shortRest' || how.fires === 'longRest') {
+      const rest = how.fires === 'longRest' ? 'long' : 'short'
+      setRested({ rest, lines: restLines(state, next.state, sheet) })
+      toTop()
+    }
     const reminders = remindersFor(how.fires, sheet, next.state, how.context)
     setFired(reminders.length ? { trigger: how.fires, reminders } : undefined)
   }
@@ -385,6 +474,7 @@ function PlaySheet({
     setHistory(undone.history)
     setToast(undefined)
     setFired(undefined)
+    setRested(undefined)
   }
   const onOpen = useCallback(
     (id: string) => setOpen((current) => (current === id ? undefined : id)),
@@ -397,7 +487,7 @@ function PlaySheet({
     act(() => change, damage ? { fires: dropped ? 'wouldDie' : 'damaged' } : undefined)
     // Dropping to 0 HP can't wait: bring the death saves into view. Nor can a concentration save.
     if (dropped) toTop()
-    else if (change.state.concentrationCheck && !state.concentrationCheck)
+    else if (change.state.concentrationChecks && !state.concentrationChecks)
       setTimeout(showConcentration)
   }
   const showTab = (tab: PlayTab) => {
@@ -439,18 +529,27 @@ function PlaySheet({
     temp: state.temp,
     afterDamage: (amount: number) => hpAfterDamage(state, amount),
     disabled: state.dead,
-    onDamage: (amount: number) => fromPad(takeDamage(state, sheet, amount), true),
+    resists: [
+      ...sheet.resistances,
+      ...(hasCondition(state.effects, 'petrified') ? ['all damage while Petrified'] : []),
+    ],
+    atZero: state.hp === 0,
+    killsOutright: (amount: number) => killsOutright(state, sheet, amount),
+    onDamage: (amount: number, critical: boolean) =>
+      fromPad(takeDamage(state, sheet, amount, critical), true),
     onHeal: (amount: number) => fromPad(heal(state, sheet, amount)),
     onTemp: (amount: number) => fromPad(setTemp(state, amount)),
     onClearTemp: () => fromPad(setTemp(state, 0)),
   }
   const closePad = useCallback(() => setPadOpen(false), [])
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
+  const closeAc = useCallback(() => setAcOpen(false), [])
   const closeHistory = useCallback(() => setReviewing(false), [])
   const dropToOne =
     sheet.dropToOne && usesLeft(state, sheet, sheet.dropToOne) > 0
       ? sheet.limited[sheet.dropToOne]
       : undefined
+  const armour = acNow({ ac: sheet.ac, dexModifier: sheet.block.modifier.dex }, state)
   const down = state.dead || state.stable || Boolean(state.dying)
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
   const conNotes = rollNotes(state, { kind: 'save', ability: 'con' })
@@ -482,8 +581,11 @@ function PlaySheet({
           hp={state.hp}
           maxHp={sheet.maxHp}
           temp={state.temp}
-          ac={sheet.ac}
-          armor={sheet.armor}
+          ac={armour.ac}
+          normalAc={sheet.ac}
+          onAc={() => setAcOpen(true)}
+          brief={armour.parts.filter(({ effect }) => isBrief(effect))}
+          onEnd={(effect) => act((current) => endEffect(current, effect.id))}
           padOpen={padOpen}
           loose={padOpen && hpControl === 'inline'}
           unsaved={saving.unsaved}
@@ -532,6 +634,7 @@ function PlaySheet({
           ) : (
             <HomeScreenPrompt />
           )}
+          {rested ? <RestSummary {...rested} onClose={() => setRested(undefined)} /> : null}
           {fired ? (
             <RemindersCard
               trigger={fired.trigger}
@@ -573,7 +676,7 @@ function PlaySheet({
           {held || showing === 'combat' ? (
             <ConcentrationSection
               spell={held}
-              check={state.concentrationCheck}
+              checks={state.concentrationChecks ?? []}
               conSave={bonusNow(sheet.conSave, conNotes)}
               notes={conNotes}
               onStop={() => act((current) => endConcentration(current, sheet, false))}
@@ -588,6 +691,12 @@ function PlaySheet({
               conditions={CONDITIONS}
               describeEffect={describeEffect}
               companion={companion}
+              pins={pins}
+              onPin={onPin}
+              onPrepare={() => {
+                showTab('rest')
+                setChoosing(true)
+              }}
             />
           ) : showing === 'roleplay' ? (
             <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
@@ -602,6 +711,8 @@ function PlaySheet({
           ) : (
             <RestTab
               {...tab}
+              suggestions={suggestions}
+              onSuggestions={onSuggestions}
               choosing={choosing}
               afterRest={afterRest}
               onChoosing={(value) => {
@@ -621,6 +732,7 @@ function PlaySheet({
         {toast && !typing ? (
           <UndoToast
             message={toast.message}
+            note={toast.note}
             aboveDock={hpControl === 'dock'}
             onUndo={toast.undo === undefined ? undefined : () => undo(toast.undo!)}
           />
@@ -677,6 +789,25 @@ function PlaySheet({
           </div>
         </nav>
 
+        {acOpen ? (
+          <AcSheet
+            ac={armour.ac}
+            normal={sheet.ac}
+            armor={sheet.armor}
+            parts={armour.parts}
+            spells={AC_SPELLS_FROM_OTHERS.flatMap((key) => {
+              const spell = pack.spells[key]
+              const there = armour.parts.some(({ effect }) => effect.about.key === key)
+              return spell && !there ? [{ key, name: spell.name, duration: spell.duration }] : []
+            })}
+            onEnd={(effect) => act((current) => endEffect(current, effect.id))}
+            onAdd={({ key, name, duration }) => {
+              const id = newEffectId()
+              act((current) => addSpellEffect(current, key, name, { id, duration }))
+            }}
+            onClose={closeAc}
+          />
+        ) : null}
         {reviewing ? (
           <HistorySheet
             history={history}

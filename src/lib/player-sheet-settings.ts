@@ -30,9 +30,15 @@ export type PlaySettings = {
   hpControl: HpControl
   /** Whether the sheet explains itself. */
   help: boolean
+  /** Whether the screen stays on while the sheet is showing. */
+  awake: boolean
 }
 
-export const DEFAULT_SETTINGS: PlaySettings = { hpControl: HP_CONTROLS[0].key, help: true }
+export const DEFAULT_SETTINGS: PlaySettings = {
+  hpControl: HP_CONTROLS[0].key,
+  help: true,
+  awake: true,
+}
 
 /** The settings in something untrusted (the browser's storage): anything unknown is the default. */
 export function readSettings(raw: unknown): PlaySettings {
@@ -41,5 +47,20 @@ export function readSettings(raw: unknown): PlaySettings {
   return {
     hpControl: hpControl ?? DEFAULT_SETTINGS.hpControl,
     help: record.help !== false,
+    awake: record.awake !== false,
   }
 }
+
+/** The pinned actions in something untrusted (the browser's storage), by character. */
+export function readPins(raw: unknown): Record<string, readonly string[]> {
+  if (!raw || typeof raw !== 'object') return {}
+  return Object.fromEntries(
+    Object.entries(raw).flatMap(([pc, ids]) =>
+      Array.isArray(ids) ? [[pc, ids.filter((id): id is string => typeof id === 'string')]] : [],
+    ),
+  )
+}
+
+/** Pin something, or take its pin away. */
+export const togglePin = (pins: readonly string[], id: string): string[] =>
+  pins.includes(id) ? pins.filter((pin) => pin !== id) : [...pins, id]

@@ -74,6 +74,11 @@ export default createScene({
             [
               'Inside the cave of steel, people crowd in to see the strangers. There is a feast in the Grand Hall, and it is very unappetizing: fish, mold and seaweed. Everyone wants a story: who are they, where are they from, what is happening in the world?',
             ],
+            [
+              'Every guest is poured a cup from a ',
+              refs.items.bottle_of_seaweed_booze,
+              ', or from a 0.0 one if they prefer. It is what there is.',
+            ],
           ],
         },
         {
@@ -125,6 +130,11 @@ export default createScene({
         },
       ],
       outcomes: [
+        {
+          icon: 'gi/GiBeerStein',
+          when: [[refs.pcs.devan, ' pulls out his ', refs.items.flask_of_never_ending_booze, '.']],
+          response: [['Run ', refs.scenes.a_taste_of_devan_s_flask, '.']],
+        },
         {
           icon: 'gi/GiMagnifyingGlass',
           when: [

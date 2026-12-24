@@ -1,7 +1,8 @@
 import { useMutation } from 'convex/react'
 import { useEffect, useMemo } from 'react'
 
-import type { DmPcView } from '#/lib/dm-party'
+import { effectPut, type DmPcView } from '#/lib/dm-party'
+import { newEffectId } from '#/lib/player-sheet'
 import type { Condition } from '#/lib/rules'
 
 import { api } from '../../../convex/_generated/api'
@@ -33,8 +34,8 @@ export function FightSheetsFeed(props: Props) {
 }
 
 function Feed({ onChange }: Props) {
-  const { rows } = useParty()
-  const addEffect = useMutation(api.sheets.addEffect)
+  const { sheets: stored, rows } = useParty()
+  const change = useMutation(api.sheets.change)
   const removeEffect = useMutation(api.sheets.removeEffect)
   const sheets = useMemo<FightSheets | undefined>(
     () =>
@@ -42,18 +43,19 @@ function Feed({ onChange }: Props) {
         views: Object.fromEntries(
           rows.flatMap((row) => (row.status === 'ready' ? [[row.pc, row.view]] : [])),
         ),
-        addCondition: (pc, condition) =>
-          void addEffect({
-            pc,
-            effect: {
-              about: { ref: 'rule', key: condition },
-              source: 'dm',
-              hiddenFromPlayer: false,
-            },
-          }),
+        addCondition: (pc, condition) => {
+          const fields = stored?.find((sheet) => sheet.pc === pc)
+          if (!fields) return
+          const effect = {
+            about: { ref: 'rule' as const, key: condition },
+            source: 'dm' as const,
+            hiddenFromPlayer: false,
+          }
+          void change({ pc, changes: [effectPut(effect, fields, newEffectId())] })
+        },
         endEffect: (pc, id) => void removeEffect({ pc, id }),
       },
-    [rows, addEffect, removeEffect],
+    [stored, rows, change, removeEffect],
   )
   useEffect(() => {
     if (sheets) onChange(sheets)

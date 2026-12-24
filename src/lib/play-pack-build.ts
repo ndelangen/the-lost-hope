@@ -1,25 +1,33 @@
 import effectRecords from '#/data/effects/_index'
+import suggestions from '#/data/suggestions/_index'
 import type { Effect as CampaignEffect } from '#/definitions/effect'
 
 import { contentToText, items } from './campaign'
 import { loadAllEquipment } from './library-equipment'
 import { loadAllMagicItems } from './library-magic-items'
+import { spells as librarySpells } from './library-spells'
 import { loadMonsterPrinting } from './load-monster'
 import { ownedCreatureOf } from './owned-creatures'
 import type { PlayCatalogue, PlayCatalogueAbouts, PlayPack } from './play-pack'
 import { campaignPickablePcs } from './play-pickable'
 import { sheetFor, type Sheet } from './player-sheet-build'
 import { buildCatalogue } from './player-sheet-catalogue'
+import { AC_SPELLS } from './player-sheet-rolls'
 
 /** The characters a pack is made for: everyone a player can pick. */
 export const playPackKeys = () => campaignPickablePcs().map((pc) => pc.key)
 
 /** One character's pack, from the campaign data and the library as they are now. */
-export async function buildPlayPack(key: string): Promise<PlayPack | undefined> {
+export async function buildPlayPack(key: string): Promise<Omit<PlayPack, 'build'> | undefined> {
   const sheet = sheetFor(key)
   if (!sheet) return undefined
 
   const spells: Record<string, PlayPack['spells'][string]> = {}
+  for (const spellKey of AC_SPELLS) {
+    const spell = librarySpells[spellKey]
+    if (!spell) throw new Error(`Play pack: the library has no spell ${spellKey}`)
+    spells[spellKey] = { name: spell.name, duration: spell.duration, text: spell.text }
+  }
   for (const other of playPackKeys())
     for (const [spellKey, spell] of Object.entries(sheetFor(other)?.sheetSpells ?? {})) {
       const { name, duration, text } = spell.entry
@@ -36,7 +44,13 @@ export async function buildPlayPack(key: string): Promise<PlayPack | undefined> 
   )
 
   const companion = await companionOf(sheet)
-  return { sheet, spells, effects, ...(companion ? { companion } : {}) }
+  return {
+    sheet,
+    spells,
+    effects,
+    ...(companion ? { companion } : {}),
+    suggestions: suggestions.find(({ pc }) => pc.key === key)?.suggestions ?? [],
+  }
 }
 
 /** The library creature a companion spell summons, with what the campaign owns of it. */

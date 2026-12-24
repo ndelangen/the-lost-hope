@@ -1,4 +1,5 @@
 import bag_of_holding from './bag-of-holding.ts'
+import bottle_of_seaweed_booze from './bottle-of-seaweed-booze.ts'
 import cassian_s_replacement_bag_of_holding from './cassian-s-replacement-bag-of-holding.ts'
 import cassian_s_treasure_chest from './cassian-s-treasure-chest.ts'
 import cloak_of_protection from './cloak-of-protection.ts'
@@ -35,6 +36,7 @@ import robertos_map_pages from './robertos-map-pages.ts'
 import serpent_eclipse_trial_disk from './serpent-eclipse-trial-disk.ts'
 import shadow_sword_sheath from './shadow-sword-sheath.ts'
 import shadow_sword from './shadow-sword.ts'
+import shell_of_the_hundredth_ask from './shell-of-the-hundredth-ask.ts'
 import steve_mace_of_returning from './steve-mace-of-returning.ts'
 import steve_the_interrogation_rock from './steve-the-interrogation-rock.ts'
 import swifts_silver_container from './swifts-silver-container.ts'
@@ -85,4 +87,6 @@ export default {
   swifts_silver_container,
   ring_of_hunger,
   the_twin_caskets,
+  shell_of_the_hundredth_ask,
+  bottle_of_seaweed_booze,
 }

@@ -1,6 +1,12 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
-import { DEFAULT_SETTINGS, readSettings, type PlaySettings } from '#/lib/player-sheet-settings'
+import { readAnswers, type SuggestionAnswers } from '#/lib/character-suggestions'
+import {
+  DEFAULT_SETTINGS,
+  readPins,
+  readSettings,
+  type PlaySettings,
+} from '#/lib/player-sheet-settings'
 
 /**
  * What the player sheet keeps on this device: who the player is and their own settings. The
@@ -14,6 +20,10 @@ export type DeviceStore = {
   dm: boolean
   /** The player said "Not now" to the offer to put the sheet on the home screen. */
   homeScreenDeclined: boolean
+  /** What the player answered to the suggestions for each character, by the PC's key. */
+  answers: SuggestionAnswers
+  /** What the player pinned on the Combat panel: action ids by the PC's key. */
+  pins: Readonly<Record<string, readonly string[]>>
   /** The player's own preferences. */
   settings: PlaySettings
 }
@@ -29,6 +39,8 @@ const EMPTY: DeviceStore = {
   unlocked: false,
   dm: false,
   homeScreenDeclined: false,
+  answers: {},
+  pins: {},
   settings: DEFAULT_SETTINGS,
 }
 
@@ -49,6 +61,8 @@ function parse(raw: string | null): DeviceStore {
       unlocked: stored.unlocked === true,
       dm: stored.dm === true,
       homeScreenDeclined: stored.homeScreenDeclined === true,
+      answers: readAnswers(stored.answers),
+      pins: readPins(stored.pins),
       settings: readSettings(stored.settings),
     }
   } catch {

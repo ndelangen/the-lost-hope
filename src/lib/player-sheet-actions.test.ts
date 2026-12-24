@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
-import { addEffect, cast, type PlayState } from './player-sheet'
+import { addEffect, adjustUses, cast, type PlayState } from './player-sheet'
 import {
   availability,
   actionsByCost,
   isOutOfCombat,
+  oneSlotNote,
+  pinnedFirst,
   sheetActions,
   spellGroup,
   turnCost,
   usableItems,
 } from './player-sheet-actions'
+import { sheetFor } from './player-sheet-build'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { testPaladinSheet, testPaladinStart } from './player-sheet-test-sheet'
 
@@ -60,11 +63,14 @@ describe('what Devan can do', () => {
       'Warhammer',
       'Longsword',
       'Javelin',
+      'Opportunity Attack',
       'Extra Attack',
       'Divine Smite',
+      'Guiding Bolt',
     ])
     expect(names.healing).toEqual([
       'Lay on Hands',
+      'Channel Divinity: Inspiring Smite',
       'Cure Wounds',
       'Aid',
       'Lesser Restoration',
@@ -72,7 +78,11 @@ describe('what Devan can do', () => {
     ])
     expect(names.utility).toEqual([
       'Channel Divinity: Divine Sense',
+      'Channel Divinity: Peerless Athlete',
       'Find Steed',
+      'Heroism',
+      'Enhance Ability',
+      'Magic Weapon',
       'Bless',
       'Detect Magic',
       'Shield of Faith',
@@ -81,7 +91,13 @@ describe('what Devan can do', () => {
 
   it('lists everything by what it costs on a turn, damage first within each', () => {
     const lists = actionsByCost(actions())
-    expect(lists.map((list) => list.cost)).toEqual(['action', 'bonus', 'reaction', 'longer'])
+    expect(lists.map((list) => list.cost)).toEqual([
+      'action',
+      'bonus',
+      'reaction',
+      'free',
+      'longer',
+    ])
     expect(lists.flatMap((list) => list.actions)).toHaveLength(actions().length)
     for (const list of lists) {
       const order = list.actions.map((action) =>
@@ -96,6 +112,7 @@ describe('what Devan can do', () => {
     expect(named('Divine Smite').cost).toBe('bonus')
     expect(named('Lay on Hands').cost).toBe('bonus')
     expect(named('Bless').cost).toBe('action')
+    expect(named('Channel Divinity: Inspiring Smite').cost).toBe('free')
     expect(named('Potion of Greater Healing').cost).toBe('bonus')
   })
 
@@ -110,13 +127,29 @@ describe('what Devan can do', () => {
     const outside = actions()
       .filter((action) => isOutOfCombat(action, sheet))
       .map((action) => action.name)
-    expect(outside).toEqual(['Channel Divinity: Divine Sense', 'Find Steed', 'Detect Magic'])
+    expect(outside).toEqual([
+      'Channel Divinity: Divine Sense',
+      'Channel Divinity: Peerless Athlete',
+      'Find Steed',
+      'Detect Magic',
+    ])
   })
 })
 
 describe('whether it can be done right now', () => {
   it('can do everything when rested', () => {
     expect(actions().every((action) => availability(action, sheet, start()).can)).toBe(true)
+  })
+
+  it('counts the uses that abilities share together', () => {
+    const smitten = adjustUses(start(), sheet, 'divine-sense', 1)
+    for (const name of ['Divine Sense', 'Peerless Athlete', 'Inspiring Smite'])
+      expect(availability(named(`Channel Divinity: ${name}`), sheet, smitten)).toMatchObject({
+        can: true,
+        left: { count: 1, max: 2 },
+      })
+    const empty = adjustUses(smitten, sheet, 'divine-sense', 1)
+    expect(availability(named('Channel Divinity: Inspiring Smite'), sheet, empty).can).toBe(false)
   })
 
   it('dims a spell with no slot left, and keeps the free cast for last', () => {
@@ -189,5 +222,44 @@ describe('whether it can be done right now', () => {
       can: true,
       notes: [],
     })
+  })
+})
+
+describe('the one-slot-a-turn reminder', () => {
+  const { sheetSpells } = sheetFor('auren')!
+
+  it('comes after a cast on your turn that spent a slot, and only then', () => {
+    expect(oneSlotNote(sheetSpells.magic_missile!, 'slot')).toMatch(/^That’s your one spell slot/)
+    expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'pact')).toBeDefined()
+    expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'free')).toBeUndefined()
+    // Shield is a reaction, mostly on someone else's turn.
+    expect(oneSlotNote(sheetSpells.shield!, 'slot')).toBeUndefined()
+  })
+})
+
+describe('opportunity attacks', () => {
+  it('is a reaction for everyone, with their best melee weapon', () => {
+    const found = ['devan', 'swift_starblade', 'auren', 'cassian_veyl'].map((key) => {
+      const action = sheetActions(sheetFor(key)!, { prepared: [], bag: [] }, undefined).find(
+        ({ id }) => id === 'attack:opportunity',
+      )
+      return action?.kind === 'attack' ? [action.cost, action.attack.name] : undefined
+    })
+    expect(found).toEqual([
+      ['reaction', 'Steve, Mace of Returning'],
+      ['reaction', 'Rapier'],
+      ['reaction', 'Thunder Gauntlets'],
+      ['reaction', 'Unarmed Strike'],
+    ])
+  })
+})
+
+describe('pins', () => {
+  it('puts pins first and the rest behind them, except the open one', () => {
+    const all = actions()
+    expect(pinnedFirst(all, [])).toEqual({ shown: all, rest: [] })
+    const { shown, rest } = pinnedFirst(all, ['spell:bless'], 'attack:warhammer')
+    expect(shown.map(({ id }) => id)).toEqual(['spell:bless', 'attack:warhammer'])
+    expect(rest).toHaveLength(all.length - 2)
   })
 })

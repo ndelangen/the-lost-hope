@@ -6,6 +6,7 @@ import { PcBuyPanel, PcGivePanel } from '#/components/dm/players/give-panel'
 import { PartyStrip } from '#/components/dm/players/party-strip'
 import { PartyHeading, PcRow, PcRowWithout, type PcPanel } from '#/components/dm/players/pc-row'
 import {
+  effectPut,
   coinGift,
   effectChoices,
   effectOfChoice,
@@ -14,6 +15,7 @@ import {
   type PartyRow,
 } from '#/lib/dm-party'
 import { fetchPlayFile, PLAY_CATALOGUE_PATH, type PlayCatalogue } from '#/lib/play-pack'
+import { newEffectId } from '#/lib/player-sheet'
 import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
 
 import { api } from '../../../convex/_generated/api'
@@ -65,7 +67,6 @@ export function PlayersScreen(props: ScreenProps) {
 function Party({ open, onOpen }: ScreenProps) {
   const { sheets, packs, rows } = useParty()
   const change = useMutation(api.sheets.change)
-  const addEffect = useMutation(api.sheets.addEffect)
   const removeEffect = useMutation(api.sheets.removeEffect)
   const setHidden = useMutation(api.sheets.setHidden)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
@@ -130,7 +131,8 @@ function Party({ open, onOpen }: ScreenProps) {
             choices={effectChoices(pack)}
             onAdd={(choice, hidden) => {
               const effect = effectOfChoice(choice, hidden)
-              if (effect) void addEffect({ pc, effect })
+              const fields = sheets?.find((sheet) => sheet.pc === pc)
+              if (effect && fields) void apply(pc, effectPut(effect, fields, newEffectId()))
             }}
             onHide={(id, hidden) => void setHidden({ pc, id, hidden })}
             onEnd={(id) => void removeEffect({ pc, id })}

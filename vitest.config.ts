@@ -5,6 +5,7 @@ import { libraryCatalogPlugin } from './scripts/library-catalog.ts'
 
 export default defineConfig({
   define: {
+    PLAY_BUILD: JSON.stringify('test'),
     CORRECTIONS_ACCESS_CODE_DIGEST: JSON.stringify(''),
   },
   plugins: [viteReact(), libraryCatalogPlugin()],

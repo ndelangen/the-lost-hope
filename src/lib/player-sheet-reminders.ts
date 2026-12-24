@@ -3,9 +3,9 @@ import { EFFECT_SAVE_MOMENTS, type EffectSaveMoment } from '#/definitions/status
 import { contentToText } from './campaign'
 import { usesLeft, type PlayEffect, type PlayState } from './player-sheet'
 import { castableSpells } from './player-sheet-actions'
-import type { Sheet } from './player-sheet-build'
+import type { Sheet, SheetAbility, SheetAttack } from './player-sheet-build'
 import { bonusNow, rollNotes } from './player-sheet-rolls'
-import { isRuleRef, rules } from './rules'
+import { rules } from './rules'
 import { signed } from './stat-block'
 
 /**
@@ -40,8 +40,13 @@ export type PlayReminder = {
   effect?: string
 }
 
-/** What the moment was about: the spell cast and its slot, or the effect that ran out. */
-export type TriggerContext = { spell?: string; level?: number; effect?: PlayEffect }
+/** What the moment was about: the spell cast and its slot, the attack that hit, or the effect that ran out. */
+export type TriggerContext = {
+  spell?: string
+  level?: number
+  attack?: SheetAttack
+  effect?: PlayEffect
+}
 
 const firstSentence = (text: string) => /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
 
@@ -89,10 +94,20 @@ const outlastedBy = (effect: PlayEffect, rest: 'shortRest' | 'longRest') =>
   /\b(turn|round|minute)s?\b/i.test(effect.duration) ||
   (rest === 'longRest' && /\b(hours?|long rest)\b/i.test(effect.duration))
 
-/** What you can add when a weapon attack hits, from the spells ready today and what is on you. */
-function onHit(sheet: Sheet, state: PlayState): PlayReminder[] {
+/**
+ * What this attack's hit lets you add: what the attack itself does, your traits, the spells ready
+ * today and the one you are holding. Traits and smites go with weapons only; what needs a
+ * critical hit comes last.
+ */
+function onHit(sheet: Sheet, state: PlayState, attack: SheetAttack | undefined): PlayReminder[] {
+  const line = (ability: SheetAbility) => ({
+    id: `ability:${ability.key}`,
+    from: ability.name,
+    text: contentToText(ability.text).replace(/\s+/g, ' '),
+  })
+  const traits = attack?.weapon ? sheet.traits : []
   const smites = castableSpells(sheet, state)
-    .filter((spell) => spell.afterHit)
+    .filter((spell) => attack?.weapon && spell.afterHit)
     .map((spell) => ({
       id: `spell:${spell.key}`,
       from: spell.name,
@@ -105,14 +120,13 @@ function onHit(sheet: Sheet, state: PlayState): PlayReminder[] {
     held && /\bon a hit\b|\bextra \d+d\d+/i.test(heldText)
       ? [{ id: `held:${held.key}`, from: held.name, text: firstSentence(heldText) }]
       : []
-  const crits = sheet.traits
-    .filter((trait) => trait.text.some((token) => isRuleRef(token) && token.key === 'critical_hit'))
-    .map((trait) => ({
-      id: `trait:${trait.key}`,
-      from: trait.name,
-      text: contentToText(trait.text).replace(/\s+/g, ' '),
-    }))
-  return [...smites, ...riders, ...crits]
+  return [
+    ...(attack?.addsTo ? [line(attack)] : []),
+    ...traits.filter((trait) => trait.addsTo === 'hit').map(line),
+    ...smites,
+    ...riders,
+    ...traits.filter((trait) => trait.addsTo === 'critical hit').map(line),
+  ]
 }
 
 /**
@@ -137,7 +151,7 @@ export function remindersFor(
     )
   switch (trigger) {
     case 'hit':
-      return onHit(sheet, state)
+      return onHit(sheet, state, context.attack)
     case 'damaged':
       return state.effects.flatMap((effect) => {
         const line = saveLine(effect, sheet, state)

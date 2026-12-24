@@ -9,13 +9,13 @@ export default createPC({
   avatar: '/assets/pcs/cassian.jpg',
   status: 'active',
   species: 'Sheep-like humanoid',
-  classes: [{ class: 'warlock', subclass: 'Great Old One Patron', level: 5 }],
+  classes: [{ class: 'warlock', subclass: 'Great Old One Patron', level: 6 }],
   stats: {
     size: 'medium',
     type: 'humanoid',
-    ac: 16,
+    ac: 15,
     armor: 'mage armor',
-    maxHp: 43,
+    maxHp: 51,
     speed: { walk: 30 },
     scores: { str: 8, dex: 15, con: 16, int: 11, wis: 10, cha: 18 },
     saves: { wis: 'proficient', cha: 'proficient' },
@@ -49,6 +49,17 @@ export default createPC({
         spell: libraryRefs.spells.hex,
         class: 'warlock',
         ability: 'hex',
+      },
+      {
+        spell: libraryRefs.spells.armor_of_agathys,
+        class: 'warlock',
+        ability: 'armor-of-agathys',
+      },
+      {
+        spell: libraryRefs.spells.hunger_of_hadar,
+        class: 'warlock',
+        alwaysPrepared: true,
+        ability: 'hunger-of-hadar',
       },
       {
         spell: libraryRefs.spells.misty_step,
@@ -131,6 +142,7 @@ export default createPC({
         alwaysPrepared: true,
         free: 'at will',
       },
+      { spell: libraryRefs.spells.mirror_image, class: 'warlock' },
     ],
     abilities: [
       {
@@ -149,6 +161,13 @@ export default createPC({
         text: ['A 1-minute rite brings one pact slot back.'],
         uses: 1,
         recharge: 'Long rest',
+      },
+      {
+        key: 'resourceful',
+        name: 'Resourceful',
+        timing: 'trait',
+        icon: 'gi/GiStarsStack',
+        text: ['You gain Heroic Inspiration whenever you finish a long rest.'],
       },
       {
         key: 'eldritch-mind',
@@ -476,7 +495,41 @@ export default createPC({
         timing: 'bonus action',
         icon: 'gi/GiTelepathy',
         text: [
-          'You link minds with one creature you see within 30 ft.: they can talk telepathically up to 4 miles apart for 5 minutes.',
+          'You link minds with one creature you see within 30 ft.: they can talk telepathically up to 4 miles apart for 6 minutes.',
+        ],
+      },
+      {
+        key: 'clairvoyant-combatant',
+        name: 'Clairvoyant Combatant',
+        timing: 'bonus action',
+        icon: 'gi/GiBrain',
+        save: {
+          ability: 'wis',
+          dc: 'cha',
+          target: { creatures: 1, range: 30 },
+          onFail: { also: [{ effect: 'foreseen' }] },
+        },
+        text: [
+          'Part of ',
+          { ability: 'awakened-mind' },
+          ', when you link minds with a creature. To use it again before a rest, spend a pact slot.',
+        ],
+        uses: 1,
+        recharge: 'Short rest',
+        effects: [
+          {
+            key: 'foreseen',
+            name: 'Foreseen',
+            lands: { on: 'failed-save' },
+            text: [
+              'It has ',
+              refs.rules.disadvantage,
+              ' on attack rolls against you, and you have ',
+              refs.rules.advantage,
+              ' on attack rolls against it.',
+            ],
+            lasts: { kind: 'time', amount: '6', unit: 'minute' },
+          },
         ],
       },
       {

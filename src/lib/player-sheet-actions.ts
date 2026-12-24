@@ -1,5 +1,18 @@
-import { castOptions, poolLeft, usesLeft, type BagEntry, type PlayState } from './player-sheet'
-import type { Sheet, SheetAbility, SheetAttack, SheetSpell } from './player-sheet-build'
+import {
+  castOptions,
+  poolLeft,
+  usesLeft,
+  type BagEntry,
+  type CastOption,
+  type PlayState,
+} from './player-sheet'
+import type {
+  LimitedAbility,
+  Sheet,
+  SheetAbility,
+  SheetAttack,
+  SheetSpell,
+} from './player-sheet-build'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { cantAct, rollNotes, type OnYou, type RollNote } from './player-sheet-rolls'
 
@@ -33,7 +46,7 @@ export function spellGroup(text: string): ActionGroup {
     )
   )
     return 'healing'
-  return /\d+d\d+ \w+ damage|extra \d+d\d+/i.test(text) ? 'damage' : 'utility'
+  return /\d+d\d+(?: \+ \d+)?\s+\w+\s+damage|extra \d+d\d+/i.test(text) ? 'damage' : 'utility'
 }
 
 /** What something costs on a turn, in the order the combat tab lists them. */
@@ -41,6 +54,7 @@ export const TURN_COSTS = {
   action: { label: 'Action', hint: 'One on your turn' },
   bonus: { label: 'Bonus action', hint: 'One more, on top of your action' },
   reaction: { label: 'Reaction', hint: 'One a round, on someone else’s turn' },
+  free: { label: 'No action', hint: 'Costs nothing on your turn' },
   longer: { label: 'Takes longer', hint: 'Not for the middle of a fight' },
 } as const
 
@@ -51,6 +65,7 @@ export function turnCost(when: string): TurnCost {
   const timing = when.trim().toLowerCase()
   if (timing.startsWith('bonus action')) return 'bonus'
   if (timing.startsWith('reaction')) return 'reaction'
+  if (timing === 'no action') return 'free'
   return timing.startsWith('action') ? 'action' : 'longer'
 }
 
@@ -65,16 +80,29 @@ type Base = {
 }
 
 export type SheetAction = Base &
+  /** `lead` says when an attack that isn't yours to start can be made. */
   (
-    | { kind: 'attack'; attack: SheetAttack }
+    | { kind: 'attack'; attack: SheetAttack; lead?: string }
     | { kind: 'spell'; spell: SheetSpell }
     /** A limited ability the player uses on purpose. */
-    | { kind: 'use'; ability: SheetAbility & { lingers?: string } }
+    | { kind: 'use'; ability: LimitedAbility }
     | { kind: 'pool'; pool: Sheet['healingPools'][number] }
     /** Something you can always do, such as Extra Attack. */
     | { kind: 'feature'; ability: SheetAbility }
     | { kind: 'item'; entry: CatalogueEntry; count: number }
   )
+
+/**
+ * What to say after a cast that spent a slot on your own turn: the 2024 rules let you spend one
+ * spell slot a turn. A cantrip, a free cast and a ritual spend none, and a reaction is mostly cast
+ * on someone else's turn.
+ */
+export function oneSlotNote(spell: SheetSpell, kind: CastOption['kind']): string | undefined {
+  const cost = turnCost(spell.time)
+  return (kind === 'slot' || kind === 'pact') && (cost === 'action' || cost === 'bonus')
+    ? 'That’s your one spell slot for this turn. Cantrips and free casts are still fine.'
+    : undefined
+}
 
 const byLevelThenName = (left: SheetSpell, right: SheetSpell) =>
   left.level - right.level || left.name.localeCompare(right.name)
@@ -90,7 +118,10 @@ export function castableSpells(sheet: Sheet, state: Pick<PlayState, 'prepared'>)
   ]
 }
 
-const ability = <Kind extends 'use' | 'feature'>(kind: Kind, entry: SheetAbility) => ({
+const ability = <Kind extends 'use' | 'feature', Entry extends SheetAbility>(
+  kind: Kind,
+  entry: Entry,
+) => ({
   kind,
   id: `${kind}:${entry.key}`,
   name: entry.name,
@@ -143,6 +174,16 @@ export function sheetActions(
       cost: attack.cost,
       attack,
     })),
+    {
+      kind: 'attack',
+      id: 'attack:opportunity',
+      name: 'Opportunity Attack',
+      icon: sheet.opportunity.icon,
+      group: 'damage',
+      cost: 'reaction',
+      attack: sheet.opportunity,
+      lead: `When a creature you can see leaves your reach, you can attack it once with your ${sheet.opportunity.name}. Disengage, teleporting and being moved by someone else don’t count.`,
+    },
     ...sheet.features.map((entry): SheetAction => ability('feature', entry)),
     ...sheet.healingPools.map((pool): SheetAction => ({
       kind: 'pool',
@@ -182,6 +223,24 @@ export function actionsByCost(actions: readonly SheetAction[]) {
       .filter((action) => action.cost === cost)
       .toSorted((left, right) => rank(left) - rank(right)),
   }))
+}
+
+/**
+ * A list with its pins first. With a pin in it, the rest waits behind "show the rest", except the
+ * one that is open.
+ */
+export function pinnedFirst(
+  actions: readonly SheetAction[],
+  pins: readonly string[],
+  open?: string,
+): { shown: SheetAction[]; rest: SheetAction[] } {
+  const pinned = actions.filter((action) => pins.includes(action.id))
+  const others = actions.filter((action) => !pins.includes(action.id))
+  if (!pinned.length) return { shown: others, rest: [] }
+  return {
+    shown: [...pinned, ...others.filter((action) => action.id === open)],
+    rest: others.filter((action) => action.id !== open),
+  }
 }
 
 /** Whether something belongs outside a fight: a ritual, a slow cast, or a pick made by hand. */
@@ -247,7 +306,7 @@ export function availability(
       why:
         action.kind === 'pool'
           ? 'The pool is empty: it refills after a long rest.'
-          : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.key]?.shortRest : 'none')}`,
+          : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.spends]?.shortRest : 'none')}`,
       left,
     }
   const attacks = action.kind === 'attack'
@@ -260,9 +319,9 @@ export function availability(
 
 function leftOf(action: SheetAction, sheet: Sheet, state: PlayState) {
   if (action.kind === 'use') {
-    const max = sheet.limited[action.ability.key]?.max ?? 0
+    const max = sheet.limited[action.ability.spends]?.max ?? 0
     return {
-      count: usesLeft(state, sheet, action.ability.key),
+      count: usesLeft(state, sheet, action.ability.spends),
       max,
       of: max === 1 ? 'use' : 'uses',
     }

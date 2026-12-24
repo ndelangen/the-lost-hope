@@ -1,4 +1,4 @@
-import { PawPrint, Shield, Swords, Zap } from 'lucide-react'
+import { CircleDashed, PawPrint, Shield, Swords, Zap } from 'lucide-react'
 import { Fragment, type ReactNode } from 'react'
 
 import { RuleTerm } from '#/components/rule-term'
@@ -24,6 +24,7 @@ export const TIMING = {
   action: { label: ABILITY_GROUP_LABEL.action, Icon: Swords },
   'bonus action': { label: ABILITY_GROUP_LABEL['bonus action'], Icon: Zap },
   reaction: { label: ABILITY_GROUP_LABEL.reaction, Icon: Shield },
+  'no action': { label: ABILITY_GROUP_LABEL['no action'], Icon: CircleDashed },
   trait: { label: ABILITY_GROUP_LABEL.trait, Icon: PawPrint },
 } satisfies Record<AbilityTiming, unknown>
 
@@ -143,6 +144,11 @@ export function StatFacts({ stats, block }: { stats: AnyStatBlock; block: Derive
           <RuleTerm rule={refs.rules.passive_perception} /> {block.passivePerception}
         </Fragment>,
       ]),
+    },
+    {
+      key: 'slots',
+      label: <RuleTerm rule={refs.rules.spell_slot}>Spell slots</RuleTerm>,
+      value: stats.spellSlots?.map((count, index) => `level ${index + 1} ×${count}`).join(', '),
     },
     {
       key: 'vulnerable',

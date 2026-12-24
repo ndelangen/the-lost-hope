@@ -80,6 +80,8 @@ export default createCampaign({
     ['5 GP — the reward/incentive in the letter; treat as a campaign artifact.'],
   ],
   houseRules: [
+    ['Rules edition'],
+    ['We play by the 2024 rules. Where they differ from the 2014 rules, 2024 wins.'],
     ['Character creation'],
     [
       'Use the Player’s Handbook plus one additional source for character creation. Backstories may use the full fantasy setting.',
