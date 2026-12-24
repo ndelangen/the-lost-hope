@@ -151,20 +151,19 @@ jobs:
         with:
           name: release
 
-      # Re-running an old run, or only its failed jobs, would put its older commit back over a newer release.
-      - name: Refuse to go back to an older commit
+      # Releases queue, so a first attempt is never older than what is live. A re-run can be, and
+      # would put its older commit back.
+      - name: Refuse to re-run a release that has a newer one
+        if: github.run_attempt != '1'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          released=$(gh run list --workflow release.yml --branch main --status success --limit 1 \
-            --json headSha --jq '.[0].headSha // empty')
-          if [[ -n "$released" ]]; then
-            position=$(gh api "repos/$GH_REPO/compare/$released...$GITHUB_SHA" --jq .status)
-            if [[ "$position" != ahead && "$position" != identical ]]; then
-              echo "::error::$released is already released and $GITHUB_SHA is $position. Start a new release instead."
-              exit 1
-            fi
+          newest=$(gh run list --workflow release.yml --branch main --limit 1 --json databaseId \
+            --jq '.[0].databaseId')
+          if [[ "$newest" != "$GITHUB_RUN_ID" ]]; then
+            echo "::error::Run $newest is newer than this one. Start a new release instead."
+            exit 1
           fi
 
       # The live store goes first: the site this commit builds calls its functions, and Convex

@@ -85,10 +85,10 @@ move its file into `output/agent-requests/done/`.
   new. If GitHub starts it late, the release goes out later that morning, before noon.
 - One release a day is Norbert's rule. Release early only when he asks for it:
   `gh workflow run release.yml --ref main`, then follow that run to its end. It carries everything
-  merged so far.
+  merged so far. One started after midnight takes the place of that morning's release.
 - `release.yml` waits for main's CI checks, runs `convex deploy` (with the `CONVEX_DEPLOY_KEY`
-  secret), then publishes the site on Netlify and checks it. A failed release is tried again the next
-  morning. Do not deploy production by hand.
+  secret), then publishes the site on Netlify and checks it. A failed release is tried again later
+  that morning or the next. Do not deploy production by hand.
 - When you tell Norbert that something merged, say that it goes live with the next 6:00 release.
 
 ## Repository map

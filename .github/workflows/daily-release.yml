@@ -8,8 +8,9 @@ name: Daily release
 # something to release waits for 6:00. If none did, the first one between 6:00 and noon releases at
 # once. Every other run ends in seconds.
 #
-# A release that failed is not the last release, so the next morning tries again. This run follows
-# the release it started and fails with it, which is what makes GitHub notify Norbert.
+# A release started by hand since midnight takes the place of that morning's. One that failed does not
+# count, so the next run before noon, or the next morning, tries again. This run follows the release
+# it started and fails with it, which is what makes GitHub notify Norbert.
 on:
   schedule:
     - cron: '37 * * * *'
@@ -17,6 +18,10 @@ on:
 permissions:
   contents: read
   actions: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
 
 concurrency:
   group: daily-release
@@ -26,13 +31,14 @@ jobs:
   release:
     name: Release what is new
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 330
+    outputs:
+      run: ${{ steps.start.outputs.run }}
     env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
       TZ: Europe/Amsterdam
     steps:
       - name: Release at 6:00 if something merged
+        id: start
         run: |
           stop() {
             echo "::notice::No release: $1"
@@ -50,8 +56,8 @@ jobs:
           }
 
           now=$(date +%s)
-          opens=$(date -d 'today 01:00' +%s)
           departs=$(date -d 'today 06:00' +%s)
+          opens=$((departs - 5 * 3600))
           closes=$(date -d 'today 12:00' +%s)
           if ((now < opens || now >= closes)); then
             stop 'they go out between 6:00 and noon, Amsterdam time.'
@@ -64,26 +70,38 @@ jobs:
             stop_unless_new
           fi
 
-          since=$(date -u -d "@$departs" +%Y-%m-%dT%H:%M:%SZ)
-          today=$(gh run list --workflow release.yml --branch main --created ">=$since" --limit 1 \
-            --json databaseId --jq length)
+          midnight=$(date -u -d "@$(date -d 'today 00:00' +%s)" +%Y-%m-%dT%H:%M:%SZ)
+          today=$(gh run list --workflow release.yml --branch main --created ">=$midnight" --limit 50 \
+            --json status,conclusion --jq 'map(select(.status != "completed" or .conclusion == "success")) | length')
           if ((today > 0)); then
-            stop 'there already was one this morning.'
+            stop 'there already was one today.'
           fi
 
           run=$(gh api --method POST "repos/$GH_REPO/actions/workflows/release.yml/dispatches" \
             -f ref=main -F return_run_details=true --jq .workflow_run_id)
-          url="$GITHUB_SERVER_URL/$GH_REPO/actions/runs/$run"
-          echo "Release started: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Release started: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$run" | tee -a "$GITHUB_STEP_SUMMARY"
 
+  # A job of its own, so the long wait does not eat into the time limit for following the release.
+  follow:
+    name: Follow the release
+    needs: release
+    if: needs.release.outputs.run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Fail if the release fails
+        env:
+          RUN: ${{ needs.release.outputs.run }}
+        run: |
           status=
           until [[ "$status" == completed ]]; do
             sleep 30
-            # One unanswered request must not fail the run while the release goes on.
-            status=$(gh api "repos/$GH_REPO/actions/runs/$run" --jq .status || true)
+            # One unanswered request must not fail this run while the release goes on.
+            status=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .status || true)
           done
-          conclusion=$(gh api "repos/$GH_REPO/actions/runs/$run" --jq .conclusion)
+          conclusion=$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .conclusion)
           if [[ "$conclusion" != success ]]; then
-            echo "::error::The release ended with $conclusion: $url"
+            echo "::error::The release ended with $conclusion: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$RUN"
             exit 1
           fi
