@@ -250,7 +250,7 @@ export default create({
       title: 'Use weapon mastery with Steve',
       text: [
         [
-          'You chose warhammer and longsword for weapon mastery, but you fight with Steve, and Steve is a mace. Swap one of them for mace, and everyone Steve hits has ',
+          'Weapon mastery gives two types of weapon an extra effect. You chose warhammer and longsword, but you fight with Steve, who counts as a mace. Choose mace for one of the two, and everyone Steve hits has ',
           refs.rules.disadvantage,
           ' on their next attack. You may change this after any ',
           refs.rules.long_rest,
@@ -259,16 +259,16 @@ export default create({
       ],
       options: [
         {
-          label: 'Mace instead of longsword',
+          label: 'Steve instead of the longsword',
           about: [
             [
-              'You lose nothing: the longsword does the same as the mace. You keep the warhammer, which pushes people 10 feet away.',
+              'You lose nothing: the longsword has the same effect. You keep the warhammer, which pushes people 10 feet away.',
             ],
           ],
           recommended: true,
         },
         {
-          label: 'Mace instead of warhammer',
+          label: 'Steve instead of the warhammer',
           about: [['You can no longer push people away with the warhammer.']],
         },
         { label: 'Keep it as it is' },
