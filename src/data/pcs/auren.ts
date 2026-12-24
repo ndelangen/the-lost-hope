@@ -35,6 +35,13 @@ export default createPC({
     proficiencies: {
       armor: ['light', 'medium', 'heavy', 'shield'],
       weapons: ['simple'],
+      tools: [
+        libraryRefs.equipment.alchemists_supplies,
+        libraryRefs.equipment.smiths_tools,
+        libraryRefs.equipment.thieves_tools,
+        libraryRefs.equipment.tinkers_tools,
+        libraryRefs.equipment.woodcarvers_tools,
+      ],
     },
     spells: [
       { spell: libraryRefs.spells.shocking_grasp, class: 'wizard', ability: 'shocking-grasp' },
