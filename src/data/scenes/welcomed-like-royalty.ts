@@ -75,9 +75,9 @@ export default createScene({
               'Inside the cave of steel, people crowd in to see the strangers. There is a feast in the Grand Hall, and it is very unappetizing: fish, mold and seaweed. Everyone wants a story: who are they, where are they from, what is happening in the world?',
             ],
             [
-              'Every guest is handed a cup of the seaweed drink of ',
-              refs.locations.the_caves_of_steel,
-              ', or the 0.0 version if they prefer. It is what there is.',
+              'Every guest is poured a cup from a ',
+              refs.items.bottle_of_seaweed_booze,
+              ', or from a 0.0 one if they prefer. It is what there is.',
             ],
           ],
         },

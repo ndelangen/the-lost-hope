@@ -1,4 +1,5 @@
 import bag_of_holding from './bag-of-holding.ts'
+import bottle_of_seaweed_booze from './bottle-of-seaweed-booze.ts'
 import cassian_s_replacement_bag_of_holding from './cassian-s-replacement-bag-of-holding.ts'
 import cassian_s_treasure_chest from './cassian-s-treasure-chest.ts'
 import cloak_of_protection from './cloak-of-protection.ts'
@@ -87,4 +88,5 @@ export default {
   ring_of_hunger,
   the_twin_caskets,
   shell_of_the_hundredth_ask,
+  bottle_of_seaweed_booze,
 }
