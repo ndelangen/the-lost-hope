@@ -19,6 +19,7 @@ import { signed } from '#/lib/stat-block'
 import { Pips, PlayButton } from './controls'
 import { Hint, Inline, SheetSection } from './layout'
 import { PreparedChooser } from './prepared-chooser'
+import { SuggestionsLink } from './suggestions-link'
 import { COLUMN, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
@@ -38,6 +39,8 @@ export function RestTab({
   afterRest,
   onChoosing,
   onLongRest,
+  suggestions,
+  onSuggestions,
 }: TabProps & {
   /** The prepared-spells checklist is open, and whether a long rest opened it. */
   choosing: boolean
@@ -45,6 +48,9 @@ export function RestTab({
   onChoosing: (choosing: boolean) => void
   /** The long rest is done, and a class of theirs may now change its prepared spells. */
   onLongRest: () => void
+  /** The suggestions for this character: how many there are, and how many are unanswered. */
+  suggestions: { total: number; open: number }
+  onSuggestions: () => void
 }) {
   const [rolled, setRolled] = useState<Record<number, string>>({})
   const returns = shortRestReturns(state, sheet)
@@ -84,6 +90,7 @@ export function RestTab({
     <>
       <div className={COLUMN}>
         {afterRest ? prepared : null}
+        <SuggestionsLink name={sheet.name} {...suggestions} onOpen={onSuggestions} />
         <SheetSection
           title={
             <>

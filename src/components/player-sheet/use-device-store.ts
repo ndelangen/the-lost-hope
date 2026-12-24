@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
+import { readAnswers, type SuggestionAnswers } from '#/lib/character-suggestions'
 import { DEFAULT_SETTINGS, readSettings, type PlaySettings } from '#/lib/player-sheet-settings'
 
 /**
@@ -14,6 +15,8 @@ export type DeviceStore = {
   dm: boolean
   /** The player said "Not now" to the offer to put the sheet on the home screen. */
   homeScreenDeclined: boolean
+  /** What the player answered to the suggestions for each character, by the PC's key. */
+  answers: SuggestionAnswers
   /** The player's own preferences. */
   settings: PlaySettings
 }
@@ -29,6 +32,7 @@ const EMPTY: DeviceStore = {
   unlocked: false,
   dm: false,
   homeScreenDeclined: false,
+  answers: {},
   settings: DEFAULT_SETTINGS,
 }
 
@@ -49,6 +53,7 @@ function parse(raw: string | null): DeviceStore {
       unlocked: stored.unlocked === true,
       dm: stored.dm === true,
       homeScreenDeclined: stored.homeScreenDeclined === true,
+      answers: readAnswers(stored.answers),
       settings: readSettings(stored.settings),
     }
   } catch {

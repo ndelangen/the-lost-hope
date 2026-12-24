@@ -261474,8 +261474,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
       "usedIn": [
-        "src/components/player-sheet/bag-tab.tsx",
-        "src/components/player-sheet/screen.tsx"
+        "src/components/player-sheet/bag-tab.tsx"
       ]
     },
     {
@@ -270336,7 +270335,8 @@
         "src/components/player-screen/jims-letter-words-control.tsx",
         "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
-        "src/components/player-sheet/settings-sheet.tsx"
+        "src/components/player-sheet/settings-sheet.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },
     {
@@ -270772,6 +270772,7 @@
         "src/components/player-sheet/layout.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/player-sheet/slot-line.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx",
         "src/components/ui/select.tsx"
       ]
     },
@@ -270947,6 +270948,7 @@
         "src/components/locations-index.tsx",
         "src/components/novel/novel-reader.tsx",
         "src/components/player-screen/dock/parts.tsx",
+        "src/components/player-sheet/suggestions-link.tsx",
         "src/components/questions-page.tsx",
         "src/routes/dm/locations/$slug.tsx",
         "src/routes/index.tsx"
@@ -273891,6 +273893,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/circle-question-mark",
       "usedIn": [
+        "src/components/player-sheet/suggestions-screen.tsx",
         "src/components/quest-investigation.tsx"
       ]
     },
@@ -294243,6 +294246,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/lightbulb",
       "usedIn": [
+        "src/components/player-sheet/suggestions-screen.tsx",
         "src/components/search/site-group-visual.ts"
       ]
     },
@@ -309967,7 +309971,8 @@
       "usedIn": [
         "src/components/correction-form.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
-        "src/components/dm/encounter/send-to-claude-sheet.tsx"
+        "src/components/dm/encounter/send-to-claude-sheet.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },
     {
@@ -312246,7 +312251,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/signpost",
-      "usedIn": []
+      "usedIn": [
+        "src/components/player-sheet/suggestions-screen.tsx"
+      ]
     },
     {
       "id": "lucide/SignpostBig",
@@ -328524,7 +328531,8 @@
         "src/components/player-sheet/effects-section.tsx",
         "src/components/player-sheet/home-screen-section.tsx",
         "src/components/player-sheet/hp-dock.tsx",
-        "src/components/player-sheet/reminders-card.tsx"
+        "src/components/player-sheet/reminders-card.tsx",
+        "src/components/player-sheet/suggestions-screen.tsx"
       ]
     },
     {

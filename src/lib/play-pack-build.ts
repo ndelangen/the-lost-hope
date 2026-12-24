@@ -1,4 +1,5 @@
 import effectRecords from '#/data/effects/_index'
+import suggestions from '#/data/suggestions/_index'
 import type { Effect as CampaignEffect } from '#/definitions/effect'
 
 import { contentToText, items } from './campaign'
@@ -43,7 +44,13 @@ export async function buildPlayPack(key: string): Promise<PlayPack | undefined> 
   )
 
   const companion = await companionOf(sheet)
-  return { sheet, spells, effects, ...(companion ? { companion } : {}) }
+  return {
+    sheet,
+    spells,
+    effects,
+    ...(companion ? { companion } : {}),
+    suggestions: suggestions.find(({ pc }) => pc.key === key)?.suggestions ?? [],
+  }
 }
 
 /** The library creature a companion spell summons, with what the campaign owns of it. */
