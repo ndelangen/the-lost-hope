@@ -38,7 +38,14 @@ export type DmStep = {
 }
 
 /** Where an ability sits in the stat block, which decides when the DM may use it. */
-type AbilitySource = 'action' | 'bonus action' | 'reaction' | 'trait' | 'legendary' | 'lair'
+type AbilitySource =
+  | 'action'
+  | 'bonus action'
+  | 'reaction'
+  | 'no action'
+  | 'trait'
+  | 'legendary'
+  | 'lair'
 
 const text = (value: string): StepPart => ({ kind: 'text', text: value })
 const value = (shown: string): StepPart => ({ kind: 'value', text: shown })
@@ -67,6 +74,8 @@ function playerTimingStep(source: AbilitySource): DmStep {
           text(', when the trigger below happens.'),
         ],
       }
+    case 'no action':
+      return { parts: [text('Costs no action.')] }
     case 'trait':
       return { parts: [text('Always on. No action needed.')] }
     default:
@@ -93,6 +102,8 @@ function timingStep(source: AbilitySource, stats: AnyStatBlock): DmStep {
           text(' when the trigger below happens.'),
         ],
       }
+    case 'no action':
+      return { who: 'dm', parts: [text('It doesn’t take an action.')] }
     case 'trait':
       return { parts: [text('Always on. It doesn’t take an action.')] }
     case 'legendary':

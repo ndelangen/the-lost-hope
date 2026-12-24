@@ -6,7 +6,7 @@ import { SpellTerm } from '#/components/spell-term'
 import { refs } from '#/data/generated/refs'
 import type { Ability } from '#/definitions/stat-block'
 import { abilityIndex } from '#/lib/ability-index'
-import { abilityKey } from '#/lib/ability-key'
+import { abilityKey, countedUses } from '#/lib/ability-key'
 import type { CombatantView } from '#/lib/dm-encounter'
 import { slotKey, type LiveStats, type UseCount } from '#/lib/encounter'
 import type { AbilityId } from '#/lib/encounter-combat'
@@ -105,6 +105,7 @@ export function CombatantPanel({
   const castingAbility = casting?.dc
   const openKey = open ? abilityKey(open.timing, open.name) : undefined
   const openCount = openKey ? counts[openKey] : undefined
+  const useKey = open ? countedUses(open, abilities).key : undefined
   const effect =
     open && applyEffects ? (
       <AbilityEffect
@@ -123,7 +124,7 @@ export function CombatantPanel({
     describe: describeReferences(stats!, block!, counts, actions.use),
   }
   const detail =
-    open && openKey && shared ? (
+    open && useKey && shared ? (
       open.slotSpell ? (
         <SlotAbilityDetail
           key={`${combatant.id}:${open.key}`}
@@ -144,10 +145,10 @@ export function CombatantPanel({
           uses={
             openCount && {
               count: openCount,
-              onUse: () => actions.use(openKey, openCount),
-              onRecharge: () => actions.recharge(openKey, openCount),
-              onSetUses: (value) => actions.setUses(openKey, 'uses', value),
-              onSetMaxUses: (value) => actions.setUses(openKey, 'maxUses', value),
+              onUse: () => actions.use(useKey, openCount),
+              onRecharge: () => actions.recharge(useKey, openCount),
+              onSetUses: (value) => actions.setUses(useKey, 'uses', value),
+              onSetMaxUses: (value) => actions.setUses(useKey, 'maxUses', value),
             }
           }
         >

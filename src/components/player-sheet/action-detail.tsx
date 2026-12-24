@@ -271,8 +271,8 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
 function UseDetail({ action, tab }: { action: ActionOf<'use'>; tab: Tab }) {
   const { sheet, state, act, quiet } = tab
   const ability = action.ability
-  const limited = sheet.limited[ability.key]!
-  const left = usesLeft(state, sheet, ability.key)
+  const limited = sheet.limited[ability.spends]!
+  const left = usesLeft(state, sheet, ability.spends)
   const { Icon, tone } = GROUP_LOOK[action.group]
   return (
     <>
@@ -287,7 +287,8 @@ function UseDetail({ action, tab }: { action: ActionOf<'use'>; tab: Tab }) {
               spendUse(
                 current,
                 sheet,
-                ability.key,
+                ability.spends,
+                ability.name,
                 ability.lingers
                   ? {
                       id: newEffectId(),
@@ -304,19 +305,20 @@ function UseDetail({ action, tab }: { action: ActionOf<'use'>; tab: Tab }) {
         <Pips
           max={limited.max}
           left={left}
-          label={ability.name}
-          onChange={(by) => quiet((current) => adjustUses(current, sheet, ability.key, by))}
+          label={limited.name}
+          onChange={(by) => quiet((current) => adjustUses(current, sheet, ability.spends, by))}
         />
         <PlayButton
           size="sm"
           variant="plain"
           disabled={left >= limited.max}
-          onClick={() => act((current) => regain(current, sheet, { use: ability.key }))}
+          onClick={() => act((current) => regain(current, sheet, { use: ability.spends }))}
         >
           <Undo2 aria-hidden /> +1 back
         </PlayButton>
       </div>
       <Hint>
+        {limited.name === ability.name ? null : `Every ${limited.name} shares these uses. `}
         {backText(limited.shortRest)} “+1 back” is for a feature that returns one, or a mis-tap.
       </Hint>
     </>

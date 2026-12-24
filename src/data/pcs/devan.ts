@@ -209,6 +209,7 @@ export default createPC({
           'For 10 minutes you know where every Celestial, Fiend and Undead within 60 ft. is, and any consecrated or desecrated place.',
         ],
         uses: 2,
+        usesName: 'Channel Divinity',
         recharge: 'Long rest; one comes back on a short rest',
       },
       {
@@ -219,23 +220,22 @@ export default createPC({
         text: [
           'For 1 hour you have ',
           refs.rules.advantage,
-          ' on Strength (Athletics) and Dexterity (Acrobatics) checks, and your long and high jumps are 10 ft. longer. It spends one of your two Channel Divinity uses: mark it on ',
-          { ability: 'divine-sense' },
-          '.',
+          ' on Strength (Athletics) and Dexterity (Acrobatics) checks, and your long and high jumps are 10 ft. longer.',
         ],
+        sharesUses: 'divine-sense',
       },
       {
         key: 'inspiring-smite',
         name: 'Channel Divinity: Inspiring Smite',
-        timing: 'trait',
+        timing: 'no action',
+        intent: 'healing',
         icon: 'gi/GiRallyTheTroops',
         text: [
           'Right after you cast Divine Smite, you can hand out 2d8 + 5 ',
           refs.rules.temporary_hit_points,
-          ', divided as you like among creatures within 30 ft. of you, yourself included. It spends one of your two Channel Divinity uses: mark it on ',
-          { ability: 'divine-sense' },
-          '.',
+          ', divided as you like among creatures within 30 ft. of you, yourself included.',
         ],
+        sharesUses: 'divine-sense',
       },
       {
         key: 'find-steed',

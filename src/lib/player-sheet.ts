@@ -741,22 +741,24 @@ export function spendUse(
   state: PlayState,
   rules: PlayRules,
   key: string,
+  /** What spends it, where several abilities share the uses. */
+  name = rules.limited[key]?.name,
   lingers?: { id: string; duration: string; about: EffectAbout },
 ): Change {
   const limited = rules.limited[key]
-  if (!limited || usesLeft(state, rules, key) <= 0) return say(state)
+  if (!limited || !name || usesLeft(state, rules, key) <= 0) return say(state)
   const used = adjustUses(state, rules, key, 1)
   return say(
     lingers
       ? addEffect(used, {
           id: lingers.id,
-          name: limited.name,
+          name,
           duration: lingers.duration,
           by: 'you',
           about: lingers.about,
         })
       : used,
-    `You used ${limited.name}.`,
+    `You used ${name}.`,
   )
 }
 

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { LiveFightSheets } from '#/components/live-holdings'
 import type { FightSheets } from '#/components/live-store/fight-sheets'
-import { abilityKey } from '#/lib/ability-key'
+import { abilityKey, countedUses } from '#/lib/ability-key'
 import { buildAgentRequest } from '#/lib/agent-request'
 import { concentrationDc } from '#/lib/concentration'
 import { resolveScene } from '#/lib/dm-campaign'
@@ -338,8 +338,8 @@ export function LiveFight({
   ): { counts: Record<string, UseCount | undefined>; actions: CombatantActions } => ({
     counts: Object.fromEntries(
       (row.stats?.abilities ?? []).map((ability) => {
-        const key = abilityKey(ability.timing, ability.name)
-        return [key, remainingUses(ability.uses, values[row.id], key)]
+        const { key, uses } = countedUses(ability, row.stats?.abilities ?? [])
+        return [abilityKey(ability.timing, ability.name), remainingUses(uses, values[row.id], key)]
       }),
     ),
     actions: {

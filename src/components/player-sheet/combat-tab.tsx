@@ -20,6 +20,7 @@ import {
   sheetActions,
   type TurnCost,
 } from '#/lib/player-sheet-actions'
+import type { SheetAbility } from '#/lib/player-sheet-build'
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { standingLines } from '#/lib/player-sheet-reminders'
 import { cantAct, speedNow } from '#/lib/player-sheet-rolls'
@@ -92,7 +93,10 @@ export function CombatTab({
     ready: list.actions.filter((action) => availability(action, sheet, state).can).length,
   }))
   const costList = (cost: TurnCost) => lists.find((list) => list.cost === cost)!
-  const always = [...sheet.automatic, ...sheet.traits]
+  const always: readonly (SheetAbility & { spends?: string })[] = [
+    ...sheet.automatic,
+    ...sheet.traits,
+  ]
 
   /** One turn cost's list. Only the action list shows when it is empty. */
   const costSection = (cost: TurnCost) => {
@@ -186,6 +190,7 @@ export function CombatTab({
       <div className="grid min-w-0 grid-cols-1 gap-[18px] md:col-span-2 md:grid-cols-2 md:items-start">
         {costSection('action')}
         {costSection('bonus')}
+        {costSection('free')}
       </div>
       <div className={COLUMN}>
         <EffectsSection
@@ -222,8 +227,8 @@ export function CombatTab({
             <RowList>
               {always.map((ability) => {
                 const id = `always:${ability.key}`
-                const limited = sheet.limited[ability.key]
-                const left = limited ? usesLeft(state, sheet, ability.key) : undefined
+                const limited = ability.spends ? sheet.limited[ability.spends] : undefined
+                const left = limited ? usesLeft(state, sheet, limited.key) : undefined
                 return (
                   <ActionRow
                     key={ability.key}
@@ -252,7 +257,7 @@ export function CombatTab({
                             left={left ?? 0}
                             label={ability.name}
                             onChange={(by) =>
-                              quiet((current) => adjustUses(current, sheet, ability.key, by))
+                              quiet((current) => adjustUses(current, sheet, limited.key, by))
                             }
                           />
                         </div>

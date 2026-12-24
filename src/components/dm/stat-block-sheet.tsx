@@ -20,6 +20,7 @@ const GROUP_ICON = {
   action: TIMING.action.Icon,
   'bonus action': TIMING['bonus action'].Icon,
   reaction: TIMING.reaction.Icon,
+  'no action': TIMING['no action'].Icon,
   trait: TIMING.trait.Icon,
   legendary: Crown,
   lair: Castle,

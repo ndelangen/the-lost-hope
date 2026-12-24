@@ -63,6 +63,14 @@ export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text' | 'add
   cost: TurnCost
 }
 
+/** An ability with a number of uses. */
+export type LimitedAbility = SheetAbility & {
+  /** The key in `limited` its uses are counted under: its own, or that of one it shares them with. */
+  spends: string
+  /** How long what it does lasts, when it does. */
+  lingers?: string
+}
+
 export type SheetAttack = SheetAbility & {
   bonus: number
   /** "1d10 + 5 bludgeoning". */
@@ -132,9 +140,9 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
   block: DerivedStats
   conSave: number
   /** Limited things the player uses on purpose, in sheet order. */
-  usable: (SheetAbility & { lingers?: string })[]
+  usable: LimitedAbility[]
   /** Limited traits that happen by themselves. */
-  automatic: SheetAbility[]
+  automatic: LimitedAbility[]
   /** Things you can always do on your turn, such as Extra Attack. */
   features: SheetAbility[]
   /** What is always on. */
@@ -404,20 +412,20 @@ export function buildSheet(input: {
   // A spell the stat block also writes out as an ability is shown once, as the spell.
   const writtenOut = new Set(buildSpells.flatMap(({ ability }) => (ability ? [ability] : [])))
   const abilities = stats.abilities.filter((ability) => !writtenOut.has(ability.key))
-  const limitedAbilities = abilities.filter((ability) => ability.uses)
+  const limitedAbilities = abilities.filter((ability) => ability.uses || ability.sharesUses)
+  const limitedAbility = (ability: Ability) => ({
+    ...sheetAbility(ability, stats),
+    spends: ability.sharesUses ?? ability.key,
+  })
   const companion = companionOf(pc, input.beasts ?? {})
   const lingering = (ability: Ability) => lingerOf(contentToText(ability.text))
 
   const limited: Record<string, Limited> = Object.fromEntries([
-    ...limitedAbilities.map((ability) => [
-      ability.key,
-      {
-        key: ability.key,
-        name: ability.name,
-        max: ability.uses!,
-        shortRest: shortRestOf(ability.recharge),
-      },
-    ]),
+    ...limitedAbilities.flatMap(({ key: id, name, usesName, uses, recharge }) =>
+      uses
+        ? [[id, { key: id, name: usesName ?? name, max: uses, shortRest: shortRestOf(recharge) }]]
+        : [],
+    ),
     ...buildSpells.flatMap(({ spell, free }) => {
       if (!free || free === 'at will') return []
       const key = freeCastKey(spell.key)
@@ -446,7 +454,10 @@ export function buildSheet(input: {
     })
   const active = abilities.filter(
     (ability) =>
-      !ability.attack && !ability.uses && !ability.pool && ability.key !== 'spellcasting',
+      !ability.attack &&
+      !limitedAbilities.includes(ability) &&
+      !ability.pool &&
+      ability.key !== 'spellcasting',
   )
   const dropToOne = limitedAbilities.find((ability) => ability.key === 'relentless-endurance')
   const slotRecovery = limitedAbilities.find((ability) => ability.key === 'arcane-recovery')
@@ -492,10 +503,8 @@ export function buildSheet(input: {
     sheetSpells,
     usable: limitedAbilities
       .filter((ability) => ability.timing !== 'trait')
-      .map((ability) => ({ ...sheetAbility(ability, stats), lingers: lingering(ability) })),
-    automatic: limitedAbilities
-      .filter((ability) => ability.timing === 'trait')
-      .map((ability) => sheetAbility(ability, stats)),
+      .map((ability) => ({ ...limitedAbility(ability), lingers: lingering(ability) })),
+    automatic: limitedAbilities.filter((ability) => ability.timing === 'trait').map(limitedAbility),
     features: active
       .filter((ability) => ability.timing !== 'trait')
       .map((ability) => sheetAbility(ability, stats)),

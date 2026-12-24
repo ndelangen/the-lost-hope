@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { addEffect, cast, type PlayState } from './player-sheet'
+import { addEffect, adjustUses, cast, type PlayState } from './player-sheet'
 import {
   availability,
   actionsByCost,
@@ -70,14 +70,15 @@ describe('what Devan can do', () => {
     ])
     expect(names.healing).toEqual([
       'Lay on Hands',
+      'Channel Divinity: Inspiring Smite',
       'Cure Wounds',
       'Aid',
       'Lesser Restoration',
       'Potion of Greater Healing',
     ])
     expect(names.utility).toEqual([
-      'Channel Divinity: Peerless Athlete',
       'Channel Divinity: Divine Sense',
+      'Channel Divinity: Peerless Athlete',
       'Find Steed',
       'Heroism',
       'Enhance Ability',
@@ -90,7 +91,13 @@ describe('what Devan can do', () => {
 
   it('lists everything by what it costs on a turn, damage first within each', () => {
     const lists = actionsByCost(actions())
-    expect(lists.map((list) => list.cost)).toEqual(['action', 'bonus', 'reaction', 'longer'])
+    expect(lists.map((list) => list.cost)).toEqual([
+      'action',
+      'bonus',
+      'reaction',
+      'free',
+      'longer',
+    ])
     expect(lists.flatMap((list) => list.actions)).toHaveLength(actions().length)
     for (const list of lists) {
       const order = list.actions.map((action) =>
@@ -105,6 +112,7 @@ describe('what Devan can do', () => {
     expect(named('Divine Smite').cost).toBe('bonus')
     expect(named('Lay on Hands').cost).toBe('bonus')
     expect(named('Bless').cost).toBe('action')
+    expect(named('Channel Divinity: Inspiring Smite').cost).toBe('free')
     expect(named('Potion of Greater Healing').cost).toBe('bonus')
   })
 
@@ -119,13 +127,29 @@ describe('what Devan can do', () => {
     const outside = actions()
       .filter((action) => isOutOfCombat(action, sheet))
       .map((action) => action.name)
-    expect(outside).toEqual(['Channel Divinity: Divine Sense', 'Find Steed', 'Detect Magic'])
+    expect(outside).toEqual([
+      'Channel Divinity: Divine Sense',
+      'Channel Divinity: Peerless Athlete',
+      'Find Steed',
+      'Detect Magic',
+    ])
   })
 })
 
 describe('whether it can be done right now', () => {
   it('can do everything when rested', () => {
     expect(actions().every((action) => availability(action, sheet, start()).can)).toBe(true)
+  })
+
+  it('counts the uses that abilities share together', () => {
+    const smitten = adjustUses(start(), sheet, 'divine-sense', 1)
+    for (const name of ['Divine Sense', 'Peerless Athlete', 'Inspiring Smite'])
+      expect(availability(named(`Channel Divinity: ${name}`), sheet, smitten)).toMatchObject({
+        can: true,
+        left: { count: 1, max: 2 },
+      })
+    const empty = adjustUses(smitten, sheet, 'divine-sense', 1)
+    expect(availability(named('Channel Divinity: Inspiring Smite'), sheet, empty).can).toBe(false)
   })
 
   it('dims a spell with no slot left, and keeps the free cast for last', () => {

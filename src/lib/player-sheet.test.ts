@@ -276,7 +276,7 @@ describe('casting', () => {
 
 describe('abilities, pools and effects', () => {
   it('spends a use and leaves a lingering ability on you', () => {
-    const { state } = spendUse(fresh(), rules, 'sense', {
+    const { state } = spendUse(fresh(), rules, 'sense', undefined, {
       id: 'sensing',
       duration: '10 minutes',
       about: { kind: 'ability', key: 'sense' },

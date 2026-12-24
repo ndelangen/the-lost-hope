@@ -10,6 +10,7 @@ export const ABILITY_GROUP_LABEL = {
   action: 'Actions',
   'bonus action': 'Bonus actions',
   reaction: 'Reactions',
+  'no action': 'No action',
   legendary: 'Legendary actions',
   lair: 'Lair actions',
 } satisfies Record<AbilityGroupKey, string>

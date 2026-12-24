@@ -14,7 +14,7 @@ import { DICE, DICE_OR_AMOUNT } from './dice'
 import { entityRefOf } from './kind'
 import { EffectKey, stagedEffectProblems, statusEffectSchemas } from './status-effect'
 
-export const ABILITY_TIMINGS = ['action', 'bonus action', 'reaction', 'trait'] as const
+export const ABILITY_TIMINGS = ['action', 'bonus action', 'reaction', 'no action', 'trait'] as const
 
 export type AbilityTiming = (typeof ABILITY_TIMINGS)[number]
 
@@ -321,6 +321,16 @@ const Ability = z.strictObject({
     .positive()
     .optional()
     .describe('Uses before the ability needs recharging. Omit for unlimited use.'),
+  usesName: z
+    .string()
+    .optional()
+    .describe(
+      'What its uses are called when other abilities spend them too, e.g. `Channel Divinity`',
+    ),
+  sharesUses: z
+    .string()
+    .optional()
+    .describe('Key of the ability whose uses this one spends. It has no `uses` of its own'),
   pool: z
     .number()
     .int()
@@ -528,6 +538,14 @@ function checkAbilities(block: AbilityBlock, context: z.RefinementCtx) {
     }
   }
   for (const ability of all) {
+    if (ability.sharesUses) {
+      const owner = all.find(({ key }) => key === ability.sharesUses)
+      if (!owner?.uses || ability.uses)
+        context.addIssue({
+          code: 'custom',
+          message: `${ability.name}: \`sharesUses\` names an ability with \`uses\`, and it has none of its own`,
+        })
+    }
     if (ability.slotSpell && (!block.spellSlots || ability.uses))
       context.addIssue({
         code: 'custom',

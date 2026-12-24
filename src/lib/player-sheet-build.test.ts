@@ -45,18 +45,22 @@ describe('Devan’s sheet', () => {
       ['Longsword', 7, '1d8 + 4 slashing'],
       ['Javelin', 7, '1d6 + 4 piercing'],
     ])
-    expect(sheet.limited['divine-sense']).toMatchObject({ max: 2, shortRest: 'one' })
-    expect(sheet.usable.map((ability) => ability.key)).toEqual(['divine-sense'])
+    expect(sheet.limited['divine-sense']).toMatchObject({
+      name: 'Channel Divinity',
+      max: 2,
+      shortRest: 'one',
+    })
+    expect(sheet.usable.map(({ key, spends }) => [key, spends])).toEqual([
+      ['divine-sense', 'divine-sense'],
+      ['peerless-athlete', 'divine-sense'],
+      ['inspiring-smite', 'divine-sense'],
+    ])
     expect(sheet.automatic.map((ability) => ability.key)).toEqual(['relentless-endurance'])
     expect(sheet.dropToOne).toBe('relentless-endurance')
     expect(sheet.healingPools).toMatchObject([{ key: 'lay-on-hands', max: 25, curesPoison: true }])
-    expect(sheet.traits.map((ability) => ability.name)).toEqual([
-      'Savage Attacks',
-      'Channel Divinity: Inspiring Smite',
-    ])
+    expect(sheet.traits.map((ability) => ability.name)).toEqual(['Savage Attacks'])
     expect(sheet.features).toMatchObject([
       { name: 'Extra Attack', group: 'damage', cost: 'action' },
-      { name: 'Channel Divinity: Peerless Athlete', group: 'utility', cost: 'bonus' },
     ])
     expect(sheet.attacks[0]).toMatchObject({ group: 'damage', cost: 'action', roll: '1d10 + 5' })
   })
@@ -139,7 +143,7 @@ describe('Devan’s sheet', () => {
     expect(sheet.usable.find((ability) => ability.key === 'divine-sense')?.lingers).toBe(
       '10 minutes',
     )
-    expect(sheet.outOfCombat).toEqual(['find_steed', 'divine-sense'])
+    expect(sheet.outOfCombat).toEqual(['find_steed', 'divine-sense', 'peerless-athlete'])
     expect(lingerOf('For 1 minute, you have Advantage on attacks.')).toBe('1 minute')
     expect(lingerOf('The target is Frightened for 1 minute.')).toBeUndefined()
   })

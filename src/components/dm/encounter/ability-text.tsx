@@ -4,7 +4,7 @@ import { useId, useRef, useState, type ReactNode } from 'react'
 import { RuleTerm } from '#/components/rule-term'
 import { SpellTerm } from '#/components/spell-term'
 import { HoverPreview } from '#/components/ui/hover-preview'
-import { abilityKey } from '#/lib/ability-key'
+import { abilityKey, countedUses } from '#/lib/ability-key'
 import {
   abilityTextSegments,
   plainAbilityText,
@@ -197,9 +197,9 @@ export function describeReferences(
   return (key: string): ReferencedAbility | undefined => {
     const ability = allAbilities(stats).find((candidate) => candidate.key === key)
     if (!ability) return undefined
-    const useKey =
-      'timing' in ability ? abilityKey(String(ability.timing), ability.name) : undefined
-    const count = useKey ? counts[useKey] : undefined
+    const own = stats.abilities.find((candidate) => candidate.key === key)
+    const useKey = own ? countedUses(own, stats.abilities).key : undefined
+    const count = own ? counts[abilityKey(own.timing, own.name)] : undefined
     return {
       text: block.steps?.[key] ? (
         <AbilitySteps steps={block.steps[key]} block={block} />

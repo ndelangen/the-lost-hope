@@ -1,4 +1,4 @@
-import { Circle, Hourglass, Pin, Triangle, TriangleAlert, Undo2 } from 'lucide-react'
+import { Circle, CircleDashed, Hourglass, Pin, Triangle, TriangleAlert, Undo2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { ABILITY_ICONS } from '#/lib/ability-icons'
@@ -101,5 +101,6 @@ export function CostMarker({ cost }: { cost: TurnCost }) {
   if (cost === 'action') return <Circle aria-hidden className="fill-current" />
   if (cost === 'bonus') return <Triangle aria-hidden className="stroke-[2.5]" />
   if (cost === 'reaction') return <Undo2 aria-hidden />
+  if (cost === 'free') return <CircleDashed aria-hidden />
   return <Hourglass aria-hidden />
 }

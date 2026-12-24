@@ -203886,6 +203886,7 @@
       "usedIn": [
         "src/data/beasts/shambling-mound.ts",
         "src/data/npcs/captain-garran.ts",
+        "src/data/pcs/devan.ts",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -272386,7 +272387,10 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/circle-dashed",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/encounter/stat-block-sections.tsx",
+        "src/components/player-sheet/action-row.tsx"
+      ]
     },
     {
       "id": "lucide/CircleDashedCheck",

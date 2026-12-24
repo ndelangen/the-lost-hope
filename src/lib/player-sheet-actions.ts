@@ -6,7 +6,13 @@ import {
   type CastOption,
   type PlayState,
 } from './player-sheet'
-import type { Sheet, SheetAbility, SheetAttack, SheetSpell } from './player-sheet-build'
+import type {
+  LimitedAbility,
+  Sheet,
+  SheetAbility,
+  SheetAttack,
+  SheetSpell,
+} from './player-sheet-build'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { cantAct, rollNotes, type OnYou, type RollNote } from './player-sheet-rolls'
 
@@ -48,6 +54,7 @@ export const TURN_COSTS = {
   action: { label: 'Action', hint: 'One on your turn' },
   bonus: { label: 'Bonus action', hint: 'One more, on top of your action' },
   reaction: { label: 'Reaction', hint: 'One a round, on someone else’s turn' },
+  free: { label: 'No action', hint: 'Costs nothing on your turn' },
   longer: { label: 'Takes longer', hint: 'Not for the middle of a fight' },
 } as const
 
@@ -58,6 +65,7 @@ export function turnCost(when: string): TurnCost {
   const timing = when.trim().toLowerCase()
   if (timing.startsWith('bonus action')) return 'bonus'
   if (timing.startsWith('reaction')) return 'reaction'
+  if (timing === 'no action') return 'free'
   return timing.startsWith('action') ? 'action' : 'longer'
 }
 
@@ -77,7 +85,7 @@ export type SheetAction = Base &
     | { kind: 'attack'; attack: SheetAttack; lead?: string }
     | { kind: 'spell'; spell: SheetSpell }
     /** A limited ability the player uses on purpose. */
-    | { kind: 'use'; ability: SheetAbility & { lingers?: string } }
+    | { kind: 'use'; ability: LimitedAbility }
     | { kind: 'pool'; pool: Sheet['healingPools'][number] }
     /** Something you can always do, such as Extra Attack. */
     | { kind: 'feature'; ability: SheetAbility }
@@ -110,7 +118,10 @@ export function castableSpells(sheet: Sheet, state: Pick<PlayState, 'prepared'>)
   ]
 }
 
-const ability = <Kind extends 'use' | 'feature'>(kind: Kind, entry: SheetAbility) => ({
+const ability = <Kind extends 'use' | 'feature', Entry extends SheetAbility>(
+  kind: Kind,
+  entry: Entry,
+) => ({
   kind,
   id: `${kind}:${entry.key}`,
   name: entry.name,
@@ -295,7 +306,7 @@ export function availability(
       why:
         action.kind === 'pool'
           ? 'The pool is empty: it refills after a long rest.'
-          : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.key]?.shortRest : 'none')}`,
+          : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.spends]?.shortRest : 'none')}`,
       left,
     }
   const attacks = action.kind === 'attack'
@@ -308,9 +319,9 @@ export function availability(
 
 function leftOf(action: SheetAction, sheet: Sheet, state: PlayState) {
   if (action.kind === 'use') {
-    const max = sheet.limited[action.ability.key]?.max ?? 0
+    const max = sheet.limited[action.ability.spends]?.max ?? 0
     return {
-      count: usesLeft(state, sheet, action.ability.key),
+      count: usesLeft(state, sheet, action.ability.spends),
       max,
       of: max === 1 ? 'use' : 'uses',
     }
