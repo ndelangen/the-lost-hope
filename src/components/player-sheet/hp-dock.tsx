@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
+import { DamageNotes } from './damage-notes'
 import { Hint } from './layout'
 import { NumberKeys } from './number-keys'
 import { Term, TermNote } from './terms'
@@ -28,6 +29,8 @@ export function HpDock({
   temp,
   afterDamage,
   disabled,
+  atZero,
+  killsOutright,
   onDamage,
   onHeal,
   onTemp,
@@ -40,25 +43,31 @@ export function HpDock({
   afterDamage: (amount: number) => number
   /** Nothing applies to the dead. */
   disabled: boolean
-  onDamage: (amount: number) => void
+  /** At 0 HP, where a critical hit counts for two failed death saves. */
+  atZero: boolean
+  /** Whether a hit of this size kills without death saves. */
+  killsOutright: (amount: number) => boolean
+  onDamage: (amount: number, critical: boolean) => void
   onHeal: (amount: number) => void
   onTemp: (amount: number) => void
   onClearTemp: () => void
 }) {
   const [kind, setKind] = useState<Kind>()
   const [digits, setDigits] = useState('')
+  const [critical, setCritical] = useState(false)
   const amount = Number(digits || 0)
   const low = hp <= maxHp / 4
   const done = (apply: () => void) => {
     setKind(undefined)
     setDigits('')
+    setCritical(false)
     apply()
   }
   const confirm: Record<Kind, { say: string; preview: string; apply: () => void }> = {
     damage: {
       say: `Take ${amount} damage`,
       preview: `${hp} → ${afterDamage(amount)} HP`,
-      apply: () => onDamage(amount),
+      apply: () => onDamage(amount, critical),
     },
     heal: {
       say: `Heal ${amount}`,
@@ -92,6 +101,14 @@ export function HpDock({
             <div className="text-foreground grid gap-2">
               <NumberKeys digits={digits} onDigits={setDigits} />
             </div>
+            {kind === 'damage' ? (
+              <DamageNotes
+                atZero={atZero}
+                fatal={amount > 0 && killsOutright(amount)}
+                critical={critical}
+                onCritical={setCritical}
+              />
+            ) : null}
             <PlayButton
               block
               tone={KINDS[kind].tone}

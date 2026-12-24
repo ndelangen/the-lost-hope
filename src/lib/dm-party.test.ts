@@ -6,6 +6,7 @@ import {
   dmPcView,
   effectChoices,
   effectOfChoice,
+  effectPut,
   itemGift,
   partyRows,
   playAsPath,
@@ -238,4 +239,34 @@ describe('buying an item with DM tokens', () => {
 
 it('opens a PC’s own sheet to play as them', () => {
   expect(playAsPath('swift starblade')).toBe('/play?pc=swift%20starblade')
+})
+
+describe('effectPut', () => {
+  const held = {
+    concentration: { spell: { ref: 'spell' as const, key: 'bless' }, level: 1, started: 0 },
+    effects: [
+      {
+        id: 'mine',
+        about: { ref: 'spell' as const, key: 'bless' },
+        source: 'player' as const,
+        hiddenFromPlayer: false,
+      },
+    ],
+  }
+  const condition = (key: string) => ({
+    about: { ref: 'rule' as const, key },
+    source: 'dm' as const,
+    hiddenFromPlayer: false,
+  })
+
+  it('ends concentration, and its spell on the caster, with a condition that stops them acting', () => {
+    expect(effectPut(condition('stunned'), held, 'e1')).toEqual({
+      addEffects: [{ ...condition('stunned'), id: 'e1' }],
+      endEffects: ['mine'],
+      set: { concentration: null, concentrationCheck: null },
+    })
+    expect(effectPut(condition('prone'), held, 'e1')).toEqual({
+      addEffects: [{ ...condition('prone'), id: 'e1' }],
+    })
+  })
 })

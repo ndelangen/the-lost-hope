@@ -97,7 +97,7 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
     curseTokens: fields.curseTokens ?? 0,
     ...(fields.companion ? { companion: fields.companion } : {}),
     ...(held ? { concentration: { spell: held.spell.key, level: held.level } } : {}),
-    ...(fields.concentrationCheck ? { concentrationCheck: fields.concentrationCheck } : {}),
+    ...owedChecks(fields.concentrationCheck),
     ...(lost ? { lostConcentration: { spell: lost.spell.key, level: lost.level } } : {}),
     effects: fields.effects
       .filter((effect) => !effect.hiddenFromPlayer)
@@ -118,6 +118,19 @@ export function playStateOf(fields: SheetFields, maxHp: number, explain: Explain
 
 const spellRef = (key: string) => ({ ref: 'spell' as const, key })
 
+/** The saves still owed as one list: the store keeps the oldest, with the later ones on it. */
+function owedChecks(check: SheetFields['concentrationCheck']) {
+  if (!check) return {}
+  const { later = [], ...first } = check
+  return { concentrationChecks: [first, ...later] }
+}
+
+function storedChecks(checks: PlayState['concentrationChecks']) {
+  const [first, ...later] = checks ?? []
+  if (!first) return {}
+  return { concentrationCheck: { ...first, ...(later.length ? { later } : {}) } }
+}
+
 /** A sheet state in the store's words. A concentration's start is the store's to stamp. */
 export function fieldsOf(state: PlayState): SheetFields {
   const held = state.concentration
@@ -136,7 +149,7 @@ export function fieldsOf(state: PlayState): SheetFields {
     ...(held
       ? { concentration: { spell: spellRef(held.spell), level: held.level, started: 0 } }
       : {}),
-    ...(state.concentrationCheck ? { concentrationCheck: state.concentrationCheck } : {}),
+    ...storedChecks(state.concentrationChecks),
     ...(lost ? { lostConcentration: { spell: spellRef(lost.spell), level: lost.level } } : {}),
     ...(state.companion
       ? { companion: { ...state.companion, spent: spentOf(state.companion.spent) } }

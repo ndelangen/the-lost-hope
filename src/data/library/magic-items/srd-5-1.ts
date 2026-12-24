@@ -564,7 +564,13 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        'An arrow of slaying is a magic weapon meant to slay a particular kind of creature. Some are more focused than others; for example, there are both arrows of dragon slaying and arrows of blue dragon slaying. If a creature belonging to the type, race, or group associated with an arrow of slaying takes damage from the arrow, the creature must make a DC 17 Constitution saving throw, taking an extra 6d10 piercing damage on a failed save, or half as much extra damage on a successful one.\\n\\nOnce an arrow of slaying deals its extra damage to a creature, it becomes a nonmagical arrow.\\n\\nOther types of magic ammunition of this kind exist, such as bolts of slaying meant for a crossbow, though arrows are most common.',
+        'An arrow of slaying is a magic weapon meant to slay a particular kind of creature. Some are more focused than others; for example, there are both arrows of dragon slaying and arrows of blue dragon slaying. If a creature belonging to the type, race, or group associated with an arrow of slaying takes damage from the arrow, the creature must make a DC 17 Constitution saving throw, taking an extra 6d10 piercing damage on a failed save, or half as much extra damage on a successful one.',
+      ],
+      [
+        'Once an arrow of slaying deals its extra damage to a creature, it becomes a nonmagical arrow.',
+      ],
+      [
+        'Other types of magic ammunition of this kind exist, such as bolts of slaying meant for a crossbow, though arrows are most common.',
       ],
     ],
     effects: [],
@@ -758,8 +764,17 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt\'s score, the item has no effect on you.\\n\\nSix varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.\\n\\n| Type | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Rare |\\n| Stone/frost giant | 23 | Very rare |\\n| Fire giant | 25 | Very rare |\\n| Cloud giant | 27 | Legendary |\\n| Storm giant | 29 | Legendary |"',
+        "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no effect on you.",
       ],
+      [
+        'Six varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.',
+      ],
+      ['Type · Strength · Rarity'],
+      ['Hill giant · 21 · Rare'],
+      ['Stone/frost giant · 23 · Very rare'],
+      ['Fire giant · 25 · Very rare'],
+      ['Cloud giant · 27 · Legendary'],
+      ['Storm giant · 29 · Legendary'],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -792,8 +807,17 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt\'s score, the item has no effect on you.\\n\\nSix varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.\\n\\n| Type | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Rare |\\n| Stone/frost giant | 23 | Very rare |\\n| Fire giant | 25 | Very rare |\\n| Cloud giant | 27 | Legendary |\\n| Storm giant | 29 | Legendary |"',
+        "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no effect on you.",
       ],
+      [
+        'Six varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.',
+      ],
+      ['Type · Strength · Rarity'],
+      ['Hill giant · 21 · Rare'],
+      ['Stone/frost giant · 23 · Very rare'],
+      ['Fire giant · 25 · Very rare'],
+      ['Cloud giant · 27 · Legendary'],
+      ['Storm giant · 29 · Legendary'],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -804,8 +828,17 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt\'s score, the item has no effect on you.\\n\\nSix varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.\\n\\n| Type | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Rare |\\n| Stone/frost giant | 23 | Very rare |\\n| Fire giant | 25 | Very rare |\\n| Cloud giant | 27 | Legendary |\\n| Storm giant | 29 | Legendary |"',
+        "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no effect on you.",
       ],
+      [
+        'Six varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.',
+      ],
+      ['Type · Strength · Rarity'],
+      ['Hill giant · 21 · Rare'],
+      ['Stone/frost giant · 23 · Very rare'],
+      ['Fire giant · 25 · Very rare'],
+      ['Cloud giant · 27 · Legendary'],
+      ['Storm giant · 29 · Legendary'],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -816,8 +849,17 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt\'s score, the item has no effect on you.\\n\\nSix varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.\\n\\n| Type | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Rare |\\n| Stone/frost giant | 23 | Very rare |\\n| Fire giant | 25 | Very rare |\\n| Cloud giant | 27 | Legendary |\\n| Storm giant | 29 | Legendary |"',
+        "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no effect on you.",
       ],
+      [
+        'Six varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.',
+      ],
+      ['Type · Strength · Rarity'],
+      ['Hill giant · 21 · Rare'],
+      ['Stone/frost giant · 23 · Very rare'],
+      ['Fire giant · 25 · Very rare'],
+      ['Cloud giant · 27 · Legendary'],
+      ['Storm giant · 29 · Legendary'],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -828,8 +870,17 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt\'s score, the item has no effect on you.\\n\\nSix varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.\\n\\n| Type | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Rare |\\n| Stone/frost giant | 23 | Very rare |\\n| Fire giant | 25 | Very rare |\\n| Cloud giant | 27 | Legendary |\\n| Storm giant | 29 | Legendary |"',
+        "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no effect on you.",
       ],
+      [
+        'Six varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.',
+      ],
+      ['Type · Strength · Rarity'],
+      ['Hill giant · 21 · Rare'],
+      ['Stone/frost giant · 23 · Very rare'],
+      ['Fire giant · 25 · Very rare'],
+      ['Cloud giant · 27 · Legendary'],
+      ['Storm giant · 29 · Legendary'],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -840,8 +891,17 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt\'s score, the item has no effect on you.\\n\\nSix varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.\\n\\n| Type | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Rare |\\n| Stone/frost giant | 23 | Very rare |\\n| Fire giant | 25 | Very rare |\\n| Cloud giant | 27 | Legendary |\\n| Storm giant | 29 | Legendary |"',
+        "While wearing this belt, your Strength score changes to a score granted by the belt. If your Strength is already equal to or greater than the belt's score, the item has no effect on you.",
       ],
+      [
+        'Six varieties of this belt exist, corresponding with and having rarity according to the six kinds of true giants. The belt of stone giant strength and the belt of frost giant strength look different, but they have the same effect.',
+      ],
+      ['Type · Strength · Rarity'],
+      ['Hill giant · 21 · Rare'],
+      ['Stone/frost giant · 23 · Very rare'],
+      ['Fire giant · 25 · Very rare'],
+      ['Cloud giant · 27 · Legendary'],
+      ['Storm giant · 29 · Legendary'],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -2220,7 +2280,16 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Bronze Griffon (Rare)_. This bronze statuette is of a griffon rampant. It can become a griffon for up to 6 hours. Once it has been used, it can't be used again until 5 days have passed.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        "Bronze Griffon (Rare). This bronze statuette is of a griffon rampant. It can become a griffon for up to 6 hours. Once it has been used, it can't be used again until 5 days have passed.",
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -2232,7 +2301,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Ebony Fly (Rare)_. This ebony statuette is carved in the likeness of a horsefly. It can become a giant fly for up to 12 hours and can be ridden as a mount. Once it has been used, it can’t be used again until 2 days have passed.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Ebony Fly (Rare). This ebony statuette is carved in the likeness of a horsefly. It can become a giant fly for up to 12 hours and can be ridden as a mount. Once it has been used, it can’t be used again until 2 days have passed.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -2243,7 +2321,16 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Golden Lions (Rare)_. These gold statuettes of lions are always created in pairs. You can use one figurine or both simultaneously. Each can become a lion for up to 1 hour. Once a lion has been used, it can’t be used again until 7 days have passed.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Golden Lions (Rare). These gold statuettes of lions are always created in pairs. You can use one figurine or both simultaneously. Each can become a lion for up to 1 hour. Once a lion has been used, it can’t be used again until 7 days have passed.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -2254,7 +2341,25 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Ivory Goats (Rare_.These ivory statuettes of goats are always created in sets of three. Each goat looks unique and functions differently from the others. Their properties are as follows:\\n\\n* The goat of traveling can become a Large goat with the same statistics as a riding horse. It has 24 charges, and each hour or portion thereof it spends in beast form costs 1 charge. While it has charges, you can use it as often as you wish. When it runs out of charges, it reverts to a figurine and can't be used again until 7 days have passed, when it regains all its charges.\\n* The goat of travail becomes a giant goat for up to 3 hours. Once it has been used, it can't be used again until 30 days have passed.\\n* The goat of terror becomes a giant goat for up to 3 hours. The goat can't attack, but you can remove its horns and use them as weapons. One horn becomes a +1 lance, and the other becomes a +2 longsword. Removing a horn requires an action, and the weapons disappear and the horns return when the goat reverts to figurine form. In addition, the goat radiates a 30-foot-radius aura of terror while you are riding it. Any creature hostile to you that starts its turn in the aura must succeed on a DC 15 Wisdom saving throw or be frightened of the goat for 1 minute, or until the goat reverts to figurine form. The frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once it successfully saves against the effect, a creature is immune to the goat's aura for the next 24 hours. Once the figurine has been used, it can't be used again until 15 days have passed.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Ivory Goats (Rare.These ivory statuettes of goats are always created in sets of three. Each goat looks unique and functions differently from the others. Their properties are as follows:',
+      ],
+      [
+        "* The goat of traveling can become a Large goat with the same statistics as a riding horse. It has 24 charges, and each hour or portion thereof it spends in beast form costs 1 charge. While it has charges, you can use it as often as you wish. When it runs out of charges, it reverts to a figurine and can't be used again until 7 days have passed, when it regains all its charges.",
+      ],
+      [
+        "* The goat of travail becomes a giant goat for up to 3 hours. Once it has been used, it can't be used again until 30 days have passed.",
+      ],
+      [
+        "* The goat of terror becomes a giant goat for up to 3 hours. The goat can't attack, but you can remove its horns and use them as weapons. One horn becomes a +1 lance, and the other becomes a +2 longsword. Removing a horn requires an action, and the weapons disappear and the horns return when the goat reverts to figurine form. In addition, the goat radiates a 30-foot-radius aura of terror while you are riding it. Any creature hostile to you that starts its turn in the aura must succeed on a DC 15 Wisdom saving throw or be frightened of the goat for 1 minute, or until the goat reverts to figurine form. The frightened creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success. Once it successfully saves against the effect, a creature is immune to the goat's aura for the next 24 hours. Once the figurine has been used, it can't be used again until 15 days have passed.",
       ],
     ],
     effects: [
@@ -2275,7 +2380,16 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Marble Elephant (Rare)_. This marble statuette is about 4 inches high and long. It can become an elephant for up to 24 hours. Once it has been used, it can’t be used again until 7 days have passed.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Marble Elephant (Rare). This marble statuette is about 4 inches high and long. It can become an elephant for up to 24 hours. Once it has been used, it can’t be used again until 7 days have passed.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -2286,7 +2400,19 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Obsidian Steed (Very Rare)_. This polished obsidian horse can become a nightmare for up to 24 hours. The nightmare fights only to defend itself. Once it has been used, it can't be used again until 5 days have passed.\\n\\nIf you have a good alignment, the figurine has a 10 percent chance each time you use it to ignore your orders, including a command to revert to figurine form. If you mount the nightmare while it is ignoring your orders, you and the nightmare are instantly transported to a random location on the plane of Hades, where the nightmare reverts to figurine form.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        "Obsidian Steed (Very Rare). This polished obsidian horse can become a nightmare for up to 24 hours. The nightmare fights only to defend itself. Once it has been used, it can't be used again until 5 days have passed.",
+      ],
+      [
+        'If you have a good alignment, the figurine has a 10 percent chance each time you use it to ignore your orders, including a command to revert to figurine form. If you mount the nightmare while it is ignoring your orders, you and the nightmare are instantly transported to a random location on the plane of Hades, where the nightmare reverts to figurine form.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -2297,7 +2423,16 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Onyx Dog (Rare)_. This onyx statuette of a dog can become a mastiff for up to 6 hours. The mastiff has an Intelligence of 8 and can speak Common. It also has darkvision out to a range of 60 feet and can see invisible creatures and objects within that range. Once it has been used, it can’t be used again until 7 days have passed.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Onyx Dog (Rare). This onyx statuette of a dog can become a mastiff for up to 6 hours. The mastiff has an Intelligence of 8 and can speak Common. It also has darkvision out to a range of 60 feet and can see invisible creatures and objects within that range. Once it has been used, it can’t be used again until 7 days have passed.',
       ],
     ],
     effects: [],
@@ -2309,7 +2444,16 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Serpentine Owl (Rare)_. This serpentine statuette of an owl can become a giant owl for up to 8 hours. Once it has been used, it can’t be used again until 2 days have passed. The owl can telepathically communicate with you at any range if you and it are on the same plane of existence.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Serpentine Owl (Rare). This serpentine statuette of an owl can become a giant owl for up to 8 hours. Once it has been used, it can’t be used again until 2 days have passed. The owl can telepathically communicate with you at any range if you and it are on the same plane of existence.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -2320,7 +2464,16 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.\\n\\nThe creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.\\n\\nThe creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.\\n\\n_Silver Raven (Uncommon)_. This silver statuette of a raven can become a raven for up to 12 hours. Once it has been used, it can’t be used again until 2 days have passed. While in raven form, the figurine allows you to cast the animal messenger spell on it at will.",
+        "A figurine of wondrous power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
+      ],
+      [
+        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+      ],
+      [
+        "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
+      ],
+      [
+        'Silver Raven (Uncommon). This silver statuette of a raven can become a raven for up to 12 hours. Once it has been used, it can’t be used again until 2 days have passed. While in raven form, the figurine allows you to cast the animal messenger spell on it at will.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3195,7 +3348,18 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.\\n\\nFour types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.\\n\\n| d100 | Horn Type | Berserkers Summoned | Requirement |\\n|--------|-----------|---------------------|--------------------------------------|\\n| 01-40 | Silver | 2d4 + 2 | None |\\n| 41-75 | Brass | 3d4 + 3 | Proficiency with all simple weapons |\\n| 76-90 | Bronze | 4d4 + 4 | Proficiency with all medium armor |\\n| 91-00 | Iron | 5d4 + 5 | Proficiency with all martial weapons |\\n\\nIf you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.",
+        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      ],
+      [
+        "Four types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.",
+      ],
+      ['d100 · Horn Type · Berserkers Summoned · Requirement'],
+      ['01-40 · Silver · 2d4 + 2 · None'],
+      ['41-75 · Brass · 3d4 + 3 · Proficiency with all simple weapons'],
+      ['76-90 · Bronze · 4d4 + 4 · Proficiency with all medium armor'],
+      ['91-00 · Iron · 5d4 + 5 · Proficiency with all martial weapons'],
+      [
+        'If you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3206,7 +3370,18 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.\\n\\nFour types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.\\n\\n| d100 | Horn Type | Berserkers Summoned | Requirement |\\n|--------|-----------|---------------------|--------------------------------------|\\n| 01-40 | Silver | 2d4 + 2 | None |\\n| 41-75 | Brass | 3d4 + 3 | Proficiency with all simple weapons |\\n| 76-90 | Bronze | 4d4 + 4 | Proficiency with all medium armor |\\n| 91-00 | Iron | 5d4 + 5 | Proficiency with all martial weapons |\\n\\nIf you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.",
+        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      ],
+      [
+        "Four types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.",
+      ],
+      ['d100 · Horn Type · Berserkers Summoned · Requirement'],
+      ['01-40 · Silver · 2d4 + 2 · None'],
+      ['41-75 · Brass · 3d4 + 3 · Proficiency with all simple weapons'],
+      ['76-90 · Bronze · 4d4 + 4 · Proficiency with all medium armor'],
+      ['91-00 · Iron · 5d4 + 5 · Proficiency with all martial weapons'],
+      [
+        'If you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3217,7 +3392,18 @@ export default createMagicItems({
     rarity: 'legendary',
     text: [
       [
-        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.\\n\\nFour types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.\\n\\n| d100 | Horn Type | Berserkers Summoned | Requirement |\\n|--------|-----------|---------------------|--------------------------------------|\\n| 01-40 | Silver | 2d4 + 2 | None |\\n| 41-75 | Brass | 3d4 + 3 | Proficiency with all simple weapons |\\n| 76-90 | Bronze | 4d4 + 4 | Proficiency with all medium armor |\\n| 91-00 | Iron | 5d4 + 5 | Proficiency with all martial weapons |\\n\\nIf you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.",
+        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      ],
+      [
+        "Four types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.",
+      ],
+      ['d100 · Horn Type · Berserkers Summoned · Requirement'],
+      ['01-40 · Silver · 2d4 + 2 · None'],
+      ['41-75 · Brass · 3d4 + 3 · Proficiency with all simple weapons'],
+      ['76-90 · Bronze · 4d4 + 4 · Proficiency with all medium armor'],
+      ['91-00 · Iron · 5d4 + 5 · Proficiency with all martial weapons'],
+      [
+        'If you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3229,7 +3415,18 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.\\n\\nFour types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.\\n\\n| d100 | Horn Type | Berserkers Summoned | Requirement |\\n|--------|-----------|---------------------|--------------------------------------|\\n| 01-40 | Silver | 2d4 + 2 | None |\\n| 41-75 | Brass | 3d4 + 3 | Proficiency with all simple weapons |\\n| 76-90 | Bronze | 4d4 + 4 | Proficiency with all medium armor |\\n| 91-00 | Iron | 5d4 + 5 | Proficiency with all martial weapons |\\n\\nIf you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.",
+        "You can use an action to blow this horn. In response, warrior spirits from the Valhalla appear within 60 feet of you. They use the statistics of a berserker. They return to Valhalla after 1 hour or when they drop to 0 hit points. Once you use the horn, it can't be used again until 7 days have passed.",
+      ],
+      [
+        "Four types of horn of Valhalla are known to exist, each made of a different metal. The horn's type determines how many berserkers answer its summons, as well as the requirement for its use. The GM chooses the horn's type or determines it randomly.",
+      ],
+      ['d100 · Horn Type · Berserkers Summoned · Requirement'],
+      ['01-40 · Silver · 2d4 + 2 · None'],
+      ['41-75 · Brass · 3d4 + 3 · Proficiency with all simple weapons'],
+      ['76-90 · Bronze · 4d4 + 4 · Proficiency with all medium armor'],
+      ['91-00 · Iron · 5d4 + 5 · Proficiency with all martial weapons'],
+      [
+        'If you blow the horn without meeting its requirement, the summoned berserkers attack you. If you meet the requirement, they are friendly to you and your companions and follow your commands.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3295,7 +3492,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Fortitude (Very Rare)_. Your Constitution score increases by 2, to a maximum of 20, while this pink rhomboid orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Fortitude (Very Rare). Your Constitution score increases by 2, to a maximum of 20, while this pink rhomboid orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3307,7 +3513,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Agility (Very Rare)._ Your Dexterity score increases by 2, to a maximum of 20, while this deep red sphere orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Agility (Very Rare). Your Dexterity score increases by 2, to a maximum of 20, while this deep red sphere orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3319,8 +3534,15 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Awareness (Rare)._ You can't be surprised while this dark blue rhomboid orbits your head.",
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
       ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      ["Awareness (Rare). You can't be surprised while this dark blue rhomboid orbits your head."],
     ],
     publication: refs.publications.srd_5_1,
   },
@@ -3331,7 +3553,19 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Greater Absorption (Legendary)._ While this marbled lavender and green ellipsoid orbits your head, you can use your reaction to cancel a spell of 8th level or lower cast by a creature you can see and targeting only you.\\n\\nOnce the stone has canceled 50 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Greater Absorption (Legendary). While this marbled lavender and green ellipsoid orbits your head, you can use your reaction to cancel a spell of 8th level or lower cast by a creature you can see and targeting only you.',
+      ],
+      [
+        "Once the stone has canceled 50 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3343,7 +3577,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Insight (Very Rare)._ Your Wisdom score increases by 2, to a maximum of 20, while this incandescent blue sphere orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Insight (Very Rare). Your Wisdom score increases by 2, to a maximum of 20, while this incandescent blue sphere orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3355,7 +3598,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Intellect (Very Rare)._ Your Intelligence score increases by 2, to a maximum of 20, while this marbled scarlet and blue sphere orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Intellect (Very Rare). Your Intelligence score increases by 2, to a maximum of 20, while this marbled scarlet and blue sphere orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3367,7 +3619,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Leadership (Very Rare)._ Your Charisma score increases by 2, to a maximum of 20, while this marbled pink and green sphere orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Leadership (Very Rare). Your Charisma score increases by 2, to a maximum of 20, while this marbled pink and green sphere orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3379,7 +3640,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Mastery (Legendary)._ Your proficiency bonus increases by 1 while this pale green prism orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Mastery (Legendary). Your proficiency bonus increases by 1 while this pale green prism orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3391,7 +3661,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Protection (Rare)_. You gain a +1 bonus to AC while this dusty rose prism orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Protection (Rare). You gain a +1 bonus to AC while this dusty rose prism orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3403,7 +3682,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Regeneration (Legendary)_. You regain 15 hit points at the end of each hour this pearly white spindle orbits your head, provided that you have at least 1 hit point.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Regeneration (Legendary). You regain 15 hit points at the end of each hour this pearly white spindle orbits your head, provided that you have at least 1 hit point.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3415,7 +3703,22 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Reserve (Rare)._ This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4 - 1 levels of stored spells chosen by the GM.\\n\\nAny creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.\\n\\nWhile this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.",
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Reserve (Rare). This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4 - 1 levels of stored spells chosen by the GM.',
+      ],
+      [
+        "Any creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.",
+      ],
+      [
+        'While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3427,7 +3730,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Strength (Very Rare)._ Your Strength score increases by 2, to a maximum of 20, while this pale blue rhomboid orbits your head.',
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        'Strength (Very Rare). Your Strength score increases by 2, to a maximum of 20, while this pale blue rhomboid orbits your head.',
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -3439,7 +3751,16 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.\\n\\nWhen you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.\\n\\nA stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.\\n\\n_Sustenance (Rare)._ You don't need to eat or drink while this clear spindle orbits your head.",
+        'An Ioun stone is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of Ioun stone exist, each type a distinct combination of shape and color.',
+      ],
+      [
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+      ],
+      [
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+      ],
+      [
+        "Sustenance (Rare). You don't need to eat or drink while this clear spindle orbits your head.",
       ],
     ],
     publication: refs.publications.srd_5_1,
@@ -4418,7 +4739,38 @@ export default createMagicItems({
     attunement: true,
     text: [
       [
-        "Ages past, elves and humans waged a terrible war against evil dragons. When the world seemed doomed, powerful wizards came together and worked their greatest magic, forging five Orbs of Dragonkind (or Dragon Orbs) to help them defeat the dragons. One orb was taken to each of the five wizard towers, and there they were used to speed the war toward a victorious end. The wizards used the orbs to lure dragons to them, then destroyed the dragons with powerful magic.\\n\\nAs the wizard towers fell in later ages, the orbs were destroyed or faded into legend, and only three are thought to survive. Their magic has been warped and twisted over the centuries, so although their primary purpose of calling dragons still functions, they also allow some measure of control over dragons.\\n\\nEach orb contains the essence of an evil dragon, a presence that resents any attempt to coax magic from it. Those lacking in force of personality might find themselves enslaved to an orb.\\n\\nAn orb is an etched crystal globe about 10 inches in diameter. When used, it grows to about 20 inches in diameter, and mist swirls inside it.\\n\\nWhile attuned to an orb, you can use an action to peer into the orb's depths and speak its command word. You must then make a DC 15 Charisma check. On a successful check, you control the orb for as long as you remain attuned to it. On a failed check, you become charmed by the orb for as long as you remain attuned to it.\\n\\nWhile you are charmed by the orb, you can't voluntarily end your attunement to it, and the orb casts suggestion on you at will (save DC 18), urging you to work toward the evil ends it desires. The dragon essence within the orb might want many things: the annihilation of a particular people, freedom from the orb, to spread suffering in the world, to advance the worship of Tiamat, or something else the GM decides.\\n\\n_Random Properties_. An Orb of Dragonkind has the following random properties:\\n\\n* 2 minor beneficial properties\\n* 1 minor detrimental property\\n* 1 major detrimental property\\n\\n_Spells_. The orb has 7 charges and regains 1d4 + 3 expended charges daily at dawn. If you control the orb, you can use an action and expend 1 or more charges to cast one of the following spells (save DC 18) from it: cure wounds (5th-level version, 3 charges), daylight (1 charge), death ward (2 charges), or scrying (3 charges).\\n\\nYou can also use an action to cast the detect magic spell from the orb without using any charges.\\n\\n_Call Dragons_. While you control the orb, you can use an action to cause the artifact to issue a telepathic call that extends in all directions for 40 miles. Evil dragons in range feel compelled to come to the orb as soon as possible by the most direct route. Dragon deities such as Tiamat are unaffected by this call. Dragons drawn to the orb might be hostile toward you for compelling them against their will. Once you have used this property, it can't be used again for 1 hour.\\n\\n_Destroying an Orb_. An Orb of Dragonkind appears fragile but is impervious to most damage, including the attacks and breath weapons of dragons. A disintegrate spell or one good hit from a +3 magic weapon is sufficient to destroy an orb, however.",
+        'Ages past, elves and humans waged a terrible war against evil dragons. When the world seemed doomed, powerful wizards came together and worked their greatest magic, forging five Orbs of Dragonkind (or Dragon Orbs) to help them defeat the dragons. One orb was taken to each of the five wizard towers, and there they were used to speed the war toward a victorious end. The wizards used the orbs to lure dragons to them, then destroyed the dragons with powerful magic.',
+      ],
+      [
+        'As the wizard towers fell in later ages, the orbs were destroyed or faded into legend, and only three are thought to survive. Their magic has been warped and twisted over the centuries, so although their primary purpose of calling dragons still functions, they also allow some measure of control over dragons.',
+      ],
+      [
+        'Each orb contains the essence of an evil dragon, a presence that resents any attempt to coax magic from it. Those lacking in force of personality might find themselves enslaved to an orb.',
+      ],
+      [
+        'An orb is an etched crystal globe about 10 inches in diameter. When used, it grows to about 20 inches in diameter, and mist swirls inside it.',
+      ],
+      [
+        "While attuned to an orb, you can use an action to peer into the orb's depths and speak its command word. You must then make a DC 15 Charisma check. On a successful check, you control the orb for as long as you remain attuned to it. On a failed check, you become charmed by the orb for as long as you remain attuned to it.",
+      ],
+      [
+        "While you are charmed by the orb, you can't voluntarily end your attunement to it, and the orb casts suggestion on you at will (save DC 18), urging you to work toward the evil ends it desires. The dragon essence within the orb might want many things: the annihilation of a particular people, freedom from the orb, to spread suffering in the world, to advance the worship of Tiamat, or something else the GM decides.",
+      ],
+      ['Random Properties. An Orb of Dragonkind has the following random properties:'],
+      ['* 2 minor beneficial properties'],
+      ['* 1 minor detrimental property'],
+      ['* 1 major detrimental property'],
+      [
+        'Spells. The orb has 7 charges and regains 1d4 + 3 expended charges daily at dawn. If you control the orb, you can use an action and expend 1 or more charges to cast one of the following spells (save DC 18) from it: cure wounds (5th-level version, 3 charges), daylight (1 charge), death ward (2 charges), or scrying (3 charges).',
+      ],
+      [
+        'You can also use an action to cast the detect magic spell from the orb without using any charges.',
+      ],
+      [
+        "Call Dragons. While you control the orb, you can use an action to cause the artifact to issue a telepathic call that extends in all directions for 40 miles. Evil dragons in range feel compelled to come to the orb as soon as possible by the most direct route. Dragon deities such as Tiamat are unaffected by this call. Dragons drawn to the orb might be hostile toward you for compelling them against their will. Once you have used this property, it can't be used again for 1 hour.",
+      ],
+      [
+        'Destroying an Orb. An Orb of Dragonkind appears fragile but is impervious to most damage, including the attacks and breath weapons of dragons. A disintegrate spell or one good hit from a +3 magic weapon is sufficient to destroy an orb, however.',
       ],
     ],
     effects: [],
@@ -4673,8 +5025,17 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.\\n\\nThis potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.\\n\\n| Type of Giant | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Uncommon |\\n| Frost/stone giant | 23 | Rare |\\n| Fire giant | 25 | Rare |\\n| Cloud giant | 27 | Very rare |\\n| Storm giant | 29 | Legendary |",
+        'When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.',
       ],
+      [
+        "This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.",
+      ],
+      ['Type of Giant · Strength · Rarity'],
+      ['Hill giant · 21 · Uncommon'],
+      ['Frost/stone giant · 23 · Rare'],
+      ['Fire giant · 25 · Rare'],
+      ['Cloud giant · 27 · Very rare'],
+      ['Storm giant · 29 · Legendary'],
     ],
     effects: [
       {
@@ -4717,8 +5078,17 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.\\n\\nThis potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.\\n\\n| Type of Giant | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Uncommon |\\n| Frost/stone giant | 23 | Rare |\\n| Fire giant | 25 | Rare |\\n| Cloud giant | 27 | Very rare |\\n| Storm giant | 29 | Legendary |",
+        'When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.',
       ],
+      [
+        "This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.",
+      ],
+      ['Type of Giant · Strength · Rarity'],
+      ['Hill giant · 21 · Uncommon'],
+      ['Frost/stone giant · 23 · Rare'],
+      ['Fire giant · 25 · Rare'],
+      ['Cloud giant · 27 · Very rare'],
+      ['Storm giant · 29 · Legendary'],
     ],
     effects: [
       {
@@ -4759,8 +5129,17 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.\\n\\nThis potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.\\n\\n| Type of Giant | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Uncommon |\\n| Frost/stone giant | 23 | Rare |\\n| Fire giant | 25 | Rare |\\n| Cloud giant | 27 | Very rare |\\n| Storm giant | 29 | Legendary |",
+        'When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.',
       ],
+      [
+        "This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.",
+      ],
+      ['Type of Giant · Strength · Rarity'],
+      ['Hill giant · 21 · Uncommon'],
+      ['Frost/stone giant · 23 · Rare'],
+      ['Fire giant · 25 · Rare'],
+      ['Cloud giant · 27 · Very rare'],
+      ['Storm giant · 29 · Legendary'],
     ],
     effects: [
       {
@@ -4805,8 +5184,14 @@ export default createMagicItems({
     rarity: 'common',
     text: [
       [
-        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.\\n\\nPotions of Healing (table)\\n\\n| Potion of ... | Rarity | HP Regained |\\n|------------------|-----------|-------------|\\n| Healing | Common | 2d4 + 2 |\\n| Greater healing | Uncommon | 4d4 + 4 |\\n| Superior healing | Rare | 8d4 + 8 |\\n| Supreme healing | Very rare | 10d4 + 20 |",
+        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
       ],
+      ['Potions of Healing'],
+      ['Potion of ... · Rarity · HP Regained'],
+      ['Healing · Common · 2d4 + 2'],
+      ['Greater healing · Uncommon · 4d4 + 4'],
+      ['Superior healing · Rare · 8d4 + 8'],
+      ['Supreme healing · Very rare · 10d4 + 20'],
     ],
     effects: [],
     publication: refs.publications.srd_5_1,
@@ -4817,8 +5202,14 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.\\n\\nPotions of Healing (table)\\n\\n| Potion of ... | Rarity | HP Regained |\\n|------------------|-----------|-------------|\\n| Healing | Common | 2d4 + 2 |\\n| Greater healing | Uncommon | 4d4 + 4 |\\n| Superior healing | Rare | 8d4 + 8 |\\n| Supreme healing | Very rare | 10d4 + 20 |",
+        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
       ],
+      ['Potions of Healing'],
+      ['Potion of ... · Rarity · HP Regained'],
+      ['Healing · Common · 2d4 + 2'],
+      ['Greater healing · Uncommon · 4d4 + 4'],
+      ['Superior healing · Rare · 8d4 + 8'],
+      ['Supreme healing · Very rare · 10d4 + 20'],
     ],
     effects: [],
     publication: refs.publications.srd_5_1,
@@ -4873,8 +5264,17 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.\\n\\nThis potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.\\n\\n| Type of Giant | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Uncommon |\\n| Frost/stone giant | 23 | Rare |\\n| Fire giant | 25 | Rare |\\n| Cloud giant | 27 | Very rare |\\n| Storm giant | 29 | Legendary |",
+        'When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.',
       ],
+      [
+        "This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.",
+      ],
+      ['Type of Giant · Strength · Rarity'],
+      ['Hill giant · 21 · Uncommon'],
+      ['Frost/stone giant · 23 · Rare'],
+      ['Fire giant · 25 · Rare'],
+      ['Cloud giant · 27 · Very rare'],
+      ['Storm giant · 29 · Legendary'],
     ],
     effects: [
       {
@@ -5016,8 +5416,17 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.\\n\\nThis potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.\\n\\n| Type of Giant | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Uncommon |\\n| Frost/stone giant | 23 | Rare |\\n| Fire giant | 25 | Rare |\\n| Cloud giant | 27 | Very rare |\\n| Storm giant | 29 | Legendary |",
+        'When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.',
       ],
+      [
+        "This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.",
+      ],
+      ['Type of Giant · Strength · Rarity'],
+      ['Hill giant · 21 · Uncommon'],
+      ['Frost/stone giant · 23 · Rare'],
+      ['Fire giant · 25 · Rare'],
+      ['Cloud giant · 27 · Very rare'],
+      ['Storm giant · 29 · Legendary'],
     ],
     effects: [
       {
@@ -5040,8 +5449,17 @@ export default createMagicItems({
     rarity: 'legendary',
     text: [
       [
-        "When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.\\n\\nThis potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.\\n\\n| Type of Giant | Strength | Rarity |\\n|-------------------|----------|-----------|\\n| Hill giant | 21 | Uncommon |\\n| Frost/stone giant | 23 | Rare |\\n| Fire giant | 25 | Rare |\\n| Cloud giant | 27 | Very rare |\\n| Storm giant | 29 | Legendary |",
+        'When you drink this potion, your Strength score changes for 1 hour. The type of giant determines the score (see the table below). The potion has no effect on you if your Strength is equal to or greater than that score.',
       ],
+      [
+        "This potion's transparent liquid has floating in it a sliver of fingernail from a giant of the appropriate type. The potion of frost giant strength and the potion of stone giant strength have the same effect.",
+      ],
+      ['Type of Giant · Strength · Rarity'],
+      ['Hill giant · 21 · Uncommon'],
+      ['Frost/stone giant · 23 · Rare'],
+      ['Fire giant · 25 · Rare'],
+      ['Cloud giant · 27 · Very rare'],
+      ['Storm giant · 29 · Legendary'],
     ],
     effects: [
       {
@@ -5064,8 +5482,14 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.\\n\\nPotions of Healing (table)\\n\\n| Potion of ... | Rarity | HP Regained |\\n|------------------|-----------|-------------|\\n| Healing | Common | 2d4 + 2 |\\n| Greater healing | Uncommon | 4d4 + 4 |\\n| Superior healing | Rare | 8d4 + 8 |\\n| Supreme healing | Very rare | 10d4 + 20 |",
+        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
       ],
+      ['Potions of Healing'],
+      ['Potion of ... · Rarity · HP Regained'],
+      ['Healing · Common · 2d4 + 2'],
+      ['Greater healing · Uncommon · 4d4 + 4'],
+      ['Superior healing · Rare · 8d4 + 8'],
+      ['Supreme healing · Very rare · 10d4 + 20'],
     ],
     effects: [],
     publication: refs.publications.srd_5_1,
@@ -5076,8 +5500,14 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.\\n\\nPotions of Healing (table)\\n\\n| Potion of ... | Rarity | HP Regained |\\n|------------------|-----------|-------------|\\n| Healing | Common | 2d4 + 2 |\\n| Greater healing | Uncommon | 4d4 + 4 |\\n| Superior healing | Rare | 8d4 + 8 |\\n| Supreme healing | Very rare | 10d4 + 20 |",
+        "You regain hit points when you drink this potion. The number of hit points depends on the potion's rarity, as shown in the Potions of Healing table. Whatever its potency, the potion's red liquid glimmers when agitated.",
       ],
+      ['Potions of Healing'],
+      ['Potion of ... · Rarity · HP Regained'],
+      ['Healing · Common · 2d4 + 2'],
+      ['Greater healing · Uncommon · 4d4 + 4'],
+      ['Superior healing · Rare · 8d4 + 8'],
+      ['Supreme healing · Very rare · 10d4 + 20'],
     ],
     effects: [],
     publication: refs.publications.srd_5_1,
@@ -6158,7 +6588,28 @@ export default createMagicItems({
     rarity: 'common',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6170,7 +6621,28 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6182,7 +6654,28 @@ export default createMagicItems({
     rarity: 'uncommon',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6194,7 +6687,28 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6206,7 +6720,28 @@ export default createMagicItems({
     rarity: 'rare',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6218,7 +6753,28 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6230,7 +6786,28 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6242,7 +6819,28 @@ export default createMagicItems({
     rarity: 'very rare',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6254,7 +6852,28 @@ export default createMagicItems({
     rarity: 'legendary',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],
@@ -6266,7 +6885,28 @@ export default createMagicItems({
     rarity: 'common',
     text: [
       [
-        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.\\n\\nIf the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.\\n\\nThe level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.\\n\\nSpell Scroll (table)\\n\\n| Spell Level | Rarity | Save DC | Attack Bonus |\\n|-------------|-----------|---------|--------------|\\n| Cantrip | Common | 13 | +5 |\\n| 1st | Common | 13 | +5 |\\n| 2nd | Uncommon | 13 | +5 |\\n| 3rd | Uncommon | 15 | +7 |\\n| 4th | Rare | 15 | +7 |\\n| 5th | Rare | 17 | +9 |\\n| 6th | Very rare | 17 | +9 |\\n| 7th | Very rare | 18 | +10 |\\n| 8th | Very rare | 18 | +10 |\\n| 9th | Legendary | 19 | +11 |\\n\\nA wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
+        "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class's spell list, you can use an action to read the scroll and cast its spell without having to provide any of the spell's components. Otherwise, the scroll is unintelligible.",
+      ],
+      [
+        "If the spell is on your class's spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 10 + the spell's level. On a failed check, the spell disappears from the scroll with no other effect. Once the spell is cast, the words on the scroll fade, and the scroll itself crumbles to dust.",
+      ],
+      [
+        "The level of the spell on the scroll determines the spell's saving throw DC and attack bonus, as well as the scroll's rarity, as shown in the Spell Scroll table.",
+      ],
+      ['Spell Scroll'],
+      ['Spell Level · Rarity · Save DC · Attack Bonus'],
+      ['Cantrip · Common · 13 · +5'],
+      ['1st · Common · 13 · +5'],
+      ['2nd · Uncommon · 13 · +5'],
+      ['3rd · Uncommon · 15 · +7'],
+      ['4th · Rare · 15 · +7'],
+      ['5th · Rare · 17 · +9'],
+      ['6th · Very rare · 17 · +9'],
+      ['7th · Very rare · 18 · +10'],
+      ['8th · Very rare · 18 · +10'],
+      ['9th · Legendary · 19 · +11'],
+      [
+        "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a the copier must succeed on an Intelligence (Arcana) check with a DC equal to 10 + the spell's level. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
       ],
     ],
     effects: [],

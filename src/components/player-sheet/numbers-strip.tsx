@@ -59,17 +59,19 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
       value: passive,
       changed: passive !== sheet.block.passivePerception,
     },
-    ...(sheet.spellSaveDc !== undefined && sheet.spellAttack !== undefined
-      ? [
-          { rule: 'difficulty_class' as const, label: 'Spell DC', value: sheet.spellSaveDc },
-          {
-            rule: 'attack_roll' as const,
-            label: 'Spell attack',
-            value: signed(bonusNow(sheet.spellAttack, attackNotes)),
-            changed: attackNotes.length > 0,
-          },
-        ]
-      : []),
+    ...sheet.casters.flatMap((caster) => {
+      // Classes that cast with different abilities have numbers of their own.
+      const whose = sheet.casters.length > 1 ? caster.name : 'Spell'
+      return [
+        { rule: 'difficulty_class' as const, label: `${whose} DC`, value: caster.saveDc },
+        {
+          rule: 'attack_roll' as const,
+          label: `${whose} attack`,
+          value: signed(bonusNow(caster.attack, attackNotes)),
+          changed: attackNotes.length > 0,
+        },
+      ]
+    }),
   ]
   return (
     <section aria-label="Your numbers" className="grid gap-1.5 md:col-span-2">

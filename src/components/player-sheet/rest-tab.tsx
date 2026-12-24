@@ -6,9 +6,13 @@ import {
   hitDiceLeft,
   hitDieHealing,
   longRest,
+  recoverSlots,
   shortRest,
   shortRestReturns,
+  slotPickText,
+  slotRecoveries,
   spendHitDie,
+  usesLeft,
 } from '#/lib/player-sheet'
 import { signed } from '#/lib/stat-block'
 
@@ -60,6 +64,7 @@ export function RestTab({
     ...sheet.healingPools.map((pool) => pool.name),
     ...Object.values(sheet.limited).map((limited) => limited.name),
     'all hit dice',
+    ...(sheet.inspiredByRest && !state.inspiration ? ['Heroic Inspiration'] : []),
     ...(state.exhaustion ? ['and one level of exhaustion comes off'] : []),
   ]
 
@@ -167,13 +172,14 @@ export function RestTab({
                 )
               })}
               {state.hp >= sheet.maxHp ? <Hint>You’re at full hit points.</Hint> : null}
-              <h3 className="text-[15px] font-extrabold">2. Finish</h3>
+              {sheet.slotRecovery ? <SlotRecovery sheet={sheet} state={state} act={act} /> : null}
+              <h3 className="text-[15px] font-extrabold">{sheet.slotRecovery ? 3 : 2}. Finish</h3>
               <p className="text-sm">
                 {backOnShortRest.length
                   ? `Gives back ${backOnShortRest.join(' and ')}.`
                   : 'Nothing of yours is waiting for a short rest.'}{' '}
                 {waitForLongRest.length
-                  ? `${waitForLongRest.join(' and ')} wait${waitForLongRest.length === 1 ? 's' : ''} for a long rest.`
+                  ? `${waitForLongRest.join(' and ')} come back on a long rest.`
                   : null}
               </p>
               <PlayButton
@@ -227,6 +233,40 @@ export function RestTab({
         </SheetSection>
         {afterRest ? null : prepared}
       </div>
+    </>
+  )
+}
+
+/** The step of a short rest that gives spell slots back, such as Arcane Recovery. */
+function SlotRecovery({ sheet, state, act }: Pick<TabProps, 'sheet' | 'state' | 'act'>) {
+  const { key } = sheet.slotRecovery!
+  const picks = slotRecoveries(state, sheet)
+  return (
+    <>
+      <h3 className="text-[15px] font-extrabold">2. {sheet.limited[key]!.name}, if you want</h3>
+      {picks.length ? (
+        <div className="grid gap-1.5">
+          {picks.map((pick) => (
+            <PlayButton
+              key={slotPickText(pick)}
+              block
+              size="sm"
+              onClick={() =>
+                act((current) => recoverSlots(current, sheet, pick), { keepOpen: true })
+              }
+            >
+              Get {slotPickText(pick)} back
+            </PlayButton>
+          ))}
+          <Hint>Once between long rests.</Hint>
+        </div>
+      ) : (
+        <Hint>
+          {usesLeft(state, sheet, key) > 0
+            ? 'You have no spent slot it can give back.'
+            : 'Used. It comes back on a long rest.'}
+        </Hint>
+      )}
     </>
   )
 }

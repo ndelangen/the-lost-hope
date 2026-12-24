@@ -2,13 +2,16 @@ import { describe, expect, it } from 'vitest'
 
 import items from '#/data/items/_index'
 import pcs from '#/data/pcs/_index'
+import type { PC } from '#/definitions/pc'
 
 import { plainSteps } from './ability-steps'
 import { loadAllEquipment } from './library-equipment'
 import { loadAllMagicItems } from './library-magic-items'
+import { spells as librarySpells } from './library-spells'
+import { playablePc } from './pc-build'
 import { campaignPickablePcs, pickablePcs } from './play-pickable'
 import { castOptions, freshState } from './player-sheet'
-import { lingerOf, sheetFor } from './player-sheet-build'
+import { buildSheet, lingerOf, sheetFor } from './player-sheet-build'
 import { buildCatalogue, healingDice, searchCatalogue } from './player-sheet-catalogue'
 import { itemRefOf } from './player-sheet-store'
 import { testPaladinSheet } from './player-sheet-test-sheet'
@@ -26,8 +29,7 @@ describe('Devan’s sheet', () => {
       hitDice: [{ count: 5, die: 10 }],
       conModifier: 2,
       speed: 30,
-      spellSaveDc: 13,
-      spellAttack: 5,
+      casters: [{ name: 'Paladin', saveDc: 13, attack: 5 }],
       conSave: 2,
     })
     expect(sheet.saves.filter((save) => save.proficient).map((save) => save.id)).toEqual([
@@ -197,6 +199,7 @@ describe('the other characters’ sheets', () => {
       'thunderwave',
       'entangle',
       'armor_of_agathys',
+      'comprehend_languages',
     ])
     expect(auren.startsPrepared).toContain('hideous_laughter')
     expect(auren.features.map((ability) => ability.key)).not.toContain('hideous-laughter')
@@ -256,5 +259,34 @@ describe('the sheet’s item catalogue', () => {
     expect(hits[0]?.name).toBe('Javelin')
     expect(hits.length).toBeLessThanOrEqual(12)
     expect(searchCatalogue(catalogue, 'zzzz')).toEqual([])
+  })
+})
+
+describe('a character with more than one class', () => {
+  const pcOf = (classes: PC['classes']) => ({ ...pcs.auren, classes })
+  const build = (pc: PC) =>
+    buildSheet({ key: 'test', pc, stats: playablePc(pc)!, spells: librarySpells })
+
+  it('gives each casting ability its own numbers', () => {
+    const sheet = build(
+      pcOf([
+        { class: 'cleric', level: 3 },
+        { class: 'wizard', level: 2 },
+      ]) as PC,
+    )
+    // Intelligence 16 and Wisdom 12, at proficiency +3.
+    expect(sheet.casters).toEqual([
+      { name: 'Cleric', saveDc: 12, attack: 4 },
+      { name: 'Wizard', saveDc: 14, attack: 6 },
+    ])
+    expect(sheet.sheetSpells.bless!.yours).toEqual({ saveDc: 12, attack: 4 })
+    expect(sheet.sheetSpells.grease!.yours).toEqual({ saveDc: 14, attack: 6 })
+  })
+
+  it('shares them where the classes cast alike, and knows Arcane Recovery', () => {
+    const sheet = sheetFor('auren')!
+    expect(sheet.casters).toEqual([{ name: 'Artificer and Wizard', saveDc: 14, attack: 6 }])
+    expect(sheet.slotRecovery).toEqual({ key: 'arcane-recovery', levels: 1 })
+    expect(sheet.resistances).toEqual(['Poison'])
   })
 })

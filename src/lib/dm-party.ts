@@ -9,6 +9,7 @@ import { effectFacts, type PlayPack } from './play-pack'
 import {
   COIN_NAMES,
   hitDiceLeft,
+  INCAPACITATING,
   MAX_EXHAUSTION,
   pactLeft,
   poolLeft,
@@ -207,6 +208,32 @@ export function effectOfChoice(value: string, hidden: boolean) {
   const key = value.slice(at + 1)
   if (!ref || !key || (ref === 'spell' && !changesAc(key))) return undefined
   return { about: { ref, key }, source: 'dm' as const, hiddenFromPlayer: hidden }
+}
+
+/**
+ * What putting an effect on a PC does to their sheet: a condition that leaves them Incapacitated also ends
+ * their concentration, and what that spell had on them.
+ */
+export function effectPut(
+  effect: Omit<SheetFields['effects'][number], 'id'>,
+  fields: Pick<SheetFields, 'concentration' | 'effects'>,
+  id: string,
+): SheetChange {
+  const { ref, key } = effect.about
+  const held = fields.concentration?.spell.key
+  const added = { addEffects: [{ ...effect, id }] }
+  const incapacitates = ref === 'rule' && INCAPACITATING.some((condition) => condition === key)
+  if (!held || !incapacitates) return added
+  return {
+    ...added,
+    endEffects: fields.effects
+      .filter(
+        (entry) =>
+          entry.source === 'player' && entry.about.ref === 'spell' && entry.about.key === held,
+      )
+      .map((entry) => entry.id),
+    set: { concentration: null, concentrationCheck: null },
+  }
 }
 
 type Gift = { change: SheetChange; said: string } | { refused: string }

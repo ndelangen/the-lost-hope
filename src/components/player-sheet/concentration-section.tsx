@@ -21,7 +21,7 @@ import { TONES, TONE_TEXT } from './tones'
  */
 export function ConcentrationSection({
   spell,
-  check,
+  checks: [check, ...later],
   conSave,
   notes,
   onStop,
@@ -30,8 +30,8 @@ export function ConcentrationSection({
 }: {
   /** The spell being held, or nothing when you hold none. */
   spell: SheetSpell | undefined
-  /** Damage that still needs its saving throw. */
-  check: PlayState['concentrationCheck']
+  /** Each hit that still needs its saving throw, oldest first. */
+  checks: NonNullable<PlayState['concentrationChecks']>
   /** What you add to the Constitution save right now. */
   conSave: number
   /** What the things on you do to that save. */
@@ -81,6 +81,12 @@ export function ConcentrationSection({
             <b className="tabular-nums">{signed(conSave)}</b> (Constitution save). Did you get{' '}
             <b>{check.dc} or higher</b>?
           </p>
+          {later.length ? (
+            <Hint>
+              {later.length === 1 ? 'One more save follows' : `${later.length} more saves follow`}:
+              every hit needs its own.
+            </Hint>
+          ) : null}
           <RollNotes notes={notes} />
           <div className="grid grid-cols-2 gap-2">
             <PlayButton size="sm" onClick={onKeep}>
@@ -99,7 +105,10 @@ export function ConcentrationSection({
             whichever is higher. The sheet asks you when it happens.
           </p>
           <RollNotes notes={notes} />
-          <Hint>It also ends when you cast another concentration spell, or drop to 0 HP.</Hint>
+          <Hint>
+            It also ends when you cast another concentration spell, drop to 0 HP, or can’t act
+            (Stunned, for example).
+          </Hint>
           <div>
             <PlayButton size="sm" onClick={onStop}>
               Stop concentrating

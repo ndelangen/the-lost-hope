@@ -106,13 +106,11 @@ function AbilityText({ ability, sheet }: { ability: SheetAbility; sheet: Sheet }
 }
 
 /** Your own numbers for a spell: what you add to its attack roll, or the DC its targets save against. */
-function spellNumbers(spell: SheetSpell, sheet: Sheet): string | undefined {
-  const attack = spell.spellAttack && sheet.spellAttack !== undefined
+function spellNumbers({ yours, ...spell }: SheetSpell): string | undefined {
+  if (!yours) return undefined
   const parts = [
-    ...(attack ? [`roll a d20 ${signed(sheet.spellAttack!)} to hit`] : []),
-    ...(spell.save && sheet.spellSaveDc !== undefined
-      ? [`targets make a ${spell.save} save against your DC ${sheet.spellSaveDc}`]
-      : []),
+    ...(spell.spellAttack ? [`roll a d20 ${signed(yours.attack)} to hit`] : []),
+    ...(spell.save ? [`targets make a ${spell.save} save against your DC ${yours.saveDc}`] : []),
   ]
   return parts.length ? `For you: ${parts.join('; ')}.` : undefined
 }
@@ -190,7 +188,7 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
   const [whole, setWhole] = useState(false)
   const { sheet, state, act } = tab
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
-  const numbers = spellNumbers(spell, sheet)
+  const numbers = spellNumbers(spell)
   return (
     <CastButtons
       at={at}

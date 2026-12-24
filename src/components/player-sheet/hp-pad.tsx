@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
+import { DamageNotes } from './damage-notes'
 import { Hint } from './layout'
 import { NumberKeys } from './number-keys'
 import { Term, TermNote } from './terms'
@@ -18,6 +19,8 @@ export function HpPad({
   temp,
   afterDamage,
   disabled,
+  atZero,
+  killsOutright,
   onDamage,
   onHeal,
   onTemp,
@@ -30,22 +33,33 @@ export function HpPad({
   afterDamage: (amount: number) => number
   /** Nothing applies to the dead. */
   disabled: boolean
-  onDamage: (amount: number) => void
+  /** At 0 HP, where a critical hit counts for two failed death saves. */
+  atZero: boolean
+  /** Whether a hit of this size kills without death saves. */
+  killsOutright: (amount: number) => boolean
+  onDamage: (amount: number, critical: boolean) => void
   onHeal: (amount: number) => void
   onTemp: (amount: number) => void
   onClearTemp: () => void
 }) {
   const [digits, setDigits] = useState('')
+  const [critical, setCritical] = useState(false)
   const amount = Number(digits || 0)
   const off = !amount || disabled
   return (
     <div className="bg-card grid gap-2 rounded-2xl border-2 border-emerald-400 p-2.5">
       <NumberKeys digits={digits} onDigits={setDigits} />
+      <DamageNotes
+        atZero={atZero}
+        fatal={amount > 0 && killsOutright(amount)}
+        critical={critical}
+        onCritical={setCritical}
+      />
       <div className="grid grid-cols-3 gap-1.5">
         <Apply
           tone="hurt"
           disabled={off}
-          onClick={() => onDamage(amount)}
+          onClick={() => onDamage(amount, critical)}
           preview={amount ? `${hp} → ${afterDamage(amount)}` : ''}
         >
           <Sword aria-hidden /> Damage

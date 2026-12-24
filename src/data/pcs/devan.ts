@@ -28,6 +28,7 @@ export default createPC({
     saves: { wis: 'proficient', cha: 'proficient' },
     skills: {
       athletics: 'proficient',
+      intimidation: 'proficient',
       medicine: 'proficient',
       perception: 'proficient',
       persuasion: 'proficient',

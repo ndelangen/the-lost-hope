@@ -1,4 +1,4 @@
-import { conditionsOf, type PlayEffect } from './player-sheet'
+import { conditionsOf, INCAPACITATING, type PlayEffect } from './player-sheet'
 import { rules, type AbilityId, type Skill } from './rules'
 
 /**
@@ -194,7 +194,7 @@ export function acNow(
 }
 
 /** The conditions under which you can't take actions, bonus actions or reactions. */
-const NO_ACTIONS = ['incapacitated', 'paralyzed', 'petrified', 'stunned', 'unconscious']
+const NO_ACTIONS: readonly string[] = INCAPACITATING
 /** The conditions that leave you with a Speed of 0. */
 const NO_SPEED = ['grappled', 'restrained', 'paralyzed', 'petrified', 'stunned', 'unconscious']
 

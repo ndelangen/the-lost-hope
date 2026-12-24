@@ -32,6 +32,10 @@ export default createPC({
       perception: 'proficient',
     },
     damageResistances: [refs.rules.poison],
+    proficiencies: {
+      armor: ['light', 'medium', 'heavy', 'shield'],
+      weapons: ['simple'],
+    },
     spells: [
       { spell: libraryRefs.spells.shocking_grasp, class: 'wizard', ability: 'shocking-grasp' },
       {
@@ -62,6 +66,12 @@ export default createPC({
         alwaysPrepared: true,
         free: { uses: 1, recharge: 'Long rest' },
         ability: 'armor-of-agathys',
+      },
+      {
+        spell: libraryRefs.spells.comprehend_languages,
+        class: 'artificer',
+        alwaysPrepared: true,
+        free: { uses: 1, recharge: 'Long rest' },
       },
       { spell: libraryRefs.spells.cure_wounds, class: 'artificer', ability: 'cure-wounds' },
       { spell: libraryRefs.spells.shield, class: 'wizard', ability: 'shield' },
@@ -100,6 +110,17 @@ export default createPC({
           '.',
         ],
         effects: [],
+      },
+      {
+        key: 'arcane-recovery',
+        name: 'Arcane Recovery',
+        timing: 'trait',
+        icon: 'gi/GiSpellBook',
+        text: [
+          'When you finish a short rest, you get spent spell slots back: one 1st-level slot at your wizard level.',
+        ],
+        uses: 1,
+        recharge: 'Long rest',
       },
       {
         key: 'thunder-gauntlets',

@@ -12,7 +12,14 @@ import type { CreatureAbility, PcSpell, StatBlock } from '#/definitions/stat-blo
 import { abilitySteps, type DmStep } from './ability-steps'
 import { contentToText, effectsOn, pcStatLine } from './campaign'
 import { spells as librarySpells } from './library-spells'
-import { playablePc, preparationsOf, proficiencyLines, type PrepareChange } from './pc-build'
+import {
+  castingAbilityOfClass,
+  classLevel,
+  playablePc,
+  preparationsOf,
+  proficiencyLines,
+  type PrepareChange,
+} from './pc-build'
 import type { Limited, PlayRules, PreparedList, RulesSpell } from './player-sheet'
 import {
   groupOfIntent,
@@ -22,7 +29,7 @@ import {
   type TurnCost,
 } from './player-sheet-actions'
 import { sheetChecks, type SheetCheck } from './player-sheet-checks'
-import { ABILITY_KEYS, isRuleRef, rules, type AbilityId } from './rules'
+import { ABILITY_KEYS, isRuleRef, rules, type AbilityId, type RuleKey } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
 import { spellChoices } from './spell-choices'
 import { atSlotLevel, spellTextAt } from './spell-levels'
@@ -63,6 +70,9 @@ export type SheetAttack = SheetAbility & {
   roll: string
 }
 
+/** What you cast with: the DC your targets save against, and what you add to a spell attack. */
+export type CastingNumbers = { saveDc: number; attack: number }
+
 export type SheetSpell = RulesSpell & {
   entry: Spell
   /** The icon of the ability the stat block writes this spell out as, when it does. */
@@ -81,6 +91,8 @@ export type SheetSpell = RulesSpell & {
   area?: SpellArea
   /** Its text has you make a spell attack. */
   spellAttack?: true
+  /** Your numbers for it, from the ability its class casts with. */
+  yours?: CastingNumbers
   /** The save its targets make against your DC, e.g. "Wisdom". */
   save?: string
 }
@@ -137,8 +149,8 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
    * the character can prepare, else none, to choose.
    */
   startsPrepared: string[]
-  spellSaveDc?: number
-  spellAttack?: number
+  /** Your spell numbers, one entry per ability you cast with, named after the classes that use it. */
+  casters: readonly (CastingNumbers & { name: string })[]
   scores: { id: AbilityId; label: string; score: number; modifier: number }[]
   saves: { id: AbilityId; label: string; bonus: number; proficient: boolean }[]
   /** Every skill with what you add to the d20, trained or not. */
@@ -150,6 +162,8 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
   languages: readonly string[]
   /** Armour, weapon, tool and vehicle training. */
   proficiencies: { label: string; value: string }[]
+  /** The damage types they take half of. */
+  resistances: readonly string[]
   /** Keys of the spells and abilities that belong outside a fight. */
   outOfCombat: readonly string[]
   /** What the campaign put on the character for good. */
@@ -206,13 +220,14 @@ function sheetSpell(
   entry: Spell,
   free: PcSpell['free'],
   icon: string | undefined,
-  slots: { levels: readonly number[]; modifier?: number },
+  levels: readonly number[],
+  casting: { modifier?: number; yours?: CastingNumbers },
 ): SheetSpell {
   const paragraphs = entry.text.map(contentToText)
   const atLevel = Object.fromEntries(
-    slots.levels.flatMap((level) => {
+    levels.flatMap((level) => {
       if (entry.level === 0 || level < entry.level) return []
-      const does = atSlotLevel(entry, level, slots.modifier)
+      const does = atSlotLevel(entry, level, casting.modifier)
       const text = spellTextAt(entry, level)
       return does ? [[level, { does, ...(text ? { text } : {}) }]] : []
     }),
@@ -229,7 +244,10 @@ function sheetSpell(
       : free
         ? { freeCast: freeCastKey(key) }
         : {}),
+    // Rounds and minutes, not "up to 1 hour": a slot of a higher level can make that one longer.
+    ...(/\b(round|minute)s?\b/i.test(entry.duration) ? { brief: true as const } : {}),
     entry,
+    ...(casting.yours ? { yours: casting.yours } : {}),
     ...(icon ? { icon } : {}),
     time: entry.castingTime.split(',')[0]!,
     ...(Object.keys(atLevel).length ? { atLevel } : {}),
@@ -286,7 +304,8 @@ export function buildSheet(input: {
     return entry
   }
   const named = stats.spells ?? []
-  const preparing: SheetPreparing[] = (preparationsOf(pc) ?? []).map((entry) => ({
+  const preparations = preparationsOf(pc) ?? []
+  const preparing: SheetPreparing[] = preparations.map((entry) => ({
     name: CLASS_NAMES[entry.class],
     limit: entry.limit,
     spells: spellChoices(entry, named, spells),
@@ -298,30 +317,47 @@ export function buildSheet(input: {
   const known = preparing.flatMap((list) => list.spells)
   // What the build says of a spell, then the rest of what their classes offer.
   const namedKeys = new Set(named.map(({ spell }) => spell.key))
-  const buildSpells: Pick<PcSpell, 'spell' | 'alwaysPrepared' | 'free' | 'ability'>[] = [
+  const buildSpells: Pick<PcSpell, 'spell' | 'class' | 'alwaysPrepared' | 'free' | 'ability'>[] = [
     ...named,
-    ...known
-      .filter((spellKey) => !namedKeys.has(spellKey))
-      .map((spellKey) => ({ spell: { ref: 'spell' as const, key: spellKey } })),
-  ]
-  const casting = spellcastingAbility(stats.abilities)
-  const slots = {
-    // The spell's own level counts too: a free cast or a ritual is cast at it.
-    levels: Array.from(
-      { length: Math.max(stats.spellSlots?.length ?? 0, stats.pactSlots?.level ?? 0) },
-      (_, index) => index + 1,
+    ...preparations.flatMap((entry, index) =>
+      preparing[index]!.spells.filter((spellKey) => !namedKeys.has(spellKey)).map((spellKey) => ({
+        spell: { ref: 'spell' as const, key: spellKey },
+        class: entry.class,
+      })),
     ),
-    ...(casting ? { modifier: block.modifier[casting] } : {}),
+  ]
+  // Each class casts with its own ability; a spell from elsewhere goes by the sheet's own text.
+  const ownCasting = spellcastingAbility(stats.abilities)
+  const castingNumbers = (ability: AbilityId): CastingNumbers => ({
+    saveDc: 8 + block.proficiencyBonus + block.modifier[ability],
+    attack: block.proficiencyBonus + block.modifier[ability],
+  })
+  const castingOf = (key: PcSpell['class']) => {
+    const ability = (key && castingAbilityOfClass(key)) ?? ownCasting
+    return ability ? { modifier: block.modifier[ability], yours: castingNumbers(ability) } : {}
   }
+  const casterNames = new Map<AbilityId, string[]>()
+  for (const entry of preparations) {
+    const ability = castingAbilityOfClass(entry.class)
+    if (ability)
+      casterNames.set(ability, [...(casterNames.get(ability) ?? []), CLASS_NAMES[entry.class]])
+  }
+  if (casterNames.size === 0 && ownCasting) casterNames.set(ownCasting, ['Spells'])
+  // The spell's own level counts too: a free cast or a ritual is cast at it.
+  const slotLevels = Array.from(
+    { length: Math.max(stats.spellSlots?.length ?? 0, stats.pactSlots?.level ?? 0) },
+    (_, index) => index + 1,
+  )
   const sheetSpells = Object.fromEntries(
-    buildSpells.map(({ spell, free, ability }) => [
+    buildSpells.map(({ spell, class: from, free, ability }) => [
       spell.key,
       sheetSpell(
         spell.key,
         spellOf(spell.key),
         free,
         stats.abilities.find((candidate) => candidate.key === ability)?.icon,
-        slots,
+        slotLevels,
+        castingOf(from),
       ),
     ]),
   )
@@ -361,6 +397,8 @@ export function buildSheet(input: {
       !ability.attack && !ability.uses && !ability.pool && ability.key !== 'spellcasting',
   )
   const dropToOne = limitedAbilities.find((ability) => ability.key === 'relentless-endurance')
+  const slotRecovery = limitedAbilities.find((ability) => ability.key === 'arcane-recovery')
+  const inspiredByRest = abilities.some((ability) => ability.key === 'resourceful')
 
   return {
     key,
@@ -386,6 +424,15 @@ export function buildSheet(input: {
     }),
     conModifier: block.modifier.con,
     ...(stats.pactSlots ? { pact: stats.pactSlots } : {}),
+    ...(slotRecovery
+      ? {
+          slotRecovery: {
+            key: slotRecovery.key,
+            levels: Math.ceil((classLevel(pc, 'wizard') ?? 0) / 2),
+          },
+        }
+      : {}),
+    ...(inspiredByRest ? { inspiredByRest: true as const } : {}),
     ...companion,
     preparing,
     preparedLimit,
@@ -425,12 +472,10 @@ export function buildSheet(input: {
     alwaysPrepared,
     known,
     startsPrepared: picked.length <= preparedLimit ? picked : [],
-    ...(casting
-      ? {
-          spellSaveDc: block.saveDc[casting],
-          spellAttack: block.proficiencyBonus + block.modifier[casting],
-        }
-      : {}),
+    casters: [...casterNames].map(([ability, names]) => ({
+      name: names.join(' and '),
+      ...castingNumbers(ability),
+    })),
     scores: ABILITY_KEYS.map((id) => ({
       id,
       label: rules[id].short ?? rules[id].name,
@@ -450,6 +495,7 @@ export function buildSheet(input: {
       value: `${feet} ft.`,
     })),
     languages: pc.languages ?? [],
+    resistances: (stats.damageResistances ?? []).map((rule) => rules[rule.key as RuleKey].name),
     proficiencies: proficiencyLines(stats.proficiencies),
     outOfCombat: [
       ...(companion?.companion.spell ? [companion.companion.spell] : []),

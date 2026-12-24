@@ -223363,7 +223363,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/spell-book.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/pcs/auren.ts"
+      ]
     },
     {
       "id": "gi/GiSpermWhale",
@@ -228297,7 +228299,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/stars-stack.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/pcs/cassian-veyl.ts"
+      ]
     },
     {
       "id": "gi/GiStarStruck",
@@ -312481,6 +312485,7 @@
         "src/components/player-screen/fleet-battle-on-screen.tsx",
         "src/components/player-screen/fleet-roster-on-screen.tsx",
         "src/components/player-screen/turn-order-on-screen.tsx",
+        "src/components/player-sheet/damage-notes.tsx",
         "src/components/player-sheet/status-banner.tsx"
       ]
     },

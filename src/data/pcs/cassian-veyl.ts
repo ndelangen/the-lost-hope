@@ -162,6 +162,13 @@ export default createPC({
         recharge: 'Long rest',
       },
       {
+        key: 'resourceful',
+        name: 'Resourceful',
+        timing: 'trait',
+        icon: 'gi/GiStarsStack',
+        text: ['You gain Heroic Inspiration whenever you finish a long rest.'],
+      },
+      {
         key: 'eldritch-mind',
         name: 'Eldritch Mind',
         timing: 'trait',

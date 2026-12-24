@@ -46,8 +46,13 @@ export const concentration = v.object({
   started: v.number(),
 })
 
-/** Damage taken while concentrating that still needs its saving throw. */
-export const concentrationCheck = v.object({ damage: v.number(), dc: v.number() })
+const damageCheck = v.object({ damage: v.number(), dc: v.number() })
+
+/**
+ * Damage taken while concentrating that still needs its saving throw: the oldest hit, and the
+ * later ones that each need their own.
+ */
+export const concentrationCheck = damageCheck.extend({ later: v.optional(v.array(damageCheck)) })
 
 /** Where a character at 0 HP ended up once the death saves were over. */
 export const down = v.union(v.literal('stable'), v.literal('dead'))
@@ -223,8 +228,10 @@ export function checkFields(fields: Partial<SheetFields>): void {
     wholeCounts(fields.companion.spent, 'companion.spent')
   }
   if (fields.concentrationCheck) {
-    wholeAtLeastZero(fields.concentrationCheck.damage, 'concentrationCheck.damage')
-    wholeAtLeastZero(fields.concentrationCheck.dc, 'concentrationCheck.dc')
+    for (const check of [fields.concentrationCheck, ...(fields.concentrationCheck.later ?? [])]) {
+      wholeAtLeastZero(check.damage, 'concentrationCheck.damage')
+      wholeAtLeastZero(check.dc, 'concentrationCheck.dc')
+    }
   }
   if (fields.coins) wholeCounts(fields.coins, 'coins')
   if (fields.effects) {

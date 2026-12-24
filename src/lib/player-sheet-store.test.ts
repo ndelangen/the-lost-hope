@@ -7,6 +7,7 @@ import {
   addItem,
   cast,
   deathSave,
+  keepConcentration,
   longRest,
   spendDmToken,
   takeDamage,
@@ -67,7 +68,7 @@ describe('the sheet and the live store', () => {
     expect(playStateOf(stored, 60, explain).effects).toEqual([])
     const { fields, state } = played(
       stored,
-      (current) => addCondition(current, 'p1', 'prone', 'Prone').state,
+      (current) => addCondition(current, sheet, 'p1', 'prone', 'Prone').state,
       (current) => longRest(current, sheet).state,
     )
     expect(state.effects.map((effect) => effect.name)).toEqual(['Prone'])
@@ -91,6 +92,31 @@ describe('the sheet and the live store', () => {
       concentrationCheck: { damage: 12, dc: 10 },
     })
     expect(state.concentration).toEqual({ spell: 'bless', level: 1 })
+  })
+
+  it('stores every save owed, and drops them one by one', () => {
+    const hit = (amount: number) => (current: PlayState) => takeDamage(current, sheet, amount).state
+    const steps = [
+      (current: PlayState) => cast(current, sheet, 'bless', 'slot', 1).state,
+      hit(12),
+      hit(30),
+    ]
+    const { fields, state } = played(fieldsOf(testPaladinStart(sheet)), ...steps)
+    expect(fields.concentrationCheck).toEqual({
+      damage: 12,
+      dc: 10,
+      later: [{ damage: 30, dc: 15 }],
+    })
+    expect(state.concentrationChecks).toHaveLength(2)
+    const once = played(fieldsOf(testPaladinStart(sheet)), ...steps, keepConcentration)
+    expect(once.fields.concentrationCheck).toEqual({ damage: 30, dc: 15 })
+    const twice = played(
+      fieldsOf(testPaladinStart(sheet)),
+      ...steps,
+      keepConcentration,
+      keepConcentration,
+    )
+    expect(twice.fields.concentrationCheck).toBeUndefined()
   })
 
   it('keeps death saves, and what came of them, across devices', () => {

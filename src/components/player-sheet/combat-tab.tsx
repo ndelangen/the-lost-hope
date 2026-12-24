@@ -177,7 +177,7 @@ export function CombatTab({
           }
           onAdd={(condition) => {
             const id = newEffectId()
-            act((current) => addCondition(current, id, condition.key, condition.name))
+            act((current) => addCondition(current, sheet, id, condition.key, condition.name))
           }}
         />
       </div>

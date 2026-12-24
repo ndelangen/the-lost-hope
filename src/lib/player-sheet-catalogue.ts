@@ -44,12 +44,12 @@ const DICE = String.raw`\d+d\d+(?:\s*\+\s*\d+)?`
 
 /**
  * The dice a healing potion gives back, read from its text: the amount it names, or its own row
- * of the Potions of Healing table ("Greater healing | Uncommon | 4d4 + 4").
+ * of the Potions of Healing table ("Greater healing · Uncommon · 4d4 + 4").
  */
 export function healingDice(name: string, text: string): string | undefined {
   if (!/regain/i.test(text) || !/hit points?/i.test(text)) return undefined
   const kind = name.replace(/^potions? of /i, '').trim()
-  const row = new RegExp(String.raw`\|\s*${kind}\s*\|[^|]*\|\s*(${DICE})\s*\|`, 'i').exec(text)
+  const row = new RegExp(String.raw`(?:^|\s)${kind} · [^·]*· (${DICE})`, 'i').exec(text)
   const dice =
     row?.[1] ?? new RegExp(String.raw`regains? (${DICE}) hit points?`, 'i').exec(text)?.[1]
   return dice?.replace(/\s+/g, '')
@@ -88,9 +88,14 @@ function magicUse(item: MagicItem): CatalogueEntry['use'] {
 }
 
 function magicAbout(item: MagicItem) {
-  return [`${item.category}, ${item.rarity}`, firstDescription(item.text)]
-    .filter(Boolean)
-    .join(' · ')
+  const heals = magicUse(item)?.heals
+  // The healing potions share a table: name this one's own dice instead of pointing at it.
+  const text = firstDescription(item.text)
+  const says =
+    heals && /as shown in/i.test(text)
+      ? `You regain ${heals.replace('+', ' + ')} hit points when you drink it.`
+      : text
+  return [`${item.category}, ${item.rarity}`, says].filter(Boolean).join(' · ')
 }
 
 const byName = (left: CatalogueEntry, right: CatalogueEntry) => left.name.localeCompare(right.name)

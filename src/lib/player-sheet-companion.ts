@@ -3,7 +3,7 @@ import type { Ability, PrintedStatBlock, StatBlock } from '#/definitions/stat-bl
 import { ownedStats, type OwnedCreature } from './owned-creature'
 import type { ActionGroup } from './player-sheet-actions'
 import { groupOfIntent } from './player-sheet-actions'
-import type { Sheet } from './player-sheet-build'
+import type { CastingNumbers, Sheet } from './player-sheet-build'
 import {
   abilitySummary,
   allAbilities,
@@ -47,7 +47,9 @@ const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(
 export function companionBlock(
   printed: PrintedStatBlock,
   creature: OwnedCreature,
-  sheet: Pick<Sheet, 'block' | 'spellAttack' | 'spellSaveDc' | 'maxHp'>,
+  sheet: Pick<Sheet, 'block' | 'maxHp'>,
+  /** The owner's numbers for the spell that summons it. */
+  casting: CastingNumbers | undefined,
   level: number,
   option: string | undefined,
 ): CompanionBlock {
@@ -58,8 +60,8 @@ export function companionBlock(
     {
       level,
       proficiencyBonus,
-      spellAttack: sheet.spellAttack ?? proficiencyBonus,
-      spellSaveDc: sheet.spellSaveDc ?? 8 + proficiencyBonus,
+      spellAttack: casting?.attack ?? proficiencyBonus,
+      spellSaveDc: casting?.saveDc ?? 8 + proficiencyBonus,
       hitPointMaximum: sheet.maxHp,
       modifiers: sheet.block.modifier,
     },

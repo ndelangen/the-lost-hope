@@ -36,10 +36,13 @@ import {
   useItem,
   heal,
   hpAfterDamage,
+  keepConcentration,
   longRest,
+  recoverSlots,
   removeItem,
   setTemp,
   shortRest,
+  slotRecoveries,
   slotsLeft,
   spendHitDie,
   spendPool,
@@ -101,12 +104,13 @@ describe('damage', () => {
   })
 
   it('asks for a Constitution save while concentrating: half the damage, at least 10', () => {
-    expect(takeDamage(blessed(), rules, 8).state.concentrationCheck).toEqual({ damage: 8, dc: 10 })
-    expect(takeDamage(blessed(), rules, 30).state.concentrationCheck).toEqual({
-      damage: 30,
-      dc: 15,
-    })
-    expect(takeDamage(fresh(), rules, 8).state.concentrationCheck).toBeUndefined()
+    expect(takeDamage(blessed(), rules, 8).state.concentrationChecks).toEqual([
+      { damage: 8, dc: 10 },
+    ])
+    expect(takeDamage(blessed(), rules, 30).state.concentrationChecks).toEqual([
+      { damage: 30, dc: 15 },
+    ])
+    expect(takeDamage(fresh(), rules, 8).state.concentrationChecks).toBeUndefined()
   })
 
   it('starts death saves at 0 HP and ends concentration', () => {
@@ -260,7 +264,7 @@ describe('casting', () => {
     )
     const lost = endConcentration(takeDamage(blessed(), rules, 5).state, rules, true)
     expect(lost.state.concentration).toBeUndefined()
-    expect(lost.state.concentrationCheck).toBeUndefined()
+    expect(lost.state.concentrationChecks).toBeUndefined()
   })
 
   it('fixes a slot count by hand within its limits', () => {
@@ -293,7 +297,7 @@ describe('abilities, pools and effects', () => {
   })
 
   it('ends your own Poisoned for 5 points', () => {
-    const poisoned = addCondition(fresh(), 'p1', 'poisoned', 'Poisoned').state
+    const poisoned = addCondition(fresh(), rules, 'p1', 'poisoned', 'Poisoned').state
     const { state, said } = curePoison(poisoned, rules, 'hands')
     expect(state.effects).toEqual([])
     expect(state.spentPools.hands).toBe(5)
@@ -301,7 +305,7 @@ describe('abilities, pools and effects', () => {
   })
 
   it('ends one effect by its id and leaves the others', () => {
-    const both = addEffect(addCondition(fresh(), 'p1', 'prone', 'Prone').state, {
+    const both = addEffect(addCondition(fresh(), rules, 'p1', 'prone', 'Prone').state, {
       id: 'b1',
       name: 'Bless',
       duration: '1 minute',
@@ -469,6 +473,7 @@ describe('rests', () => {
         spentHitDice: { 10: 3 },
         exhaustion: 2,
       },
+      rules,
       'p1',
       'poisoned',
       'Poisoned',
@@ -485,7 +490,7 @@ describe('rests', () => {
       spentHitDice: {},
     })
     expect(state.concentration).toBeUndefined()
-    expect(state.concentrationCheck).toBeUndefined()
+    expect(state.concentrationChecks).toBeUndefined()
     expect(state.effects).toHaveLength(1)
   })
 })
@@ -688,5 +693,82 @@ describe('swapping prepared spells', () => {
     const one = togglePrepared(fresh(), two, 'aid')
     expect(togglePrepared(one, two, 'faith').prepared).toEqual(['aid'])
     expect(togglePrepared(one, two, 'bless').prepared).toEqual(['aid', 'bless'])
+  })
+})
+
+describe('what ends concentration', () => {
+  const brief = {
+    ...rules,
+    spells: { ...rules.spells, bless: { ...rules.spells.bless!, brief: true as const } },
+  }
+
+  it('ends it when a condition leaves you unable to act, not for any other', () => {
+    const stunned = addCondition(blessed(), rules, 'c', 'stunned', 'Stunned')
+    expect(stunned.state.concentration).toBeUndefined()
+    expect(stunned.said).toBe('You’re Stunned. Your concentration on Bless ended.')
+    expect(addCondition(blessed(), rules, 'c', 'prone', 'Prone').state.concentration?.spell).toBe(
+      'bless',
+    )
+  })
+
+  it('ends a spell of minutes on a short rest, and leaves one of hours', () => {
+    expect(shortRest(blessed(), brief).state.concentration).toBeUndefined()
+    expect(shortRest(blessed(), rules).state.concentration?.spell).toBe('bless')
+  })
+
+  it('asks for a save per hit, and drops them all when one fails', () => {
+    const twice = takeDamage(takeDamage(blessed(), rules, 8).state, rules, 30).state
+    expect(twice.concentrationChecks).toEqual([
+      { damage: 8, dc: 10 },
+      { damage: 30, dc: 15 },
+    ])
+    expect(keepConcentration(twice).concentrationChecks).toEqual([{ damage: 30, dc: 15 }])
+    expect(endConcentration(twice, rules, true).state.concentrationChecks).toBeUndefined()
+  })
+})
+
+describe('damage that kills', () => {
+  it('kills outright when what is left reaches the maximum, temp HP first', () => {
+    const hurt = fresh({ hp: 16, temp: 4 })
+    expect(takeDamage(hurt, rules, 79).state).toMatchObject({ hp: 0, dead: false })
+    expect(takeDamage(hurt, rules, 80).state).toMatchObject({ hp: 0, dead: true })
+    const down = takeDamage(fresh(), rules, 60).state
+    expect(takeDamage(down, rules, 59).state.dead).toBe(false)
+    expect(takeDamage(down, rules, 60).state.dead).toBe(true)
+  })
+
+  it('counts a critical hit at 0 HP as two failures', () => {
+    const down = takeDamage(fresh(), rules, 60).state
+    expect(takeDamage(down, rules, 5, true).state.dying?.failures).toBe(2)
+    expect(takeDamage({ ...down, stable: true }, rules, 5, true).state.dying?.failures).toBe(2)
+  })
+})
+
+describe('features at a rest', () => {
+  const wizard = (levels: number) => ({
+    ...rules,
+    slots: [4, 3, 2],
+    limited: {
+      ...rules.limited,
+      recovery: { key: 'recovery', name: 'Arcane Recovery', max: 1, shortRest: 'none' as const },
+    },
+    slotRecovery: { key: 'recovery', levels },
+  })
+
+  it('offers the ways to fill the recovered levels, once per long rest', () => {
+    const spent = fresh({ spentSlots: { 1: 2, 2: 1 } })
+    expect(slotRecoveries(spent, wizard(1))).toEqual([{ 1: 1 }])
+    expect(slotRecoveries(spent, wizard(2))).toEqual([{ 2: 1 }, { 1: 2 }])
+    expect(slotRecoveries(fresh(), wizard(2))).toEqual([])
+    const { state, said } = recoverSlots(spent, wizard(2), { 1: 2 })
+    expect(state.spentSlots).toEqual({ 1: 0, 2: 1 })
+    expect(said).toBe('Arcane Recovery: you got 2 level 1 slots back.')
+    expect(slotRecoveries(state, wizard(2))).toEqual([])
+    expect(longRest(state, wizard(2)).state.spentUses).toEqual({})
+  })
+
+  it('gives Heroic Inspiration on a long rest only to those who have the trait', () => {
+    expect(longRest(fresh(), { ...rules, inspiredByRest: true }).state.inspiration).toBe(true)
+    expect(longRest(fresh(), rules).state.inspiration).toBe(false)
   })
 })

@@ -60,6 +60,15 @@ export const conditionsOf = (effect: Pick<PlayEffect, 'about' | 'conditions'>): 
 export const hasCondition = (effects: readonly PlayEffect[], ...keys: string[]) =>
   effects.some((effect) => conditionsOf(effect).some((key) => keys.includes(key)))
 
+/** The conditions that leave you Incapacitated: no actions, and your concentration ends. */
+export const INCAPACITATING = [
+  'incapacitated',
+  'paralyzed',
+  'petrified',
+  'stunned',
+  'unconscious',
+] as const
+
 /** Exhaustion runs from 1 to 6; at 6 you die. */
 export const MAX_EXHAUSTION = 6
 
@@ -107,8 +116,8 @@ export type PlayState = {
   /** The companion: a summoned one while it is at your side, a kept one once something happened to it. */
   companion?: CompanionState
   concentration?: Concentration
-  /** Damage taken while concentrating that still needs its saving throw. */
-  concentrationCheck?: { damage: number; dc: number }
+  /** Each hit taken while concentrating that still needs its saving throw, oldest first. */
+  concentrationChecks?: readonly { damage: number; dc: number }[]
   /** What dropping to 0 HP ended, so staying up at 1 HP after all can give it back. */
   lostConcentration?: Concentration
   effects: PlayEffect[]
@@ -130,6 +139,8 @@ export type RulesSpell = {
   name: string
   level: number
   concentration: boolean
+  /** It lasts rounds or minutes, so a short rest outlasts it. */
+  brief?: true
   /** The key of the limited free cast this spell has, if any. */
   freeCast?: string
   /** It is cast without a slot whenever you like, such as Mage Armor through Armor of Shadows. */
@@ -152,6 +163,10 @@ export type PlayRules = {
   pools: Readonly<Record<string, { key: string; name: string; max: number }>>
   /** One entry per die size, for a character with levels in more than one class. */
   hitDice: readonly { count: number; die: number }[]
+  /** A feature that gives spell slots back at the end of a short rest, up to so many levels in all. */
+  slotRecovery?: { key: string; levels: number }
+  /** A long rest gives them Heroic Inspiration. */
+  inspiredByRest?: true
   /** What a spent hit die adds to its roll. */
   conModifier: number
   /**
@@ -217,40 +232,58 @@ export function hpAfterDamage(state: PlayState, amount: number) {
   return Math.max(0, state.hp - Math.max(0, amount - state.temp))
 }
 
+/** Whether a hit kills outright: what is left of it past 0 HP is at least your hit point maximum. */
+export const killsOutright = (state: PlayState, rules: PlayRules, amount: number) =>
+  !state.dead && amount - state.temp - state.hp >= rules.maxHp
+
 /**
  * Damage eats temp HP first. Dropping to 0 HP starts death saves and ends concentration; damage
- * at 0 HP is a failed death save (stable or not), and damage while concentrating asks for a
- * Constitution save.
+ * at 0 HP is a failed death save (stable or not), two for a critical hit, and damage while
+ * concentrating asks for a Constitution save, one for every hit. Damage enough to kill outright
+ * leaves no death saves.
  */
-export function takeDamage(state: PlayState, rules: PlayRules, amount: number): Change {
+export function takeDamage(
+  state: PlayState,
+  rules: PlayRules,
+  amount: number,
+  critical = false,
+): Change {
   if (state.dead || amount <= 0) return say(state)
   const soaked = Math.min(state.temp, amount)
   const rest = amount - soaked
   const hurt = { ...state, temp: state.temp - soaked }
   const took = `You took ${amount} damage.`
+  const killed = killsOutright(state, rules, amount)
+  const outright = `That is ${rules.maxHp} or more past 0 HP, so you die outright.`
   if (state.hp === 0) {
     if (rest === 0) return say(hurt, took, 'Your temp HP took it.')
-    const failures = state.stable ? 1 : Math.min(3, (state.dying?.failures ?? 0) + 1)
+    const before = state.stable ? 0 : (state.dying?.failures ?? 0)
+    const failures = Math.min(3, before + (critical ? 2 : 1))
     const successes = state.stable ? 0 : (state.dying?.successes ?? 0)
     return say(
-      { ...hurt, stable: false, dying: { successes, failures }, dead: failures >= 3 },
+      { ...hurt, stable: false, dying: { successes, failures }, dead: killed || failures >= 3 },
       took,
-      'Damage at 0 HP is a failed death save.',
+      killed
+        ? outright
+        : critical
+          ? 'A critical hit at 0 HP is two failed death saves.'
+          : 'Damage at 0 HP is a failed death save.',
     )
   }
   const hp = Math.max(0, state.hp - rest)
   if (hp === 0) {
-    const { concentration, concentrationCheck: _check, ...down } = hurt
+    const { concentration, concentrationChecks: _checks, ...down } = hurt
     return say(
       {
         ...down,
         hp,
         stable: false,
+        dead: killed,
         dying: { successes: 0, failures: 0 },
         lostConcentration: concentration,
       },
       took,
-      'You’re at 0 HP.',
+      killed ? outright : 'You’re at 0 HP.',
       concentration && `Your concentration on ${spellName(rules, concentration.spell)} ended.`,
     )
   }
@@ -259,7 +292,12 @@ export function takeDamage(state: PlayState, rules: PlayRules, amount: number): 
       ...hurt,
       hp,
       ...(state.concentration
-        ? { concentrationCheck: { damage: amount, dc: concentrationDc(amount) } }
+        ? {
+            concentrationChecks: [
+              ...(state.concentrationChecks ?? []),
+              { damage: amount, dc: concentrationDc(amount) },
+            ],
+          }
         : {}),
     },
     took,
@@ -376,16 +414,16 @@ function withoutSpellOnYou(state: PlayState, spell: string | undefined): PlaySta
 const isYourSpell = (effect: PlayEffect, spell: string) =>
   effect.by === 'you' && effect.about.kind === 'spell' && effect.about.key === spell
 
-/** The player made the saving throw. */
+/** The player made the oldest saving throw they owed. */
 export function keepConcentration(state: PlayState): PlayState {
-  const { concentrationCheck: _check, ...rest } = state
-  return rest
+  const { concentrationChecks: [, ...owed] = [], ...rest } = state
+  return owed.length ? { ...rest, concentrationChecks: owed } : rest
 }
 
 /** Concentration ends: by choice, or by a failed save. */
 export function endConcentration(state: PlayState, rules: PlayRules, lost: boolean): Change {
   if (!state.concentration) return say(state)
-  const { concentration, concentrationCheck: _check, ...rest } = state
+  const { concentration, concentrationChecks: _checks, ...rest } = state
   const name = spellName(rules, concentration.spell)
   return say(
     withoutSpellOnYou(rest, concentration.spell),
@@ -512,7 +550,7 @@ export function cast(
     .join(' ')
   if (!spell.concentration) return say(paid, said)
   const before = state.concentration && spellName(rules, state.concentration.spell)
-  const { concentrationCheck: _check, ...rest } = paid
+  const { concentrationChecks: _checks, ...rest } = paid
   return say(
     { ...rest, concentration: { spell: spellKey, level } },
     said,
@@ -761,18 +799,28 @@ export function addEffect(state: PlayState, effect: PlayEffect): PlayState {
   return { ...state, effects: [...state.effects, effect] }
 }
 
-/** The player marks a condition on themselves; it stays until they say it ended. */
-export function addCondition(state: PlayState, id: string, key: string, name: string): Change {
-  return say(
-    addEffect(state, {
-      id,
-      name,
-      duration: 'until you remove it',
-      by: 'you',
-      about: { kind: 'condition', key },
-    }),
-    `You’re ${name}.`,
-  )
+/**
+ * The player marks a condition on themselves; it stays until they say it ended. One that leaves
+ * them Incapacitated ends their concentration.
+ */
+export function addCondition(
+  state: PlayState,
+  rules: PlayRules,
+  id: string,
+  key: string,
+  name: string,
+): Change {
+  const effect: PlayEffect = {
+    id,
+    name,
+    duration: 'until you remove it',
+    by: 'you',
+    about: { kind: 'condition', key },
+  }
+  const ended = hasCondition([effect], ...INCAPACITATING)
+    ? endConcentration(state, rules, true)
+    : say(state)
+  return say(addEffect(ended.state, effect), `You’re ${name}.`, ended.said)
 }
 
 /** A spell on you, by your own hand: the one you cast, or a friend's you noted down. */
@@ -1053,13 +1101,68 @@ export function shortRestReturns(state: PlayState, rules: PlayRules) {
   })
 }
 
+/** Slots by level, such as `{ 1: 2 }` for two 1st-level slots. */
+export type SlotPick = Readonly<Record<number, number>>
+
+/** The highest slot a slot-recovery feature gives back. */
+const MAX_RECOVERED_LEVEL = 5
+
+/**
+ * What a feature such as Arcane Recovery can give back now: every way to fill its levels from the
+ * spent slots, none of which could take one more. None while it is used up or nothing is spent.
+ */
+export function slotRecoveries(state: PlayState, rules: PlayRules): SlotPick[] {
+  const recovery = rules.slotRecovery
+  if (!recovery || usesLeft(state, rules, recovery.key) <= 0) return []
+  const picks: SlotPick[] = []
+  const fill = (level: number, budget: number, pick: SlotPick) => {
+    if (level === 0) {
+      const spare = Object.entries(state.spentSlots).some(
+        ([key, spent]) => Number(key) <= budget && spent > (pick[Number(key)] ?? 0),
+      )
+      if (!spare && Object.keys(pick).length) picks.push(pick)
+      return
+    }
+    const most = Math.min(state.spentSlots[level] ?? 0, Math.floor(budget / level))
+    for (let count = most; count >= 0; count -= 1)
+      fill(level - 1, budget - count * level, count ? { ...pick, [level]: count } : pick)
+  }
+  fill(MAX_RECOVERED_LEVEL, recovery.levels, {})
+  return picks
+}
+
+/** Use the feature: the picked slots are back, and it is spent until a long rest. */
+export function recoverSlots(state: PlayState, rules: PlayRules, pick: SlotPick): Change {
+  const recovery = rules.slotRecovery
+  if (!recovery || usesLeft(state, rules, recovery.key) <= 0) return say(state)
+  const spentSlots = { ...state.spentSlots }
+  for (const [level, count] of Object.entries(pick))
+    spentSlots[Number(level)] = Math.max(0, (spentSlots[Number(level)] ?? 0) - count)
+  return say(
+    { ...adjustUses(state, rules, recovery.key, 1), spentSlots },
+    `${rules.limited[recovery.key]!.name}: you got ${slotPickText(pick)} back.`,
+  )
+}
+
+/** "a level 2 slot and two level 1 slots". */
+export const slotPickText = (pick: SlotPick) =>
+  Object.entries(pick)
+    .toReversed()
+    .map(([level, count]) =>
+      count === 1 ? `a level ${level} slot` : `${count} level ${level} slots`,
+    )
+    .join(' and ')
+
 export function shortRest(state: PlayState, rules: PlayRules): Change {
   const returns = shortRestReturns(state, rules)
   const spentUses = { ...state.spentUses }
   for (const { limited, back } of returns) spentUses[limited.key] = spentUses[limited.key]! - back
+  const outlasted = state.concentration && rules.spells[state.concentration.spell]?.brief
+  const ended = outlasted ? endConcentration(state, rules, true) : say(state)
   return say(
-    { ...state, spentUses, spentPact: 0 },
+    { ...ended.state, spentUses, spentPact: 0 },
     'Short rest done.',
+    ended.said,
     state.spentPact > 0 && 'Your Pact Magic slots are back.',
     ...returns.map(
       ({ limited, back }) => `${back} use${back === 1 ? '' : 's'} of ${limited.name} is back.`,
@@ -1077,7 +1180,7 @@ export function longRest(state: PlayState, rules: PlayRules): Change {
   const {
     dying: _dying,
     concentration,
-    concentrationCheck: _check,
+    concentrationChecks: _checks,
     lostConcentration,
     ...awake
   } = state
@@ -1098,11 +1201,13 @@ export function longRest(state: PlayState, rules: PlayRules): Change {
       spentPools: {},
       spentHitDice: {},
       exhaustion,
+      inspiration: state.inspiration || Boolean(rules.inspiredByRest),
       ...(state.companion && rules.companion?.spell
         ? { companion: { ...state.companion, spent: {} } }
         : {}),
     },
     'Long rest done. Everything is back.',
+    rules.inspiredByRest && !state.inspiration && 'You have Heroic Inspiration.',
     state.exhaustion > 0 &&
       (exhaustion ? `Exhaustion is down to ${exhaustion}.` : 'Your exhaustion is gone.'),
   )

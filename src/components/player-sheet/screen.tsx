@@ -28,6 +28,7 @@ import {
   heal,
   hpAfterDamage,
   keepConcentration,
+  killsOutright,
   newEffectId,
   setTemp,
   takeDamage,
@@ -315,7 +316,14 @@ function PlaySheet({
     const source = sheet.companionSource
     if (source?.kind === 'beast') return beastBlock(source.stats)
     return creature && companionLevel && source
-      ? companionBlock(creature.printed, creature.owned, sheet, companionLevel, source.option)
+      ? companionBlock(
+          creature.printed,
+          creature.owned,
+          sheet,
+          sheet.companion?.spell ? sheet.sheetSpells[sheet.companion.spell]?.yours : undefined,
+          companionLevel,
+          source.option,
+        )
       : undefined
   }, [creature, companionLevel, sheet])
 
@@ -401,7 +409,7 @@ function PlaySheet({
     act(() => change, damage ? { fires: dropped ? 'wouldDie' : 'damaged' } : undefined)
     // Dropping to 0 HP can't wait: bring the death saves into view. Nor can a concentration save.
     if (dropped) toTop()
-    else if (change.state.concentrationCheck && !state.concentrationCheck)
+    else if (change.state.concentrationChecks && !state.concentrationChecks)
       setTimeout(showConcentration)
   }
   const showTab = (tab: PlayTab) => {
@@ -443,7 +451,10 @@ function PlaySheet({
     temp: state.temp,
     afterDamage: (amount: number) => hpAfterDamage(state, amount),
     disabled: state.dead,
-    onDamage: (amount: number) => fromPad(takeDamage(state, sheet, amount), true),
+    atZero: state.hp === 0,
+    killsOutright: (amount: number) => killsOutright(state, sheet, amount),
+    onDamage: (amount: number, critical: boolean) =>
+      fromPad(takeDamage(state, sheet, amount, critical), true),
     onHeal: (amount: number) => fromPad(heal(state, sheet, amount)),
     onTemp: (amount: number) => fromPad(setTemp(state, amount)),
     onClearTemp: () => fromPad(setTemp(state, 0)),
@@ -580,7 +591,7 @@ function PlaySheet({
           {held || showing === 'combat' ? (
             <ConcentrationSection
               spell={held}
-              check={state.concentrationCheck}
+              checks={state.concentrationChecks ?? []}
               conSave={bonusNow(sheet.conSave, conNotes)}
               notes={conNotes}
               onStop={() => act((current) => endConcentration(current, sheet, false))}
