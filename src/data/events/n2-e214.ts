@@ -6,7 +6,7 @@ export default createEvent({
   day: 24,
   location: refs.locations.skynet_nimbus_crossing,
   mark: { type: 'icon', name: 'gi/GiSailboat' },
-  illustrations: ['/assets/scenes/running-from-the-battle-cruiser.webp'],
+  illustrations: ['/assets/scenes/little-purple-escapes-the-cruiser.webp'],
   notes: [
     [
       'Aboard ',

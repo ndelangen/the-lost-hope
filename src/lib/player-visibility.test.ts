@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { refs } from '#/data/generated/refs'
 import type { EntityKind } from '#/definitions/kind'
-import { getEntity, resolveRef } from '#/lib/campaign'
+import { contentToText, getEntity, resolveRef } from '#/lib/campaign'
 import { SOURCE_REGISTRIES } from '#/lib/campaign-registries'
 
 import { DM_FIELDS, playerVisibleKeys, stripDmFields } from './player-visibility'
@@ -107,6 +107,20 @@ describe('player campaign', () => {
     expect(SOURCE_REGISTRIES.pc.fix.background).toBeDefined()
     expect(getEntity('pc', 'fix')?.data).not.toHaveProperty('background')
     expect(resolveRef(refs.events.n2_e059)?.data).not.toHaveProperty('background')
+  })
+
+  it('shows Cassian’s ring without the previous DM’s item rules', () => {
+    const ring = getEntity('item', 'ring-of-hunger')?.data
+    const rules = contentToText(SOURCE_REGISTRIES.item.ring_of_hunger.background ?? [])
+
+    expect(contentToText(ring?.notes ?? [])).toContain('requires attunement')
+    expect(ring).not.toHaveProperty('background')
+    expect(contentToText(ring?.notes ?? [])).not.toMatch(
+      /Feeding the Wolf|Blood Frenzy|Remove Curse/,
+    )
+    expect(rules).toContain('Feeding the Wolf')
+    expect(rules).toContain('Blood Frenzy')
+    expect(rules).toContain('Remove Curse')
   })
 
   it('keeps undiscovered memberships out of player records', () => {

@@ -45,6 +45,28 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     logicalSource: '/assets/vehicles/little-purple.webp',
     repositoryPath: 'assets/images/content/vehicles/little-purple.webp',
   },
+  // Model views are originals for artists. Pages only serve the finished paintings.
+  ...[
+    'bow',
+    'stern',
+    'profile',
+    'upper',
+    'lower',
+    'section',
+    'helm',
+    'carriage',
+    'closed',
+    'bay',
+    'passage',
+    'berth',
+    'crystal',
+  ].map((view) => ({
+    id: `vehicles-little-purple-${view}`,
+    role: 'illustration' as const,
+    logicalSource: `/assets/vehicles/little-purple/${view}.webp`,
+    repositoryPath: `assets/images/content/vehicles/little-purple/${view}.webp`,
+    archived: true,
+  })),
   {
     id: 'vehicles-the-flying-whale',
     role: 'avatar',
@@ -1005,6 +1027,64 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     role: 'illustration',
     logicalSource: '/assets/scenes/borris-settles-in-at-the-turret.webp',
     repositoryPath: 'assets/images/content/scenes/borris-settles-in-at-the-turret.webp',
+  },
+  {
+    id: 'scenes-time-runs-faster-in-the-cruiser-s-crystal-room',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/time-runs-faster-in-the-cruiser-s-crystal-room.webp',
+    repositoryPath:
+      'assets/images/content/scenes/time-runs-faster-in-the-cruiser-s-crystal-room.webp',
+  },
+  {
+    id: 'scenes-durgan-and-collins-fall-on-the-bridge',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/durgan-and-collins-fall-on-the-bridge.webp',
+    repositoryPath: 'assets/images/content/scenes/durgan-and-collins-fall-on-the-bridge.webp',
+  },
+  {
+    id: 'scenes-durgan-and-collins-fall-on-the-bridge-2',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/durgan-and-collins-fall-on-the-bridge-2.webp',
+    repositoryPath: 'assets/images/content/scenes/durgan-and-collins-fall-on-the-bridge-2.webp',
+  },
+  {
+    id: 'scenes-durgan-and-collins-fall-on-the-bridge-3',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/durgan-and-collins-fall-on-the-bridge-3.webp',
+    repositoryPath: 'assets/images/content/scenes/durgan-and-collins-fall-on-the-bridge-3.webp',
+  },
+  {
+    id: 'scenes-ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent.webp',
+    repositoryPath:
+      'assets/images/content/scenes/ilsa-escapes-and-ride-the-lightning-s-guns-fall-silent.webp',
+  },
+  {
+    id: 'scenes-cassian-frees-the-four-soldiers-in-the-barracks',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/cassian-frees-the-four-soldiers-in-the-barracks.webp',
+    repositoryPath:
+      'assets/images/content/scenes/cassian-frees-the-four-soldiers-in-the-barracks.webp',
+  },
+  {
+    id: 'scenes-onana-accounts-for-the-tempest-fleet',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/onana-accounts-for-the-tempest-fleet.webp',
+    repositoryPath: 'assets/images/content/scenes/onana-accounts-for-the-tempest-fleet.webp',
+  },
+  {
+    id: 'scenes-onana-returns-little-purple-and-points-the-party-to-light',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/onana-returns-little-purple-and-points-the-party-to-light.webp',
+    repositoryPath:
+      'assets/images/content/scenes/onana-returns-little-purple-and-points-the-party-to-light.webp',
+  },
+  {
+    id: 'scenes-little-purple-lifts-off-as-the-purge-begins',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/little-purple-lifts-off-as-the-purge-begins.webp',
+    repositoryPath: 'assets/images/content/scenes/little-purple-lifts-off-as-the-purge-begins.webp',
   },
   {
     id: 'scenes-the-helm',
@@ -3754,6 +3834,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       'assets/images/content/scenes/devan-and-cassian-ride-to-the-crowded-ferry-landing-novel.webp',
   },
   {
+    id: 'scenes-auren-delivers-little-purple',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/auren-delivers-little-purple.webp',
+    repositoryPath: 'assets/images/content/scenes/auren-delivers-little-purple.webp',
+  },
+  {
+    id: 'scenes-little-purple-escapes-the-cruiser',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/little-purple-escapes-the-cruiser.webp',
+    repositoryPath: 'assets/images/content/scenes/little-purple-escapes-the-cruiser.webp',
+  },
+  {
     id: 'scenes-the-party-reunites-and-helps-rescue-nimbus-residents-novel',
     role: 'illustration',
     logicalSource: '/assets/scenes/the-party-reunites-and-helps-rescue-nimbus-residents-novel.webp',
@@ -3801,6 +3893,12 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
       '/assets/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.webp',
     repositoryPath:
       'assets/images/content/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.webp',
+  },
+  {
+    id: 'scenes-boarding-ball-strikes-ride-the-lightning',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/boarding-ball-strikes-ride-the-lightning.webp',
+    repositoryPath: 'assets/images/content/scenes/boarding-ball-strikes-ride-the-lightning.webp',
   },
   {
     id: 'scenes-the-party-clears-ride-the-lightning-s-boarding-rooms',
@@ -5211,6 +5309,19 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
 ]
 
 export const RESPONSIVE_IMAGE_SOURCES = ORIGINAL_IMAGE_SOURCES.filter((source) => !source.archived)
+
+// Source models share the originals store. Only images enter the resize pipeline.
+export const ORIGINAL_MEDIA_SOURCES = [
+  ...ORIGINAL_IMAGE_SOURCES,
+  {
+    logicalSource: '/assets/models/caves-of-steel-subship.glb',
+    repositoryPath: 'assets/models/caves-of-steel-subship.glb',
+  },
+  {
+    logicalSource: '/assets/models/little-purple.glb',
+    repositoryPath: 'assets/models/little-purple.glb',
+  },
+]
 
 const SOURCE_BY_LOGICAL_PATH = new Map(
   RESPONSIVE_IMAGE_SOURCES.map((source) => [source.logicalSource, source]),

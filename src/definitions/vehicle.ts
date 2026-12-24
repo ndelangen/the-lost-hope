@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { Background, Content } from './content'
 import { makeCreate } from './create'
 import { EntityRefSchema, entityRefOf } from './kind'
-import { MediaUrl } from './media'
+import { MediaUrl, Portrait } from './media'
 import { deriveSlug } from './slug'
 
 /** What kind of vessel it is. Ships of one class share a hull, a size and their guns. */
@@ -77,6 +77,18 @@ export const VehicleWeapon = z.strictObject({
 
 export type VehicleWeapon = z.infer<typeof VehicleWeapon>
 
+/** Drawing dimensions and model views supplement the vessel's size and armament. */
+const VehicleArtReference = z.strictObject({
+  from: entityRefOf('event').optional().describe('Event introducing a change of configuration'),
+  model: MediaUrl.optional().describe('Scale model in binary glTF format, in metres'),
+  estimatedHull: VehicleSize.pick({ length: true, beam: true })
+    .optional()
+    .describe('Drawing dimensions in metres when the vessel has no recorded size'),
+  guide: Content,
+  metres: z.record(z.string().trim().min(1), Metres),
+  views: z.array(Portrait).min(1),
+})
+
 /** How many people it carries. */
 export const VehicleCapacity = z.strictObject({
   crew: z.number().int().positive().optional().describe('The crew it needs to sail'),
@@ -139,6 +151,9 @@ export const Vehicle = deriveSlug(
       .optional()
       .describe('Whether it is not sailing yet or no longer exists; absent when in service'),
     hull: ShipHull.optional().describe('Its sectors, for fights aboard it'),
+    artReference: VehicleArtReference.optional().describe(
+      'DM drawing guide for this configuration',
+    ),
     notes: Content.optional().describe('What it looks like and anything with no better field'),
     background: Background,
   }),

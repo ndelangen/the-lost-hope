@@ -85,13 +85,26 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
   `carriedBy` name NPCs and groups, never a PC. Item and PC pages read PC holders through
   `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
   chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
-- A push to main ships it: the `deploy` job in `.github/workflows/ci.yml` runs `convex deploy`
-  (with the `CONVEX_DEPLOY_KEY` secret) and then publishes the site, so the store's functions are
-  live before the site that calls them. Do not deploy production by hand.
+- A release deploys the store first and then the site (see Releases), so the store's functions are
+  live before the site that calls them.
 - A change to stored sheet data ships in two releases: first optional fields and a migration
   mutation, then the required shape without it. The deploy key cannot run mutations, so the
   migration is run once by hand (`bunx convex run <module>:<name> --prod`) only with Norbert's OK,
-  between the two releases. Prefer optional fields that read as a default, which need none.
+  between the two releases. Merge the second change only after the first one is released: merged on
+  the same day, both go out together. Prefer optional fields that read as a default, which need none.
+
+## Releases
+
+- Merging to main releases nothing. `.github/workflows/daily-release.yml` releases everything merged
+  since the last successful release at 6:00 Amsterdam time, and does nothing when there is nothing
+  new. If GitHub starts it late, the release goes out later that morning, before noon.
+- One release a day is Norbert's rule. Release early only when he asks for it:
+  `gh workflow run release.yml --ref main`, then follow that run to its end. It carries everything
+  merged so far. One started after midnight takes the place of that morning's release.
+- `release.yml` waits for main's CI checks, runs `convex deploy` (with the `CONVEX_DEPLOY_KEY`
+  secret), then publishes the site on Netlify and checks it. A failed release is tried again later
+  that morning or the next. Do not deploy production by hand.
+- When you tell Norbert that something merged, say that it goes live with the next 6:00 release.
 
 ## Repository map
 
@@ -139,6 +152,10 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
 - Generate new art in the house style: `bun run art:style <style>` prints the guide and the
   reference pictures for each kind of art (portraits, maps, illustrations, items, library
   creatures). The styles and their references live in `src/data/dm/art-styles.ts`.
+- For returning characters, pass `--cast` in shot order and `--fetch`. Add `--portrait-day N`
+  for past scenes. Pass `--vehicle <slug>` once per distinct vessel record. Follow `campaign-images`
+  to stage ships and figures together in metres. Attach the camera render and portraits, then
+  check the painting against the render for hull proportions, crew height and poses.
 - Original artwork and the resized JPEGs pages show both live in Cloudflare R2 (bucket
   `thelosthope-media-src`, served at `https://lost-hope-media.dune.zone`), not git or the deploy.
   Place approved art under `assets/images/` and register it in `scripts/image-sources.ts`; git

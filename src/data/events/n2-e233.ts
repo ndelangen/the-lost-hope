@@ -27,4 +27,5 @@ export default createEvent({
       ' until the new name is painted on.',
     ],
   ],
+  illustrations: ['/assets/scenes/little-purple-lifts-off-as-the-purge-begins.webp'],
 })

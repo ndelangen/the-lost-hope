@@ -3,7 +3,7 @@ name: campaign-images
 description: >-
   Generate, add, revise, remove or use campaign artwork (NPC/PC/beast portraits, location
   illustrations, battlemaps, area maps, scene art, items, library creatures, handouts). Covers the
-  house style and reference pictures for each kind of art, where originals go, registering them,
+  house style, portraits, 3D models for staging scenes, where originals go, registering them,
   uploading them to R2 with media:sync, pointing campaign data at them, and fixing image sync
   errors. Use whenever a task generates art, creates or changes a raster under assets/images/, or
   makes a record show an image.
@@ -29,15 +29,89 @@ Three places hold an image's facts, each owning a different one:
 
 ## Match the house style
 
-Each kind of art has a house style in `src/data/dm/art-styles.ts`: a guide and about five
-reference pictures the DM chose (`/dm/tools/art-styles` shows them). Before generating, run
-`bun run art:style <style>` (no argument lists the styles). It prints the guide and the reference
-files: give those files to the image generator as visual references and follow the guide. Then
-compare the result side by side with the references and regenerate a poor match.
+Run `bun run art:style <style> --fetch` before generating. Omit the style to list the choices.
+The guide and examples come from `src/data/dm/art-styles.ts` and appear at
+`/dm/tools/art-styles`. Inspect the pictures and attach them as style references. Borrow the
+brushwork and light. Keep the people, props and action specific to this picture.
 
-Claude cannot paint images itself. Generate through Codex's built-in image generation, as the DM
-screen's portrait tool does (`runCodex` in `scripts/dm-authoring.ts`): run `codex exec` in a
-scratch folder that holds copies of the reference files, and install what it saves.
+## Stage a scene or a returning character
+
+Start with `overview` on the campaign server. Read the event, cast, location and vessel with
+`get` and `includeDm: false` for player art. Check the moment within the day, including disguises,
+equipment changes and refits. Keep DM notes out of the prompt. A test pose, a modelling estimate
+or a detail from an older painting cannot establish a campaign fact.
+
+List only the visible cast in shot order. This example sets up the four heroes at the helm.
+
+```sh
+bun run art:style illustration --cast pc:devan,pc:auren,pc:swift_starblade,pc:cassian_veyl --vehicle little-purple --fetch
+```
+
+Use the record keys (`pc:`, `npc:` or `beast:`). For past scenes add `--portrait-day N` to select
+dated PC portraits. Check undated alternatives against the event. The flag only selects portraits.
+`--fetch` retrieves registered originals, including portraits and vessel models. The command can
+also find unrevealed subjects by key or slug. Keep anything marked DM only out of player art.
+
+The command looks for local rigs in `~/Documents/Codex/The Lost Hope - Heroes/Scale.json`.
+Set `LOST_HOPE_HEROES` to the unpacked folder elsewhere. Use the current individual rigs in
+metres. The pack's `Guide.md` covers the poses, and `Aboard Little Purple.blend` has the crew
+at the wheel. Work on a copy. Hide gear the character lacks at this point in the story.
+If a rig is missing, use an approved view that fits the shot. Without either, describe that
+character's position and gesture. Use the portrait and compare standing height with a known
+dimension such as a door or rail. Mention missing references and how you checked the result.
+
+1. When models are available, pose them together at one scale. Render the intended camera
+   angle in Blender or reuse a view that already fits. Check the silhouettes in plain
+   clay, especially head profiles and shoulders. Give each character a distinct action. Check
+   feet on the deck, grips on props and clear sightlines past the wheel or other obstructions.
+2. Inspect and attach any available render, each portrait in shot order, relevant setting or prop
+   detail, then the house style examples. Name each attachment's job in the prompt. The render
+   sets the camera, poses, spacing and scale. The portraits set faces, hair and distinctive
+   clothing. Name who holds each prop and in which hand. Send rendered images to the generator.
+   A path to a rig or a description alone cannot show the pose. If the attachment limit is tight,
+   combine the portraits on one sheet in shot order and keep the staging render separate.
+3. Compare the result at full size with the supplied references, one character at a time.
+   Count the cast and check each face, build and outfit. Trace each arm through the shoulder,
+   elbow and wrist. Check visible fingers, thumb placement, contact with props, and gaps between
+   cloth and armour. Look for swapped gear, stretched joints and limbs passing through objects.
+   Fix a local defect with a focused edit, then recheck the whole frame for changes elsewhere.
+   For a scale or camera error, correct the staging before repainting.
+
+Keep the prompt, ordered reference list and any staging render under `output/`. Leave test shots there
+until the DM approves them for use.
+
+## Check a vessel
+
+Pass `--vehicle <slug>` once per distinct vessel record, including distant ships and the deck
+under the viewpoint character’s feet. For example, to stage a private comparison, run
+
+```sh
+bun run art:style illustration --vehicle little-purple --vehicle caves-of-steel-subship --fetch
+```
+
+Use the same flags for `vehicle`, `battlemap` and `locationIllustration`. Check each refit against
+the event order. For an earlier scene, find a view of the ship as it was then. In JSON, `vehicles`
+follows the command order and `hullComparisons` compares lengths with the shortest known hull.
+Use estimated dimensions for staging only.
+
+1. Import all available GLBs into one Blender scene with Draco support and one metre per unit.
+   When several ships share a record, duplicate its model for each ship. Measure the bare hull
+   against the brief. Exclude fittings, blisters and diving planes from the beam. Set the waterline
+   and leave a visible gap under a hovering keel. Place each crew on the right deck. Check boots,
+   rail height, gun count, hatches and stairs. For deck maps, align the stairs and hatches on
+   overhead views at the same scale.
+2. Render the intended camera and attach that view as the guide to scale and perspective.
+   Keep distant figures small. Use a separate close shot if faces need to read clearly.
+3. Compare the painting with the render. Perspective changes the visible lengths of the hulls,
+   so compare their endpoints in the frame. Check crew height against nearby rails. If only
+   the crew drifted, edit those figures and preserve the hulls. If the camera or scale is wrong,
+   correct the 3D scene and render again.
+
+## Generate the picture
+
+Use Codex's built-in image generation. When working through Claude, run `codex exec` in a
+scratch folder with copies of the selected reference images. Include their roles in the prompt.
+Review the result before installing it.
 
 To change a style, edit its record: references are refs to the record that owns the picture
 (`refs.npcs.borris`, a location, an event or scene, or a library slug), never file paths.

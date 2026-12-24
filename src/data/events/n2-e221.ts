@@ -9,7 +9,7 @@ export default createEvent({
   illustrations: [
     '/assets/scenes/the-party-boards-ride-the-lightning-through-two-entry-rooms-novel.webp',
     '/assets/scenes/boarding-ball-loading.webp',
-    '/assets/scenes/boarding-ball-impact.webp',
+    '/assets/scenes/boarding-ball-strikes-ride-the-lightning.webp',
   ],
   visualizations: [
     {

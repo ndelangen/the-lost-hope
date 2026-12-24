@@ -327,7 +327,7 @@ Build one only when the party pushes on it.
   - _Session:_ 12–13 ([n2-e105](/events/detail/the-party-plays-three-rounds-with-the-fiddler), [n2-e131](/events/detail/the-high-priest-removes-cassian-s-curse))
 
 - **What are the exact stages and limits of Cassian’s werewolf transformation?**
-  - _Context:_ The [Gruumsh High Priest](/npcs/detail/gruumsh-high-priest) said [Cassian Veyl](/pcs/detail/cassian-veyl)’s hunger was not a curse but a two-way bond that placed part of [Wolfie](/beasts/detail/wolfie)’s life in [Cassian Veyl](/pcs/detail/cassian-veyl)’s soul. Research in the [Gruumsh Temple Library](/locations/detail/gruumsh-temple-library) made it clear that the [Wolfie-Tracking Ring](/items/detail/wolfie-tracking-ring) is gradually turning [Cassian Veyl](/pcs/detail/cassian-veyl) into a werewolf-like hybrid. His craving for meat and ability to identify animals by the scent of their blood were already evident; claws, fangs, and increased hair were identified as further signs.
+  - _Context:_ The [Gruumsh High Priest](/npcs/detail/gruumsh-high-priest) said [Cassian Veyl](/pcs/detail/cassian-veyl)’s hunger was not a curse but a two-way bond that placed part of [Wolfie](/beasts/detail/wolfie)’s life in [Cassian Veyl](/pcs/detail/cassian-veyl)’s soul. Research in the [Gruumsh Temple Library](/locations/detail/gruumsh-temple-library) made it clear that the [Ring of Hunger](/items/detail/ring-of-hunger) is gradually turning [Cassian Veyl](/pcs/detail/cassian-veyl) into a werewolf-like hybrid. His craving for meat and ability to identify animals by the scent of their blood were already evident; claws, fangs, and increased hair were identified as further signs.
   - _Why asking:_ The transformation itself is established, but its full-moon behavior, sensitivity to silver, pace, degree of control, risks to [Cassian Veyl](/pcs/detail/cassian-veyl) and [Wolfie](/beasts/detail/wolfie), and consequences of fighting or embracing it remain unknown.
   - _Session:_ 13 ([n2-e134](/events/detail/cassian-learns-the-ring-is-turning-him-into-a-werewolf))
 
@@ -434,8 +434,8 @@ Build one only when the party pushes on it.
   - [The merchant's test](/events/detail/stefanio-tests-a-spirit-cannon-on-jim) did not cure Voidwalker. The DM explicitly said the planar change would matter later. The destination plane, lasting consequences, and merchant's confirmed name are unknown.
   - Transcript 02:44 through 02:46. Stefanio is the name supplied at the table and used provisionally.
 
-- Where is the Wolfie-Tracking Ring, and why is Wolfie walking and talking?
-  - Talons made [the ring](/items/detail/wolfie-tracking-ring) vanish. The DM explicitly distinguished artifacts that vanish elsewhere from ordinary magic items that are destroyed, and later confirmed the ring still exists somewhere in the world and remains bound to Cassian. [Wolfie](/beasts/detail/wolfie) was then found healthy, upright, and speaking in a humanoid, werewolf-like form. Devan could converse with him too.
+- Where is the Ring of Hunger, and why is Wolfie walking and talking?
+  - Talons made [the ring](/items/detail/ring-of-hunger) vanish. The DM explicitly distinguished artifacts that vanish elsewhere from ordinary magic items that are destroyed, and later confirmed the ring still exists somewhere in the world and remains bound to Cassian. [Wolfie](/beasts/detail/wolfie) was then found healthy, upright, and speaking in a humanoid, werewolf-like form. Devan could converse with him too.
   - Does the transformation reflect the two-way soul bond, the lost ring, or another cause? When did it begin, what has changed in Cassian, and how can they recover the ring? Neither disappearance nor Wolfie's new form establishes that Cassian's existing hunger has been cured.
   - Transcript 01:38 through 01:41, 02:21 through 02:23, 03:15 through 03:21, and 03:25 through 03:26.
 

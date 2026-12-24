@@ -1,6 +1,12 @@
 import { refs } from '#/data/generated/refs.ts'
 import { create } from '#/definitions/art-style.ts'
 
+const staging = [
+  'Check each vessel’s art reference and use the fittings it had on the day of the scene.',
+  'Stage every available ship and figure together in metres. Attach a render from the intended camera. If a model is missing, use a known dimension and an approved view to place that subject.',
+  'Compare the painting with the render. Check hull lengths in perspective, the waterline or gap below a flying keel, and crew height against nearby rails. Move the camera closer for faces instead of enlarging people.',
+]
+
 /**
  * The house style for each kind of campaign art, with the existing pictures that show it best.
  * Whoever generates new art (Codex, Claude through Codex, the DM's portrait tool) uses the
@@ -18,6 +24,7 @@ export default create({
       'Set in a place that says who they are (their shop, ship, temple), softly out of focus behind them.',
       'Warm amber and candle light balanced with cool daylight or sky blue; no flat or white backgrounds.',
       'Characterful, lived-in faces; clothing, props and species details from the record’s notes.',
+      'For a returning character, match the portrait for that point in the story. Use an available 3D view to check the profile and proportions. Borrow only the painting style from the examples.',
       'No text, frames, borders or watermarks.',
     ],
     references: [
@@ -66,6 +73,7 @@ export default create({
       'Deep perspective with a clear focal point; foreground props give scale.',
       'Interiors: warm lantern and candle light, polished wood and stone. Exteriors: golden-hour sky, sky islands and clouds where the place floats.',
       'No people in focus, or only small background figures, so the place stays the subject.',
+      ...staging,
       'No text, frames, borders or watermarks.',
     ],
     references: [
@@ -91,6 +99,7 @@ export default create({
       'Painted, detailed furniture and floor textures; warm light pools from lanterns and braziers.',
       'The room sits on a dark, plain surround (rock, void or night sky) so it reads as one space.',
       'Doors, exits and stairs are obvious; leave open floor where a fight happens.',
+      'For ship maps, render each deck from directly above at the same scale. Align hatches and stairs across levels.',
       'No grid, labels, text or compass: the app draws pins and grids itself.',
     ],
     references: [
@@ -141,9 +150,11 @@ export default create({
     canvas: { width: 1536, height: 1024 },
     guide: [
       'Painterly cinematic moment, 3:2 landscape, caught mid-action or mid-conversation.',
-      'The PCs and NPCs involved look like their portraits: same faces, hair, clothes and gear.',
+      'Show only the cast and gear present at this moment. Attach each character’s portrait for that day in shot order so faces, hair and clothing stay recognisable.',
+      ...staging,
+      'Use the house examples for brushwork and lighting alone.',
+      'Check each figure against its references. Look closely at profiles, shoulders, wrists, fingers, grips and where feet meet the ground. After a correction, check the whole picture again.',
       'One clear story beat per picture; the key object or gesture sits near the centre.',
-      'Caves of Steel subships always match the look described on the Caves of Steel Subship record and its model picture.',
       'Warm interior light or dramatic weather and magic light outside.',
       'No text, speech bubbles, frames or watermarks.',
     ],
@@ -169,6 +180,7 @@ export default create({
       'The whole vessel in its own element (sky, sea or under the waves), three-quarter view from slightly above so deck and hull side both show.',
       'Painterly cinematic finish like the scene illustrations, golden-hour or dramatic light; never on parchment.',
       'Its decks, masts, gun ports and turrets match its deck maps and the size, decks and armament on its record.',
+      ...staging,
       'Tiny crew at the rails and clouds or waves around it show its real size.',
       'The vessel fills most of the square and still reads as a small thumbnail.',
       'No text, labels, frames or watermarks.',

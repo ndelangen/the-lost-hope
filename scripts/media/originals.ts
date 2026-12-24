@@ -10,7 +10,7 @@ import { copyFile, mkdir, readFile, rename, stat, writeFile } from 'node:fs/prom
 import { availableParallelism, homedir } from 'node:os'
 import { dirname, extname, join } from 'node:path'
 
-import { ORIGINAL_IMAGE_SOURCES } from '../image-sources.ts'
+import { ORIGINAL_MEDIA_SOURCES } from '../image-sources.ts'
 
 export const ROOT = process.cwd()
 export const LOCK_PATH = 'assets/images.lock.json'
@@ -22,14 +22,17 @@ export type Lock = Record<string, LockEntry>
 
 /** Every registered original, in registry order. */
 export const registeredPaths = (): string[] => [
-  ...new Set(ORIGINAL_IMAGE_SOURCES.map((source) => source.repositoryPath)),
+  ...new Set(ORIGINAL_MEDIA_SOURCES.map((source) => source.repositoryPath)),
 ]
 
-/** Raster files that belong in R2 rather than git; `assets/images/app/` icons stay in git. */
-export const isOriginalRaster = (path: string): boolean =>
-  path.startsWith('assets/images/') &&
-  !path.startsWith('assets/images/app/') &&
-  /\.(png|jpe?g|webp)$/i.test(path)
+export const isModel = (path: string): boolean => /^assets\/models\/[a-z0-9-]+\.glb$/u.test(path)
+
+/** Only original artwork belongs in R2. App icons stay in git. */
+export const isOriginalMedia = (path: string): boolean =>
+  isModel(path) ||
+  (path.startsWith('assets/images/') &&
+    !path.startsWith('assets/images/app/') &&
+    /\.(png|jpe?g|webp)$/i.test(path))
 
 export const objectKey = (path: string, sha256: string): string =>
   `originals/${sha256}${extname(path).toLowerCase()}`
@@ -39,6 +42,7 @@ export const objectUrl = (path: string, sha256: string): string =>
 
 export function contentType(path: string): string {
   const extension = extname(path).toLowerCase()
+  if (extension === '.glb') return 'model/gltf-binary'
   if (extension === '.png') return 'image/png'
   if (extension === '.webp') return 'image/webp'
   return 'image/jpeg'
@@ -61,7 +65,7 @@ const HASH = /^[0-9a-f]{64}$/
 
 /**
  * Reads the lock, accepting only content hashes and artwork paths, so a crafted lock can never read
- * from outside the store or write outside `assets/images/`.
+ * from outside the store or write outside the image and model directories.
  */
 export async function readLock(): Promise<Lock> {
   const path = join(ROOT, LOCK_PATH)
@@ -69,7 +73,7 @@ export async function readLock(): Promise<Lock> {
   const lock = parseLock(await readFile(path, 'utf8'), LOCK_PATH)
   const invalid = Object.entries(lock).filter(
     ([key, entry]) =>
-      !isOriginalRaster(key) ||
+      !isOriginalMedia(key) ||
       key.split('/').includes('..') ||
       typeof entry?.sha256 !== 'string' ||
       !HASH.test(entry.sha256) ||

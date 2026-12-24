@@ -40,6 +40,7 @@ src/generated/public-page-paths.json
 /assets/images/**/*.jpg
 /assets/images/**/*.jpeg
 /assets/images/**/*.webp
+/assets/models/*.glb
 !/assets/images/app/**
 
 # Fight sim stat export, rebuilt by bun run sims:rtl

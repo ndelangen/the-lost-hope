@@ -24,4 +24,5 @@ export default createEvent({
       ' read the operating instructions and turned the power down to its lowest setting. The cruiser came to a standstill, and time in the room fell back into step with the deck outside.',
     ],
   ],
+  illustrations: ['/assets/scenes/time-runs-faster-in-the-cruiser-s-crystal-room.webp'],
 })

@@ -18,10 +18,38 @@ export default createVehicle({
       'They carry no ordinary cannons. Their harpoons and strange machines sit inside the hull, firing out through dome-shaped blisters on its outside.',
     ],
   ],
-  background: [
-    [
-      'How every subship looks, in any picture: a long, low, cigar-shaped hull of riveted bronze and iron plates, weathered green-gold. Aft, a wide open working deck with railings, lamp posts, a big arched crane with a net, a rope winch and an open cargo hatch. Forward and higher, a conning tower topped by a glass dome and a lighthouse-like lantern stack. A row of round portholes along the sides, dome-shaped weapon blisters bulging from the hull, and drainage spouts gushing at the waterline. The three-eyes emblem sits on the bow, the blisters and a pennant on the crane. The subship picture of the arrival scene in the Caves of Steel is the model.',
+  artReference: {
+    model: '/assets/models/caves-of-steel-subship.glb',
+    estimatedHull: { length: 132, beam: 22 },
+    guide: [
+      [
+        'Use the same hull for every subship. The dimensions and interior are drawing estimates. Import the model at full size in metres with Draco support. In Blender the bow faces +X and the surface of the sea is at Z = 0.',
+      ],
+      [
+        'Keep the long, low cigar shape and riveted green-gold bronze and iron plates. Aft, the open work deck has rails, lamps, a rope winch and an arched crane with a net above the cargo hatch. Steps lead forward to the higher walkway, glass dome and lantern tower.',
+      ],
+      [
+        'Keep the round portholes, domed blisters and water pouring from the stern drains when surfaced. Put three eyes in a vertical row on the bow, blisters and crane pennant. Keep the weapons inside the hull.',
+      ],
     ],
+    metres: {
+      'Work deck above water': 3.2,
+      'Bridge platform above water': 6.52,
+      'Work deck rail height': 1.125,
+      'Cargo hatch length': 9.2,
+      'Cargo hatch width': 6.4,
+      'Width across side blisters': 24.458,
+      'Span of diving planes': 30.017,
+      'Interior deck spacing': 2.9,
+    },
+    views: [
+      {
+        url: '/assets/scenes/a-fleet-on-an-empty-sea-subship.webp',
+        description: 'Arrival painting for the fishing gear, weathered metal and three eyes',
+      },
+    ],
+  },
+  background: [
     ['The subships burn Arcane Dust for fuel.'],
     [
       'The machine turns a person’s consciousness into a projectile. A skipper puts his head into it and projects his pain and suffering at the enemy, and then he dies. A hatch underneath drops the body into the hold, which can be emptied into the sea.',
