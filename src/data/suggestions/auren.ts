@@ -34,29 +34,33 @@ export default create({
     },
     {
       key: 'tough',
-      kind: 'check',
-      title: 'Where does your Tough feat come from?',
+      kind: 'choice',
+      title: 'Tough or +2 Intelligence?',
       text: [
         [
-          'Tough gives you 12 of the 61 hit points on your level 6 sheet, but we can’t find what gave you the feat. Your background gave you Rune Shaper. Your fourth artificer level gave you +2 Intelligence. The Warforged traits don’t include a feat (Humans do get an extra one, so it’s easily mixed up).',
+          'Your classes have given you one feat so far, at artificer level 4. You can spend it on Tough or on +2 Intelligence, and your sheet has both.',
+        ],
+      ],
+      reply: [
+        [
+          'Thanks! We looked it up: on your D&D Beyond sheet that level 4 pick is the +2 Intelligence, and Tough was added next to it by hand. Which of the two do you want to keep?',
         ],
       ],
       options: [
         {
-          label: 'I got it another way',
-          about: [['Write how in the box below, and everything stays as it is.']],
+          label: 'Keep +2 Intelligence and drop Tough',
+          about: [
+            ['49 hit points and Intelligence 18. Your spells and gauntlets stay as they are now.'],
+          ],
+          recommended: true,
         },
         {
-          label: 'Keep Tough instead of the +2 Intelligence',
+          label: 'Keep Tough and drop +2 Intelligence',
           about: [
             [
-              '61 hit points, and Intelligence 16 instead of 18. Your spells and gauntlets hit a little less often: 1 lower on the die.',
+              '61 hit points and Intelligence 16. Your spells and gauntlets hit a little less often (1 lower on the die), and your gauntlets do 1 less damage.',
             ],
           ],
-        },
-        {
-          label: 'Keep Intelligence 18 and drop Tough',
-          about: [['49 hit points, and your spells and gauntlets stay as they are.']],
         },
       ],
     },
