@@ -212,8 +212,7 @@ describe('the other characters’ sheets', () => {
       'shocking_grasp',
       'magic_missile',
       'thunderwave',
-      'entangle',
-      'armor_of_agathys',
+      'sanctuary',
       'comprehend_languages',
     ])
     expect(auren.startsPrepared).toContain('hideous_laughter')

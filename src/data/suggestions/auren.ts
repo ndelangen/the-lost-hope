@@ -33,79 +33,34 @@ export default create({
       ],
     },
     {
-      key: 'rune',
+      key: 'tough',
       kind: 'choice',
-      title: 'Which one rune does Auren carry?',
+      title: 'Tough or +2 Intelligence?',
       text: [
         [
-          'Rune Shaper gives you one rune until level 9. Your D&D Beyond sheet has the free spells of three: Fire, Stone and Storm. The sheet in this app still shows two older ones, and we’ll change it to the rune you pick. You cast your rune’s spell for free once per ',
-          refs.rules.long_rest,
-          ', and after that with a spell slot. Each time you gain a level you may swap it.',
+          'Your classes have given you one feat so far, at artificer level 4. You can spend it on Tough or on +2 Intelligence, and your sheet has both.',
+        ],
+      ],
+      reply: [
+        [
+          'Thanks! We looked it up: on your D&D Beyond sheet that level 4 pick is the +2 Intelligence, and Tough was added next to it by hand. Which of the two do you want to keep?',
         ],
       ],
       options: [
         {
-          label: 'Fire rune: Burning Hands',
+          label: 'Keep +2 Intelligence and drop Tough',
           about: [
-            [
-              '3d6 fire damage to everyone in a 15-foot cone, or half if they dodge. The only one of the three that your artificer side can’t already cast.',
-            ],
+            ['49 hit points and Intelligence 18. Your spells and gauntlets stay as they are now.'],
           ],
           recommended: true,
         },
         {
-          label: 'Stone rune: Sanctuary',
+          label: 'Keep Tough and drop +2 Intelligence',
           about: [
             [
-              'Protects a friend: enemies must make a Wisdom save before they can attack them. You can also prepare this as an artificer.',
+              '61 hit points and Intelligence 16. Your spells and gauntlets hit a little less often (1 lower on the die), and your gauntlets do 1 less damage.',
             ],
           ],
-        },
-        {
-          label: 'Storm rune: Thunderwave',
-          about: [
-            [
-              '2d8 thunder damage around you, and it pushes people away. Your armour already gives you this spell, so you’d only gain one free cast.',
-            ],
-          ],
-        },
-        {
-          label: 'Another one',
-          about: [
-            [
-              'For example the Frost rune: Armor of Agathys gives you 5 ',
-              refs.rules.temporary_hit_points,
-              ' and deals 5 cold damage to whoever hits you up close. Write yours in the box below.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
-      key: 'tough',
-      kind: 'check',
-      title: 'Where does your Tough feat come from?',
-      text: [
-        [
-          'Tough gives you 12 of the 61 hit points on your level 6 sheet, but we can’t find what gave you the feat. Your background gave you Rune Shaper. Your fourth artificer level gave you +2 Intelligence. The Warforged traits don’t include a feat (Humans do get an extra one, so it’s easily mixed up).',
-        ],
-      ],
-      options: [
-        {
-          label: 'I got it another way',
-          about: [['Write how in the box below, and everything stays as it is.']],
-        },
-        {
-          label: 'Keep Tough instead of the +2 Intelligence',
-          about: [
-            [
-              '61 hit points, and Intelligence 16 instead of 18. Your spells and gauntlets hit a little less often: 1 lower on the die.',
-            ],
-          ],
-        },
-        {
-          label: 'Keep Intelligence 18 and drop Tough',
-          about: [['49 hit points, and your spells and gauntlets stay as they are.']],
         },
       ],
     },
