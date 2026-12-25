@@ -265,10 +265,24 @@ export function readSheet(sheet: DdbSheet): SheetBuild {
       .filter((item) => item.equipped && (!item.definition.canAttune || item.isAttuned))
       .map((item) => item.definition.id),
   )
+  // A class taken later trains no saves and no heavy armor, though the sheet lists its core traits
+  // in full.
+  const laterCoreTraits = new Set(
+    sheet.classes
+      .filter((entry) => !entry.isStartingClass)
+      .flatMap((entry) => entry.classFeatures)
+      .filter(({ definition }) => /^Core .+ Traits$|^Proficiencies$/u.test(definition.name))
+      .map(({ definition }) => definition.id),
+  )
+  const onlyForStartingClass = (modifier: z.infer<typeof Modifier>) =>
+    laterCoreTraits.has(modifier.componentId ?? Number.NaN) &&
+    (modifier.subType === 'heavy-armor' || modifier.subType.endsWith('-saving-throws'))
   // An item's modifiers count only while it is equipped, and attuned if it needs to be.
   const modifiers = Object.entries(sheet.modifiers).flatMap(([source, list]) =>
-    (list ?? []).filter(
-      (modifier) => source !== 'item' || equipped.has(modifier.componentId ?? Number.NaN),
+    (list ?? []).filter((modifier) =>
+      source === 'item'
+        ? equipped.has(modifier.componentId ?? Number.NaN)
+        : source !== 'class' || !onlyForStartingClass(modifier),
     ),
   )
 

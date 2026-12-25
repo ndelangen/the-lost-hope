@@ -76,7 +76,11 @@ const spentOf = (record: Readonly<Record<string | number, number>>): Record<stri
  * The maximum behind a sheet from before the store kept it, for the PCs who have levelled up
  * since. Once every sheet has a `maxHp` this can go.
  */
-export const UNRECORDED_MAX_HP: Readonly<Record<string, number>> = { auren: 51, cassian_veyl: 43 }
+export const UNRECORDED_MAX_HP: Readonly<Record<string, number>> = {
+  auren: 51,
+  cassian_veyl: 43,
+  swift_starblade: 28,
+}
 
 /** A stored sheet with its hit points counted at the build's maximum. */
 export const countedAt = (pc: string, fields: SheetFields, maxHp: number): SheetFields =>

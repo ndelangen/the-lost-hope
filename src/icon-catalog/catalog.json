@@ -98454,7 +98454,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/bowman.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/pcs/swift-starblade.ts"
+      ]
     },
     {
       "id": "gi/GiBowString",

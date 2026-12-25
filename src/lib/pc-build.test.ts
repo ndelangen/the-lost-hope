@@ -106,10 +106,10 @@ describe('what class levels give a PC', () => {
 
   it('writes training out as a sheet shows it', () => {
     expect(proficiencyLines(pcs.swift_starblade.stats?.proficiencies)).toEqual([
-      { label: 'Armour', value: 'Light armour' },
+      { label: 'Armour', value: 'Light and medium armour, shields' },
       {
         label: 'Weapons',
-        value: 'Simple weapons, Hand Crossbow, Rapier, Scimitar, Shortsword, Whip',
+        value: 'Simple weapons, martial weapons, Hand Crossbow, Rapier, Scimitar, Shortsword, Whip',
       },
       { label: 'Tools', value: 'Thieves’ Tools, Navigator’s Tools' },
       { label: 'Vehicles', value: 'Water vehicles' },
