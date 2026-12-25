@@ -33,6 +33,24 @@ const cassianAt5 = {
   },
 }
 
+/** Swift as a level 5 rogue, before the fighter level, when the fixture was read. */
+const swiftAt5 = {
+  ...swift,
+  classes: [swift.classes![0]!],
+  stats: {
+    ...swift.stats!,
+    maxHp: 28,
+    proficiencies: {
+      ...swift.stats!.proficiencies!,
+      armor: ['light' as const],
+      weapons: swift.stats!.proficiencies!.weapons!.filter((weapon) => weapon !== 'martial'),
+    },
+    abilities: swift.stats!.abilities.filter(
+      ({ key }) => !['archery', 'second-wind', 'longbow'].includes(key),
+    ),
+  },
+}
+
 describe('reading a D&D Beyond sheet', () => {
   it('sums scores, hit points and training from the choices the sheet stores', () => {
     const build = readSheet(sheetOf(cassianSheet))
@@ -82,6 +100,29 @@ describe('reading a D&D Beyond sheet', () => {
     expect(build.itemSpells).toEqual(['Alter Self'])
   })
 
+  it('gives a class taken later no saves and no heavy armor', () => {
+    const sheet = sheetOf(swiftSheet)
+    const coreTraits = 1
+    sheet.classes.push({
+      id: 2,
+      level: 1,
+      isStartingClass: false,
+      definition: { name: 'Fighter' },
+      classFeatures: [{ definition: { id: coreTraits, name: 'Core Fighter Traits' } }],
+    })
+    sheet.modifiers.class!.push(
+      ...[
+        'strength-saving-throws',
+        'constitution-saving-throws',
+        'heavy-armor',
+        'medium-armor',
+      ].map((subType) => ({ type: 'proficiency', subType, componentId: coreTraits })),
+    )
+    const build = readSheet(sheet)
+    expect(build.saves).toEqual({ dex: 'proficient', int: 'proficient' })
+    expect(build.armor).toEqual(['light', 'medium'])
+  })
+
   it('says a sheet is not public when D&D Beyond refuses it', () => {
     const refused = {
       id: 0,
@@ -118,7 +159,7 @@ describe('drafting the import into a PC', () => {
   it('changes nothing when the data already matches the sheet', () => {
     for (const [pc, sheet] of [
       [cassianAt5, cassianSheet],
-      [swift, swiftSheet],
+      [swiftAt5, swiftSheet],
     ] as const) {
       const draft = draftImport(record(pc), readSheet(sheetOf(sheet)), catalog)
       expect(draft.edits).toEqual([])
@@ -129,7 +170,7 @@ describe('drafting the import into a PC', () => {
   it('lists names the library lacks instead of inventing refs', () => {
     const draft = draftImport(record(cassianAt5), readSheet(sheetOf(cassianSheet)), catalog)
     expect(draft.unmatched.spells).toEqual(['Mind Sliver (cantrip, Warlock)'])
-    const swiftDraft = draftImport(record(swift), readSheet(sheetOf(swiftSheet)), catalog)
+    const swiftDraft = draftImport(record(swiftAt5), readSheet(sheetOf(swiftSheet)), catalog)
     expect(swiftDraft.unmatched.proficiencies).toEqual(['Weighted Chain', 'Bola'])
   })
 
@@ -201,8 +242,8 @@ describe('drafting the import into a PC', () => {
       .flatMap((list) => list ?? [])
       .find((action) => action.name === 'Luck Points')!
     luck.limitedUse = { ...luck.limitedUse, useProficiencyBonus: false, maxUses: 4 }
-    const draft = draftImport(record(swift), readSheet(sheet), catalog)
-    const at = swift.stats!.abilities.findIndex((ability) => ability.key === 'lucky')
+    const draft = draftImport(record(swiftAt5), readSheet(sheet), catalog)
+    const at = swiftAt5.stats.abilities.findIndex((ability) => ability.key === 'lucky')
     expect(draft.edits).toEqual([
       { op: 'set', path: ['stats', 'abilities', at, 'uses'], value: 4, expected: 3 },
     ])

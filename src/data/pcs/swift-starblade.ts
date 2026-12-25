@@ -9,14 +9,17 @@ export default createPC({
   avatar: '/assets/pcs/swift.jpg',
   status: 'active',
   species: 'Half-Elf',
-  classes: [{ class: 'rogue', subclass: 'Arcane Trickster', level: 5 }],
+  classes: [
+    { class: 'rogue', subclass: 'Arcane Trickster', level: 5 },
+    { class: 'fighter', level: 1 },
+  ],
   languages: ['Common', 'Elvish', 'Giant', 'Dwarvish', 'Thieves’ Cant'],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 17,
     armor: 'studded leather',
-    maxHp: 28,
+    maxHp: 34,
     speed: { walk: 30 },
     scores: { str: 12, dex: 16, con: 10, int: 10, wis: 12, cha: 16 },
     saves: { dex: 'proficient', int: 'proficient' },
@@ -32,9 +35,10 @@ export default createPC({
     },
     senses: { darkvision: 60 },
     proficiencies: {
-      armor: ['light'],
+      armor: ['light', 'medium', 'shield'],
       weapons: [
         'simple',
+        'martial',
         libraryRefs.equipment.hand_crossbow,
         libraryRefs.equipment.rapier,
         libraryRefs.equipment.scimitar,
@@ -83,6 +87,14 @@ export default createPC({
           refs.rules.prone,
           '), Withdraw (you move half your speed without provoking), or Poison (needs a poisoner’s kit).',
         ],
+        effects: [],
+      },
+      {
+        key: 'archery',
+        name: 'Fighting Style: Archery',
+        timing: 'trait',
+        icon: 'gi/GiBowman',
+        text: ['+2 to hit with ranged weapons. It is already counted in your longbow’s attack.'],
         effects: [],
       },
       {
@@ -152,8 +164,24 @@ export default createPC({
           range: [20, 60],
           damage: [{ dice: '1d4', type: refs.rules.piercing, addModifier: true }],
         },
+        text: ['You carry two. Archery doesn’t count for a dagger, even a thrown one.'],
+      },
+      {
+        key: 'longbow',
+        name: 'Longbow',
+        timing: 'action',
+        icon: 'lucide/BowArrow',
+        intent: 'damage',
+        attack: {
+          kind: 'ranged',
+          ability: 'dex',
+          range: [150, 600],
+          // Dexterity +3, proficiency +3 and Archery +2.
+          printedBonus: 8,
+          damage: [{ dice: '1d8', type: refs.rules.piercing, addModifier: true }],
+        },
         text: [
-          'You carry two. Your longbow is not a weapon you are trained with (+3 on your sheet).',
+          'Slow: when you deal damage with it, the target’s speed drops by 10 ft. until the start of your next turn.',
         ],
       },
       {
@@ -216,6 +244,17 @@ export default createPC({
         timing: 'bonus action',
         icon: 'gi/GiWingfoot',
         text: ['You take the Dash, Disengage or Hide action.'],
+      },
+      {
+        key: 'second-wind',
+        name: 'Second Wind',
+        timing: 'bonus action',
+        icon: 'lucide/HeartPulse',
+        intent: 'healing',
+        text: ['You regain 1d10 + 1 hit points.'],
+        effects: [],
+        uses: 2,
+        recharge: 'Long rest; one comes back on a short rest',
       },
       {
         key: 'steady-aim',
