@@ -216,22 +216,17 @@ export function effectOfChoice(value: string, hidden: boolean) {
  */
 export function effectPut(
   effect: Omit<SheetFields['effects'][number], 'id'>,
-  fields: Pick<SheetFields, 'concentration' | 'effects'>,
+  fields: Pick<SheetFields, 'concentration'>,
   id: string,
 ): SheetChange {
   const { ref, key } = effect.about
-  const held = fields.concentration?.spell.key
+  const held = fields.concentration
   const added = { addEffects: [{ ...effect, id }] }
   const incapacitates = ref === 'rule' && INCAPACITATING.some((condition) => condition === key)
   if (!held || !incapacitates) return added
   return {
     ...added,
-    endEffects: fields.effects
-      .filter(
-        (entry) =>
-          entry.source === 'player' && entry.about.ref === 'spell' && entry.about.key === held,
-      )
-      .map((entry) => entry.id),
+    ...(held.effect ? { endEffects: [held.effect] } : {}),
     set: { concentration: null, concentrationCheck: null },
   }
 }

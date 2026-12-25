@@ -86,7 +86,12 @@ export type BagEntry = { id: string; item: string; in: string; count: number; at
 
 export { ON_YOU }
 
-type Concentration = { spell: string; level: number }
+type Concentration = {
+  spell: string
+  level: number
+  /** The id of the effect it keeps on you, when you cast it on yourself. */
+  effect?: string
+}
 
 export type PlayState = {
   hp: number
@@ -311,7 +316,7 @@ function healed(state: PlayState, rules: PlayRules, amount: number): PlayState {
   const hp = Math.min(rules.maxHp, state.hp + amount)
   if (state.hp > 0) return { ...state, hp }
   const { dying: _dying, lostConcentration, ...up } = state
-  return withoutSpellOnYou({ ...up, hp, stable: false }, lostConcentration?.spell)
+  return withoutHeldEffect({ ...up, hp, stable: false }, lostConcentration)
 }
 
 /** Any healing gets a character at 0 HP back up and ends the death saves. Not the dead. */
@@ -342,7 +347,7 @@ export function deathSave(state: PlayState, roll: DeathRoll): Change {
   if (roll === 'twenty') {
     const { dying: _dying, lostConcentration, ...up } = state
     return say(
-      withoutSpellOnYou({ ...up, hp: 1 }, lostConcentration?.spell),
+      withoutHeldEffect({ ...up, hp: 1 }, lostConcentration),
       'A 20!',
       'You’re up with 1 HP.',
     )
@@ -405,14 +410,14 @@ export function dropToOneInstead(state: PlayState, rules: PlayRules, key: string
 
 // --- Concentration ------------------------------------------------------------------------------
 
-/** Without what a spell you cast put on you, once your concentration on it is over. */
-function withoutSpellOnYou(state: PlayState, spell: string | undefined): PlayState {
-  if (!spell || !state.effects.some((effect) => isYourSpell(effect, spell))) return state
-  return { ...state, effects: state.effects.filter((effect) => !isYourSpell(effect, spell)) }
+/**
+ * Without what the spell you held put on you, once your concentration on it is over. The same
+ * spell from someone else stays: that one is theirs to hold.
+ */
+function withoutHeldEffect(state: PlayState, held: Concentration | undefined): PlayState {
+  if (!held?.effect || !state.effects.some(({ id }) => id === held.effect)) return state
+  return { ...state, effects: state.effects.filter(({ id }) => id !== held.effect) }
 }
-
-const isYourSpell = (effect: PlayEffect, spell: string) =>
-  effect.by === 'you' && effect.about.kind === 'spell' && effect.about.key === spell
 
 /** The player made the oldest saving throw they owed. */
 export function keepConcentration(state: PlayState): PlayState {
@@ -426,7 +431,7 @@ export function endConcentration(state: PlayState, rules: PlayRules, lost: boole
   const { concentration, concentrationChecks: _checks, ...rest } = state
   const name = spellName(rules, concentration.spell)
   return say(
-    withoutSpellOnYou(rest, concentration.spell),
+    withoutHeldEffect(rest, concentration),
     lost ? `Your concentration on ${name} ended.` : `You stopped concentrating on ${name}.`,
   )
 }
@@ -532,9 +537,7 @@ export function cast(
     ? { ...spent, companion: { level, damage: 0, spent: {} } }
     : spent
   // A new concentration ends the old one, and what that spell had on you.
-  const cleared = spell.concentration
-    ? withoutSpellOnYou(summoned, state.concentration?.spell)
-    : summoned
+  const cleared = spell.concentration ? withoutHeldEffect(summoned, state.concentration) : summoned
   const paid = onYou ? spellOnYou(cleared, spellKey, spell.name, onYou) : cleared
   const said = [
     kind === 'free'
@@ -552,7 +555,7 @@ export function cast(
   const before = state.concentration && spellName(rules, state.concentration.spell)
   const { concentrationChecks: _checks, ...rest } = paid
   return say(
-    { ...rest, concentration: { spell: spellKey, level } },
+    { ...rest, concentration: { spell: spellKey, level, ...(onYou ? { effect: onYou.id } : {}) } },
     said,
     before
       ? `Your concentration on ${before} ended; you’re now concentrating on ${spell.name}.`
@@ -836,20 +839,31 @@ export function addCondition(
   return say(addEffect(ended.state, effect), `You’re ${name}.`, ended.said)
 }
 
-/** A spell on you, by your own hand: the one you cast, or a friend's you noted down. */
+/**
+ * A spell on you, by your own hand: the one you cast, or a friend's you noted down. One that
+ * needs no concentration replaces itself; one that does belongs to whoever holds it.
+ */
 function spellOnYou(
   state: PlayState,
   key: string,
   name: string,
   { id, duration }: { id: string; duration: string },
 ): PlayState {
-  return addEffect(withoutSpellOnYou(state, key), {
-    id,
-    name,
-    duration,
-    by: 'you',
-    about: { kind: 'spell', key },
-  })
+  const again = ({ by, about }: PlayEffect) =>
+    by === 'you' && about.kind === 'spell' && about.key === key
+  const others = duration.startsWith('Concentration')
+    ? state.effects
+    : state.effects.filter((effect) => !again(effect))
+  return addEffect(
+    { ...state, effects: others },
+    {
+      id,
+      name,
+      duration,
+      by: 'you',
+      about: { kind: 'spell', key },
+    },
+  )
 }
 
 /** The player notes a spell someone else put on them. */
@@ -1198,7 +1212,7 @@ export function longRest(state: PlayState, rules: PlayRules): Change {
     ...awake
   } = state
   // At 0 HP the spell has ended but stays noted, in case the drop is undone. The rest settles it.
-  const kept = withoutSpellOnYou(awake, (concentration ?? lostConcentration)?.spell)
+  const kept = withoutHeldEffect(awake, concentration ?? lostConcentration)
   const exhaustion = Math.max(0, state.exhaustion - 1)
   // A kept companion rests with you and is whole again; a summoned one only gets its uses back.
   const { companion: _companion, ...unaccompanied } = kept

@@ -169,13 +169,13 @@ export type AcPart = { effect: PlayEffect; by: number }
  */
 export function acNow(
   sheet: { ac: number; dexModifier: number },
-  on: Pick<OnYou, 'effects'> & { lostConcentration?: { spell: string } },
+  on: Pick<OnYou, 'effects'> & { lostConcentration?: { effect?: string } },
 ): { ac: number; parts: AcPart[] } {
   const seen = new Set<string>()
   const counted = on.effects.flatMap((effect) => {
     const { kind, key } = effect.about
     if (kind !== 'spell' || !changesAc(key) || seen.has(key)) return []
-    if (effect.by === 'you' && key === on.lostConcentration?.spell) return []
+    if (effect.id === on.lostConcentration?.effect) return []
     seen.add(key)
     return [{ effect, rule: AC_RULES[key]! }]
   })

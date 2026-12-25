@@ -37,8 +37,15 @@ export const effect = v.object({
   hiddenFromPlayer: v.boolean(),
 })
 
-/** The spell a character holds, and the slot level it was cast with. */
-export const heldSpell = v.object({ spell: spellRef, level: v.number() })
+/**
+ * The spell a character holds, the slot level it was cast with, and the id of the effect it keeps
+ * on the character themselves. A friend's casting of the same spell on them is another effect.
+ */
+export const heldSpell = v.object({
+  spell: spellRef,
+  level: v.number(),
+  effect: v.optional(v.string()),
+})
 
 export const concentration = v.object({
   ...heldSpell.fields,
@@ -528,7 +535,9 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
 const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
 
 const sameHeld = (left: HeldSpell | undefined, right: HeldSpell | undefined) =>
-  left?.spell.key === right?.spell.key && left?.level === right?.level
+  left?.spell.key === right?.spell.key &&
+  left?.level === right?.level &&
+  left?.effect === right?.effect
 
 /**
  * The change that turns one sheet into another, or nothing when they are the same. Effects are
@@ -601,7 +610,10 @@ export function changeBetween(before: SheetFields, after: SheetFields): SheetCha
   if (before.down !== after.down) set.down = after.down ?? null
   if (!sameHeld(before.concentration, after.concentration)) {
     const holding = after.concentration
-    set.concentration = holding ? { spell: holding.spell, level: holding.level } : null
+    if (holding) {
+      const { started: _started, ...spell } = holding
+      set.concentration = spell
+    } else set.concentration = null
   }
   if (!sameJson(before.concentrationCheck, after.concentrationCheck))
     set.concentrationCheck = after.concentrationCheck ?? null
