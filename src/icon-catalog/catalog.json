@@ -98455,7 +98455,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/bowman.html",
       "usedIn": [
-        "src/data/pcs/swift-starblade.ts"
+        "src/data/pcs/swift-starblade.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -223370,7 +223371,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/spell-book.html",
       "usedIn": [
-        "src/data/pcs/auren.ts"
+        "src/data/pcs/auren.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -228306,7 +228308,8 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/stars-stack.html",
       "usedIn": [
-        "src/data/pcs/cassian-veyl.ts"
+        "src/data/pcs/cassian-veyl.ts",
+        "src/lib/ability-icons.tsx"
       ]
     },
     {
@@ -266176,7 +266179,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/bow-arrow",
-      "usedIn": []
+      "usedIn": [
+        "src/lib/ability-icons.tsx"
+      ]
     },
     {
       "id": "lucide/Box",
