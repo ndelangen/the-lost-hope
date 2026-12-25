@@ -33,55 +33,6 @@ export default create({
       ],
     },
     {
-      key: 'rune',
-      kind: 'choice',
-      title: 'Which one rune does Auren carry?',
-      text: [
-        [
-          'Rune Shaper gives you one rune until level 9. Your D&D Beyond sheet has the free spells of three: Fire, Stone and Storm. The sheet in this app still shows two older ones, and we’ll change it to the rune you pick. You cast your rune’s spell for free once per ',
-          refs.rules.long_rest,
-          ', and after that with a spell slot. Each time you gain a level you may swap it.',
-        ],
-      ],
-      options: [
-        {
-          label: 'Fire rune: Burning Hands',
-          about: [
-            [
-              '3d6 fire damage to everyone in a 15-foot cone, or half if they dodge. The only one of the three that your artificer side can’t already cast.',
-            ],
-          ],
-          recommended: true,
-        },
-        {
-          label: 'Stone rune: Sanctuary',
-          about: [
-            [
-              'Protects a friend: enemies must make a Wisdom save before they can attack them. You can also prepare this as an artificer.',
-            ],
-          ],
-        },
-        {
-          label: 'Storm rune: Thunderwave',
-          about: [
-            [
-              '2d8 thunder damage around you, and it pushes people away. Your armour already gives you this spell, so you’d only gain one free cast.',
-            ],
-          ],
-        },
-        {
-          label: 'Another one',
-          about: [
-            [
-              'For example the Frost rune: Armor of Agathys gives you 5 ',
-              refs.rules.temporary_hit_points,
-              ' and deals 5 cold damage to whoever hits you up close. Write yours in the box below.',
-            ],
-          ],
-        },
-      ],
-    },
-    {
       key: 'tough',
       kind: 'check',
       title: 'Where does your Tough feat come from?',

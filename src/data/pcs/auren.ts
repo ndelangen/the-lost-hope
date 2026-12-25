@@ -61,18 +61,11 @@ export default createPC({
       { spell: libraryRefs.spells.grease, class: 'wizard', ability: 'grease' },
       { spell: libraryRefs.spells.hideous_laughter, class: 'wizard', ability: 'hideous-laughter' },
       {
-        spell: libraryRefs.spells.entangle,
+        spell: libraryRefs.spells.sanctuary,
         class: 'artificer',
         alwaysPrepared: true,
         free: { uses: 1, recharge: 'Long rest' },
-        ability: 'entangle',
-      },
-      {
-        spell: libraryRefs.spells.armor_of_agathys,
-        class: 'artificer',
-        alwaysPrepared: true,
-        free: { uses: 1, recharge: 'Long rest' },
-        ability: 'armor-of-agathys',
+        ability: 'sanctuary',
       },
       {
         spell: libraryRefs.spells.comprehend_languages,
@@ -82,7 +75,6 @@ export default createPC({
       },
       { spell: libraryRefs.spells.cure_wounds, class: 'artificer', ability: 'cure-wounds' },
       { spell: libraryRefs.spells.shield, class: 'wizard', ability: 'shield' },
-      { spell: libraryRefs.spells.sanctuary, class: 'artificer' },
       { spell: libraryRefs.spells.longstrider, class: 'artificer' },
       { spell: libraryRefs.spells.protection_from_evil_and_good, class: 'wizard' },
       { spell: libraryRefs.spells.feather_fall, class: 'wizard' },
@@ -320,36 +312,6 @@ export default createPC({
         ],
       },
       {
-        key: 'entangle',
-        name: 'Entangle',
-        timing: 'action',
-        icon: 'gi/GiVineWhip',
-        save: {
-          ability: 'str',
-          dc: 'int',
-          target: { area: { shape: refs.rules.cube, size: 20 }, range: 90 },
-          onFail: {
-            also: [{ effect: 'entangled' }],
-          },
-        },
-        text: [
-          'Your runes cast it for free once between long rests; after that it costs a 1st-level slot. ',
-          refs.rules.concentration,
-          ', up to 1 minute.',
-        ],
-        effects: [
-          {
-            key: 'entangled',
-            name: 'Entangled',
-            lands: { on: 'failed-save' },
-            conditions: [refs.rules.restrained],
-            lasts: { kind: 'time', amount: '1', unit: 'minute' },
-            ends: { escape: { dc: 'int' } },
-            text: ['It can spend its action on a Strength check against your DC to break free.'],
-          },
-        ],
-      },
-      {
         key: 'cure-wounds',
         name: 'Cure Wounds',
         timing: 'action',
@@ -377,16 +339,14 @@ export default createPC({
         recharge: 'Long rest',
       },
       {
-        key: 'armor-of-agathys',
-        name: 'Armor of Agathys',
+        key: 'sanctuary',
+        name: 'Sanctuary',
         timing: 'bonus action',
-        icon: 'gi/GiIceBolt',
+        icon: 'gi/GiHealingShield',
         text: [
-          'For 1 hour you have 5 temporary ',
-          refs.rules.hit_points,
-          '. While they last, a creature that hits you in melee takes 5 ',
-          refs.rules.cold,
-          ' damage. Your runes cast it for free once between long rests; after that it costs a 1st-level slot.',
+          'For 1 minute you ward a creature within 30 ft. Whoever targets it with an attack or a damaging spell must first make a Wisdom save against your DC (',
+          { dc: 'int' },
+          '), or pick another target or lose the attack or spell. It ends when the warded creature attacks, casts a spell or deals damage. Your Stone rune casts it for free once between long rests; after that it costs a 1st-level slot.',
         ],
       },
       {

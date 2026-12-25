@@ -230,8 +230,8 @@ describe('the one-slot-a-turn reminder', () => {
 
   it('comes after a cast on your turn that spent a slot, and only then', () => {
     expect(oneSlotNote(sheetSpells.magic_missile!, 'slot')).toMatch(/^That’s your one spell slot/)
-    expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'pact')).toBeDefined()
-    expect(oneSlotNote(sheetSpells.armor_of_agathys!, 'free')).toBeUndefined()
+    expect(oneSlotNote(sheetSpells.sanctuary!, 'pact')).toBeDefined()
+    expect(oneSlotNote(sheetSpells.sanctuary!, 'free')).toBeUndefined()
     // Shield is a reaction, mostly on someone else's turn.
     expect(oneSlotNote(sheetSpells.shield!, 'slot')).toBeUndefined()
   })

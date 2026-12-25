@@ -156169,6 +156169,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/healing-shield.html",
       "usedIn": [
         "src/data/npcs/silas-wren.ts",
+        "src/data/pcs/auren.ts",
         "src/data/pcs/jim.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -162519,7 +162520,6 @@
         "src/data/library/monsters/world-of-warcraft-icecrown-citadel.ts",
         "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/the-12th-marshal.ts",
-        "src/data/pcs/auren.ts",
         "src/data/pcs/cassian-veyl.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -248922,7 +248922,6 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/vine-whip.html",
       "usedIn": [
         "src/data/library/monsters/arcana-unleashed.ts",
-        "src/data/pcs/auren.ts",
         "src/lib/ability-icons.tsx"
       ]
     },
