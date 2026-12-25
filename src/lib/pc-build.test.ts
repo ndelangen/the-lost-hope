@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import pcs from '#/data/pcs/_index'
 import { PC } from '#/definitions/pc'
 
+import { ABILITY_ICONS } from './ability-icons'
 import { loadAllEquipment } from './library-equipment'
 import { spells } from './library-spells'
 import {
@@ -118,6 +119,15 @@ describe('what class levels give a PC', () => {
 })
 
 describe('PC builds in the campaign', () => {
+  it('draw every ability with its own icon instead of the fallback', () => {
+    const missing = Object.values(pcs).flatMap((pc) =>
+      (pc.stats?.abilities ?? [])
+        .filter(({ icon }) => !Object.hasOwn(ABILITY_ICONS, icon))
+        .map(({ key, icon }) => `${pc.name}: ${key} ${icon}`),
+    )
+    expect(missing).toEqual([])
+  })
+
   it('know only spells the library has', () => {
     for (const pc of Object.values(pcs))
       for (const { spell } of pc.stats?.spells ?? [])
