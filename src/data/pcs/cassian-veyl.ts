@@ -185,7 +185,7 @@ export default createPC({
       {
         key: 'lucky',
         name: 'Lucky',
-        timing: 'trait',
+        timing: 'no action',
         icon: 'gi/GiCardRandom',
         text: [
           'You spend a Luck Point to give yourself ',
