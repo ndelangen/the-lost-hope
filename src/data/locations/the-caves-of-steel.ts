@@ -34,7 +34,7 @@ export default createLocation({
       'Its people look human, but not quite: pale skin, large dark eyes, faint gill slits at the neck and webbing between the fingers. They call the Marshal their master.',
     ],
     [
-      'Visitors are welcomed like royalty and asked to tell their stories and everything that is happening in the world. The people have no contact with the outside and know nothing of it. None of them has ever seen land, other than the bottom of the ocean.',
+      'Visitors are welcomed like royalty and asked to tell their stories and everything that is happening in the world. The people have no contact with the outside and know nothing of it. None of them has ever set foot on land, other than the bottom of the ocean.',
     ],
   ],
   background: [
@@ -47,6 +47,16 @@ export default createLocation({
       'They are humans changed by generations under ',
       refs.npcs.the_11th_marshal,
       ', on their way to becoming skum, the fish-like servants aboleths make of humanoids. The look is a deliberate hint at the aboleth, as is the three-eyes symbol: an aboleth has three eyes stacked one above the other. Keep such hints subtle, never too clear.',
+    ],
+    [
+      'They fought in the Second Great War, at sea in their subships, because ',
+      refs.npcs.the_11th_marshal,
+      ' ordered it. Some of the oldest saw land then, from the ship, but never set foot on it. Every shot of the machine aboard a ',
+      refs.vehicles.caves_of_steel_subship,
+      ' cost them a friend.',
+    ],
+    [
+      'They hardly ever talk about it, and only when someone gently draws it out of them. It hurts too much, so they repress it: the people who beg every guest for a story do not tell their own.',
     ],
     ['Without its five chains the sphere would float away.'],
     [
