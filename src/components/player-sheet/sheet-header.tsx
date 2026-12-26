@@ -8,7 +8,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
@@ -19,6 +19,9 @@ import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
 import { TONE_TEXT } from './tones'
+
+/** How much of the top of the screen the pinned header takes, as a CSS variable. */
+const HEADER_HEIGHT = '--sheet-header'
 
 const ICON_BUTTON =
   'text-muted-foreground active:bg-muted grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl'
@@ -85,8 +88,23 @@ export function SheetHeader({
   const share = (hp / maxHp) * 100
   const tempShare = Math.min(100 - share, (temp / maxHp) * 100)
   const HpBox = onTogglePad ? 'button' : 'div'
+  const header = useRef<HTMLElement>(null)
+  // What sticks below the header (the spell slots) needs to know where it ends.
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const measure = () =>
+      root.style.setProperty(HEADER_HEIGHT, `${loose ? 0 : (header.current?.offsetHeight ?? 0)}px`)
+    measure()
+    const observer = new ResizeObserver(measure)
+    if (header.current) observer.observe(header.current)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty(HEADER_HEIGHT)
+    }
+  }, [loose])
   return (
     <header
+      ref={header}
       className={cn(
         'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
         loose ? 'static' : 'sticky top-[env(safe-area-inset-top)]',

@@ -1,4 +1,4 @@
-import { Check, CircleHelp, Sun } from 'lucide-react'
+import { Check, CircleHelp, Sparkle, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { HP_CONTROLS, type PlaySettings } from '#/lib/player-sheet-settings'
@@ -73,6 +73,21 @@ export function SettingsSheet({
             </button>
           )
         })}
+      </section>
+
+      <section className="grid gap-1.5">
+        <h3 className={GROUP_TITLE}>Spell slots</h3>
+        <SwitchRow
+          icon={<Sparkle aria-hidden className="size-5 shrink-0" />}
+          label="Keep your spell slots in view"
+          description={
+            settings.stickySlots
+              ? 'On: they stay under your HP while you scroll through Combat.'
+              : 'Off: they scroll away with the rest of Combat.'
+          }
+          on={settings.stickySlots}
+          onToggle={() => onChange({ stickySlots: !settings.stickySlots })}
+        />
       </section>
 
       {canStayAwake() ? (

@@ -692,6 +692,7 @@ function PlaySheet({
               describeEffect={describeEffect}
               companion={companion}
               pins={pins}
+              stickySlots={settings.stickySlots && !typing}
               onPin={onPin}
               onPrepare={() => {
                 showTab('rest')

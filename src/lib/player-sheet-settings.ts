@@ -32,12 +32,15 @@ export type PlaySettings = {
   help: boolean
   /** Whether the screen stays on while the sheet is showing. */
   awake: boolean
+  /** Whether the spell slots stay in view while you scroll the Combat panel. */
+  stickySlots: boolean
 }
 
 export const DEFAULT_SETTINGS: PlaySettings = {
   hpControl: HP_CONTROLS[0].key,
   help: true,
   awake: true,
+  stickySlots: true,
 }
 
 /** The settings in something untrusted (the browser's storage): anything unknown is the default. */
@@ -48,6 +51,7 @@ export function readSettings(raw: unknown): PlaySettings {
     hpControl: hpControl ?? DEFAULT_SETTINGS.hpControl,
     help: record.help !== false,
     awake: record.awake !== false,
+    stickySlots: record.stickySlots !== false,
   }
 }
 

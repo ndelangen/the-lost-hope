@@ -9,18 +9,26 @@ import {
 } from './player-sheet-settings'
 
 describe('player settings', () => {
-  it('starts with the keypad at your thumb and help on', () => {
-    expect(DEFAULT_SETTINGS).toEqual({ hpControl: 'sheet', help: true, awake: true })
+  it('starts with the keypad at your thumb, help on and the spell slots in view', () => {
+    expect(DEFAULT_SETTINGS).toEqual({
+      hpControl: 'sheet',
+      help: true,
+      awake: true,
+      stickySlots: true,
+    })
     expect(readSettings(undefined)).toEqual(DEFAULT_SETTINGS)
     expect(readSettings('nonsense')).toEqual(DEFAULT_SETTINGS)
   })
 
   it('keeps what the player picked', () => {
     for (const control of HP_CONTROLS)
-      expect(readSettings({ hpControl: control.key, help: false, awake: false })).toEqual({
+      expect(
+        readSettings({ hpControl: control.key, help: false, awake: false, stickySlots: false }),
+      ).toEqual({
         hpControl: control.key,
         help: false,
         awake: false,
+        stickySlots: false,
       })
   })
 
