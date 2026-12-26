@@ -2299,7 +2299,7 @@
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
-  "lucide/Accessibility": {
+  "lucide/PersonWheelchairMobility": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
@@ -2695,7 +2695,7 @@
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
-  "lucide/Bike": {
+  "lucide/PersonCycling": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },

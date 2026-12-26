@@ -1,4 +1,4 @@
-import { Heart, Skull, Unlink } from 'lucide-react'
+import { Heart, Skull, LinkBroken } from 'lucide-react'
 
 import type { DeathRoll } from '#/lib/player-sheet'
 import { cn } from '#/lib/utils'
@@ -96,7 +96,7 @@ export function StatusBanner({
       </div>
       {dropToOne ? (
         <PlayButton block onClick={onDropToOne}>
-          <Unlink aria-hidden /> Use {dropToOne}: you’re at 1 HP instead
+          <LinkBroken aria-hidden /> Use {dropToOne}: you’re at 1 HP instead
         </PlayButton>
       ) : null}
       <Hint>

@@ -34,8 +34,8 @@
       "minimumGroupSize": 2
     },
     {
-      "description": "Held back until we fix what they break: oxlint's newer rules flag existing code, lucide-react dropped an icon name our catalog uses, and jsdom 31.3 crashes the delivery audit under Bun.",
-      "matchPackageNames": ["oxlint", "lucide-react", "jsdom"],
+      "description": "Held back until we fix what they break: oxlint's newer rules flag existing code, and jsdom 31.3 crashes the delivery audit on Bun older than 1.5.",
+      "matchPackageNames": ["oxlint", "jsdom"],
       "dependencyDashboardApproval": true
     },
     {

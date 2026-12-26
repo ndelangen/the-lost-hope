@@ -1,4 +1,4 @@
-import { Link2, Unlink2 } from 'lucide-react'
+import { LinkHorizontal, LinkHorizontalBroken } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useGroupSave } from '#/components/dm/use-group-save'
@@ -205,9 +205,9 @@ function ScreenRow({ row, save, order }: { row: GroupSaveRow; save: GroupSave; o
             )}
           >
             {failed ? (
-              <Unlink2 className="size-[3.2vmin] shrink-0" aria-hidden />
+              <LinkHorizontalBroken className="size-[3.2vmin] shrink-0" aria-hidden />
             ) : (
-              <Link2 className="size-[3.2vmin] shrink-0" aria-hidden />
+              <LinkHorizontal className="size-[3.2vmin] shrink-0" aria-hidden />
             )}
             {failed ? save.failed : save.passed}
           </span>

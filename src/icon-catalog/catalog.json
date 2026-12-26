@@ -27401,6 +27401,7 @@
       "useCases": [],
       "classification": "useful",
       "classificationReason": "Manually classified as useful from the /_icons review page.",
+      "duplicateOf": "lucide/GolfBall",
       "sourceUrl": "https://fontawesome.com/v5/icons/golf-ball",
       "usedIn": []
     },
@@ -59313,6 +59314,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/Screwdriver",
       "sourceUrl": "https://fontawesome.com/v5/icons/screwdriver",
       "usedIn": []
     },
@@ -59784,6 +59786,7 @@
       ],
       "classification": "marked-for-deletion",
       "classificationReason": "Generic UI concept duplicated by the canonical Lucide set.",
+      "duplicateOf": "lucide/SearchPlus",
       "sourceUrl": "https://fontawesome.com/v5/icons/search-plus",
       "usedIn": []
     },
@@ -67516,6 +67519,7 @@
       ],
       "classification": "questionable",
       "classificationReason": "Not an obvious fantasy or canonical UI choice; retained for manual review.",
+      "duplicateOf": "lucide/TableTennis",
       "sourceUrl": "https://fontawesome.com/v5/icons/table-tennis",
       "usedIn": []
     },
@@ -71824,7 +71828,6 @@
       "useCases": [],
       "classification": "marked-for-deletion",
       "classificationReason": "Generic UI concept duplicated by the canonical Lucide set.",
-      "duplicateOf": "lucide/Unlink",
       "sourceUrl": "https://fontawesome.com/v5/icons/unlink",
       "usedIn": []
     },
@@ -91877,6 +91880,7 @@
       "useCases": [],
       "classification": "questionable",
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
+      "duplicateOf": "lucide/BeachBall",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/beach-ball.html",
       "usedIn": []
     },
@@ -93582,6 +93586,7 @@
       "useCases": [],
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
+      "duplicateOf": "lucide/BigWave",
       "sourceUrl": "https://game-icons.net/1x1/lorc/big-wave.html",
       "usedIn": []
     },
@@ -98696,6 +98701,7 @@
       ],
       "classification": "questionable",
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
+      "duplicateOf": "lucide/BoxingGlove",
       "sourceUrl": "https://game-icons.net/1x1/lorc/boxing-glove.html",
       "usedIn": []
     },
@@ -112964,6 +112970,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/ChocolateBar",
       "sourceUrl": "https://game-icons.net/1x1/rihlsul/chocolate-bar.html",
       "usedIn": []
     },
@@ -130822,6 +130829,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/Duck",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/duck.html",
       "usedIn": []
     },
@@ -133615,6 +133623,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/Elevator",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/elevator.html",
       "usedIn": [
         "src/data/events/n2-e080.ts",
@@ -159455,6 +159464,7 @@
       "useCases": [],
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
+      "duplicateOf": "lucide/Hole",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/hole.html",
       "usedIn": [
         "src/data/locations/the-abyss.ts",
@@ -162956,6 +162966,7 @@
       "useCases": [],
       "classification": "marked-for-deletion",
       "classificationReason": "Manually marked for deletion from the /_icons review page.",
+      "duplicateOf": "lucide/IceSkate",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/ice-skate.html",
       "usedIn": []
     },
@@ -194236,6 +194247,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/Person",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/person.html",
       "usedIn": []
     },
@@ -211890,6 +211902,7 @@
       ],
       "classification": "questionable",
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
+      "duplicateOf": "lucide/Screwdriver",
       "sourceUrl": "https://game-icons.net/1x1/lorc/screwdriver.html",
       "usedIn": []
     },
@@ -216708,6 +216721,7 @@
       "useCases": [],
       "classification": "questionable",
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
+      "duplicateOf": "lucide/Shuttlecock",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/shuttlecock.html",
       "usedIn": []
     },
@@ -228986,6 +229000,7 @@
       "useCases": [],
       "classification": "marked-for-deletion",
       "classificationReason": "Manually marked for deletion from the /_icons review page.",
+      "duplicateOf": "lucide/SteeringWheel",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/steering-wheel.html",
       "usedIn": []
     },
@@ -237074,6 +237089,7 @@
       "useCases": [],
       "classification": "questionable",
       "classificationReason": "Upstream tags indicate an abstract, modern, technical, or setting-specific visual.",
+      "duplicateOf": "lucide/TennisBall",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/tennis-ball.html",
       "usedIn": []
     },
@@ -244738,6 +244754,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/Trowel",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/trowel.html",
       "usedIn": []
     },
@@ -249335,6 +249352,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/Volcano",
       "sourceUrl": "https://game-icons.net/1x1/lorc/volcano.html",
       "usedIn": []
     },
@@ -257051,28 +257069,6 @@
       "usedIn": []
     },
     {
-      "id": "lucide/Accessibility",
-      "source": "lucide",
-      "componentName": "Accessibility",
-      "label": "Accessibility",
-      "description": "No additional semantic associations are available; review the visual before use.",
-      "metadataConfidence": "source",
-      "aliases": [],
-      "associatedTerms": [],
-      "keywords": [
-        "accessibility"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [],
-      "useCases": [],
-      "classification": "questionable",
-      "classificationReason": "Manually classified as questionable from the /_icons review page.",
-      "sourceUrl": "https://lucide.dev/icons/accessibility",
-      "usedIn": []
-    },
-    {
       "id": "lucide/Activity",
       "source": "lucide",
       "componentName": "Activity",
@@ -258669,6 +258665,291 @@
       "classification": "marked-for-deletion",
       "classificationReason": "Manually marked for deletion from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/app-window-mac",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/AppWindowMacMinus",
+      "source": "lucide",
+      "componentName": "AppWindowMacMinus",
+      "label": "App Window Mac Minus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "app",
+        "arrange",
+        "command",
+        "container",
+        "control",
+        "interaction",
+        "mac",
+        "minus",
+        "operation",
+        "position",
+        "view",
+        "window"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/app-window-mac-minus",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/AppWindowMacPlus",
+      "source": "lucide",
+      "componentName": "AppWindowMacPlus",
+      "label": "App Window Mac Plus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "app",
+        "arrange",
+        "command",
+        "container",
+        "control",
+        "interaction",
+        "mac",
+        "operation",
+        "plus",
+        "position",
+        "view",
+        "window"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/app-window-mac-plus",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/AppWindowMacX",
+      "source": "lucide",
+      "componentName": "AppWindowMacX",
+      "label": "App Window Mac X",
+      "description": "Useful for layout controls, view selection, and content arrangement.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "app",
+        "arrange",
+        "container",
+        "mac",
+        "position",
+        "view",
+        "window",
+        "x"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/layout"
+      ],
+      "useCases": [
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/app-window-mac-x",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/AppWindowMinus",
+      "source": "lucide",
+      "componentName": "AppWindowMinus",
+      "label": "App Window Minus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "app",
+        "arrange",
+        "command",
+        "container",
+        "control",
+        "interaction",
+        "minus",
+        "operation",
+        "position",
+        "view",
+        "window"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/app-window-minus",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/AppWindowPlus",
+      "source": "lucide",
+      "componentName": "AppWindowPlus",
+      "label": "App Window Plus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "app",
+        "arrange",
+        "command",
+        "container",
+        "control",
+        "interaction",
+        "operation",
+        "plus",
+        "position",
+        "view",
+        "window"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/app-window-plus",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/AppWindowX",
+      "source": "lucide",
+      "componentName": "AppWindowX",
+      "label": "App Window X",
+      "description": "Useful for layout controls, view selection, and content arrangement.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "app",
+        "arrange",
+        "container",
+        "position",
+        "view",
+        "window",
+        "x"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/layout"
+      ],
+      "useCases": [
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/app-window-x",
       "usedIn": []
     },
     {
@@ -262238,6 +262519,28 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Balcony",
+      "source": "lucide",
+      "componentName": "Balcony",
+      "label": "Balcony",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "balcony"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/balcony",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Balloon",
       "source": "lucide",
       "componentName": "Balloon",
@@ -262629,6 +262932,28 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Baseball",
+      "source": "lucide",
+      "componentName": "Baseball",
+      "label": "Baseball",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "baseball"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/baseball",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Baseline",
       "source": "lucide",
       "componentName": "Baseline",
@@ -262648,6 +262973,28 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/baseline",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Basketball",
+      "source": "lucide",
+      "componentName": "Basketball",
+      "label": "Basketball",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "basketball"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/basketball",
       "usedIn": []
     },
     {
@@ -262864,6 +263211,29 @@
       "classification": "questionable",
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/battery-plus",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/BeachBall",
+      "source": "lucide",
+      "componentName": "BeachBall",
+      "label": "Beach Ball",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "ball",
+        "beach"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/beach-ball",
       "usedIn": []
     },
     {
@@ -263628,25 +263998,26 @@
       "usedIn": []
     },
     {
-      "id": "lucide/Bike",
+      "id": "lucide/BigWave",
       "source": "lucide",
-      "componentName": "Bike",
-      "label": "Bike",
+      "componentName": "BigWave",
+      "label": "Big Wave",
       "description": "No additional semantic associations are available; review the visual before use.",
       "metadataConfidence": "source",
       "aliases": [],
       "associatedTerms": [],
       "keywords": [
-        "bike"
+        "big",
+        "wave"
       ],
       "sourceCategories": [
         "lucide/canonical"
       ],
       "categories": [],
       "useCases": [],
-      "classification": "questionable",
-      "classificationReason": "Manually classified as questionable from the /_icons review page.",
-      "sourceUrl": "https://lucide.dev/icons/bike",
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/big-wave",
       "usedIn": []
     },
     {
@@ -266183,6 +266554,51 @@
       ]
     },
     {
+      "id": "lucide/BowlChopsticks",
+      "source": "lucide",
+      "componentName": "BowlChopsticks",
+      "label": "Bowl Chopsticks",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "bowl",
+        "chopsticks"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/bowl-chopsticks",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Bowling",
+      "source": "lucide",
+      "componentName": "Bowling",
+      "label": "Bowling",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "bowling"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/bowling",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Box",
       "source": "lucide",
       "componentName": "Box",
@@ -266205,6 +266621,29 @@
       "usedIn": [
         "src/lib/ability-icons.tsx"
       ]
+    },
+    {
+      "id": "lucide/BoxDashed",
+      "source": "lucide",
+      "componentName": "BoxDashed",
+      "label": "Box Dashed",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "box",
+        "dashed"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/box-dashed",
+      "usedIn": []
     },
     {
       "id": "lucide/Boxes",
@@ -266252,6 +266691,29 @@
       "usedIn": []
     },
     {
+      "id": "lucide/BoxingGlove",
+      "source": "lucide",
+      "componentName": "BoxingGlove",
+      "label": "Boxing Glove",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "boxing",
+        "glove"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/boxing-glove",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Braces",
       "source": "lucide",
       "componentName": "Braces",
@@ -266277,6 +266739,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/braces",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/BracesSigma",
+      "source": "lucide",
+      "componentName": "BracesSigma",
+      "label": "Braces Sigma",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "braces",
+        "sigma"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/braces-sigma",
       "usedIn": []
     },
     {
@@ -266914,6 +267399,65 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/bug-play",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/BugStop",
+      "source": "lucide",
+      "componentName": "BugStop",
+      "label": "Bug Stop",
+      "description": "Useful for media controls, audio or video content, and images and attachments.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "media",
+        "playback",
+        "sound"
+      ],
+      "keywords": [
+        "bug",
+        "media",
+        "playback",
+        "sound",
+        "stop"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/media"
+      ],
+      "useCases": [
+        "Media controls",
+        "Audio or video content",
+        "Images and attachments"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/bug-stop",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/BugX",
+      "source": "lucide",
+      "componentName": "BugX",
+      "label": "Bug X",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "bug",
+        "x"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/bug-x",
       "usedIn": []
     },
     {
@@ -268264,6 +268808,46 @@
       ]
     },
     {
+      "id": "lucide/CalendarRss",
+      "source": "lucide",
+      "componentName": "CalendarRss",
+      "label": "Calendar Rss",
+      "description": "Useful for events and sessions, dates and timelines, and rest or passage of time.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "calendar",
+        "date",
+        "duration",
+        "rss",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/time"
+      ],
+      "useCases": [
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/calendar-rss",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Calendars",
       "source": "lucide",
       "componentName": "Calendars",
@@ -268456,6 +269040,51 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/calendar-x-2",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Camcorder",
+      "source": "lucide",
+      "componentName": "Camcorder",
+      "label": "Camcorder",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "camcorder"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/camcorder",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/CamcorderOff",
+      "source": "lucide",
+      "componentName": "CamcorderOff",
+      "label": "Camcorder Off",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "camcorder",
+        "off"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/camcorder-off",
       "usedIn": []
     },
     {
@@ -271014,6 +271643,31 @@
       "usedIn": []
     },
     {
+      "id": "lucide/ChevronsDownUpOffset",
+      "source": "lucide",
+      "componentName": "ChevronsDownUpOffset",
+      "label": "Chevrons Down Up Offset",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "chevrons",
+        "down",
+        "offset",
+        "up"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/chevrons-down-up-offset",
+      "usedIn": []
+    },
+    {
       "id": "lucide/ChevronsFromAxisDashedHorizontal",
       "source": "lucide",
       "componentName": "ChevronsFromAxisDashedHorizontal",
@@ -271252,6 +271906,31 @@
       "usedIn": []
     },
     {
+      "id": "lucide/ChevronsRightLeftOffset",
+      "source": "lucide",
+      "componentName": "ChevronsRightLeftOffset",
+      "label": "Chevrons Right Left Offset",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "chevrons",
+        "left",
+        "offset",
+        "right"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/chevrons-right-left-offset",
+      "usedIn": []
+    },
+    {
       "id": "lucide/ChevronsToAxisDashedHorizontal",
       "source": "lucide",
       "componentName": "ChevronsToAxisDashedHorizontal",
@@ -271441,6 +272120,29 @@
       "usedIn": [
         "src/components/player-screen/player-screen-dock.tsx"
       ]
+    },
+    {
+      "id": "lucide/ChocolateBar",
+      "source": "lucide",
+      "componentName": "ChocolateBar",
+      "label": "Chocolate Bar",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "bar",
+        "chocolate"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/chocolate-bar",
+      "usedIn": []
     },
     {
       "id": "lucide/Church",
@@ -272498,6 +273200,31 @@
       "usedIn": []
     },
     {
+      "id": "lucide/CircleDollarSignOff",
+      "source": "lucide",
+      "componentName": "CircleDollarSignOff",
+      "label": "Circle Dollar Sign Off",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "circle",
+        "dollar",
+        "off",
+        "sign"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/circle-dollar-sign-off",
+      "usedIn": []
+    },
+    {
       "id": "lucide/CircleDot",
       "source": "lucide",
       "componentName": "CircleDot",
@@ -273545,6 +274272,42 @@
       "usedIn": []
     },
     {
+      "id": "lucide/CircleList",
+      "source": "lucide",
+      "componentName": "CircleList",
+      "label": "Circle List",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "circle",
+        "content",
+        "data",
+        "list",
+        "record"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/circle-list",
+      "usedIn": []
+    },
+    {
       "id": "lucide/CircleMinus",
       "source": "lucide",
       "componentName": "CircleMinus",
@@ -273986,6 +274749,77 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/circle-small",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/CircleSmallOff",
+      "source": "lucide",
+      "componentName": "CircleSmallOff",
+      "label": "Circle Small Off",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "circle",
+        "off",
+        "small"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/circle-small-off",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/CircleSpeedLines",
+      "source": "lucide",
+      "componentName": "CircleSpeedLines",
+      "label": "Circle Speed Lines",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "circle",
+        "lines",
+        "speed"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/circle-speed-lines",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/CirclesSmall",
+      "source": "lucide",
+      "componentName": "CirclesSmall",
+      "label": "Circles Small",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "circles",
+        "small"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/circles-small",
       "usedIn": []
     },
     {
@@ -275830,6 +276664,46 @@
       "usedIn": []
     },
     {
+      "id": "lucide/ClockX",
+      "source": "lucide",
+      "componentName": "ClockX",
+      "label": "Clock X",
+      "description": "Useful for events and sessions, dates and timelines, and rest or passage of time.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "clock",
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline",
+        "x"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/time"
+      ],
+      "useCases": [
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/clock-x",
+      "usedIn": []
+    },
+    {
       "id": "lucide/ClosedCaption",
       "source": "lucide",
       "componentName": "ClosedCaption",
@@ -276972,6 +277846,86 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/columns-2",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Columns2PlusLeft",
+      "source": "lucide",
+      "componentName": "Columns2PlusLeft",
+      "label": "Columns 2 Plus Left",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "2",
+        "columns",
+        "command",
+        "control",
+        "interaction",
+        "left",
+        "operation",
+        "plus"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/columns-2-plus-left",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Columns2PlusRight",
+      "source": "lucide",
+      "componentName": "Columns2PlusRight",
+      "label": "Columns 2 Plus Right",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "2",
+        "columns",
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "plus",
+        "right"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/columns-2-plus-right",
       "usedIn": []
     },
     {
@@ -279237,6 +280191,29 @@
       "usedIn": []
     },
     {
+      "id": "lucide/DiagramSankey",
+      "source": "lucide",
+      "componentName": "DiagramSankey",
+      "label": "Diagram Sankey",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "diagram",
+        "sankey"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/diagram-sankey",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Diameter",
       "source": "lucide",
       "componentName": "Diameter",
@@ -279754,6 +280731,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/disc-album",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/DisplayPort",
+      "source": "lucide",
+      "componentName": "DisplayPort",
+      "label": "Display Port",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "display",
+        "port"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/display-port",
       "usedIn": []
     },
     {
@@ -280425,6 +281425,28 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Duck",
+      "source": "lucide",
+      "componentName": "Duck",
+      "label": "Duck",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "duck"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/duck",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Dumbbell",
       "source": "lucide",
       "componentName": "Dumbbell",
@@ -280670,6 +281692,29 @@
       "usedIn": []
     },
     {
+      "id": "lucide/EggCrack",
+      "source": "lucide",
+      "componentName": "EggCrack",
+      "label": "Egg Crack",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "crack",
+        "egg"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/egg-crack",
+      "usedIn": []
+    },
+    {
       "id": "lucide/EggFried",
       "source": "lucide",
       "componentName": "EggFried",
@@ -280830,6 +281875,28 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/eject",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Elevator",
+      "source": "lucide",
+      "componentName": "Elevator",
+      "label": "Elevator",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "elevator"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/elevator",
       "usedIn": []
     },
     {
@@ -284054,6 +285121,43 @@
       "usedIn": []
     },
     {
+      "id": "lucide/FileTextSparkles",
+      "source": "lucide",
+      "componentName": "FileTextSparkles",
+      "label": "File Text Sparkles",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "content",
+        "data",
+        "file",
+        "record",
+        "sparkles",
+        "text"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/file-text-sparkles",
+      "usedIn": []
+    },
+    {
       "id": "lucide/FileType",
       "source": "lucide",
       "componentName": "FileType",
@@ -285231,6 +286335,42 @@
       "usedIn": []
     },
     {
+      "id": "lucide/FolderBox",
+      "source": "lucide",
+      "componentName": "FolderBox",
+      "label": "Folder Box",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "box",
+        "content",
+        "data",
+        "folder",
+        "record"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/folder-box",
+      "usedIn": []
+    },
+    {
       "id": "lucide/FolderCheck",
       "source": "lucide",
       "componentName": "FolderCheck",
@@ -285852,6 +286992,42 @@
       "usedIn": []
     },
     {
+      "id": "lucide/FolderNetwork",
+      "source": "lucide",
+      "componentName": "FolderNetwork",
+      "label": "Folder Network",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "content",
+        "data",
+        "folder",
+        "network",
+        "record"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/folder-network",
+      "usedIn": []
+    },
+    {
       "id": "lucide/FolderOpen",
       "source": "lucide",
       "componentName": "FolderOpen",
@@ -286059,6 +287235,55 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/folder-plus",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/FolderPlusCorner",
+      "source": "lucide",
+      "componentName": "FolderPlusCorner",
+      "label": "Folder Plus Corner",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "command",
+        "content",
+        "control",
+        "corner",
+        "data",
+        "folder",
+        "interaction",
+        "operation",
+        "plus",
+        "record"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action",
+        "ui/content"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/folder-plus-corner",
       "usedIn": []
     },
     {
@@ -286504,6 +287729,51 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/folder-x",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Football",
+      "source": "lucide",
+      "componentName": "Football",
+      "label": "Football",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "football"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/football",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/FootballHelmet",
+      "source": "lucide",
+      "componentName": "FootballHelmet",
+      "label": "Football Helmet",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "football",
+        "helmet"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/football-helmet",
       "usedIn": []
     },
     {
@@ -287976,6 +289246,46 @@
       "usedIn": []
     },
     {
+      "id": "lucide/GlobeClock",
+      "source": "lucide",
+      "componentName": "GlobeClock",
+      "label": "Globe Clock",
+      "description": "Useful for events and sessions, dates and timelines, and rest or passage of time.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "clock",
+        "date",
+        "duration",
+        "globe",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/time"
+      ],
+      "useCases": [
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/globe-clock",
+      "usedIn": []
+    },
+    {
       "id": "lucide/GlobeCode",
       "source": "lucide",
       "componentName": "GlobeCode",
@@ -288128,6 +289438,29 @@
       "usedIn": []
     },
     {
+      "id": "lucide/GolfBall",
+      "source": "lucide",
+      "componentName": "GolfBall",
+      "label": "Golf Ball",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "ball",
+        "golf"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/golf-ball",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Gpu",
       "source": "lucide",
       "componentName": "Gpu",
@@ -288215,6 +289548,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/graph-hub",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/GraphPath",
+      "source": "lucide",
+      "componentName": "GraphPath",
+      "label": "Graph Path",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "graph",
+        "path"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/graph-path",
       "usedIn": []
     },
     {
@@ -288632,6 +289988,122 @@
       "usedIn": []
     },
     {
+      "id": "lucide/GridLines",
+      "source": "lucide",
+      "componentName": "GridLines",
+      "label": "Grid Lines",
+      "description": "Useful for layout controls, view selection, and content arrangement.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "arrange",
+        "container",
+        "grid",
+        "lines",
+        "position",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/layout"
+      ],
+      "useCases": [
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/grid-lines",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/GridLinesHorizontal",
+      "source": "lucide",
+      "componentName": "GridLinesHorizontal",
+      "label": "Grid Lines Horizontal",
+      "description": "Useful for layout controls, view selection, and content arrangement.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "arrange",
+        "container",
+        "grid",
+        "horizontal",
+        "lines",
+        "position",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/layout"
+      ],
+      "useCases": [
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/grid-lines-horizontal",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/GridLinesVertical",
+      "source": "lucide",
+      "componentName": "GridLinesVertical",
+      "label": "Grid Lines Vertical",
+      "description": "Useful for layout controls, view selection, and content arrangement.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "arrange",
+        "container",
+        "grid",
+        "lines",
+        "position",
+        "vertical",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/layout"
+      ],
+      "useCases": [
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/grid-lines-vertical",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Grip",
       "source": "lucide",
       "componentName": "Grip",
@@ -288897,6 +290369,30 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hammer",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/HammerBallPeen",
+      "source": "lucide",
+      "componentName": "HammerBallPeen",
+      "label": "Hammer Ball Peen",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "ball",
+        "hammer",
+        "peen"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/hammer-ball-peen",
       "usedIn": []
     },
     {
@@ -289282,6 +290778,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hand-platter",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/HandsFolded",
+      "source": "lucide",
+      "componentName": "HandsFolded",
+      "label": "Hands Folded",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "folded",
+        "hands"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/hands-folded",
       "usedIn": []
     },
     {
@@ -290325,12 +291844,18 @@
       "source": "lucide",
       "componentName": "HockeyStick",
       "label": "Hockey Stick",
-      "description": "No additional semantic associations are available; review the visual before use.",
+      "description": "Associated with ice-hockey.",
       "metadataConfidence": "source",
-      "aliases": [],
-      "associatedTerms": [],
+      "aliases": [
+        "ice-hockey"
+      ],
+      "associatedTerms": [
+        "ice-hockey"
+      ],
       "keywords": [
         "hockey",
+        "ice",
+        "ice-hockey",
         "stick"
       ],
       "sourceCategories": [
@@ -290341,6 +291866,28 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hockey-stick",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Hole",
+      "source": "lucide",
+      "componentName": "Hole",
+      "label": "Hole",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "hole"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/hole",
       "usedIn": []
     },
     {
@@ -290733,6 +292280,45 @@
       "usedIn": []
     },
     {
+      "id": "lucide/HouseCrackGround",
+      "source": "lucide",
+      "componentName": "HouseCrackGround",
+      "label": "House Crack Ground",
+      "description": "Useful for locations and landmarks, maps and destinations, and settlements or dungeons.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "destination",
+        "place",
+        "site",
+        "world"
+      ],
+      "keywords": [
+        "crack",
+        "destination",
+        "ground",
+        "house",
+        "place",
+        "site",
+        "world"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/location"
+      ],
+      "useCases": [
+        "Locations and landmarks",
+        "Maps and destinations",
+        "Settlements or dungeons"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/house-crack-ground",
+      "usedIn": []
+    },
+    {
       "id": "lucide/HouseHeart",
       "source": "lucide",
       "componentName": "HouseHeart",
@@ -290873,6 +292459,57 @@
       "usedIn": []
     },
     {
+      "id": "lucide/HousePlusCenter",
+      "source": "lucide",
+      "componentName": "HousePlusCenter",
+      "label": "House Plus Center",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "destination",
+        "place",
+        "site",
+        "world"
+      ],
+      "keywords": [
+        "center",
+        "command",
+        "control",
+        "destination",
+        "house",
+        "interaction",
+        "operation",
+        "place",
+        "plus",
+        "site",
+        "world"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/location",
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Locations and landmarks",
+        "Maps and destinations",
+        "Settlements or dungeons"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/house-plus-center",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Houses",
       "source": "lucide",
       "componentName": "Houses",
@@ -290999,6 +292636,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/ice-cream-cone",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/IceSkate",
+      "source": "lucide",
+      "componentName": "IceSkate",
+      "label": "Ice Skate",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "ice",
+        "skate"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/ice-skate",
       "usedIn": []
     },
     {
@@ -291167,6 +292827,62 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/image-down",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/ImageExclamationPoint",
+      "source": "lucide",
+      "componentName": "ImageExclamationPoint",
+      "label": "Image Exclamation Point",
+      "description": "Useful for status messages, notifications, and validation feedback.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "feedback",
+        "notification",
+        "state",
+        "content",
+        "data",
+        "record",
+        "media",
+        "playback",
+        "sound"
+      ],
+      "keywords": [
+        "content",
+        "data",
+        "exclamation",
+        "feedback",
+        "image",
+        "media",
+        "notification",
+        "playback",
+        "point",
+        "record",
+        "sound",
+        "state"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/media",
+        "ui/status"
+      ],
+      "useCases": [
+        "Status messages",
+        "Notifications",
+        "Validation feedback",
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Media controls",
+        "Audio or video content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/image-exclamation-point",
       "usedIn": []
     },
     {
@@ -291400,6 +293116,52 @@
       "usedIn": [
         "src/components/player-screen/player-screen-dock.tsx"
       ]
+    },
+    {
+      "id": "lucide/ImageSparkles",
+      "source": "lucide",
+      "componentName": "ImageSparkles",
+      "label": "Image Sparkles",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "media",
+        "playback",
+        "sound"
+      ],
+      "keywords": [
+        "content",
+        "data",
+        "image",
+        "media",
+        "playback",
+        "record",
+        "sound",
+        "sparkles"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/media"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Media controls",
+        "Audio or video content",
+        "Images and attachments"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/image-sparkles",
+      "usedIn": []
     },
     {
       "id": "lucide/ImageUp",
@@ -291775,6 +293537,28 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/iv-bag",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Jacket",
+      "source": "lucide",
+      "componentName": "Jacket",
+      "label": "Jacket",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "jacket"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/jacket",
       "usedIn": []
     },
     {
@@ -292476,6 +294260,84 @@
       "classification": "marked-for-deletion",
       "classificationReason": "Manually marked for deletion from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/laptop-minimal-check",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/LaptopMinimalOff",
+      "source": "lucide",
+      "componentName": "LaptopMinimalOff",
+      "label": "Laptop Minimal Off",
+      "description": "Useful for modern technology, developer or administrative ui, and devices and connectivity.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "device",
+        "digital",
+        "modern",
+        "technology"
+      ],
+      "keywords": [
+        "device",
+        "digital",
+        "laptop",
+        "minimal",
+        "modern",
+        "off",
+        "technology"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "modern/technology"
+      ],
+      "useCases": [
+        "Modern technology",
+        "Developer or administrative UI",
+        "Devices and connectivity"
+      ],
+      "classification": "questionable",
+      "classificationReason": "Specialized modern concept retained for possible administrative UI use.",
+      "sourceUrl": "https://lucide.dev/icons/laptop-minimal-off",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/LaptopMinimalX",
+      "source": "lucide",
+      "componentName": "LaptopMinimalX",
+      "label": "Laptop Minimal X",
+      "description": "Useful for modern technology, developer or administrative ui, and devices and connectivity.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "device",
+        "digital",
+        "modern",
+        "technology"
+      ],
+      "keywords": [
+        "device",
+        "digital",
+        "laptop",
+        "minimal",
+        "modern",
+        "technology",
+        "x"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "modern/technology"
+      ],
+      "useCases": [
+        "Modern technology",
+        "Developer or administrative UI",
+        "Devices and connectivity"
+      ],
+      "classification": "questionable",
+      "classificationReason": "Specialized modern concept retained for possible administrative UI use.",
+      "sourceUrl": "https://lucide.dev/icons/laptop-minimal-x",
       "usedIn": []
     },
     {
@@ -293387,6 +295249,51 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/leafy-green",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Leather",
+      "source": "lucide",
+      "componentName": "Leather",
+      "label": "Leather",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "leather"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/leather",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/LeatherOff",
+      "source": "lucide",
+      "componentName": "LeatherOff",
+      "label": "Leather Off",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "leather",
+        "off"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/leather-off",
       "usedIn": []
     },
     {
@@ -294530,10 +296437,184 @@
       ]
     },
     {
-      "id": "lucide/Link2",
+      "id": "lucide/LinkBroken",
       "source": "lucide",
-      "componentName": "Link2",
-      "label": "Link 2",
+      "componentName": "LinkBroken",
+      "label": "Link Broken",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "unlink"
+      ],
+      "associatedTerms": [
+        "unlink",
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "broken",
+        "content",
+        "data",
+        "link",
+        "record",
+        "unlink"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/link-broken",
+      "usedIn": [
+        "src/components/player-sheet/status-banner.tsx"
+      ]
+    },
+    {
+      "id": "lucide/LinkHorizontal",
+      "source": "lucide",
+      "componentName": "LinkHorizontal",
+      "label": "Link Horizontal",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "link-2"
+      ],
+      "associatedTerms": [
+        "link-2",
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "2",
+        "content",
+        "data",
+        "horizontal",
+        "link",
+        "link-2",
+        "record"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/link-horizontal",
+      "usedIn": [
+        "src/components/dm/group-save-tracker.tsx",
+        "src/components/player-screen/group-save-on-screen.tsx"
+      ]
+    },
+    {
+      "id": "lucide/LinkHorizontalBroken",
+      "source": "lucide",
+      "componentName": "LinkHorizontalBroken",
+      "label": "Link Horizontal Broken",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "unlink-2"
+      ],
+      "associatedTerms": [
+        "unlink-2",
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "2",
+        "broken",
+        "content",
+        "data",
+        "horizontal",
+        "link",
+        "record",
+        "unlink",
+        "unlink-2"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/link-horizontal-broken",
+      "usedIn": [
+        "src/components/dm/group-save-tracker.tsx",
+        "src/components/player-screen/group-save-on-screen.tsx"
+      ]
+    },
+    {
+      "id": "lucide/LinkHorizontalOff",
+      "source": "lucide",
+      "componentName": "LinkHorizontalOff",
+      "label": "Link Horizontal Off",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "link-2-off"
+      ],
+      "associatedTerms": [
+        "link-2-off",
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "2",
+        "content",
+        "data",
+        "horizontal",
+        "link",
+        "link-2-off",
+        "off",
+        "record"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/link-horizontal-off",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/LinkInterlocked",
+      "source": "lucide",
+      "componentName": "LinkInterlocked",
+      "label": "Link Interlocked",
       "description": "Useful for content management, files and records, and structured information.",
       "metadataConfidence": "source",
       "aliases": [],
@@ -294543,9 +296624,9 @@
         "record"
       ],
       "keywords": [
-        "2",
         "content",
         "data",
+        "interlocked",
         "link",
         "record"
       ],
@@ -294562,17 +296643,14 @@
       ],
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/link-2",
-      "usedIn": [
-        "src/components/dm/group-save-tracker.tsx",
-        "src/components/player-screen/group-save-on-screen.tsx"
-      ]
+      "sourceUrl": "https://lucide.dev/icons/link-interlocked",
+      "usedIn": []
     },
     {
-      "id": "lucide/Link2Off",
+      "id": "lucide/LinkOff",
       "source": "lucide",
-      "componentName": "Link2Off",
-      "label": "Link 2 Off",
+      "componentName": "LinkOff",
+      "label": "Link Off",
       "description": "Useful for content management, files and records, and structured information.",
       "metadataConfidence": "source",
       "aliases": [],
@@ -294582,7 +296660,6 @@
         "record"
       ],
       "keywords": [
-        "2",
         "content",
         "data",
         "link",
@@ -294602,7 +296679,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/link-2-off",
+      "sourceUrl": "https://lucide.dev/icons/link-off",
       "usedIn": []
     },
     {
@@ -295644,6 +297721,43 @@
       "usedIn": []
     },
     {
+      "id": "lucide/ListXCorner",
+      "source": "lucide",
+      "componentName": "ListXCorner",
+      "label": "List X Corner",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "content",
+        "corner",
+        "data",
+        "list",
+        "record",
+        "x"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/list-x-corner",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Loader",
       "source": "lucide",
       "componentName": "Loader",
@@ -296506,6 +298620,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/mail-search",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/MailSend",
+      "source": "lucide",
+      "componentName": "MailSend",
+      "label": "Mail Send",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "mail",
+        "send"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/mail-send",
       "usedIn": []
     },
     {
@@ -301734,87 +303871,6 @@
       "usedIn": []
     },
     {
-      "id": "lucide/Navigation2",
-      "source": "lucide",
-      "componentName": "Navigation2",
-      "label": "Navigation 2",
-      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
-      "metadataConfidence": "source",
-      "aliases": [],
-      "associatedTerms": [
-        "back",
-        "direction",
-        "next",
-        "previous",
-        "wayfinding"
-      ],
-      "keywords": [
-        "2",
-        "back",
-        "direction",
-        "navigation",
-        "next",
-        "previous",
-        "wayfinding"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [
-        "ui/navigation"
-      ],
-      "useCases": [
-        "Navigation controls",
-        "Directional actions",
-        "Sorting or moving content"
-      ],
-      "classification": "useful",
-      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/navigation-2",
-      "usedIn": []
-    },
-    {
-      "id": "lucide/Navigation2Off",
-      "source": "lucide",
-      "componentName": "Navigation2Off",
-      "label": "Navigation 2 Off",
-      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
-      "metadataConfidence": "source",
-      "aliases": [],
-      "associatedTerms": [
-        "back",
-        "direction",
-        "next",
-        "previous",
-        "wayfinding"
-      ],
-      "keywords": [
-        "2",
-        "back",
-        "direction",
-        "navigation",
-        "next",
-        "off",
-        "previous",
-        "wayfinding"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [
-        "ui/navigation"
-      ],
-      "useCases": [
-        "Navigation controls",
-        "Directional actions",
-        "Sorting or moving content"
-      ],
-      "classification": "useful",
-      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/navigation-2-off",
-      "usedIn": []
-    },
-    {
       "id": "lucide/NavigationOff",
       "source": "lucide",
       "componentName": "NavigationOff",
@@ -301852,6 +303908,97 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/navigation-off",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/NavigationVertical",
+      "source": "lucide",
+      "componentName": "NavigationVertical",
+      "label": "Navigation Vertical",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "navigation-2"
+      ],
+      "associatedTerms": [
+        "navigation-2",
+        "back",
+        "direction",
+        "next",
+        "previous",
+        "wayfinding"
+      ],
+      "keywords": [
+        "2",
+        "back",
+        "direction",
+        "navigation",
+        "navigation-2",
+        "next",
+        "previous",
+        "vertical",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/navigation-vertical",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/NavigationVerticalOff",
+      "source": "lucide",
+      "componentName": "NavigationVerticalOff",
+      "label": "Navigation Vertical Off",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "navigation-2-off"
+      ],
+      "associatedTerms": [
+        "navigation-2-off",
+        "back",
+        "direction",
+        "next",
+        "previous",
+        "wayfinding"
+      ],
+      "keywords": [
+        "2",
+        "back",
+        "direction",
+        "navigation",
+        "navigation-2-off",
+        "next",
+        "off",
+        "previous",
+        "vertical",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/navigation-vertical-off",
       "usedIn": []
     },
     {
@@ -302605,6 +304752,51 @@
       "usedIn": []
     },
     {
+      "id": "lucide/PackageArrowBendUpLeft",
+      "source": "lucide",
+      "componentName": "PackageArrowBendUpLeft",
+      "label": "Package Arrow Bend Up Left",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "direction",
+        "navigation",
+        "back",
+        "next",
+        "previous",
+        "wayfinding"
+      ],
+      "keywords": [
+        "arrow",
+        "back",
+        "bend",
+        "direction",
+        "left",
+        "navigation",
+        "next",
+        "package",
+        "previous",
+        "up",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/package-arrow-bend-up-left",
+      "usedIn": []
+    },
+    {
       "id": "lucide/PackageCheck",
       "source": "lucide",
       "componentName": "PackageCheck",
@@ -302961,6 +305153,42 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/paint-bucket",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PaintGun",
+      "source": "lucide",
+      "componentName": "PaintGun",
+      "label": "Paint Gun",
+      "description": "Useful for modern or science-fiction weapons, explosions, and ammunition.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "firearm",
+        "modern",
+        "weapon"
+      ],
+      "keywords": [
+        "firearm",
+        "gun",
+        "modern",
+        "paint",
+        "weapon"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "modern/weapon"
+      ],
+      "useCases": [
+        "Modern or science-fiction weapons",
+        "Explosions",
+        "Ammunition"
+      ],
+      "classification": "questionable",
+      "classificationReason": "Specialized modern concept retained for possible administrative UI use.",
+      "sourceUrl": "https://lucide.dev/icons/paint-gun",
       "usedIn": []
     },
     {
@@ -303985,6 +306213,28 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Parallelogram",
+      "source": "lucide",
+      "componentName": "Parallelogram",
+      "label": "Parallelogram",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "parallelogram"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/parallelogram",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Parasol",
       "source": "lucide",
       "componentName": "Parasol",
@@ -304646,10 +306896,10 @@
       "usedIn": []
     },
     {
-      "id": "lucide/PersonStanding",
+      "id": "lucide/Person",
       "source": "lucide",
-      "componentName": "PersonStanding",
-      "label": "Person Standing",
+      "componentName": "Person",
+      "label": "Person",
       "description": "Useful for characters and npcs, party members, and people and roles.",
       "metadataConfidence": "source",
       "aliases": [],
@@ -304662,7 +306912,48 @@
         "character",
         "npc",
         "pc",
+        "person"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonArmsSpread",
+      "source": "lucide",
+      "componentName": "PersonArmsSpread",
+      "label": "Person Arms Spread",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "person-standing"
+      ],
+      "associatedTerms": [
+        "person-standing",
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "arms",
+        "character",
+        "npc",
+        "pc",
         "person",
+        "person-standing",
+        "spread",
         "standing"
       ],
       "sourceCategories": [
@@ -304678,7 +306969,438 @@
       ],
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/person-standing",
+      "sourceUrl": "https://lucide.dev/icons/person-arms-spread",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonCycling",
+      "source": "lucide",
+      "componentName": "PersonCycling",
+      "label": "Person Cycling",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "bike"
+      ],
+      "associatedTerms": [
+        "bike",
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "bike",
+        "character",
+        "cycling",
+        "npc",
+        "pc",
+        "person"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "questionable",
+      "classificationReason": "Manually classified as questionable from the /_icons review page.",
+      "sourceUrl": "https://lucide.dev/icons/person-cycling",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonEllipse",
+      "source": "lucide",
+      "componentName": "PersonEllipse",
+      "label": "Person Ellipse",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "ellipse",
+        "npc",
+        "pc",
+        "person"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-ellipse",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonHeight",
+      "source": "lucide",
+      "componentName": "PersonHeight",
+      "label": "Person Height",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "height",
+        "npc",
+        "pc",
+        "person"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-height",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonRunning",
+      "source": "lucide",
+      "componentName": "PersonRunning",
+      "label": "Person Running",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "running"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-running",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonsHoldingHands",
+      "source": "lucide",
+      "componentName": "PersonsHoldingHands",
+      "label": "Persons Holding Hands",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "hands",
+        "holding",
+        "persons"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/persons-holding-hands",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonSitting",
+      "source": "lucide",
+      "componentName": "PersonSitting",
+      "label": "Person Sitting",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "sitting"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-sitting",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonSwimming",
+      "source": "lucide",
+      "componentName": "PersonSwimming",
+      "label": "Person Swimming",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "swimming"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-swimming",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonWalking",
+      "source": "lucide",
+      "componentName": "PersonWalking",
+      "label": "Person Walking",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "walking"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-walking",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonWalkingCane",
+      "source": "lucide",
+      "componentName": "PersonWalkingCane",
+      "label": "Person Walking Cane",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "cane",
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "walking"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-walking-cane",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonWalkingStick",
+      "source": "lucide",
+      "componentName": "PersonWalkingStick",
+      "label": "Person Walking Stick",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "stick",
+        "walking"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-walking-stick",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonWheelchair",
+      "source": "lucide",
+      "componentName": "PersonWheelchair",
+      "label": "Person Wheelchair",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "wheelchair"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/person-wheelchair",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PersonWheelchairMobility",
+      "source": "lucide",
+      "componentName": "PersonWheelchairMobility",
+      "label": "Person Wheelchair Mobility",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "accessibility"
+      ],
+      "associatedTerms": [
+        "accessibility",
+        "character",
+        "npc",
+        "pc"
+      ],
+      "keywords": [
+        "accessibility",
+        "character",
+        "mobility",
+        "npc",
+        "pc",
+        "person",
+        "wheelchair"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "questionable",
+      "classificationReason": "Manually classified as questionable from the /_icons review page.",
+      "sourceUrl": "https://lucide.dev/icons/person-wheelchair-mobility",
       "usedIn": []
     },
     {
@@ -305461,6 +308183,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/plane-landing",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/PlaneOff",
+      "source": "lucide",
+      "componentName": "PlaneOff",
+      "label": "Plane Off",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "off",
+        "plane"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/plane-off",
       "usedIn": []
     },
     {
@@ -306991,6 +309736,87 @@
       ]
     },
     {
+      "id": "lucide/RectangleHorizontalPlay",
+      "source": "lucide",
+      "componentName": "RectangleHorizontalPlay",
+      "label": "Rectangle Horizontal Play",
+      "description": "Useful for media controls, audio or video content, and images and attachments.",
+      "metadataConfidence": "source",
+      "aliases": [
+        "rectangle-landscape-play"
+      ],
+      "associatedTerms": [
+        "rectangle-landscape-play",
+        "media",
+        "playback",
+        "sound"
+      ],
+      "keywords": [
+        "horizontal",
+        "landscape",
+        "media",
+        "play",
+        "playback",
+        "rectangle",
+        "rectangle-landscape-play",
+        "sound"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/media"
+      ],
+      "useCases": [
+        "Media controls",
+        "Audio or video content",
+        "Images and attachments"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/rectangle-horizontal-play",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/RectangleHorizontalPlus",
+      "source": "lucide",
+      "componentName": "RectangleHorizontalPlus",
+      "label": "Rectangle Horizontal Plus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "command",
+        "control",
+        "horizontal",
+        "interaction",
+        "operation",
+        "plus",
+        "rectangle"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/rectangle-horizontal-plus",
+      "usedIn": []
+    },
+    {
       "id": "lucide/RectangleVertical",
       "source": "lucide",
       "componentName": "RectangleVertical",
@@ -307011,6 +309837,50 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/rectangle-vertical",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/RectangleVerticalArrowDown",
+      "source": "lucide",
+      "componentName": "RectangleVerticalArrowDown",
+      "label": "Rectangle Vertical Arrow Down",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "direction",
+        "navigation",
+        "back",
+        "next",
+        "previous",
+        "wayfinding"
+      ],
+      "keywords": [
+        "arrow",
+        "back",
+        "direction",
+        "down",
+        "navigation",
+        "next",
+        "previous",
+        "rectangle",
+        "vertical",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/rectangle-vertical-arrow-down",
       "usedIn": []
     },
     {
@@ -308383,6 +311253,86 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Rows2PlusBottom",
+      "source": "lucide",
+      "componentName": "Rows2PlusBottom",
+      "label": "Rows 2 Plus Bottom",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "2",
+        "bottom",
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "plus",
+        "rows"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/rows-2-plus-bottom",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Rows2PlusTop",
+      "source": "lucide",
+      "componentName": "Rows2PlusTop",
+      "label": "Rows 2 Plus Top",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "2",
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "plus",
+        "rows",
+        "top"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/rows-2-plus-top",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Rows3",
       "source": "lucide",
       "componentName": "Rows3",
@@ -309580,6 +312530,28 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Screwdriver",
+      "source": "lucide",
+      "componentName": "Screwdriver",
+      "label": "Screwdriver",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "screwdriver"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/screwdriver",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Scroll",
       "source": "lucide",
       "componentName": "Scroll",
@@ -309871,6 +312843,44 @@
       "usedIn": []
     },
     {
+      "id": "lucide/SearchPlus",
+      "source": "lucide",
+      "componentName": "SearchPlus",
+      "label": "Search Plus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "plus",
+        "search"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/search-plus",
+      "usedIn": []
+    },
+    {
       "id": "lucide/SearchSlash",
       "source": "lucide",
       "componentName": "SearchSlash",
@@ -309906,6 +312916,44 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/search-slash",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SearchSparkles",
+      "source": "lucide",
+      "componentName": "SearchSparkles",
+      "label": "Search Sparkles",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "search",
+        "sparkles"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/search-sparkles",
       "usedIn": []
     },
     {
@@ -310640,6 +313688,68 @@
         "src/components/dm/encounter/stat-block-sections.tsx",
         "src/lib/ability-icons.tsx"
       ]
+    },
+    {
+      "id": "lucide/ShieldArrowRightEnter",
+      "source": "lucide",
+      "componentName": "ShieldArrowRightEnter",
+      "label": "Shield Arrow Right Enter",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "defense",
+        "protection",
+        "ward",
+        "direction",
+        "navigation",
+        "back",
+        "next",
+        "previous",
+        "wayfinding",
+        "attack",
+        "battle",
+        "combat"
+      ],
+      "keywords": [
+        "arrow",
+        "attack",
+        "back",
+        "battle",
+        "combat",
+        "damage",
+        "defense",
+        "direction",
+        "encounter",
+        "enter",
+        "navigation",
+        "next",
+        "previous",
+        "protection",
+        "right",
+        "shield",
+        "ward",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/combat",
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content",
+        "Combat events",
+        "Weapons and armor",
+        "Threats or victories"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/shield-arrow-right-enter",
+      "usedIn": []
     },
     {
       "id": "lucide/ShieldBan",
@@ -312091,6 +315201,28 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/shuffle",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Shuttlecock",
+      "source": "lucide",
+      "componentName": "Shuttlecock",
+      "label": "Shuttlecock",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "shuttlecock"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/shuttlecock",
       "usedIn": []
     },
     {
@@ -315043,8 +318175,13 @@
       "label": "Square Axis Horizontal",
       "description": "Useful for layout controls, view selection, and content arrangement.",
       "metadataConfidence": "source",
-      "aliases": [],
+      "aliases": [
+        "split-square-vertical",
+        "square-split-vertical"
+      ],
       "associatedTerms": [
+        "square-split-vertical",
+        "split-square-vertical",
         "arrange",
         "container",
         "position",
@@ -315056,7 +318193,11 @@
         "container",
         "horizontal",
         "position",
+        "split",
+        "split-square-vertical",
         "square",
+        "square-split-vertical",
+        "vertical",
         "view"
       ],
       "sourceCategories": [
@@ -315082,8 +318223,13 @@
       "label": "Square Axis Vertical",
       "description": "Useful for layout controls, view selection, and content arrangement.",
       "metadataConfidence": "source",
-      "aliases": [],
+      "aliases": [
+        "split-square-horizontal",
+        "square-split-horizontal"
+      ],
       "associatedTerms": [
+        "square-split-horizontal",
+        "split-square-horizontal",
         "arrange",
         "container",
         "position",
@@ -315093,8 +318239,12 @@
         "arrange",
         "axis",
         "container",
+        "horizontal",
         "position",
+        "split",
+        "split-square-horizontal",
         "square",
+        "square-split-horizontal",
         "vertical",
         "view"
       ],
@@ -317738,6 +320888,54 @@
       "usedIn": []
     },
     {
+      "id": "lucide/SquareList",
+      "source": "lucide",
+      "componentName": "SquareList",
+      "label": "Square List",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "arrange",
+        "container",
+        "content",
+        "data",
+        "list",
+        "position",
+        "record",
+        "square",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-list",
+      "usedIn": []
+    },
+    {
       "id": "lucide/SquareMenu",
       "source": "lucide",
       "componentName": "SquareMenu",
@@ -318536,6 +321734,57 @@
       ]
     },
     {
+      "id": "lucide/SquarePlusCorner",
+      "source": "lucide",
+      "componentName": "SquarePlusCorner",
+      "label": "Square Plus Corner",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "arrange",
+        "command",
+        "container",
+        "control",
+        "corner",
+        "interaction",
+        "operation",
+        "plus",
+        "position",
+        "square",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-plus-corner",
+      "usedIn": []
+    },
+    {
       "id": "lucide/SquarePower",
       "source": "lucide",
       "componentName": "SquarePower",
@@ -318861,90 +322110,6 @@
       "usedIn": []
     },
     {
-      "id": "lucide/SquareSplitHorizontal",
-      "source": "lucide",
-      "componentName": "SquareSplitHorizontal",
-      "label": "Square Split Horizontal",
-      "description": "Useful for layout controls, view selection, and content arrangement.",
-      "metadataConfidence": "source",
-      "aliases": [
-        "split-square-horizontal"
-      ],
-      "associatedTerms": [
-        "arrange",
-        "container",
-        "position",
-        "view"
-      ],
-      "keywords": [
-        "arrange",
-        "container",
-        "horizontal",
-        "position",
-        "split",
-        "split-square-horizontal",
-        "square",
-        "view"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [
-        "ui/layout"
-      ],
-      "useCases": [
-        "Layout controls",
-        "View selection",
-        "Content arrangement"
-      ],
-      "classification": "useful",
-      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/square-split-horizontal",
-      "usedIn": []
-    },
-    {
-      "id": "lucide/SquareSplitVertical",
-      "source": "lucide",
-      "componentName": "SquareSplitVertical",
-      "label": "Square Split Vertical",
-      "description": "Useful for layout controls, view selection, and content arrangement.",
-      "metadataConfidence": "source",
-      "aliases": [
-        "split-square-vertical"
-      ],
-      "associatedTerms": [
-        "arrange",
-        "container",
-        "position",
-        "view"
-      ],
-      "keywords": [
-        "arrange",
-        "container",
-        "position",
-        "split",
-        "split-square-vertical",
-        "square",
-        "vertical",
-        "view"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [
-        "ui/layout"
-      ],
-      "useCases": [
-        "Layout controls",
-        "View selection",
-        "Content arrangement"
-      ],
-      "classification": "useful",
-      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/square-split-vertical",
-      "usedIn": []
-    },
-    {
       "id": "lucide/SquareSquare",
       "source": "lucide",
       "componentName": "SquareSquare",
@@ -319257,6 +322422,465 @@
       "usedIn": []
     },
     {
+      "id": "lucide/SquareTextAlignBottomCenter",
+      "source": "lucide",
+      "componentName": "SquareTextAlignBottomCenter",
+      "label": "Square Text Align Bottom Center",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "bottom",
+        "center",
+        "container",
+        "content",
+        "data",
+        "position",
+        "record",
+        "square",
+        "text",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-bottom-center",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignBottomLeft",
+      "source": "lucide",
+      "componentName": "SquareTextAlignBottomLeft",
+      "label": "Square Text Align Bottom Left",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "bottom",
+        "container",
+        "content",
+        "data",
+        "left",
+        "position",
+        "record",
+        "square",
+        "text",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-bottom-left",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignBottomRight",
+      "source": "lucide",
+      "componentName": "SquareTextAlignBottomRight",
+      "label": "Square Text Align Bottom Right",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "bottom",
+        "container",
+        "content",
+        "data",
+        "position",
+        "record",
+        "right",
+        "square",
+        "text",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-bottom-right",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignMiddleCenter",
+      "source": "lucide",
+      "componentName": "SquareTextAlignMiddleCenter",
+      "label": "Square Text Align Middle Center",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "center",
+        "container",
+        "content",
+        "data",
+        "middle",
+        "position",
+        "record",
+        "square",
+        "text",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-middle-center",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignMiddleLeft",
+      "source": "lucide",
+      "componentName": "SquareTextAlignMiddleLeft",
+      "label": "Square Text Align Middle Left",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "container",
+        "content",
+        "data",
+        "left",
+        "middle",
+        "position",
+        "record",
+        "square",
+        "text",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-middle-left",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignMiddleRight",
+      "source": "lucide",
+      "componentName": "SquareTextAlignMiddleRight",
+      "label": "Square Text Align Middle Right",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "container",
+        "content",
+        "data",
+        "middle",
+        "position",
+        "record",
+        "right",
+        "square",
+        "text",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-middle-right",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignTopCenter",
+      "source": "lucide",
+      "componentName": "SquareTextAlignTopCenter",
+      "label": "Square Text Align Top Center",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "center",
+        "container",
+        "content",
+        "data",
+        "position",
+        "record",
+        "square",
+        "text",
+        "top",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-top-center",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignTopLeft",
+      "source": "lucide",
+      "componentName": "SquareTextAlignTopLeft",
+      "label": "Square Text Align Top Left",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "container",
+        "content",
+        "data",
+        "left",
+        "position",
+        "record",
+        "square",
+        "text",
+        "top",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-top-left",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SquareTextAlignTopRight",
+      "source": "lucide",
+      "componentName": "SquareTextAlignTopRight",
+      "label": "Square Text Align Top Right",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record",
+        "arrange",
+        "container",
+        "position",
+        "view"
+      ],
+      "keywords": [
+        "align",
+        "arrange",
+        "container",
+        "content",
+        "data",
+        "position",
+        "record",
+        "right",
+        "square",
+        "text",
+        "top",
+        "view"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content",
+        "ui/layout"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information",
+        "Layout controls",
+        "View selection",
+        "Content arrangement"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/square-text-align-top-right",
+      "usedIn": []
+    },
+    {
       "id": "lucide/SquareUser",
       "source": "lucide",
       "componentName": "SquareUser",
@@ -319471,6 +323095,94 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/squirrel",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/StairsArrowDownLeft",
+      "source": "lucide",
+      "componentName": "StairsArrowDownLeft",
+      "label": "Stairs Arrow Down Left",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "direction",
+        "navigation",
+        "back",
+        "next",
+        "previous",
+        "wayfinding"
+      ],
+      "keywords": [
+        "arrow",
+        "back",
+        "direction",
+        "down",
+        "left",
+        "navigation",
+        "next",
+        "previous",
+        "stairs",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/stairs-arrow-down-left",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/StairsArrowUpRight",
+      "source": "lucide",
+      "componentName": "StairsArrowUpRight",
+      "label": "Stairs Arrow Up Right",
+      "description": "Useful for navigation controls, directional actions, and sorting or moving content.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "direction",
+        "navigation",
+        "back",
+        "next",
+        "previous",
+        "wayfinding"
+      ],
+      "keywords": [
+        "arrow",
+        "back",
+        "direction",
+        "navigation",
+        "next",
+        "previous",
+        "right",
+        "stairs",
+        "up",
+        "wayfinding"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/navigation"
+      ],
+      "useCases": [
+        "Navigation controls",
+        "Directional actions",
+        "Sorting or moving content"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/stairs-arrow-up-right",
       "usedIn": []
     },
     {
@@ -319823,6 +323535,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/star-x",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/SteeringWheel",
+      "source": "lucide",
+      "componentName": "SteeringWheel",
+      "label": "Steering Wheel",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "steering",
+        "wheel"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/steering-wheel",
       "usedIn": []
     },
     {
@@ -321215,6 +324950,42 @@
       "usedIn": []
     },
     {
+      "id": "lucide/TableDictionary",
+      "source": "lucide",
+      "componentName": "TableDictionary",
+      "label": "Table Dictionary",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "content",
+        "data",
+        "dictionary",
+        "record",
+        "table"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/table-dictionary",
+      "usedIn": []
+    },
+    {
       "id": "lucide/TableOfContents",
       "source": "lucide",
       "componentName": "TableOfContents",
@@ -321344,6 +325115,42 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/tablet",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/TableTennis",
+      "source": "lucide",
+      "componentName": "TableTennis",
+      "label": "Table Tennis",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "content",
+        "data",
+        "record",
+        "table",
+        "tennis"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/table-tennis",
       "usedIn": []
     },
     {
@@ -321746,6 +325553,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/telescope",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/TennisBall",
+      "source": "lucide",
+      "componentName": "TennisBall",
+      "label": "Tennis Ball",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "ball",
+        "tennis"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/tennis-ball",
       "usedIn": []
     },
     {
@@ -323574,6 +327404,30 @@
       "usedIn": []
     },
     {
+      "id": "lucide/TrainHighSpeed",
+      "source": "lucide",
+      "componentName": "TrainHighSpeed",
+      "label": "Train High Speed",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "high",
+        "speed",
+        "train"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "questionable",
+      "classificationReason": "Specialized modern concept retained for possible administrative UI use.",
+      "sourceUrl": "https://lucide.dev/icons/train-high-speed",
+      "usedIn": []
+    },
+    {
       "id": "lucide/TrainTrack",
       "source": "lucide",
       "componentName": "TrainTrack",
@@ -323689,6 +327543,58 @@
       "usedIn": [
         "src/components/player-screen/dock/history-list.tsx"
       ]
+    },
+    {
+      "id": "lucide/TrashLeaf",
+      "source": "lucide",
+      "componentName": "TrashLeaf",
+      "label": "Trash Leaf",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "element",
+        "nature",
+        "season",
+        "terrain",
+        "weather"
+      ],
+      "keywords": [
+        "command",
+        "control",
+        "element",
+        "interaction",
+        "leaf",
+        "nature",
+        "operation",
+        "season",
+        "terrain",
+        "trash",
+        "weather"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "nature/weather",
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Nature and wilderness",
+        "Weather or seasons",
+        "Elemental effects"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/trash-leaf",
+      "usedIn": []
     },
     {
       "id": "lucide/TrashOff",
@@ -324098,6 +328004,28 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/trophy",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/Trowel",
+      "source": "lucide",
+      "componentName": "Trowel",
+      "label": "Trowel",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "trowel"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/trowel",
       "usedIn": []
     },
     {
@@ -324613,56 +328541,6 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/university",
       "usedIn": []
-    },
-    {
-      "id": "lucide/Unlink",
-      "source": "lucide",
-      "componentName": "Unlink",
-      "label": "Unlink",
-      "description": "No additional semantic associations are available; review the visual before use.",
-      "metadataConfidence": "source",
-      "aliases": [],
-      "associatedTerms": [],
-      "keywords": [
-        "unlink"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [],
-      "useCases": [],
-      "classification": "useful",
-      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/unlink",
-      "usedIn": [
-        "src/components/player-sheet/status-banner.tsx"
-      ]
-    },
-    {
-      "id": "lucide/Unlink2",
-      "source": "lucide",
-      "componentName": "Unlink2",
-      "label": "Unlink 2",
-      "description": "No additional semantic associations are available; review the visual before use.",
-      "metadataConfidence": "source",
-      "aliases": [],
-      "associatedTerms": [],
-      "keywords": [
-        "2",
-        "unlink"
-      ],
-      "sourceCategories": [
-        "lucide/canonical"
-      ],
-      "categories": [],
-      "useCases": [],
-      "classification": "useful",
-      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
-      "sourceUrl": "https://lucide.dev/icons/unlink-2",
-      "usedIn": [
-        "src/components/dm/group-save-tracker.tsx",
-        "src/components/player-screen/group-save-on-screen.tsx"
-      ]
     },
     {
       "id": "lucide/Unplug",
@@ -325270,6 +329148,55 @@
       ]
     },
     {
+      "id": "lucide/UserQuestionMark",
+      "source": "lucide",
+      "componentName": "UserQuestionMark",
+      "label": "User Question Mark",
+      "description": "Useful for status messages, notifications, and validation feedback.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "feedback",
+        "notification",
+        "state",
+        "character",
+        "npc",
+        "pc",
+        "person"
+      ],
+      "keywords": [
+        "character",
+        "feedback",
+        "mark",
+        "notification",
+        "npc",
+        "pc",
+        "person",
+        "question",
+        "state",
+        "user"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person",
+        "ui/status"
+      ],
+      "useCases": [
+        "Status messages",
+        "Notifications",
+        "Validation feedback",
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/user-question-mark",
+      "usedIn": []
+    },
+    {
       "id": "lucide/UserRound",
       "source": "lucide",
       "componentName": "UserRound",
@@ -325436,6 +329363,59 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/user-round-check",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/UserRoundClock",
+      "source": "lucide",
+      "componentName": "UserRoundClock",
+      "label": "User Round Clock",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "character",
+        "clock",
+        "date",
+        "duration",
+        "npc",
+        "pc",
+        "person",
+        "round",
+        "session",
+        "time",
+        "timeline",
+        "user"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person",
+        "event/time"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles",
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/user-round-clock",
       "usedIn": []
     },
     {
@@ -325786,6 +329766,56 @@
       "usedIn": []
     },
     {
+      "id": "lucide/UserRoundQuestionMark",
+      "source": "lucide",
+      "componentName": "UserRoundQuestionMark",
+      "label": "User Round Question Mark",
+      "description": "Useful for status messages, notifications, and validation feedback.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "feedback",
+        "notification",
+        "state",
+        "character",
+        "npc",
+        "pc",
+        "person"
+      ],
+      "keywords": [
+        "character",
+        "feedback",
+        "mark",
+        "notification",
+        "npc",
+        "pc",
+        "person",
+        "question",
+        "round",
+        "state",
+        "user"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person",
+        "ui/status"
+      ],
+      "useCases": [
+        "Status messages",
+        "Notifications",
+        "Validation feedback",
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/user-round-question-mark",
+      "usedIn": []
+    },
+    {
       "id": "lucide/UserRoundSearch",
       "source": "lucide",
       "componentName": "UserRoundSearch",
@@ -325946,6 +329976,45 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/user-round-star",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/UserRoundStethoscope",
+      "source": "lucide",
+      "componentName": "UserRoundStethoscope",
+      "label": "User Round Stethoscope",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc",
+        "person"
+      ],
+      "keywords": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "round",
+        "stethoscope",
+        "user"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/user-round-stethoscope",
       "usedIn": []
     },
     {
@@ -326919,6 +330988,28 @@
       "usedIn": []
     },
     {
+      "id": "lucide/Volcano",
+      "source": "lucide",
+      "componentName": "Volcano",
+      "label": "Volcano",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "volcano"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/volcano",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Volleyball",
       "source": "lucide",
       "componentName": "Volleyball",
@@ -327319,6 +331410,28 @@
         "src/components/dm/encounter/spell-slots.tsx",
         "src/components/search/site-group-visual.ts"
       ]
+    },
+    {
+      "id": "lucide/Wardrobe",
+      "source": "lucide",
+      "componentName": "Wardrobe",
+      "label": "Wardrobe",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "wardrobe"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/wardrobe",
+      "usedIn": []
     },
     {
       "id": "lucide/Warehouse",
