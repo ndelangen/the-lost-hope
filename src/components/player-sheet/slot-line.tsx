@@ -1,4 +1,5 @@
 import { ChevronDown, Sparkle, Undo2 } from 'lucide-react'
+import { useState } from 'react'
 
 import { SlotPips } from '#/components/slot-pips'
 import {
@@ -70,21 +71,27 @@ function comesBack({ pact, slots }: TabProps['sheet']) {
 }
 
 /**
- * The spell slots left at every level, on one line above what you can do: a filled dot is a slot
- * you still have. Tap it to fix a count and to read what brings slots back.
+ * The spell slots left at every level, on one line under your hit points, so they stay in view
+ * while you scroll to a spell: a filled dot is a slot you still have. Tap it to fix a count and to
+ * read what brings slots back; the spell you have open stays open.
  */
-export function SlotLine({ sheet, state, open, onOpen, act, quiet }: TabProps) {
+export function SlotLine({
+  sheet,
+  state,
+  act,
+  quiet,
+}: Pick<TabProps, 'sheet' | 'state' | 'act' | 'quiet'>) {
+  const [isOpen, setOpen] = useState(false)
   const rows = slotRows({ sheet, state })
   if (!rows.length) return null
-  const isOpen = open === 'slots'
   return (
-    <section className="bg-card rounded-2xl border md:col-span-2">
+    <section className="bg-card min-w-0 rounded-2xl border-2">
       <button
         type="button"
         aria-expanded={isOpen}
         aria-label={`Spell slots you have left: ${rows.map(({ name, left, max }) => `${name}, ${left} of ${max}`).join('; ')}. Tap to fix a count.`}
-        onClick={() => onOpen('slots')}
-        className="flex min-h-12 w-full cursor-pointer items-center gap-2.5 px-3 py-1.5 text-left"
+        onClick={() => setOpen((value) => !value)}
+        className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 px-3 py-1 text-left"
       >
         <Sparkle aria-hidden className="size-4 shrink-0" />
         <span className="grid shrink-0 leading-tight">
@@ -113,7 +120,8 @@ export function SlotLine({ sheet, state, open, onOpen, act, quiet }: TabProps) {
         />
       </button>
       {isOpen ? (
-        <div className="grid gap-2 border-t pb-3">
+        // It stands in the pinned top of the sheet, so what does not fit scrolls inside it.
+        <div className="grid max-h-[45dvh] gap-2 overflow-y-auto overscroll-contain border-t pb-3">
           <p className="px-3 pt-2 text-sm">{comesBack(sheet)}</p>
           <ul className="divide-border m-0 list-none divide-y border-y p-0">
             {rows.map(({ key, name, left, max, spend, giveBack }) => (

@@ -34,7 +34,6 @@ import { EffectsSection } from './effects-section'
 import { Hint, Inline, RowList, SheetSection } from './layout'
 import { NumbersStrip } from './numbers-strip'
 import { SavesGrid } from './saves-grid'
-import { SlotLine } from './slot-line'
 import { COLUMN, type TabProps } from './tab-props'
 import { TONE_TEXT } from './tones'
 
@@ -58,7 +57,7 @@ const BASIC_ACTIONS: readonly RuleKey[] = [
  * The Combat panel answers "what can I do right now?": everything you can do as three lists
  * (damage first and on screen without scrolling, then healing and utility), each row showing what
  * it costs on your turn and dimmed with the reason when it can't be done at this moment, beside
- * what is on you. The slots you have left stand right above. Whose turn it is stays with the table.
+ * what is on you. The slots you have left stand in the top of the sheet. Whose turn it is stays with the table.
  */
 export function CombatTab({
   catalogue,
@@ -172,19 +171,16 @@ export function CombatTab({
           {blocked}
         </p>
       ) : null}
-      <div className="grid gap-1.5 md:col-span-2">
-        <SlotLine {...tab} />
-        {sheet.known.length ? (
-          <button
-            type="button"
-            onClick={onPrepare}
-            className="text-muted-foreground -my-1 flex min-h-9 cursor-pointer items-center gap-1.5 justify-self-end px-1 text-[13px] font-semibold underline underline-offset-2"
-          >
-            <ListChecks aria-hidden className="size-4" /> Prepared spells: {state.prepared.length}{' '}
-            of {sheet.preparedLimit}
-          </button>
-        ) : null}
-      </div>
+      {sheet.known.length ? (
+        <button
+          type="button"
+          onClick={onPrepare}
+          className="text-muted-foreground -my-2.5 flex min-h-9 cursor-pointer items-center gap-1.5 justify-self-end px-1 text-[13px] font-semibold underline underline-offset-2 md:col-span-2"
+        >
+          <ListChecks aria-hidden className="size-4" /> Prepared spells: {state.prepared.length} of{' '}
+          {sheet.preparedLimit}
+        </button>
+      ) : null}
       {/* Your action and your bonus action come first at every width: on a phone before what is
           on you, and from tablet width side by side across both columns. */}
       <div className="grid min-w-0 grid-cols-1 gap-[18px] md:col-span-2 md:grid-cols-2 md:items-start">

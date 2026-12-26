@@ -44,7 +44,7 @@ export function ConcentrationSection({
     return (
       <p
         id={CONCENTRATION_ID}
-        className="text-muted-foreground flex scroll-mt-40 items-center gap-2 rounded-xl border border-dashed px-3 py-2 text-sm md:col-span-2"
+        className="text-muted-foreground flex scroll-mt-52 items-center gap-2 rounded-xl border border-dashed px-3 py-2 text-sm md:col-span-2"
       >
         <Focus aria-hidden className="size-4 shrink-0" />
         <span>
@@ -56,7 +56,7 @@ export function ConcentrationSection({
     <section
       id={CONCENTRATION_ID}
       aria-label="Concentration"
-      className={cn('grid scroll-mt-40 gap-2 rounded-2xl border-2 p-3 md:col-span-2', TONES.conc)}
+      className={cn('grid scroll-mt-52 gap-2 rounded-2xl border-2 p-3 md:col-span-2', TONES.conc)}
     >
       <div className="flex items-center gap-2">
         <Focus aria-hidden className={cn('size-5 shrink-0', TONE_TEXT.conc)} />

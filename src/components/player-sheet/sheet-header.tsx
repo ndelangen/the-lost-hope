@@ -26,7 +26,7 @@ const ICON_BUTTON =
 /**
  * The top of the sheet, always in reach: who you are, whether your changes are saved, your undo
  * history and settings, your hit points as one big button, and your AC, which opens what makes it up. The HP pad opens right
- * under it.
+ * under it, and the spell slots left stand below.
  */
 export function SheetHeader({
   name,
@@ -50,6 +50,7 @@ export function SheetHeader({
   onEnd,
   onTogglePad,
   onSwitch,
+  slots,
   children,
 }: {
   name: string
@@ -79,6 +80,8 @@ export function SheetHeader({
   /** Leave out when hit points are changed somewhere else: the box then only shows them. */
   onTogglePad?: () => void
   onSwitch: () => void
+  /** The spell slots left, on the panels where spells are cast. */
+  slots?: ReactNode
   children?: ReactNode
 }) {
   const low = hp <= maxHp / 4
@@ -89,7 +92,10 @@ export function SheetHeader({
     <header
       className={cn(
         'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
-        loose ? 'static' : 'sticky top-[env(safe-area-inset-top)]',
+        loose
+          ? 'static'
+          : // On a phone held sideways it would cover half the screen: there it scrolls away.
+            'sticky top-[env(safe-area-inset-top)] [@media(max-height:500px)]:static',
       )}
     >
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">
@@ -242,6 +248,7 @@ export function SheetHeader({
           </div>
         ))}
         {children}
+        {slots}
       </div>
     </header>
   )
