@@ -26,11 +26,9 @@ export default createNPC({
   ],
   background: [
     [
-      'Play her blunt and busy. She takes things out of people’s hands to look at them, and talks to the object instead of its owner.',
+      'Play her cheerful and busy. She takes things out of people’s hands to look at them, and talks to the object instead of its owner.',
     ],
-    [
-      'She has mended the same steel all her life and knows it is getting thinner. She says so only if someone who works with metal asks her straight.',
-    ],
+    ['To her a broken thing is good news: it means an evening of mending with friends.'],
   ],
   stats: refs.creatures.tough,
 })

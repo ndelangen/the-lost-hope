@@ -14,20 +14,16 @@ export default createNPC({
   ],
   motivations: [
     [
-      'To hear that his mold tastes good, and to get ',
+      'To hear that his mold tastes good, and to dance at the wedding of ',
       refs.npcs.dobb,
-      ' married so the boy will pay attention to his trays.',
+      ', whenever ',
+      refs.npcs.nessa,
+      ' says yes.',
     ],
   ],
   background: [
     ['Play him as a proud father, of the mold. He speaks softly near the young trays.'],
-    [
-      'He gives ',
-      refs.npcs.dobb,
-      ' advice on winning ',
-      refs.npcs.nessa,
-      '. All of it is about mold.',
-    ],
+    ['He gives ', refs.npcs.dobb, ' advice on love. All of it is about mold.'],
   ],
   stats: refs.creatures.commoner,
 })

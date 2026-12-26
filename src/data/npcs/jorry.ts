@@ -12,13 +12,17 @@ export default createNPC({
       '. A big, gentle man who feeds the captives, changes their water and hums to them.',
     ],
   ],
-  motivations: [['To make their stay comfortable. It is the only part he gets to decide.']],
+  motivations: [
+    ['To make their stay as nice as it can be. He thinks of them as guests, like the party.'],
+  ],
   background: [
-    ['Play him kind, and unable to meet anyone’s eye. He changes the subject to feeding times.'],
     [
-      'He asks every captive for its name and remembers all of them. He has never told anyone. He gives ',
+      'Play him sweet and completely at ease. He introduces the party to the captives and the captives to the party.',
+    ],
+    [
+      'He has never wondered whether it is wrong. The master eats, as everyone eats. Afterwards he brings ',
       refs.npcs.carrow,
-      ' the bones afterwards, because he would rather see them made into something.',
+      ' the bones, so she can make something pretty.',
     ],
   ],
   stats: refs.creatures.commoner,

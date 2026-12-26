@@ -16,14 +16,18 @@ export default createNPC({
     [
       'He and ',
       refs.npcs.ubby,
-      ' have argued for thirty years over who gets the best of the seaweed. They eat side by side every night.',
+      ' have been best friends for thirty years. Each keeps the nicest seaweed aside for the other.',
     ],
   ],
-  motivations: [['To make one drink that somebody asks for a second cup of.']],
-  background: [
-    ['Play him hopeful. He watches your face while you swallow.'],
+  motivations: [
     [
-      'The 0.0 version was a batch that went wrong. Everyone was too kind to tell him, so he kept making it.',
+      'To pour for everyone. He thinks his drink is the best in the world, and as far as he knows it is.',
+    ],
+  ],
+  background: [
+    ['Play him beaming. He fills your cup again before it is empty, whatever your face says.'],
+    [
+      'The 0.0 version is for the little ones, and for anyone who works on the machines that day. Everyone toasts together.',
     ],
   ],
   stats: refs.creatures.commoner,

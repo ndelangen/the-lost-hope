@@ -17,16 +17,14 @@ export default createNPC({
     ],
   ],
   motivations: [
-    [
-      'To help the few who took Arcane Dust. She does not know how, and hopes somebody from outside does.',
-    ],
+    ['To send everyone home feeling better than they came in. Most people visit her for a chat.'],
   ],
   background: [
-    ['Play her calm. She asks a question, waits, and lets the silence do the work.'],
     [
-      'The people who took the Dust sit in her back room. They are fed, washed and kept company. One of them is the brother of ',
-      refs.npcs.kettil,
-      ', who no longer knows him.',
+      'Play her as everybody’s favourite aunt. She hands you something warm to hold and asks how you slept.',
+    ],
+    [
+      'The few who tried Arcane Dust live in her back room. Neighbours drop in all day to sit with them, and nobody blames them for it.',
     ],
   ],
   stats: refs.creatures.commoner,

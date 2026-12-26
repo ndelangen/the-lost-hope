@@ -24,7 +24,7 @@ export default createNPC({
       'Play her delighted and a bit too close. She turns people’s chins to the light without asking.',
     ],
     [
-      'The mermaid bone for the chair came out of the steel doors by the pool, the morning after a full moon. She thinks it is a shame to waste it, and says so quite cheerfully.',
+      'The mermaid bone for the chair came out of the steel doors by the pool, the morning after a full moon. She sees nothing sad in it. Nothing in the Caves is ever wasted.',
     ],
   ],
   stats: refs.creatures.commoner,

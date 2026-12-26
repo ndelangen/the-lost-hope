@@ -21,7 +21,7 @@ export default createNPC({
   ],
   background: [
     [
-      'Play her easy and fearless, and always dripping. She stands on the edge of the pool while her father begs her not to.',
+      'Play her easy and fearless, and always dripping. She stands on the very edge of the pool, and her father pretends not to look.',
     ],
     [
       'She knows the chains better than anyone, which link is worn and how long it would take to cut one.',

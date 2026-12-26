@@ -14,15 +14,17 @@ export default createNPC({
   ],
   motivations: [
     [
-      'To weave something that is not grey. She has one pattern, the three eyes, and has made it all her life. ',
+      'To see everyone warm and well dressed. She has woven one pattern all her life, the three eyes, and still thinks it is lovely. A second one would be a treat for her and ',
       refs.npcs.nessa,
-      ' keeps asking for another, and Yarra would love to give her one.',
+      ' both.',
     ],
   ],
   background: [
-    ['Play her dry and exact. She pinches the cloth of every guest’s clothes and sighs.'],
     [
-      'She has never seen a flower, a bird or a tree. A guest who draws one gives her a year of work, and the whole Caves will be wearing it.',
+      'Play her warm and exact. She strokes the cloth of every guest’s clothes and calls the other weavers over to feel it.',
+    ],
+    [
+      'She has never seen a flower, a bird or a tree. A guest who draws one makes her year, and the whole Caves will be wearing it.',
     ],
   ],
   stats: refs.creatures.commoner,

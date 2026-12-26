@@ -12,15 +12,15 @@ export default createNPC({
       '. He counts every barrel in and every barrel out, out loud, and keeps the lamps of the Caves burning.',
     ],
   ],
-  motivations: [['To keep the lights on, and to keep the barrels shut. His brother opened one.']],
-  background: [
+  motivations: [
     [
-      'Play him friendly until someone touches a barrel. Then he goes quiet, stands in front of it and says no.',
+      'To keep everyone warm and lit. He thinks he has the best job in the Caves, and everyone he knows thinks the same of theirs.',
     ],
+  ],
+  background: [
+    ['Play him proud and chatty. He pats the machine as he passes, and thanks it.'],
     [
-      'He visits his brother in ',
-      refs.locations.the_quiet_rooms,
-      ' every day and introduces himself again each time.',
+      'He knows the barrels are not for people, because the master says so. It has never bothered him.',
     ],
   ],
   stats: refs.creatures.commoner,

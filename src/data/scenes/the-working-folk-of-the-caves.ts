@@ -45,6 +45,9 @@ export default createScene({
     [
       'You do not need all of it. Two or three visits of about five minutes each is plenty for one night. Skip straight to the person they ask for, and drop the rest.',
     ],
+    [
+      'Play everyone as happy. They like their work and each other, and nobody complains, competes or hints at trouble. Let the players notice what is wrong by themselves.',
+    ],
   ],
   beats: [
     {
@@ -84,7 +87,11 @@ export default createScene({
         },
         {
           speaker: refs.npcs.rukka,
-          say: [['Who did this to you, then? Not you. I’m talking to the sword.']],
+          say: [
+            [
+              'Oh, you poor thing, we’ll have you right by breakfast! Not you, dear. I’m talking to the sword.',
+            ],
+          ],
         },
         {
           note: [
@@ -107,7 +114,7 @@ export default createScene({
               libraryRefs.equipment.rope,
               '. With ',
               refs.pcs.auren,
-              ' she talks shop, and he hears that the steel is getting thinner.',
+              ' she talks shop until the lamps go down, and tells everyone at breakfast about her new friend.',
             ],
           ],
         },
@@ -130,11 +137,18 @@ export default createScene({
           do: [
             [
               refs.npcs.wort,
-              ' has the cups poured before they are through the door. He leans in and watches them swallow.',
+              ' has the cups poured before they are through the door. The whole room raises a cup with them.',
             ],
           ],
         },
-        { speaker: refs.npcs.wort, say: [['Well? No, don’t be polite. Well, be a bit polite.']] },
+        {
+          speaker: refs.npcs.wort,
+          say: [
+            [
+              'There! Best drink in the world, that. What do you have at home? Almost as good, I bet!',
+            ],
+          ],
+        },
         {
           note: [
             [
@@ -179,9 +193,9 @@ export default createScene({
           do: [
             [
               refs.npcs.yarra,
-              ' is already measuring them by eye. At the next loom ',
+              ' is already measuring them by eye. The weavers are singing. At the next loom ',
               refs.npcs.nessa,
-              ' looks up, hoping for something new.',
+              ' waves.',
             ],
           ],
         },
@@ -222,13 +236,17 @@ export default createScene({
           do: [
             [
               refs.npcs.ossa,
-              ' sits them on a cot and looks at them quietly until they tell her what is really wrong.',
+              ' sits them on a cot, looks them over and presses a warm cup into their hands.',
             ],
           ],
         },
         {
           speaker: refs.npcs.ossa,
-          say: [['There. And the other thing? The one you weren’t going to mention.']],
+          say: [
+            [
+              'There we are. You’ve come such a long way! Have you eaten? Did you sleep? Show me where it hurts.',
+            ],
+          ],
         },
         {
           note: [
@@ -236,7 +254,7 @@ export default createScene({
               'Her help: she dresses wounds, and gives the party three jars of salve. Rubbing one in is a Bonus Action and gives back 2d4 + 2 hit points, like a Potion of Healing. Three is all she can spare.',
             ],
             [
-              'What she would like: anything they know about Arcane Dust and how to help someone who took it.',
+              'What she would like: to hear what people do up there when they are ill. She writes down every remedy, silly ones too.',
             ],
           ],
         },
@@ -244,12 +262,12 @@ export default createScene({
       outcomes: [
         {
           icon: 'gi/GiHealing',
-          when: [['They ask to see the people in the back room, or offer to help.']],
+          when: [['They ask about the people in the back room.']],
           response: [
             [
-              'A few people sit there, clean and cared for, looking at nothing. One of them says good morning to everyone, every time. The party cannot cure them tonight, but sitting with them and telling them a story means the world to ',
+              'A few people sit there, clean and cared for, a little far away. A neighbour is telling them about the feast and makes room on the bench. ',
               refs.npcs.ossa,
-              '.',
+              ' says they tried the Dust and went a bit quiet, so now people come to them instead.',
             ],
           ],
         },
@@ -296,9 +314,9 @@ export default createScene({
           when: [['They get talking to ', refs.npcs.dobb, '.']],
           response: [
             [
-              'He sighs about ',
+              'He is off to ask ',
               refs.npcs.nessa,
-              '. How to help him is in ',
+              ' again tonight, and is sure this is the one. How to help him is in ',
               refs.scenes.welcomed_like_royalty,
               '.',
             ],
@@ -342,7 +360,7 @@ export default createScene({
           when: [['They want some Dust, or try to take a barrel.']],
           response: [
             [
-              'He stands in front of it and says no, kindly. If they press him he tells them about his brother. If a barrel goes missing he knows at the next count, and comes to ask for it back. He never fights.',
+              'He laughs and says that is for the machine, not for people: it makes you go quiet, and then you miss supper. If a barrel goes missing he notices at the next count, and comes to ask if anyone has seen it.',
             ],
           ],
         },
@@ -370,7 +388,7 @@ export default createScene({
           note: [
             ['Her help: a small portrait of one of them, carved in shell.'],
             [
-              'What she would like: that they sit still and tell her about someone they miss. She carves that person too.',
+              'What she would like: that they sit still and tell her about someone they love. She carves that person too.',
             ],
           ],
         },
@@ -381,7 +399,7 @@ export default createScene({
           when: [['They ask where the mermaid bones come from.']],
           response: [
             [
-              'She tells them, cheerfully, and shows them the steel doors. This is a dark moment, so give it a second of silence. ',
+              'She tells them, as cheerfully as everything else, and shows them the steel doors. Say it lightly and move on. The horror is for the players, never for her. ',
               refs.npcs.jorry,
               ' is on the other side.',
             ],
@@ -397,9 +415,9 @@ export default createScene({
           do: [
             [
               refs.npcs.tarrow,
-              ' climbs out of the pool, streaming water, and grins. Behind her ',
+              ' climbs out of the pool, streaming water, and grins. ',
               refs.npcs.old_brack,
-              ' covers his eyes.',
+              ' hands her a towel and mops up after her, beaming.',
             ],
           ],
         },
@@ -407,7 +425,7 @@ export default createScene({
           speaker: refs.npcs.tarrow,
           say: [
             [
-              'Want to see it from the outside? Chew this, hold the rope, and don’t let go. Dad, they’re fine!',
+              'Want to see it from the outside? Chew this, hold the rope, and don’t let go. Dad’ll keep supper warm!',
             ],
           ],
         },
@@ -456,7 +474,7 @@ export default createScene({
             [
               'Forty children sit in rows on the floor, and stop being in rows when they see the party. ',
               refs.npcs.lissel,
-              ' gives up at once.',
+              ' laughs and lets them.',
             ],
           ],
         },
@@ -497,15 +515,25 @@ export default createScene({
           do: [
             [
               refs.npcs.jorry,
-              ' is feeding something with large, clever eyes, and humming to it. He stops when he sees them.',
+              ' is feeding something with large, clever eyes, and humming to it. He waves them over.',
             ],
           ],
         },
         {
           speaker: refs.npcs.jorry,
-          say: [['They’ve been fed. They’ve all been fed. You don’t have to worry about that.']],
+          say: [
+            [
+              'Come and say hello! This one likes the back of her neck scratched. She’s for the master, you know. Isn’t she lucky?',
+            ],
+          ],
         },
-        { note: [['What he would like: for someone to ask their names. He knows every one.']] },
+        {
+          note: [
+            [
+              'What he would like: a new song to hum to them. The captives themselves do not share his good mood.',
+            ],
+          ],
+        },
       ],
       outcomes: [
         {
@@ -513,7 +541,7 @@ export default createScene({
           when: [['They free the captives.']],
           response: [
             [
-              'He grumbles that it will be a lot of work to catch them again. Then he goes for his supper, and takes a very long time over it before he tells anyone.',
+              'He is a bit put out, because now they have to be caught all over again. Then he shrugs and asks if the party is coming to supper.',
             ],
           ],
         },

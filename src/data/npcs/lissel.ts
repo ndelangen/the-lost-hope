@@ -18,7 +18,7 @@ export default createNPC({
     [
       'To answer her children’s questions about the world above. ',
       refs.npcs.old_murl,
-      ' helps out by telling them stories, and she spends the next day correcting them.',
+      ' helps out by telling them stories, and she loves every wrong word of it.',
     ],
   ],
   background: [
