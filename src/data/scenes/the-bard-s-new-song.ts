@@ -296,15 +296,85 @@ export default createScene({
         {
           icon: 'gi/GiConversation',
           when: [['They sit down with her, or recognise her and talk.']],
+          response: [['Play A letter from the Father below.']],
+        },
+        {
+          icon: 'gi/GiCrossedSwords',
+          when: [['They threaten her, or reach for a weapon.']],
+          response: [['Play You want to fight? Here? below.']],
+        },
+      ],
+    },
+    {
+      title: 'A letter from the Father',
+      onlyIf: [['The party talks to ', refs.npcs.ilsa_corrow, ' instead of threatening her.']],
+      lines: [
+        {
+          do: [
+            [
+              'She stays calm, and asks how the warlock is healing. Then she takes a folded letter from her coat and slides it across the table. The ink is clean and the handwriting precise.',
+            ],
+          ],
+        },
+        {
+          say: [
+            ['To the Fingers, and to anyone who can hold a knife,'],
+            ['Two of them still hold on to ', refs.pcs.jim, '.'],
+            [refs.pcs.devan, '. ', refs.pcs.cassian_veyl, '.'],
+            ['Eight thousand gold for each.'],
+            ['Do not mistake this for anger. It is accounting.'],
+            ['— ', refs.npcs.the_father],
+          ],
+        },
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [['I guess it’s a good thing the robot here doesn’t sleep?']],
+        },
+        {
+          note: [
+            [
+              'She means ',
+              refs.pcs.auren,
+              ', and she is right: he does not sleep. But this same night he is called away while the others are asleep, in ',
+              refs.scenes.light_walks_auren_through_fajanet,
+              '. Let the players discover for themselves that nobody was standing watch.',
+            ],
+            [
+              refs.pcs.devan,
+              ' and ',
+              refs.pcs.cassian_veyl,
+              ' are the two who kept their bond in ',
+              refs.events.n2_e207,
+              '. ',
+              refs.pcs.swift_starblade,
+              ' lost his and ',
+              refs.pcs.auren,
+              ' never met ',
+              refs.pcs.jim,
+              ', so there is no price on them.',
+            ],
+            [
+              'She does not say how the Father knows, or whether ',
+              refs.pcs.jim,
+              ' is alive. She lets them keep the letter, gets up and walks out, and counts on nobody risking the room to stop her.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiConversation',
+          when: [['They ask why she is showing them this, or whether she came to collect.']],
           response: [
             [
-              'She stays calm and gives nothing away. She asks how the warlock is healing. When she has had enough, she gets up and walks out, and counts on nobody risking the room to stop her.',
+              refs.npcs.ilsa_corrow,
+              ': “Tonight? No. I just wanted to see your faces when you read it.”',
             ],
           ],
         },
         {
           icon: 'gi/GiCrossedSwords',
-          when: [['They threaten her, or reach for a weapon.']],
+          when: [['They try to stop her from leaving.']],
           response: [['Play You want to fight? Here? below.']],
         },
       ],

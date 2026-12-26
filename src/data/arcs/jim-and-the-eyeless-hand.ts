@@ -106,6 +106,32 @@ export default createArc({
       events: [refs.events.n2_e228],
     },
     {
+      name: 'A price on their heads',
+      hook: [
+        [
+          refs.npcs.the_father,
+          ' offers 8,000 gold each for ',
+          refs.pcs.devan,
+          ' and ',
+          refs.pcs.cassian_veyl,
+          ', because they kept their bond with ',
+          refs.pcs.jim,
+          '. Who comes to collect?',
+        ],
+      ],
+      scene: refs.scenes.the_bard_s_new_song,
+      events: [refs.events.n2_e207],
+      notes: [
+        [
+          'The party can learn of it from the letter ',
+          refs.npcs.ilsa_corrow,
+          ' shows them. If they never talk to her, the bounty is still out there. ',
+          refs.pcs.fix,
+          ' brings the same threat with the box, the evening after.',
+        ],
+      ],
+    },
+    {
       name: 'Who still remembers Jim',
       hook: [['Who still cares about ', refs.pcs.jim, ', and can the severed bonds be restored?']],
       scene: refs.scenes.the_green_pulse_over_the_sky_islands,
