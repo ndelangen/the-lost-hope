@@ -21,6 +21,7 @@ import {
 import type { CombatStatusActions } from './combat-status'
 import { ConditionPicker } from './condition-picker'
 import { ActionButton } from './icon-button'
+import { useSlotReminder, type SlotCasting } from './spell-slots'
 
 /** One thing the DM does from the selected combatant's panel. */
 type Act = 'damage' | 'heal' | 'condition' | 'spell' | 'item'
@@ -44,6 +45,8 @@ export type CombatantActsProps = {
   status?: Pick<CombatStatusActions, 'addCondition' | 'setConcentration'>
   /** Its spell save DC, when its stat block says. */
   casterDc?: number
+  /** The slots it casts from. */
+  casting?: SlotCasting
   /** Spells it casts and items it uses, applied to whoever they land on. */
   effects?: ApplyEffectActions
   /** A PC whose conditions and concentration live on their sheet, where the player ends them. */
@@ -66,9 +69,16 @@ function ActBody({
   onAdjustHp,
   status,
   casterDc,
+  casting,
   effects,
   fromSheet,
-}: CombatantActsProps & { act: Act; onDone: () => void }) {
+  onSlotSpent,
+}: CombatantActsProps & {
+  act: Act
+  onDone: () => void
+  /** A spell was cast from a slot, as a reaction or on its own turn. */
+  onSlotSpent: (reaction: boolean) => void
+}) {
   if (act === 'damage' || act === 'heal')
     return onAdjustHp ? (
       <AmountForm
@@ -84,7 +94,14 @@ function ActBody({
   if (!effects) return null
   if (act === 'spell')
     return (
-      <SpellEffect caster={combatant.id} casterDc={casterDc} actions={effects} onDone={onDone} />
+      <SpellEffect
+        caster={combatant.id}
+        casterDc={casterDc}
+        casting={casting}
+        onSlotSpent={onSlotSpent}
+        actions={effects}
+        onDone={onDone}
+      />
     )
   if (act === 'item')
     return <ItemEffectPicker user={combatant.id} actions={effects} onDone={onDone} />
@@ -204,6 +221,7 @@ function ConcentrationForm({
 /** Option "Action bar": every action starts from one row; the chosen one opens under it. */
 export function ActionBar(props: CombatantActsProps) {
   const [open, setOpen] = useState<Act>()
+  const { afterCast, reminder } = useSlotReminder(props.combatant.name)
   const acts = availableActs(props, true)
   if (acts.length === 0) return null
   return (
@@ -234,7 +252,17 @@ export function ActionBar(props: CombatantActsProps) {
           )
         })}
       </div>
-      {open ? <ActBody {...props} key={open} act={open} onDone={() => setOpen(undefined)} /> : null}
+      {open ? (
+        <ActBody
+          {...props}
+          key={open}
+          act={open}
+          onDone={() => setOpen(undefined)}
+          onSlotSpent={afterCast}
+        />
+      ) : null}
+      {/* Outside the picker, which closes once the spell is applied. */}
+      {reminder}
     </div>
   )
 }

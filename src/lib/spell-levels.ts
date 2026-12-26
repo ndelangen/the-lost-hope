@@ -199,6 +199,10 @@ function rewriterFor(spell: LeveledSpell, level: number): ((line: string) => str
   }
 }
 
+/** A line about a spell, such as what it leaves on a target, with the numbers of a slot level. */
+export const spellLineAt = (spell: LeveledSpell, level: number, line: string): string =>
+  rewriterFor(spell, level)?.(line) ?? line
+
 /**
  * A spell's text with the numbers of a slot level in it, or undefined when they are the printed
  * ones. Its sentence about bigger slots stays as printed.

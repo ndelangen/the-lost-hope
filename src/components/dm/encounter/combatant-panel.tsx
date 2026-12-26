@@ -27,7 +27,14 @@ import { HpBar } from './hp-bar'
 import { EditableNumber, HpControl } from './hp-control'
 import { IconButton } from './icon-button'
 import { LetterControl } from './letter-control'
-import { SheetSlots, SlotAbilityDetail, SlotCounts } from './spell-slots'
+import {
+  SheetSlots,
+  SlotAbilityDetail,
+  SlotCounts,
+  creatureSlots,
+  sheetCastingSlots,
+  type SlotCasting,
+} from './spell-slots'
 import { SavingThrows, StatBlockHeadline, StatFacts, StatSource } from './stat-block-sections'
 
 export type UseActions = {
@@ -101,8 +108,18 @@ export function CombatantPanel({
       counts[abilityKey(ability.timing, ability.name)]?.uses,
     ]),
   )
-  const casting = spellcastingDc(abilities)
-  const castingAbility = casting?.dc
+  const spellDc = spellcastingDc(abilities)
+  const casting: SlotCasting = {
+    caster: combatant.name,
+    modifier: spellDc && block?.modifier[spellDc.dc],
+    // A PC's slots are the player's to spend, on their sheet.
+    ...(sheetSlots?.length
+      ? { slots: sheetCastingSlots(sheetSlots) }
+      : {
+          slots: creatureSlots(slots),
+          onCast: (level) => actions.use(slotKey(level), slots[level - 1]!),
+        }),
+  }
   const openKey = open ? abilityKey(open.timing, open.name) : undefined
   const openCount = openKey ? counts[openKey] : undefined
   const useKey = open ? countedUses(open, abilities).key : undefined
@@ -129,12 +146,9 @@ export function CombatantPanel({
         <SlotAbilityDetail
           key={`${combatant.id}:${open.key}`}
           {...shared}
-          caster={combatant.name}
+          casting={casting}
           slotSpell={open.slotSpell}
           stats={stats!}
-          slots={slots}
-          modifier={castingAbility && block!.modifier[castingAbility]}
-          onCast={(level) => actions.use(slotKey(level), slots[level - 1]!)}
         >
           {effect}
         </SlotAbilityDetail>
@@ -161,7 +175,8 @@ export function CombatantPanel({
     onAdjustHp:
       combatant.tracked && !fromSheet && live.hp !== undefined ? actions.adjustHp : undefined,
     status: addStatus,
-    casterDc: casting && (casting.printed ?? block?.saveDc[casting.dc]),
+    casterDc: spellDc && (spellDc.printed ?? block?.saveDc[spellDc.dc]),
+    casting,
     effects: applyEffects,
     fromSheet,
   }

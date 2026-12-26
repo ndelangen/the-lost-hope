@@ -7,7 +7,7 @@ import { contentToText } from './campaign'
 import { playableStats } from './dm-encounter'
 import { spells } from './library-spells'
 import { sheetFor } from './player-sheet-build'
-import { abilityAtSlotLevel, atSlotLevel, spellTextAt } from './spell-levels'
+import { abilityAtSlotLevel, atSlotLevel, spellLineAt, spellTextAt } from './spell-levels'
 
 const at = (key: string, level: number, modifier?: number) =>
   atSlotLevel(spells[key]!, level, modifier)
@@ -48,6 +48,15 @@ describe('what a spell does at a slot level', () => {
 })
 
 describe('a spell’s text and steps at a slot level', () => {
+  it('raises the numbers in what a spell leaves on a target', () => {
+    const line = 'At the start of each of its turns, the target takes 1d6 Fire damage.'
+    expect(spellLineAt(spells.searing_smite!, 3, line)).toContain('3d6 Fire')
+    expect(spellLineAt(spells.searing_smite!, 1, line)).toBe(line)
+    expect(spellLineAt(spells.hold_person!, 4, 'Until the spell ends.')).toBe(
+      'Until the spell ends.',
+    )
+  })
+
   const text = (key: string, level: number) =>
     contentToText(spellTextAt(spells[key]!, level)?.[0] ?? 'as printed').replace(/\s+/g, ' ')
 

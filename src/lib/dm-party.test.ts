@@ -49,7 +49,7 @@ describe('the DM’s view of a PC', () => {
   it('lists only what is spent, with what is left', () => {
     const { spent } = view({ spentSlots: { '1': 2 }, spentHitDice: { '10': 1 } })
     expect(spent).toEqual([
-      { name: '1st slots', left: sheet.slots[0]! - 2, max: sheet.slots[0] },
+      { name: '1st slots', level: 1, left: sheet.slots[0]! - 2, max: sheet.slots[0] },
       { name: 'Hit dice d10', left: sheet.hitDice[0]!.count - 1, max: sheet.hitDice[0]!.count },
     ])
   })

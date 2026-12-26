@@ -14,7 +14,7 @@ const view: DmPcView = {
   hpLevel: 'hurt',
   deathSaves: { successes: 0, failures: 0 },
   effects: [{ id: 'e1', name: 'Prone', detail: 'from you', hidden: false }],
-  slots: [{ name: '1st slots', left: 3, max: 4 }],
+  slots: [{ name: '1st slots', level: 1, left: 3, max: 4 }],
   spent: [],
   exhaustion: 0,
   canTire: true,
