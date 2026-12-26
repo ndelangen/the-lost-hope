@@ -311,21 +311,6 @@ describe('a character with more than one class', () => {
     expect(sheet.sheetSpells.grease!.yours).toEqual({ saveDc: 15, attack: 7 })
   })
 
-  it('takes its look from the class with the most levels, with the other as an inlay', () => {
-    expect(sheetFor('auren')!.look).toEqual({
-      craft: 'forged',
-      class: 'artificer',
-      inlay: 'wizard',
-    })
-    expect(sheetFor('devan')!.look).toEqual({ craft: 'sworn', class: 'paladin' })
-    expect(sheetFor('cassian_veyl')!.look.craft).toBe('occult')
-    expect(sheetFor('swift_starblade')!.look).toEqual({
-      craft: 'sly',
-      class: 'rogue',
-      inlay: 'fighter',
-    })
-  })
-
   it('shares them where the classes cast alike, and knows Arcane Recovery', () => {
     const sheet = sheetFor('auren')!
     expect(sheet.casters).toEqual([{ name: 'Artificer and Wizard', saveDc: 15, attack: 7 }])

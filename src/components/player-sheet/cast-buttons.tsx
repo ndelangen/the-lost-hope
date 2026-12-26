@@ -4,13 +4,14 @@ import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
+import { EASE } from '#/lib/player-sheet-motion'
 import { changesAc } from '#/lib/player-sheet-rolls'
 import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
-import { castFlourish, hand, pop, useChange } from './motion'
+import { castFlourish, pop, useChange } from './motion'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
 
@@ -86,7 +87,7 @@ export function CastButtons({
   const ways = useRef<HTMLDivElement>(null)
   const chosenId = chosen && idOf(chosen)
   // The fill pops into the way you pick, not when the spell opens.
-  useChange(picked, () => pop(ways.current?.querySelector('[aria-pressed="true"]'), 0.9, hand()))
+  useChange(picked, () => pop(ways.current?.querySelector('[aria-pressed="true"]'), 0.9, EASE.snap))
   const pact = options.some((option) => option.kind === 'pact')
   const { Icon, tone } = GROUP_LOOK[spell.group]
   // A cantrip or an at-will spell never runs out, so it shows no count.

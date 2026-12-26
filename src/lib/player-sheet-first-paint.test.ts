@@ -37,15 +37,10 @@ afterEach(() => {
 })
 
 describe('the script that runs before the player sheet is drawn', () => {
-  it('marks the page with a returning player’s look and asks for their pack', () => {
-    stored({ pc: 'auren', unlocked: true, look: { class: 'artificer', inlay: 'wizard' } })
+  it('marks the page as the sheet for a returning player and asks for their pack', () => {
+    stored({ pc: 'auren', unlocked: true })
     run()
-    expect(marks()).toEqual({
-      sheet: 'forged',
-      sheetClass: 'artificer',
-      sheetInlay: 'wizard',
-      motion: 'full',
-    })
+    expect(marks()).toEqual({ sheet: '', motion: 'full' })
     expect(early()?.path).toBe('/play-pack/auren.json')
     expect(fetch).toHaveBeenCalledWith('/play-pack/auren.json')
   })
@@ -66,15 +61,6 @@ describe('the script that runs before the player sheet is drawn', () => {
     expect(marks().motion).toBe('calm')
   })
 
-  it('shows a look it doesn’t know as the plain sheet', () => {
-    stored({ pc: 'devan', unlocked: true, look: { class: 'toString', inlay: 'wizard' } })
-    run()
-    expect(marks()).toEqual({ sheet: 'plain', motion: 'full' })
-    stored({ pc: 'devan', unlocked: true, look: { class: 'paladin', inlay: 'pirate' } })
-    run()
-    expect(marks()).toEqual({ sheet: 'sworn', sheetClass: 'paladin', motion: 'full' })
-  })
-
   it('leaves a device without the code, without a pick or with broken storage alone', () => {
     for (const value of [null, { pc: 'auren' }, { unlocked: true }, { unlocked: true, pc: 7 }]) {
       stored(value)
@@ -88,20 +74,20 @@ describe('the script that runs before the player sheet is drawn', () => {
     expect(early()).toBeUndefined()
   })
 
-  it('shows the plain sheet and asks for no pack when the address names another character', () => {
+  it('marks the page but asks for no pack when the address names another character', () => {
     history.replaceState(null, '', '/play?pc=cassian_veyl')
-    stored({ pc: 'auren', unlocked: true, look: { class: 'artificer' } })
+    stored({ pc: 'auren', unlocked: true })
     run()
-    expect(marks()).toEqual({ sheet: 'plain', motion: 'full' })
+    expect(marks()).toEqual({ sheet: '', motion: 'full' })
     expect(fetch).not.toHaveBeenCalled()
     expect(early()).toBeUndefined()
   })
 
   it('treats an address that names this device’s own character as coming back', () => {
     history.replaceState(null, '', '/play?pc=auren')
-    stored({ pc: 'auren', unlocked: true, look: { class: 'artificer' } })
+    stored({ pc: 'auren', unlocked: true })
     run()
-    expect(marks().sheetClass).toBe('artificer')
+    expect(marks().sheet).toBe('')
     expect(early()?.path).toBe('/play-pack/auren.json')
   })
 })

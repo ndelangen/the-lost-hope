@@ -2,56 +2,38 @@
  * The player sheet at /play: what it is made of and how it moves.
  *
  * The sheet marks <html> while it shows:
- *   data-sheet        the craft: plain, forged, sworn, occult or sly (src/lib/player-sheet-look.ts)
- *   data-sheet-class  the class that gives the ground and the metal
- *   data-sheet-inlay  a second class, as a hairline of its metal
- *   data-motion       full, calm or off (src/lib/player-sheet-motion.ts)
+ *   data-sheet   it is the sheet
+ *   data-motion  full, calm or off (src/lib/player-sheet-motion.ts)
  *
- * Colour keeps meaning what a thing does (damage red, healing green, utility blue and the rest),
- * so a look only sets the ground, the lines, and the one metal that `primary` stands for.
+ * Every character's sheet looks the same: paper and ink. Colour keeps meaning what a thing does
+ * (damage red, healing green, utility blue and the rest).
  *
  * Everything that moves is written under `data-motion`, never under the phone's own
  * reduced-motion query: the player's Animations setting decides, and `off` has no rules at all.
  * Only transform and opacity animate.
  */
 
-/* ---------------------------------------------------------------- Ground, lines and metal */
+/* ---------------------------------------------------------------- Paper and ink */
 
 html[data-sheet] {
-  --sheet-hue: 82;
-  --sheet-tint: 1;
-  /* The plain ledger's metal is ink; a class brings its own (see `--metal-*` below). */
-  --metal-plain: oklch(0.29 0.03 60);
-  --sheet-metal: var(--metal-plain);
-  --sheet-on-metal: oklch(0.985 0.008 var(--sheet-hue));
-  --sheet-inlay: var(--sheet-metal);
-
-  --background: oklch(0.957 calc(0.017 * var(--sheet-tint)) var(--sheet-hue));
-  --foreground: oklch(0.21 0.02 var(--sheet-hue));
-  --card: oklch(0.99 calc(0.008 * var(--sheet-tint)) var(--sheet-hue));
+  --background: oklch(0.957 0.017 82);
+  --foreground: oklch(0.21 0.02 82);
+  --card: oklch(0.99 0.008 82);
   --card-foreground: var(--foreground);
-  --muted: oklch(0.925 calc(0.021 * var(--sheet-tint)) var(--sheet-hue));
-  --muted-foreground: oklch(0.43 calc(0.03 * var(--sheet-tint)) var(--sheet-hue));
+  --muted: oklch(0.925 0.021 82);
+  --muted-foreground: oklch(0.43 0.03 82);
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
-  --accent: oklch(0.9 calc(0.028 * var(--sheet-tint)) var(--sheet-hue));
+  --accent: oklch(0.9 0.028 82);
   --accent-foreground: var(--foreground);
-  --border: oklch(0.84 calc(0.03 * var(--sheet-tint)) var(--sheet-hue));
-  --input: oklch(0.76 calc(0.035 * var(--sheet-tint)) var(--sheet-hue));
-  --primary: var(--sheet-metal);
-  --primary-foreground: var(--sheet-on-metal);
-  --ring: var(--sheet-metal);
+  --border: oklch(0.84 0.03 82);
+  --input: oklch(0.76 0.035 82);
+  --primary: oklch(0.29 0.03 60);
+  --primary-foreground: oklch(0.985 0.008 82);
+  --ring: var(--primary);
 
   /* Names from the story are set in a book face; every number and button stays in the system's. */
   --sheet-story: ui-serif, 'New York', 'Iowan Old Style', Palatino, 'Noto Serif', Georgia, serif;
-  --sheet-display: var(--sheet-story);
-  --sheet-display-track: 0.01em;
-  --sheet-display-style: normal;
-
-  /* The ring around the portrait: its teeth. */
-  --orn-dash: 1 0;
-  --orn-width: 1.6;
-  --orn-cap: butt;
 
   /* How long things take, and how they move. The same numbers are in player-sheet-motion.ts. */
   --m-press: 140ms;
@@ -63,26 +45,6 @@ html[data-sheet] {
   --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-thunk: cubic-bezier(0.3, 1.5, 0.5, 1);
   --ease-out: cubic-bezier(0.4, 0, 1, 1);
-  /* What you do yourself moves in your craft's hand; what happens to you moves the same for all. */
-  --ease-hand: var(--ease-snap);
-  --throw-turn: 0deg;
-  --throw-x: 0px;
-  --throw-grow: 1.16;
-
-  /* The metal of every class, so a second class can lend its own as an inlay. */
-  --metal-artificer: oklch(0.45 0.09 50);
-  --metal-barbarian: oklch(0.44 0.1 38);
-  --metal-fighter: oklch(0.4 0.03 250);
-  --metal-cleric: oklch(0.42 0.025 240);
-  --metal-druid: oklch(0.41 0.07 135);
-  --metal-monk: oklch(0.49 0.1 70);
-  --metal-paladin: oklch(0.47 0.085 88);
-  --metal-sorcerer: oklch(0.44 0.09 15);
-  --metal-warlock: oklch(0.36 0.07 320);
-  --metal-wizard: oklch(0.4 0.05 275);
-  --metal-bard: oklch(0.47 0.08 30);
-  --metal-ranger: oklch(0.4 0.065 155);
-  --metal-rogue: oklch(0.38 0.05 215);
 
   -webkit-tap-highlight-color: transparent;
   /* Taps are taps: no wait to see whether a second one makes it a zoom. */
@@ -90,31 +52,17 @@ html[data-sheet] {
 }
 
 html.dark[data-sheet] {
-  --metal-plain: oklch(0.9 0.025 85);
-  --sheet-on-metal: oklch(0.19 0.02 var(--sheet-hue));
+  --primary: oklch(0.9 0.025 85);
+  --primary-foreground: oklch(0.19 0.02 82);
 
-  --background: oklch(0.15 calc(0.018 * var(--sheet-tint)) var(--sheet-hue));
+  --background: oklch(0.15 0.018 82);
   --foreground: oklch(0.94 0.014 85);
-  --card: oklch(0.2 calc(0.022 * var(--sheet-tint)) var(--sheet-hue));
-  --muted: oklch(0.25 calc(0.027 * var(--sheet-tint)) var(--sheet-hue));
-  --muted-foreground: oklch(0.74 calc(0.03 * var(--sheet-tint)) var(--sheet-hue));
-  --accent: oklch(0.29 calc(0.032 * var(--sheet-tint)) var(--sheet-hue));
-  --border: oklch(0.33 calc(0.03 * var(--sheet-tint)) var(--sheet-hue));
-  --input: oklch(0.42 calc(0.035 * var(--sheet-tint)) var(--sheet-hue));
-
-  --metal-artificer: oklch(0.76 0.1 58);
-  --metal-barbarian: oklch(0.72 0.11 42);
-  --metal-fighter: oklch(0.82 0.03 250);
-  --metal-cleric: oklch(0.88 0.015 240);
-  --metal-druid: oklch(0.8 0.08 135);
-  --metal-monk: oklch(0.82 0.11 80);
-  --metal-paladin: oklch(0.87 0.09 95);
-  --metal-sorcerer: oklch(0.8 0.08 15);
-  --metal-warlock: oklch(0.86 0.04 320);
-  --metal-wizard: oklch(0.87 0.03 275);
-  --metal-bard: oklch(0.82 0.07 40);
-  --metal-ranger: oklch(0.8 0.07 150);
-  --metal-rogue: oklch(0.85 0.04 205);
+  --card: oklch(0.2 0.022 82);
+  --muted: oklch(0.25 0.027 82);
+  --muted-foreground: oklch(0.74 0.03 82);
+  --accent: oklch(0.29 0.032 82);
+  --border: oklch(0.33 0.03 82);
+  --input: oklch(0.42 0.035 82);
 }
 
 @supports (transition-timing-function: linear(0, 1)) {
@@ -124,221 +72,11 @@ html.dark[data-sheet] {
   }
 }
 
-/* The ground of each class by day and by night, and its metal. */
-html[data-sheet-class='artificer'] {
-  --sheet-hue: 72;
-  --sheet-metal: var(--metal-artificer);
-}
-html.dark[data-sheet-class='artificer'] {
-  --sheet-hue: 60;
-  --sheet-tint: 0.7;
-}
-html[data-sheet-class='barbarian'] {
-  --sheet-hue: 55;
-  --sheet-metal: var(--metal-barbarian);
-}
-html.dark[data-sheet-class='barbarian'] {
-  --sheet-hue: 45;
-  --sheet-tint: 0.9;
-}
-html[data-sheet-class='fighter'] {
-  --sheet-hue: 250;
-  --sheet-tint: 0.45;
-  --sheet-metal: var(--metal-fighter);
-}
-html.dark[data-sheet-class='fighter'] {
-  --sheet-tint: 0.8;
-}
-html[data-sheet-class='cleric'] {
-  --sheet-hue: 240;
-  --sheet-tint: 0.5;
-  --sheet-metal: var(--metal-cleric);
-}
-html.dark[data-sheet-class='cleric'] {
-  --sheet-tint: 1.1;
-}
-html[data-sheet-class='druid'] {
-  --sheet-hue: 125;
-  --sheet-tint: 0.7;
-  --sheet-metal: var(--metal-druid);
-}
-html.dark[data-sheet-class='druid'] {
-  --sheet-hue: 140;
-  --sheet-tint: 1;
-}
-html[data-sheet-class='monk'] {
-  --sheet-hue: 65;
-  --sheet-metal: var(--metal-monk);
-}
-html.dark[data-sheet-class='monk'] {
-  --sheet-hue: 50;
-  --sheet-tint: 0.9;
-}
-html[data-sheet-class='paladin'] {
-  --sheet-hue: 95;
-  --sheet-metal: var(--metal-paladin);
-}
-html.dark[data-sheet-class='paladin'] {
-  --sheet-hue: 262;
-  --sheet-tint: 1.65;
-}
-html[data-sheet-class='sorcerer'] {
-  --sheet-hue: 30;
-  --sheet-tint: 0.6;
-  --sheet-metal: var(--metal-sorcerer);
-}
-html.dark[data-sheet-class='sorcerer'] {
-  --sheet-hue: 20;
-  --sheet-tint: 0.8;
-}
-html[data-sheet-class='warlock'] {
-  --sheet-hue: 310;
-  --sheet-tint: 0.6;
-  --sheet-metal: var(--metal-warlock);
-}
-html.dark[data-sheet-class='warlock'] {
-  --sheet-tint: 1.45;
-}
-html[data-sheet-class='wizard'] {
-  --sheet-hue: 275;
-  --sheet-tint: 0.5;
-  --sheet-metal: var(--metal-wizard);
-}
-html.dark[data-sheet-class='wizard'] {
-  --sheet-tint: 1.4;
-}
-html[data-sheet-class='bard'] {
-  --sheet-hue: 345;
-  --sheet-tint: 0.55;
-  --sheet-metal: var(--metal-bard);
-}
-html.dark[data-sheet-class='bard'] {
-  --sheet-hue: 335;
-  --sheet-tint: 1.2;
-}
-html[data-sheet-class='ranger'] {
-  --sheet-hue: 145;
-  --sheet-tint: 0.6;
-  --sheet-metal: var(--metal-ranger);
-}
-html.dark[data-sheet-class='ranger'] {
-  --sheet-hue: 160;
-  --sheet-tint: 1.1;
-}
-html[data-sheet-class='rogue'] {
-  --sheet-hue: 210;
-  --sheet-tint: 0.55;
-  --sheet-metal: var(--metal-rogue);
-}
-html.dark[data-sheet-class='rogue'] {
-  --sheet-hue: 212;
-  --sheet-tint: 1.2;
-}
-
-html[data-sheet-inlay='artificer'] {
-  --sheet-inlay: var(--metal-artificer);
-}
-html[data-sheet-inlay='barbarian'] {
-  --sheet-inlay: var(--metal-barbarian);
-}
-html[data-sheet-inlay='fighter'] {
-  --sheet-inlay: var(--metal-fighter);
-}
-html[data-sheet-inlay='cleric'] {
-  --sheet-inlay: var(--metal-cleric);
-}
-html[data-sheet-inlay='druid'] {
-  --sheet-inlay: var(--metal-druid);
-}
-html[data-sheet-inlay='monk'] {
-  --sheet-inlay: var(--metal-monk);
-}
-html[data-sheet-inlay='paladin'] {
-  --sheet-inlay: var(--metal-paladin);
-}
-html[data-sheet-inlay='sorcerer'] {
-  --sheet-inlay: var(--metal-sorcerer);
-}
-html[data-sheet-inlay='warlock'] {
-  --sheet-inlay: var(--metal-warlock);
-}
-html[data-sheet-inlay='wizard'] {
-  --sheet-inlay: var(--metal-wizard);
-}
-html[data-sheet-inlay='bard'] {
-  --sheet-inlay: var(--metal-bard);
-}
-html[data-sheet-inlay='ranger'] {
-  --sheet-inlay: var(--metal-ranger);
-}
-html[data-sheet-inlay='rogue'] {
-  --sheet-inlay: var(--metal-rogue);
-}
-
-/* ---------------------------------------------------------------- The four crafts */
-
-/* Forged: machined corners, engraved capitals, gear teeth, a hard stop. */
-html[data-sheet='forged'] {
-  --radius-xl: 0.4375rem;
-  --radius-2xl: 0.5625rem;
-  --sheet-display: Copperplate, 'Copperplate Gothic Bold', Rockwell, var(--sheet-story);
-  --sheet-display-track: 0.06em;
-  --orn-dash: 3.2 2.4;
-  --orn-width: 3;
-  --ease-hand: cubic-bezier(0.2, 0, 0, 1);
-  --throw-turn: 18deg;
-  --throw-grow: 1.08;
-}
-
-/* Sworn: classic corners, a book face, rays, a rise that blooms. */
-html[data-sheet='sworn'] {
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --sheet-display: 'Hoefler Text', Baskerville, Palatino, var(--sheet-story);
-  --orn-dash: 0.7 3.3;
-  --orn-width: 5;
-  --ease-hand: cubic-bezier(0.16, 1, 0.3, 1);
-  --throw-grow: 1.24;
-}
-
-/* Occult: orbs, a hairline face, runes, a swell from the centre. */
-html[data-sheet='occult'] {
-  --radius-xl: 1rem;
-  --radius-2xl: 1.375rem;
-  --sheet-display: Didot, 'Bodoni 72', 'Hoefler Text', var(--sheet-story);
-  --sheet-display-track: 0.02em;
-  --orn-dash: 1 3 7 3 2.5 3;
-  --orn-width: 1.8;
-  --ease-hand: cubic-bezier(0.22, 0.8, 0.3, 1);
-  --throw-turn: -40deg;
-  --throw-grow: 1.14;
-}
-
-/* Sly: cut corners, a slanted hand, stitches, a sideways slip. */
-html[data-sheet='sly'] {
-  --radius-xl: 0.875rem 0.3125rem;
-  --radius-2xl: 1.125rem 0.375rem;
-  --sheet-display: Cochin, 'Hoefler Text', var(--sheet-story);
-  --sheet-display-style: italic;
-  --orn-dash: 0.1 3.6;
-  --orn-width: 2.4;
-  --orn-cap: round;
-  --ease-hand: cubic-bezier(0.3, 1.4, 0.5, 1);
-  --throw-x: 5px;
-  --throw-grow: 1.06;
-}
-
 /* ---------------------------------------------------------------- Type */
 
 .sheet-story {
   font-family: var(--sheet-story);
   letter-spacing: 0.004em;
-}
-
-.sheet-display {
-  font-family: var(--sheet-display, inherit);
-  font-style: var(--sheet-display-style, normal);
-  letter-spacing: var(--sheet-display-track, normal);
 }
 
 /* A section's heading: small capitals from the story, with a hairline running to its count. */
@@ -359,7 +97,7 @@ html[data-sheet='sly'] {
 .sheet-plate {
   background-color: var(--background);
 }
-/* The header's lower edge: a hairline, and the craft's metal fading out at both ends. */
+/* The header's lower edge: a hairline, and ink fading out at both ends. */
 .sheet-plate-rule::after {
   content: '';
   position: absolute;
@@ -376,43 +114,10 @@ html[data-sheet='sly'] {
   opacity: 0.65;
 }
 
-/* The ring around the portrait, in the craft's pattern. It is the character's life-light. */
-.sheet-crest {
-  position: absolute;
-  inset: -4px;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
-  overflow: visible;
-  pointer-events: none;
-}
-.sheet-crest circle {
-  fill: none;
-  stroke: var(--primary);
-}
-.sheet-crest .teeth {
-  stroke-width: var(--orn-width);
-  stroke-dasharray: var(--orn-dash);
-  stroke-linecap: var(--orn-cap);
-}
-.sheet-crest .band {
-  stroke-width: 1.3;
-}
-.sheet-crest .inlay {
-  stroke: var(--sheet-inlay);
-  stroke-width: 1;
-}
-/* At 0 HP the light goes grey and the portrait loses its colour; dead, the ring is broken. */
-[data-life='down'] .sheet-crest circle,
-[data-life='dead'] .sheet-crest circle {
-  stroke: var(--muted-foreground);
-  opacity: 0.6;
-}
+/* At 0 HP the portrait loses its colour. */
 [data-life='down'] img,
 [data-life='dead'] img {
   filter: grayscale(1);
-}
-[data-life='dead'] .sheet-crest .band {
-  stroke-dasharray: 118 26;
 }
 
 /* ---------------------------------------------------------------- Things you press */
@@ -428,8 +133,8 @@ html[data-sheet='sly'] {
 .sheet-key:disabled {
   box-shadow: 0 1px 0 0 var(--key-edge);
 }
-/* A key of the craft's metal has an edge of the same metal, a shade down. */
-.sheet-key-metal {
+/* A key filled with ink has an edge of the same ink, a shade down. */
+.sheet-key-ink {
   --key-edge: color-mix(in oklab, var(--primary) 70%, black);
 }
 /* Only the travel is animated (the phone moves it without redrawing); the edge switches at once. */
@@ -681,10 +386,10 @@ html[data-motion='calm'] .sheet-dim {
   animation: sheet-fade var(--m-swift) linear both;
 }
 
-/* What opens under a row settles in from the row, in the craft's hand. Closing is at once. */
+/* What opens under a row settles in from the row. Closing is at once. */
 .sheet-open {
   --ey: -6px;
-  --enter-ease: var(--ease-hand);
+  --enter-ease: var(--ease-snap);
 }
 /* What opens over the sheet, from the bar it hangs under. */
 .sheet-drop {
@@ -705,7 +410,7 @@ html[data-motion='calm'] .sheet-dim {
   }
 }
 html[data-motion='full'] [aria-expanded='true'] > [data-tile] {
-  animation: sheet-wake var(--m-swift) var(--ease-hand);
+  animation: sheet-wake var(--m-swift) var(--ease-snap);
 }
 
 /* Lines that arrive one after the other, such as what a rest gave back: `--i` is the line. */
@@ -857,20 +562,20 @@ html[data-motion='calm'] .sheet-pick {
 /* ---------------------------------------------------------------- The sheet arrives */
 
 /*
- * As the sheet takes the place of its bones, the ring round the portrait turns shut once. Only
+ * As the sheet takes the place of its bones, the portrait settles into place once. Only
  * while the header is marked as arriving: an animation that stayed on these would keep their own
  * transitions off the compositor for good.
  */
-@keyframes sheet-crest-in {
+@keyframes sheet-portrait-in {
   from {
     opacity: 0;
-    transform: rotate(-120deg) scale(0.72);
+    transform: scale(0.72);
   }
 }
-html[data-motion='full'] [data-arrive] .sheet-crest {
-  animation: sheet-crest-in var(--m-moment) var(--ease-hand) backwards;
+html[data-motion='full'] [data-arrive] [data-life] {
+  animation: sheet-portrait-in var(--m-moment) var(--ease-snap) backwards;
 }
-html[data-motion='calm'] [data-arrive] .sheet-crest {
+html[data-motion='calm'] [data-arrive] [data-life] {
   animation: sheet-fade var(--m-swift) linear backwards;
 }
 /* And the vial fills to what you have. */

@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
 import { readAnswers, type SuggestionAnswers } from '#/lib/character-suggestions'
-import { PLAIN_LOOK, readLook, type SheetLook } from '#/lib/player-sheet-look'
 import {
   DEFAULT_SETTINGS,
   readPins,
@@ -15,8 +14,6 @@ import {
  */
 export type DeviceStore = {
   pc: string | null
-  /** The look of that character's sheet as it last loaded, so the page opens in it at once. */
-  look: SheetLook
   /** This device has been given the table's secret code, which opens Play and the DM pages. */
   unlocked: boolean
   /** The DM pages have been opened on this device, so its header offers the way back to them. */
@@ -39,7 +36,6 @@ const NOT_LOADED = Symbol('not loaded')
 
 const EMPTY: DeviceStore = {
   pc: null,
-  look: PLAIN_LOOK,
   unlocked: false,
   dm: false,
   homeScreenDeclined: false,
@@ -62,7 +58,6 @@ function parse(raw: string | null): DeviceStore {
     if (!stored || typeof stored !== 'object') return EMPTY
     return {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
-      look: typeof stored.pc === 'string' ? readLook(stored.look) : PLAIN_LOOK,
       unlocked: stored.unlocked === true,
       dm: stored.dm === true,
       homeScreenDeclined: stored.homeScreenDeclined === true,

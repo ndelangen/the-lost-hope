@@ -139,7 +139,7 @@ export const SheetHeader = memo(function SheetHeader({
   // The ring turns shut and the vial fills once, as the sheet takes the place of its bones.
   useLayoutEffect(() => flagFor(header.current, 'arrive', '', DURATION.grand), [])
   useChange(life, (_, now) => {
-    if (now === 'up') relight(header.current?.querySelector('.sheet-crest'))
+    if (now === 'up') relight(header.current?.querySelector('[data-life]'))
   })
   useChange(ac, (before, now) => tick(acNumber.current, now > before ? 'up' : 'down'))
   // An undo turns the arrow back once. A change added only counts up: it has its own moment.
@@ -175,7 +175,7 @@ export const SheetHeader = memo(function SheetHeader({
     >
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span data-life={life} className="relative mx-1 grid size-[38px] shrink-0">
+          <span data-life={life} className="grid size-[38px] shrink-0">
             <Avatar
               src={avatar ?? DEFAULT_AVATAR}
               sizes="38px"
@@ -183,10 +183,9 @@ export const SheetHeader = memo(function SheetHeader({
               loading="eager"
               className="size-[38px]"
             />
-            <Crest />
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <b className="sheet-display block truncate text-xl leading-tight">{name}</b>
+            <b className="sheet-story block truncate text-xl leading-tight">{name}</b>
             <div className="text-muted-foreground truncate text-[13px]">{line}</div>
             <div
               aria-live="polite"
@@ -356,17 +355,3 @@ export const SheetHeader = memo(function SheetHeader({
     </header>
   )
 })
-
-/**
- * The ring around the portrait, in the craft's pattern: a band, the craft's teeth outside it and,
- * for a second class, a hairline of its metal inside.
- */
-function Crest() {
-  return (
-    <svg aria-hidden viewBox="0 0 46 46" className="sheet-crest">
-      <circle className="inlay" cx="23" cy="23" r="19.6" />
-      <circle className="band" cx="23" cy="23" r="21" />
-      <circle className="teeth" cx="23" cy="23" r="22.3" />
-    </svg>
-  )
-}

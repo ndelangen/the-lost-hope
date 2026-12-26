@@ -274,7 +274,7 @@ function ContainerSection({
     for (const index of arrivals(before.split(' '), ids)) {
       const row = list.current?.children[index]
       land(row)
-      wash(row, 'metal', 0.22)
+      wash(row, 'ink', 0.22)
     }
   })
 

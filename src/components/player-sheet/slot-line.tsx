@@ -124,7 +124,7 @@ function Coals({ left, max }: { left: number; max: number }) {
     if (now < before) burnOut(coals.current?.querySelectorAll('.slot-pip')[now])
   })
   return (
-    // Coals glow in the sheet's metal, whatever colour the words around them have.
+    // Coals glow in the sheet's ink, whatever colour the words around them have.
     <span ref={coals} className="text-primary inline-flex">
       <SlotPips left={left} max={max} />
     </span>

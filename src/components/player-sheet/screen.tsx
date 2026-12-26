@@ -53,7 +53,6 @@ import {
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
-import { PLAIN_LOOK } from '#/lib/player-sheet-look'
 import { turnTo } from '#/lib/player-sheet-motion'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
 import { restLines, type RestLine } from '#/lib/player-sheet-rest'
@@ -68,7 +67,6 @@ import { togglePin, type PlaySettings } from '#/lib/player-sheet-settings'
 import { changeOf, playStateOf } from '#/lib/player-sheet-store'
 import { termTexts } from '#/lib/player-sheet-terms'
 import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
-import { same } from '#/lib/same'
 import { cn } from '#/lib/utils'
 
 import { AcSheet } from './ac-sheet'
@@ -238,19 +236,8 @@ export function PlayerSheetScreen() {
   const showSuggestions = (show: boolean) =>
     void navigate({ to: '/play', hash: show ? SUGGESTIONS_HASH : '', replace: !show })
 
-  // The sheet's look and how much it moves, marked on the page for its stylesheet. Until the pack
-  // is read, a returning player's sheet wears the look it had last time.
-  const look = sheet?.look ?? device?.look ?? PLAIN_LOOK
-  useSheetRoot(look, useMotionMode(device?.settings.animations ?? 'phone'))
-  // The look is kept on this device, so the next visit opens in it with the very first frame.
-  useEffect(() => {
-    if (!sheet) return
-    updateDevice((current) =>
-      current.pc !== sheet.key || same(current.look, sheet.look)
-        ? current
-        : { ...current, look: sheet.look },
-    )
-  }, [sheet, updateDevice])
+  // Marked on the page for the sheet's stylesheet.
+  useSheetRoot(useMotionMode(device?.settings.animations ?? 'phone'))
 
   // The DM's "Play as" opens the sheet at `?pc=<key>`: that character becomes this device's pick.
   useEffect(() => {
@@ -258,9 +245,7 @@ export function PlayerSheetScreen() {
     if (!asked) return
     history.replaceState(history.state, '', location.pathname + location.hash)
     if (PICKABLE.some((pc) => pc.key === asked))
-      updateDevice((current) =>
-        current.pc === asked ? current : { ...current, pc: asked, look: PLAIN_LOOK },
-      )
+      updateDevice((current) => (current.pc === asked ? current : { ...current, pc: asked }))
   }, [updateDevice])
 
   // While the player picks, every pack loads: the sheet opens the moment they tap.
@@ -311,9 +296,7 @@ export function PlayerSheetScreen() {
       <Page>
         <Picker
           pcs={PICKABLE}
-          onPick={(picked) =>
-            updateDevice((current) => ({ ...current, pc: picked, look: PLAIN_LOOK }))
-          }
+          onPick={(picked) => updateDevice((current) => ({ ...current, pc: picked }))}
         />
       </Page>
     )

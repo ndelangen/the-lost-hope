@@ -4,7 +4,6 @@ import { PANEL_PART } from './layout'
 import {
   afterPaint,
   around,
-  hand,
   lift,
   motionNow,
   play,
@@ -100,7 +99,7 @@ export function vitalsMoment(marks: VitalsMarks, { hp, temp, weight }: VitalsCha
         { transform: 'scale(1)' },
       ],
     },
-    { duration: up ? DURATION.grand : DURATION.moment, easing: up ? hand() : 'ease-in-out' },
+    { duration: up ? DURATION.grand : DURATION.moment, easing: up ? EASE.snap : 'ease-in-out' },
   )
 }
 
@@ -162,18 +161,18 @@ export function stamp(pip: Element | null | undefined, heavy: boolean) {
   )
 }
 
-/** You are up again: the ring round your portrait is lit again, in the craft's hand. */
-export function relight(crest: Element | null | undefined) {
+/** You are up again: your portrait comes back with its colour. */
+export function relight(portrait: Element | null | undefined) {
   play(
-    crest,
+    portrait,
     {
       full: [
-        { opacity: 0, transform: 'rotate(-90deg) scale(1.45)' },
-        { opacity: 1, transform: 'rotate(0deg) scale(1)' },
+        { opacity: 0.3, transform: 'scale(1.35)' },
+        { opacity: 1, transform: 'scale(1)' },
       ],
       calm: [{ opacity: 0.2 }, { opacity: 1 }],
     },
-    { duration: DURATION.moment, easing: hand() },
+    { duration: DURATION.moment, easing: EASE.snap },
   )
 }
 
@@ -185,7 +184,7 @@ export function turnBack(icon: Element | null | undefined) {
       full: [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-360deg)' }],
       calm: [{ opacity: 0.3 }, { opacity: 1 }],
     },
-    { duration: DURATION.moment, easing: hand() },
+    { duration: DURATION.moment, easing: EASE.snap },
   )
 }
 
@@ -296,27 +295,26 @@ export function endFocus(mark: Element | null | undefined, lost: boolean) {
 }
 
 /**
- * A rest is done. A short one seats the ring round your portrait again; a long one swells and
- * turns it in the craft's hand while one band of light crosses the sheet. The hit points fill by
- * themselves.
+ * A rest is done. Your portrait seats itself again after a short one, and swells after a long one
+ * while one band of light crosses the sheet. The hit points fill by themselves.
  */
 export function restMoment(rest: 'short' | 'long') {
-  const crest = document.querySelector('.sheet-crest')
+  const portrait = document.querySelector('[data-life]')
   if (rest === 'short') {
-    pop(crest, 1.25, hand())
+    pop(portrait, 1.15, EASE.snap)
     return
   }
   play(
-    crest,
+    portrait,
     {
       full: [
-        { transform: 'rotate(0deg) scale(1)' },
-        { transform: 'rotate(50deg) scale(1.3)', offset: 0.45 },
-        { transform: 'rotate(0deg) scale(1)' },
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.18)', offset: 0.45 },
+        { transform: 'scale(1)' },
       ],
       calm: [{ opacity: 0.2 }, { opacity: 1 }],
     },
-    { duration: DURATION.grand, easing: hand() },
+    { duration: DURATION.grand, easing: EASE.snap },
   )
   if (motionNow() !== 'full') return
   afterPaint(() => {

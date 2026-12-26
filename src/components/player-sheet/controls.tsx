@@ -30,7 +30,7 @@ export function PlayButton({
         variant === 'filled' && 'bg-muted',
         variant === 'plain' && 'bg-card',
         variant === 'primary' &&
-          'sheet-key-metal bg-primary text-primary-foreground border-transparent',
+          'sheet-key-ink bg-primary text-primary-foreground border-transparent',
         block && 'flex w-full',
         tone && TONES[tone],
         className,

@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 
-import type { SheetLook } from '#/lib/player-sheet-look'
 import {
   castPace,
   castScale,
@@ -41,20 +40,16 @@ export function useMotionMode(setting: Animations): MotionMode {
 }
 
 /**
- * Marks the page as the sheet while it shows: its look and how much it moves, for the sheet's
+ * Marks the page as the sheet while it shows: that it is the sheet and how much it moves, for the sheet's
  * stylesheet. On `<html>`, so the ground reaches behind the bars and the bounce at the page's
  * ends; taken off again when the sheet goes, so no other page is themed.
  */
-export function useSheetRoot(look: SheetLook, mode: MotionMode) {
+export function useSheetRoot(mode: MotionMode) {
   useLayoutEffect(() => {
     const { dataset } = document.documentElement
-    dataset.sheet = look.craft
-    if (look.class) dataset.sheetClass = look.class
-    else delete dataset.sheetClass
-    if (look.inlay) dataset.sheetInlay = look.inlay
-    else delete dataset.sheetInlay
+    dataset.sheet = ''
     dataset.motion = mode
-  }, [look.craft, look.class, look.inlay, mode])
+  }, [mode])
   useLayoutEffect(() => {
     // An iPhone shows a pressed look only on pages that listen for touches.
     const listen = () => undefined
@@ -63,8 +58,6 @@ export function useSheetRoot(look: SheetLook, mode: MotionMode) {
       document.removeEventListener('touchstart', listen)
       const { dataset } = document.documentElement
       delete dataset.sheet
-      delete dataset.sheetClass
-      delete dataset.sheetInlay
       delete dataset.motion
     }
   }, [])
@@ -113,24 +106,6 @@ const playing = new WeakMap<Element, Animation>()
 /** The longest a calm fade takes. */
 const CALM_MOST = 200
 
-/** The hand of each craft read so far. */
-const hands = new Map<string | undefined, string>()
-
-/**
- * The craft's hand as an easing: what you do yourself moves in it, where what happens to you
- * moves the same for everyone. Read from the stylesheet once per craft.
- */
-export function hand(): string {
-  const craft = document.documentElement.dataset.sheet
-  const known = hands.get(craft)
-  if (known) return known
-  const written = getComputedStyle(document.documentElement).getPropertyValue('--ease-hand').trim()
-  // Only a curve every browser takes as an animation's easing: older Safari throws on `linear()`.
-  const easing = written.startsWith('cubic-bezier(') ? written : EASE.snap
-  hands.set(craft, easing)
-  return easing
-}
-
 /** A count that changed: it rolls in from below when it went up, from above when it went down. */
 export function tick(element: Element | null | undefined, direction: 'up' | 'down' = 'up') {
   play(
@@ -158,8 +133,8 @@ export function pop(element: Element | null | undefined, from = 1.3, easing: str
   )
 }
 
-/** The colours a wash comes in: one per concept, and the sheet's own metal. */
-export type WashTone = 'hurt' | 'heal' | 'temp' | 'cond' | 'conc' | 'metal'
+/** The colours a wash comes in: one per concept, and the sheet's own ink. */
+export type WashTone = 'hurt' | 'heal' | 'temp' | 'cond' | 'conc' | 'ink'
 
 /** Run when an animation is over, however it ended. */
 function whenOver(animation: Animation, run: () => void) {
@@ -495,10 +470,12 @@ const SPARKS: Record<SparkKind, (k: number, t: number) => Mote[]> = {
   ],
 }
 
+/** How far a cast throws the tile: degrees it turns, and how much it grows. */
+const THROW = { turn: 12, grow: 0.2 } as const
+
 /**
- * The moment of a cast, on the icon tile of the row that was cast from: the tile is thrown in the
- * craft's hand (the stylesheet says how far it turns, slips and grows) and a spark of the spell's
- * kind flies from it, bigger for a higher level. Calm flashes the tile instead.
+ * The moment of a cast, on the icon tile of the row that was cast from: the tile is thrown and a
+ * spark of the spell's kind flies from it, bigger for a higher level. Calm flashes the tile instead.
  *
  * Call it in the tap, before the state changes. It plays right after the change is drawn, so the
  * spark starts where the tile is once the row has closed and the tap's own frame carries nothing
@@ -514,27 +491,22 @@ export function castFlourish(tile: Element | null | undefined, kind: SparkKind, 
   }
   const k = castScale(level)
   const before = tile.getBoundingClientRect()
-  const style = getComputedStyle(tile)
-  const colour = style.color
-  const turn = style.getPropertyValue('--throw-turn').trim() || '0deg'
-  const slip = style.getPropertyValue('--throw-x').trim() || '0px'
-  const grow = Number(style.getPropertyValue('--throw-grow')) || 1.16
-  const easing = style.getPropertyValue('--ease-hand').trim() || EASE.snap
+  const colour = getComputedStyle(tile).color
   afterPaint(() => {
     const box = tile.isConnected ? tile.getBoundingClientRect() : before
     play(
       tile,
       {
         full: [
-          { transform: 'translateX(0) rotate(0deg) scale(1)' },
+          { transform: 'rotate(0deg) scale(1)' },
           {
-            transform: `translateX(${slip}) rotate(${turn}) scale(${1 + (grow - 1) * k})`,
+            transform: `rotate(${THROW.turn}deg) scale(${1 + THROW.grow * k})`,
             offset: 0.35,
           },
-          { transform: 'translateX(0) rotate(0deg) scale(1)' },
+          { transform: 'rotate(0deg) scale(1)' },
         ],
       },
-      { duration: DURATION.moment, easing },
+      { duration: DURATION.moment, easing: EASE.snap },
     )
     throwMotes(
       { x: box.left + box.width / 2, y: box.top + box.height / 2 },
