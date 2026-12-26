@@ -2,12 +2,12 @@ import {
   Check,
   Copy,
   Dices,
-  Link2,
+  LinkHorizontal,
   MonitorCheck,
   MonitorPlay,
   MonitorUp,
   RotateCcw,
-  Unlink2,
+  LinkHorizontalBroken,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -340,9 +340,9 @@ function TrackerRow({
           )}
         >
           {row.outcome === 'passed' ? (
-            <Link2 className="size-4 shrink-0" aria-hidden />
+            <LinkHorizontal className="size-4 shrink-0" aria-hidden />
           ) : (
-            <Unlink2 className="size-4 shrink-0" aria-hidden />
+            <LinkHorizontalBroken className="size-4 shrink-0" aria-hidden />
           )}
           {row.outcome === 'passed' ? save.passed : save.failed}
         </span>
