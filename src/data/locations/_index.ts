@@ -188,19 +188,23 @@ import the_grand_hall from './the-grand-hall.ts'
 import the_green_light from './the-green-light.ts'
 import the_marshal_s_deep from './the-marshal-s-deep.ts'
 import the_marshal_s_waters from './the-marshal-s-waters.ts'
+import the_mending_floor from './the-mending-floor.ts'
 import the_misty_hollow from './the-misty-hollow.ts'
+import the_mold_farms from './the-mold-farms.ts'
 import the_nest from './the-nest.ts'
 import the_northern_sea from './the-northern-sea.ts'
 import the_northern_trail from './the-northern-trail.ts'
 import the_old_battlefield from './the-old-battlefield.ts'
 import the_old_crystal_mine from './the-old-crystal-mine.ts'
 import the_patient_heron from './the-patient-heron.ts'
+import the_quiet_rooms from './the-quiet-rooms.ts'
 import the_rotting_grove from './the-rotting-grove.ts'
 import the_rustmoor_midden from './the-rustmoor-midden.ts'
 import the_southern_ocean from './the-southern-ocean.ts'
 import the_sullen_monk from './the-sullen-monk.ts'
 import the_sundered_march from './the-sundered-march.ts'
 import the_turret from './the-turret.ts'
+import the_weaving_room from './the-weaving-room.ts'
 import thornwall_gap from './thornwall-gap.ts'
 import thornwall_maze from './thornwall-maze.ts'
 import three_sky_kingdoms from './three-sky-kingdoms.ts'
@@ -215,6 +219,7 @@ import vharza from './vharza.ts'
 import vharzakar from './vharzakar.ts'
 import wargol from './wargol.ts'
 import world from './world.ts'
+import wort_s_brewhouse from './wort-s-brewhouse.ts'
 
 export default {
   hekra,
@@ -432,6 +437,11 @@ export default {
   the_abyss,
   the_grand_hall,
   the_caves_of_steel_generator_room,
+  the_mending_floor,
+  wort_s_brewhouse,
+  the_weaving_room,
+  the_mold_farms,
+  the_quiet_rooms,
   tombe,
   cendree,
 }

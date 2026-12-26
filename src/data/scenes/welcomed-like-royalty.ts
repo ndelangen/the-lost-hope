@@ -15,6 +15,7 @@ export default createScene({
     refs.npcs.old_brack,
     refs.npcs.auntie_sloo,
     refs.npcs.old_murl,
+    refs.npcs.kettil,
     refs.npcs.dobb,
     refs.npcs.nessa,
   ],
@@ -128,12 +129,44 @@ export default createScene({
         {
           note: [['Murl’s hint about Arcane Dust, from a proven unreliable source.']],
         },
+        {
+          speaker: refs.npcs.kettil,
+          say: [
+            [
+              'Did you know there was a Great War up there? Dwarves and elves. We had a crew of dwarves here once who were in it. Four of them, about like you lot! One steered, one aimed, one mended, and one fed the machine. Same job as me!',
+            ],
+            [
+              'The elves had magic. Lovely stuff, they said. But magic gets tired and has to lie down. The dwarves had machines, tall as this hall, and a machine never gets tired. She only gets hungry.',
+            ],
+            [
+              'And oh, they were hungry! They ate the fuel for breakfast, the fuel for dinner, and they stamped their feet for more. One day without the fuel, and the biggest machine in the world just sits down. So they fed her and fed her, and she walked right over everything, and the dwarves won!',
+            ],
+            [
+              'I showed them our generator. They looked in at the glitter and went all quiet. “That’s it,” they said. “That’s the fuel.” The very same!',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'What the players should take from it: the dwarves won the Second Great War using machines, and the machines need the fuel, which is Arcane Dust.',
+            ],
+            [
+              'It is a true story from past guests, embellished to make it better. The size, the stamping, the tired magic and the single day are the Caves’ own additions.',
+            ],
+          ],
+        },
       ],
       outcomes: [
         {
           icon: 'gi/GiBeerStein',
           when: [[refs.pcs.devan, ' pulls out his ', refs.items.flask_of_never_ending_booze, '.']],
           response: [['Run ', refs.scenes.a_taste_of_devan_s_flask, '.']],
+        },
+        {
+          icon: 'gi/GiPathDistance',
+          when: [['They go looking for a smith, a tailor, a healer or anyone else with a trade.']],
+          response: [['Run ', refs.scenes.the_working_folk_of_the_caves, '.']],
         },
         {
           icon: 'gi/GiMagnifyingGlass',
@@ -172,6 +205,45 @@ export default createScene({
               '’s player hears it: his backstory calls his maker his master, and it sets up Light’s question in ',
               refs.scenes.light_walks_auren_through_fajanet,
               ' about freeing those who serve evil masters unwillingly.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['Someone asks what happened to the elves, or where the fuel comes from.']],
+          response: [
+            ['The elves? “They lost. They didn’t talk about that bit.”'],
+            ['The fuel? “The sky! You saw it.” That is all anyone here knows.'],
+          ],
+        },
+        {
+          icon: 'gi/GiPrisoner',
+          when: [['Someone asks whether they fought in the war themselves.']],
+          response: [
+            [
+              'The benches go quiet. Someone puts down their cup. Then somebody passes the fish, asks the party for another story, and the talk starts up again. Nobody answers in the hall.',
+            ],
+            [
+              'They did fight, at sea, because the master ordered it. It hurts too much to talk about, so they repress it. Play it short: the contrast with how badly they want everyone else’s stories does the work.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [
+            ['They take one of the oldest aside and gently try to get them to talk about the war.'],
+          ],
+          response: [
+            [
+              'A DC 15 Charisma (',
+              refs.rules.persuasion,
+              ') check, away from the crowd. Give advantage if the character first tells about someone they lost themselves. Pushing, threatening or trying it in front of the hall does not work.',
+            ],
+            [
+              'On a success, quietly, and only once: “The master said go, so we went. I saw land. It was green. I never set foot on it. You only get one shot out of a friend, and I had a lot of friends.”',
+            ],
+            [
+              'On a failure they pat the character’s hand and ask if they have eaten. Either way, by the next cup they are cheerful again and want to hear a story.',
             ],
           ],
         },

@@ -36,6 +36,7 @@ import the_helm from './the-helm.ts'
 import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.ts'
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
 import the_sky_islands_at_war from './the-sky-islands-at-war.ts'
+import the_working_folk_of_the_caves from './the-working-folk-of-the-caves.ts'
 import two_crews_one_crystal from './two-crews-one-crystal.ts'
 import we_hope_you_ll_be_back from './we-hope-you-ll-be-back.ts'
 import welcomed_like_royalty from './welcomed-like-royalty.ts'
@@ -76,6 +77,7 @@ export default {
   stories_on_the_stage,
   a_game_of_bubbles,
   a_taste_of_devan_s_flask,
+  the_working_folk_of_the_caves,
   we_hope_you_ll_be_back,
   bob_returns_cassian_s_ring,
   boozy_asks_cassian_about_the_dead,

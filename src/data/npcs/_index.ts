@@ -16,6 +16,7 @@ import brend_tempest from './brend-tempest.ts'
 import brodus from './brodus.ts'
 import captain_blackthorn from './captain-blackthorn.ts'
 import captain_garran from './captain-garran.ts'
+import carrow from './carrow.ts'
 import caves_of_steel_fisher from './caves-of-steel-fisher.ts'
 import celeste_s_mother from './celeste-s-mother.ts'
 import celeste_tempest from './celeste-tempest.ts'
@@ -47,8 +48,11 @@ import hex from './hex.ts'
 import hollin_slowbough from './hollin-slowbough.ts'
 import ilsa_corrow from './ilsa-corrow.ts'
 import jake_kinner from './jake-kinner.ts'
+import jorry from './jorry.ts'
+import kettil from './kettil.ts'
 import knukkles from './knukkles.ts'
 import light_13th_marshal from './light-13th-marshal.ts'
+import lissel from './lissel.ts'
 import lord_malachar from './lord-malachar.ts'
 import madame_esmeralda from './madame-esmeralda.ts'
 import magister_orrin_valdrek from './magister-orrin-valdrek.ts'
@@ -62,12 +66,14 @@ import old_brack from './old-brack.ts'
 import old_murl from './old-murl.ts'
 import old_pell from './old-pell.ts'
 import onana_tempest from './onana-tempest.ts'
+import ossa from './ossa.ts'
 import pell from './pell.ts'
 import penelope from './penelope.ts'
 import rare_animal_dealer from './rare-animal-dealer.ts'
 import rhys_s_parents from './rhys-s-parents.ts'
 import roberto from './roberto.ts'
 import rudolf_tempest from './rudolf-tempest.ts'
+import rukka from './rukka.ts'
 import rustmoor_scavenger from './rustmoor-scavenger.ts'
 import ryan from './ryan.ts'
 import samantha from './samantha.ts'
@@ -86,6 +92,7 @@ import swift_starblade_s_younger_sister from './swift-starblade-s-younger-sister
 import sylf from './sylf.ts'
 import sylvia_s_brother from './sylvia-s-brother.ts'
 import sylvia from './sylvia.ts'
+import tarrow from './tarrow.ts'
 import tempest_patriarch from './tempest-patriarch.ts'
 import tempest_sailor from './tempest-sailor.ts'
 import tempest_soldier from './tempest-soldier.ts'
@@ -99,8 +106,11 @@ import the_merchant_skipper from './the-merchant-skipper.ts'
 import the_mountain from './the-mountain.ts'
 import throne_figure_in_jim_s_vision from './throne-figure-in-jim-s-vision.ts'
 import tobin_reedwhistle from './tobin-reedwhistle.ts'
+import ubby from './ubby.ts'
 import verdant_haven_rangers from './verdant-haven-rangers.ts'
 import vesk from './vesk.ts'
+import wort from './wort.ts'
+import yarra from './yarra.ts'
 
 export default {
   captain_garran,
@@ -203,6 +213,16 @@ export default {
   dobb,
   nessa,
   old_brack,
+  rukka,
+  wort,
+  yarra,
+  ossa,
+  ubby,
+  kettil,
+  carrow,
+  tarrow,
+  lissel,
+  jorry,
   grisk,
   brakka,
   vesk,

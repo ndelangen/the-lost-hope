@@ -14,6 +14,7 @@ export default createNPC({
       refs.npcs.dobb,
       ' has asked her to marry him a hundred times, and she always says no.',
     ],
+    ['By day she weaves for ', refs.npcs.yarra, ' in ', refs.locations.the_weaving_room, '.'],
   ],
   motivations: [
     [

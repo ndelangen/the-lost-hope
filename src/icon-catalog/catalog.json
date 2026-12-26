@@ -82964,6 +82964,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/anchor.html",
       "usedIn": [
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/fleet-roster.test.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -87339,7 +87340,9 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/auto-repair.html",
       "usedIn": [
         "src/data/library/monsters/eberron-forge-of-the-artificer.ts",
-        "src/data/library/monsters/tasha-s-cauldron-of-everything.ts"
+        "src/data/library/monsters/tasha-s-cauldron-of-everything.ts",
+        "src/data/locations/the-mending-floor.ts",
+        "src/lib/location-icons.tsx"
       ]
     },
     {
@@ -92718,6 +92721,7 @@
         "src/data/npcs/barbara.ts",
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/location-icons.tsx",
@@ -99444,7 +99448,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/brandy-bottle.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/wort-s-brewhouse.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBrasero",
@@ -104674,6 +104681,7 @@
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -117435,6 +117443,7 @@
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/data/scenes/whose-ship-now.ts",
         "src/lib/ability-icons.tsx",
@@ -135058,6 +135067,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/eternal-love.html",
       "usedIn": [
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -156123,6 +156133,7 @@
         "src/data/pcs/auren.ts",
         "src/data/pcs/devan.ts",
         "src/data/scenes/the-green-beam-over-the-sky-islands.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
@@ -170178,6 +170189,7 @@
       "usedIn": [
         "src/data/quests/make-abraham-known-among-his-peers.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/two-crews-one-crystal.ts",
         "src/lib/outcome-icons.tsx",
         "src/lib/quest-icons.tsx"
@@ -177137,6 +177149,7 @@
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx",
@@ -179336,7 +179349,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/sbed/medical-pack.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-quiet-rooms.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiMedicalPackAlt",
@@ -185025,7 +185041,9 @@
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/mushrooms-cluster.html",
       "usedIn": [
-        "src/data/library/monsters/arcana-unleashed.ts"
+        "src/data/library/monsters/arcana-unleashed.ts",
+        "src/data/locations/the-mold-farms.ts",
+        "src/lib/location-icons.tsx"
       ]
     },
     {
@@ -189208,6 +189226,7 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/questions-for-light.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/sessions/arrival-in-fajanet.ts",
         "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx",
@@ -192597,6 +192616,7 @@
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
+        "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -198398,6 +198418,7 @@
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-helm.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -207313,7 +207334,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/rolled-cloth.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-weaving-room.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiRollerSkate",
@@ -212635,6 +212659,7 @@
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/event-icons.tsx",
         "src/lib/item-icons.tsx",
         "src/lib/outcome-icons.tsx"
@@ -213728,6 +213753,7 @@
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-helm.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -216536,6 +216562,7 @@
         "src/data/scenes/hex-is-waiting.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -232446,6 +232473,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/surprised.html",
       "usedIn": [
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -234835,6 +234863,7 @@
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-crew-that-never-left.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/two-crews-one-crystal.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -255537,6 +255566,7 @@
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/the-clogged-mill.ts",
+        "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
