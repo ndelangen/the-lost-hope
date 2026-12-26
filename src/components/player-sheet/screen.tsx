@@ -737,7 +737,9 @@ function PlaySheet({
             stable={state.stable}
             dead={state.dead}
             dropToOne={dropToOne?.name}
-            onRoll={(roll) => act((current) => deathSave(current, roll))}
+            showSaves={settings.showDeathSaves}
+            onShowSaves={(showDeathSaves) => onSetting({ showDeathSaves })}
+            onRoll={(roll) => act((current) => deathSave(current, roll, !settings.showDeathSaves))}
             onDropToOne={() => act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))}
             onUndoDeath={() => act(undoDeath)}
           />

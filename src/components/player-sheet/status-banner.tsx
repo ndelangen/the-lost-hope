@@ -1,4 +1,4 @@
-import { Heart, Skull, LinkBroken } from 'lucide-react'
+import { Eye, EyeOff, Heart, LinkBroken, Skull } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 
 import type { DeathRoll } from '#/lib/player-sheet'
@@ -22,6 +22,8 @@ export function StatusBanner({
   stable,
   dead,
   dropToOne,
+  showSaves,
+  onShowSaves,
   onRoll,
   onDropToOne,
   onUndoDeath,
@@ -31,6 +33,9 @@ export function StatusBanner({
   dead: boolean
   /** The feature that keeps you at 1 HP instead, while it has a use left. */
   dropToOne?: string
+  /** Whether the successes and failures so far are on show. */
+  showSaves: boolean
+  onShowSaves: (show: boolean) => void
   onRoll: (roll: DeathRoll) => void
   onDropToOne: () => void
   onUndoDeath: () => void
@@ -90,9 +95,29 @@ export function StatusBanner({
         . What did it show?
       </p>
       <TermNote at="dying" />
-      <div>
-        <Tally label="Successes" count={dying.successes} fill="border-emerald-400 bg-emerald-400" />
-        <Tally label="Failures" count={dying.failures} fill="border-red-400 bg-red-400" heavy />
+      <div className="flex items-center justify-between gap-2">
+        {showSaves ? (
+          <div>
+            <Tally
+              label="Successes"
+              count={dying.successes}
+              fill="border-emerald-400 bg-emerald-400"
+            />
+            <Tally label="Failures" count={dying.failures} fill="border-red-400 bg-red-400" heavy />
+          </div>
+        ) : (
+          <p className="text-sm font-semibold">Results hidden. They’re still counted.</p>
+        )}
+        <PlayButton
+          size="sm"
+          variant="plain"
+          className="shrink-0"
+          aria-label={showSaves ? 'Hide results' : 'Show results'}
+          onClick={() => onShowSaves(!showSaves)}
+        >
+          {showSaves ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+          {showSaves ? 'Hide' : 'Show'}
+        </PlayButton>
       </div>
       <div className="grid grid-cols-2 gap-2">
         <PlayButton tone="heal" onClick={() => onRoll('success')}>

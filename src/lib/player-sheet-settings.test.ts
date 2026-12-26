@@ -15,6 +15,7 @@ describe('player settings', () => {
       help: true,
       awake: true,
       stickySlots: true,
+      showDeathSaves: true,
       animations: 'phone',
     })
     expect(readSettings(undefined)).toEqual(DEFAULT_SETTINGS)
@@ -29,6 +30,7 @@ describe('player settings', () => {
           help: false,
           awake: false,
           stickySlots: false,
+          showDeathSaves: false,
           animations: 'full',
         }),
       ).toEqual({
@@ -36,6 +38,7 @@ describe('player settings', () => {
         help: false,
         awake: false,
         stickySlots: false,
+        showDeathSaves: false,
         animations: 'full',
       })
     expect(readSettings({ animations: 'off' }).animations).toBe('off')

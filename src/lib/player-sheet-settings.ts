@@ -35,6 +35,8 @@ export type PlaySettings = {
   awake: boolean
   /** Whether the spell slots stay in view while you scroll the Combat panel. */
   stickySlots: boolean
+  /** Whether your death saves' results show while you are dying. Hidden, they are still counted. */
+  showDeathSaves: boolean
   /** How much the sheet moves: as the phone asks, always, or never. */
   animations: Animations
 }
@@ -44,6 +46,7 @@ export const DEFAULT_SETTINGS: PlaySettings = {
   help: true,
   awake: true,
   stickySlots: true,
+  showDeathSaves: true,
   animations: 'phone',
 }
 
@@ -56,6 +59,7 @@ export function readSettings(raw: unknown): PlaySettings {
     help: record.help !== false,
     awake: record.awake !== false,
     stickySlots: record.stickySlots !== false,
+    showDeathSaves: record.showDeathSaves !== false,
     animations: readAnimations(record.animations),
   }
 }
