@@ -175,6 +175,8 @@ export const bagLogEntry = v.object({
   source: bagLogSource,
   /** The other PC, when one handed it to the other. */
   other: v.optional(v.string()),
+  /** The id of the earlier entry this one takes back, when the DM took a change back. */
+  undoes: v.optional(v.string()),
   ...bagChange.fields,
 })
 export type BagLogEntry = Infer<typeof bagLogEntry>

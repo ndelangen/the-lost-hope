@@ -1,16 +1,14 @@
 import { useMutation } from 'convex/react'
 import { useEffect, useState } from 'react'
 
+import { PcBuyPanel } from '#/components/dm/players/buy-panel'
 import { PcEffectsPanel } from '#/components/dm/players/effects-panel'
-import { PcBuyPanel, PcGivePanel } from '#/components/dm/players/give-panel'
 import { PartyStrip } from '#/components/dm/players/party-strip'
 import { PartyHeading, PcRow, PcRowWithout, type PcPanel } from '#/components/dm/players/pc-row'
 import {
   effectPut,
-  coinGift,
   effectChoices,
   effectOfChoice,
-  itemGift,
   tokenPurchase,
   type PartyRow,
 } from '#/lib/dm-party'
@@ -21,10 +19,9 @@ import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalog
 import { api } from '../../../convex/_generated/api'
 import type { SheetChange } from '../../../convex/model'
 import { LiveStoreProvider } from './live-store-provider'
-import { PcHoldings } from './pc-holdings'
 import { useParty } from './use-party'
 
-/** A container the DM hands over gets an id of its own; anything else joins a stack. */
+/** A container a PC buys gets an id of its own; anything else joins a stack. */
 const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
 const CONNECTING = <p className="text-muted-foreground text-sm">Connecting to the sheets…</p>
@@ -53,8 +50,8 @@ type ScreenProps = {
 
 /**
  * The DM's players screen: every PC's live sheet to read, and what the DM adds to it (effects,
- * treasure, Heroic Inspiration, exhaustion, tokens). Hit points and what is spent are the
- * player's own and only shown.
+ * Heroic Inspiration, exhaustion, tokens). Hit points and what is spent are the player's own and
+ * only shown; bags and coins are on the bags page.
  */
 export function PlayersScreen(props: ScreenProps) {
   return (
@@ -71,7 +68,7 @@ function Party({ open, onOpen }: ScreenProps) {
   const setHidden = useMutation(api.sheets.setHidden)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
   const [said, setSaid] = useState<{ pc: string; text: string }>()
-  const wantsItems = open?.panel === 'give' || open?.panel === 'buy'
+  const wantsItems = open?.panel === 'buy'
   useEffect(() => {
     if (wantsItems) void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(setCatalogue)
   }, [wantsItems])
@@ -136,15 +133,6 @@ function Party({ open, onOpen }: ScreenProps) {
             }}
             onHide={(id, hidden) => void setHidden({ pc, id, hidden })}
             onEnd={(id) => void removeEffect({ pc, id })}
-          />
-        ) : panel === 'give' ? (
-          <PcGivePanel
-            name={name}
-            search={search}
-            onGiveItem={(item) => hand(pc, itemGift(item, inventory, name, newContainerId))}
-            onGiveCoins={(amount, coin) => hand(pc, coinGift(amount, coin, name))}
-            said={spoken}
-            held={<PcHoldings pc={pc} />}
           />
         ) : panel === 'buy' ? (
           <PcBuyPanel

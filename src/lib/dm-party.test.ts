@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 
 import { freshSheet, type SheetFields } from '../../convex/model'
 import {
-  coinGift,
   dmPcView,
   effectChoices,
   effectOfChoice,
@@ -196,15 +195,6 @@ describe('treasure', () => {
 
   it('refuses a one-of-a-kind item the PC already has', () => {
     expect(itemGift(crown, held, 'Jim', newId)).toEqual({ refused: 'Jim already has The Crown.' })
-  })
-
-  it('gives whole coins of one kind', () => {
-    expect(coinGift('12', 'gp', 'Jim')).toEqual({
-      change: { coins: { gp: 12 } },
-      said: 'Gave 12 gold to Jim.',
-    })
-    expect(coinGift('', 'gp', 'Jim')).toBeUndefined()
-    expect(coinGift('0', 'gp', 'Jim')).toBeUndefined()
   })
 })
 

@@ -1,4 +1,5 @@
-import { EyeOff, Focus, Gamepad2, Gift, Minus, Plus, Star } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { Backpack, EyeOff, Focus, Gamepad2, Minus, Plus, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { GiCursedStar, GiToken } from 'react-icons/gi'
 
@@ -154,7 +155,7 @@ function Counter({
   )
 }
 
-export type PcPanel = 'effects' | 'give' | 'buy'
+export type PcPanel = 'effects' | 'buy'
 
 /**
  * One PC on the DM's party list: on top what state they are in, read only; under it what the DM
@@ -339,18 +340,17 @@ export function PcRow({
             onClick: () => onStep('exhaustion', 1),
           }}
         />
-        <Button
-          size="sm"
-          variant={open === 'give' ? 'primary' : 'secondary'}
-          aria-expanded={open === 'give'}
-          className="ml-auto"
-          onClick={() => onOpen('give')}
+        <Link
+          to="/dm/bags"
+          search={{ pc: view.pc }}
+          title={`${view.name}’s bag and purse: give, take, move and check what changed`}
+          className="border-border bg-background hover:bg-accent ml-auto inline-flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs font-semibold"
         >
-          <Gift aria-hidden className="size-4" />
+          <Backpack aria-hidden className="size-4" />
           <span>
-            Give<span className="hidden @4xl:inline"> treasure</span>
+            Bag<span className="hidden @4xl:inline"> and coins</span>
           </span>
-        </Button>
+        </Link>
       </div>
       {children ? <div className="border-border border-t p-3">{children}</div> : null}
     </li>

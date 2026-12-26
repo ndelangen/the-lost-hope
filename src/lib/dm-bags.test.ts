@@ -1,0 +1,339 @@
+import { describe, expect, it } from 'vitest'
+
+import {
+  applyChange,
+  freshSheet,
+  ON_YOU,
+  stackId,
+  type InventoryEntry,
+  type ItemRef,
+} from '../../convex/model'
+import { netChanges, type LoggedEntry } from './bag-log'
+import {
+  addToBag,
+  attuneInBag,
+  boardColumn,
+  changeCoins,
+  handCoins,
+  handItem,
+  holdersOf,
+  itemFactsOf,
+  markText,
+  moveInBag,
+  placesFor,
+  plainRefusal,
+  refusalOf,
+  removeFromBag,
+  setCount,
+  undoOf,
+  type Deed,
+  type Holder,
+} from './dm-bags'
+
+const gear = (key: string): ItemRef => ({ ref: 'equipment', key })
+const rope = gear('rope')
+const torch = gear('torch')
+const pack = gear('backpack')
+const ring = (key: string): ItemRef => ({ ref: 'magicItem', key })
+const crown: ItemRef = { ref: 'item', key: 'crown' }
+
+const facts = itemFactsOf([
+  { id: 'equipment:rope', name: 'Rope', type: 'gear', attunement: false },
+  { id: 'equipment:torch', name: 'Torch', type: 'gear', attunement: false },
+  { id: 'equipment:backpack', name: 'Backpack', type: 'gear', attunement: false, container: true },
+  { id: 'item:crown', name: 'Crown', type: 'campaign', attunement: true, unique: true },
+  { id: 'magicItem:ring_a', name: 'Ring A', type: 'magic', attunement: true },
+])
+
+const held = (item: ItemRef, count = 1, into = ON_YOU, attuned = false): InventoryEntry => ({
+  id: stackId(item, into),
+  item,
+  in: into,
+  count,
+  attuned,
+})
+const container = (id: string, into = ON_YOU): InventoryEntry => ({
+  id,
+  item: pack,
+  in: into,
+  count: 1,
+  attuned: false,
+})
+const purse = (gp = 0) => ({ cp: 0, sp: 0, gp, pp: 0 })
+const holder = (pc: string, inventory: InventoryEntry[] = [], gp = 0): Holder => ({
+  pc,
+  name: pc === 'auren' ? 'Auren' : 'Devan the Bold',
+  inventory,
+  coins: purse(gp),
+})
+const sheetOf = (who: Holder) => ({
+  ...freshSheet(0),
+  pc: who.pc,
+  inventory: [...who.inventory],
+  coins: { ...who.coins },
+})
+
+/** A deed's writes, applied the way the store applies them. */
+function done(deed: Deed, ...holders: Holder[]) {
+  if ('refused' in deed) throw new Error(`Refused: ${deed.refused}`)
+  return holders.map((who) => {
+    const write = deed.writes.find((candidate) => candidate.pc === who.pc)
+    return { ...(write ? applyChange(sheetOf(who), write.change, 0) : sheetOf(who)), pc: who.pc }
+  })
+}
+const refused = (deed: Deed) => ('refused' in deed ? deed.refused : undefined)
+const newId = () => 'c-new'
+
+describe('the board', () => {
+  const inventory = [
+    held(rope),
+    held(torch, 10),
+    container('c1'),
+    held(rope, 2, 'c1'),
+    container('c2', 'c1'),
+    held(ring('ring_a'), 1, 'c2', true),
+  ]
+  const auren = holder('auren', inventory, 100)
+  const pc = { key: 'auren', name: 'Auren' }
+  const log: LoggedEntry[] = [
+    { _id: 'a', pc: 'auren', at: 1, source: 'player', items: [{ item: rope, by: 2 }], coins: {} },
+    { _id: 'b', pc: 'auren', at: 2, source: 'dm', items: [], coins: { gp: 50 } },
+    { _id: 'c', pc: 'auren', at: 3, source: 'player', items: [{ item: crown, by: 1 }], coins: {} },
+    { _id: 'd', pc: 'auren', at: 4, source: 'player', items: [{ item: crown, by: -1 }], coins: {} },
+  ]
+  const net = netChanges(log, { key: 'all', kind: 'all', label: '', start: 0 }).get('auren')
+
+  it('lays a bag out as the character, then each container with what is in it', () => {
+    const column = boardColumn(pc, auren, facts, undefined)
+    expect(
+      column.groups.map((group) => [group.name, group.inside, group.rows.map((row) => row.name)]),
+    ).toEqual([
+      ['On them', undefined, ['Rope', 'Torch']],
+      ['Backpack', undefined, ['Rope']],
+      ['Backpack', 'Backpack', ['Ring A']],
+    ])
+    expect(column.groups[1]!.container).toMatchObject({ id: 'c1', holds: 3, single: true })
+    expect(column.places.map((place) => place.name)).toEqual(['On Auren', 'Backpack', 'Backpack'])
+    expect(column.attunedCount).toBe(1)
+    expect(column.changes).toBe(0)
+  })
+
+  it('marks what the period changed, coins too, and lists what is gone', () => {
+    const column = boardColumn(pc, auren, facts, net)
+    const ropes = column.groups.flatMap((group) => group.rows).filter((row) => row.name === 'Rope')
+    expect(ropes.map((row) => row.mark)).toEqual([
+      { net: 2, changes: 1, byPlayer: 1 },
+      { net: 2, changes: 1, byPlayer: 1 },
+    ])
+    expect(column.coins.find(({ coin }) => coin === 'gp')).toEqual({
+      coin: 'gp',
+      amount: 100,
+      mark: { net: 50, changes: 1, byPlayer: 0 },
+    })
+    expect(column.gone).toEqual([
+      { item: 'item:crown', name: 'Crown', mark: { net: 0, changes: 2, byPlayer: 2 } },
+    ])
+    expect(markText(column.gone[0]!.mark)).toBe('in and out')
+    expect([column.changes, column.byPlayer]).toEqual([4, 3])
+  })
+
+  it('narrows to what changed, or to a name, and says who has it', () => {
+    const changed = boardColumn(pc, auren, facts, net, { changedOnly: true })
+    expect(changed.groups.map((group) => group.rows.map((row) => row.name))).toEqual([
+      ['Rope'],
+      ['Rope'],
+    ])
+    expect(changed.shown).toBe(2)
+    const found = boardColumn(pc, auren, facts, net, { find: 'ro' })
+    expect(found.gone.map((gone) => gone.name)).toEqual(['Crown'])
+    expect(holdersOf([found], 'ro')).toEqual([{ pc: 'auren', name: 'Auren', count: 3 }])
+    expect(boardColumn(pc, auren, facts, net, { find: 'backp' }).shown).toBe(2)
+  })
+
+  it('names an item the list doesn’t know by its key, and still sees its container', () => {
+    const column = boardColumn(pc, auren, itemFactsOf(undefined), undefined)
+    expect(column.groups.map((group) => group.name)).toEqual(['On them', 'backpack', 'backpack'])
+  })
+
+  it('offers every place but where an entry is, itself and its own contents', () => {
+    const column = boardColumn(pc, auren, facts, undefined)
+    expect(placesFor(auren, column, 'c1').map((place) => place.id)).toEqual([])
+    expect(placesFor(auren, column, 'c2').map((place) => place.id)).toEqual([ON_YOU])
+    expect(placesFor(auren, column, stackId(rope, ON_YOU)).map((place) => place.id)).toEqual([
+      'c1',
+      'c2',
+    ])
+  })
+})
+
+describe('what the DM does to a bag', () => {
+  it('adds an item on the character, a container as its own entry, a unique one once', () => {
+    const auren = holder('auren', [held(rope), held(crown)])
+    const [more] = done(
+      addToBag(auren, 'equipment:rope', facts('equipment:rope'), ON_YOU, newId),
+      auren,
+    )
+    expect(more!.inventory).toContainEqual(held(rope, 2))
+    const [packed] = done(
+      addToBag(auren, 'equipment:backpack', facts('equipment:backpack'), ON_YOU, newId),
+      auren,
+    )
+    expect(packed!.inventory).toContainEqual(container('c-new'))
+    expect(refused(addToBag(auren, 'item:crown', facts('item:crown'), ON_YOU, newId))).toBe(
+      'Auren already has Crown, and there is only one.',
+    )
+  })
+
+  it('sets an exact count; 0 removes; a unique item stays one', () => {
+    const auren = holder('auren', [held(torch, 10), held(crown)])
+    const id = stackId(torch, ON_YOU)
+    expect(
+      done(setCount(auren, id, 3, facts('equipment:torch')), auren)[0]!.inventory,
+    ).toContainEqual(held(torch, 3))
+    expect(done(setCount(auren, id, 0, facts('equipment:torch')), auren)[0]!.inventory).toEqual([
+      held(crown),
+    ])
+    expect(refused(setCount(auren, stackId(crown, ON_YOU), 2, facts('item:crown')))).toBe(
+      'There is only one Crown.',
+    )
+    expect(refused(setCount(auren, id, 10, facts('equipment:torch')))).toBe('That changes nothing.')
+  })
+
+  it('removes a container with its contents, or keeps them on the character', () => {
+    const inventory = [
+      container('c1'),
+      held(rope, 2, 'c1'),
+      container('c2', 'c1'),
+      held(torch, 4, 'c2'),
+      held(rope),
+    ]
+    const auren = holder('auren', inventory)
+    const kind = facts('equipment:backpack')
+    const gone = removeFromBag(auren, 'c1', kind, 'remove')
+    expect(done(gone, auren)[0]!.inventory).toEqual([held(rope)])
+    expect('said' in gone && gone.said).toBe(
+      'Removed Backpack from Auren, with the 3 things in it.',
+    )
+    const kept = done(removeFromBag(auren, 'c1', kind, 'keep'), auren)[0]!.inventory
+    expect(kept).toHaveLength(3)
+    expect(kept).toEqual(
+      expect.arrayContaining([held(rope, 3), container('c2'), held(torch, 4, 'c2')]),
+    )
+  })
+
+  it('reads a typed coin amount as a new amount or a signed step', () => {
+    const auren = holder('auren', [], 100)
+    const gp = (typed: string) => done(changeCoins(auren, 'gp', typed), auren)[0]!.coins.gp
+    expect(gp('120')).toBe(120)
+    expect(gp('+50')).toBe(150)
+    expect(gp('-20')).toBe(80)
+    expect(gp('1,250')).toBe(1250)
+    expect(refused(changeCoins(auren, 'gp', '-101'))).toBe('Auren has only 100 gp.')
+    expect(refused(changeCoins(auren, 'gp', 'lots'))).toMatch(/Type a whole number/)
+    const deed = changeCoins(auren, 'gp', '+50')
+    expect('said' in deed && deed.said).toBe('Auren now has 150 gp (+50).')
+  })
+
+  it('moves a stack into a container, joining what is there', () => {
+    const auren = holder('auren', [held(rope), container('c1'), held(rope, 2, 'c1')])
+    const moved = moveInBag(
+      auren,
+      stackId(rope, ON_YOU),
+      { id: 'c1', name: 'Backpack' },
+      facts('equipment:rope'),
+    )
+    expect(done(moved, auren)[0]!.inventory).toEqual([container('c1'), held(rope, 3, 'c1')])
+    // Moving is no change to what the bag holds, so the log stays silent.
+    expect('writes' in moved && moved.writes[0]!.change.coins).toBeUndefined()
+  })
+
+  it('attunes up to three items, and says so in plain words past that', () => {
+    const rings = ['a', 'b', 'c'].map((key) => held(ring(`ring_${key}`), 1, ON_YOU, true))
+    const auren = holder('auren', [...rings, held(crown)])
+    expect(refused(attuneInBag(auren, stackId(crown, ON_YOU), true, facts('item:crown')))).toBe(
+      'Auren is attuned to 3 items already. End one first.',
+    )
+    const ended = done(attuneInBag(auren, rings[0]!.id, false, facts('magicItem:ring_a')), auren)
+    expect(ended[0]!.inventory.filter((entry) => entry.attuned)).toHaveLength(2)
+  })
+
+  it('hands part of a stack, or a container with its contents, to another PC', () => {
+    const auren = holder('auren', [held(torch, 10), container('c1'), held(rope, 2, 'c1')])
+    const devan = holder('devan', [held(torch, 1)])
+    const deed = handItem(auren, devan, stackId(torch, ON_YOU), 4, facts('equipment:torch'))
+    const [from, to] = done(deed, auren, devan)
+    expect(from!.inventory).toContainEqual(held(torch, 6))
+    expect(to!.inventory).toEqual([held(torch, 5)])
+    expect('writes' in deed && deed.writes.map((write) => write.other)).toEqual(['devan', 'auren'])
+    expect('said' in deed && deed.said).toBe('Handed 4 Torch from Auren to Devan.')
+    const [emptied, given] = done(
+      handItem(auren, devan, 'c1', 1, facts('equipment:backpack')),
+      auren,
+      devan,
+    )
+    expect(emptied!.inventory).toEqual([held(torch, 10)])
+    expect(given!.inventory).toEqual([held(torch, 1), container('c1'), held(rope, 2, 'c1')])
+    expect(
+      refused(handItem(auren, devan, stackId(torch, ON_YOU), 11, facts('equipment:torch'))),
+    ).toBe('Auren has 10 to hand over.')
+  })
+
+  it('never hands a second unique item to someone who has one', () => {
+    const auren = holder('auren', [held(crown)])
+    const devan = holder('devan', [held(crown)])
+    expect(refused(handItem(auren, devan, stackId(crown, ON_YOU), 1, facts('item:crown')))).toBe(
+      'Devan already has Crown, and there is only one.',
+    )
+  })
+
+  it('hands coins over, never more than there are', () => {
+    const auren = holder('auren', [], 30)
+    const devan = holder('devan', [], 1)
+    const [from, to] = done(handCoins(auren, devan, 'gp', '20'), auren, devan)
+    expect([from!.coins.gp, to!.coins.gp]).toEqual([10, 21])
+    expect(refused(handCoins(auren, devan, 'gp', '31'))).toBe('Auren has only 30 gp.')
+  })
+
+  it('undoes any deed with the opposite writes', () => {
+    const auren = holder('auren', [container('c1'), held(rope, 2, 'c1'), held(torch, 3)], 5)
+    const devan = holder('devan')
+    for (const deed of [
+      removeFromBag(auren, 'c1', facts('equipment:backpack'), 'keep'),
+      handItem(auren, devan, 'c1', 1, facts('equipment:backpack')),
+      changeCoins(auren, 'gp', '0'),
+      setCount(auren, stackId(torch, ON_YOU), 0, facts('equipment:torch')),
+    ]) {
+      if ('refused' in deed) throw new Error(deed.refused)
+      const sheets = done(deed, auren, devan)
+      const back = undoOf(deed.writes, ['log-1'])
+      expect(back[0]!.undoes).toBe('log-1')
+      const restored = sheets.map((sheet) => {
+        const write = back.find((candidate) => candidate.pc === sheet.pc)
+        return write ? applyChange(sheet, write.change, 0) : sheet
+      })
+      expect(restored[0]!.inventory).toEqual(expect.arrayContaining([...auren.inventory]))
+      expect(restored[0]!.inventory).toHaveLength(auren.inventory.length)
+      expect(restored[0]!.coins).toEqual(auren.coins)
+      expect(restored[1]!.inventory).toEqual([])
+    }
+  })
+
+  it('says in plain words why the store would refuse a write', () => {
+    const rings = ['a', 'b', 'c'].map((key) => held(ring(`ring_${key}`), 1, ON_YOU, true))
+    const sheet = { ...freshSheet(0), pc: 'auren', inventory: [...rings, held(crown)] }
+    const attune = { attuned: [{ id: stackId(crown, ON_YOU), attuned: true }] }
+    expect(refusalOf([{ pc: 'auren', change: attune, undo: {} }], [sheet])).toBe(
+      'Only 3 items can be attuned at once. End one first.',
+    )
+    expect(refusalOf([{ pc: 'nobody', change: {}, undo: {} }], [sheet])).toBe(
+      'That character has no sheet yet.',
+    )
+    expect(
+      refusalOf([{ pc: 'auren', change: { coins: { gp: 1 } }, undo: {} }], [sheet]),
+    ).toBeUndefined()
+    expect(plainRefusal('x is inside itself')).toBe('A container can’t go inside itself.')
+    expect(plainRefusal('something new')).toBe(
+      'The store refused that change. Nothing was changed.',
+    )
+  })
+})

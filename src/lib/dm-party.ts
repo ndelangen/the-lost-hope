@@ -7,7 +7,6 @@ import {
 } from '../../convex/model'
 import { effectFacts, type PlayPack } from './play-pack'
 import {
-  COIN_NAMES,
   hitDiceLeft,
   INCAPACITATING,
   MAX_EXHAUSTION,
@@ -15,7 +14,6 @@ import {
   poolLeft,
   slotsLeft,
   usesLeft,
-  type Coin,
 } from './player-sheet'
 import type { CatalogueEntry } from './player-sheet-catalogue'
 import { AC_SPELLS_FROM_OTHERS, acNow, changesAc } from './player-sheet-rolls'
@@ -285,15 +283,5 @@ export function tokenPurchase(
   return {
     change: { ...gift.change, step: { dmTokens: -tokens } },
     said: `${buyer.name} bought ${entry.name} for ${tokens} DM ${tokens === 1 ? 'token' : 'tokens'}.`,
-  }
-}
-
-/** The DM hands a PC coins of one kind; nothing for an amount that is not a whole number above 0. */
-export function coinGift(amount: string, coin: Coin, name: string): Gift | undefined {
-  const count = Number(amount)
-  if (!Number.isInteger(count) || count < 1) return undefined
-  return {
-    change: { coins: { [coin]: count } },
-    said: `Gave ${count} ${COIN_NAMES[coin].toLowerCase()} to ${name}.`,
   }
 }

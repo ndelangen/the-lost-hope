@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import {
+  Backpack,
   BookOpen,
   ChartBar,
   Layers,
@@ -41,6 +42,9 @@ export function DmQuickLinks({ stackAt = 'lg' }: { stackAt?: 'lg' | 'xl' | 'neve
       </Link>
       <Link to="/dm/players" className={linkClass}>
         <UsersRound className="size-4" /> Players
+      </Link>
+      <Link to="/dm/bags" className={linkClass}>
+        <Backpack className="size-4" /> Bags
       </Link>
       <Link to="/dm/scenes" className={linkClass}>
         <Swords className="size-4" /> Scenes

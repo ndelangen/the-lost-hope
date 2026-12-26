@@ -52,10 +52,13 @@ async function requireSheet(ctx: MutationCtx, key: string): Promise<Doc<'sheets'
 }
 
 /** Who changed a bag: the player from their sheet unless said otherwise. */
-type Origin = Pick<BagLogEntry, 'source' | 'other'>
+type Origin = Pick<BagLogEntry, 'source' | 'other' | 'undoes'>
 const BY_PLAYER: Origin = { source: 'player' }
 
-/** Logs what a write brings into or takes out of a PC's bag; nothing when it holds the same. */
+/**
+ * Logs what a write brings into or takes out of a PC's bag, and returns the entry's id; nothing
+ * when it holds the same.
+ */
 async function logBag(
   ctx: MutationCtx,
   sheet: Doc<'sheets'>,
@@ -66,7 +69,9 @@ async function logBag(
     inventory: after.inventory ?? sheet.inventory,
     coins: after.coins ?? sheet.coins,
   })
-  if (change) await ctx.db.insert('bagLog', { pc: sheet.pc, at: Date.now(), ...origin, ...change })
+  return change
+    ? ctx.db.insert('bagLog', { pc: sheet.pc, at: Date.now(), ...origin, ...change })
+    : undefined
 }
 
 async function save(
@@ -179,6 +184,51 @@ export const change = mutation({
     await logBag(ctx, sheet, next, { source: args.source ?? 'player' })
     // Spread first so an optional field the changes cleared is written as undefined, which unsets it.
     await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
+  },
+})
+
+/**
+ * Changes several PCs' sheets in one write: all of it lands or none of it. The DM's bag board uses
+ * it to move things between PCs and to take a logged change back. `other` names the PC the things
+ * went to or came from, and `undoes` the log entry this takes back. Returns each write's log entry
+ * id in order, or null for a write the log has nothing on.
+ */
+export const changeSeveral = mutation({
+  args: {
+    writes: v.array(
+      v.object({
+        pc,
+        changes: v.array(sheetChange),
+        other: v.optional(v.string()),
+        undoes: v.optional(v.string()),
+      }),
+    ),
+    source: v.optional(bagLogSource),
+  },
+  handler: async (ctx, args) => {
+    const now = Date.now()
+    if (new Set(args.writes.map((write) => write.pc)).size !== args.writes.length)
+      throw new Error('Each PC can be changed once in one write')
+    const logged: (string | null)[] = []
+    // One after the other: each write reads the sheet as the store has it.
+    /* oxlint-disable no-await-in-loop */
+    for (const write of args.writes) {
+      const sheet = await requireSheet(ctx, write.pc)
+      const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
+      const next = write.changes.reduce(
+        (current, entry) => applyChange(current, entry, now),
+        fields,
+      )
+      const entry = await logBag(ctx, sheet, next, {
+        source: args.source ?? 'player',
+        ...(write.other ? { other: write.other } : {}),
+        ...(write.undoes ? { undoes: write.undoes } : {}),
+      })
+      logged.push(entry ?? null)
+      await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
+    }
+    /* oxlint-enable no-await-in-loop */
+    return logged
   },
 })
 
