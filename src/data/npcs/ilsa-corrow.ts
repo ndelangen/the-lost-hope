@@ -71,7 +71,7 @@ export default createNPC({
           ability: 'dex',
           dc: 'int',
           target: { area: { shape: refs.rules.sphere, size: 20 }, range: 150 },
-          onFail: { damage: [{ dice: '8d6', type: refs.rules.fire }] },
+          onFail: { damage: [{ dice: '9d6', type: refs.rules.fire }] },
           onSuccess: 'half',
         },
         uses: 2,
@@ -134,7 +134,7 @@ export default createNPC({
     source: {
       adaptedFrom: ['srd-2024_mage'],
       changes:
-        'The full Mage: Arcane Burst, Fireball, Cone of Cold, Misty Step, and her Protective Magic split into Shield (twice) and Counterspell (once). Invisibility and Fly are left out: she holds the wheel.',
+        'The full Mage: Arcane Burst, Fireball (level 4 version), Cone of Cold, Misty Step, and her Protective Magic split into Shield (twice) and Counterspell (once). Invisibility and Fly are left out: she holds the wheel.',
     },
   },
 })
