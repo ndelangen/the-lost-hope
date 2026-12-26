@@ -149,6 +149,37 @@ export const sheet = v.object({
 
 export type Sheet = Infer<typeof sheet>
 export type SheetFields = Omit<Sheet, 'pc' | 'updatedAt'>
+
+/** Where a change to a bag was made: the PC's own sheet at /play, or the DM's pages. */
+export const bagLogSource = v.union(v.literal('player'), v.literal('dm'))
+
+/** What came into or left a bag, as steps: 2 more rations, 10 gp less. */
+export const bagChange = v.object({
+  items: v.array(v.object({ item: itemRef, by: v.number() })),
+  coins: v.object({
+    cp: v.optional(v.number()),
+    sp: v.optional(v.number()),
+    gp: v.optional(v.number()),
+    pp: v.optional(v.number()),
+  }),
+})
+
+/**
+ * One change to what a PC holds. The bag at an earlier moment is the live one with every later
+ * entry taken back, so no copies of whole bags are kept.
+ */
+export const bagLogEntry = v.object({
+  pc: v.string(),
+  /** In milliseconds since the epoch. */
+  at: v.number(),
+  source: bagLogSource,
+  /** The other PC, when one handed it to the other. */
+  other: v.optional(v.string()),
+  ...bagChange.fields,
+})
+export type BagLogEntry = Infer<typeof bagLogEntry>
+export type BagLogSource = Infer<typeof bagLogSource>
+export type BagChange = Infer<typeof bagChange>
 export type Effect = Infer<typeof effect>
 export type InventoryEntry = Infer<typeof inventoryEntry>
 export type ItemRef = Infer<typeof itemRef>
@@ -623,4 +654,31 @@ export function changeBetween(before: SheetFields, after: SheetFields): SheetCha
   if (Object.keys(set).length) change.set = set
 
   return Object.keys(change).length ? change : undefined
+}
+
+/**
+ * What came into or left a bag between two states of it, or nothing when it holds the same. Items
+ * count over all containers, so moving things around the bag is no change.
+ */
+export function bagChangeBetween(
+  before: Pick<SheetFields, 'inventory' | 'coins'>,
+  after: Pick<SheetFields, 'inventory' | 'coins'>,
+): BagChange | undefined {
+  const steps = new Map<string, BagChange['items'][number]>()
+  const count = (inventory: InventoryEntry[], sign: 1 | -1) => {
+    for (const { item, count: held } of inventory) {
+      const id = itemId(item)
+      steps.set(id, { item, by: (steps.get(id)?.by ?? 0) + sign * held })
+    }
+  }
+  count(before.inventory, -1)
+  count(after.inventory, 1)
+  const items = [...steps.values()].filter(({ by }) => by !== 0)
+  const coins = Object.fromEntries(
+    COIN_KINDS.flatMap((kind) => {
+      const by = after.coins[kind] - before.coins[kind]
+      return by === 0 ? [] : [[kind, by] as const]
+    }),
+  )
+  return items.length || Object.keys(coins).length ? { items, coins } : undefined
 }

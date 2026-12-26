@@ -6,6 +6,8 @@ import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/s
 import {
   applyChange,
   atMaxHp,
+  bagChangeBetween,
+  bagLogSource,
   checkFields,
   coin,
   effect,
@@ -21,6 +23,7 @@ import {
   steppedField,
   stepSpent,
   takeOut,
+  type BagLogEntry,
   type SheetFields,
 } from './model'
 
@@ -48,10 +51,44 @@ async function requireSheet(ctx: MutationCtx, key: string): Promise<Doc<'sheets'
   return sheet
 }
 
-async function save(ctx: MutationCtx, sheet: Doc<'sheets'>, change: Partial<SheetFields>) {
+/** Who changed a bag: the player from their sheet unless said otherwise. */
+type Origin = Pick<BagLogEntry, 'source' | 'other'>
+const BY_PLAYER: Origin = { source: 'player' }
+
+/** Logs what a write brings into or takes out of a PC's bag; nothing when it holds the same. */
+async function logBag(
+  ctx: MutationCtx,
+  sheet: Doc<'sheets'>,
+  after: Partial<SheetFields>,
+  origin: Origin,
+) {
+  const change = bagChangeBetween(sheet, {
+    inventory: after.inventory ?? sheet.inventory,
+    coins: after.coins ?? sheet.coins,
+  })
+  if (change) await ctx.db.insert('bagLog', { pc: sheet.pc, at: Date.now(), ...origin, ...change })
+}
+
+async function save(
+  ctx: MutationCtx,
+  sheet: Doc<'sheets'>,
+  change: Partial<SheetFields>,
+  origin = BY_PLAYER,
+) {
   checkFields(change)
+  await logBag(ctx, sheet, change, origin)
   await ctx.db.patch(sheet._id, { ...change, updatedAt: Date.now() })
 }
+
+/** Every change to a PC's bag or purse from a moment on, oldest first. */
+export const bagLog = query({
+  args: { since: v.number() },
+  handler: (ctx, args) =>
+    ctx.db
+      .query('bagLog')
+      .withIndex('by_at', (q) => q.gte('at', args.since))
+      .collect(),
+})
 
 /** One PC's live sheet state, or null before it is created. */
 export const get = query({
@@ -129,15 +166,17 @@ export const set = mutation({
 
 /**
  * Applies a player's action, or several in order, as one write: the whole of it lands or none of
- * it. An undo is the same call with the changes the other way round.
+ * it. An undo is the same call with the changes the other way round. `source` says who made it, for
+ * the bag log.
  */
 export const change = mutation({
-  args: { pc, changes: v.array(sheetChange) },
+  args: { pc, changes: v.array(sheetChange), source: v.optional(bagLogSource) },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
     const now = Date.now()
     const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
     const next = args.changes.reduce((current, entry) => applyChange(current, entry, now), fields)
+    await logBag(ctx, sheet, next, { source: args.source ?? 'player' })
     // Spread first so an optional field the changes cleared is written as undefined, which unsets it.
     await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
   },
@@ -168,8 +207,8 @@ export const give = mutation({
     const taker = await requireSheet(ctx, args.to)
     const { rest, handed } = takeOut(giver.inventory, args.id, args.count)
     const inventory = handOver(taker.inventory, handed, args.unique)
-    await save(ctx, giver, { inventory: rest })
-    await save(ctx, taker, { inventory })
+    await save(ctx, giver, { inventory: rest }, { source: 'player', other: args.to })
+    await save(ctx, taker, { inventory }, { source: 'player', other: args.from })
   },
 })
 
@@ -187,8 +226,8 @@ export const giveCoins = mutation({
     const purse = (sheet: Doc<'sheets'>, by: number) => ({
       coins: { ...sheet.coins, [args.coin]: sheet.coins[args.coin] + by },
     })
-    await save(ctx, giver, purse(giver, -args.amount))
-    await save(ctx, taker, purse(taker, args.amount))
+    await save(ctx, giver, purse(giver, -args.amount), { source: 'player', other: args.to })
+    await save(ctx, taker, purse(taker, args.amount), { source: 'player', other: args.from })
   },
 })
 

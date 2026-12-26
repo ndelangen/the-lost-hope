@@ -82,7 +82,7 @@ function Party({ open, onOpen }: ScreenProps) {
     ? (query: string) => searchCatalogue(catalogue as readonly CatalogueEntry[], query).slice(0, 8)
     : undefined
   const apply = (pc: string, changes: SheetChange) =>
-    change({ pc, changes: [changes] }).catch((error: unknown) =>
+    change({ pc, changes: [changes], source: 'dm' }).catch((error: unknown) =>
       setSaid({ pc, text: `That didn’t save: ${(error as Error).message}` }),
     )
   /** Hands over what a gift or purchase worked out, and says what happened. */
@@ -92,7 +92,7 @@ function Party({ open, onOpen }: ScreenProps) {
   ) => {
     if (!gift) return
     if ('refused' in gift) return setSaid({ pc, text: gift.refused })
-    void change({ pc, changes: [gift.change] })
+    void change({ pc, changes: [gift.change], source: 'dm' })
       .then(() => setSaid({ pc, text: gift.said }))
       .catch(() => setSaid({ pc, text: 'That didn’t save. Nothing was given or taken.' }))
   }
