@@ -49,10 +49,11 @@ function doesAt(spell: SheetSpell, { level }: CastOption) {
 }
 
 /**
- * Casting one spell: pick the free cast, the ritual, the Pact Magic slot or a slot level on top,
- * each with the dots of what is left as the slot line shows them, see what the spell does that
- * way, then cast it: the button says what it spends. A concentration spell says what casting it does
- * to the spell you are holding. A spell that changes AC and can go on anyone asks who it is on.
+ * Casting one spell: read in a line what it does, pick the free cast, the ritual, the Pact Magic
+ * slot or a slot level, each with the dots of what is left as the slot line shows them, see what
+ * the spell does that way, then cast it: the button says what it spends. A concentration spell says
+ * what casting it does to the spell you are holding. A spell that changes AC and can go on anyone
+ * asks who it is on.
  */
 export function CastButtons({
   at,
@@ -97,6 +98,8 @@ export function CastButtons({
   const does = chosen && doesAt(spell, chosen)
   return (
     <div ref={ways} className="grid gap-2">
+      {/* What you would be casting comes before how: the full text follows under the button. */}
+      {spell.gist ? <p className="text-[15px] leading-snug">{spell.gist}</p> : null}
       {/* A cantrip or an at-will spell alone has nothing to count or pick. */}
       {chosen && (options.length > 1 || !spendsNothing(chosen)) ? (
         <CastLevelToggle

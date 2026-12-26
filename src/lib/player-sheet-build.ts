@@ -32,6 +32,7 @@ import { sheetChecks, type SheetCheck } from './player-sheet-checks'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId, type RuleKey } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
 import { spellChoices } from './spell-choices'
+import { SPELL_GISTS } from './spell-gists'
 import { atSlotLevel, spellTextAt } from './spell-levels'
 import {
   damageLabel,
@@ -90,6 +91,8 @@ export type SheetSpell = RulesSpell & {
   icon?: string
   /** The first part of the casting time, e.g. "Bonus Action". */
   time: string
+  /** What it does in one line, whatever the level it is cast at. */
+  gist?: string
   /**
    * What it does with a slot of each level the character has, where the level matters, and its
    * text with that level's numbers where they are not the printed ones.
@@ -293,6 +296,7 @@ function sheetSpell(
     ...(casting.yours ? { yours: casting.yours } : {}),
     ...(icon ? { icon } : {}),
     time: entry.castingTime.split(',')[0]!,
+    ...(SPELL_GISTS[key] ? { gist: SPELL_GISTS[key] } : {}),
     ...(Object.keys(atLevel).length ? { atLevel } : {}),
     // The first paragraph says what the spell does; later ones may hold a summoned stat block.
     group: spellGroup(paragraphs[0] ?? ''),
