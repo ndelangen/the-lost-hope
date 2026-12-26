@@ -74,7 +74,7 @@ export default createCreature({
           dc: 'int',
           target: { area: { shape: refs.rules.sphere, size: 20 }, range: 150 },
           onFail: {
-            damage: [{ dice: '8d6', type: refs.rules.fire }],
+            damage: [{ dice: '9d6', type: refs.rules.fire }],
           },
           onSuccess: 'half',
         },
@@ -84,7 +84,7 @@ export default createCreature({
     ],
     source: {
       adaptedFrom: ['srd-2024_mage'],
-      changes: 'Trimmed to its attacks and Fireball; the other spells are left out.',
+      changes: 'Trimmed to its attacks and Fireball (level 4 version); the other spells are left out.',
     },
   },
 })
