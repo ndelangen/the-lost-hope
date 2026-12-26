@@ -84,7 +84,8 @@ export default createCreature({
     ],
     source: {
       adaptedFrom: ['srd-2024_mage'],
-      changes: 'Trimmed to its attacks and Fireball (level 4 version); the other spells are left out.',
+      changes:
+        'Trimmed to its attacks and Fireball (level 4 version); the other spells are left out.',
     },
   },
 })
