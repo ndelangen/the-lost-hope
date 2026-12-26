@@ -106,7 +106,7 @@ export function StatusBanner({
             <Tally label="Failures" count={dying.failures} fill="border-red-400 bg-red-400" heavy />
           </div>
         ) : (
-          <p className="text-sm font-semibold">Results hidden. They’re still counted.</p>
+          <p className="text-sm font-semibold">Hidden, but still counted.</p>
         )}
         <PlayButton
           size="sm"

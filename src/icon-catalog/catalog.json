@@ -282427,6 +282427,7 @@
       "usedIn": [
         "src/components/dm/players/effects-panel.tsx",
         "src/components/player-sheet/roleplay-tab.tsx",
+        "src/components/player-sheet/status-banner.tsx",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -282504,6 +282505,7 @@
         "src/components/dm/players/effects-panel.tsx",
         "src/components/dm/players/party-strip.tsx",
         "src/components/dm/players/pc-row.tsx",
+        "src/components/player-sheet/status-banner.tsx",
         "src/components/search/site-hit-meta.tsx",
         "src/lib/condition-icons.tsx",
         "src/routes/dm/locations/$slug.tsx"
