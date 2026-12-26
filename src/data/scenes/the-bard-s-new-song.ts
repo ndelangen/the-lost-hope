@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createScene } from '#/definitions/scene.ts'
 
@@ -256,7 +257,12 @@ export default createScene({
             [
               'She is ',
               refs.npcs.ilsa_corrow,
-              ', under Disguise Self. Say it once, in passing, and move on. Do not ask for a roll: let a player decide to look closer.',
+              '. She drank a disguise potion before she came in. It works like ',
+              libraryRefs.spells.disguise_self,
+              ' and lasts an hour, or until she wants it to end.',
+            ],
+            [
+              'Say it once, in passing, and move on. Do not ask for a roll: let a player decide to look closer.',
             ],
           ],
         },
@@ -267,7 +273,7 @@ export default createScene({
           when: [['Nobody pays her any attention.']],
           response: [
             [
-              'She listens for a while and leaves. Where she sat, the full glass is frozen solid. It is a hint for later: her Cone of Cold froze ',
+              'She listens for a while and leaves. Where she sat, the full glass is frozen solid, and a small empty vial lies beside it. The ice is a hint for later: her Cone of Cold froze ',
               refs.npcs.durgan_ashfang,
               '.',
             ],
@@ -280,7 +286,7 @@ export default createScene({
             [
               'Studying her is an Intelligence (',
               refs.rules.investigation,
-              ') check against the DC of her Disguise Self. On a success they see through it: ',
+              ') check, DC 14. On a success they see through the potion: ',
               refs.npcs.ilsa_corrow,
               '. A hand on her arm feels the long coat she really wears, not oilskin.',
             ],

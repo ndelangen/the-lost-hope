@@ -128722,7 +128722,6 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/double-face-mask.html",
       "usedIn": [
-        "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/npcs/the-1st-marshal.ts",
         "src/data/pcs/jim.ts",
