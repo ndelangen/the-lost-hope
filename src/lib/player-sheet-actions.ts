@@ -292,9 +292,10 @@ export function availability(
       return {
         can: false,
         short: 'No slot left',
+        // A Pact Magic slot is the first one back, after a short rest.
         why: `${free ? 'Free cast used and no' : 'No'} slot left${
           action.spell.ritual ? ' (ritual only, 10 minutes)' : ''
-        }: back after a long rest.`,
+        }: back after a ${options.some(({ kind }) => kind === 'pact') ? 'short' : 'long'} rest.`,
         ...(left ? { left } : {}),
       }
     }

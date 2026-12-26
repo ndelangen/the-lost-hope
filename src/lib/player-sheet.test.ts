@@ -224,7 +224,7 @@ describe('casting', () => {
     ])
     expect(suggestedCast(options)?.kind).toBe('free')
     const used = cast(fresh(), rules, 'smite', 'free', 1)
-    expect(used.said).toBe('You cast Divine Smite for free.')
+    expect(used.said).toBe('You cast Divine Smite for free. That free cast is spent.')
     expect(slotsLeft(used.state, rules, 1)).toBe(4)
     expect(suggestedCast(castOptions(used.state, rules, 'smite'))).toMatchObject({
       kind: 'slot',
@@ -245,7 +245,16 @@ describe('casting', () => {
     const { state, said } = cast(fresh(), rules, 'bless', 'slot', 2)
     expect(slotsLeft(state, rules, 2)).toBe(1)
     expect(state.concentration).toEqual({ spell: 'bless', level: 2 })
-    expect(said).toBe('You cast Bless with a level 2 slot. You’re concentrating on Bless.')
+    expect(said).toBe(
+      'You cast Bless with a level 2 slot: 1 of 2 left. You’re concentrating on Bless.',
+    )
+  })
+
+  it('says what is left of the slot level it spent, and when that was the last', () => {
+    const one = fresh({ spentSlots: { 2: 1 } })
+    expect(cast(one, rules, 'aid', 'slot', 2).said).toBe(
+      'You cast Aid with your last level 2 slot.',
+    )
   })
 
   it('ends the first concentration when a second concentration spell is cast', () => {
@@ -510,7 +519,9 @@ describe('rituals and the companion', () => {
   it('summons the companion with the slot the spell was cast with', () => {
     const { state, said } = cast(fresh(), rules, 'steed', 'slot', 2)
     expect(state.companion).toEqual({ level: 2, damage: 0, spent: {} })
-    expect(said).toBe('You cast Find Steed with a level 2 slot. Your steed is at your side.')
+    expect(said).toBe(
+      'You cast Find Steed with a level 2 slot: 1 of 2 left. Your steed is at your side.',
+    )
   })
 
   it('tracks the companion’s own damage until it drops and disappears', () => {
@@ -597,7 +608,7 @@ describe('Pact Magic', () => {
     ])
     const { state, said } = cast(freshState(warlock), warlock, 'hex', 'pact', 3)
     expect(state).toMatchObject({ spentPact: 1, concentration: { spell: 'hex', level: 3 } })
-    expect(said).toContain('with a level 3 Pact Magic slot')
+    expect(said).toContain('with a level 3 Pact Magic slot: 1 of 2 left.')
   })
 
   it('gets its slots back on a short rest, and one back by hand', () => {

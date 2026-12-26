@@ -21,9 +21,18 @@ const TOGGLE_LABEL = {
   ritual: () => 'Ritual',
 } as const satisfies Record<CastOption['kind'], (level: number) => string>
 
+/** What casting this way spends, under the cast button: the dots on top say how many are left. */
+function spends({ kind, level, left, max }: CastOption) {
+  if (left <= 0) return 'None left'
+  if (kind === 'ritual') return '10 minutes longer, no slot'
+  if (kind === 'free') return max > 1 ? 'A free cast, no slot' : 'Your free cast, no slot'
+  const slot = kind === 'pact' ? 'pact slot' : `level ${level} slot`
+  return left === 1 ? `Your last ${slot}` : `Spends a ${slot}`
+}
+
 const CAST_LABEL = {
   slot: (level: number) => `Cast at level ${level}`,
-  pact: (level: number) => `Cast with a level ${level} pact slot`,
+  pact: (level: number) => `Cast at level ${level}`,
   free: () => 'Cast it free',
   ritual: () => 'Cast as a ritual',
 } as const satisfies Record<CastOption['kind'], (level: number) => string>
@@ -38,7 +47,8 @@ function doesAt(spell: SheetSpell, { level }: CastOption) {
 
 /**
  * Casting one spell: pick the free cast, the ritual, the Pact Magic slot or a slot level on top,
- * see what the spell does that way, then cast it. A concentration spell says what casting it does
+ * each with the dots of what is left as the slot line shows them, see what the spell does that
+ * way, then cast it: the button says what it spends. A concentration spell says what casting it does
  * to the spell you are holding. A spell that changes AC and can go on anyone asks who it is on.
  */
 export function CastButtons({
@@ -46,6 +56,7 @@ export function CastButtons({
   spell,
   options,
   concentratingOn,
+  outSaid,
   onCast,
   children,
 }: {
@@ -55,6 +66,8 @@ export function CastButtons({
   options: readonly CastOption[]
   /** The spell being concentrated on, which casting a concentration spell would end. */
   concentratingOn?: string
+  /** Right above, the row already says that no slot is left and what brings one back. */
+  outSaid?: boolean
   /** `onYou` when the spell changes your AC and is on yourself. */
   onCast: (kind: CastOption['kind'], level: number, onYou: boolean) => void
   /** The rest of the spell, as it is cast the chosen way. */
@@ -70,20 +83,21 @@ export function CastButtons({
   const { Icon, tone } = GROUP_LOOK[spell.group]
   // A cantrip or an at-will spell never runs out, so it shows no count.
   const unlimited = spell.level === 0 || Boolean(spell.atWill)
+  const spendsNothing = ({ kind }: CastOption) =>
+    kind === 'ritual' || (kind === 'free' && unlimited)
   const does = chosen && doesAt(spell, chosen)
   return (
     <div className="grid gap-2">
-      {options.length > 1 && chosen ? (
+      {/* A cantrip or an at-will spell alone has nothing to count or pick. */}
+      {chosen && (options.length > 1 || !spendsNothing(chosen)) ? (
         <CastLevelToggle
           spell={spell.name}
           levels={options.map((option) => ({
             id: idOf(option),
             label: TOGGLE_LABEL[option.kind](option.level),
-            left:
-              option.kind === 'ritual' || (option.kind === 'free' && unlimited)
-                ? 'no slot'
-                : `${option.left} left`,
-            out: option.left <= 0,
+            ...(spendsNothing(option)
+              ? { note: 'no slot' }
+              : { count: { left: option.left, max: option.max } }),
           }))}
           chosen={idOf(chosen)}
           onChoose={setPicked}
@@ -122,7 +136,7 @@ export function CastButtons({
           </>
         )
       ) : null}
-      {best ? null : (
+      {best || outSaid ? null : (
         <p className="text-sm">
           No{' '}
           <Term at={at} term="slot">
@@ -164,22 +178,18 @@ export function CastButtons({
           }}
           className="justify-between text-left"
         >
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5 whitespace-nowrap">
             <Icon aria-hidden />
             {chosen.kind === 'free' && unlimited
               ? 'Cast it'
               : CAST_LABEL[chosen.kind](chosen.level)}
           </span>
-          <small className="text-muted-foreground text-xs font-semibold tabular-nums">
-            {chosen.kind === 'ritual'
-              ? '10 minutes longer, no slot'
-              : chosen.kind === 'free' && unlimited
-                ? spell.level === 0
-                  ? 'A cantrip: no slot'
-                  : 'No slot, as often as you like'
-                : chosen.left <= 0
-                  ? 'None left'
-                  : `${chosen.left} of ${chosen.max} left`}
+          <small className="text-muted-foreground text-right text-xs font-semibold">
+            {chosen.kind === 'free' && unlimited
+              ? spell.level === 0
+                ? 'A cantrip: no slot'
+                : 'No slot, as often as you like'
+              : spends(chosen)}
           </small>
         </PlayButton>
       ) : null}

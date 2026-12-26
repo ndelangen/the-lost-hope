@@ -166,6 +166,15 @@ describe('whether it can be done right now', () => {
     })
   })
 
+  it('says a short rest brings back a slot when the spell can use Pact Magic', () => {
+    const warlock = { ...sheet, slots: [], pact: { level: 2, count: 2 } }
+    const empty = { ...start(), spentPact: 2 }
+    expect(availability(named('Bless'), warlock, empty)).toMatchObject({
+      can: false,
+      why: 'No slot left: back after a short rest.',
+    })
+  })
+
   it('counts a ritual as a way to cast only outside a fight', () => {
     const empty = { ...start(), spentSlots: { 1: 4, 2: 2 } }
     const detect = named('Detect Magic')
