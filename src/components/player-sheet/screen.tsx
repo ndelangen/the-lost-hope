@@ -79,7 +79,6 @@ import { RestTab } from './rest-tab'
 import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
 import { SheetHeader } from './sheet-header'
-import { SlotLine } from './slot-line'
 import { StatusBanner } from './status-banner'
 import { SuggestionsScreen } from './suggestions-screen'
 import {
@@ -608,12 +607,6 @@ function PlaySheet({
             setOpen(undefined)
             onSwitch()
           }}
-          slots={
-            // Typing with the keyboard open needs the room.
-            (showing === 'combat' || showing === 'roleplay') && !typing ? (
-              <SlotLine key={showing} sheet={sheet} state={state} act={act} quiet={quiet} />
-            ) : null
-          }
         >
           {padOpen && hpControl === 'inline' ? <HpPad {...hpPad} /> : null}
         </SheetHeader>
@@ -699,6 +692,7 @@ function PlaySheet({
               describeEffect={describeEffect}
               companion={companion}
               pins={pins}
+              stickySlots={settings.stickySlots && !typing}
               onPin={onPin}
               onPrepare={() => {
                 showTab('rest')

@@ -8,7 +8,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
@@ -20,13 +20,16 @@ import { cn } from '#/lib/utils'
 import { PlayButton } from './controls'
 import { TONE_TEXT } from './tones'
 
+/** How much of the top of the screen the pinned header takes, as a CSS variable. */
+const HEADER_HEIGHT = '--sheet-header'
+
 const ICON_BUTTON =
   'text-muted-foreground active:bg-muted grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl'
 
 /**
  * The top of the sheet, always in reach: who you are, whether your changes are saved, your undo
  * history and settings, your hit points as one big button, and your AC, which opens what makes it up. The HP pad opens right
- * under it, and the spell slots left stand below.
+ * under it.
  */
 export function SheetHeader({
   name,
@@ -50,7 +53,6 @@ export function SheetHeader({
   onEnd,
   onTogglePad,
   onSwitch,
-  slots,
   children,
 }: {
   name: string
@@ -80,22 +82,32 @@ export function SheetHeader({
   /** Leave out when hit points are changed somewhere else: the box then only shows them. */
   onTogglePad?: () => void
   onSwitch: () => void
-  /** The spell slots left, on the panels where spells are cast. */
-  slots?: ReactNode
   children?: ReactNode
 }) {
   const low = hp <= maxHp / 4
   const share = (hp / maxHp) * 100
   const tempShare = Math.min(100 - share, (temp / maxHp) * 100)
   const HpBox = onTogglePad ? 'button' : 'div'
+  const header = useRef<HTMLElement>(null)
+  // What sticks below the header (the spell slots) needs to know where it ends.
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const measure = () =>
+      root.style.setProperty(HEADER_HEIGHT, `${loose ? 0 : (header.current?.offsetHeight ?? 0)}px`)
+    measure()
+    const observer = new ResizeObserver(measure)
+    if (header.current) observer.observe(header.current)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty(HEADER_HEIGHT)
+    }
+  }, [loose])
   return (
     <header
+      ref={header}
       className={cn(
         'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
-        loose
-          ? 'static'
-          : // On a phone held sideways it would cover half the screen: there it scrolls away.
-            'sticky top-[env(safe-area-inset-top)] [@media(max-height:500px)]:static',
+        loose ? 'static' : 'sticky top-[env(safe-area-inset-top)]',
       )}
     >
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">
@@ -248,7 +260,6 @@ export function SheetHeader({
           </div>
         ))}
         {children}
-        {slots}
       </div>
     </header>
   )

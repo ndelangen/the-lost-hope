@@ -316169,6 +316169,7 @@
       "sourceUrl": "https://lucide.dev/icons/sparkle",
       "usedIn": [
         "src/components/dm/encounter/spell-slots.tsx",
+        "src/components/player-sheet/settings-sheet.tsx",
         "src/components/player-sheet/slot-line.tsx"
       ]
     },
