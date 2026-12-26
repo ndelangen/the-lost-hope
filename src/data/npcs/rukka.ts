@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Rukka',
+  avatar: '/assets/npcs/rukka-portrait.webp',
   location: refs.locations.the_mending_floor,
   species: 'Human, changed by the aboleth',
   notes: [

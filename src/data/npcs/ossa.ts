@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Ossa',
+  avatar: '/assets/npcs/ossa-portrait.webp',
   location: refs.locations.the_quiet_rooms,
   species: 'Human, changed by the aboleth',
   notes: [

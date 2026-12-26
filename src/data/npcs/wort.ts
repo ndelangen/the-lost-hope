@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Wort',
+  avatar: '/assets/npcs/wort-portrait.webp',
   location: refs.locations.wort_s_brewhouse,
   species: 'Human, changed by the aboleth',
   notes: [

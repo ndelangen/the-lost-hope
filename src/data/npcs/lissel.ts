@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Lissel',
+  avatar: '/assets/npcs/lissel-portrait.webp',
   location: refs.locations.the_caves_of_steel,
   species: 'Human, changed by the aboleth',
   notes: [

@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Tarrow',
+  avatar: '/assets/npcs/tarrow-portrait.webp',
   location: refs.locations.the_abyss,
   species: 'Human, changed by the aboleth',
   notes: [

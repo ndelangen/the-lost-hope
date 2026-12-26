@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Ubby',
+  avatar: '/assets/npcs/ubby-portrait.webp',
   location: refs.locations.the_mold_farms,
   species: 'Human, changed by the aboleth',
   notes: [

@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Yarra',
+  avatar: '/assets/npcs/yarra-portrait.webp',
   location: refs.locations.the_weaving_room,
   species: 'Human, changed by the aboleth',
   notes: [

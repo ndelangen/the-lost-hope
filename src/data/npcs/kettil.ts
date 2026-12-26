@@ -3,6 +3,7 @@ import { create as createNPC } from '#/definitions/npc.ts'
 
 export default createNPC({
   name: 'Kettil',
+  avatar: '/assets/npcs/kettil-portrait.webp',
   location: refs.locations.the_caves_of_steel_generator_room,
   species: 'Human, changed by the aboleth',
   notes: [
