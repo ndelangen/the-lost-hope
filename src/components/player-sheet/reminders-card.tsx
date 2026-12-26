@@ -27,7 +27,7 @@ export function RemindersCard({
     <section
       aria-live="polite"
       aria-label="Reminders"
-      className="grid gap-2 rounded-2xl border-2 border-amber-400 bg-amber-400/10 p-3 md:col-span-2"
+      className="sheet-enter sheet-card grid gap-2 rounded-2xl border-2 border-amber-400 bg-amber-400/10 p-3 md:col-span-2"
     >
       <div className="flex items-center gap-2">
         <BellRing aria-hidden className="size-5 shrink-0 text-amber-600 dark:text-amber-400" />

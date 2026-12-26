@@ -1,5 +1,5 @@
 import { Minus, Plus, Star } from 'lucide-react'
-import { memo, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { memo, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import { GiCursedStar, GiToken } from 'react-icons/gi'
 
 import {
@@ -14,7 +14,11 @@ import type { RuleKey } from '#/lib/rules'
 import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
+import { Count } from './controls'
 import { Rule } from './help'
+import { PANEL_PART } from './layout'
+import { flip, inspire } from './moments'
+import { pop, tick, useChange, useTurnedOn } from './motion'
 import type { TabProps } from './tab-props'
 import { TONE_TEXT } from './tones'
 
@@ -23,6 +27,9 @@ import { TONE_TEXT } from './tones'
  * speed, proficiency bonus, passive Perception and your spell numbers, each as it is right now
  * with what is on you worked in, Heroic Inspiration as a switch, and your DM and curse tokens,
  * which you count yourself.
+ *
+ * The numbers something on you starts to change turn amber together and tick; the star throws its
+ * rays when you are inspired, and a token you are given flips onto the sheet.
  */
 export const NumbersStrip = memo(function NumbersStrip({
   sheet,
@@ -77,9 +84,27 @@ export const NumbersStrip = memo(function NumbersStrip({
       ]
     }),
   ]
+  const cells = useRef<HTMLDivElement>(null)
+  const star = useRef<SVGSVGElement>(null)
+  const dmToken = useRef<HTMLSpanElement>(null)
+  const curseToken = useRef<HTMLSpanElement>(null)
+  useTurnedOn(
+    numbers.map((number) => Boolean(number.changed)),
+    (index) => tick(cells.current?.children[index]?.querySelector('b')),
+  )
+  useChange(state.inspiration, (_, inspired) => {
+    if (inspired) inspire(star.current)
+    else pop(star.current, 0.7)
+  })
+  useChange(state.dmTokens, (before, now) => {
+    if (now > before) flip(dmToken.current)
+  })
+  useChange(state.curseTokens, (before, now) => {
+    if (now > before) flip(curseToken.current)
+  })
   return (
-    <section aria-label="Your numbers" className="grid gap-1.5 md:col-span-2">
-      <div className="grid grid-cols-4 gap-[5px] md:grid-cols-7">
+    <section aria-label="Your numbers" className={cn('grid gap-1.5 md:col-span-2', PANEL_PART)}>
+      <div ref={cells} className="grid grid-cols-4 gap-[5px] md:grid-cols-7">
         {numbers.map((number) => (
           <div
             key={number.label}
@@ -108,6 +133,7 @@ export const NumbersStrip = memo(function NumbersStrip({
           )}
         >
           <Star
+            ref={star}
             aria-hidden
             className={cn(
               'size-5 shrink-0',
@@ -130,16 +156,14 @@ export const NumbersStrip = memo(function NumbersStrip({
             onClick={() => act(spendDmToken)}
             className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1 pl-2 text-left text-[13px] leading-tight font-bold disabled:cursor-default"
           >
-            <GiToken
-              aria-hidden
-              className={cn(
-                'size-5 shrink-0',
-                state.dmTokens > 0 && 'text-amber-600 dark:text-amber-300',
-              )}
-            />
+            <span ref={dmToken} className="shrink-0">
+              <GiToken
+                aria-hidden
+                className={cn('size-5', state.dmTokens > 0 && 'text-amber-600 dark:text-amber-300')}
+              />
+            </span>
             <span className="min-w-0">
-              <span className="tabular-nums">{state.dmTokens}</span> DM{' '}
-              {state.dmTokens === 1 ? 'token' : 'tokens'}
+              <Count value={state.dmTokens} /> DM {state.dmTokens === 1 ? 'token' : 'tokens'}
               {state.dmTokens ? (
                 <span className="block text-[11px] font-semibold whitespace-nowrap">
                   Tap: Advantage
@@ -165,15 +189,17 @@ export const NumbersStrip = memo(function NumbersStrip({
             <Minus aria-hidden />
           </TokenStep>
           <p className="flex min-w-0 flex-1 items-center justify-center gap-1 text-[13px] leading-tight font-bold">
-            <GiCursedStar
-              aria-hidden
-              className={cn(
-                'size-5 shrink-0',
-                state.curseTokens > 0 && 'text-violet-600 dark:text-violet-300',
-              )}
-            />
+            <span ref={curseToken} className="shrink-0">
+              <GiCursedStar
+                aria-hidden
+                className={cn(
+                  'size-5',
+                  state.curseTokens > 0 && 'text-violet-600 dark:text-violet-300',
+                )}
+              />
+            </span>
             <span>
-              <span className="tabular-nums">{state.curseTokens}</span> curse
+              <Count value={state.curseTokens} /> curse
             </span>
           </p>
           <TokenStep label="One curse token more" onClick={() => act(oneMoreCurseToken)}>

@@ -1,6 +1,9 @@
 import { Delete } from 'lucide-react'
+import { useRef } from 'react'
 
 import { cn } from '#/lib/utils'
+
+import { pop, useChange } from './motion'
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 const KEY =
@@ -17,6 +20,9 @@ export function NumberKeys({
   digits: string
   onDigits: (digits: string) => void
 }) {
+  const amount = useRef<HTMLSpanElement>(null)
+  // Each key you press lands in the amount.
+  useChange(digits, (before, now) => pop(amount.current, now.length < before.length ? 0.92 : 1.1))
   return (
     <>
       <output
@@ -26,7 +32,7 @@ export function NumberKeys({
           !digits && 'text-muted-foreground',
         )}
       >
-        {digits || '0'}
+        <span ref={amount}>{digits || '0'}</span>
       </output>
       <div className="grid grid-cols-3 gap-1.5">
         {DIGITS.map((digit) => (

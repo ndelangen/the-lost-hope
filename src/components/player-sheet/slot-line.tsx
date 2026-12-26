@@ -14,7 +14,7 @@ import {
 import { cn } from '#/lib/utils'
 
 import { Pips, PlayButton } from './controls'
-import { Hint } from './layout'
+import { Hint, PANEL_PART } from './layout'
 import { burnOut, useChange } from './motion'
 import { useSheetHeaderHeight } from './sheet-header'
 import type { TabProps } from './tab-props'
@@ -158,6 +158,7 @@ export const SlotLine = memo(function SlotLine({
         ref={place}
         style={{ height: fullHeight }}
         className={cn(
+          PANEL_PART,
           'z-10 -mx-3 -my-2 md:mx-0',
           slim ? 'pointer-events-none' : 'px-3 py-2 md:px-0',
           sticky &&
@@ -222,7 +223,7 @@ export const SlotLine = memo(function SlotLine({
             <div
               className={cn(
                 slim ? 'inset-x-3 md:inset-x-0' : '-inset-x-px',
-                'bg-card absolute top-full z-10 mt-1 grid max-h-[45dvh] gap-2 overflow-y-auto overscroll-contain rounded-2xl border pb-3 shadow-lg',
+                'sheet-enter sheet-drop bg-card absolute top-full z-10 mt-1 grid max-h-[45dvh] gap-2 overflow-y-auto overscroll-contain rounded-2xl border pb-3 shadow-lg',
               )}
             >
               <p className="px-3 pt-2 text-sm">{comesBack(sheet)}</p>

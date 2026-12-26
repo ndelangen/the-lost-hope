@@ -31,7 +31,7 @@ import { ActionList } from './action-list'
 import { ActionRow, CostMarker } from './action-row'
 import { Pips } from './controls'
 import { EffectsSection } from './effects-section'
-import { Hint, Inline, RowList, SheetSection } from './layout'
+import { Hint, Inline, PANEL_PART, RowList, SheetSection } from './layout'
 import { NumbersStrip } from './numbers-strip'
 import { SavesGrid } from './saves-grid'
 import { SlotLine } from './slot-line'
@@ -116,6 +116,8 @@ export const CombatTab = memo(function CombatTab({
     return (
       <SheetSection
         key={cost}
+        // Your action is on the first screen; on a wide one your bonus action stands beside it.
+        lead={cost === 'action' || cost === 'bonus'}
         className="text-foreground text-[13px] font-extrabold [&_svg]:size-5"
         title={
           <>
@@ -175,7 +177,10 @@ export const CombatTab = memo(function CombatTab({
       {blocked ? (
         <p
           aria-live="polite"
-          className="flex items-center gap-2 rounded-2xl border-2 border-red-400/55 bg-red-400/10 px-3 py-2 font-semibold md:col-span-2"
+          className={cn(
+            PANEL_PART,
+            'flex items-center gap-2 rounded-2xl border-2 border-red-400/55 bg-red-400/10 px-3 py-2 font-semibold md:col-span-2',
+          )}
         >
           <Ban aria-hidden className={cn('size-5 shrink-0', TONE_TEXT.hurt)} />
           {blocked}
@@ -186,7 +191,10 @@ export const CombatTab = memo(function CombatTab({
         <button
           type="button"
           onClick={onPrepare}
-          className="text-muted-foreground -my-2.5 flex min-h-9 cursor-pointer items-center gap-1.5 self-end px-1 text-[13px] font-semibold underline underline-offset-2"
+          className={cn(
+            PANEL_PART,
+            'text-muted-foreground -my-2.5 flex min-h-9 cursor-pointer items-center gap-1.5 self-end px-1 text-[13px] font-semibold underline underline-offset-2',
+          )}
         >
           <ListChecks aria-hidden className="size-4" /> Prepared spells: {state.prepared.length} of{' '}
           {sheet.preparedLimit}

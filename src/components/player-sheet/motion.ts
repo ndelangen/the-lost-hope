@@ -95,12 +95,167 @@ export function play(
 ): Animation | undefined {
   const mode = motionNow()
   const keyframes = mode === 'full' ? frames.full : mode === 'calm' ? frames.calm : undefined
-  if (!element || !keyframes || typeof element.animate !== 'function') return undefined
-  return element.animate(keyframes, {
-    duration: mode === 'calm' ? Math.min(duration, 200) : duration,
+  if (!element || !keyframes?.length || typeof element.animate !== 'function') return undefined
+  // Tapped again before it ended: the new one starts over in place of the old.
+  playing.get(element)?.cancel()
+  const animation = element.animate(keyframes, {
+    duration: mode === 'calm' ? Math.min(duration, CALM_MOST) : duration,
     delay,
     easing: mode === 'calm' ? 'linear' : easing,
   })
+  playing.set(element, animation)
+  return animation
+}
+
+/** The one-shot playing on an element, so the next one on it can take its place. */
+const playing = new WeakMap<Element, Animation>()
+
+/** The longest a calm fade takes. */
+const CALM_MOST = 200
+
+/** The hand of each craft read so far. */
+const hands = new Map<string | undefined, string>()
+
+/**
+ * The craft's hand as an easing: what you do yourself moves in it, where what happens to you
+ * moves the same for everyone. Read from the stylesheet once per craft.
+ */
+export function hand(): string {
+  const craft = document.documentElement.dataset.sheet
+  const known = hands.get(craft)
+  if (known) return known
+  const written = getComputedStyle(document.documentElement).getPropertyValue('--ease-hand').trim()
+  // Only a curve every browser takes as an animation's easing: older Safari throws on `linear()`.
+  const easing = written.startsWith('cubic-bezier(') ? written : EASE.snap
+  hands.set(craft, easing)
+  return easing
+}
+
+/** A count that changed: it rolls in from below when it went up, from above when it went down. */
+export function tick(element: Element | null | undefined, direction: 'up' | 'down' = 'up') {
+  play(
+    element,
+    {
+      full: [
+        { opacity: 0.2, transform: `translateY(${direction === 'up' ? 6 : -6}px) scale(0.86)` },
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+      ],
+      calm: [{ opacity: 0.3 }, { opacity: 1 }],
+    },
+    { duration: DURATION.swift, easing: EASE.thunk },
+  )
+}
+
+/** Something that seats itself: it comes down from `from` times its size. Calm fades it in. */
+export function pop(element: Element | null | undefined, from = 1.3, easing: string = EASE.thunk) {
+  play(
+    element,
+    {
+      full: [{ transform: `scale(${from})` }, { transform: 'scale(1)' }],
+      calm: [{ opacity: 0.35 }, { opacity: 1 }],
+    },
+    { duration: DURATION.swift, easing },
+  )
+}
+
+/** The colours a wash comes in: one per concept, and the sheet's own metal. */
+export type WashTone = 'hurt' | 'heal' | 'temp' | 'cond' | 'conc' | 'metal'
+
+/** Run when an animation is over, however it ended. */
+function whenOver(animation: Animation, run: () => void) {
+  animation.addEventListener('finish', run)
+  animation.addEventListener('cancel', run)
+}
+
+/**
+ * A wash of colour over an element that fades at once: what just happened to it, in the colour of
+ * what it was. It is the whole of a calm moment. The element has to be positioned. Where a wash
+ * is part of the element (a `.sheet-wash` child, for a place that is hit often) that one is used
+ * and nothing is added to the page; anywhere else one is put on for the moment.
+ */
+export function wash(element: Element | null | undefined, tone: WashTone, strength = 0.36) {
+  if (!element || motionNow() === 'off') return
+  const own = element.querySelector<HTMLElement>(':scope > .sheet-wash')
+  const layer = own ?? document.createElement('i')
+  if (!own) {
+    layer.className = 'sheet-wash'
+    layer.setAttribute('aria-hidden', 'true')
+    element.append(layer)
+  }
+  layer.dataset.tone = tone
+  const fade = [{ opacity: strength }, { opacity: 0 }]
+  const animation = play(
+    layer,
+    { full: fade, calm: fade },
+    { duration: DURATION.moment, easing: 'ease-out' },
+  )
+  if (own) return
+  if (animation) whenOver(animation, () => layer.remove())
+  else layer.remove()
+}
+
+/**
+ * A number that lifts off where it changed and is gone: "−12" for a hit, "+7" for healing.
+ * `mark` stands where it starts and shows nothing by itself (`.sheet-lift`); it is part of the
+ * page, so a number costs no layout of anything else. `grand` is for the big moments. Calm shows
+ * it in place without the travel, a little longer than other fades so it can be read.
+ */
+export function lift(
+  mark: Element | null | undefined,
+  text: string,
+  { delay = 0, grand = false }: { delay?: number; grand?: boolean } = {},
+) {
+  const mode = motionNow()
+  if (!mark || mode === 'off' || typeof mark.animate !== 'function') return
+  mark.textContent = text
+  playing.get(mark)?.cancel()
+  playing.set(
+    mark,
+    mark.animate(
+      mode === 'full'
+        ? [
+            { opacity: 0, transform: 'translateY(9px) scale(0.7)' },
+            { opacity: 1, transform: 'translateY(-3px) scale(1.14)', offset: 0.2 },
+            { opacity: 1, transform: 'translateY(-11px) scale(1)', offset: 0.7 },
+            { opacity: 0, transform: 'translateY(-18px) scale(1)' },
+          ]
+        : [
+            { opacity: 0 },
+            { opacity: 1, offset: 0.2 },
+            { opacity: 1, offset: 0.7 },
+            { opacity: 0 },
+          ],
+      { duration: grand && mode === 'full' ? DURATION.grand : DURATION.moment, delay },
+    ),
+  )
+}
+
+/** Stop the one-shot playing on an element, when what it showed is no longer so. */
+export function still(element: Element | null | undefined) {
+  if (element) playing.get(element)?.cancel()
+}
+
+const flagTimers = new WeakMap<HTMLElement, Map<string, ReturnType<typeof setTimeout>>>()
+
+/**
+ * Mark an element for a moment: `data-<name>` is set now and taken off again after `ms`, for a
+ * rule in the stylesheet that should only hold while something arrives.
+ */
+export function flagFor(
+  element: HTMLElement | null | undefined,
+  name: string,
+  value: string,
+  ms: number,
+) {
+  if (!element) return
+  const timers = flagTimers.get(element) ?? new Map<string, ReturnType<typeof setTimeout>>()
+  flagTimers.set(element, timers)
+  clearTimeout(timers.get(name))
+  element.dataset[name] = value
+  timers.set(
+    name,
+    setTimeout(() => delete element.dataset[name], ms),
+  )
 }
 
 /**
@@ -123,15 +278,26 @@ export function useChange<Value>(value: Value, onChange: (before: Value, now: Va
 }
 
 /**
+ * Do something for each flag in a list that just turned on, by where it stands: not for the ones
+ * that are on when the list first shows.
+ */
+export function useTurnedOn(flags: readonly boolean[], each: (index: number) => void) {
+  useChange(flags.map((flag) => (flag ? '1' : '0')).join(''), (before, now) => {
+    for (let index = 0; index < now.length; index += 1)
+      if (now[index] === '1' && before[index] !== '1') each(index)
+  })
+}
+
+/**
  * Run once the change on screen has been drawn. A moment's own work (reading where things are,
  * making its sparks) waits for this, so it never delays the frame that shows the new state.
  */
-function afterPaint(run: () => void) {
+export function afterPaint(run: () => void) {
   requestAnimationFrame(() => requestAnimationFrame(run))
 }
 
 /** The one layer sparks fly on, made when the first one is thrown. */
-function sparkLayer(): HTMLElement {
+export function sparkLayer(): HTMLElement {
   const existing = document.querySelector<HTMLElement>('.sheet-sparks')
   if (existing) return existing
   const layer = document.createElement('div')
@@ -142,7 +308,7 @@ function sparkLayer(): HTMLElement {
 }
 
 /** One piece of a spark: its shape, where it starts, and how it flies. */
-type Mote = {
+export type Mote = {
   /** Width and height in px. */
   size: [number, number]
   /** A ring instead of a filled shape, with this border in px. */
@@ -178,14 +344,14 @@ export function throwMotes(at: { x: number; y: number }, colour: string, motes: 
       element.remove()
       continue
     }
-    const animation = element.animate(mote.frames, {
-      duration: mote.duration,
-      delay: mote.delay ?? 0,
-      easing: mote.easing ?? EASE.snap,
-    })
-    const done = () => element.remove()
-    animation.addEventListener('finish', done)
-    animation.addEventListener('cancel', done)
+    whenOver(
+      element.animate(mote.frames, {
+        duration: mote.duration,
+        delay: mote.delay ?? 0,
+        easing: mote.easing ?? EASE.snap,
+      }),
+      () => element.remove(),
+    )
   }
 }
 
@@ -238,7 +404,7 @@ export function burnOut(pip: Element | null | undefined) {
 export type SparkKind = 'damage' | 'healing' | 'utility'
 
 /** Evenly round a circle: the unit vector of mote `index` of `count`, turned by `turn` degrees. */
-const around = (index: number, count: number, turn = 0) => {
+export const around = (index: number, count: number, turn = 0) => {
   const angle = ((index / count) * 360 + turn) * (Math.PI / 180)
   return { x: Math.cos(angle), y: Math.sin(angle) }
 }

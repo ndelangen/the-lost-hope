@@ -92,6 +92,7 @@ export const RestTab = memo(function RestTab({
         {afterRest ? prepared : null}
         <SuggestionsLink name={sheet.name} {...suggestions} onOpen={onSuggestions} />
         <SheetSection
+          lead
           title={
             <>
               <BedDouble aria-hidden /> Rest

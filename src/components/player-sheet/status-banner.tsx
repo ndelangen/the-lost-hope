@@ -1,18 +1,21 @@
 import { Heart, Skull, LinkBroken } from 'lucide-react'
+import { useRef, type ReactNode } from 'react'
 
 import type { DeathRoll } from '#/lib/player-sheet'
 import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
 import { Hint } from './layout'
+import { land, stamp } from './moments'
+import { useChange } from './motion'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
 
 const TITLE = 'flex items-center gap-2 text-lg font-extrabold [&_svg]:size-5'
 
 /**
- * Dying, stable or dead: it shows by itself at 0 HP, on every tab. The player rolls the death
- * save and taps what the die showed.
+ * Dying, stable or dead: it shows by itself at 0 HP, on every tab, and lands with weight when you
+ * drop. The player rolls the death save and taps what the die showed.
  */
 export function StatusBanner({
   dying,
@@ -32,8 +35,19 @@ export function StatusBanner({
   onDropToOne: () => void
   onUndoDeath: () => void
 }) {
+  const banner = useRef<HTMLDivElement>(null)
+  const life = dead ? 'dead' : stable ? 'stable' : dying ? 'dying' : 'up'
+  // Dropping and dying come down hard; becoming stable, or a death taken back, only settles.
+  useChange(life, (before, now) => {
+    if (now !== 'up') land(banner.current, before === 'up' || now === 'dead')
+  })
+  const frame = (card: ReactNode) => (
+    <div ref={banner} className="grid gap-2.5 md:col-span-2">
+      {card}
+    </div>
+  )
   if (dead)
-    return (
+    return frame(
       <div className="bg-muted grid gap-2.5 rounded-2xl border-2 p-3.5">
         <h2 className={TITLE}>
           <Skull aria-hidden /> You died
@@ -41,10 +55,10 @@ export function StatusBanner({
         <div>
           <PlayButton onClick={onUndoDeath}>That was a mistake</PlayButton>
         </div>
-      </div>
+      </div>,
     )
   if (stable)
-    return (
+    return frame(
       <div className="grid gap-2.5 rounded-2xl border-2 border-emerald-400/55 bg-emerald-400/10 p-3.5">
         <h2 className={TITLE}>
           <Heart aria-hidden /> You’re{' '}
@@ -57,10 +71,10 @@ export function StatusBanner({
           above.
         </p>
         <TermNote at="dying" />
-      </div>
+      </div>,
     )
   if (!dying) return null
-  return (
+  return frame(
     <div
       role="alert"
       className="grid gap-2.5 rounded-2xl border-2 border-red-400/55 bg-red-400/10 p-3.5"
@@ -78,7 +92,7 @@ export function StatusBanner({
       <TermNote at="dying" />
       <div>
         <Tally label="Successes" count={dying.successes} fill="border-emerald-400 bg-emerald-400" />
-        <Tally label="Failures" count={dying.failures} fill="border-red-400 bg-red-400" />
+        <Tally label="Failures" count={dying.failures} fill="border-red-400 bg-red-400" heavy />
       </div>
       <div className="grid grid-cols-2 gap-2">
         <PlayButton tone="heal" onClick={() => onRoll('success')}>
@@ -103,13 +117,30 @@ export function StatusBanner({
         Three successes and you’re stable; three failures and you die. Damage counts as a failure.
         Any healing gets you back up: tap your HP above.
       </Hint>
-    </div>
+    </div>,
   )
 }
 
-function Tally({ label, count, fill }: { label: string; count: number; fill: string }) {
+/** One kind of death save, counted in three pips. A new one is stamped on, a failure harder. */
+function Tally({
+  label,
+  count,
+  fill,
+  heavy = false,
+}: {
+  label: string
+  count: number
+  fill: string
+  heavy?: boolean
+}) {
+  const pips = useRef<HTMLSpanElement>(null)
+  useChange(count, (before, now) => {
+    for (let index = before; index < now; index += 1)
+      stamp(pips.current?.querySelectorAll('i')[index], heavy)
+  })
   return (
     <span
+      ref={pips}
       aria-label={`${count} ${label.toLowerCase()}`}
       className="mr-3.5 inline-flex items-center gap-1.5 text-sm font-semibold"
     >

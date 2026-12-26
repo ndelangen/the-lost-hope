@@ -1,5 +1,5 @@
 import { ArrowRightLeft, Backpack, HandHelping, Link, Minus, Plus, Search, X } from 'lucide-react'
-import { memo, useState } from 'react'
+import { memo, useRef, useState } from 'react'
 
 import {
   addItem,
@@ -25,10 +25,13 @@ import {
   searchCatalogue,
   type CatalogueEntry,
 } from '#/lib/player-sheet-catalogue'
+import { arrivals } from '#/lib/player-sheet-motion'
 import { cn } from '#/lib/utils'
 
 import { PlayButton, Stepper, Tag } from './controls'
-import { Hint, Inline, RowList, SheetSection } from './layout'
+import { Hint, Inline, PANEL_PART, RowList, SheetSection } from './layout'
+import { flip, land } from './moments'
+import { useChange, wash } from './motion'
 import { COLUMN, type Friend, type GiveCoinsTo, type GiveTo, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
@@ -77,7 +80,7 @@ export const BagTab = memo(function BagTab({
   return (
     <>
       <div className={COLUMN}>
-        <SheetSection title="Coins">
+        <SheetSection lead title="Coins">
           <RowList>
             {COINS.map((coin) => {
               const name = COIN_NAMES[coin]
@@ -90,7 +93,7 @@ export const BagTab = memo(function BagTab({
                 if (enough) setCoinAmount('')
               }
               return (
-                <li key={coin}>
+                <li key={coin} data-row>
                   <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2 pl-3">
                     <button
                       type="button"
@@ -103,12 +106,7 @@ export const BagTab = memo(function BagTab({
                       className="flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-2 pr-1 text-left"
                     >
                       <span className="grid w-7 shrink-0 place-items-center">
-                        <span
-                          className={cn(
-                            'block size-[22px] rounded-full border-2 border-black/35 shadow-[inset_0_0_0_2px_rgb(255_255_255/0.25)]',
-                            COIN_FACE[coin],
-                          )}
-                        />
+                        <CoinFace coin={coin} count={state.coins[coin]} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <b className="sheet-story block leading-tight">{name}</b>
@@ -174,7 +172,7 @@ export const BagTab = memo(function BagTab({
       </div>
 
       <div className={COLUMN}>
-        <p className="flex items-center gap-1.5 text-[15px]">
+        <p className={cn(PANEL_PART, 'flex items-center gap-1.5 text-[15px]')}>
           <span className={cn('inline-flex items-center gap-1', TONE_TEXT.attune)}>
             <Link aria-hidden className="size-4" />
             <Term at="attune" term="attune">
@@ -202,6 +200,23 @@ export const BagTab = memo(function BagTab({
     </>
   )
 })
+
+/** One kind of coin as a coin. When you get more of it, it flips. */
+function CoinFace({ coin, count }: { coin: Coin; count: number }) {
+  const face = useRef<HTMLSpanElement>(null)
+  useChange(count, (before, now) => {
+    if (now > before) flip(face.current)
+  })
+  return (
+    <span
+      ref={face}
+      className={cn(
+        'block size-[22px] rounded-full border-2 border-black/35 shadow-[inset_0_0_0_2px_rgb(255_255_255/0.25)]',
+        COIN_FACE[coin],
+      )}
+    />
+  )
+}
 
 /** A place things are kept: the character, or a container they have. */
 type Place = { id: string; name: string; path: string[] }
@@ -252,10 +267,21 @@ function ContainerSection({
   const items = held.reduce((sum, entry) => sum + entry.count, 0)
   const placeName = (id: string) => containers.find((place) => place.id === id)?.name ?? 'your bag'
   const where = (id: string) => (id === ON_YOU ? 'on you' : `in ${placeName(id)}`)
+  const list = useRef<HTMLUListElement>(null)
+  // What is put in, moved in or handed to you arrives on the list.
+  const ids = held.map((entry) => entry.id)
+  useChange(ids.join(' '), (before) => {
+    for (const index of arrivals(before.split(' '), ids)) {
+      const row = list.current?.children[index]
+      land(row)
+      wash(row, 'metal', 0.22)
+    }
+  })
 
   return (
     <SheetSection
       id={`bag-${container.id}`}
+      lead={container.id === ON_YOU}
       title={
         <>
           <Backpack aria-hidden /> {container.name}
@@ -268,7 +294,7 @@ function ContainerSection({
       }
       count={<span className="tabular-nums">{items === 1 ? '1 item' : `${items} items`}</span>}
     >
-      <RowList>
+      <RowList ref={list}>
         {held.map((entryHeld) => {
           const entry = byId.get(entryHeld.item)
           const itemName = entry?.name ?? (catalogue ? 'Unknown item' : '…')
@@ -282,7 +308,7 @@ function ContainerSection({
             containers.map((place) => place.id).filter((place) => place !== ON_YOU),
           )
           return (
-            <li key={entryHeld.id}>
+            <li key={entryHeld.id} data-row className="relative">
               <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
                 <button
                   type="button"

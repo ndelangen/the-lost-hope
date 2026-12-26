@@ -80,3 +80,40 @@ export const castScale = (level: number) => Math.min(1.6, 0.85 + 0.15 * Math.max
  * capped sooner than its size, so the biggest cast still ends within `DURATION.grand`.
  */
 export const castPace = (level: number) => Math.min(1.25, castScale(level))
+
+/** A character's hit points and temp HP, as far as showing a change in them needs. */
+export type Vitals = { hp: number; temp: number }
+
+/**
+ * What a change in hit points is, for how the sheet shows it: how far the hit points and the temp
+ * HP moved, and how hard it lands. Dropping to 0 is `down` and getting up from 0 is `up`; losing
+ * more than a quarter of the maximum at once is `heavy`; everything else is `light`.
+ */
+export function vitalsChange(before: Vitals, now: Vitals, maxHp: number) {
+  const hp = now.hp - before.hp
+  const weight =
+    hp < 0 && now.hp === 0
+      ? 'down'
+      : hp > 0 && before.hp === 0
+        ? 'up'
+        : -hp > maxHp / 4
+          ? 'heavy'
+          : 'light'
+  return { hp, temp: now.temp - before.temp, weight } as const
+}
+
+export type VitalsChange = ReturnType<typeof vitalsChange>
+
+/** A change in a count the way the sheet writes it: "+7", and "−12" with a real minus sign. */
+export const signedChange = (by: number) => (by < 0 ? `−${-by}` : `+${by}`)
+
+/** Where the new ones stand in a list, next to what it held before. */
+export const arrivals = (before: readonly string[], now: readonly string[]): number[] =>
+  now.flatMap((id, index) => (before.includes(id) ? [] : [index]))
+
+/**
+ * Which way a panel comes in: from the right when its tab is further along the bar than the one
+ * showing, from the left when it is before it, and not at all when it is the same tab.
+ */
+export const turnTo = <Tab>(tabs: readonly Tab[], from: Tab, to: Tab) =>
+  from === to ? undefined : tabs.indexOf(to) > tabs.indexOf(from) ? 'right' : 'left'

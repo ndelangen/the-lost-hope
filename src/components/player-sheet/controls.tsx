@@ -1,8 +1,9 @@
 import { Minus, Plus } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
+import { tick, useChange } from './motion'
 import { TONES, type Tone } from './tones'
 
 /** The sheet's button: thumb-sized, optionally in the colour of the concept it acts on. */
@@ -53,6 +54,20 @@ export function RoundButton({ className, ...props }: ComponentPropsWithoutRef<'b
   )
 }
 
+/**
+ * A count that ticks when it changes, whoever changed it: it rolls in from below when it went
+ * up and from above when it went down.
+ */
+export function Count({ value, className }: { value: number; className?: string }) {
+  const count = useRef<HTMLSpanElement>(null)
+  useChange(value, (before, now) => tick(count.current, now > before ? 'up' : 'down'))
+  return (
+    <span ref={count} className={cn('inline-block tabular-nums', className)}>
+      {value}
+    </span>
+  )
+}
+
 /** A count with one less and one more on either side. */
 export function Stepper({
   value,
@@ -75,7 +90,7 @@ export function Stepper({
       >
         <Minus aria-hidden />
       </RoundButton>
-      <b className="min-w-[34px] text-center text-[19px] tabular-nums">{value}</b>
+      <Count value={value} className="min-w-[34px] text-center text-[19px] font-bold" />
       <RoundButton aria-label={`One ${label} more`} onClick={() => onChange(1)}>
         <Plus aria-hidden />
       </RoundButton>

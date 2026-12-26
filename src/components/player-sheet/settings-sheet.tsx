@@ -189,11 +189,15 @@ function ChoiceRow({
       <span
         aria-hidden
         className={cn(
-          'border-input mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2',
-          on && 'border-primary bg-primary text-primary-foreground',
+          'border-input mt-0.5 grid size-6 shrink-0 rounded-full border-2',
+          on && 'border-primary',
         )}
       >
-        <Check strokeWidth={3} className={cn('size-4', !on && 'invisible')} />
+        {/* The mark of the choice that is picked: it seats itself in the ring. */}
+        <Check
+          strokeWidth={3}
+          className="sheet-pick bg-primary text-primary-foreground -m-0.5 size-6 rounded-full p-1"
+        />
       </span>
       <span className="min-w-0 flex-1">
         <b className="block leading-tight">{label}</b>

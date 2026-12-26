@@ -1,15 +1,16 @@
 import { Focus } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
 import { changesAc } from '#/lib/player-sheet-rolls'
+import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
-import { castFlourish } from './motion'
+import { castFlourish, hand, pop, useChange } from './motion'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
 
@@ -75,11 +76,17 @@ export function CastButtons({
   children?: (chosen: CastOption | undefined) => ReactNode
 }) {
   const [picked, setPicked] = useState<string>()
+  /** Which way the last pick went along the ways to cast: what it does comes in from there. */
+  const [turned, setTurned] = useState<'up' | 'down'>()
   const [other, setOther] = useState(false)
   const best = suggestedCast(options)
   const protects = changesAc(spell.key)
   const asks = protects && spell.entry.range !== 'Self'
   const chosen = options.find((option) => idOf(option) === picked) ?? best ?? options[0]
+  const ways = useRef<HTMLDivElement>(null)
+  const chosenId = chosen && idOf(chosen)
+  // The fill pops into the way you pick, not when the spell opens.
+  useChange(picked, () => pop(ways.current?.querySelector('[aria-pressed="true"]'), 0.9, hand()))
   const pact = options.some((option) => option.kind === 'pact')
   const { Icon, tone } = GROUP_LOOK[spell.group]
   // A cantrip or an at-will spell never runs out, so it shows no count.
@@ -88,7 +95,7 @@ export function CastButtons({
     kind === 'ritual' || (kind === 'free' && unlimited)
   const does = chosen && doesAt(spell, chosen)
   return (
-    <div className="grid gap-2">
+    <div ref={ways} className="grid gap-2">
       {/* A cantrip or an at-will spell alone has nothing to count or pick. */}
       {chosen && (options.length > 1 || !spendsNothing(chosen)) ? (
         <CastLevelToggle
@@ -101,11 +108,22 @@ export function CastButtons({
               : { count: { left: option.left, max: option.max } }),
           }))}
           chosen={idOf(chosen)}
-          onChoose={setPicked}
+          onChoose={(id) => {
+            const from = options.findIndex((option) => idOf(option) === chosenId)
+            const to = options.findIndex((option) => idOf(option) === id)
+            if (to !== from) setTurned(to > from ? 'up' : 'down')
+            setPicked(id)
+          }}
         />
       ) : null}
       {does ? (
-        <p aria-live="polite" className="text-[17px] leading-snug font-bold">
+        <p
+          // What it does at the level picked comes in from the side you went: up from below.
+          key={turned && chosenId}
+          aria-live="polite"
+          style={{ '--ey': turned === 'up' ? '8px' : '-8px' } as CSSProperties}
+          className={cn('text-[17px] leading-snug font-bold', turned && 'sheet-enter')}
+        >
           {does}
         </p>
       ) : null}

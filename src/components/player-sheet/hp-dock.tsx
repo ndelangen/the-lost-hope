@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
-import { PlayButton } from './controls'
+import { Count, PlayButton } from './controls'
 import { damageTaken, DamageNotes } from './damage-notes'
 import { Hint } from './layout'
 import { NumberKeys } from './number-keys'
@@ -165,9 +165,10 @@ export function HpDock({
                 aria-hidden
                 className={cn('size-4 shrink-0 self-center', TONE_TEXT[low ? 'hurt' : 'heal'])}
               />
-              <b className={cn('text-[22px] font-extrabold tabular-nums', low && TONE_TEXT.hurt)}>
-                {hp}
-              </b>
+              <Count
+                value={hp}
+                className={cn('text-[22px] font-extrabold', low && TONE_TEXT.hurt)}
+              />
               <span className="text-muted-foreground text-xs tabular-nums">/ {maxHp}</span>
             </span>
             {temp ? (

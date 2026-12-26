@@ -54,6 +54,7 @@ import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { PLAIN_LOOK } from '#/lib/player-sheet-look'
+import { turnTo } from '#/lib/player-sheet-motion'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
 import { restLines, type RestLine } from '#/lib/player-sheet-rest'
 import {
@@ -82,7 +83,8 @@ import { HistorySheet } from './history-sheet'
 import { HomeScreenPrompt } from './home-screen-section'
 import { HpDock } from './hp-dock'
 import { HpPad } from './hp-pad'
-import { useMotionMode, useSheetRoot } from './motion'
+import { restMoment, turnIn } from './moments'
+import { useChange, useMotionMode, useSheetRoot } from './motion'
 import { Picker } from './picker'
 import { RemindersCard } from './reminders-card'
 import { RestSummary } from './rest-summary'
@@ -454,8 +456,14 @@ function PlaySheet({
   const [fired, setFired] = useState<Fired>()
   const [rested, setRested] = useState<{ rest: 'short' | 'long'; lines: RestLine[] }>()
   const { sheet, companion: creature } = pack
-  // The row you tap stays under your thumb while others open and close around it.
-  const place = useKeepPlace(open)
+  const panels = useRef<HTMLElement>(null)
+  // The top of the panel you switch to comes in from the side its tab is on.
+  useChange(showing, (before, now) => turnIn(panels.current, turnTo(TAB_KEYS, before, now)))
+  // The row you tap stays under your thumb while others open and close around it, and while a
+  // card comes or goes above it: what to remember, what a rest changed, the spell you now hold.
+  const place = useKeepPlace(
+    `${open}|${fired?.reminders.length}|${rested?.rest}|${state.concentration?.spell}|${state.concentrationChecks?.length}`,
+  )
   const toTop = () => {
     place.forget()
     window.scrollTo({ top: 0 })
@@ -513,6 +521,7 @@ function PlaySheet({
       const rest = how.fires === 'longRest' ? 'long' : 'short'
       setRested({ rest, lines: restLines(state, next.state, sheet) })
       toTop()
+      restMoment(rest)
     }
     const reminders = remindersFor(how.fires, sheet, next.state, how.context)
     setFired(reminders.length ? { trigger: how.fires, reminders } : undefined)
@@ -733,29 +742,23 @@ function PlaySheet({
         </SheetHeader>
 
         <main
+          ref={panels}
           onClickCapture={place.note}
           className={cn(
             'mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5',
             hpControl === 'dock' ? 'pb-[190px]' : 'pb-[120px]',
           )}
         >
-          {down ? (
-            <div className="grid gap-2.5 md:col-span-2">
-              <StatusBanner
-                dying={state.dying}
-                stable={state.stable}
-                dead={state.dead}
-                dropToOne={dropToOne?.name}
-                onRoll={(roll) => act((current) => deathSave(current, roll))}
-                onDropToOne={() =>
-                  act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))
-                }
-                onUndoDeath={() => act(undoDeath)}
-              />
-            </div>
-          ) : (
-            <HomeScreenPrompt />
-          )}
+          <StatusBanner
+            dying={state.dying}
+            stable={state.stable}
+            dead={state.dead}
+            dropToOne={dropToOne?.name}
+            onRoll={(roll) => act((current) => deathSave(current, roll))}
+            onDropToOne={() => act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))}
+            onUndoDeath={() => act(undoDeath)}
+          />
+          {down ? null : <HomeScreenPrompt />}
           {rested ? <RestSummary {...rested} onClose={() => setRested(undefined)} /> : null}
           {fired ? (
             <RemindersCard

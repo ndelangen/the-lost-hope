@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useRef } from 'react'
 
 import type { Sheet } from '#/lib/player-sheet-build'
 import { rollNotes, bonusNow, type OnYou } from '#/lib/player-sheet-rolls'
@@ -6,6 +6,7 @@ import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
 import { Hint } from './layout'
+import { tick, useTurnedOn } from './motion'
 import { RollNotes } from './roll-notes'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
@@ -31,9 +32,15 @@ export const SavesGrid = memo(function SavesGrid({
       rows.flatMap((row) => row.notes).map((note) => [`${note.from}:${note.short}`, note]),
     ).values(),
   ]
+  const cells = useRef<HTMLDivElement>(null)
+  // The saves something on you starts to change turn amber together, and tick.
+  useTurnedOn(
+    rows.map((save) => save.notes.length > 0),
+    (index) => tick(cells.current?.children[index]?.querySelector('b')),
+  )
   return (
     <>
-      <div className="grid grid-cols-6 gap-[5px]">
+      <div ref={cells} className="grid grid-cols-6 gap-[5px]">
         {rows.map((save) => {
           const fails = save.notes.some((note) => note.fails)
           return (

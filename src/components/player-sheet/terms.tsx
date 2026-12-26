@@ -69,7 +69,7 @@ export function TermNote({ at }: { at: string }) {
   const text = texts[open.slice(at.length + 1)]
   if (!text) return null
   return (
-    <p className="bg-muted text-foreground border-primary rounded-[10px] border-l-[3px] px-2.5 py-2 text-sm font-normal tracking-normal normal-case">
+    <p className="sheet-enter sheet-open bg-muted text-foreground border-primary rounded-[10px] border-l-[3px] px-2.5 py-2 text-sm font-normal tracking-normal normal-case">
       {text}
     </p>
   )

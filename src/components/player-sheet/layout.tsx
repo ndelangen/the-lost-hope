@@ -1,9 +1,15 @@
 import { ChevronDown } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 
 import { cn } from '#/lib/utils'
 
 import { useHelp } from './help'
+
+/**
+ * Marks what stands at the top of a panel: those parts come in from the side when the panel is
+ * switched to, and the rest of the panel is simply there.
+ */
+export const PANEL_PART = 'sheet-part'
 
 /** A titled part of a tab. `count` sits at the end of the title: "3 of 6". */
 export function SheetSection({
@@ -11,6 +17,7 @@ export function SheetSection({
   count,
   id,
   className,
+  lead,
   children,
 }: {
   title: ReactNode
@@ -19,10 +26,12 @@ export function SheetSection({
   id?: string
   /** The colour of the heading, for a group that has one. */
   className?: string
+  /** It starts on the first screen of its panel, so it comes in with the panel. */
+  lead?: boolean
   children: ReactNode
 }) {
   return (
-    <section id={id} className="grid min-w-0 scroll-mt-52 gap-2">
+    <section id={id} className={cn('grid min-w-0 scroll-mt-52 gap-2', lead && PANEL_PART)}>
       <h2
         className={cn(
           'sheet-heading flex min-h-5 min-w-0 items-center gap-2 text-xs font-bold uppercase [&_svg]:size-4',
@@ -43,9 +52,12 @@ export function SheetSection({
 }
 
 /** A bordered list of rows. */
-export function RowList({ children }: { children: ReactNode }) {
+export function RowList({ children, ref }: { children: ReactNode; ref?: Ref<HTMLUListElement> }) {
   return (
-    <ul className="bg-card divide-border m-0 list-none divide-y overflow-hidden rounded-2xl border p-0">
+    <ul
+      ref={ref}
+      className="bg-card divide-border m-0 list-none divide-y overflow-hidden rounded-2xl border p-0"
+    >
       {children}
     </ul>
   )
@@ -74,7 +86,7 @@ export function DetailRow({
   children?: ReactNode
 }) {
   return (
-    <li data-row>
+    <li data-row className="relative">
       <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
         <button
           type="button"
@@ -140,7 +152,7 @@ export function CompactRow({
   return (
     // `data-row` names the row: for keeping its place when it opens and closes, and for what
     // plays on it, such as the moment of a cast.
-    <li data-row className={className}>
+    <li data-row className={cn('relative', className)}>
       <button
         type="button"
         aria-expanded={open}
@@ -181,7 +193,8 @@ export function Inline({
   return (
     <div
       className={cn(
-        'bg-muted/60 grid gap-2.5 p-3 text-[15px]',
+        // It settles in under what opened it; when it closes it is gone at once.
+        'sheet-enter sheet-open bg-muted/60 grid gap-2.5 p-3 text-[15px]',
         boxed ? 'rounded-2xl border' : 'border-t border-dashed',
         className,
       )}

@@ -43,6 +43,7 @@ export const RolePlayTab = memo(function RolePlayTab({
       <NumbersStrip sheet={sheet} state={state} act={act} />
       <div className={COLUMN}>
         <SheetSection
+          lead
           title={
             <>
               <Dices aria-hidden /> Skills and ability checks
@@ -96,6 +97,8 @@ export const RolePlayTab = memo(function RolePlayTab({
 
       <div className={COLUMN}>
         <SheetSection
+          // On a wide screen it stands beside the skills, at the top of the panel.
+          lead
           title={
             <>
               <Eye aria-hidden /> Passive scores and senses

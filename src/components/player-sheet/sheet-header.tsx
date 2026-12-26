@@ -8,16 +8,19 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import { memo, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { memo, useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
 import type { PlayEffect } from '#/lib/player-sheet'
+import { DURATION, vitalsChange } from '#/lib/player-sheet-motion'
 import type { AcPart } from '#/lib/player-sheet-rolls'
 import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
+import { relight, turnBack, vitalsMoment } from './moments'
+import { flagFor, tick, useChange } from './motion'
 import { TONE_TEXT } from './tones'
 
 /** How much of the top of the screen the pinned header takes, as a CSS variable. */
@@ -114,6 +117,35 @@ export const SheetHeader = memo(function SheetHeader({
   const tempShare = Math.min(1 - share, temp / maxHp)
   const HpBox = onTogglePad ? 'button' : 'div'
   const header = useRef<HTMLElement>(null)
+  const hpNumber = useRef<HTMLSpanElement>(null)
+  const hpLost = useRef<HTMLElement>(null)
+  const hpGained = useRef<HTMLElement>(null)
+  const tempLift = useRef<HTMLElement>(null)
+  const acNumber = useRef<HTMLElement>(null)
+  const undoIcon = useRef<SVGSVGElement>(null)
+  // What happens to you shows where you look for it, whoever changed it: you, an undo or the DM.
+  const vitals = useMemo(() => ({ hp, temp }), [hp, temp])
+  useChange(vitals, (before, now) =>
+    vitalsMoment(
+      {
+        number: hpNumber.current,
+        lost: hpLost.current,
+        gained: hpGained.current,
+        temp: tempLift.current,
+      },
+      vitalsChange(before, now, maxHp),
+    ),
+  )
+  // The ring turns shut and the vial fills once, as the sheet takes the place of its bones.
+  useLayoutEffect(() => flagFor(header.current, 'arrive', '', DURATION.grand), [])
+  useChange(life, (_, now) => {
+    if (now === 'up') relight(header.current?.querySelector('.sheet-crest'))
+  })
+  useChange(ac, (before, now) => tick(acNumber.current, now > before ? 'up' : 'down'))
+  // An undo turns the arrow back once. A change added only counts up: it has its own moment.
+  useChange(changes, (before, now) => {
+    if (now < before) turnBack(undoIcon.current)
+  })
   // What sticks below the header (the spell slots) needs to know where it ends.
   useLayoutEffect(() => {
     const root = document.documentElement
@@ -181,7 +213,7 @@ export const SheetHeader = memo(function SheetHeader({
             onClick={onHistory}
             className={cn(ICON_BUTTON, 'relative')}
           >
-            <Undo2 aria-hidden className="size-5" />
+            <Undo2 ref={undoIcon} aria-hidden className="size-5" />
             {changes ? (
               <span className="bg-foreground text-background absolute top-0.5 right-0 grid min-w-4 place-items-center rounded-full px-1 text-[10px] leading-4 font-bold tabular-nums">
                 {changes}
@@ -211,8 +243,10 @@ export const SheetHeader = memo(function SheetHeader({
                   onClick: onTogglePad,
                 }
               : {})}
+            // Where a hit, healing and temp HP show: see `vitalsMoment`.
+            data-hp
             className={cn(
-              'bg-card grid min-h-[62px] min-w-0 flex-1 gap-1.5 rounded-2xl border-2 px-3 py-2 text-left',
+              'bg-card relative grid min-h-[62px] min-w-0 flex-1 gap-1.5 rounded-2xl border-2 px-3 py-2 text-left',
               onTogglePad && 'sheet-key cursor-pointer',
               padOpen && 'border-emerald-400',
             )}
@@ -222,17 +256,32 @@ export const SheetHeader = memo(function SheetHeader({
                 aria-hidden
                 className={cn('size-5 shrink-0 self-center', TONE_TEXT[low ? 'hurt' : 'heal'])}
               />
-              <span
-                className={cn(
-                  'text-[30px] leading-none font-extrabold tabular-nums',
-                  low && TONE_TEXT.hurt,
-                )}
-              >
-                {hp}
+              <span className="relative">
+                <span
+                  ref={hpNumber}
+                  className={cn(
+                    'inline-block text-[30px] leading-none font-extrabold tabular-nums',
+                    low && TONE_TEXT.hurt,
+                  )}
+                >
+                  {hp}
+                </span>
+                {/* What you lose and gain lifts off the number from here. */}
+                <b ref={hpLost} aria-hidden className={cn('sheet-lift', TONE_TEXT.hurt)} />
+                <b ref={hpGained} aria-hidden className={cn('sheet-lift', TONE_TEXT.heal)} />
               </span>
-              <span className="text-muted-foreground tabular-nums">/ {maxHp} HP</span>
+              <span className="text-muted-foreground relative tabular-nums">
+                / {maxHp} HP
+                {/* And your temp HP from where it is written. */}
+                <b
+                  ref={tempLift}
+                  aria-hidden
+                  className={cn('sheet-lift left-[calc(100%+0.5rem)]', TONE_TEXT.temp)}
+                />
+              </span>
               {temp ? (
                 <span
+                  data-temp
                   className={cn(
                     'inline-flex items-center gap-[3px] text-sm font-bold tabular-nums',
                     TONE_TEXT.temp,
@@ -252,7 +301,7 @@ export const SheetHeader = memo(function SheetHeader({
             <span className="sheet-vial">
               <i className="ghost bg-red-400/50" style={{ transform: `scaleX(${share})` }} />
               <i
-                className="bg-sky-400"
+                className="temp bg-sky-400"
                 style={{ transform: `translateX(${share * 100}%) scaleX(${tempShare})` }}
               />
               <i
@@ -260,6 +309,8 @@ export const SheetHeader = memo(function SheetHeader({
                 style={{ transform: `scaleX(${share})` }}
               />
             </span>
+            {/* The colour of what just happened to you washes over the box from here. */}
+            <i aria-hidden className="sheet-wash" />
           </HpBox>
           <button
             type="button"
@@ -274,6 +325,7 @@ export const SheetHeader = memo(function SheetHeader({
               AC
             </span>
             <b
+              ref={acNumber}
               className={cn(
                 'text-[22px] leading-tight tabular-nums',
                 ac !== normalAc && TONE_TEXT.cond,

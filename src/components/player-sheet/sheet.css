@@ -658,6 +658,10 @@ html[data-motion='full'] .sheet-turn {
     opacity: 0;
   }
 }
+/*
+ * It keeps its last frame, which is the element as it is: an entrance that let go when it was
+ * over would have the page laid out once more for every toast, sheet and opened row.
+ */
 html[data-motion='full'] .sheet-enter {
   animation: sheet-enter var(--enter-ms, var(--m-swift)) var(--enter-ease, var(--ease-snap)) both;
 }
@@ -677,6 +681,160 @@ html[data-motion='calm'] .sheet-dim {
   animation: sheet-fade var(--m-swift) linear both;
 }
 
+/* What opens under a row settles in from the row, in the craft's hand. Closing is at once. */
+.sheet-open {
+  --ey: -6px;
+  --enter-ease: var(--ease-hand);
+}
+/* What opens over the sheet, from the bar it hangs under. */
+.sheet-drop {
+  --ey: -8px;
+  --es: 0.97;
+  transform-origin: top center;
+}
+/* A card that arrives at the top of the panel: what a rest gave back, what to remember now. */
+.sheet-card {
+  --ey: -10px;
+  --enter-ms: var(--m-settle);
+  --enter-ease: var(--ease-thunk);
+}
+/* The row's icon wakes as its row opens. */
+@keyframes sheet-wake {
+  45% {
+    transform: scale(1.14);
+  }
+}
+html[data-motion='full'] [aria-expanded='true'] > [data-tile] {
+  animation: sheet-wake var(--m-swift) var(--ease-hand);
+}
+
+/* Lines that arrive one after the other, such as what a rest gave back: `--i` is the line. */
+html[data-motion='full'] .sheet-lines > * {
+  --ey: 6px;
+  animation: sheet-enter var(--m-swift) var(--ease-snap) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 40ms);
+}
+html[data-motion='calm'] .sheet-lines > * {
+  animation: sheet-fade var(--m-tick) linear both;
+  animation-delay: calc(min(var(--i, 0), 8) * 40ms);
+}
+
+/* ---------------------------------------------------------------- What a change leaves for a moment */
+
+/* A wash of colour over something that just changed: it shows nothing until `wash()` plays it. */
+.sheet-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--primary);
+}
+.sheet-wash[data-tone='hurt'] {
+  background: var(--color-red-400);
+}
+.sheet-wash[data-tone='heal'] {
+  background: var(--color-emerald-400);
+}
+.sheet-wash[data-tone='temp'] {
+  background: var(--color-sky-400);
+}
+.sheet-wash[data-tone='cond'] {
+  background: var(--color-amber-400);
+}
+.sheet-wash[data-tone='conc'] {
+  background: var(--color-purple-400);
+}
+
+/*
+ * A number that lifts off a count that changed: a mark that stands on top of the count and shows
+ * nothing until `lift()` writes the change into it.
+ */
+.sheet-lift {
+  position: absolute;
+  bottom: calc(100% - 3px);
+  left: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  /* Readable over whatever it crosses. */
+  text-shadow:
+    0 0 2px var(--background),
+    0 0 5px var(--background);
+}
+
+/* ---------------------------------------------------------------- Concentration: the ring */
+
+html[data-sheet] {
+  --sheet-conc: var(--color-purple-600);
+}
+html.dark[data-sheet] {
+  --sheet-conc: var(--color-purple-400);
+}
+/* A ring round the mark of the spell you hold. While a save is asked for, it stands open. */
+.sheet-ring {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sheet-ring[data-gap] {
+  border-top-color: transparent;
+  transform: rotate(45deg);
+}
+/* It closes round the mark when you start, and snaps shut again when you keep the spell. */
+html[data-motion='full'] .sheet-ring {
+  --es: 1.9;
+  transition: transform var(--m-settle) var(--ease-thunk);
+  animation: sheet-enter var(--m-settle) var(--ease-thunk) backwards;
+}
+html[data-motion='calm'] .sheet-ring {
+  animation: sheet-fade var(--m-swift) linear backwards;
+}
+
+/* ---------------------------------------------------------------- A choice that is picked */
+
+/* The filled mark of the choice you picked: it seats itself in its ring. */
+.sheet-pick {
+  opacity: 0;
+  transform: scale(0.4);
+}
+[aria-pressed='true'] > * > .sheet-pick {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion='full'] .sheet-pick {
+  transition:
+    transform var(--m-swift) var(--ease-thunk),
+    opacity var(--m-tick) linear;
+}
+html[data-motion='calm'] .sheet-pick {
+  transform: none;
+  transition: opacity var(--m-swift) linear;
+}
+
+/* ---------------------------------------------------------------- A long rest */
+
+/* One band of light that crosses the sheet once, on the layer the sparks fly on. */
+.sheet-sparks > .sheet-band {
+  width: 70%;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--primary) 16%, transparent) 30%,
+    color-mix(in oklab, white 34%, transparent) 50%,
+    color-mix(in oklab, var(--primary) 16%, transparent) 70%,
+    transparent
+  );
+}
+
 /* ---------------------------------------------------------------- The moment of a cast */
 
 /* Where a cast's sparks fly: one layer over the whole sheet that never takes a tap. */
@@ -694,6 +852,38 @@ html[data-motion='calm'] .sheet-dim {
   left: 0;
   display: block;
   will-change: transform, opacity;
+}
+
+/* ---------------------------------------------------------------- The sheet arrives */
+
+/*
+ * As the sheet takes the place of its bones, the ring round the portrait turns shut once. Only
+ * while the header is marked as arriving: an animation that stayed on these would keep their own
+ * transitions off the compositor for good.
+ */
+@keyframes sheet-crest-in {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.72);
+  }
+}
+html[data-motion='full'] [data-arrive] .sheet-crest {
+  animation: sheet-crest-in var(--m-moment) var(--ease-hand) backwards;
+}
+html[data-motion='calm'] [data-arrive] .sheet-crest {
+  animation: sheet-fade var(--m-swift) linear backwards;
+}
+/* And the vial fills to what you have. */
+@keyframes sheet-vial-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+html[data-motion='full'] [data-arrive] .sheet-vial > i {
+  animation: sheet-vial-in var(--m-moment) var(--ease-snap) backwards;
+}
+html[data-motion='full'] [data-arrive] .sheet-vial > .temp {
+  animation: sheet-fade var(--m-moment) var(--ease-out) backwards;
 }
 
 /* ---------------------------------------------------------------- Loading */
