@@ -319,9 +319,9 @@ export default createScene({
         {
           say: [
             ['To the Fingers, and to anyone who can hold a knife,'],
-            ['Two of them still hold on to ', refs.pcs.jim, '.'],
+            ['Two names.'],
             [refs.pcs.devan, '. ', refs.pcs.cassian_veyl, '.'],
-            ['Eight thousand gold for each.'],
+            ['Eight thousand gold for each. The others are of no interest.'],
             ['Do not mistake this for anger. It is accounting.'],
             ['— ', refs.npcs.the_father],
           ],
@@ -340,10 +340,17 @@ export default createScene({
               '. Let the players discover for themselves that nobody was standing watch.',
             ],
             [
+              'Do not tell the players why it is these two, and do not confirm a guess. It is their puzzle. ',
+              refs.pcs.fix,
+              ' gives them the next clue the evening after, when she says that they still care about ',
+              refs.pcs.jim,
+              '.',
+            ],
+            [
               refs.pcs.devan,
               ' and ',
               refs.pcs.cassian_veyl,
-              ' are the two who kept their bond in ',
+              ' are on the list because they are the two who kept their bond in ',
               refs.events.n2_e207,
               '. ',
               refs.pcs.swift_starblade,
@@ -362,6 +369,16 @@ export default createScene({
         },
       ],
       outcomes: [
+        {
+          icon: 'gi/GiPuzzle',
+          when: [['They ask why it is only ', refs.pcs.devan, ' and ', refs.pcs.cassian_veyl, '.']],
+          response: [
+            [
+              refs.npcs.ilsa_corrow,
+              ': “You really don’t know? Oh, that’s delightful.” She says no more about it.',
+            ],
+          ],
+        },
         {
           icon: 'gi/GiConversation',
           when: [['They ask why she is showing them this, or whether she came to collect.']],
