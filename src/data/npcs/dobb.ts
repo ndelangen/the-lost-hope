@@ -14,6 +14,7 @@ export default createNPC({
       refs.npcs.nessa,
       ' to marry him a hundred times. She always says no.',
     ],
+    ['By day he waters the trays for ', refs.npcs.ubby, ' in ', refs.locations.the_mold_farms, '.'],
   ],
   motivations: [
     [

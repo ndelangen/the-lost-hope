@@ -96,6 +96,17 @@ export default createArc({
       scene: refs.scenes.a_taste_of_devan_s_flask,
     },
     {
+      name: 'Everyone has a trade',
+      hook: [
+        [
+          'Nobody in ',
+          refs.locations.the_caves_of_steel,
+          ' sells anything, but everyone has a trade. Who does the party go looking for, and what do they give in return?',
+        ],
+      ],
+      scene: refs.scenes.the_working_folk_of_the_caves,
+    },
+    {
       name: 'Loopholes in the laws',
       hook: [['The laws are exact words. Can the party get someone out without breaking them?']],
       notes: [

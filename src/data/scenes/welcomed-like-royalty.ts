@@ -136,6 +136,11 @@ export default createScene({
           response: [['Run ', refs.scenes.a_taste_of_devan_s_flask, '.']],
         },
         {
+          icon: 'gi/GiPathDistance',
+          when: [['They go looking for a smith, a tailor, a healer or anyone else with a trade.']],
+          response: [['Run ', refs.scenes.the_working_folk_of_the_caves, '.']],
+        },
+        {
           icon: 'gi/GiMagnifyingGlass',
           when: [
             ['They find, or ask about, the ', refs.locations.the_caves_of_steel_holding_area, '.'],
