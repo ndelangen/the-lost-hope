@@ -93,6 +93,19 @@ export default createArc({
       ],
     },
     {
+      name: 'Ilsa is watching',
+      hook: [
+        [
+          refs.npcs.ilsa_corrow,
+          ' got away from ',
+          refs.vehicles.ride_the_lightning,
+          ' and keeps coming back. Does the party notice who is watching them?',
+        ],
+      ],
+      scene: refs.scenes.the_bard_s_new_song,
+      events: [refs.events.n2_e228],
+    },
+    {
       name: 'Who still remembers Jim',
       hook: [['Who still cares about ', refs.pcs.jim, ', and can the severed bonds be restored?']],
       scene: refs.scenes.the_green_pulse_over_the_sky_islands,

@@ -120519,6 +120519,7 @@
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-hand-comes-for-jim.ts",
@@ -128721,6 +128722,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/double-face-mask.html",
       "usedIn": [
+        "src/data/npcs/ilsa-corrow.ts",
         "src/data/npcs/silas-wren.ts",
         "src/data/npcs/the-1st-marshal.ts",
         "src/data/pcs/jim.ts",
@@ -216561,6 +216563,7 @@
         "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/hex-is-waiting.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
@@ -249733,6 +249736,7 @@
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
+        "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-green-beam-over-the-sky-islands.ts",
         "src/data/scenes/the-hand-comes-for-jim.ts",
         "src/data/scenes/we-hope-you-ll-be-back.ts",

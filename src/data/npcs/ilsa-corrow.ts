@@ -10,13 +10,11 @@ export default createNPC({
   ],
   motivations: [
     [
-      'Hold ',
+      'Get back at ',
+      refs.organizations.beasts_and_dwarf,
+      ' for the loss of ',
       refs.vehicles.ride_the_lightning,
-      ' for ',
-      refs.npcs.the_father,
-      ' and keep it firing on the ',
-      refs.organizations.tempest_family,
-      '. If she cannot keep the ship, nobody gets it.',
+      '. She is a recurring enemy until they kill her. For now she watches them from the shadows, in disguise, and learns how they fight. Each time she comes back, she uses something she has seen.',
     ],
   ],
   background: [
@@ -96,6 +94,24 @@ export default createNPC({
         effects: [],
       },
       {
+        key: 'disguise-self',
+        name: 'Disguise Self',
+        timing: 'action',
+        icon: 'gi/GiDoubleFaceMask',
+        text: [
+          'For 1 hour she, her clothes and her gear look different: up to 1 ft. shorter or taller, heavier or lighter, but still the same kind of body. It is an illusion, so a hand that touches it feels what is really there. A creature that uses its action to ',
+          refs.rules.study,
+          ' her sees through it on an Intelligence (',
+          refs.rules.investigation,
+          ') check against ',
+          { dc: 'int' },
+          '.',
+        ],
+        uses: 1,
+        recharge: 'Long rest',
+        effects: [],
+      },
+      {
         key: 'misty-step',
         name: 'Misty Step',
         timing: 'bonus action',
@@ -134,7 +150,7 @@ export default createNPC({
     source: {
       adaptedFrom: ['srd-2024_mage'],
       changes:
-        'The full Mage: Arcane Burst, Fireball (level 4 version), Cone of Cold, Misty Step, and her Protective Magic split into Shield (twice) and Counterspell (once). Invisibility and Fly are left out: she holds the wheel.',
+        'The full Mage: Arcane Burst, Fireball (level 4 version), Cone of Cold, Misty Step, Disguise Self, and her Protective Magic split into Shield (twice) and Counterspell (once). Invisibility and Fly are left out, so that she has to get away on foot.',
     },
   },
 })
