@@ -91,7 +91,7 @@ export function SlotCounts({
 /** The slots a combatant casts from, by level. */
 export type SlotCasting = {
   caster: string
-  slots: readonly { id: string; label: string; level: number; left: number }[]
+  slots: readonly { id: string; label: string; level: number; left: number; max: number }[]
   /** The caster's spellcasting modifier, for a spell that adds it. */
   modifier?: number
   /** Spends a slot. Not given for a PC: the player spends it on their own sheet. */
@@ -100,20 +100,23 @@ export type SlotCasting = {
 
 /** A creature's own slots, which the DM spends. */
 export const creatureSlots = (slots: readonly UseCount[]): SlotCasting['slots'] =>
-  slots.map(({ uses }, index) => ({
+  slots.map(({ uses, maxUses }, index) => ({
     id: String(index + 1),
     label: `Level ${index + 1}`,
     level: index + 1,
     left: uses,
+    // The DM can set more left than the creature starts with.
+    max: Math.max(uses, maxUses),
   }))
 
 /** A PC's slots as their sheet has them. */
 export const sheetCastingSlots = (slots: SheetInFight['slots']): SlotCasting['slots'] =>
-  slots.map(({ name, level, left }) => ({
+  slots.map(({ name, level, left, max }) => ({
     id: name,
     label: name.startsWith('Pact') ? `Pact, level ${level}` : `Level ${level}`,
     level,
     left,
+    max,
   }))
 
 /** The levels a spell can be cast at from these slots, and the one picked. */
@@ -175,12 +178,7 @@ export function SlotLevelPicker({
       {levels.length > 1 && chosen && !cast ? (
         <CastLevelToggle
           spell={spell}
-          levels={levels.map(({ id, label, left }) => ({
-            id,
-            label,
-            left: `${left} left`,
-            out: left === 0,
-          }))}
+          levels={levels.map(({ id, label, left, max }) => ({ id, label, count: { left, max } }))}
           chosen={chosen.id}
           onChoose={pick}
         />

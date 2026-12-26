@@ -1,5 +1,6 @@
 import { ChevronDown, Sparkle, Undo2 } from 'lucide-react'
 
+import { SlotPips } from '#/components/slot-pips'
 import {
   adjustPact,
   adjustSlot,
@@ -19,7 +20,7 @@ import { Term, TermNote } from './terms'
 /** One kind of slot: a spell slot level, or the Pact Magic slots. */
 type SlotRow = {
   key: string
-  /** On the closed line: "1", "Pact 3". */
+  /** On the closed line, as on top of an opened spell: "Level 1", "Pact, level 3". */
   short: string
   /** In the open list, and for screen readers: "Level 1", "Pact Magic, level 3". */
   name: string
@@ -36,7 +37,7 @@ function slotRows({ sheet, state }: Pick<TabProps, 'sheet' | 'state'>): SlotRow[
       ? [
           {
             key: 'pact',
-            short: `Pact ${pact.level}`,
+            short: `Pact, level ${pact.level}`,
             name: `Pact Magic, level ${pact.level}`,
             left: pactLeft(state, sheet),
             max: pact.count,
@@ -49,7 +50,7 @@ function slotRows({ sheet, state }: Pick<TabProps, 'sheet' | 'state'>): SlotRow[
       const level = index + 1
       return {
         key: String(level),
-        short: String(level),
+        short: `Level ${level}`,
         name: `Level ${level}`,
         left: slotsLeft(state, sheet, level),
         max,
@@ -60,7 +61,18 @@ function slotRows({ sheet, state }: Pick<TabProps, 'sheet' | 'state'>): SlotRow[
   ]
 }
 
-/** The spell slots left at every level, on one line above what you can do; tap it to fix a count. */
+/** What a dot means and what brings slots back, for the kinds this character has. */
+function comesBack({ pact, slots }: TabProps['sheet']) {
+  const dot = 'A filled dot is a slot you still have.'
+  if (pact && slots.length)
+    return `${dot} Pact Magic slots come back after a short rest, the others after a long rest.`
+  return `${dot} They all come back after a ${pact ? 'short' : 'long'} rest.`
+}
+
+/**
+ * The spell slots left at every level, on one line above what you can do: a filled dot is a slot
+ * you still have. Tap it to fix a count and to read what brings slots back.
+ */
 export function SlotLine({ sheet, state, open, onOpen, act, quiet }: TabProps) {
   const rows = slotRows({ sheet, state })
   if (!rows.length) return null
@@ -70,30 +82,28 @@ export function SlotLine({ sheet, state, open, onOpen, act, quiet }: TabProps) {
       <button
         type="button"
         aria-expanded={isOpen}
-        aria-label={`Spell slots: ${rows.map(({ name, left, max }) => `${name}, ${left} of ${max} left`).join('; ')}. Tap to fix.`}
+        aria-label={`Spell slots you have left: ${rows.map(({ name, left, max }) => `${name}, ${left} of ${max}`).join('; ')}. Tap to fix a count.`}
         onClick={() => onOpen('slots')}
-        className="flex min-h-11 w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm font-semibold"
+        className="flex min-h-12 w-full cursor-pointer items-center gap-2.5 px-3 py-1.5 text-left"
       >
         <Sparkle aria-hidden className="size-4 shrink-0" />
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3.5 gap-y-1">
-          Spell slots
+        <span className="grid shrink-0 leading-tight">
+          <b className="text-sm">Spell slots</b>
+          <small className="text-muted-foreground text-xs">you have left</small>
+        </span>
+        {/* Each kind reads as it does on top of an opened spell: its name over its dots. */}
+        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1.5 pl-1">
           {rows.map(({ key, short, left, max }) => (
-            <span key={key} className="flex items-center gap-1.5">
-              <span className="text-muted-foreground tabular-nums">{short}</span>
-              <span className="flex gap-0.5">
-                {Array.from({ length: max }, (_, index) => (
-                  <i
-                    // oxlint-disable-next-line react/no-array-index-key -- dots are positional
-                    key={index}
-                    className={cn(
-                      'size-3 rounded-full border',
-                      index < left
-                        ? 'border-foreground bg-foreground'
-                        : 'border-muted-foreground border-dashed',
-                    )}
-                  />
-                ))}
+            <span key={key} className="grid gap-1 leading-tight">
+              <span
+                className={cn(
+                  'text-xs font-bold whitespace-nowrap',
+                  left <= 0 && 'text-muted-foreground',
+                )}
+              >
+                {short}
               </span>
+              <SlotPips left={left} max={max} />
             </span>
           ))}
         </span>
@@ -104,7 +114,8 @@ export function SlotLine({ sheet, state, open, onOpen, act, quiet }: TabProps) {
       </button>
       {isOpen ? (
         <div className="grid gap-2 border-t pb-3">
-          <ul className="divide-border m-0 list-none divide-y border-b p-0">
+          <p className="px-3 pt-2 text-sm">{comesBack(sheet)}</p>
+          <ul className="divide-border m-0 list-none divide-y border-y p-0">
             {rows.map(({ key, name, left, max, spend, giveBack }) => (
               <li key={key} className="flex min-h-11 items-center gap-1 pr-1.5 pl-3">
                 <b className="min-w-0 flex-1 text-[15px] leading-tight">
@@ -137,8 +148,8 @@ export function SlotLine({ sheet, state, open, onOpen, act, quiet }: TabProps) {
               <Term at="slots" term="slot">
                 slot
               </Term>{' '}
-              for you. “+1” gives one back: for a feature that returns a slot, or a mis-tap.
-              {sheet.pact ? ' Pact Magic slots come back after a short rest.' : ''}
+              for you. Tap a dot to fix a count. “+1” gives one back: for a feature that returns a
+              slot, or a mis-tap.
             </Hint>
             <TermNote at="slots" />
             <Hint>

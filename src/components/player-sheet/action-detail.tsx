@@ -75,7 +75,7 @@ export function ActionDetail({
       {action.kind === 'attack' ? (
         <AttackDetail action={action} availability={availability} tab={tab} />
       ) : action.kind === 'spell' ? (
-        <SpellDetail spell={action.spell} at={action.id} tab={tab} />
+        <SpellDetail spell={action.spell} at={action.id} tab={tab} outSaid={!availability.can} />
       ) : action.kind === 'use' ? (
         <UseDetail action={action} tab={tab} />
       ) : action.kind === 'pool' ? (
@@ -190,7 +190,18 @@ function AttackDetail({
 const SPELL_LEAD = 2
 
 /** The ways to cast a spell, then the library's text with the numbers of the level picked. */
-export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string; tab: Tab }) {
+export function SpellDetail({
+  spell,
+  at,
+  tab,
+  outSaid,
+}: {
+  spell: SheetSpell
+  at: string
+  tab: Tab
+  /** The row already says why it can't be cast right now. */
+  outSaid?: boolean
+}) {
   const [whole, setWhole] = useState(false)
   const { sheet, state, act } = tab
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
@@ -201,6 +212,7 @@ export function SpellDetail({ spell, at, tab }: { spell: SheetSpell; at: string;
       spell={spell}
       options={castOptions(state, sheet, spell.key)}
       concentratingOn={held && held.key !== spell.key ? held.name : undefined}
+      outSaid={outSaid}
       onCast={(kind: CastOption['kind'], level, onYou) => {
         const effect = onYou ? { id: newEffectId(), duration: spell.entry.duration } : undefined
         act((current) => cast(current, sheet, spell.key, kind, level, effect), {

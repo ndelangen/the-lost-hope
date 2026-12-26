@@ -539,14 +539,21 @@ export function cast(
   // A new concentration ends the old one, and what that spell had on you.
   const cleared = spell.concentration ? withoutHeldEffect(summoned, state.concentration) : summoned
   const paid = onYou ? spellOnYou(cleared, spellKey, spell.name, onYou) : cleared
+  // What is left of what was spent, so the count is known without scrolling back to the slots.
+  const left = option.left - 1
+  const slot = kind === 'pact' ? `level ${level} Pact Magic slot` : `level ${level} slot`
   const said = [
-    kind === 'free'
-      ? `You cast ${spell.name} for free.`
-      : kind === 'ritual'
-        ? `You cast ${spell.name} as a ritual: ten minutes longer, no slot.`
-        : kind === 'pact'
-          ? `You cast ${spell.name} with a level ${level} Pact Magic slot.`
-          : `You cast ${spell.name} with a level ${level} slot.`,
+    kind === 'ritual'
+      ? `You cast ${spell.name} as a ritual: ten minutes longer, no slot.`
+      : kind === 'free'
+        ? isAtWill(spell)
+          ? `You cast ${spell.name} for free.`
+          : left
+            ? `You cast ${spell.name} for free: ${left} of ${option.max} free casts left.`
+            : `You cast ${spell.name} for free. That free cast is spent.`
+        : left
+          ? `You cast ${spell.name} with a ${slot}: ${left} of ${option.max} left.`
+          : `You cast ${spell.name} with your last ${slot}.`,
     summons ? `${rules.companion!.name} is at your side.` : '',
   ]
     .filter(Boolean)
