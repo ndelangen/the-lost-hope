@@ -162,14 +162,17 @@ export function useSlotReminder(caster: string) {
 export function SlotLevelPicker({
   spell,
   slot: { levels, chosen, does, pick },
+  cast = false,
 }: {
   /** The spell's name, for screen readers. */
   spell: string
   slot: ReturnType<typeof useSlotLevel>
+  /** It was cast: the level it was cast at stands. */
+  cast?: boolean
 }) {
   return (
     <div className="grid gap-2">
-      {levels.length > 1 && chosen ? (
+      {levels.length > 1 && chosen && !cast ? (
         <CastLevelToggle
           spell={spell}
           levels={levels.map(({ id, label, left }) => ({

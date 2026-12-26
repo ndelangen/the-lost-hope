@@ -153,6 +153,7 @@ function EffectForm({
   known = false,
   maxTargets,
   slotToSpend,
+  withoutSlot = false,
   onDone,
 }: {
   title: string
@@ -167,6 +168,8 @@ function EffectForm({
   maxTargets?: number
   /** Applying it also casts the spell, with this slot. */
   slotToSpend?: { level: number; spend: () => void }
+  /** The caster has no slot for it: the DM may allow it all the same. */
+  withoutSlot?: boolean
   actions: ApplyEffectActions
   initialTargets?: readonly string[]
   caster?: string
@@ -441,6 +444,7 @@ function EffectForm({
           <Wand2 aria-hidden />
           {slotToSpend ? `Cast at level ${slotToSpend.level} and apply` : 'Apply'}
           {targets.length > 1 ? ` to ${targets.length}` : ''}
+          {withoutSlot ? ' without a slot' : ''}
         </ActionButton>
         <ActionButton type="button" onClick={onDone}>
           Cancel
@@ -672,7 +676,7 @@ export function SpellEffect({
   const slotCast =
     loaded && loaded.level > 0 && casting?.slots.length ? (
       <div className="border-border bg-card grid gap-2 rounded-xl border p-3">
-        <SlotLevelPicker spell={loaded.name} slot={slot} />
+        <SlotLevelPicker spell={loaded.name} slot={slot} cast={spent} />
         {!chosen ? (
           <p className="text-sm">
             {casting.caster} has no slot of level {loaded.level} or higher.
@@ -763,6 +767,7 @@ export function SpellEffect({
               spellLineAt(picked.loaded, chosen?.level ?? 0, option.suggestion.text),
           }}
           slotToSpend={canSpend && chosen ? { level: chosen.level, spend } : undefined}
+          withoutSlot={Boolean(slotCast && onCast && !canSpend && !spent)}
           known={Boolean(option.key)}
           actions={actions}
           initialTargets={target ? [target] : undefined}
