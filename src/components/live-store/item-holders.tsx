@@ -99,6 +99,7 @@ function GiveToPc({ item, owner, carrier }: DmItemHoldersProps) {
       const ref = { ref: 'item' as const, key: item }
       await change({
         pc,
+        source: 'dm',
         changes: [{ items: [{ id: stackId(ref, ON_YOU), item: ref, in: ON_YOU, by: 1 }] }],
       })
       const edits: RecordEdit[] = [

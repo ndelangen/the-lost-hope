@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   applyChange,
   attune,
+  bagChangeBetween,
   changeBetween,
   checkFields,
   atMaxHp,
@@ -371,3 +372,40 @@ describe('a change', () => {
 const byKey = (left: InventoryEntry, right: InventoryEntry) =>
   left.item.key.localeCompare(right.item.key)
 const byId = (left: { id: string }, right: { id: string }) => left.id.localeCompare(right.id)
+
+describe('bagChangeBetween', () => {
+  const none = { cp: 0, sp: 0, gp: 0, pp: 0 }
+  const packed = (inventory: InventoryEntry[], coins = none) => ({ inventory, coins })
+
+  it('lists what came in, what left and the coins either way', () => {
+    expect(
+      bagChangeBetween(
+        packed([held(rope)], { ...none, gp: 10 }),
+        packed([held(ring('ring_of_protection'))], { ...none, gp: 4, sp: 3 }),
+      ),
+    ).toEqual({
+      items: [
+        { item: rope, by: -1 },
+        { item: ring('ring_of_protection'), by: 1 },
+      ],
+      coins: { gp: -6, sp: 3 },
+    })
+  })
+
+  it('counts one item over every container', () => {
+    const pack: InventoryEntry = { ...held(bag), id: 'c-1' }
+    expect(
+      bagChangeBetween(
+        packed([pack, held(rope)]),
+        packed([pack, held(rope), { ...held(rope, false, 'c-1'), count: 2 }]),
+      ),
+    ).toEqual({ items: [{ item: rope, by: 2 }], coins: {} })
+  })
+
+  it('is nothing when things only move or are attuned to', () => {
+    const pack: InventoryEntry = { ...held(bag), id: 'c-1' }
+    expect(
+      bagChangeBetween(packed([pack, held(rope)]), packed([pack, held(rope, true, 'c-1')])),
+    ).toBeUndefined()
+  })
+})
