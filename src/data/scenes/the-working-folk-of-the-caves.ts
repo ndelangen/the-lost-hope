@@ -103,7 +103,7 @@ export default createScene({
             [
               'She gives them a ',
               libraryRefs.equipment.grappling_hook,
-              ' made from an old harpoon, and 50 feet of ',
+              ' made from an old harpoon, and a ',
               libraryRefs.equipment.rope,
               '. With ',
               refs.pcs.auren,
