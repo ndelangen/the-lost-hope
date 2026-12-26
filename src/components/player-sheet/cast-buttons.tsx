@@ -9,6 +9,7 @@ import { changesAc } from '#/lib/player-sheet-rolls'
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
+import { castFlourish } from './motion'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
 
@@ -171,9 +172,15 @@ export function CastButtons({
           block
           tone={tone}
           disabled={chosen.left <= 0}
-          onClick={() => {
+          onClick={(event) => {
             // Keep showing what was cast, even when that was the last slot of its level.
             setPicked(idOf(chosen))
+            // The moment of the cast plays on the row's icon, which stays when the row closes.
+            castFlourish(
+              event.currentTarget.closest('[data-row]')?.querySelector('[data-tile]'),
+              spell.group,
+              chosen.level,
+            )
             onCast(chosen.kind, chosen.level, protects && !(asks && other))
           }}
           className="justify-between text-left"

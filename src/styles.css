@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+/* The player sheet's look and motion. Outside any layer, so it wins over the utilities it refines. */
+@import './components/player-sheet/sheet.css';
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));

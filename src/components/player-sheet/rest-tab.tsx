@@ -1,5 +1,5 @@
 import { BedDouble, Coffee, Dices } from 'lucide-react'
-import { useState } from 'react'
+import { memo, useState } from 'react'
 
 import {
   adjustHitDice,
@@ -28,7 +28,7 @@ import { TONE_TEXT } from './tones'
  * The Rest tab: a short rest (spend hit dice of each size by typing what the die showed, then
  * finish), a long rest, and choosing prepared spells.
  */
-export function RestTab({
+export const RestTab = memo(function RestTab({
   sheet,
   state,
   open,
@@ -242,7 +242,7 @@ export function RestTab({
       </div>
     </>
   )
-}
+})
 
 /** The step of a short rest that gives spell slots back, such as Arcane Recovery. */
 function SlotRecovery({ sheet, state, act }: Pick<TabProps, 'sheet' | 'state' | 'act'>) {

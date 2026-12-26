@@ -1,5 +1,5 @@
 import { Dices, Eye, MessageCircle, Tent } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { memo, useMemo, type ReactNode } from 'react'
 
 import { isOutOfCombat, sheetActions } from '#/lib/player-sheet-actions'
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
@@ -21,7 +21,7 @@ import { TONE_TEXT } from './tones'
  * right now, the bare ability checks, passive scores, senses, languages and training, and the
  * spells and features that belong outside a fight, rituals included. The dice stay on the table.
  */
-export function RolePlayTab({
+export const RolePlayTab = memo(function RolePlayTab({
   catalogue,
   companion,
   ...tab
@@ -32,8 +32,9 @@ export function RolePlayTab({
 }) {
   const { sheet, state, open, onOpen, act } = tab
   const groups = checksByAbility(sheet.checks, sheet.scores)
-  const outside = sheetActions(sheet, state, catalogue).filter((action) =>
-    isOutOfCombat(action, sheet),
+  const outside = useMemo(
+    () => sheetActions(sheet, state, catalogue).filter((action) => isOutOfCombat(action, sheet)),
+    [sheet, state, catalogue],
   )
   // What is on you does the same to every ability check, so it is said once, above the list.
   const general = rollNotes(state, { kind: 'check', ability: 'str' })
@@ -172,4 +173,4 @@ export function RolePlayTab({
       </div>
     </>
   )
-}
+})

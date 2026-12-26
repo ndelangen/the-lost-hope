@@ -1,3 +1,5 @@
+import { memo } from 'react'
+
 import type { Sheet } from '#/lib/player-sheet-build'
 import { rollNotes, bonusNow, type OnYou } from '#/lib/player-sheet-rolls'
 import { signed } from '#/lib/stat-block'
@@ -12,7 +14,7 @@ import { TONE_TEXT } from './tones'
  * Your six saving throws as they are right now: what you add, the ones you are trained in
  * outlined, and what the things on you do to each.
  */
-export function SavesGrid({
+export const SavesGrid = memo(function SavesGrid({
   saves,
   on,
 }: {
@@ -66,4 +68,4 @@ export function SavesGrid({
       <TermNote at="saves" />
     </>
   )
-}
+})

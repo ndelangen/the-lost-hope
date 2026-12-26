@@ -16,19 +16,26 @@ const TermsContext = createContext<Terms>({ texts: {}, open: undefined, toggle: 
 
 export function TermsProvider({
   texts,
+  scope,
   children,
 }: {
   texts: Readonly<Record<string, string>>
+  /** The panel showing. A word opened on one panel is closed again when another shows. */
+  scope: string
   children: ReactNode
 }) {
-  const [open, setOpen] = useState<string>()
+  const [opened, setOpened] = useState<{ scope: string; id: string }>()
+  const open = opened?.scope === scope ? opened.id : undefined
   const value = useMemo(
     () => ({
       texts,
       open,
-      toggle: (id: string) => setOpen((current) => (current === id ? undefined : id)),
+      toggle: (id: string) =>
+        setOpened((current) =>
+          current?.scope === scope && current.id === id ? undefined : { scope, id },
+        ),
     }),
-    [texts, open],
+    [texts, open, scope],
   )
   return <TermsContext value={value}>{children}</TermsContext>
 }

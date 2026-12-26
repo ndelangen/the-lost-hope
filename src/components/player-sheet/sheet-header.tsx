@@ -8,7 +8,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { memo, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
 import { DEFAULT_AVATAR } from '#/definitions/media'
@@ -23,6 +23,28 @@ import { TONE_TEXT } from './tones'
 /** How much of the top of the screen the pinned header takes, as a CSS variable. */
 const HEADER_HEIGHT = '--sheet-header'
 
+/** The same height for whoever has to work with it in script: it tells them when it changes. */
+let pinnedHeight = 0
+const heightWatchers = new Set<() => void>()
+function setPinnedHeight(height: number) {
+  if (height === pinnedHeight) return
+  pinnedHeight = height
+  for (const tell of heightWatchers) tell()
+}
+function watchHeight(tell: () => void) {
+  heightWatchers.add(tell)
+  return () => heightWatchers.delete(tell)
+}
+
+/** How tall the pinned header is right now, 0 while it scrolls with the page. */
+export function useSheetHeaderHeight() {
+  return useSyncExternalStore(
+    watchHeight,
+    () => pinnedHeight,
+    () => 0,
+  )
+}
+
 const ICON_BUTTON =
   'text-muted-foreground active:bg-muted grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl'
 
@@ -31,7 +53,7 @@ const ICON_BUTTON =
  * history and settings, your hit points as one big button, and your AC, which opens what makes it up. The HP pad opens right
  * under it.
  */
-export function SheetHeader({
+export const SheetHeader = memo(function SheetHeader({
   name,
   line,
   avatar,
@@ -53,11 +75,14 @@ export function SheetHeader({
   onEnd,
   onTogglePad,
   onSwitch,
+  life,
   children,
 }: {
   name: string
   line: string
   avatar?: string
+  /** Standing, down at 0 HP, or dead: the ring around the portrait shows it. */
+  life: 'up' | 'down' | 'dead'
   hp: number
   maxHp: number
   temp: number
@@ -85,42 +110,51 @@ export function SheetHeader({
   children?: ReactNode
 }) {
   const low = hp <= maxHp / 4
-  const share = (hp / maxHp) * 100
-  const tempShare = Math.min(100 - share, (temp / maxHp) * 100)
+  const share = Math.min(1, hp / maxHp)
+  const tempShare = Math.min(1 - share, temp / maxHp)
   const HpBox = onTogglePad ? 'button' : 'div'
   const header = useRef<HTMLElement>(null)
   // What sticks below the header (the spell slots) needs to know where it ends.
   useLayoutEffect(() => {
     const root = document.documentElement
-    const measure = () =>
-      root.style.setProperty(HEADER_HEIGHT, `${loose ? 0 : (header.current?.offsetHeight ?? 0)}px`)
+    const measure = () => {
+      const height = loose ? 0 : (header.current?.offsetHeight ?? 0)
+      root.style.setProperty(HEADER_HEIGHT, `${height}px`)
+      setPinnedHeight(height)
+    }
     measure()
     const observer = new ResizeObserver(measure)
     if (header.current) observer.observe(header.current)
     return () => {
       observer.disconnect()
       root.style.removeProperty(HEADER_HEIGHT)
+      setPinnedHeight(0)
     }
   }, [loose])
   return (
     <header
       ref={header}
+      // While it stays at the top, rows brought back into view stop below it.
+      data-sheet-bar={loose ? undefined : ''}
       className={cn(
-        'bg-background/95 z-20 border-b pt-2 pb-2.5 backdrop-blur',
-        loose ? 'static' : 'sticky top-[env(safe-area-inset-top)]',
+        'sheet-plate sheet-plate-rule z-20 border-b pt-2 pb-2.5',
+        loose ? 'relative' : 'sticky top-[env(safe-area-inset-top)]',
       )}
     >
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 md:max-w-[880px] md:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <Avatar
-            src={avatar ?? DEFAULT_AVATAR}
-            sizes="38px"
-            maxWidth={128}
-            loading="eager"
-            className="size-[38px] border"
-          />
+          <span data-life={life} className="relative mx-1 grid size-[38px] shrink-0">
+            <Avatar
+              src={avatar ?? DEFAULT_AVATAR}
+              sizes="38px"
+              maxWidth={128}
+              loading="eager"
+              className="size-[38px]"
+            />
+            <Crest />
+          </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <b className="text-[17px]">{name}</b>
+            <b className="sheet-display block truncate text-xl leading-tight">{name}</b>
             <div className="text-muted-foreground truncate text-[13px]">{line}</div>
             <div
               aria-live="polite"
@@ -178,19 +212,19 @@ export function SheetHeader({
                 }
               : {})}
             className={cn(
-              'bg-card grid min-h-[60px] min-w-0 flex-1 gap-[5px] rounded-2xl border-2 px-3 py-2 text-left',
-              onTogglePad && 'cursor-pointer',
+              'bg-card grid min-h-[62px] min-w-0 flex-1 gap-1.5 rounded-2xl border-2 px-3 py-2 text-left',
+              onTogglePad && 'sheet-key cursor-pointer',
               padOpen && 'border-emerald-400',
             )}
           >
-            <span className="flex items-baseline gap-2">
+            <span className="flex items-baseline gap-2 whitespace-nowrap">
               <Heart
                 aria-hidden
                 className={cn('size-5 shrink-0 self-center', TONE_TEXT[low ? 'hurt' : 'heal'])}
               />
               <span
                 className={cn(
-                  'text-[26px] leading-none font-extrabold tabular-nums',
+                  'text-[30px] leading-none font-extrabold tabular-nums',
                   low && TONE_TEXT.hurt,
                 )}
               >
@@ -207,18 +241,24 @@ export function SheetHeader({
                   <ShieldPlus aria-hidden className="size-[15px]" />+{temp} temp
                 </span>
               ) : null}
-              {onTogglePad ? (
+              {/* With temp HP on the line there is no room for the hint, and no need. */}
+              {onTogglePad && (padOpen || !temp) ? (
                 <span className="text-muted-foreground ml-auto text-[13px]">
                   {padOpen ? 'Close' : 'Tap to change'}
                 </span>
               ) : null}
             </span>
-            <span className="bg-muted flex h-1.5 overflow-hidden rounded-full">
+            {/* The vial: what you lost a moment ago, your temp HP on the end, and what you have. */}
+            <span className="sheet-vial">
+              <i className="ghost bg-red-400/50" style={{ transform: `scaleX(${share})` }} />
               <i
-                className={cn('block h-full', low ? 'bg-red-400' : 'bg-emerald-400')}
-                style={{ width: `${share}%` }}
+                className="bg-sky-400"
+                style={{ transform: `translateX(${share * 100}%) scaleX(${tempShare})` }}
               />
-              <i className="block h-full bg-sky-400" style={{ width: `${tempShare}%` }} />
+              <i
+                className={low ? 'bg-red-400' : 'bg-emerald-400'}
+                style={{ transform: `scaleX(${share})` }}
+              />
             </span>
           </HpBox>
           <button
@@ -226,7 +266,7 @@ export function SheetHeader({
             aria-label={`Armour Class ${ac}${ac === normalAc ? '' : `, normally ${normalAc}`}. Tap for what makes it up.`}
             onClick={onAc}
             className={cn(
-              'bg-card grid min-w-[58px] cursor-pointer place-items-center content-center rounded-2xl border-2 px-2 py-1',
+              'sheet-key sheet-shield bg-card grid min-w-[60px] cursor-pointer place-items-center content-center border-2 px-2 pt-1 pb-2',
               ac !== normalAc && 'border-amber-400',
             )}
           >
@@ -262,5 +302,19 @@ export function SheetHeader({
         {children}
       </div>
     </header>
+  )
+})
+
+/**
+ * The ring around the portrait, in the craft's pattern: a band, the craft's teeth outside it and,
+ * for a second class, a hairline of its metal inside.
+ */
+function Crest() {
+  return (
+    <svg aria-hidden viewBox="0 0 46 46" className="sheet-crest">
+      <circle className="inlay" cx="23" cy="23" r="19.6" />
+      <circle className="band" cx="23" cy="23" r="21" />
+      <circle className="teeth" cx="23" cy="23" r="22.3" />
+    </svg>
   )
 }

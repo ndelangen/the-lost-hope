@@ -1,5 +1,5 @@
 import { Focus, Pin, PinOff } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 
 import { availability, type Availability, type SheetAction } from '#/lib/player-sheet-actions'
 import { bonusNow } from '#/lib/player-sheet-rolls'
@@ -10,6 +10,7 @@ import { ActionRow } from './action-row'
 import { PlayButton } from './controls'
 import { RowList } from './layout'
 import type { TabProps } from './tab-props'
+import { useEvent } from './use-event'
 
 /** What a row shows at its end: the number to roll with, or what is left. */
 function summaryOf(action: SheetAction, can: Availability): ReactNode {
@@ -53,7 +54,9 @@ export function ActionList({
   pins?: readonly string[]
   onPin?: (id: string) => void
 }) {
-  const { sheet, state, open, onOpen } = tab
+  const { sheet, state, open, onOpen, act, quiet } = tab
+  // The same function for every render, so a row only renders again when it changes itself.
+  const pin = useEvent((id: string) => onPin?.(id))
   if (!actions.length)
     return (
       <p className="text-muted-foreground rounded-xl border border-dashed px-3 py-2 text-sm">
@@ -63,40 +66,81 @@ export function ActionList({
   return (
     <RowList>
       {actions.map((action) => {
-        const can = availability(action, sheet, state, where)
         const id = `${place}:${action.id}`
-        const pinned = Boolean(pins?.includes(action.id))
         return (
-          <ActionRow
+          <ActionListRow
             key={action.id}
-            name={action.name}
-            pinned={pinned}
-            icon={action.icon}
-            group={action.group}
-            summary={summaryOf(action, can)}
-            warned={can.can && can.notes.length > 0}
-            dimmed={can.can ? undefined : can.short}
+            action={action}
+            id={id}
+            where={where}
+            sheet={sheet}
+            state={state}
+            act={act}
+            quiet={quiet}
             open={open === id}
-            onToggle={() => onOpen(id)}
-          >
-            <ActionDetail
-              action={action}
-              availability={can}
-              tab={tab}
-              footer={
-                onPin ? (
-                  <div className="flex justify-end">
-                    <PlayButton size="sm" variant="plain" onClick={() => onPin(action.id)}>
-                      {pinned ? <PinOff aria-hidden /> : <Pin aria-hidden />}
-                      {pinned ? 'Unpin' : 'Pin to the top'}
-                    </PlayButton>
-                  </div>
-                ) : null
-              }
-            />
-          </ActionRow>
+            onOpen={onOpen}
+            pinned={Boolean(pins?.includes(action.id))}
+            onPin={onPin ? pin : undefined}
+          />
         )
       })}
     </RowList>
   )
 }
+
+/**
+ * One row of the list with what opens under it. Opening or closing a row renders that row again
+ * and the one it closes, not the whole list.
+ */
+const ActionListRow = memo(function ActionListRow({
+  action,
+  id,
+  where,
+  sheet,
+  state,
+  act,
+  quiet,
+  open,
+  onOpen,
+  pinned,
+  onPin,
+}: Pick<TabProps, 'sheet' | 'state' | 'act' | 'quiet' | 'onOpen'> & {
+  action: SheetAction
+  /** What the row is called among everything that can be open. */
+  id: string
+  where: 'fight' | 'roleplay'
+  open: boolean
+  pinned: boolean
+  onPin?: (id: string) => void
+}) {
+  const can = availability(action, sheet, state, where)
+  return (
+    <ActionRow
+      name={action.name}
+      pinned={pinned}
+      icon={action.icon}
+      group={action.group}
+      summary={summaryOf(action, can)}
+      warned={can.can && can.notes.length > 0}
+      dimmed={can.can ? undefined : can.short}
+      open={open}
+      onToggle={() => onOpen(id)}
+    >
+      <ActionDetail
+        action={action}
+        availability={can}
+        tab={{ sheet, state, act, quiet }}
+        footer={
+          onPin ? (
+            <div className="flex justify-end">
+              <PlayButton size="sm" variant="plain" onClick={() => onPin(action.id)}>
+                {pinned ? <PinOff aria-hidden /> : <Pin aria-hidden />}
+                {pinned ? 'Unpin' : 'Pin to the top'}
+              </PlayButton>
+            </div>
+          ) : null
+        }
+      />
+    </ActionRow>
+  )
+})

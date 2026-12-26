@@ -1,12 +1,14 @@
 import { Check, CircleHelp, Sparkle, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
 
+import { ANIMATIONS, phoneSays } from '#/lib/player-sheet-motion'
 import { HP_CONTROLS, type PlaySettings } from '#/lib/player-sheet-settings'
 import { cn } from '#/lib/utils'
 
 import { BottomSheet } from './bottom-sheet'
 import { PlayButton } from './controls'
 import { HomeScreenSection } from './home-screen-section'
+import { usePhoneReducesMotion } from './motion'
 import { canStayAwake } from './use-awake'
 
 const GROUP_TITLE = 'text-muted-foreground text-xs font-bold tracking-wider uppercase'
@@ -23,6 +25,7 @@ export function SettingsSheet({
   onChange: (setting: Partial<PlaySettings>) => void
   onClose: () => void
 }) {
+  const phoneReduces = usePhoneReducesMotion()
   return (
     <BottomSheet label="Settings" onClose={onClose}>
       <div className="flex items-center gap-2">
@@ -42,37 +45,32 @@ export function SettingsSheet({
         <p className="text-muted-foreground -mt-1 text-[13px]">
           Your hit points change several times a round. Pick where you want the keypad.
         </p>
-        {HP_CONTROLS.map((control) => {
-          const on = settings.hpControl === control.key
-          return (
-            <button
-              key={control.key}
-              type="button"
-              aria-pressed={on}
-              onClick={() => onChange({ hpControl: control.key })}
-              className={cn(
-                'bg-card flex min-h-[56px] w-full cursor-pointer items-start gap-2.5 rounded-xl border-2 px-3 py-2 text-left',
-                on && 'border-primary',
-              )}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  'border-input mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2',
-                  on && 'border-primary bg-primary text-primary-foreground',
-                )}
-              >
-                <Check strokeWidth={3} className={cn('size-4', !on && 'invisible')} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <b className="block leading-tight">{control.label}</b>
-                <small className="text-muted-foreground mt-0.5 block text-[13px] leading-snug">
-                  {control.description}
-                </small>
-              </span>
-            </button>
-          )
-        })}
+        {HP_CONTROLS.map((control) => (
+          <ChoiceRow
+            key={control.key}
+            label={control.label}
+            description={control.description}
+            on={settings.hpControl === control.key}
+            onPick={() => onChange({ hpControl: control.key })}
+          />
+        ))}
+      </section>
+
+      <section className="grid gap-1.5">
+        <h3 className={GROUP_TITLE}>Animations</h3>
+        <p className="text-muted-foreground -mt-1 text-[13px]">
+          How much the sheet moves when you tap, cast or take a hit.
+        </p>
+        {ANIMATIONS.map((choice) => (
+          <ChoiceRow
+            key={choice.key}
+            label={choice.label}
+            // Following the phone says what the phone asks for right now.
+            description={choice.key === 'phone' ? phoneSays(phoneReduces) : choice.description}
+            on={settings.animations === choice.key}
+            onPick={() => onChange({ animations: choice.key })}
+          />
+        ))}
       </section>
 
       <section className="grid gap-1.5">
@@ -152,10 +150,56 @@ function SwitchRow({
         aria-hidden
         className={cn(
           'flex h-7 w-12 shrink-0 items-center rounded-full border-2 px-0.5',
-          on ? 'border-primary bg-primary justify-end' : 'border-input justify-start',
+          on ? 'border-primary bg-primary' : 'border-input',
         )}
       >
-        <i className={cn('block size-5 rounded-full', on ? 'bg-primary-foreground' : 'bg-input')} />
+        <i
+          className={cn(
+            'sheet-thumb block size-5 rounded-full',
+            on ? 'bg-primary-foreground' : 'bg-input',
+          )}
+        />
+      </span>
+    </button>
+  )
+}
+
+/** One of a few choices where exactly one is picked: what it is, and what it does for you. */
+function ChoiceRow({
+  label,
+  description,
+  on,
+  onPick,
+}: {
+  label: string
+  description: string
+  on: boolean
+  onPick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onPick}
+      className={cn(
+        'bg-card flex min-h-[56px] w-full cursor-pointer items-start gap-2.5 rounded-xl border-2 px-3 py-2 text-left',
+        on && 'border-primary',
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          'border-input mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2',
+          on && 'border-primary bg-primary text-primary-foreground',
+        )}
+      >
+        <Check strokeWidth={3} className={cn('size-4', !on && 'invisible')} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <b className="block leading-tight">{label}</b>
+        <small className="text-muted-foreground mt-0.5 block text-[13px] leading-snug">
+          {description}
+        </small>
       </span>
     </button>
   )

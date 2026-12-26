@@ -87,7 +87,7 @@ export function HpDock({
     },
   }
   return (
-    <div className="bg-background/95 fixed inset-x-0 bottom-[calc(62px+env(safe-area-inset-bottom))] z-30 max-h-[calc(100dvh-62px)] overflow-y-auto border-t backdrop-blur">
+    <div className="sheet-plate fixed inset-x-0 bottom-[calc(62px+env(safe-area-inset-bottom))] z-30 max-h-[calc(100dvh-62px)] overflow-y-auto border-t">
       <div className="mx-auto grid max-w-[560px] gap-2 px-3 py-2 md:max-w-[880px] md:px-5">
         {kind ? (
           <div

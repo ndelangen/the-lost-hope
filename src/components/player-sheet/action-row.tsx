@@ -51,8 +51,10 @@ export function ActionRow({
       lead={
         <span
           aria-hidden
+          // Where the row's own moments play, such as the spark of a cast.
+          data-tile
           className={cn(
-            'grid size-7 shrink-0 place-items-center rounded-lg border [&_svg]:size-[18px]',
+            'sheet-tile grid size-8 shrink-0 place-items-center rounded-lg border [&_svg]:size-5',
             TONES[look.tone],
             dimmed && 'opacity-45',
           )}

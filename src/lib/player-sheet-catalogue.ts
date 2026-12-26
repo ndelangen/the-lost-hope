@@ -154,6 +154,25 @@ export function buildCatalogue(
 const SUGGESTED = 6
 const MATCHES = 12
 
+const EMPTY_INDEX: ReadonlyMap<string, CatalogueEntry> = new Map()
+const indexes = new WeakMap<readonly CatalogueEntry[], ReadonlyMap<string, CatalogueEntry>>()
+
+/**
+ * The catalogue by item id. A catalogue holds thousands of items and the sheet looks things up
+ * on every change, so each list is indexed once and the index kept for as long as the list lives.
+ */
+export function catalogueById(
+  catalogue: readonly CatalogueEntry[] | undefined,
+): ReadonlyMap<string, CatalogueEntry> {
+  if (!catalogue) return EMPTY_INDEX
+  let index = indexes.get(catalogue)
+  if (!index) {
+    index = new Map(catalogue.map((entry) => [entry.id, entry]))
+    indexes.set(catalogue, index)
+  }
+  return index
+}
+
 /**
  * Search the catalogue by name or type. Names that start with the words typed come first; with
  * nothing typed, the first few items show as a hint of what is there.

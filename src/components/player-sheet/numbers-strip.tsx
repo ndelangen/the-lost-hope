@@ -1,5 +1,5 @@
 import { Minus, Plus, Star } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { memo, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import { GiCursedStar, GiToken } from 'react-icons/gi'
 
 import {
@@ -24,7 +24,11 @@ import { TONE_TEXT } from './tones'
  * with what is on you worked in, Heroic Inspiration as a switch, and your DM and curse tokens,
  * which you count yourself.
  */
-export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'state' | 'act'>) {
+export const NumbersStrip = memo(function NumbersStrip({
+  sheet,
+  state,
+  act,
+}: Pick<TabProps, 'sheet' | 'state' | 'act'>) {
   const initiativeNotes = rollNotes(state, { kind: 'initiative' })
   const initiative = bonusNow(sheet.block.initiative, initiativeNotes)
   const speed = speedNow(sheet.speed, state)
@@ -184,7 +188,7 @@ export function NumbersStrip({ sheet, state, act }: Pick<TabProps, 'sheet' | 'st
       ))}
     </section>
   )
-}
+})
 
 const oneMoreDmToken = (state: PlayState) => adjustTokens(state, 'dmTokens', 1)
 const oneMoreCurseToken = (state: PlayState) => adjustTokens(state, 'curseTokens', 1)

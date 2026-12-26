@@ -1,5 +1,5 @@
 import { ArrowRightLeft, Backpack, HandHelping, Link, Minus, Plus, Search, X } from 'lucide-react'
-import { useState } from 'react'
+import { memo, useState } from 'react'
 
 import {
   addItem,
@@ -21,6 +21,7 @@ import {
 } from '#/lib/player-sheet'
 import {
   CATALOGUE_TYPE_LABELS,
+  catalogueById,
   searchCatalogue,
   type CatalogueEntry,
 } from '#/lib/player-sheet-catalogue'
@@ -50,7 +51,7 @@ const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toStri
  * only come from the campaign's own list, found by searching it; magic ones can be attuned, three
  * at most.
  */
-export function BagTab({
+export const BagTab = memo(function BagTab({
   state,
   open,
   onOpen,
@@ -70,7 +71,7 @@ export function BagTab({
 }) {
   const [coinAmount, setCoinAmount] = useState('')
   const attuned = attunedCount(state)
-  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const byId = catalogueById(catalogue)
   const containers = placesOf(state, byId, (entry) => byId.get(entry.item)?.name ?? '…')
 
   return (
@@ -110,7 +111,7 @@ export function BagTab({
                         />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <b className="block leading-tight">{name}</b>
+                        <b className="sheet-story block leading-tight">{name}</b>
                         <small className="text-muted-foreground block text-[13px]">
                           Tap for a bigger amount
                         </small>
@@ -200,7 +201,7 @@ export function BagTab({
       </div>
     </>
   )
-}
+})
 
 /** A place things are kept: the character, or a container they have. */
 type Place = { id: string; name: string; path: string[] }
@@ -289,7 +290,7 @@ function ContainerSection({
                   onClick={() => onOpen(id)}
                   className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
                 >
-                  <b className="flex items-center gap-1.5 leading-tight">
+                  <b className="sheet-story flex items-center gap-1.5 leading-tight">
                     {entry?.container ? (
                       <Backpack aria-hidden className="text-muted-foreground size-4 shrink-0" />
                     ) : null}
@@ -584,7 +585,7 @@ function SearchResults({
                 className="flex min-h-[54px] w-full cursor-pointer items-center gap-3 px-3 py-1.5 text-left"
               >
                 <span className="min-w-0 flex-1">
-                  <b className="block leading-tight">{entry.name}</b>
+                  <b className="sheet-story block leading-tight">{entry.name}</b>
                   <small className="text-muted-foreground line-clamp-2 text-[13px]">
                     {[
                       CATALOGUE_TYPE_LABELS[entry.type],

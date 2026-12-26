@@ -1,5 +1,5 @@
 import { Ban, ListChecks } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { memo, useMemo, useState, type ReactNode } from 'react'
 
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
 import { RuleTerm } from '#/components/rule-term'
@@ -60,7 +60,7 @@ const BASIC_ACTIONS: readonly RuleKey[] = [
  * it costs on your turn and dimmed with the reason when it can't be done at this moment, beside
  * what is on you. The slots you have left stand right above, and can stay in view as you scroll. Whose turn it is stays with the table.
  */
-export function CombatTab({
+export const CombatTab = memo(function CombatTab({
   catalogue,
   conditions,
   describeEffect,
@@ -91,10 +91,15 @@ export function CombatTab({
   const [showAll, setShowAll] = useState<readonly TurnCost[]>([])
   const blocked = state.dead ? 'You died.' : cantAct(state)
   const speed = speedNow(sheet.speed, state)
-  const lists = actionsByCost(sheetActions(sheet, state, catalogue)).map((list) => ({
-    ...list,
-    ready: list.actions.filter((action) => availability(action, sheet, state).can).length,
-  }))
+  // The same lists until the character or their state changes, so opening a row renders that row.
+  const lists = useMemo(
+    () =>
+      actionsByCost(sheetActions(sheet, state, catalogue)).map((list) => ({
+        ...list,
+        ready: list.actions.filter((action) => availability(action, sheet, state).can).length,
+      })),
+    [sheet, state, catalogue],
+  )
   const costList = (cost: TurnCost) => lists.find((list) => list.cost === cost)!
   const always: readonly (SheetAbility & { spends?: string })[] = [
     ...sheet.automatic,
@@ -116,7 +121,7 @@ export function CombatTab({
           <>
             <CostMarker cost={cost} />
             <span className="whitespace-nowrap">{list.label}</span>
-            <span className="text-muted-foreground min-w-0 truncate text-xs font-normal tracking-normal normal-case">
+            <span className="text-muted-foreground min-w-0 truncate font-sans text-xs font-normal tracking-normal normal-case">
               {list.hint}
             </span>
           </>
@@ -300,4 +305,4 @@ export function CombatTab({
       </div>
     </div>
   )
-}
+})

@@ -1,21 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { lazy, Suspense } from 'react'
 
-import { storedPc } from '#/components/player-sheet/use-device-store'
+import { PlayerSheetScreen } from '#/components/player-sheet/screen'
+import { SheetBones } from '#/components/player-sheet/sheet-bones'
+import { openingPc, STORAGE_KEY, useDeviceStore } from '#/components/player-sheet/use-device-store'
 import { SecretCodeGate } from '#/components/secret-code-gate'
 import { listenForInstallPrompt } from '#/lib/home-screen'
-import { fetchPlayPack } from '#/lib/play-pack'
+import { LIVE_STORE_URL } from '#/lib/live-store/deployment'
+import { fetchPlayPack, playPackPath } from '#/lib/play-pack'
+import { firstPaintScript } from '#/lib/player-sheet-first-paint'
 
 /**
  * The player sheet: a player picks their character and plays them from a phone. It renders in
- * the browser only, because the sheet's state comes from the live store over a socket. The
- * screen, and with it the Convex client, is its own chunk that no other page loads.
+ * the browser only, because the sheet's state comes from the live store over a socket.
  */
-const PlayerSheetScreen = lazy(() =>
-  import('#/components/player-sheet/screen').then((module) => ({
-    default: module.PlayerSheetScreen,
-  })),
-)
 
 // Android's install offer comes once, early: keep it for the Settings pane's Install button.
 listenForInstallPrompt()
@@ -38,16 +35,28 @@ export const Route = createFileRoute('/play')({
       { name: 'apple-mobile-web-app-title', content: 'Lost Hope' },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
     ],
-    links: [{ rel: 'manifest', href: '/play.webmanifest' }],
+    links: [
+      { rel: 'manifest', href: '/play.webmanifest' },
+      // The sheet's state comes from the live store: start reaching it with the first bytes.
+      { rel: 'preconnect', href: LIVE_STORE_URL },
+    ],
+    // Before anything is drawn: the look of a returning player's character, and their pack.
+    scripts: [{ children: firstPaintScript(STORAGE_KEY, playPackPath) }],
   }),
-  loader: loadStoredPack,
+  loader: loadOpeningPack,
   component: PlayPage,
+  // The page the server sends holds the sheet's bones, and so does the wait for its code. The
+  // bones are the sheet's own shape, so they show at once and leave the moment the sheet is ready:
+  // the router's usual half second of holding a loading screen would only delay it.
+  pendingComponent: SheetBones,
+  pendingMs: 0,
+  pendingMinMs: 0,
   errorComponent: PlayError,
 })
 
-/** A returning player's pack starts loading alongside the screen's code, not after it. */
-function loadStoredPack() {
-  const pc = storedPc()
+/** The pack of the character about to show loads alongside the screen's code, not after it. */
+function loadOpeningPack() {
+  const pc = openingPc()
   if (pc) fetchPlayPack(pc).catch(() => undefined)
 }
 
@@ -68,12 +77,18 @@ function PlayError() {
   )
 }
 
+/**
+ * The screen is part of this page's own code, which the server names in the page it sends: the
+ * phone fetches it, and the live store's client with it, alongside the site's code and not after.
+ * No other page loads it.
+ */
 function PlayPage() {
+  const [device] = useDeviceStore()
+  // Until this device's storage is read, the bones stay: nothing blinks in between.
+  if (!device) return <SheetBones />
   return (
     <SecretCodeGate>
-      <Suspense fallback={null}>
-        <PlayerSheetScreen />
-      </Suspense>
+      <PlayerSheetScreen />
     </SecretCodeGate>
   )
 }

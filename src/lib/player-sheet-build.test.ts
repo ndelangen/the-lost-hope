@@ -12,7 +12,12 @@ import { playablePc } from './pc-build'
 import { campaignPickablePcs, pickablePcs } from './play-pickable'
 import { castOptions, freshState } from './player-sheet'
 import { buildSheet, lingerOf, sheetFor } from './player-sheet-build'
-import { buildCatalogue, healingDice, searchCatalogue } from './player-sheet-catalogue'
+import {
+  buildCatalogue,
+  catalogueById,
+  healingDice,
+  searchCatalogue,
+} from './player-sheet-catalogue'
 import { itemRefOf } from './player-sheet-store'
 import { testPaladinSheet } from './player-sheet-test-sheet'
 
@@ -274,6 +279,15 @@ describe('the sheet’s item catalogue', () => {
     expect(hits.length).toBeLessThanOrEqual(12)
     expect(searchCatalogue(catalogue, 'zzzz')).toEqual([])
   })
+
+  it('indexes a catalogue by item id once, and an unloaded one as empty', async () => {
+    const catalogue = buildCatalogue(items, await loadAllEquipment(), new Map())
+    const index = catalogueById(catalogue)
+    expect(index.get('equipment:javelin')?.name).toBe('Javelin')
+    expect(index.size).toBe(catalogue.length)
+    expect(catalogueById(catalogue)).toBe(index)
+    expect(catalogueById(undefined).size).toBe(0)
+  })
 })
 
 describe('a character with more than one class', () => {
@@ -295,6 +309,21 @@ describe('a character with more than one class', () => {
     ])
     expect(sheet.sheetSpells.bless!.yours).toEqual({ saveDc: 12, attack: 4 })
     expect(sheet.sheetSpells.grease!.yours).toEqual({ saveDc: 15, attack: 7 })
+  })
+
+  it('takes its look from the class with the most levels, with the other as an inlay', () => {
+    expect(sheetFor('auren')!.look).toEqual({
+      craft: 'forged',
+      class: 'artificer',
+      inlay: 'wizard',
+    })
+    expect(sheetFor('devan')!.look).toEqual({ craft: 'sworn', class: 'paladin' })
+    expect(sheetFor('cassian_veyl')!.look.craft).toBe('occult')
+    expect(sheetFor('swift_starblade')!.look).toEqual({
+      craft: 'sly',
+      class: 'rogue',
+      inlay: 'fighter',
+    })
   })
 
   it('shares them where the classes cast alike, and knows Arcane Recovery', () => {

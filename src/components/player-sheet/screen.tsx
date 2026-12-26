@@ -1,6 +1,14 @@
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Backpack, BedDouble, Heart, MessagesSquare, Swords } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
 import { AbilityTextView } from '#/components/dm/encounter/ability-text'
@@ -45,6 +53,7 @@ import {
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
 import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
+import { PLAIN_LOOK } from '#/lib/player-sheet-look'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
 import { restLines, type RestLine } from '#/lib/player-sheet-rest'
 import {
@@ -58,6 +67,7 @@ import { togglePin, type PlaySettings } from '#/lib/player-sheet-settings'
 import { changeOf, playStateOf } from '#/lib/player-sheet-store'
 import { termTexts } from '#/lib/player-sheet-terms'
 import { CONDITION_KEYS, ruleRef, rules, type RuleKey } from '#/lib/rules'
+import { same } from '#/lib/same'
 import { cn } from '#/lib/utils'
 
 import { AcSheet } from './ac-sheet'
@@ -72,12 +82,14 @@ import { HistorySheet } from './history-sheet'
 import { HomeScreenPrompt } from './home-screen-section'
 import { HpDock } from './hp-dock'
 import { HpPad } from './hp-pad'
+import { useMotionMode, useSheetRoot } from './motion'
 import { Picker } from './picker'
 import { RemindersCard } from './reminders-card'
 import { RestSummary } from './rest-summary'
 import { RestTab } from './rest-tab'
 import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
+import { SheetBones } from './sheet-bones'
 import { SheetHeader } from './sheet-header'
 import { StatusBanner } from './status-banner'
 import { SuggestionsScreen } from './suggestions-screen'
@@ -92,9 +104,18 @@ import { TermsProvider } from './terms'
 import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
 import { useAwake } from './use-awake'
-import { useDeviceStore } from './use-device-store'
-import { useLiveSheet } from './use-live-sheet'
+import { openingPc, useDeviceStore } from './use-device-store'
+import { useEvent } from './use-event'
+import { useKeepPlace } from './use-keep-place'
+import { useLiveSheet, warmLiveSheet } from './use-live-sheet'
 import { useTyping } from './use-typing'
+
+// The sheet of the character about to show is asked for while the page is still being put
+// together, so the live store has answered by the time the screen wants it.
+if (typeof window !== 'undefined') {
+  const opening = openingPc()
+  if (opening) warmLiveSheet(opening)
+}
 
 /** The tabs of the bottom bar, in order. */
 const TABS: Record<PlayTab, { label: string; icon: ReactNode }> = {
@@ -104,12 +125,16 @@ const TABS: Record<PlayTab, { label: string; icon: ReactNode }> = {
   rest: { label: 'Rest', icon: <BedDouble aria-hidden /> },
 }
 
+const TAB_KEYS = Object.keys(TABS) as PlayTab[]
+
 const CONDITIONS = CONDITION_KEYS.map((key) => ({ key, name: rules[key].name }))
 
 /** How long the undo toast stays. */
 const TOAST_MS = 9000
 
-const toTop = () => window.scrollTo({ top: 0 })
+/** Nothing pinned, and no concentration saves owed: the same empty lists every time. */
+const NO_PINS: readonly string[] = []
+const NO_CHECKS: NonNullable<PlayState['concentrationChecks']> = []
 
 /** What just changed, with the history entry that takes it back, when it can be. */
 type Toast = { message: string; note?: string; undo?: number }
@@ -181,7 +206,19 @@ function useCatalogue(withAbouts: boolean) {
 /** Who can be picked: fixed for as long as the page is open. */
 const PICKABLE = campaignPickablePcs()
 
-const LOADING = <p className="text-muted-foreground p-6">Loading your sheet…</p>
+/** The page the sheet is drawn on: its ground, kept clear of the clock and battery. */
+function Page({ children }: { children: ReactNode }) {
+  return (
+    <div className="bg-background text-foreground min-h-dvh pt-[env(safe-area-inset-top)] text-base leading-snug">
+      {/* Opened from the home screen, the page runs under the clock and battery: keep that strip clear. */}
+      <div
+        aria-hidden
+        className="bg-background fixed inset-x-0 top-0 z-40 h-[env(safe-area-inset-top)]"
+      />
+      {children}
+    </div>
+  )
+}
 
 /**
  * The player sheet: pick your character once, then play them from a phone. The sheet keeps
@@ -199,13 +236,29 @@ export function PlayerSheetScreen() {
   const showSuggestions = (show: boolean) =>
     void navigate({ to: '/play', hash: show ? SUGGESTIONS_HASH : '', replace: !show })
 
+  // The sheet's look and how much it moves, marked on the page for its stylesheet. Until the pack
+  // is read, a returning player's sheet wears the look it had last time.
+  const look = sheet?.look ?? device?.look ?? PLAIN_LOOK
+  useSheetRoot(look, useMotionMode(device?.settings.animations ?? 'phone'))
+  // The look is kept on this device, so the next visit opens in it with the very first frame.
+  useEffect(() => {
+    if (!sheet) return
+    updateDevice((current) =>
+      current.pc !== sheet.key || same(current.look, sheet.look)
+        ? current
+        : { ...current, look: sheet.look },
+    )
+  }, [sheet, updateDevice])
+
   // The DM's "Play as" opens the sheet at `?pc=<key>`: that character becomes this device's pick.
   useEffect(() => {
     const asked = new URLSearchParams(location.search).get('pc')
     if (!asked) return
     history.replaceState(history.state, '', location.pathname + location.hash)
     if (PICKABLE.some((pc) => pc.key === asked))
-      updateDevice((current) => ({ ...current, pc: asked }))
+      updateDevice((current) =>
+        current.pc === asked ? current : { ...current, pc: asked, look: PLAIN_LOOK },
+      )
   }, [updateDevice])
 
   // While the player picks, every pack loads: the sheet opens the moment they tap.
@@ -214,75 +267,88 @@ export function PlayerSheetScreen() {
     for (const pc of PICKABLE) fetchPlayPack(pc.key).catch(() => undefined)
   }, [picking])
 
-  return (
-    <div className="bg-background text-foreground min-h-dvh pt-[env(safe-area-inset-top)] text-base leading-snug">
-      {/* Opened from the home screen, the page runs under the clock and battery: keep that strip clear. */}
-      <div
-        aria-hidden
-        className="bg-background fixed inset-x-0 top-0 z-40 h-[env(safe-area-inset-top)]"
-      />
-      {!device || (device.pc && pack === undefined) ? (
-        LOADING
-      ) : pack === 'failed' ? (
+  const setSetting = useCallback(
+    (setting: Partial<PlaySettings>) =>
+      updateDevice((current) => ({ ...current, settings: { ...current.settings, ...setting } })),
+    [updateDevice],
+  )
+  const switchCharacter = useCallback(
+    () => updateDevice((current) => ({ ...current, pc: null })),
+    [updateDevice],
+  )
+  const key = sheet?.key
+  const pin = useCallback(
+    (id: string) =>
+      key &&
+      updateDevice((current) => ({
+        ...current,
+        pins: { ...current.pins, [key]: togglePin(current.pins[key] ?? [], id) },
+      })),
+    [updateDevice, key],
+  )
+  const total = pack && pack !== 'failed' ? pack.suggestions.length : 0
+  const unanswered =
+    pack && pack !== 'failed' && key
+      ? openSuggestions(pack.suggestions, device?.answers[key]).length
+      : 0
+  const suggestions = useMemo(() => ({ total, open: unanswered }), [total, unanswered])
+  const openTheSuggestions = useEvent(() => showSuggestions(true))
+
+  if (!device || (device.pc && pack === undefined)) return <SheetBones />
+  if (pack === 'failed')
+    return (
+      <Page>
         <div className="grid gap-3 p-6">
           <p>Your sheet couldn’t be loaded. Check the connection and try again.</p>
           <PlayButton onClick={retry}>Try again</PlayButton>
         </div>
-      ) : pack && sheet ? (
-        <LiveStoreProvider>
-          <LiveSheet
-            // Another character is another sheet: nothing open or remembered carries over.
-            key={sheet.key}
-            pack={pack}
-            settings={device.settings}
-            onSetting={(setting) =>
+      </Page>
+    )
+  if (!pack || !sheet)
+    return (
+      <Page>
+        <Picker
+          pcs={PICKABLE}
+          onPick={(picked) =>
+            updateDevice((current) => ({ ...current, pc: picked, look: PLAIN_LOOK }))
+          }
+        />
+      </Page>
+    )
+  return (
+    <LiveStoreProvider>
+      <LiveSheet
+        // Another character is another sheet: nothing open or remembered carries over.
+        key={sheet.key}
+        pack={pack}
+        settings={device.settings}
+        onSetting={setSetting}
+        onSwitch={switchCharacter}
+        suggestions={suggestions}
+        onSuggestions={openTheSuggestions}
+        pins={device.pins[sheet.key] ?? NO_PINS}
+        onPin={pin}
+      />
+      {atSuggestions ? (
+        <div className="text-base leading-snug">
+          <SuggestionsScreen
+            pc={{ key: sheet.key, name: sheet.name, avatar: sheet.avatar }}
+            suggestions={pack.suggestions}
+            answers={device.answers[sheet.key] ?? {}}
+            onAnswered={(suggestion, answer) =>
               updateDevice((current) => ({
                 ...current,
-                settings: { ...current.settings, ...setting },
-              }))
-            }
-            onSwitch={() => updateDevice((current) => ({ ...current, pc: null }))}
-            suggestions={{
-              total: pack.suggestions.length,
-              open: openSuggestions(pack.suggestions, device.answers[sheet.key]).length,
-            }}
-            onSuggestions={() => showSuggestions(true)}
-            pins={device.pins[sheet.key] ?? []}
-            onPin={(id) =>
-              updateDevice((current) => ({
-                ...current,
-                pins: {
-                  ...current.pins,
-                  [sheet.key]: togglePin(current.pins[sheet.key] ?? [], id),
+                answers: {
+                  ...current.answers,
+                  [sheet.key]: { ...current.answers[sheet.key], [suggestion]: answer },
                 },
               }))
             }
+            onClose={() => showSuggestions(false)}
           />
-          {atSuggestions ? (
-            <SuggestionsScreen
-              pc={{ key: sheet.key, name: sheet.name, avatar: sheet.avatar }}
-              suggestions={pack.suggestions}
-              answers={device.answers[sheet.key] ?? {}}
-              onAnswered={(key, answer) =>
-                updateDevice((current) => ({
-                  ...current,
-                  answers: {
-                    ...current.answers,
-                    [sheet.key]: { ...current.answers[sheet.key], [key]: answer },
-                  },
-                }))
-              }
-              onClose={() => showSuggestions(false)}
-            />
-          ) : null}
-        </LiveStoreProvider>
-      ) : (
-        <Picker
-          pcs={PICKABLE}
-          onPick={(key) => updateDevice((current) => ({ ...current, pc: key }))}
-        />
-      )}
-    </div>
+        </div>
+      ) : null}
+    </LiveStoreProvider>
   )
 }
 
@@ -308,21 +374,28 @@ function LiveSheet({
     () => (live.fields ? playStateOf(live.fields, sheet.maxHp, explain) : undefined),
     [live.fields, sheet.maxHp, explain],
   )
-  if (!state) return LOADING
-  const friends = PICKABLE.filter(
-    (pc) => pc.key !== sheet.key && live.withSheets?.includes(pc.key),
-  ).map(({ key, name }) => ({ key, name }))
+  const { withSheets } = live
+  const friends = useMemo(
+    () =>
+      PICKABLE.filter((pc) => pc.key !== sheet.key && withSheets?.includes(pc.key)).map(
+        ({ key, name }) => ({ key, name }),
+      ),
+    [sheet.key, withSheets],
+  )
+  if (!state) return <SheetBones />
   return (
-    <PlaySheet
-      pack={pack}
-      state={state}
-      saving={live}
-      onApply={live.apply}
-      friends={friends}
-      onGive={live.give}
-      onGiveCoins={live.giveCoins}
-      {...device}
-    />
+    <Page>
+      <PlaySheet
+        pack={pack}
+        state={state}
+        saving={live}
+        onApply={live.apply}
+        friends={friends}
+        onGive={live.give}
+        onGiveCoins={live.giveCoins}
+        {...device}
+      />
+    </Page>
   )
 }
 
@@ -381,6 +454,12 @@ function PlaySheet({
   const [fired, setFired] = useState<Fired>()
   const [rested, setRested] = useState<{ rest: 'short' | 'long'; lines: RestLine[] }>()
   const { sheet, companion: creature } = pack
+  // The row you tap stays under your thumb while others open and close around it.
+  const place = useKeepPlace(open)
+  const toTop = () => {
+    place.forget()
+    window.scrollTo({ top: 0 })
+  }
   const catalogue = useCatalogue(showing === 'bag' || Boolean(open?.includes(':item:')))
   const terms = useMemo(() => termTexts(sheet), [sheet])
   const companionLevel = state.companion?.level
@@ -413,7 +492,9 @@ function PlaySheet({
     setToast({ message: 'That change couldn’t be saved, so it was taken back.' })
   }, [saving.refused])
 
-  const act: TabProps['act'] = (change, how) => {
+  // What the panels are given to call stays the same functions from one drawing to the next, so
+  // a panel is only drawn again when what it shows has changed.
+  const act: TabProps['act'] = useEvent((change, how) => {
     const next = change(state)
     const forward = changeOf(state, next.state)
     if (!forward && !next.said) return
@@ -435,13 +516,13 @@ function PlaySheet({
     }
     const reminders = remindersFor(how.fires, sheet, next.state, how.context)
     setFired(reminders.length ? { trigger: how.fires, reminders } : undefined)
-  }
-  const quiet: TabProps['quiet'] = (change) => {
+  })
+  const quiet: TabProps['quiet'] = useEvent((change) => {
     const forward = changeOf(state, change(state))
     if (forward) onApply([forward])
-  }
+  })
   /** Hand an item to another character. It can't be undone here: they can hand it back. */
-  const give: GiveTo = (to, entry, name, count, unique) => {
+  const give: GiveTo = useEvent((to, entry, name, count, unique) => {
     setOpen(undefined)
     onGive(to.key, entry.id, count, unique)
       .then(() =>
@@ -454,8 +535,8 @@ function PlaySheet({
             : `${name} couldn’t be given. Try again.`,
         }),
       )
-  }
-  const giveCoins: GiveCoinsTo = (to, coin, amount) => {
+  })
+  const giveCoins: GiveCoinsTo = useEvent((to, coin, amount) => {
     const name = COIN_NAMES[coin].toLowerCase()
     if (amount > state.coins[coin]) {
       setToast({ message: `You only have ${state.coins[coin]} ${name}.` })
@@ -465,7 +546,7 @@ function PlaySheet({
     onGiveCoins(to.key, coin, amount)
       .then(() => setToast({ message: `Gave ${amount} ${name} to ${to.name}.` }))
       .catch(() => setToast({ message: `The ${name} couldn’t be given. Try again.` }))
-  }
+  })
   /** Take a change back, and every change after it: their inverses go to the store together. */
   const undo = (id: number) => {
     const undone = undoTo(history, id)
@@ -497,32 +578,54 @@ function PlaySheet({
     setShowing(tab)
     toTop()
   }
+  const prepare = useEvent(() => {
+    showTab('rest')
+    setChoosing(true)
+  })
+  const setChoosingSpells = useEvent((value: boolean) => {
+    setChoosing(value)
+    setAfterRest(false)
+    setOpen(undefined)
+  })
+  const afterLongRest = useEvent(() => {
+    setChoosing(true)
+    setAfterRest(true)
+    toTop()
+  })
+  const pin = useEvent(onPin)
 
-  const describeEffect = (effect: PlayEffect): ReactNode => {
-    const about = effect.about
-    const named = conditionsOf(effect).filter((key): key is RuleKey => key in rules)
-    if (named.length) return named.map((key) => <RuleExplanation key={key} rule={ruleRef(key)} />)
-    if (about?.kind === 'spell') {
-      // Someone else's spell on you isn't on your own list: the pack has the party's spells.
-      const spell =
-        sheet.sheetSpells[about.key]?.entry ??
-        (Object.hasOwn(pack.spells, about.key) ? pack.spells[about.key] : undefined)
-      return spell ? (
-        <ContentRenderer content={spell.text.slice(0, 1)} className="text-[15px]" />
-      ) : null
-    }
-    if (about?.kind === 'ability') {
-      const ability = sheet.usable.find((candidate) => candidate.key === about.key)
-      return ability ? (
-        <p>
-          <AbilityTextView text={ability.text} block={sheet.block} />
-        </p>
-      ) : null
-    }
-    return null
-  }
+  // It is called while the panel is drawn, so it is made anew only with what it reads.
+  const describeEffect = useCallback(
+    (effect: PlayEffect): ReactNode => {
+      const about = effect.about
+      const named = conditionsOf(effect).filter((key): key is RuleKey => key in rules)
+      if (named.length) return named.map((key) => <RuleExplanation key={key} rule={ruleRef(key)} />)
+      if (about?.kind === 'spell') {
+        // Someone else's spell on you isn't on your own list: the pack has the party's spells.
+        const spell =
+          sheet.sheetSpells[about.key]?.entry ??
+          (Object.hasOwn(pack.spells, about.key) ? pack.spells[about.key] : undefined)
+        return spell ? (
+          <ContentRenderer content={spell.text.slice(0, 1)} className="text-[15px]" />
+        ) : null
+      }
+      if (about?.kind === 'ability') {
+        const ability = sheet.usable.find((candidate) => candidate.key === about.key)
+        return ability ? (
+          <p>
+            <AbilityTextView text={ability.text} block={sheet.block} />
+          </p>
+        ) : null
+      }
+      return null
+    },
+    [sheet, pack.spells],
+  )
 
-  const tab: TabProps = { sheet, state, open, onOpen, act, quiet }
+  const tab: TabProps = useMemo(
+    () => ({ sheet, state, open, onOpen, act, quiet }),
+    [sheet, state, open, onOpen, act, quiet],
+  )
   const hpPad = {
     hp: state.hp,
     maxHp: sheet.maxHp,
@@ -549,69 +652,88 @@ function PlaySheet({
     sheet.dropToOne && usesLeft(state, sheet, sheet.dropToOne) > 0
       ? sheet.limited[sheet.dropToOne]
       : undefined
-  const armour = acNow({ ac: sheet.ac, dexModifier: sheet.block.modifier.dex }, state)
+  const armour = useMemo(
+    () => acNow({ ac: sheet.ac, dexModifier: sheet.block.modifier.dex }, state),
+    [sheet, state],
+  )
+  const brief = useMemo(() => armour.parts.filter(({ effect }) => isBrief(effect)), [armour])
   const down = state.dead || state.stable || Boolean(state.dying)
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
-  const conNotes = rollNotes(state, { kind: 'save', ability: 'con' })
+  const conNotes = useMemo(() => rollNotes(state, { kind: 'save', ability: 'con' }), [state])
   const summoning = sheet.companion?.spell ? sheet.sheetSpells[sheet.companion.spell] : undefined
-  const companion =
-    sheet.companion && (summoning || !sheet.companion.spell) ? (
-      <CompanionCard
-        name={sheet.companion.name}
-        spellName={summoning?.name}
-        block={companionStats}
-        tab={tab}
-        onSummon={() => {
-          if (!summoning) return
-          // The summoning spell is a row of the Combat panel: go there and open it.
-          setShowing('combat')
-          setOpen(`combat:spell:${summoning.key}`)
-        }}
-      />
-    ) : null
+  const summon = useEvent(() => {
+    if (!summoning) return
+    // The summoning spell is a row of the Combat panel: go there and open it.
+    setShowing('combat')
+    setOpen(`combat:spell:${summoning.key}`)
+  })
+  const companion = useMemo(
+    () =>
+      sheet.companion && (summoning || !sheet.companion.spell) ? (
+        <CompanionCard
+          name={sheet.companion.name}
+          spellName={summoning?.name}
+          block={companionStats}
+          tab={tab}
+          onSummon={summon}
+        />
+      ) : null,
+    [sheet.companion, summoning, companionStats, tab, summon],
+  )
+  const endArmourEffect = useEvent((effect: PlayEffect) =>
+    act((current) => endEffect(current, effect.id)),
+  )
+  const openAc = useCallback(() => setAcOpen(true), [])
+  const openHistory = useCallback(() => setReviewing(true), [])
+  const openSettings = useCallback(() => setSettingsOpen(true), [])
+  const togglePad = useEvent(() => {
+    setPadOpen((value) => !value)
+    if (!padOpen && hpControl === 'inline') toTop()
+  })
+  const switchCharacter = useEvent(() => {
+    setPadOpen(false)
+    setOpen(undefined)
+    onSwitch()
+  })
+  const stopConcentrating = useEvent(() =>
+    act((current) => endConcentration(current, sheet, false)),
+  )
+  const keepConcentrating = useEvent(() => quiet(keepConcentration))
+  const loseConcentration = useEvent(() => act((current) => endConcentration(current, sheet, true)))
 
   return (
     <HelpProvider value={help}>
-      {/* Remounting on a tab change closes whatever rule word was open on the tab left behind. */}
-      <TermsProvider key={showing} texts={terms}>
+      {/* A rule word opened on one panel is closed again when another panel shows. */}
+      <TermsProvider scope={showing} texts={terms}>
         <SheetHeader
           name={sheet.name}
           line={sheet.line}
           avatar={sheet.avatar}
+          life={state.dead ? 'dead' : down ? 'down' : 'up'}
           hp={state.hp}
           maxHp={sheet.maxHp}
           temp={state.temp}
           ac={armour.ac}
           normalAc={sheet.ac}
-          onAc={() => setAcOpen(true)}
-          brief={armour.parts.filter(({ effect }) => isBrief(effect))}
-          onEnd={(effect) => act((current) => endEffect(current, effect.id))}
+          onAc={openAc}
+          brief={brief}
+          onEnd={endArmourEffect}
           padOpen={padOpen}
           loose={padOpen && hpControl === 'inline'}
           unsaved={saving.unsaved}
           offline={saving.offline}
           changes={history.length}
           settingsOpen={settingsOpen}
-          onHistory={() => setReviewing(true)}
-          onSettings={() => setSettingsOpen(true)}
-          onTogglePad={
-            hpControl === 'dock'
-              ? undefined
-              : () => {
-                  setPadOpen((value) => !value)
-                  if (!padOpen && hpControl === 'inline') toTop()
-                }
-          }
-          onSwitch={() => {
-            setPadOpen(false)
-            setOpen(undefined)
-            onSwitch()
-          }}
+          onHistory={openHistory}
+          onSettings={openSettings}
+          onTogglePad={hpControl === 'dock' ? undefined : togglePad}
+          onSwitch={switchCharacter}
         >
           {padOpen && hpControl === 'inline' ? <HpPad {...hpPad} /> : null}
         </SheetHeader>
 
         <main
+          onClickCapture={place.note}
           className={cn(
             'mx-auto grid max-w-[560px] grid-cols-[minmax(0,1fr)] gap-[18px] px-3 pt-3.5 md:max-w-[880px] md:grid-cols-2 md:items-start md:gap-x-6 md:px-5',
             hpControl === 'dock' ? 'pb-[190px]' : 'pb-[120px]',
@@ -676,12 +798,12 @@ function PlaySheet({
           {held || showing === 'combat' ? (
             <ConcentrationSection
               spell={held}
-              checks={state.concentrationChecks ?? []}
+              checks={state.concentrationChecks ?? NO_CHECKS}
               conSave={bonusNow(sheet.conSave, conNotes)}
               notes={conNotes}
-              onStop={() => act((current) => endConcentration(current, sheet, false))}
-              onKeep={() => quiet(keepConcentration)}
-              onLose={() => act((current) => endConcentration(current, sheet, true))}
+              onStop={stopConcentrating}
+              onKeep={keepConcentrating}
+              onLose={loseConcentration}
             />
           ) : null}
           {showing === 'combat' ? (
@@ -693,11 +815,8 @@ function PlaySheet({
               companion={companion}
               pins={pins}
               stickySlots={settings.stickySlots && !typing}
-              onPin={onPin}
-              onPrepare={() => {
-                showTab('rest')
-                setChoosing(true)
-              }}
+              onPin={pin}
+              onPrepare={prepare}
             />
           ) : showing === 'roleplay' ? (
             <RolePlayTab {...tab} catalogue={catalogue} companion={companion} />
@@ -716,16 +835,8 @@ function PlaySheet({
               onSuggestions={onSuggestions}
               choosing={choosing}
               afterRest={afterRest}
-              onChoosing={(value) => {
-                setChoosing(value)
-                setAfterRest(false)
-                setOpen(undefined)
-              }}
-              onLongRest={() => {
-                setChoosing(true)
-                setAfterRest(true)
-                toTop()
-              }}
+              onChoosing={setChoosingSpells}
+              onLongRest={afterLongRest}
             />
           )}
         </main>
@@ -769,24 +880,32 @@ function PlaySheet({
 
         <nav
           hidden={typing}
-          className="bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur"
+          className="sheet-plate fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)]"
         >
-          <div className="mx-auto flex max-w-[560px] px-1 md:max-w-[880px] md:px-5">
-            {(Object.keys(TABS) as PlayTab[]).map((key) => (
-              <button
-                key={key}
-                type="button"
-                aria-current={showing === key ? 'page' : undefined}
-                onClick={() => showTab(key)}
-                className={cn(
-                  'grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 border-t-[3px] border-transparent text-center text-xs font-bold [&_svg]:size-6',
-                  showing === key ? 'border-t-primary text-foreground' : 'text-muted-foreground',
-                )}
-              >
-                {TABS[key].icon}
-                {TABS[key].label}
-              </button>
-            ))}
+          <div className="mx-auto max-w-[560px] px-1 md:max-w-[880px] md:px-5">
+            <div className="relative flex">
+              {/* One marker for the panel showing: it slides to the tab you tap. */}
+              <i
+                aria-hidden
+                className="sheet-tabmark"
+                style={{ '--tab': TAB_KEYS.indexOf(showing) } as CSSProperties}
+              />
+              {TAB_KEYS.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-current={showing === key ? 'page' : undefined}
+                  onClick={() => showTab(key)}
+                  className={cn(
+                    'sheet-tab grid h-[62px] min-w-0 flex-1 cursor-pointer place-items-center content-center gap-0.5 text-center text-xs font-bold [&_svg]:size-6',
+                    showing === key ? 'text-foreground' : 'text-muted-foreground',
+                  )}
+                >
+                  {TABS[key].icon}
+                  {TABS[key].label}
+                </button>
+              ))}
+            </div>
           </div>
         </nav>
 

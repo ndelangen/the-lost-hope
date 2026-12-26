@@ -29,6 +29,7 @@ import {
   type TurnCost,
 } from './player-sheet-actions'
 import { sheetChecks, type SheetCheck } from './player-sheet-checks'
+import { sheetLook, type SheetLook } from './player-sheet-look'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId, type RuleKey } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
 import { spellChoices } from './spell-choices'
@@ -135,6 +136,8 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
   name: string
   line: string
   avatar?: string
+  /** What the sheet is made of, from the character's classes. */
+  look: SheetLook
   ac: number
   armor?: string
   block: DerivedStats
@@ -468,6 +471,7 @@ export function buildSheet(input: {
     name: pc.name,
     line: pcStatLine(pc),
     avatar: pc.avatar,
+    look: sheetLook(pc.classes),
     ac: stats.ac,
     armor: stats.armor,
     block,

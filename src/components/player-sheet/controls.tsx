@@ -24,10 +24,12 @@ export function PlayButton({
     <button
       type="button"
       className={cn(
-        'border-border inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 text-center leading-tight font-bold active:brightness-125 disabled:cursor-default disabled:opacity-40 [&_svg]:size-5 [&_svg]:shrink-0',
+        'sheet-key border-border inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 text-center leading-tight font-bold active:brightness-110 disabled:cursor-default disabled:opacity-40 [&_svg]:size-5 [&_svg]:shrink-0',
         size === 'sm' ? 'min-h-11 px-3 py-1 text-sm' : 'min-h-12 px-3.5 py-1.5',
         variant === 'filled' && 'bg-muted',
-        variant === 'primary' && 'bg-primary text-primary-foreground border-transparent',
+        variant === 'plain' && 'bg-card',
+        variant === 'primary' &&
+          'sheet-key-metal bg-primary text-primary-foreground border-transparent',
         block && 'flex w-full',
         tone && TONES[tone],
         className,
@@ -43,7 +45,7 @@ export function RoundButton({ className, ...props }: ComponentPropsWithoutRef<'b
     <button
       type="button"
       className={cn(
-        'border-border bg-muted grid size-[46px] shrink-0 cursor-pointer place-items-center rounded-full border-2 active:brightness-125 disabled:cursor-default disabled:opacity-40 [&_svg]:size-5',
+        'sheet-key border-border bg-muted grid size-[46px] shrink-0 cursor-pointer place-items-center rounded-full border-2 active:brightness-110 disabled:cursor-default disabled:opacity-40 [&_svg]:size-5',
         className,
       )}
       {...props}
@@ -81,9 +83,10 @@ export function Stepper({
   )
 }
 
-const PIP_ON = {
-  plain: 'border-foreground bg-foreground border-solid',
-  heal: 'border-emerald-400 bg-emerald-400 border-solid',
+/** The colour of a dot that is still there. */
+const PIP_TONE = {
+  plain: 'text-foreground',
+  heal: 'text-emerald-500 dark:text-emerald-400',
 } as const
 
 /**
@@ -101,7 +104,7 @@ export function Pips({
   left: number
   /** What a dot is, for screen readers: "Level 1 slot". */
   label: string
-  tone?: keyof typeof PIP_ON
+  tone?: keyof typeof PIP_TONE
   /** Spend one (1) or take one back (-1). */
   onChange: (spend: 1 | -1) => void
 }) {
@@ -119,9 +122,10 @@ export function Pips({
             className="grid h-11 w-[38px] cursor-pointer place-items-center"
           >
             <i
+              data-on={on ? '' : undefined}
               className={cn(
-                'border-input block size-6 rounded-full border-2 border-dashed',
-                on && PIP_ON[tone],
+                'sheet-dot border-input block size-6 rounded-full border-2 border-dashed',
+                PIP_TONE[tone],
               )}
             />
           </button>

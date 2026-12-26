@@ -1,4 +1,5 @@
 import { Focus } from 'lucide-react'
+import { memo } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
 import type { PlayState } from '#/lib/player-sheet'
@@ -19,7 +20,7 @@ import { TONES, TONE_TEXT } from './tones'
  * what it does, the saving throw that keeps it when you take damage, and the button that lets it
  * go. After damage it asks whether you made the save.
  */
-export function ConcentrationSection({
+export const ConcentrationSection = memo(function ConcentrationSection({
   spell,
   checks: [check, ...later],
   conSave,
@@ -118,4 +119,4 @@ export function ConcentrationSection({
       )}
     </section>
   )
-}
+})
