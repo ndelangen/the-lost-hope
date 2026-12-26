@@ -88,37 +88,131 @@ export function SlotCounts({
   )
 }
 
+/** The slots a combatant casts from, by level. */
+export type SlotCasting = {
+  caster: string
+  slots: readonly { id: string; label: string; level: number; left: number }[]
+  /** The caster's spellcasting modifier, for a spell that adds it. */
+  modifier?: number
+  /** Spends a slot. Not given for a PC: the player spends it on their own sheet. */
+  onCast?: (level: number) => void
+}
+
+/** A creature's own slots, which the DM spends. */
+export const creatureSlots = (slots: readonly UseCount[]): SlotCasting['slots'] =>
+  slots.map(({ uses }, index) => ({
+    id: String(index + 1),
+    label: `Level ${index + 1}`,
+    level: index + 1,
+    left: uses,
+  }))
+
+/** A PC's slots as their sheet has them. */
+export const sheetCastingSlots = (slots: SheetInFight['slots']): SlotCasting['slots'] =>
+  slots.map(({ name, level, left }) => ({
+    id: name,
+    label: name.startsWith('Pact') ? `Pact, level ${level}` : `Level ${level}`,
+    level,
+    left,
+  }))
+
+/** The levels a spell can be cast at from these slots, and the one picked. */
+export function useSlotLevel(spell: Spell | undefined, casting: SlotCasting | undefined) {
+  const [picked, setPicked] = useState<string>()
+  const levels =
+    spell && spell.level > 0
+      ? (casting?.slots ?? []).filter(({ level }) => level >= spell.level)
+      : []
+  const chosen =
+    levels.find(({ id }) => id === picked) ?? levels.find(({ left }) => left > 0) ?? levels[0]
+  const does =
+    spell &&
+    chosen &&
+    (atSlotLevel(spell, chosen.level, casting?.modifier) ??
+      (chosen.level > spell.level ? `Same as at level ${spell.level}` : undefined))
+  return { levels, chosen, does, pick: setPicked }
+}
+
+/** The one-slot rule, said for a moment after a cast that spends a slot on the caster's turn. */
+export function useSlotReminder(caster: string) {
+  const [casts, setCasts] = useState(0)
+  const [reminding, setReminding] = useState(false)
+  useEffect(() => {
+    if (!casts) return
+    const timer = setTimeout(() => setReminding(false), REMINDER_MS)
+    return () => clearTimeout(timer)
+  }, [casts])
+  return {
+    /** A reaction is cast on someone else's turn, so it says nothing. */
+    afterCast: (reaction: boolean) => {
+      setReminding(!reaction)
+      setCasts((count) => count + 1)
+    },
+    reminder: (
+      <p aria-live="polite" className="text-sm font-semibold empty:hidden">
+        {reminding
+          ? `That was ${caster}’s one spell slot for this turn. Cantrips are still fine, and a reaction on someone else’s turn can use another.`
+          : null}
+      </p>
+    ),
+  }
+}
+
+/** Picks the slot level to cast at and says what the spell does with it. */
+export function SlotLevelPicker({
+  spell,
+  slot: { levels, chosen, does, pick },
+}: {
+  /** The spell's name, for screen readers. */
+  spell: string
+  slot: ReturnType<typeof useSlotLevel>
+}) {
+  return (
+    <div className="grid gap-2">
+      {levels.length > 1 && chosen ? (
+        <CastLevelToggle
+          spell={spell}
+          levels={levels.map(({ id, label, left }) => ({
+            id,
+            label,
+            left: `${left} left`,
+            out: left === 0,
+          }))}
+          chosen={chosen.id}
+          onChoose={pick}
+        />
+      ) : null}
+      {does ? (
+        <p aria-live="polite" className="font-bold">
+          {does}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
 /**
  * An ability a creature casts from its slots: the level picked on top changes the numbers in the
  * steps, and Cast spends a slot of that level. After a cast on its own turn it says the
  * one-slot rule once.
  */
 export function SlotAbilityDetail({
-  caster,
+  casting,
   ability,
   slotSpell,
   stats,
   block,
-  slots,
-  modifier,
-  onCast,
   children,
   ...detail
 }: Omit<ComponentProps<typeof AbilityDetail>, 'title' | 'ability' | 'lead' | 'uses'> & {
-  caster: string
+  casting: SlotCasting
   ability: AnyStatBlock['abilities'][number]
   /** The library spell the ability writes out. */
   slotSpell: EntityRef<'spell'>
   stats: AnyStatBlock
-  slots: readonly UseCount[]
-  /** The caster's spellcasting modifier, for a spell that adds it. */
-  modifier?: number
-  onCast: (level: number) => void
 }) {
   const [spell, setSpell] = useState<Spell>()
-  const [picked, setPicked] = useState<number>()
-  const [casts, setCasts] = useState(0)
-  const [reminding, setReminding] = useState(false)
+  const { afterCast, reminder } = useSlotReminder(casting.caster)
   useEffect(() => {
     let current = true
     void loadSpell(slotSpell).then((loaded) => current && setSpell(loaded))
@@ -126,17 +220,9 @@ export function SlotAbilityDetail({
       current = false
     }
   }, [slotSpell])
-  useEffect(() => {
-    if (!casts) return
-    const timer = setTimeout(() => setReminding(false), REMINDER_MS)
-    return () => clearTimeout(timer)
-  }, [casts])
 
-  const levels = slots.flatMap(({ uses }, index) =>
-    spell && index + 1 >= spell.level ? [{ level: index + 1, left: uses }] : [],
-  )
-  const chosen =
-    levels.find(({ level }) => level === picked) ?? levels.find(({ left }) => left > 0) ?? levels[0]
+  const slot = useSlotLevel(spell, casting)
+  const { chosen } = slot
   const cast = useMemo(() => {
     if (!spell || !chosen || chosen.level === spell.level) return { ability, block }
     const raised = abilityAtSlotLevel(ability, spell, chosen.level)
@@ -144,11 +230,6 @@ export function SlotAbilityDetail({
     return { ability: raised, block: playableStats({ ...stats, abilities } as AnyStatBlock) }
     // oxlint-disable-next-line react/exhaustive-deps -- only the chosen level's number matters
   }, [ability, block, stats, spell, chosen?.level])
-  const does =
-    spell &&
-    chosen &&
-    (atSlotLevel(spell, chosen.level, modifier) ??
-      (chosen.level > spell.level ? `Same as at level ${spell.level}` : undefined))
 
   return (
     <AbilityDetail
@@ -156,30 +237,7 @@ export function SlotAbilityDetail({
       title={ability.name}
       ability={cast.ability}
       block={cast.block}
-      lead={
-        spell && chosen ? (
-          <div className="grid gap-2">
-            {levels.length > 1 ? (
-              <CastLevelToggle
-                spell={ability.name}
-                levels={levels.map(({ level, left }) => ({
-                  id: String(level),
-                  label: `Level ${level}`,
-                  left: `${left} left`,
-                  out: left === 0,
-                }))}
-                chosen={String(chosen.level)}
-                onChoose={(id) => setPicked(Number(id))}
-              />
-            ) : null}
-            {does ? (
-              <p aria-live="polite" className="font-bold">
-                {does}
-              </p>
-            ) : null}
-          </div>
-        ) : null
-      }
+      lead={<SlotLevelPicker spell={ability.name} slot={slot} />}
     >
       {chosen ? (
         <div className="flex flex-wrap items-center gap-3">
@@ -188,10 +246,9 @@ export function SlotAbilityDetail({
             disabled={chosen.left === 0}
             onClick={() => {
               // Keep showing what was cast, even when that was the last slot of its level.
-              setPicked(chosen.level)
-              onCast(chosen.level)
-              setReminding(ability.timing !== 'reaction')
-              setCasts((count) => count + 1)
+              slot.pick(chosen.id)
+              casting.onCast?.(chosen.level)
+              afterCast(ability.timing === 'reaction')
             }}
           >
             <WandSparkles aria-hidden /> Cast at level {chosen.level}
@@ -201,11 +258,7 @@ export function SlotAbilityDetail({
           </span>
         </div>
       ) : null}
-      <p aria-live="polite" className="text-sm font-semibold empty:hidden">
-        {reminding
-          ? `That was ${caster}’s one spell slot for this turn. Cantrips are still fine, and a reaction on someone else’s turn can use another.`
-          : null}
-      </p>
+      {reminder}
       {children}
     </AbilityDetail>
   )

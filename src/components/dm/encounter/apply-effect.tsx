@@ -1,4 +1,4 @@
-import { Sparkles, Target, TriangleAlert, Wand2 } from 'lucide-react'
+import { Sparkles, Target, TriangleAlert, Wand2, WandSparkles } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
@@ -6,6 +6,7 @@ import { equipmentBooks, equipmentNames } from '#/data/generated/equipment-names
 import { magicItemBooks, magicItemNames } from '#/data/generated/magic-item-names'
 import { spellBooks, spellNames } from '#/data/generated/spell-names'
 import type { EntityRef } from '#/definitions/kind'
+import type { Spell } from '#/definitions/library'
 import type { Ability } from '#/definitions/stat-block'
 import { withStages } from '#/definitions/status-effect'
 import { CONDITION_ICONS } from '#/lib/condition-icons'
@@ -31,11 +32,13 @@ import { loadEquipment } from '#/lib/library-equipment'
 import { loadMagicItem } from '#/lib/library-magic-items'
 import { loadSpell } from '#/lib/load-spell'
 import { ABILITY_KEYS, CONDITION_KEYS, plainRuleText, rules, type Condition } from '#/lib/rules'
+import { spellLineAt } from '#/lib/spell-levels'
 import { cn } from '#/lib/utils'
 
 import { useDurationDraft } from './condition-picker'
 import { useDensity } from './density'
 import { ActionButton } from './icon-button'
+import { SlotLevelPicker, useSlotLevel, type SlotCasting } from './spell-slots'
 import { listNames } from './status-layout'
 
 type Combatant = {
@@ -149,6 +152,7 @@ function EffectForm({
   spell,
   known = false,
   maxTargets,
+  slotToSpend,
   onDone,
 }: {
   title: string
@@ -161,6 +165,8 @@ function EffectForm({
   known?: boolean
   /** How many creatures it can land on, when the source says: one target, or two within range. */
   maxTargets?: number
+  /** Applying it also casts the spell, with this slot. */
+  slotToSpend?: { level: number; spend: () => void }
   actions: ApplyEffectActions
   initialTargets?: readonly string[]
   caster?: string
@@ -172,7 +178,9 @@ function EffectForm({
   const [targets, setTargets] = useState<readonly string[]>(initialTargets)
   const [conditions, setConditions] = useState<readonly Condition[]>(suggestion.conditions)
   const [allConditions, setAllConditions] = useState(false)
-  const [text, setText] = useState(suggestion.text ?? '')
+  // Until the DM rewrites it, the text follows the suggestion, whose numbers follow the slot level.
+  const [ownText, setText] = useState<string>()
+  const text = ownText ?? suggestion.text ?? ''
   const [concentrate, setConcentrate] = useState(Boolean(suggestion.concentration && caster))
   const [onDamage, setOnDamage] = useState<OnDamage['kind'] | 'nothing'>(
     suggestion.onDamage?.kind ?? 'nothing',
@@ -223,6 +231,7 @@ function EffectForm({
       onSubmit={(event) => {
         event.preventDefault()
         if (targets.length === 0) return
+        slotToSpend?.spend()
         actions.apply(
           targets,
           {
@@ -430,7 +439,8 @@ function EffectForm({
           disabled={targets.length === 0 || (conditions.length === 0 && !text.trim())}
         >
           <Wand2 aria-hidden />
-          {targets.length > 1 ? `Apply to ${targets.length}` : 'Apply'}
+          {slotToSpend ? `Cast at level ${slotToSpend.level} and apply` : 'Apply'}
+          {targets.length > 1 ? ` to ${targets.length}` : ''}
         </ActionButton>
         <ActionButton type="button" onClick={onDone}>
           Cancel
@@ -540,6 +550,8 @@ export function SpellEffect({
   target,
   caster: fixedCaster,
   casterDc,
+  casting,
+  onSlotSpent,
   actions,
   onDone,
 }: {
@@ -549,6 +561,9 @@ export function SpellEffect({
   caster?: string
   /** That caster's spell save DC, when its stat block says. */
   casterDc?: number
+  /** The slots the caster casts from. */
+  casting?: SlotCasting
+  onSlotSpent?: (reaction: boolean) => void
   actions: ApplyEffectActions
   onDone: () => void
 }) {
@@ -568,15 +583,21 @@ export function SpellEffect({
         state: 'ready'
         name: string
         spell: EntityRef<'spell'>
+        loaded: Spell
         /** The spell's own effects, or one first guess from its text. */
         options: { key: string; label: string; suggestion: EffectSuggestion }[]
         chosen?: string
       }
   >()
+  const loaded = picked?.state === 'ready' ? picked.loaded : undefined
+  const slot = useSlotLevel(loaded, casting)
+  const [spent, setSpent] = useState(false)
 
   const pick = (choice: { key: string; name: string }) => {
     const spell: EntityRef<'spell'> = { ref: 'spell', key: choice.key }
     setByHand(false)
+    setSpent(false)
+    slot.pick(undefined)
     setPicked({ state: 'loading', name: choice.name })
     void loadSpell(spell).then((loaded) =>
       setPicked((current) =>
@@ -587,6 +608,7 @@ export function SpellEffect({
                 state: 'ready',
                 name: choice.name,
                 spell,
+                loaded,
                 options: loaded.effects?.length
                   ? withStages(loaded.effects).map(({ effect, outlastsConcentration }) => ({
                       key: effect.key,
@@ -636,9 +658,49 @@ export function SpellEffect({
     picked?.state === 'ready'
       ? picked.options.find((candidate) => candidate.key === picked.chosen)
       : undefined
+  const { chosen } = slot
+  const onCast = casting?.onCast
+  const canSpend = Boolean(onCast && chosen && chosen.left > 0 && !spent)
+  const spend = () => {
+    if (!chosen || !loaded || !canSpend) return
+    // Keep showing what was cast, even when that was the last slot of its level.
+    slot.pick(chosen.id)
+    setSpent(true)
+    onCast!(chosen.level)
+    onSlotSpent?.(/reaction/i.test(loaded.castingTime))
+  }
+  const slotCast =
+    loaded && loaded.level > 0 && casting?.slots.length ? (
+      <div className="border-border bg-card grid gap-2 rounded-xl border p-3">
+        <SlotLevelPicker spell={loaded.name} slot={slot} />
+        {!chosen ? (
+          <p className="text-sm">
+            {casting.caster} has no slot of level {loaded.level} or higher.
+          </p>
+        ) : onCast ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <ActionButton type="button" disabled={!canSpend} onClick={spend}>
+              <WandSparkles aria-hidden /> Cast at level {chosen.level}
+            </ActionButton>
+            <span className="text-muted-foreground text-sm">
+              {spent
+                ? 'Cast. The slot is spent.'
+                : chosen.left === 0
+                  ? 'No slot of this level left'
+                  : `${chosen.left} left`}
+            </span>
+          </div>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            The slot is spent on {casting.caster}’s own sheet, by the player.
+          </p>
+        )}
+      </div>
+    ) : null
   if (picked?.state === 'ready' && !option)
     return (
       <div className="grid gap-2">
+        {slotCast}
         <p className="text-sm">{picked.name} can leave one of these. Which one?</p>
         <div className="flex flex-wrap gap-2">
           {picked.options.map((candidate) => (
@@ -658,6 +720,7 @@ export function SpellEffect({
   if (picked?.state === 'ready' && option && !option.key && !byHand)
     return (
       <div className="border-border bg-muted/30 grid gap-2 rounded-xl border p-3">
+        {slotCast}
         <p>
           <strong>{picked.name}</strong> leaves no lasting effect on a creature in the library’s
           data: roll its damage or healing and you’re done.
@@ -676,6 +739,7 @@ export function SpellEffect({
             Choose another spell
           </ActionButton>
         </div>
+        {slotCast}
         <EffectForm
           key={option.key}
           title={[
@@ -692,7 +756,13 @@ export function SpellEffect({
             ...(caster ? { caster } : {}),
             ...(option.key ? { effect: option.key } : {}),
           }}
-          suggestion={option.suggestion}
+          suggestion={{
+            ...option.suggestion,
+            text:
+              option.suggestion.text &&
+              spellLineAt(picked.loaded, chosen?.level ?? 0, option.suggestion.text),
+          }}
+          slotToSpend={canSpend && chosen ? { level: chosen.level, spend } : undefined}
           known={Boolean(option.key)}
           actions={actions}
           initialTargets={target ? [target] : undefined}
