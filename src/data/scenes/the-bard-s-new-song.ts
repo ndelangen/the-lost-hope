@@ -557,7 +557,7 @@ export default createScene({
               'She is still their enemy. She writes to tease him and to learn what they are up to, and she may lie. Whether he tells the others is up to his player.',
             ],
             [
-              'When she offers him one evening of truce, she means it. There are no tricks, and she would have a great evening. But she would not close an eye all night, and the next morning they are enemies again.',
+              'When she offers him one evening of truce, she means it. There are no tricks, and she would have a great evening. But she would never close an eye near him, so she does not stay the night: when the evening is over, she leaves. After that they are enemies again.',
             ],
           ],
         },
