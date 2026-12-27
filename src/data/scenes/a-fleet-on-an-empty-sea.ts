@@ -22,11 +22,11 @@ export default createScene({
       'The tone is upbeat but oppressed. The people have very, very little, but they live as happily as they can, welcome the party warmly, and should come across as innocent bystanders.',
     ],
     [
-      'If their course after ',
-      refs.events.n2_e233,
-      ' takes them over these waters, begin at dusk. They lose their bearings and ',
+      'Follows ',
+      refs.scenes.the_mist_storm,
+      ', whichever way they were flying. Begin at dusk: they have lost their bearings, and ',
       refs.vehicles.little_purple,
-      ' drifts out over the open sea.',
+      ' comes down low over the open sea.',
     ],
     [
       'Play it as a short visit, about one session: the catch here, then ',
@@ -51,7 +51,7 @@ export default createScene({
         {
           do: [
             [
-              'Nothing but water, for hours. Then a fishing fleet on the surface: riveted iron hulls, working decks, no masts. Some of them sit low in the water, as if they could go under.',
+              'Nothing but water in every direction. Then a fishing fleet on the surface: riveted iron hulls, working decks, no masts. Some of them sit low in the water, as if they could go under.',
             ],
             [
               'Above the fleet, the air tears open: a portal hangs in the sky. Barrels tumble out of it, one after another, and splash down among the ships. Then the portal closes.',

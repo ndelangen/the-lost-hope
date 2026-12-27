@@ -9,6 +9,7 @@ import giant_spider from './giant-spider.ts'
 import mimic_chest from './mimic-chest.ts'
 import otyugh from './otyugh.ts'
 import phoenix_chick from './phoenix-chick.ts'
+import polar_serpent from './polar-serpent.ts'
 import rust_monster from './rust-monster.ts'
 import serpent_eclipse_lake_serpent from './serpent-eclipse-lake-serpent.ts'
 import shambling_mound from './shambling-mound.ts'
@@ -42,6 +43,7 @@ export default {
   thornwall_gate_tree,
   violet_fungus,
   wolfie,
+  polar_serpent,
   rust_monster,
   otyugh,
   ghoul,

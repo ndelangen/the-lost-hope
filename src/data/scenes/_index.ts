@@ -34,6 +34,7 @@ import the_green_beam_over_the_sky_islands from './the-green-beam-over-the-sky-i
 import the_green_pulse_over_the_sky_islands from './the-green-pulse-over-the-sky-islands.ts'
 import the_hand_comes_for_jim from './the-hand-comes-for-jim.ts'
 import the_helm from './the-helm.ts'
+import the_mist_storm from './the-mist-storm.ts'
 import the_party_reunites_on_the_docks from './the-party-reunites-on-the-docks.ts'
 import the_rustmoor_job_board from './the-rustmoor-job-board.ts'
 import the_sky_islands_at_war from './the-sky-islands-at-war.ts'
@@ -74,6 +75,7 @@ export default {
   the_bard_s_new_song,
   hex_is_waiting,
   questions_for_light,
+  the_mist_storm,
   a_fleet_on_an_empty_sea,
   welcomed_like_royalty,
   stories_on_the_stage,
