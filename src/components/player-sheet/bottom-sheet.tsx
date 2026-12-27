@@ -2,6 +2,8 @@ import { useEffect, type ReactNode } from 'react'
 
 import { cn } from '#/lib/utils'
 
+import { ENTER } from './motion'
+
 /**
  * A panel that rises from the bottom of the screen, into thumb reach, over a dimmed page.
  * Tapping the page behind it, or Escape, closes it.
@@ -31,11 +33,13 @@ export function BottomSheet({
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="sheet-dim absolute inset-0 cursor-default bg-black/55"
+        ref={ENTER.fade}
+        className="absolute inset-0 cursor-default bg-black/55"
       />
       <div
+        ref={ENTER.rise}
         className={cn(
-          'sheet-enter sheet-rise bg-background relative mx-auto grid max-h-[92dvh] w-full max-w-[560px] gap-2.5 overflow-y-auto rounded-t-3xl border-x border-t-2 px-3 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-10px_40px_rgb(0_0_0/0.45)]',
+          'bg-background relative mx-auto grid max-h-[92dvh] w-full max-w-[560px] gap-2.5 overflow-y-auto rounded-t-3xl border-x border-t-2 px-3 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-10px_40px_rgb(0_0_0/0.45)]',
           className,
         )}
       >

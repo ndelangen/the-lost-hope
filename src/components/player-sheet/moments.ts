@@ -4,11 +4,13 @@ import { PANEL_PART } from './layout'
 import {
   afterPaint,
   around,
+  flagFor,
   lift,
   motionNow,
   play,
   pop,
   sparkLayer,
+  stepAside,
   still,
   throwMotes,
   tick,
@@ -53,36 +55,53 @@ export type VitalsMarks = {
   lost: Element | null
   gained: Element | null
   temp: Element | null
+  /** The hint that stands where the numbers lift: it steps aside for them. */
+  hint: Element | null
 }
 
 /**
  * Your hit points or temp HP changed, by your own tap or by the DM. On the HP box: what was lost
- * or gained lifts off the number in its colour, a hit knocks the box (harder over a quarter of
- * your maximum, hardest when it drops you), healing lets it breathe once, and temp HP that soaks
- * a hit goes first.
+ * or gained lifts beside the number in its colour, a hit knocks the box (harder over a quarter of
+ * your maximum, hardest when it drops you) and healing lets it breathe once. Temp HP you are
+ * given seats its own tag; temp HP that takes a whole hit lifts in its own colour and only nudges
+ * the box; when a hit gets through it, the one number is what got through.
+ *
+ * A change you took back (`undone`) is neither a hit nor healing: the number only ticks, and the
+ * bar moves without the ghost of what was lost.
  */
-export function vitalsMoment(marks: VitalsMarks, { hp, temp, weight }: VitalsChange) {
+export function vitalsMoment(
+  marks: VitalsMarks,
+  { hp, temp, weight }: VitalsChange,
+  undone: boolean,
+) {
   const { number } = marks
   if (!number || motionNow() === 'off') return
-  const box = number.closest('[data-hp]')
-  if (temp) {
-    lift(marks.temp, `${signedChange(temp)} temp`)
-    if (temp > 0) pop(box?.querySelector('[data-temp]'), 0.6)
-    if (!hp) {
-      wash(box, 'temp')
-      if (temp < 0) recoil(box, 'soaked')
-    }
+  const box = number.closest<HTMLElement>('[data-hp]')
+  if (undone) {
+    // Healing taken back leaves no ghost of hit points lost: the bar only shortens.
+    if (hp < 0) flagFor(box, 'undone', '', DURATION.settle)
+    if (hp) tick(number, hp > 0 ? 'up' : 'down')
+    if (temp) tick(box?.querySelector('[data-temp]'), temp > 0 ? 'up' : 'down')
+    return
   }
-  if (!hp) return
+  // One number at a time lifts, and the others make way for it.
+  const lifted = (mark: Element | null, text: string, grand = false) => {
+    for (const other of [marks.lost, marks.gained, marks.temp]) if (other !== mark) still(other)
+    stepAside(marks.hint, lift(mark, text, { grand }))
+  }
+  if (temp > 0) pop(box?.querySelector('[data-temp]'), 0.6)
+  if (!hp) {
+    if (!temp) return
+    wash(box, 'temp')
+    if (temp < 0) {
+      lifted(marks.temp, `${signedChange(temp)} temp`)
+      recoil(box, 'soaked')
+    }
+    return
+  }
   tick(number, hp > 0 ? 'up' : 'down')
-  // One number over the hit points: a hit taken back at once reads as what it is now. What the
-  // temp HP took goes first, what got through a beat later.
-  still(hp > 0 ? marks.lost : marks.gained)
-  lift(hp > 0 ? marks.gained : marks.lost, signedChange(hp), {
-    delay: temp < 0 ? 90 : 0,
-    // As long as the box itself moves, so both are over in the same frame.
-    grand: weight === 'down' || weight === 'up',
-  })
+  // As long as the box itself moves, so both are over in the same frame.
+  lifted(hp > 0 ? marks.gained : marks.lost, signedChange(hp), weight === 'down' || weight === 'up')
   if (hp < 0) {
     wash(box, 'hurt', weight === 'light' ? 0.3 : 0.5)
     recoil(box, weight === 'up' ? 'light' : weight)
@@ -219,12 +238,12 @@ export function inspire(star: Element | null | undefined) {
     throwMotes(
       middle(star),
       getComputedStyle(star).color,
+      300,
       [0, 1, 2, 3].map((index): Mote => {
         const { x, y } = around(index, 4, -45)
         return {
           size: [10, 3],
           radius: '2px',
-          duration: 300,
           frames: [
             {
               opacity: 1,
@@ -259,6 +278,7 @@ export function endFocus(mark: Element | null | undefined, lost: boolean) {
     throwMotes(
       middle(mark),
       CONCENTRATION,
+      lost ? 340 : 300,
       lost
         ? Array.from({ length: 6 }, (_, index): Mote => {
             const { x, y } = around(index, 6, 30)
@@ -266,7 +286,6 @@ export function endFocus(mark: Element | null | undefined, lost: boolean) {
             return {
               size: [9, 2.5],
               radius: '2px',
-              duration: 340,
               frames: [
                 {
                   opacity: 1,
@@ -283,7 +302,6 @@ export function endFocus(mark: Element | null | undefined, lost: boolean) {
             {
               size: [26, 26],
               ring: 2,
-              duration: 300,
               frames: [
                 { opacity: 0.9, transform: 'scale(1)' },
                 { opacity: 0, transform: 'scale(1.9)' },
@@ -293,6 +311,12 @@ export function endFocus(mark: Element | null | undefined, lost: boolean) {
     )
   })
 }
+
+/**
+ * How long a long rest's moment takes. It starts a frame or two after the tap that ends the
+ * rest, so this is what lets its last frame land about `DURATION.grand` after that tap.
+ */
+const LONG_REST_MS = 480
 
 /**
  * A rest is done. Your portrait seats itself again after a short one, and swells after a long one
@@ -314,7 +338,7 @@ export function restMoment(rest: 'short' | 'long') {
       ],
       calm: [{ opacity: 0.2 }, { opacity: 1 }],
     },
-    { duration: DURATION.grand, easing: EASE.snap },
+    { duration: LONG_REST_MS, easing: EASE.snap },
   )
   if (motionNow() !== 'full') return
   afterPaint(() => {
@@ -333,7 +357,7 @@ export function restMoment(rest: 'short' | 'long') {
         { opacity: 1, offset: 0.7 },
         { opacity: 0, transform: 'translateX(250%) skewX(-14deg)' },
       ],
-      { duration: DURATION.grand, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
+      { duration: LONG_REST_MS, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
     )
     animation.addEventListener('finish', done)
     animation.addEventListener('cancel', done)

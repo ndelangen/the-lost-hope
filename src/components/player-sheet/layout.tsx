@@ -4,6 +4,7 @@ import type { ReactNode, Ref } from 'react'
 import { cn } from '#/lib/utils'
 
 import { useHelp } from './help'
+import { ENTER } from './motion'
 
 /**
  * Marks what stands at the top of a panel: those parts come in from the side when the panel is
@@ -48,6 +49,16 @@ export function SheetSection({
       </h2>
       {children}
     </section>
+  )
+}
+
+/** The title of a group inside a sheet that opens over the page, set as a panel's headings are. */
+export function GroupTitle({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="sheet-heading text-muted-foreground flex min-h-5 items-center gap-2 text-xs font-bold uppercase">
+      {children}
+      <i aria-hidden className="sheet-hairline" />
+    </h3>
   )
 }
 
@@ -192,9 +203,10 @@ export function Inline({
 }) {
   return (
     <div
+      // It settles in under what opened it; when it closes it is gone at once.
+      ref={ENTER.open}
       className={cn(
-        // It settles in under what opened it; when it closes it is gone at once.
-        'sheet-enter sheet-open bg-muted/60 grid gap-2.5 p-3 text-[15px]',
+        'bg-muted/60 grid gap-2.5 p-3 text-[15px]',
         boxed ? 'rounded-2xl border' : 'border-t border-dashed',
         className,
       )}

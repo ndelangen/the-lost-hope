@@ -21,8 +21,8 @@ export function SheetBones() {
           <div className="flex min-h-[57px] items-center gap-2.5">
             <i className="sheet-bone size-[38px] rounded-full" />
             <span className="grid min-w-0 flex-1 gap-1 leading-tight">
-              <i className="sheet-bone h-5 w-36" />
-              <i className="sheet-bone h-3 w-48" />
+              <i className="sheet-bone h-5 w-36 rounded-lg" />
+              <i className="sheet-bone h-3 w-48 rounded-lg" />
               {/* Where the sheet says "Saved" once it is here. */}
               <output className="text-muted-foreground text-xs font-semibold">
                 Loading your sheet…
@@ -40,12 +40,12 @@ export function SheetBones() {
         <i className="sheet-bone h-12 rounded-2xl" />
         {[0, 1].map((list) => (
           <div key={list} className="grid gap-2">
-            <i className="sheet-bone h-4 w-24" />
+            <i className="sheet-bone h-4 w-24 rounded-lg" />
             <div className="bg-card divide-border divide-y overflow-hidden rounded-2xl border">
               {ROWS.slice(list * 2).map((width) => (
                 <div key={width} className="flex min-h-11 items-center gap-2 px-2">
                   <i className="sheet-bone size-8 rounded-lg" />
-                  <i className={`sheet-bone h-4 ${width}`} />
+                  <i className={`sheet-bone h-4 rounded-lg ${width}`} />
                 </div>
               ))}
             </div>
@@ -57,7 +57,7 @@ export function SheetBones() {
           {[0, 1, 2, 3].map((tab) => (
             <span key={tab} className="grid flex-1 place-items-center gap-1.5">
               <i className="sheet-bone size-6 rounded-md" />
-              <i className="sheet-bone h-2.5 w-12" />
+              <i className="sheet-bone h-2.5 w-12 rounded-lg" />
             </span>
           ))}
         </div>

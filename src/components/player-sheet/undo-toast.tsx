@@ -2,6 +2,8 @@ import { Undo2 } from 'lucide-react'
 
 import { cn } from '#/lib/utils'
 
+import { ENTER } from './motion'
+
 /** What just changed, said once above the tabs, with one tap to take it back. */
 export function UndoToast({
   message,
@@ -26,7 +28,10 @@ export function UndoToast({
           : 'bottom-[calc(74px+env(safe-area-inset-bottom))]',
       )}
     >
-      <output className="sheet-enter sheet-toast bg-foreground text-background pointer-events-auto flex w-full max-w-[536px] items-center gap-2.5 rounded-2xl py-2 pr-2 pl-3.5 text-sm font-semibold shadow-[0_10px_30px_rgb(0_0_0/0.5)] md:max-w-[520px]">
+      <output
+        ref={ENTER.toast}
+        className="bg-foreground text-background pointer-events-auto flex w-full max-w-[536px] items-center gap-2.5 rounded-2xl py-2 pr-2 pl-3.5 text-sm font-semibold shadow-[0_10px_30px_rgb(0_0_0/0.5)] md:max-w-[520px]"
+      >
         <span className="min-w-0 flex-1">
           {message}
           {note ? <span className="block text-[13px] font-normal opacity-80">{note}</span> : null}

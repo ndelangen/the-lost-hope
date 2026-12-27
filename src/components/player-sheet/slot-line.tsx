@@ -15,7 +15,7 @@ import { cn } from '#/lib/utils'
 
 import { Pips, PlayButton } from './controls'
 import { Hint, PANEL_PART } from './layout'
-import { burnOut, useChange } from './motion'
+import { burnOut, ENTER, useChange } from './motion'
 import { useSheetHeaderHeight } from './sheet-header'
 import type { TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
@@ -221,9 +221,10 @@ export const SlotLine = memo(function SlotLine({
           {isOpen ? (
             // Over the sheet, and no taller than what is left of a phone's screen under the header.
             <div
+              ref={ENTER.drop}
               className={cn(
                 slim ? 'inset-x-3 md:inset-x-0' : '-inset-x-px',
-                'sheet-enter sheet-drop bg-card absolute top-full z-10 mt-1 grid max-h-[45dvh] gap-2 overflow-y-auto overscroll-contain rounded-2xl border pb-3 shadow-lg',
+                'sheet-drop bg-card absolute top-full z-10 mt-1 grid max-h-[45dvh] gap-2 overflow-y-auto overscroll-contain rounded-2xl border pb-3 shadow-lg',
               )}
             >
               <p className="px-3 pt-2 text-sm">{comesBack(sheet)}</p>

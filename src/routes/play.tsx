@@ -9,6 +9,8 @@ import { LIVE_STORE_URL } from '#/lib/live-store/deployment'
 import { fetchPlayPack, playPackPath } from '#/lib/play-pack'
 import { firstPaintScript } from '#/lib/player-sheet-first-paint'
 
+import sheetStyles from '#/components/player-sheet/sheet.css?url'
+
 /**
  * The player sheet: a player picks their character and plays them from a phone. It renders in
  * the browser only, because the sheet's state comes from the live store over a socket.
@@ -19,6 +21,9 @@ listenForInstallPrompt()
 
 export const Route = createFileRoute('/play')({
   ssr: false,
+  // The bones travel with the screen's code and not with the site's: no other page carries them.
+  // The page the server sends still holds them, already drawn.
+  codeSplitGroupings: [['component', 'pendingComponent', 'errorComponent']],
   head: () => ({
     meta: [
       { title: 'Player sheet | The Lost Hope' },
@@ -36,6 +41,9 @@ export const Route = createFileRoute('/play')({
       { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
     ],
     links: [
+      // The sheet's look and motion: a stylesheet of its own that only this page asks for. It is
+      // in the page the server sends, so the bones are drawn in the sheet's colours at once.
+      { rel: 'stylesheet', href: sheetStyles },
       { rel: 'manifest', href: '/play.webmanifest' },
       // The sheet's state comes from the live store: start reaching it with the first bytes.
       { rel: 'preconnect', href: LIVE_STORE_URL },

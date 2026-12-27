@@ -159,7 +159,7 @@ export const NumbersStrip = memo(function NumbersStrip({
             <span ref={dmToken} className="shrink-0">
               <GiToken
                 aria-hidden
-                className={cn('size-5', state.dmTokens > 0 && 'text-amber-600 dark:text-amber-300')}
+                className={cn('size-5', state.dmTokens > 0 && 'text-amber-700 dark:text-amber-300')}
               />
             </span>
             <span className="min-w-0">

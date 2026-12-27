@@ -172,8 +172,9 @@ export function wash(element: Element | null | undefined, tone: WashTone, streng
 /**
  * A number that lifts off where it changed and is gone: "−12" for a hit, "+7" for healing.
  * `mark` stands where it starts and shows nothing by itself (`.sheet-lift`); it is part of the
- * page, so a number costs no layout of anything else. `grand` is for the big moments. Calm shows
- * it in place without the travel, a little longer than other fades so it can be read.
+ * page, so a number costs no layout of anything else. It rises no further than the line it is
+ * on, so it never leaves the box that holds it. `grand` is for the big moments. Calm shows it in
+ * place without the travel, a little longer than other fades so it can be read.
  */
 export function lift(
   mark: Element | null | undefined,
@@ -181,29 +182,130 @@ export function lift(
   { delay = 0, grand = false }: { delay?: number; grand?: boolean } = {},
 ) {
   const mode = motionNow()
-  if (!mark || mode === 'off' || typeof mark.animate !== 'function') return
+  if (!mark || mode === 'off' || typeof mark.animate !== 'function') return undefined
   mark.textContent = text
   playing.get(mark)?.cancel()
+  const animation = mark.animate(
+    mode === 'full'
+      ? [
+          { opacity: 0, transform: 'translateY(6px) scale(0.7)' },
+          { opacity: 1, transform: 'translateY(1px) scale(1.14)', offset: 0.2 },
+          { opacity: 1, transform: 'translateY(-2px) scale(1)', offset: 0.7 },
+          { opacity: 0, transform: 'translateY(-4px) scale(1)' },
+        ]
+      : [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }],
+    { duration: grand && mode === 'full' ? DURATION.grand : DURATION.moment, delay },
+  )
+  playing.set(mark, animation)
+  return animation
+}
+
+/**
+ * Something steps aside for as long as `animation` runs and is back as it ends: the hint that
+ * stands where a lifted number shows.
+ */
+export function stepAside(element: Element | null | undefined, animation: Animation | undefined) {
+  if (!element || !animation || typeof element.animate !== 'function') return
+  const { duration, delay } = animation.effect?.getComputedTiming() ?? {}
+  if (typeof duration !== 'number') return
+  playing.get(element)?.cancel()
   playing.set(
-    mark,
-    mark.animate(
-      mode === 'full'
-        ? [
-            { opacity: 0, transform: 'translateY(9px) scale(0.7)' },
-            { opacity: 1, transform: 'translateY(-3px) scale(1.14)', offset: 0.2 },
-            { opacity: 1, transform: 'translateY(-11px) scale(1)', offset: 0.7 },
-            { opacity: 0, transform: 'translateY(-18px) scale(1)' },
-          ]
-        : [
-            { opacity: 0 },
-            { opacity: 1, offset: 0.2 },
-            { opacity: 1, offset: 0.7 },
-            { opacity: 0 },
-          ],
-      { duration: grand && mode === 'full' ? DURATION.grand : DURATION.moment, delay },
-    ),
+    element,
+    element.animate([{ opacity: 0 }, { opacity: 0, offset: 0.9 }, { opacity: 1 }], {
+      duration: duration + (delay ?? 0),
+    }),
   )
 }
+
+/** How something arrives: where it comes from, and how it settles. */
+type Arrival = {
+  /** Where it starts, as CSS lengths away from its place. */
+  x?: string
+  y?: string
+  /** How big it starts, next to its own size. */
+  scale?: number
+  duration?: number
+  easing?: string
+}
+
+/**
+ * Something arrives on the sheet: it comes in from `arrival` and settles as what it is. Calm only
+ * fades it in. It plays once, as the element is put on the page, in the way the sheet moves at
+ * that moment: nothing in the stylesheet ties it to the Animations setting, so changing that
+ * setting never plays an arrival again. Nothing has an exit: what goes, goes at once.
+ *
+ * It keeps its last frame, which is the element as it is: an arrival that let go when it was
+ * over would have the page laid out once more for every toast, sheet and opened row.
+ */
+function arrive(element: Element | null, arrival: Arrival) {
+  const mode = motionNow()
+  if (!element || mode === 'off' || typeof element.animate !== 'function') return
+  const { x = '0px', y = '0px', scale = 1, duration = DURATION.swift, easing = EASE.snap } = arrival
+  element.animate(
+    // Only where it starts: it ends as the element is, whatever that is by then.
+    [
+      mode === 'full'
+        ? { offset: 0, opacity: 0, transform: `translate(${x}, ${y}) scale(${scale})` }
+        : { offset: 0, opacity: 0 },
+    ],
+    mode === 'full'
+      ? { duration, easing, fill: 'both' }
+      : { duration: DURATION.tick, easing: 'linear', fill: 'both' },
+  )
+}
+
+/** How long after the line before it a line of a list arrives, and after how many no later. */
+const LINE_STEP = 40
+const LINES_MOST = 8
+
+/**
+ * The ways things arrive, each as the `ref` of what arrives: `<div ref={ENTER.open}>`. React
+ * calls it once when the element is put on the page.
+ */
+export const ENTER = {
+  /** What opens under a row settles in from the row. */
+  open: (element: Element | null) => arrive(element, { y: '-6px' }),
+  /** What opens over the sheet, from the bar it hangs under. */
+  drop: (element: Element | null) => arrive(element, { y: '-8px', scale: 0.97 }),
+  /** A sheet that rises from the bottom edge over the page. */
+  rise: (element: Element | null) => arrive(element, { y: '100%', duration: DURATION.settle }),
+  /** The toast, from just under where it stands. */
+  toast: (element: Element | null) => arrive(element, { y: '14px' }),
+  /** A card at the top of the panel: what a rest gave back, what to remember now. */
+  card: (element: Element | null) =>
+    arrive(element, { y: '-10px', duration: DURATION.settle, easing: EASE.thunk }),
+  /** What only fades in, such as the dim behind a sheet. */
+  fade: (element: Element | null) => arrive(element, {}),
+  /**
+   * A list whose lines arrive one after the other, such as what a rest gave back. Every line
+   * runs for as long as the whole list takes and waits its turn inside that, so the page is
+   * restyled once when they start and once when they are done, not once per line.
+   */
+  lines: (list: Element | null) => {
+    const mode = motionNow()
+    if (!list || mode === 'off' || typeof list.animate !== 'function') return
+    const rows = [...list.children]
+    const each = mode === 'full' ? DURATION.swift : DURATION.tick
+    const waits = rows.map((_, index) => Math.min(index + 1, LINES_MOST) * LINE_STEP)
+    const whole = Math.max(0, ...waits) + each
+    const from = { opacity: 0, transform: mode === 'full' ? 'translateY(6px)' : 'none' }
+    rows.forEach((row, index) => {
+      row.animate(
+        [
+          { offset: 0, ...from },
+          {
+            offset: waits[index]! / whole,
+            ...from,
+            easing: mode === 'full' ? EASE.snap : 'linear',
+          },
+          { offset: (waits[index]! + each) / whole, opacity: 1, transform: 'none' },
+          { offset: 1, opacity: 1, transform: 'none' },
+        ],
+        { duration: whole, fill: 'backwards' },
+      )
+    })
+  },
+} as const
 
 /** Stop the one-shot playing on an element, when what it showed is no longer so. */
 export function still(element: Element | null | undefined) {
@@ -289,19 +391,28 @@ export type Mote = {
   /** A ring instead of a filled shape, with this border in px. */
   ring?: number
   radius?: string
+  /** A mote that starts a beat late or lands early says so with `offset` in its frames. */
   frames: Keyframe[]
-  duration: number
-  delay?: number
   easing?: string
 }
 
 /**
  * Throw motes from a point on the screen, in one colour. They live on a layer of their own that
  * takes no taps and are gone when they land.
+ *
+ * Every mote of a throw flies for the same `duration` and starts at once: motes that started and
+ * ended at times of their own had the page restyled once for each of them. What tells them apart
+ * is how far they go.
  */
-export function throwMotes(at: { x: number; y: number }, colour: string, motes: readonly Mote[]) {
+export function throwMotes(
+  at: { x: number; y: number },
+  colour: string,
+  duration: number,
+  motes: readonly Mote[],
+) {
   if (motionNow() !== 'full') return
   const layer = sparkLayer()
+  const thrown: HTMLElement[] = []
   for (const mote of motes) {
     const element = document.createElement('i')
     const [width, height] = mote.size
@@ -314,21 +425,27 @@ export function throwMotes(at: { x: number; y: number }, colour: string, motes: 
       opacity: '0',
       ...(mote.ring ? { border: `${mote.ring}px solid ${colour}` } : { backgroundColor: colour }),
     })
-    layer.append(element)
-    if (typeof element.animate !== 'function') {
-      element.remove()
-      continue
-    }
-    whenOver(
-      element.animate(mote.frames, {
-        duration: mote.duration,
-        delay: mote.delay ?? 0,
-        easing: mote.easing ?? EASE.snap,
-      }),
-      () => element.remove(),
-    )
+    thrown.push(element)
   }
+  layer.append(...thrown)
+  const land = () => {
+    for (const element of thrown.splice(0)) element.remove()
+  }
+  let last: Animation | undefined
+  thrown.forEach((element, index) => {
+    if (typeof element.animate !== 'function') return
+    last = element.animate(motes[index]!.frames, {
+      duration,
+      easing: motes[index]!.easing ?? EASE.snap,
+    })
+  })
+  // They all end in the same frame: one of them takes the whole throw off the page.
+  if (last) whenOver(last, land)
+  else land()
 }
+
+/** How long a coal takes to go out: its flare and its sparks are over together. */
+const BURN_MS = 260
 
 /** The four small sparks a coal throws as it goes out. */
 const EMBERS = [
@@ -355,7 +472,7 @@ export function burnOut(pip: Element | null | undefined) {
         ],
         calm: [{ opacity: 0.4 }, { opacity: 1 }],
       },
-      { duration: 260 },
+      { duration: BURN_MS },
     )
     if (motionNow() !== 'full' || !pip.isConnected) return
     const box = pip.getBoundingClientRect()
@@ -363,9 +480,9 @@ export function burnOut(pip: Element | null | undefined) {
     throwMotes(
       { x: box.left + box.width / 2, y: box.top + box.height / 2 },
       colour,
+      BURN_MS,
       EMBERS.map(([x, y]) => ({
         size: [3, 3] as [number, number],
-        duration: 260,
         frames: [
           { opacity: 1, transform: 'translate(0, 0) scale(1)' },
           { opacity: 0, transform: `translate(${x * 13}px, ${y * 13}px) scale(0.4)` },
@@ -384,90 +501,96 @@ export const around = (index: number, count: number, turn = 0) => {
   return { x: Math.cos(angle), y: Math.sin(angle) }
 }
 
-/** The motes of each kind of spark, at size `k` and at pace `t` (how long, next to its own length). */
-const SPARKS: Record<SparkKind, (k: number, t: number) => Mote[]> = {
+/**
+ * Each kind of spark at size `k`: how long it flies before its pace is counted in, and its motes.
+ */
+const SPARKS: Record<SparkKind, { duration: number; motes: (k: number) => Mote[] }> = {
   // A strike: one ring bursts out and six darts fly from it.
-  damage: (k, t) => [
-    {
-      size: [38, 38],
-      ring: 2.5,
-      duration: 300 * t,
-      frames: [
-        { opacity: 0.95, transform: 'scale(0.5)' },
-        { opacity: 0, transform: `scale(${1.6 * k})` },
-      ],
-    },
-    ...Array.from({ length: 6 }, (_, index): Mote => {
-      const { x, y } = around(index, 6, -90)
-      const far = 38 * k
-      return {
-        size: [11, 3],
-        radius: '2px',
-        duration: 280 * t,
-        delay: 20,
+  damage: {
+    duration: 300,
+    motes: (k) => [
+      {
+        size: [38, 38],
+        ring: 2.5,
         frames: [
-          {
-            opacity: 1,
-            transform: `translate(${x * 12}px, ${y * 12}px) rotate(${(index / 6) * 360 - 90}deg) scaleX(1)`,
-          },
-          {
-            opacity: 0,
-            transform: `translate(${x * far}px, ${y * far}px) rotate(${(index / 6) * 360 - 90}deg) scaleX(0.3)`,
-          },
+          { opacity: 0.95, transform: 'scale(0.5)' },
+          { opacity: 0, transform: `scale(${1.6 * k})` },
         ],
-      }
-    }),
-  ],
-  // A mending: motes rise, and a ring settles inward.
-  healing: (k, t) => [
-    {
-      size: [44, 44],
-      ring: 2,
-      duration: 420 * t,
-      easing: EASE.out,
-      frames: [
-        { opacity: 0, transform: `scale(${1.5 * k})` },
-        { opacity: 0.9, offset: 0.4 },
-        { opacity: 0, transform: 'scale(0.7)' },
-      ],
-    },
-    ...Array.from({ length: 5 }, (_, index): Mote => {
-      const x = (index - 2) * 8
-      return {
-        size: [5, 5],
-        duration: 380 * t,
-        delay: index * 28,
+      },
+      ...Array.from({ length: 6 }, (_, index): Mote => {
+        const { x, y } = around(index, 6, -90)
+        const far = 38 * k
+        const turn = (index / 6) * 360 - 90
+        return {
+          size: [11, 3],
+          radius: '2px',
+          frames: [
+            {
+              opacity: 1,
+              transform: `translate(${x * 12}px, ${y * 12}px) rotate(${turn}deg) scaleX(1)`,
+            },
+            {
+              opacity: 0,
+              transform: `translate(${x * far}px, ${y * far}px) rotate(${turn}deg) scaleX(0.3)`,
+            },
+          ],
+        }
+      }),
+    ],
+  },
+  // A mending: motes rise, the middle one highest, and a ring settles inward.
+  healing: {
+    duration: 420,
+    motes: (k) => [
+      {
+        size: [44, 44],
+        ring: 2,
+        easing: EASE.out,
         frames: [
-          { opacity: 0, transform: `translate(${x}px, 8px) scale(0.6)` },
-          { opacity: 1, offset: 0.3 },
-          { opacity: 0, transform: `translate(${x * 1.3}px, ${-32 * k}px) scale(1)` },
+          { opacity: 0, transform: `scale(${1.5 * k})` },
+          { opacity: 0.9, offset: 0.4 },
+          { opacity: 0, transform: 'scale(0.7)' },
         ],
-      }
-    }),
-  ],
+      },
+      ...Array.from({ length: 5 }, (_, index): Mote => {
+        const x = (index - 2) * 8
+        const high = (36 - Math.abs(index - 2) * 7) * k
+        return {
+          size: [5, 5],
+          frames: [
+            { opacity: 0, transform: `translate(${x}px, 8px) scale(0.6)` },
+            { opacity: 1, offset: 0.3 },
+            { opacity: 0, transform: `translate(${x * 1.3}px, ${-high}px) scale(1)` },
+          ],
+        }
+      }),
+    ],
+  },
   // A working: one ward opens and lingers, with a second a beat behind.
-  utility: (k, t) => [
-    {
-      size: [40, 40],
-      ring: 2.5,
-      duration: 340 * t,
-      frames: [
-        { opacity: 0.95, transform: 'scale(0.55)' },
-        { opacity: 0.7, transform: `scale(${1.25 * k})`, offset: 0.6 },
-        { opacity: 0, transform: `scale(${1.4 * k})` },
-      ],
-    },
-    {
-      size: [40, 40],
-      ring: 1.5,
-      duration: 340 * t,
-      delay: 70,
-      frames: [
-        { opacity: 0.7, transform: 'scale(0.55)' },
-        { opacity: 0, transform: `scale(${1.1 * k})` },
-      ],
-    },
-  ],
+  utility: {
+    duration: 380,
+    motes: (k) => [
+      {
+        size: [40, 40],
+        ring: 2.5,
+        frames: [
+          { opacity: 0.95, transform: 'scale(0.55)' },
+          { opacity: 0.7, transform: `scale(${1.25 * k})`, offset: 0.55 },
+          { opacity: 0, transform: `scale(${1.4 * k})`, offset: 0.9 },
+          { opacity: 0, transform: `scale(${1.4 * k})` },
+        ],
+      },
+      {
+        size: [40, 40],
+        ring: 1.5,
+        frames: [
+          { opacity: 0, transform: 'scale(0.55)' },
+          { opacity: 0.7, transform: 'scale(0.55)', offset: 0.18 },
+          { opacity: 0, transform: `scale(${1.1 * k})` },
+        ],
+      },
+    ],
+  },
 }
 
 /** How far a cast throws the tile: degrees it turns, and how much it grows. */
@@ -508,10 +631,12 @@ export function castFlourish(tile: Element | null | undefined, kind: SparkKind, 
       },
       { duration: DURATION.moment, easing: EASE.snap },
     )
+    const spark = SPARKS[kind]
     throwMotes(
       { x: box.left + box.width / 2, y: box.top + box.height / 2 },
       colour,
-      SPARKS[kind](k, castPace(level)),
+      spark.duration * castPace(level),
+      spark.motes(k),
     )
   })
 }

@@ -136,8 +136,11 @@ export const CombatTab = memo(function CombatTab({
       >
         <div
           className={cn(
+            // A long name is cut short on its row and never widens the page.
+            'min-w-0',
             cost === 'bonus' && '[&>ul]:border-2 [&>ul]:border-dashed',
-            cost === 'longer' && 'opacity-60',
+            // What takes longer than a turn is quieter: its icons and names, not its small print.
+            cost === 'longer' && '[&_[data-tile]]:opacity-60 [&_li>button>b]:text-muted-foreground',
           )}
         >
           <ActionList

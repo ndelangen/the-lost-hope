@@ -2,8 +2,11 @@ import { BellRing, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { PLAY_TRIGGERS, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
+import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
+import { ENTER } from './motion'
+import { TONE_TEXT } from './tones'
 
 /**
  * What wants remembering at the moment that just happened ("You took damage"), one line per
@@ -27,10 +30,11 @@ export function RemindersCard({
     <section
       aria-live="polite"
       aria-label="Reminders"
-      className="sheet-enter sheet-card grid gap-2 rounded-2xl border-2 border-amber-400 bg-amber-400/10 p-3 md:col-span-2"
+      ref={ENTER.card}
+      className="grid gap-2 rounded-2xl border-2 border-amber-400 bg-amber-400/10 p-3 md:col-span-2"
     >
       <div className="flex items-center gap-2">
-        <BellRing aria-hidden className="size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <BellRing aria-hidden className={cn('size-5 shrink-0', TONE_TEXT.cond)} />
         <h2 className="min-w-0 flex-1 text-[15px] leading-tight font-extrabold">
           {PLAY_TRIGGERS[trigger]}: remember
         </h2>

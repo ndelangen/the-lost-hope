@@ -4,6 +4,7 @@ import { memo, useRef } from 'react'
 import { ContentRenderer } from '#/components/content-renderer'
 import type { PlayState } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
+import { DURATION, EASE } from '#/lib/player-sheet-motion'
 import type { RollNote } from '#/lib/player-sheet-rolls'
 import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
@@ -12,7 +13,7 @@ import { PlayButton } from './controls'
 import { Rule } from './help'
 import { Hint } from './layout'
 import { endFocus } from './moments'
-import { useChange } from './motion'
+import { ENTER, play, useChange } from './motion'
 import { RollNotes } from './roll-notes'
 import { CONCENTRATION_ID } from './tab-props'
 import { TONES, TONE_TEXT } from './tones'
@@ -47,10 +48,22 @@ export const ConcentrationSection = memo(function ConcentrationSection({
   onLose: () => void
 }) {
   const mark = useRef<SVGSVGElement>(null)
+  const ring = useRef<HTMLElement>(null)
   // Letting go yourself is quieter than losing it.
   const letGo = useRef(false)
   useChange(spell?.key, (_, now) => {
-    if (!now) endFocus(mark.current, !letGo.current)
+    // The ring closes round the mark as you start to hold a spell, not when the sheet loads
+    // with one held.
+    if (now)
+      play(
+        ring.current,
+        {
+          full: [{ offset: 0, opacity: 0, transform: 'scale(1.9)' }],
+          calm: [{ offset: 0, opacity: 0 }],
+        },
+        { duration: DURATION.settle, easing: EASE.thunk },
+      )
+    else endFocus(mark.current, !letGo.current)
     letGo.current = false
   })
   if (!spell)
@@ -75,7 +88,13 @@ export const ConcentrationSection = memo(function ConcentrationSection({
         <span className={cn('relative mx-0.5 grid shrink-0', TONE_TEXT.conc)}>
           <Focus aria-hidden className="size-5" />
           {/* Another spell is another hold: its ring closes anew. */}
-          <i key={spell.key} aria-hidden data-gap={check ? '' : undefined} className="sheet-ring" />
+          <i
+            key={spell.key}
+            ref={ring}
+            aria-hidden
+            data-gap={check ? '' : undefined}
+            className="sheet-ring"
+          />
         </span>
         <h2 className="min-w-0 flex-1 leading-tight">
           <span className={cn('block text-xs font-bold tracking-wider uppercase', TONE_TEXT.conc)}>
@@ -91,7 +110,8 @@ export const ConcentrationSection = memo(function ConcentrationSection({
       {check ? (
         <div
           role="alert"
-          className="sheet-enter sheet-open bg-background/70 grid gap-2 rounded-xl border-2 border-purple-400 p-2.5"
+          ref={ENTER.open}
+          className="bg-background/70 grid gap-2 rounded-xl border-2 border-purple-400 p-2.5"
         >
           <p>
             You took <b>{check.damage}</b> damage. Roll a d20 and add{' '}

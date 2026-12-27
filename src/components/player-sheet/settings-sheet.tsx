@@ -8,10 +8,10 @@ import { cn } from '#/lib/utils'
 import { BottomSheet } from './bottom-sheet'
 import { PlayButton } from './controls'
 import { HomeScreenSection } from './home-screen-section'
+import { GroupTitle } from './layout'
 import { usePhoneReducesMotion } from './motion'
 import { canStayAwake } from './use-awake'
 
-const GROUP_TITLE = 'text-muted-foreground text-xs font-bold tracking-wider uppercase'
 const ROW =
   'bg-card flex min-h-12 w-full cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-1.5 text-left'
 
@@ -41,7 +41,7 @@ export function SettingsSheet({
       </div>
 
       <section className="grid gap-1.5">
-        <h3 className={GROUP_TITLE}>How you change HP</h3>
+        <GroupTitle>How you change HP</GroupTitle>
         <p className="text-muted-foreground -mt-1 text-[13px]">
           Your hit points change several times a round. Pick where you want the keypad.
         </p>
@@ -57,7 +57,7 @@ export function SettingsSheet({
       </section>
 
       <section className="grid gap-1.5">
-        <h3 className={GROUP_TITLE}>Animations</h3>
+        <GroupTitle>Animations</GroupTitle>
         <p className="text-muted-foreground -mt-1 text-[13px]">
           How much the sheet moves when you tap, cast or take a hit.
         </p>
@@ -74,7 +74,7 @@ export function SettingsSheet({
       </section>
 
       <section className="grid gap-1.5">
-        <h3 className={GROUP_TITLE}>Spell slots</h3>
+        <GroupTitle>Spell slots</GroupTitle>
         <SwitchRow
           icon={<Sparkle aria-hidden className="size-5 shrink-0" />}
           label="Keep your spell slots in view"
@@ -90,7 +90,7 @@ export function SettingsSheet({
 
       {canStayAwake() ? (
         <section className="grid gap-1.5">
-          <h3 className={GROUP_TITLE}>Screen</h3>
+          <GroupTitle>Screen</GroupTitle>
           <SwitchRow
             icon={<Sun aria-hidden className="size-5 shrink-0" />}
             label="Keep the screen on"
@@ -106,7 +106,7 @@ export function SettingsSheet({
       ) : null}
 
       <section className="grid gap-1.5">
-        <h3 className={GROUP_TITLE}>Help</h3>
+        <GroupTitle>Help</GroupTitle>
         <SwitchRow
           icon={<CircleHelp aria-hidden className="size-5 shrink-0" />}
           label="Help and explanations"

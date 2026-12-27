@@ -31,6 +31,7 @@ import {
   COIN_NAMES,
   conditionsOf,
   type Coin,
+  DEATH_SAVE_NOTED,
   deathSave,
   dropToOneInstead,
   endConcentration,
@@ -52,7 +53,7 @@ import {
 } from '#/lib/player-sheet'
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { beastBlock, companionBlock } from '#/lib/player-sheet-companion'
-import { remember, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
+import { remember, saidOf, undoTo, type HistoryEntry } from '#/lib/player-sheet-history'
 import { turnTo } from '#/lib/player-sheet-motion'
 import { remindersFor, type PlayReminder, type PlayTrigger } from '#/lib/player-sheet-reminders'
 import { restLines, type RestLine } from '#/lib/player-sheet-rest'
@@ -136,8 +137,11 @@ const TOAST_MS = 9000
 const NO_PINS: readonly string[] = []
 const NO_CHECKS: NonNullable<PlayState['concentrationChecks']> = []
 
-/** What just changed, with the history entry that takes it back, when it can be. */
-type Toast = { message: string; note?: string; undo?: number }
+/**
+ * What just changed, with the history entry that takes it back, when it can be. `veiled` is what
+ * to say instead while the player hides how their death saves went.
+ */
+type Toast = { message: string; note?: string; undo?: number; veiled?: string }
 
 /** One action on the live sheet, as the store applies it. */
 type SheetChange = NonNullable<ReturnType<typeof changeOf>>
@@ -495,9 +499,14 @@ function PlaySheet({
       return
     }
     // What takes it back is the same change the other way round.
-    const remembered = remember(history, next.said, changeOf(next.state, state) ?? {})
+    const remembered = remember(history, next.said, changeOf(next.state, state) ?? {}, how?.veiled)
     setHistory(remembered)
-    setToast({ message: next.said, note: how?.note, undo: remembered[0]!.id })
+    setToast({
+      message: next.said,
+      note: how?.note,
+      undo: remembered[0]!.id,
+      veiled: how?.veiled,
+    })
     onApply([forward])
     if (!how?.fires) return
     if (how.fires === 'shortRest' || how.fires === 'longRest') {
@@ -739,7 +748,13 @@ function PlaySheet({
             dropToOne={dropToOne?.name}
             showSaves={settings.showDeathSaves}
             onShowSaves={(showDeathSaves) => onSetting({ showDeathSaves })}
-            onRoll={(roll) => act((current) => deathSave(current, roll, !settings.showDeathSaves))}
+            onRoll={(roll) =>
+              act(
+                (current) => deathSave(current, roll, !settings.showDeathSaves),
+                // A 20 gets you up for all to see; how any other went can be hidden afterwards too.
+                roll === 'twenty' ? undefined : { veiled: DEATH_SAVE_NOTED },
+              )
+            }
             onDropToOne={() => act((current) => dropToOneInstead(current, sheet, sheet.dropToOne!))}
             onUndoDeath={() => act(undoDeath)}
           />
@@ -831,8 +846,12 @@ function PlaySheet({
 
         {toast && !typing ? (
           <UndoToast
-            message={toast.message}
-            note={toast.note}
+            message={saidOf(
+              { said: toast.message, veiled: toast.veiled },
+              !settings.showDeathSaves,
+            )}
+            // A rule to remember is help: with help off the toast says only what was done.
+            note={help ? toast.note : undefined}
             aboveDock={hpControl === 'dock'}
             onUndo={toast.undo === undefined ? undefined : () => undo(toast.undo!)}
           />
@@ -919,6 +938,7 @@ function PlaySheet({
         {reviewing ? (
           <HistorySheet
             history={history}
+            veil={!settings.showDeathSaves}
             onUndo={(id) => {
               undo(id)
               setReviewing(false)

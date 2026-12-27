@@ -1,17 +1,16 @@
 import { Focus } from 'lucide-react'
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 
 import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
 import { EASE } from '#/lib/player-sheet-motion'
 import { changesAc } from '#/lib/player-sheet-rolls'
-import { cn } from '#/lib/utils'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
-import { castFlourish, pop, useChange } from './motion'
+import { castFlourish, play, pop, useChange } from './motion'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
 
@@ -78,14 +77,13 @@ export function CastButtons({
   children?: (chosen: CastOption | undefined) => ReactNode
 }) {
   const [picked, setPicked] = useState<string>()
-  /** Which way the last pick went along the ways to cast: what it does comes in from there. */
-  const [turned, setTurned] = useState<'up' | 'down'>()
   const [other, setOther] = useState(false)
   const best = suggestedCast(options)
   const protects = changesAc(spell.key)
   const asks = protects && spell.entry.range !== 'Self'
   const chosen = options.find((option) => idOf(option) === picked) ?? best ?? options[0]
   const ways = useRef<HTMLDivElement>(null)
+  const doesLine = useRef<HTMLParagraphElement>(null)
   const chosenId = chosen && idOf(chosen)
   // The fill pops into the way you pick, not when the spell opens.
   useChange(picked, () => pop(ways.current?.querySelector('[aria-pressed="true"]'), 0.9, EASE.snap))
@@ -115,19 +113,19 @@ export function CastButtons({
           onChoose={(id) => {
             const from = options.findIndex((option) => idOf(option) === chosenId)
             const to = options.findIndex((option) => idOf(option) === id)
-            if (to !== from) setTurned(to > from ? 'up' : 'down')
+            // What it does at the level picked comes in from the side you went: up from below.
+            // The line itself stays and is rewritten, so a screen reader says the new text.
+            if (to !== from)
+              play(doesLine.current, {
+                full: [{ offset: 0, opacity: 0, transform: `translateY(${to > from ? 8 : -8}px)` }],
+                calm: [{ offset: 0, opacity: 0 }],
+              })
             setPicked(id)
           }}
         />
       ) : null}
       {does ? (
-        <p
-          // What it does at the level picked comes in from the side you went: up from below.
-          key={turned && chosenId}
-          aria-live="polite"
-          style={{ '--ey': turned === 'up' ? '8px' : '-8px' } as CSSProperties}
-          className={cn('text-[17px] leading-snug font-bold', turned && 'sheet-enter')}
-        >
+        <p ref={doesLine} aria-live="polite" className="text-[17px] leading-snug font-bold">
           {does}
         </p>
       ) : null}

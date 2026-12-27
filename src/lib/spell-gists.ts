@@ -102,8 +102,10 @@ export const SPELL_GISTS: Readonly<Record<string, string>> = {
   ray_of_enfeeblement:
     'A creature that fails a Constitution save is weaker and deals 1d8 less damage.',
   ray_of_sickness: 'A sickly ray. If it hits, the target is also Poisoned.',
-  remove_curse: 'Ends every curse on a creature or object you touch.',
-  sanctuary: 'Anyone who targets the warded creature makes a Wisdom save first, or can’t.',
+  remove_curse:
+    'Ends every curse on a creature or object you touch. A cursed magic item keeps its curse but frees its owner.',
+  sanctuary:
+    'Anyone who attacks the warded creature, or aims a damaging spell at it, makes a Wisdom save first, or can’t.',
   searing_smite: 'Your hit sets the target on fire. It burns each turn until it makes its save.',
   shield: 'Gives you +5 AC until your next turn, also against the attack that triggers it.',
   shield_of_faith: 'Gives a creature you choose +2 AC.',

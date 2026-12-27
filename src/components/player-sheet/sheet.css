@@ -10,7 +10,12 @@
  *
  * Everything that moves is written under `data-motion`, never under the phone's own
  * reduced-motion query: the player's Animations setting decides, and `off` has no rules at all.
- * Only transform and opacity animate.
+ * Only transform and opacity animate. What moves once as it arrives is played by script
+ * (`ENTER` in motion.ts), so nothing here starts over when the setting changes.
+ *
+ * Only the sheet's page links this file (src/routes/play.tsx). It stands outside every layer, so
+ * a rule here beats a utility class on the same element whatever the order: a class of this file
+ * sets nothing that the elements it is on also set with a utility.
  */
 
 /* ---------------------------------------------------------------- Paper and ink */
@@ -46,9 +51,31 @@ html[data-sheet] {
   --ease-thunk: cubic-bezier(0.3, 1.5, 0.5, 1);
   --ease-out: cubic-bezier(0.4, 0, 1, 1);
 
+  /*
+   * The colour of each concept, for what a change leaves for a moment (a wash, a spark). Written
+   * out here, the 400 shade of the palette the classes use, so this file needs nothing from the
+   * site's stylesheet.
+   */
+  --sheet-hurt: oklch(70.4% 0.191 22.216);
+  --sheet-heal: oklch(76.5% 0.177 163.223);
+  --sheet-temp: oklch(74.6% 0.16 232.661);
+  --sheet-cond: oklch(82.8% 0.189 84.429);
+  --sheet-hold: oklch(71.4% 0.203 305.504);
+
   -webkit-tap-highlight-color: transparent;
   /* Taps are taps: no wait to see whether a second one makes it a zoom. */
   touch-action: manipulation;
+}
+
+/*
+ * On paper and its tinted grounds, four damage types' inks (acid, fire, poison, radiant) are too
+ * pale to read: here they are a shade darker. The site's other pages keep theirs.
+ */
+html[data-sheet]:not(.dark) {
+  --color-lime-700: oklch(45.3% 0.124 130.933);
+  --color-orange-700: oklch(47% 0.157 37.304);
+  --color-green-700: oklch(44.8% 0.119 151.328);
+  --color-amber-700: oklch(47.3% 0.137 46.201);
 }
 
 html.dark[data-sheet] {
@@ -146,6 +173,11 @@ html[data-motion='full'] .sheet-key:active:not(:disabled) {
   box-shadow: 0 0 0 0 var(--key-edge);
   transition-duration: 0ms;
 }
+/* Where nothing travels, a pressed key says so in colour: its edge goes and it takes a tint. */
+html[data-motion='calm'] .sheet-key:active:not(:disabled),
+html[data-motion='off'] .sheet-key:active:not(:disabled) {
+  box-shadow: inset 0 0 0 99px color-mix(in oklab, currentColor 10%, transparent);
+}
 
 /* A row answers the thumb with a tint, at once. */
 .sheet-row:active {
@@ -206,6 +238,10 @@ html[data-motion='full'] .sheet-vial > .ghost {
 }
 html[data-motion='calm'] .sheet-vial > .ghost {
   transition: transform 0ms linear 320ms;
+}
+/* A change you took back was never lost: no ghost. */
+html[data-motion] [data-undone] .sheet-vial > .ghost {
+  transition: none;
 }
 
 /* ---------------------------------------------------------------- Slots: coals */
@@ -349,59 +385,12 @@ html[data-motion='full'] .sheet-turn {
 /* ---------------------------------------------------------------- Entrances */
 
 /*
- * One entrance for anything that arrives: it comes from --ex / --ey at --es and settles. Calm
- * only fades. Nothing has an exit: what goes, goes at once.
+ * What arrives (a toast, a sheet, what opens under a row) is played once by script as it is put
+ * on the page: `ENTER` in motion.ts. Only the wake of a row's icon is left to the stylesheet.
  */
-@keyframes sheet-enter {
-  from {
-    opacity: 0;
-    transform: translate(var(--ex, 0px), var(--ey, 0px)) scale(var(--es, 1));
-  }
-}
-@keyframes sheet-fade {
-  from {
-    opacity: 0;
-  }
-}
-/*
- * It keeps its last frame, which is the element as it is: an entrance that let go when it was
- * over would have the page laid out once more for every toast, sheet and opened row.
- */
-html[data-motion='full'] .sheet-enter {
-  animation: sheet-enter var(--enter-ms, var(--m-swift)) var(--enter-ease, var(--ease-snap)) both;
-}
-html[data-motion='calm'] .sheet-enter {
-  animation: sheet-fade var(--m-tick) linear both;
-}
-/* What rises from the bottom edge: the toast and the sheets that open over the page. */
-.sheet-rise {
-  --ey: 100%;
-  --enter-ms: var(--m-settle);
-}
-.sheet-toast {
-  --ey: 14px;
-}
-html[data-motion='full'] .sheet-dim,
-html[data-motion='calm'] .sheet-dim {
-  animation: sheet-fade var(--m-swift) linear both;
-}
-
-/* What opens under a row settles in from the row. Closing is at once. */
-.sheet-open {
-  --ey: -6px;
-  --enter-ease: var(--ease-snap);
-}
-/* What opens over the sheet, from the bar it hangs under. */
+/* What opens over the sheet grows from the bar it hangs under. */
 .sheet-drop {
-  --ey: -8px;
-  --es: 0.97;
   transform-origin: top center;
-}
-/* A card that arrives at the top of the panel: what a rest gave back, what to remember now. */
-.sheet-card {
-  --ey: -10px;
-  --enter-ms: var(--m-settle);
-  --enter-ease: var(--ease-thunk);
 }
 /* The row's icon wakes as its row opens. */
 @keyframes sheet-wake {
@@ -411,17 +400,6 @@ html[data-motion='calm'] .sheet-dim {
 }
 html[data-motion='full'] [aria-expanded='true'] > [data-tile] {
   animation: sheet-wake var(--m-swift) var(--ease-snap);
-}
-
-/* Lines that arrive one after the other, such as what a rest gave back: `--i` is the line. */
-html[data-motion='full'] .sheet-lines > * {
-  --ey: 6px;
-  animation: sheet-enter var(--m-swift) var(--ease-snap) both;
-  animation-delay: calc(min(var(--i, 0), 8) * 40ms);
-}
-html[data-motion='calm'] .sheet-lines > * {
-  animation: sheet-fade var(--m-tick) linear both;
-  animation-delay: calc(min(var(--i, 0), 8) * 40ms);
 }
 
 /* ---------------------------------------------------------------- What a change leaves for a moment */
@@ -436,29 +414,31 @@ html[data-motion='calm'] .sheet-lines > * {
   background: var(--primary);
 }
 .sheet-wash[data-tone='hurt'] {
-  background: var(--color-red-400);
+  background: var(--sheet-hurt);
 }
 .sheet-wash[data-tone='heal'] {
-  background: var(--color-emerald-400);
+  background: var(--sheet-heal);
 }
 .sheet-wash[data-tone='temp'] {
-  background: var(--color-sky-400);
+  background: var(--sheet-temp);
 }
 .sheet-wash[data-tone='cond'] {
-  background: var(--color-amber-400);
+  background: var(--sheet-cond);
 }
 .sheet-wash[data-tone='conc'] {
-  background: var(--color-purple-400);
+  background: var(--sheet-hold);
 }
 
 /*
- * A number that lifts off a count that changed: a mark that stands on top of the count and shows
- * nothing until `lift()` writes the change into it.
+ * A number that lifts off a count that changed: a mark at the end of the count's line that shows
+ * nothing until `lift()` writes the change into it. The line it is on is its frame, and it stays
+ * inside it.
  */
 .sheet-lift {
   position: absolute;
-  bottom: calc(100% - 3px);
-  left: 0;
+  top: 50%;
+  right: 0;
+  margin-top: -0.5em;
   font-size: 17px;
   font-weight: 800;
   line-height: 1;
@@ -468,17 +448,17 @@ html[data-motion='calm'] .sheet-lines > * {
   opacity: 0;
   /* Readable over whatever it crosses. */
   text-shadow:
-    0 0 2px var(--background),
-    0 0 5px var(--background);
+    0 0 2px var(--card),
+    0 0 5px var(--card);
 }
 
 /* ---------------------------------------------------------------- Concentration: the ring */
 
 html[data-sheet] {
-  --sheet-conc: var(--color-purple-600);
+  --sheet-conc: oklch(55.8% 0.288 302.321);
 }
 html.dark[data-sheet] {
-  --sheet-conc: var(--color-purple-400);
+  --sheet-conc: var(--sheet-hold);
 }
 /* A ring round the mark of the spell you hold. While a save is asked for, it stands open. */
 .sheet-ring {
@@ -492,14 +472,12 @@ html.dark[data-sheet] {
   border-top-color: transparent;
   transform: rotate(45deg);
 }
-/* It closes round the mark when you start, and snaps shut again when you keep the spell. */
+/*
+ * It snaps shut again when you keep the spell. Closing round the mark as you start to hold a
+ * spell is played by the section itself, so a sheet that loads while you concentrate stays still.
+ */
 html[data-motion='full'] .sheet-ring {
-  --es: 1.9;
   transition: transform var(--m-settle) var(--ease-thunk);
-  animation: sheet-enter var(--m-settle) var(--ease-thunk) backwards;
-}
-html[data-motion='calm'] .sheet-ring {
-  animation: sheet-fade var(--m-swift) linear backwards;
 }
 
 /* ---------------------------------------------------------------- A choice that is picked */
@@ -566,6 +544,11 @@ html[data-motion='calm'] .sheet-pick {
  * while the header is marked as arriving: an animation that stayed on these would keep their own
  * transitions off the compositor for good.
  */
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes sheet-portrait-in {
   from {
     opacity: 0;
@@ -604,8 +587,8 @@ html[data-motion='full'] [data-arrive] .sheet-vial > .temp {
 html[data-sheet] .sheet-bones {
   display: block;
 }
+/* Each bone takes its corners from a utility class. */
 .sheet-bone {
   display: block;
-  border-radius: 0.5rem;
   background: var(--muted);
 }

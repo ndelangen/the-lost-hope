@@ -121,31 +121,35 @@ export const SheetHeader = memo(function SheetHeader({
   const hpLost = useRef<HTMLElement>(null)
   const hpGained = useRef<HTMLElement>(null)
   const tempLift = useRef<HTMLElement>(null)
+  const hpHint = useRef<HTMLSpanElement>(null)
   const acNumber = useRef<HTMLElement>(null)
   const undoIcon = useRef<SVGSVGElement>(null)
-  // What happens to you shows where you look for it, whoever changed it: you, an undo or the DM.
-  const vitals = useMemo(() => ({ hp, temp }), [hp, temp])
-  useChange(vitals, (before, now) =>
+  // What happens to you shows where you look for it, whoever changed it: you or the DM. A change
+  // you take back is no hit and no healing: the arrow turns back once and the numbers only tick.
+  // A change added counts the history up and has its own moment.
+  const shown = useMemo(() => ({ hp, temp, changes }), [hp, temp, changes])
+  useChange(shown, (before, now) => {
+    const undone = now.changes < before.changes
+    if (undone) turnBack(undoIcon.current)
+    if (now.hp === before.hp && now.temp === before.temp) return
     vitalsMoment(
       {
         number: hpNumber.current,
         lost: hpLost.current,
         gained: hpGained.current,
         temp: tempLift.current,
+        hint: hpHint.current,
       },
       vitalsChange(before, now, maxHp),
-    ),
-  )
+      undone,
+    )
+  })
   // The ring turns shut and the vial fills once, as the sheet takes the place of its bones.
   useLayoutEffect(() => flagFor(header.current, 'arrive', '', DURATION.grand), [])
   useChange(life, (_, now) => {
     if (now === 'up') relight(header.current?.querySelector('[data-life]'))
   })
   useChange(ac, (before, now) => tick(acNumber.current, now > before ? 'up' : 'down'))
-  // An undo turns the arrow back once. A change added only counts up: it has its own moment.
-  useChange(changes, (before, now) => {
-    if (now < before) turnBack(undoIcon.current)
-  })
   // What sticks below the header (the spell slots) needs to know where it ends.
   useLayoutEffect(() => {
     const root = document.documentElement
@@ -191,7 +195,7 @@ export const SheetHeader = memo(function SheetHeader({
               aria-live="polite"
               className={cn(
                 'flex items-center gap-1 text-xs font-semibold',
-                unsaved ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground',
+                unsaved ? TONE_TEXT.cond : 'text-muted-foreground',
               )}
             >
               {offline ? (
@@ -245,56 +249,59 @@ export const SheetHeader = memo(function SheetHeader({
             // Where a hit, healing and temp HP show: see `vitalsMoment`.
             data-hp
             className={cn(
-              'bg-card relative grid min-h-[62px] min-w-0 flex-1 gap-1.5 rounded-2xl border-2 px-3 py-2 text-left',
+              // Its own width decides whether the hint fits on the line.
+              '@container bg-card relative grid min-h-[62px] min-w-0 flex-1 gap-1.5 rounded-2xl border-2 px-3 py-2 text-left',
               onTogglePad && 'sheet-key cursor-pointer',
               padOpen && 'border-emerald-400',
             )}
           >
-            <span className="flex items-baseline gap-2 whitespace-nowrap">
+            {/* One line where there is room for it; on a narrow phone the temp HP goes below. */}
+            <span className="relative flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <Heart
                 aria-hidden
                 className={cn('size-5 shrink-0 self-center', TONE_TEXT[low ? 'hurt' : 'heal'])}
               />
-              <span className="relative">
-                <span
-                  ref={hpNumber}
-                  className={cn(
-                    'inline-block text-[30px] leading-none font-extrabold tabular-nums',
-                    low && TONE_TEXT.hurt,
-                  )}
-                >
-                  {hp}
-                </span>
-                {/* What you lose and gain lifts off the number from here. */}
-                <b ref={hpLost} aria-hidden className={cn('sheet-lift', TONE_TEXT.hurt)} />
-                <b ref={hpGained} aria-hidden className={cn('sheet-lift', TONE_TEXT.heal)} />
+              <span
+                ref={hpNumber}
+                className={cn(
+                  'inline-block text-[30px] leading-none font-extrabold tabular-nums',
+                  low && TONE_TEXT.hurt,
+                )}
+              >
+                {hp}
               </span>
-              <span className="text-muted-foreground relative tabular-nums">
+              <span className="text-muted-foreground whitespace-nowrap tabular-nums">
                 / {maxHp} HP
-                {/* And your temp HP from where it is written. */}
-                <b
-                  ref={tempLift}
-                  aria-hidden
-                  className={cn('sheet-lift left-[calc(100%+0.5rem)]', TONE_TEXT.temp)}
-                />
               </span>
               {temp ? (
                 <span
                   data-temp
                   className={cn(
-                    'inline-flex items-center gap-[3px] text-sm font-bold tabular-nums',
+                    'inline-flex items-center gap-[3px] text-sm font-bold whitespace-nowrap tabular-nums',
                     TONE_TEXT.temp,
                   )}
                 >
                   <ShieldPlus aria-hidden className="size-[15px]" />+{temp} temp
                 </span>
               ) : null}
-              {/* With temp HP on the line there is no room for the hint, and no need. */}
+              {/* With temp HP on the line there is no room for the hint, and no need; nor is
+                  there on a narrow phone, where the box only shows it when it fits. */}
               {onTogglePad && (padOpen || !temp) ? (
-                <span className="text-muted-foreground ml-auto text-[13px]">
+                <span
+                  ref={hpHint}
+                  className={cn(
+                    'text-muted-foreground ml-auto text-[13px] whitespace-nowrap',
+                    !padOpen && 'hidden @[15.5rem]:inline',
+                  )}
+                >
                   {padOpen ? 'Close' : 'Tap to change'}
                 </span>
               ) : null}
+              {/* What you lose and gain lifts at the end of the line and stays inside the box:
+                  one mark for each colour, and the hint steps aside for them. */}
+              <b ref={hpLost} aria-hidden className={cn('sheet-lift', TONE_TEXT.hurt)} />
+              <b ref={hpGained} aria-hidden className={cn('sheet-lift', TONE_TEXT.heal)} />
+              <b ref={tempLift} aria-hidden className={cn('sheet-lift', TONE_TEXT.temp)} />
             </span>
             {/* The vial: what you lost a moment ago, your temp HP on the end, and what you have. */}
             <span className="sheet-vial">

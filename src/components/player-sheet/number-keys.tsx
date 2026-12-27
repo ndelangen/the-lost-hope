@@ -1,9 +1,6 @@
 import { Delete } from 'lucide-react'
-import { useRef } from 'react'
 
 import { cn } from '#/lib/utils'
-
-import { pop, useChange } from './motion'
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 const KEY =
@@ -12,6 +9,9 @@ const KEY =
 /**
  * The sheet's own number keys, with the amount typed so far above them. It never opens the
  * phone's keyboard. Amounts stop at three digits.
+ *
+ * A digit is the tap made most often in a fight, so it stays the cheapest: the key travels under
+ * the thumb and the amount is simply there.
  */
 export function NumberKeys({
   digits,
@@ -20,9 +20,6 @@ export function NumberKeys({
   digits: string
   onDigits: (digits: string) => void
 }) {
-  const amount = useRef<HTMLSpanElement>(null)
-  // Each key you press lands in the amount.
-  useChange(digits, (before, now) => pop(amount.current, now.length < before.length ? 0.92 : 1.1))
   return (
     <>
       <output
@@ -32,7 +29,7 @@ export function NumberKeys({
           !digits && 'text-muted-foreground',
         )}
       >
-        <span ref={amount}>{digits || '0'}</span>
+        {digits || '0'}
       </output>
       <div className="grid grid-cols-3 gap-1.5">
         {DIGITS.map((digit) => (

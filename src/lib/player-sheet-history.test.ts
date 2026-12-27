@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { HISTORY_LIMIT, remember, undoTo, type HistoryEntry } from './player-sheet-history'
+import { HISTORY_LIMIT, remember, saidOf, undoTo, type HistoryEntry } from './player-sheet-history'
 
 /** The change that takes back losing this many hit points. */
 const back = (hp: number) => ({ step: { hp } })
@@ -25,5 +25,17 @@ describe('the undo history', () => {
     expect(undone.changes).toEqual([back(3), back(2)])
     expect(undone.history.map((entry) => entry.said)).toEqual(['one'])
     expect(undoTo(history, 99)).toBeUndefined()
+  })
+
+  it('says a veiled change in its veiled words only while the player hides them', () => {
+    const [save, hit] = remember(
+      remember([], 'You took 4 damage.', back(4)),
+      'Death save: failure.',
+      {},
+      'Death save noted.',
+    )
+    expect(saidOf(save!, false)).toBe('Death save: failure.')
+    expect(saidOf(save!, true)).toBe('Death save noted.')
+    expect(saidOf(hit!, true)).toBe('You took 4 damage.')
   })
 })
