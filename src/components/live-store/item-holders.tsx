@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { EntityReference } from '#/components/entity-reference'
 import { Button } from '#/components/ui/button'
 import pcRecords from '#/data/pcs/_index'
+import vehicleRecords from '#/data/vehicles/_index'
 import type { EntityRef } from '#/definitions/kind'
 import { canSaveRecords, saveRecordEdits, type RecordEdit } from '#/lib/dev-records'
 import { campaignPickablePcs } from '#/lib/play-pickable'
@@ -16,11 +17,11 @@ import { LiveStoreProvider } from './live-store-provider'
 type ItemHoldersProps = {
   /** The campaign item, by its key. */
   item: string
-  /** What shows when no PC holds it. */
+  /** What shows when no PC holds it and it is in no hold. */
   fallback: ReactNode
 }
 
-/** The PCs who hold a campaign item, read live from their sheets. */
+/** The PCs who hold a campaign item and the ships with it in the hold, read live. */
 export function ItemHolders(props: ItemHoldersProps) {
   return (
     <LiveStoreProvider>
@@ -30,27 +31,49 @@ export function ItemHolders(props: ItemHoldersProps) {
 }
 
 function HolderList({ item, fallback }: ItemHoldersProps) {
-  const holders = useQuery(api.sheets.holders, { item: { ref: 'item', key: item } })
-  if (holders === undefined) return <p className="text-muted-foreground text-sm">Checking…</p>
-  if (holders.length === 0) return fallback
+  const pcs = useQuery(api.sheets.holders, { item: { ref: 'item', key: item } })
+  const holds = useQuery(api.holds.all)
+  if (!pcs || !holds) return <p className="text-muted-foreground text-sm">Checking…</p>
+  const ships = holds
+    .map(({ vehicle, inventory }) => ({
+      vehicle,
+      count: inventory
+        .filter((entry) => entry.item.ref === 'item' && entry.item.key === item)
+        .reduce((total, entry) => total + entry.count, 0),
+    }))
+    .filter(({ count }) => count > 0)
+  if (pcs.length === 0 && ships.length === 0) return fallback
   return (
     <ul className="grid gap-1">
-      {holders.map(({ pc, count }) => (
-        <li key={pc} className="flex items-baseline gap-1.5 text-sm">
-          <PcLink pc={pc} />
-          {count > 1 ? <span className="text-muted-foreground">×{count}</span> : null}
-        </li>
+      {pcs.map(({ pc, count }) => (
+        <Holder key={pc} kind="pc" id={pc} records={pcRecords} count={count} />
+      ))}
+      {ships.map(({ vehicle, count }) => (
+        <Holder key={vehicle} kind="vehicle" id={vehicle} records={vehicleRecords} count={count} />
       ))}
     </ul>
   )
 }
 
-/** A PC by registry key, linked to their page. */
-function PcLink({ pc }: { pc: string }) {
-  const record = Object.hasOwn(pcRecords, pc)
-    ? (pcRecords as Readonly<Record<string, { slug: string; name: string }>>)[pc]
-    : undefined
-  return record ? <EntityReference kind="pc" slug={record.slug} /> : <span>{pc}</span>
+/** A holder by registry key, linked to their page, with how many they hold. */
+function Holder({
+  kind,
+  id,
+  records,
+  count,
+}: {
+  kind: 'pc' | 'vehicle'
+  id: string
+  records: Readonly<Record<string, { slug: string }>>
+  count: number
+}) {
+  const record = Object.hasOwn(records, id) ? records[id] : undefined
+  return (
+    <li className="flex items-baseline gap-1.5 text-sm">
+      {record ? <EntityReference kind={kind} slug={record.slug} /> : <span>{id}</span>}
+      {count > 1 ? <span className="text-muted-foreground">×{count}</span> : null}
+    </li>
+  )
 }
 
 type DmItemHoldersProps = {
@@ -61,7 +84,7 @@ type DmItemHoldersProps = {
 }
 
 /**
- * The DM's view of who holds a campaign item: the PCs from their live sheets, and in dev a way to
+ * The DM's view of who holds a campaign item: the PCs and ships from the live store, and in dev a way to
  * give it to one, which takes it from its NPC holder in the data at the same time.
  */
 export function DmItemHolders(props: DmItemHoldersProps) {
@@ -70,7 +93,7 @@ export function DmItemHolders(props: DmItemHoldersProps) {
       <div className="grid gap-2">
         <HolderList
           item={props.item}
-          fallback={<p className="text-muted-foreground text-sm">No PC</p>}
+          fallback={<p className="text-muted-foreground text-sm">Nobody in the party</p>}
         />
         {canSaveRecords ? <GiveToPc {...props} /> : null}
       </div>

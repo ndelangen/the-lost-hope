@@ -14,7 +14,7 @@ export default createItem({
     [
       'A greenish-brown Bag of Holding, distinct from the lost blue ',
       refs.items.bag_of_holding,
-      '. Its purchase is fully paid. No special frozen-time or random-effect properties have been established for this replacement.',
+      '. It cost 5,500 gold, fully paid. No special frozen-time or random-effect properties have been established for this replacement.',
     ],
   ],
 })

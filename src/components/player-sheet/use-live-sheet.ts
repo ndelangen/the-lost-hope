@@ -3,6 +3,7 @@ import { useConvexConnectionState, useMutation, useQuery } from 'convex/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { liveStore } from '#/components/live-store/live-store-provider'
+import { isShip, vehicleOf } from '#/lib/bag-owners'
 import type { Coin } from '#/lib/player-sheet'
 import { countedAt, UNRECORDED_MAX_HP } from '#/lib/player-sheet-store'
 import { same } from '#/lib/same'
@@ -80,6 +81,16 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
       // The store will refuse it too, and say why.
     }
   })
+  const sendAboard = useMutation(api.holds.stow).withOptimisticUpdate((local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.pc })
+    if (!current) return
+    try {
+      const { rest } = takeOut(current.inventory, args.id, args.count)
+      local.setQuery(api.sheets.get, { pc: args.pc }, { ...current, inventory: rest })
+    } catch {
+      // The store will refuse it too, and say why.
+    }
+  })
   const sendCoins = useMutation(api.sheets.giveCoins).withOptimisticUpdate((local, args) => {
     const current = local.getQuery(api.sheets.get, { pc: args.from })
     if (!current || current.coins[args.coin] < args.amount) return
@@ -137,26 +148,41 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     }, SLOW_MS)
   }, [])
 
+  const wait = useCallback(
+    <Result>(write: Promise<Result>) => {
+      tally(1)
+      return write.finally(() => tally(-1))
+    },
+    [tally],
+  )
+
+  const track = useCallback(
+    (write: Promise<unknown>) => {
+      wait(write).catch(() => setRefused((count) => count + 1))
+    },
+    [wait],
+  )
+
   const apply = useCallback(
     (changes: readonly SheetChange[]) => {
-      if (!changes.length) return
-      tally(1)
-      change({ pc, changes: [...changes] })
-        .catch(() => setRefused((refusals) => refusals + 1))
-        .finally(() => tally(-1))
+      if (changes.length) track(change({ pc, changes: [...changes] }))
     },
-    [change, tally, pc],
+    [change, pc, track],
   )
 
   const give = useCallback(
     (to: string, id: string, count: number, unique: boolean) =>
-      sendGift({ from: pc, to, id, count, unique }),
-    [sendGift, pc],
+      wait<unknown>(
+        isShip(to)
+          ? sendAboard({ vehicle: vehicleOf(to), pc, id, count, unique })
+          : sendGift({ from: pc, to, id, count, unique }),
+      ),
+    [sendGift, sendAboard, pc, wait],
   )
 
   const giveCoins = useCallback(
-    (to: string, coin: Coin, amount: number) => sendCoins({ from: pc, to, coin, amount }),
-    [sendCoins, pc],
+    (to: string, coin: Coin, amount: number) => wait(sendCoins({ from: pc, to, coin, amount })),
+    [sendCoins, pc, wait],
   )
 
   // The store confirms every change by sending the sheet again. When that says what the screen
@@ -174,7 +200,11 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     /** The stored sheet, undefined while it loads or is being created. */
     fields,
     apply,
-    /** Hand some of an entry to another PC; it fails when the store refuses. */
+    /** Counts another write among the ones not saved yet, and says so when it is refused. */
+    track,
+    /** Counts another write among the ones not saved yet; the caller says when it is refused. */
+    wait,
+    /** Hand some of an entry to another PC, or put it in a ship's hold; it fails when the store refuses. */
     give,
     /** Hand coins of one kind to another PC; it fails when the store refuses. */
     giveCoins,

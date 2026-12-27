@@ -1,7 +1,9 @@
 import effectRecords from '#/data/effects/_index'
 import suggestions from '#/data/suggestions/_index'
+import vehicleRecords from '#/data/vehicles/_index'
 import type { Effect as CampaignEffect } from '#/definitions/effect'
 
+import { partyShips } from './bag-owners'
 import { contentToText, items } from './campaign'
 import { loadAllEquipment } from './library-equipment'
 import { loadAllMagicItems } from './library-magic-items'
@@ -49,6 +51,7 @@ export async function buildPlayPack(key: string): Promise<Omit<PlayPack, 'build'
     spells,
     effects,
     ...(companion ? { companion } : {}),
+    ships: partyShips(vehicleRecords).map(({ key: ship, name }) => ({ key: ship, name })),
     suggestions: suggestions.find(({ pc }) => pc.key === key)?.suggestions ?? [],
   }
 }

@@ -17,7 +17,9 @@ export default createEvent({
     ],
     [
       refs.pcs.auren,
-      ' found metallic flecks and a dark energy in the crystal, and suspected the infusion was distorting time. The party barred every door but the one they had come through and took a long rest in there, while hardly any time passed outside.',
+      ' found metallic flecks and a dark energy in the crystal, and suspected the infusion was distorting time. The party barred every door but the one they had come through and took a long rest in there, while hardly any time passed outside. ',
+      refs.pcs.auren,
+      ' used up his four captured shields to heal.',
     ],
     [
       refs.pcs.cassian_veyl,

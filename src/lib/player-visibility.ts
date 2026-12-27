@@ -56,6 +56,7 @@ type PlayerVisibleKeys = {
  * - Any other record is visible once a visible event references it outside its DM fields. That
  *   event is the record's first recorded appearance.
  * - Confirmed landmarks on the public maps can be visible before an event references them.
+ * - A visible vehicle makes the items its own page names visible: what its guns fire, its stores.
  * - A visible location makes its parent locations visible, and the vehicle it is aboard.
  */
 export function playerVisibleKeys(registries: SourceRegistries): PlayerVisibleKeys {
@@ -97,6 +98,12 @@ export function playerVisibleKeys(registries: SourceRegistries): PlayerVisibleKe
   for (const key of visible.location) {
     const aboard = (registries.location[key] as { aboard?: { key: string } }).aboard
     if (aboard && Object.hasOwn(registries.vehicle, aboard.key)) visible.vehicle.add(aboard.key)
+  }
+
+  for (const key of visible.vehicle) {
+    for (const ref of collectReferences(stripDmFields('vehicle', registries.vehicle[key]!))) {
+      if (ref.ref === 'item' && Object.hasOwn(registries.item, ref.key)) visible.item.add(ref.key)
+    }
   }
 
   return visible

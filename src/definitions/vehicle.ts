@@ -64,6 +64,9 @@ export type VehicleSize = z.infer<typeof VehicleSize>
 export const VehicleWeapon = z.strictObject({
   count: z.number().int().positive(),
   weapon: z.string().trim().min(1).describe('What it is, e.g. `cannon` or `harpoon gun`'),
+  ammunition: entityRefOf('item')
+    .optional()
+    .describe('The item it uses up one of with every shot, kept in the hold'),
   deck: entityRefOf('location')
     .optional()
     .describe('The deck it is mounted on, when that deck has a map'),

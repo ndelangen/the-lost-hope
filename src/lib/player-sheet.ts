@@ -1001,11 +1001,11 @@ export function addItem(
 }
 
 /** Take an entry out of the bag. A container goes only once it is empty. */
-export function removeItem(state: PlayState, id: string, name: string): Change {
+export function removeItem(state: PlayState, id: string, name: string, bag = 'your bag'): Change {
   if (inside(state, id).length) return say(state, `Empty ${name} first.`)
   return say(
     { ...state, bag: state.bag.filter((entry) => entry.id !== id) },
-    `${name} is out of your bag.`,
+    `${name} is out of ${bag}.`,
   )
 }
 
@@ -1067,11 +1067,12 @@ export function moveItem(
   to: { id: string; name: string },
   name: string,
   container: boolean,
+  loose = 'onto you',
 ): Change {
   const moving = state.bag.find((entry) => entry.id === id)
   if (!moving || moving.in === to.id || to.id === id || outward(state, to.id).includes(id))
     return say(state)
-  const said = `Moved ${name} ${to.id === ON_YOU ? 'onto you' : `to ${to.name}`}.`
+  const said = `Moved ${name} ${to.id === ON_YOU ? loose : `to ${to.name}`}.`
   if (container)
     return say(
       {

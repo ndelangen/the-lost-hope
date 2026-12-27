@@ -74,7 +74,9 @@ export const companion = v.object({
   spent: v.record(v.string(), v.number()),
 })
 
-/** Where a character keeps what they wear or hold. Every other container is an item. */
+/**
+ * The top of a bag: on the character, or loose in a ship's hold. Every other container is an item.
+ */
 export const ON_YOU = 'on-you'
 
 /**
@@ -150,6 +152,14 @@ export const sheet = v.object({
 export type Sheet = Infer<typeof sheet>
 export type SheetFields = Omit<Sheet, 'pc' | 'updatedAt'>
 
+/** What is in a ship's hold: items only, so a purse stays with a character. */
+export const hold = v.object({
+  /** The vehicle's campaign key, e.g. `little_purple` for `refs.vehicles.little_purple`. */
+  vehicle: v.string(),
+  inventory: v.array(inventoryEntry),
+  updatedAt: v.number(),
+})
+
 /** Where a change to a bag was made: the PC's own sheet at /play, or the DM's pages. */
 export const bagLogSource = v.union(v.literal('player'), v.literal('dm'))
 
@@ -164,19 +174,27 @@ export const bagChange = v.object({
   }),
 })
 
-/**
- * One change to what a PC holds. The bag at an earlier moment is the live one with every later
- * entry taken back, so no copies of whole bags are kept.
- */
-export const bagLogEntry = v.object({
-  pc: v.string(),
+const bagLogFields = {
   /** In milliseconds since the epoch. */
   at: v.number(),
   source: bagLogSource,
-  /** The other PC, when one handed it to the other. */
+  /** The PC on the other side, when one handed it to or got it from them. */
   other: v.optional(v.string()),
+  /** The ship on the other side, when it went into or came out of her hold. */
+  otherVehicle: v.optional(v.string()),
+  /** The id of the earlier entry this one takes back, when the DM took a change back. */
+  undoes: v.optional(v.string()),
   ...bagChange.fields,
-})
+}
+
+/**
+ * One change to what a PC holds or what is in a ship's hold. The bag at an earlier moment is the
+ * live one with every later entry taken back, so no copies of whole bags are kept.
+ */
+export const bagLogEntry = v.union(
+  v.object({ pc: v.string(), ...bagLogFields }),
+  v.object({ vehicle: v.string(), ...bagLogFields }),
+)
 export type BagLogEntry = Infer<typeof bagLogEntry>
 export type BagLogSource = Infer<typeof bagLogSource>
 export type BagChange = Infer<typeof bagChange>
@@ -498,6 +516,10 @@ export const sheetChange = v.object({
 
 export type SheetChange = Infer<typeof sheetChange>
 
+/** One action on a ship's hold: the part of a sheet's change that moves items. */
+export const holdChange = sheetChange.pick('items', 'moves')
+export type HoldChange = Infer<typeof holdChange>
+
 const STEPPED = ['hp', 'tempHp', 'spentPactSlots', 'exhaustion', 'dmTokens', 'curseTokens'] as const
 const COUNTERS = ['spentSlots', 'spentUses', 'spentPools', 'spentHitDice'] as const
 const COIN_KINDS = ['cp', 'sp', 'gp', 'pp'] as const
@@ -561,6 +583,34 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
   }
   checkFields(next)
   return next
+}
+
+/**
+ * A hold's inventory after a change, by the same rules as a character's. Everyone shares a hold, so
+ * what a change takes may be gone by now: it is refused whole then, or a move would put things in a
+ * chest that someone else already has.
+ */
+export function applyHoldChange(inventory: InventoryEntry[], change: HoldChange): InventoryEntry[] {
+  checkEnough({ inventory, coins: freshSheet(0).coins }, change)
+  return applyChange({ ...freshSheet(0), inventory }, change, 0).inventory
+}
+
+/**
+ * Refuses a change that takes more items or coins than the sheet has. `applyChange` stops at zero,
+ * which is right for one sheet but would make goods out of nothing when another sheet gets them.
+ */
+export function checkEnough(
+  { inventory, coins }: Pick<SheetFields, 'inventory' | 'coins'>,
+  change: SheetChange,
+): void {
+  for (const { id, by } of change.items ?? []) {
+    const has = inventory.find((entry) => entry.id === id)?.count ?? 0
+    if (has + by < 0) throw new Error(`Can't give ${-by} of ${has}`)
+  }
+  for (const kind of COIN_KINDS) {
+    const by = change.coins?.[kind] ?? 0
+    if (coins[kind] + by < 0) throw new Error(`Not enough: ${coins[kind]} ${kind}`)
+  }
 }
 
 const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)

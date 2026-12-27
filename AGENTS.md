@@ -85,6 +85,18 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
   `carriedBy` name NPCs and groups, never a PC. Item and PC pages read PC holders through
   `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
   chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
+- The store logs what comes into and leaves each bag and purse (table `bagLog`, steps only, never
+  whole bags). `/dm/bags` is the DM's board over it: every PC's bag to edit, what a period changed
+  marked on the items, and the audit with each change to take back. Its periods, net totals and
+  take-backs are pure functions in `src/lib/bag-log.ts`; the board and the DM's edits are in
+  `src/lib/dm-bags.ts`. The items the party has come across, held or not, come from played events
+  (`src/lib/dm-item-stories.ts`). The DM's writes go through `sheets.changeSeveral` with `source: 'dm'`; a
+  change made through Play as is logged as the player's.
+- A ship of the party's has a hold (table `holds`, by the vehicle's key), which every player and the
+  DM share: an inventory like a PC's, without coins or attunement. `convex/holds.ts` changes it and
+  hands things between a hold and a PC, `/play` shows it under Bag, and `/dm/bags` as a band above
+  the bags. `src/lib/bag-owners.ts` gives PCs and ships one id each and says which ships have a hold.
+  A gun's shot is its `ammunition`, an item ref on the vehicle.
 - A release deploys the store first and then the site (see Releases), so the store's functions are
   live before the site that calls them.
 - A change to stored sheet data ships in two releases: first optional fields and a migration

@@ -92,6 +92,7 @@ import { RolePlayTab } from './roleplay-tab'
 import { SettingsSheet } from './settings-sheet'
 import { SheetBones } from './sheet-bones'
 import { SheetHeader } from './sheet-header'
+import { ShipHold } from './ship-hold'
 import { StatusBanner } from './status-banner'
 import { SuggestionsScreen } from './suggestions-screen'
 import {
@@ -138,10 +139,11 @@ const NO_PINS: readonly string[] = []
 const NO_CHECKS: NonNullable<PlayState['concentrationChecks']> = []
 
 /**
- * What just changed, with the history entry that takes it back, when it can be. `veiled` is what
+ * What just changed, with what takes it back, when it can be: a history
+ * entry, or a call. `veiled` is what
  * to say instead while the player hides how their death saves went.
  */
-type Toast = { message: string; note?: string; undo?: number; veiled?: string }
+type Toast = { message: string; note?: string; undo?: number | (() => void); veiled?: string }
 
 /** One action on the live sheet, as the store applies it. */
 type SheetChange = NonNullable<ReturnType<typeof changeOf>>
@@ -382,6 +384,8 @@ function LiveSheet({
         friends={friends}
         onGive={live.give}
         onGiveCoins={live.giveCoins}
+        track={live.track}
+        wait={live.wait}
         {...device}
       />
     </Page>
@@ -398,6 +402,8 @@ function PlaySheet({
   friends,
   onGive,
   onGiveCoins,
+  track,
+  wait,
   onSetting,
   onSwitch,
   suggestions,
@@ -417,6 +423,10 @@ function PlaySheet({
   friends: readonly Friend[]
   onGive: (to: string, id: string, count: number, unique: boolean) => Promise<unknown>
   onGiveCoins: (to: string, coin: Coin, amount: number) => Promise<unknown>
+  /** Counts a write that is not the sheet's own, such as one to a ship's hold, as unsaved. */
+  track: (write: Promise<unknown>) => void
+  /** The same, for a write whose refusal the caller tells the player about. */
+  wait: (write: Promise<unknown>) => Promise<unknown>
   onSetting: (setting: Partial<PlaySettings>) => void
   onSwitch: () => void
   /** How many suggestions there are for this character, and how many are unanswered. */
@@ -830,6 +840,23 @@ function PlaySheet({
               friends={friends}
               onGive={give}
               onGiveCoins={giveCoins}
+              ships={pack.ships}
+              holds={pack.ships.map((ship) => (
+                <ShipHold
+                  key={ship.key}
+                  ship={ship}
+                  open={open}
+                  onOpen={onOpen}
+                  onClose={() => setOpen(undefined)}
+                  catalogue={catalogue}
+                  takers={[{ key: sheet.key, name: 'You' }, ...friends]}
+                  track={track}
+                  wait={wait}
+                  onSaid={(message, takeBack) =>
+                    setToast({ message, ...(takeBack ? { undo: takeBack } : {}) })
+                  }
+                />
+              ))}
             />
           ) : (
             <RestTab
@@ -852,7 +879,15 @@ function PlaySheet({
             )}
             note={toast.note}
             aboveDock={hpControl === 'dock'}
-            onUndo={toast.undo === undefined ? undefined : () => undo(toast.undo!)}
+            onUndo={
+              toast.undo === undefined
+                ? undefined
+                : () => {
+                    if (typeof toast.undo === 'number') return undo(toast.undo)
+                    setToast(undefined)
+                    toast.undo?.()
+                  }
+            }
           />
         ) : null}
 

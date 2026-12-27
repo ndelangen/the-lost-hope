@@ -41,7 +41,15 @@ describe('player visibility', () => {
       offscreen: { name: 'Off-screen', notes: [['', ref('npc', 'villain'), ' moves.']] },
     },
     npc: { met: {}, watcher: {}, villain: {}, unmet: {} },
-    vehicle: { ferry: {}, galleon: {} },
+    vehicle: {
+      ferry: {
+        armament: [{ ammunition: ref('item', 'shot') }],
+        notes: [['', ref('item', 'mop')]],
+        background: [['', ref('item', 'secret')]],
+      },
+      galleon: { notes: [['', ref('item', 'unseen')]] },
+    },
+    item: { shot: {}, mop: {}, secret: {}, unseen: {} },
     location: {
       world: {},
       city: { parent: ref('location', 'world') },
@@ -89,6 +97,10 @@ describe('player visibility', () => {
 
   it('shows the vehicle a visible location is aboard', () => {
     expect([...visible.vehicle]).toEqual(['ferry'])
+  })
+
+  it('shows the items a visible vehicle names, never those of its background or an unmet one', () => {
+    expect([...visible.item].toSorted()).toEqual(['mop', 'shot'])
   })
 
   it('removes the DM fields of each kind', () => {

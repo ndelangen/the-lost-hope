@@ -1055,6 +1055,10 @@
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
   },
+  "gi/GiCannonBall": {
+    "classification": "useful",
+    "classificationReason": "Manually classified as useful from the /_icons review page."
+  },
   "gi/GiCarBattery": {
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
@@ -2299,10 +2303,6 @@
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
-  "lucide/PersonWheelchairMobility": {
-    "classification": "questionable",
-    "classificationReason": "Manually classified as questionable from the /_icons review page."
-  },
   "lucide/ALargeSmall": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
@@ -2408,14 +2408,6 @@
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
   "lucide/AlignVerticalSpaceBetween": {
-    "classification": "questionable",
-    "classificationReason": "Manually classified as questionable from the /_icons review page."
-  },
-  "lucide/FaceAngry": {
-    "classification": "questionable",
-    "classificationReason": "Manually classified as questionable from the /_icons review page."
-  },
-  "lucide/FaceExpressionless": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
@@ -2635,6 +2627,10 @@
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
+  "lucide/BatteryExclamationPoint": {
+    "classification": "questionable",
+    "classificationReason": "Manually classified as questionable from the /_icons review page."
+  },
   "lucide/BatteryFull": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
@@ -2648,10 +2644,6 @@
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
   "lucide/BatteryPlus": {
-    "classification": "questionable",
-    "classificationReason": "Manually classified as questionable from the /_icons review page."
-  },
-  "lucide/BatteryExclamationPoint": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
@@ -2695,10 +2687,6 @@
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
-  "lucide/PersonCycling": {
-    "classification": "questionable",
-    "classificationReason": "Manually classified as questionable from the /_icons review page."
-  },
   "lucide/Binary": {
     "classification": "questionable",
     "classificationReason": "Manually classified as questionable from the /_icons review page."
@@ -2718,10 +2706,6 @@
   "lucide/BluetoothSearching": {
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
-  },
-  "lucide/LetterB": {
-    "classification": "questionable",
-    "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
   "lucide/Car": {
     "classification": "marked-for-deletion",
@@ -2795,6 +2779,14 @@
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
   },
+  "lucide/FaceAngry": {
+    "classification": "questionable",
+    "classificationReason": "Manually classified as questionable from the /_icons review page."
+  },
+  "lucide/FaceExpressionless": {
+    "classification": "questionable",
+    "classificationReason": "Manually classified as questionable from the /_icons review page."
+  },
   "lucide/FileCode": {
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
@@ -2827,6 +2819,10 @@
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
   },
+  "lucide/LetterB": {
+    "classification": "questionable",
+    "classificationReason": "Manually classified as questionable from the /_icons review page."
+  },
   "lucide/MessageCircleCode": {
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
@@ -2838,6 +2834,14 @@
   "lucide/MonitorSmartphone": {
     "classification": "marked-for-deletion",
     "classificationReason": "Manually marked for deletion from the /_icons review page."
+  },
+  "lucide/PersonCycling": {
+    "classification": "questionable",
+    "classificationReason": "Manually classified as questionable from the /_icons review page."
+  },
+  "lucide/PersonWheelchairMobility": {
+    "classification": "questionable",
+    "classificationReason": "Manually classified as questionable from the /_icons review page."
   },
   "lucide/Phone": {
     "classification": "marked-for-deletion",

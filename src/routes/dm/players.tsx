@@ -7,8 +7,8 @@ import { LivePlayersScreen } from '#/components/live-holdings'
 const Search = z.strictObject({
   /** The PC whose panel is open under their row. */
   pc: z.string().optional().catch(undefined),
-  /** Which panel: their effects, treasure to give, or a purchase with DM tokens. */
-  panel: z.enum(['effects', 'give', 'buy']).optional().catch(undefined),
+  /** Which panel: their effects, or a purchase with DM tokens. */
+  panel: z.enum(['effects', 'buy']).optional().catch(undefined),
 })
 
 export const Route = createFileRoute('/dm/players')({
@@ -21,8 +21,8 @@ export const Route = createFileRoute('/dm/players')({
 
 /**
  * The party's live sheets for the DM: what state every PC is in, and the story the DM adds
- * (effects, treasure, inspiration, exhaustion, tokens). The players keep their own hit points,
- * rests and spent slots.
+ * (effects, inspiration, exhaustion, tokens). The players keep their own hit points, rests and
+ * spent slots; their bags are on /dm/bags.
  */
 function PlayersRoute() {
   const { pc, panel } = Route.useSearch()

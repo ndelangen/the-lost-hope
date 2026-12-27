@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as bags from "../bags.js";
+import type * as holds from "../holds.js";
 import type * as model from "../model.js";
 import type * as sheets from "../sheets.js";
 
@@ -18,6 +20,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  bags: typeof bags;
+  holds: typeof holds;
   model: typeof model;
   sheets: typeof sheets;
 }>;

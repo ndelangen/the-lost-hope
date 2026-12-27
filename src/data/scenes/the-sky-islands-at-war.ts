@@ -323,8 +323,10 @@ export default createScene({
       response: [
         [
           'Run ',
+          refs.scenes.the_mist_storm,
+          ', then ',
           refs.scenes.a_fleet_on_an_empty_sea,
-          '. Leaving in the morning, they fly south all day, and dusk falls before the coast: they lose their bearings, as written there.',
+          '. Leaving in the morning, they meet the storm late in the day, so it is still dusk when they come down to the sea.',
         ],
         [
           'The smoke trail of the fortress is scattered by the next morning: after the first night it cannot be followed.',
