@@ -319,12 +319,18 @@ export default createScene({
         {
           say: [
             ['To the Fingers, and to anyone who can hold a knife,'],
-            ['Two names.'],
-            [refs.pcs.devan, '. ', refs.pcs.cassian_veyl, '.'],
-            ['They reached ', refs.locations.rustmoor, ' this evening, as the moon came up.'],
-            ['Eight thousand gold for each. The others are of no interest.'],
-            ['Do not mistake this for anger. It is accounting.'],
-            ['— ', refs.npcs.the_father],
+            [
+              '2 new names have been added to the execution list: ',
+              refs.pcs.devan,
+              ' and ',
+              refs.pcs.cassian_veyl,
+              '.',
+            ],
+            ['Association: the ', refs.organizations.adventurers_guild, '.'],
+            ['Sources place them as recently arrived in ', refs.locations.rustmoor, '.'],
+            ['The reward is 8000 gold for each proven death.'],
+            ['Disconnect them from this life, and do not let them return.'],
+            ['~ ', refs.npcs.the_father],
           ],
         },
         {
@@ -346,7 +352,11 @@ export default createScene({
               ' does not say.',
             ],
             [
-              'Do not tell the players why it is these two, and do not confirm a guess. It is their puzzle. ',
+              'Do not tell the players why it is these two, and do not confirm a guess. It is their puzzle. The guild line can lead them astray: ',
+              refs.pcs.devan,
+              ' and ',
+              refs.pcs.cassian_veyl,
+              ' are both members, but that is not why they are on the list. ',
               refs.pcs.fix,
               ' gives them the next clue the evening after, when she says that they still care about ',
               refs.pcs.jim,
