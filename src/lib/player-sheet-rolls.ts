@@ -12,7 +12,8 @@ export type OnYou = { effects: readonly PlayEffect[]; exhaustion: number; hp: nu
 export type Roll =
   | { kind: 'check'; skill?: Skill; ability: AbilityId }
   | { kind: 'attack' }
-  | { kind: 'save'; ability: AbilityId }
+  /** `aura` is the part of the bonus from your own aura, which stops while you can’t act. */
+  | { kind: 'save'; ability: AbilityId; aura?: number }
   | { kind: 'initiative' }
 
 /** What something on you does to a d20 roll. */
@@ -92,6 +93,20 @@ const CONDITION_RULES: Readonly<Record<string, Rule>> = {
 
 const conditionName = (key: string) => (key in rules ? rules[key as keyof typeof rules].name : key)
 
+/** Your aura’s part of a save, taken off while something leaves you Incapacitated. */
+function auraStopped(on: Pick<OnYou, 'effects'>, aura: number): RollNote | undefined {
+  const by = on.effects.find((effect) =>
+    conditionsOf(effect).some((key) => NO_ACTIONS.includes(key)),
+  )
+  if (!by) return undefined
+  return {
+    from: by.name,
+    short: `−${aura}`,
+    why: `Your aura stops while you’re ${conditionName('incapacitated')}: ${aura} less on your saves. It’s already in the number shown.`,
+    penalty: aura,
+  }
+}
+
 /**
  * What everything on you changes about one d20 roll. Conditions follow the rules glossary, each
  * level of exhaustion takes 2 off every d20 Test, and Bless adds a d4 to attacks and saves.
@@ -119,6 +134,8 @@ export function rollNotes(on: Pick<OnYou, 'effects' | 'exhaustion'>, roll: Roll)
         ]
       : fromConditions
   })
+  const stopped = roll.kind === 'save' && roll.aura ? auraStopped(on, roll.aura) : undefined
+  if (stopped) fromEffects.push(stopped)
   if (on.exhaustion <= 0) return fromEffects
   const penalty = 2 * on.exhaustion
   return [

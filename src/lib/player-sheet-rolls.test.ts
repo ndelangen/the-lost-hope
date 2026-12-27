@@ -26,6 +26,15 @@ describe('what is on you does to a roll', () => {
     expect(rollNotes(stunned, { kind: 'save', ability: 'wis' })).toEqual([])
   })
 
+  it('takes your own aura off your saves while you can’t act', () => {
+    const save = { kind: 'save', ability: 'wis', aura: 2 } as const
+    const held = rollNotes(on([condition('incapacitated', 'Incapacitated')]), save)
+    expect(held).toMatchObject([{ from: 'Incapacitated', short: '−2' }])
+    expect(bonusNow(7, held)).toBe(5)
+    expect(rollNotes(on([condition('prone', 'Prone')]), save)).toEqual([])
+    expect(rollNotes(on([condition('stunned', 'Stunned')]), { ...save, aura: 0 })).toEqual([])
+  })
+
   it('adds a d4 to attacks and saves while blessed, not to checks', () => {
     const blessed = on([
       { id: 'one', name: 'Bless', duration: '', by: 'dm', about: { kind: 'spell', key: 'bless' } },

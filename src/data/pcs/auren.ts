@@ -40,8 +40,8 @@ export default createPC({
         libraryRefs.equipment.smiths_tools,
         libraryRefs.equipment.thieves_tools,
         libraryRefs.equipment.tinkers_tools,
-        libraryRefs.equipment.woodcarvers_tools,
       ],
+      vehicles: ['land'],
     },
     spells: [
       { spell: libraryRefs.spells.shocking_grasp, class: 'wizard', ability: 'shocking-grasp' },
