@@ -342,7 +342,7 @@ export function PcRow({
         />
         <Link
           to="/dm/bags"
-          search={{ pc: view.pc }}
+          search={{ owner: view.pc }}
           title={`${view.name}’s bag and purse: give, take, move and check what changed`}
           className="border-border bg-background hover:bg-accent ml-auto inline-flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs font-semibold"
         >

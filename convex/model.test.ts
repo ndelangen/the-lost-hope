@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   applyChange,
+  applyHoldChange,
   attune,
   bagChangeBetween,
   changeBetween,
@@ -407,5 +408,32 @@ describe('bagChangeBetween', () => {
     expect(
       bagChangeBetween(packed([pack, held(rope)]), packed([pack, held(rope, true, 'c-1')])),
     ).toBeUndefined()
+  })
+})
+
+describe('applyHoldChange', () => {
+  it('uses items up one step at a time, down to none', () => {
+    const [pile] = [{ ...held(rope), count: 2 }]
+    const use = { items: [{ id: pile.id, item: rope, in: ON_YOU, by: -1 }] }
+    const left = applyHoldChange([pile], use)
+    expect(left).toEqual([{ ...pile, count: 1 }])
+    expect(applyHoldChange(left, use)).toEqual([])
+  })
+
+  it('refuses a move of items someone else took first, so none are made from nothing', () => {
+    const chest: InventoryEntry = { ...held(bag), id: 'chest' }
+    const pile = { ...held(rope), count: 5 }
+    const intoChest = {
+      items: [
+        { id: pile.id, item: rope, in: ON_YOU, by: -5 },
+        { id: 'chest/rope', item: rope, in: 'chest', by: 5 },
+      ],
+    }
+    expect(applyHoldChange([chest, pile], intoChest)).toEqual([
+      chest,
+      { ...pile, id: 'chest/rope', in: 'chest' },
+    ])
+    expect(() => applyHoldChange([chest], intoChest)).toThrow('5 of 0')
+    expect(() => applyHoldChange([chest, { ...pile, count: 4 }], intoChest)).toThrow('5 of 4')
   })
 })

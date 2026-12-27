@@ -1,5 +1,6 @@
 import bag_of_holding from './bag-of-holding.ts'
 import bottle_of_seaweed_booze from './bottle-of-seaweed-booze.ts'
+import cannonball from './cannonball.ts'
 import cassian_s_replacement_bag_of_holding from './cassian-s-replacement-bag-of-holding.ts'
 import cassian_s_treasure_chest from './cassian-s-treasure-chest.ts'
 import cloak_of_protection from './cloak-of-protection.ts'
@@ -22,13 +23,17 @@ import letter_from_the_father from './letter-from-the-father.ts'
 import lights_unidentified_drops from './lights-unidentified-drops.ts'
 import long_rest_in_a_bottle from './long-rest-in-a-bottle.ts'
 import mimic_cloak from './mimic-cloak.ts'
+import mop from './mop.ts'
 import nimbus_casino_vip_card from './nimbus-casino-vip-card.ts'
 import nimbus_dungeon_stamp_card from './nimbus-dungeon-stamp-card.ts'
 import obsidian_green_rod from './obsidian-green-rod.ts'
 import one_use_obedience_whip from './one-use-obedience-whip.ts'
 import phoenix_feather from './phoenix-feather.ts'
 import pocket_holy_text_of_grimgor from './pocket-holy-text-of-grimgor.ts'
+import pot_of_pitch from './pot-of-pitch.ts'
+import powder_charge from './powder-charge.ts'
 import purple_dragon_horn from './purple-dragon-horn.ts'
+import rammer_and_sponge from './rammer-and-sponge.ts'
 import rare_dragon_scales from './rare-dragon-scales.ts'
 import raw_meat from './raw-meat.ts'
 import ring_of_hunger from './ring-of-hunger.ts'
@@ -38,11 +43,13 @@ import serpent_eclipse_trial_disk from './serpent-eclipse-trial-disk.ts'
 import shadow_sword_sheath from './shadow-sword-sheath.ts'
 import shadow_sword from './shadow-sword.ts'
 import shell_of_the_hundredth_ask from './shell-of-the-hundredth-ask.ts'
+import signal_flags from './signal-flags.ts'
 import steve_mace_of_returning from './steve-mace-of-returning.ts'
 import steve_the_interrogation_rock from './steve-the-interrogation-rock.ts'
 import swifts_silver_container from './swifts-silver-container.ts'
 import the_hand_s_directive_on_jim from './the-hand-s-directive-on-jim.ts'
 import the_twin_caskets from './the-twin-caskets.ts'
+import water_cask from './water-cask.ts'
 
 export default {
   nimbus_casino_vip_card,
@@ -91,4 +98,11 @@ export default {
   the_twin_caskets,
   shell_of_the_hundredth_ask,
   bottle_of_seaweed_booze,
+  cannonball,
+  mop,
+  pot_of_pitch,
+  powder_charge,
+  rammer_and_sponge,
+  signal_flags,
+  water_cask,
 }

@@ -101016,7 +101016,10 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "duplicateOf": "lucide/Broom",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/broom.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/mop.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBrutalHelm",
@@ -105246,10 +105249,13 @@
         "Explosions",
         "Ammunition"
       ],
-      "classification": "questionable",
-      "classificationReason": "Modern or technical concept that may not fit a classical-fantasy campaign.",
+      "classification": "useful",
+      "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/cannon-ball.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/cannonball.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiCannonShot",
@@ -144647,9 +144653,11 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/flying-flag.html",
       "usedIn": [
+        "src/data/items/signal-flags.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/whose-ship-now.ts",
+        "src/lib/item-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -145874,7 +145882,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/foundry-bucket.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/pot-of-pitch.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiFountain",
@@ -200332,7 +200343,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/powder-bag.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/powder-charge.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiPowerButton",
@@ -251111,7 +251125,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/water-gallon.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/water-cask.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiWaterGun",
@@ -255953,7 +255970,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/wood-stick.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/rammer-and-sponge.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiWool",
@@ -314740,6 +314760,7 @@
       "usedIn": [
         "src/components/campaign-shell/sidebar-data.ts",
         "src/components/player-screen/dock/parts.tsx",
+        "src/components/player-sheet/bag-tab.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/lib/location-icons.tsx",
         "src/lib/vehicle-icons.tsx"

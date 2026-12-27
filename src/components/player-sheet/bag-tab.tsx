@@ -1,5 +1,15 @@
-import { ArrowRightLeft, Backpack, HandHelping, Link, Minus, Plus, Search, X } from 'lucide-react'
-import { useState } from 'react'
+import {
+  ArrowRightLeft,
+  Backpack,
+  HandHelping,
+  Link,
+  Minus,
+  Plus,
+  Search,
+  Ship,
+  X,
+} from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 
 import {
   addItem,
@@ -16,7 +26,6 @@ import {
   ON_YOU,
   removeItem,
   toggleAttunement,
-  type BagEntry,
   type Coin,
 } from '#/lib/player-sheet'
 import {
@@ -60,6 +69,8 @@ export function BagTab({
   friends,
   onGive,
   onGiveCoins,
+  ships,
+  holds,
 }: TabProps & {
   /** Every item a bag can hold; undefined while the list loads. */
   catalogue: readonly CatalogueEntry[] | undefined
@@ -67,15 +78,36 @@ export function BagTab({
   friends: readonly Friend[]
   onGive: GiveTo
   onGiveCoins: GiveCoinsTo
+  /** The party's ships: things can go into their holds as well. */
+  ships: readonly Friend[]
+  /** What is in each ship's hold, under the character's own things. */
+  holds: ReactNode
 }) {
   const [coinAmount, setCoinAmount] = useState('')
   const attuned = attunedCount(state)
   const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
-  const containers = placesOf(state, byId, (entry) => byId.get(entry.item)?.name ?? '…')
+  const containers = placesOf(state, byId, 'On you')
 
   return (
     <>
       <div className={COLUMN}>
+        {ships.length ? (
+          <div className="flex flex-wrap gap-2">
+            {ships.map((ship) => (
+              <PlayButton
+                key={ship.key}
+                size="sm"
+                onClick={() =>
+                  document
+                    .getElementById(`${ship.key}-${ON_YOU}`)
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+              >
+                <Ship aria-hidden /> See {ship.name}’s hold
+              </PlayButton>
+            ))}
+          </div>
+        ) : null}
         <SheetSection title="Coins">
           <RowList>
             {COINS.map((coin) => {
@@ -193,11 +225,13 @@ export function BagTab({
             tab={{ state, open, onOpen, act, quiet }}
             catalogue={catalogue}
             byId={byId}
-            friends={friends}
+            friends={[...friends, ...ships]}
             onGive={onGive}
+            words={YOUR_BAG}
           />
         ))}
       </div>
+      {holds}
     </>
   )
 }
@@ -205,11 +239,11 @@ export function BagTab({
 /** A place things are kept: the character, or a container they have. */
 type Place = { id: string; name: string; path: string[] }
 
-/** The character, then every container they have, each right after the one holding it. */
+/** What is loose (on the character, or in a hold), then every container, each right after the one holding it. */
 function placesOf(
   state: TabProps['state'],
   byId: ReadonlyMap<string, CatalogueEntry>,
-  nameOf: (entry: BagEntry) => string,
+  top: string,
 ): Place[] {
   const places: Place[] = []
   const visit = (id: string, name: string, path: string[]) => {
@@ -217,10 +251,85 @@ function placesOf(
     for (const entry of inside(state, id))
       // Something inside makes it a container even before the item list says so.
       if (byId.get(entry.item)?.container || inside(state, entry.id).length)
-        visit(entry.id, nameOf(entry), [...path, name])
+        visit(entry.id, byId.get(entry.item)?.name ?? '…', [...path, name])
   }
-  visit(ON_YOU, 'On you', [])
+  visit(ON_YOU, top, [])
   return places
+}
+
+/** What a bag calls itself: the character's own, or a ship's hold. */
+type BagWords = {
+  /** Names its open panels and its sections on the page. */
+  at: string
+  icon: ReactNode
+  bag: string
+  loose: string
+  onto: string
+  add: string
+  has: string
+  hasIt: string
+}
+
+const YOUR_BAG: BagWords = {
+  at: 'bag',
+  icon: <Backpack aria-hidden />,
+  bag: 'your bag',
+  loose: 'on you',
+  onto: 'onto you',
+  add: 'Add an item',
+  has: 'you have',
+  hasIt: 'you have it',
+}
+
+/**
+ * What is in a ship's hold, which the whole party shares: count things up and down, move them
+ * between its containers, and hand them to yourself or someone else.
+ */
+export function HoldSections({
+  ship,
+  tab,
+  catalogue,
+  takers,
+  onTake,
+}: {
+  ship: Friend
+  tab: Pick<TabProps, 'state' | 'open' | 'onOpen' | 'act' | 'quiet'>
+  catalogue: readonly CatalogueEntry[] | undefined
+  /** Who can take things out: this character first. */
+  takers: readonly Friend[]
+  onTake: GiveTo
+}) {
+  // Nobody is attuned to a thing that lies in a hold.
+  const listed = catalogue?.map((entry) => ({ ...entry, attunement: false }))
+  const byId = new Map(listed?.map((entry) => [entry.id, entry]))
+  const containers = placesOf(tab.state, byId, `${ship.name}’s hold`)
+  const words: BagWords = {
+    at: ship.key,
+    icon: <Ship aria-hidden />,
+    bag: 'the hold',
+    loose: 'loose in the hold',
+    onto: 'out, loose in the hold',
+    add: 'Put something in the hold',
+    has: 'aboard:',
+    hasIt: 'already here',
+  }
+  return (
+    <div className={COLUMN}>
+      {containers.map((container) => (
+        <ContainerSection
+          key={container.id}
+          container={container}
+          containers={containers}
+          tab={tab}
+          catalogue={listed}
+          byId={byId}
+          friends={takers}
+          onGive={onTake}
+          words={words}
+        />
+      ))}
+    </div>
+  )
 }
 
 /** One container: what is in it, adding to it, and moving things out of it. */
@@ -232,6 +341,7 @@ function ContainerSection({
   byId,
   friends,
   onGive,
+  words,
 }: {
   container: Place
   containers: readonly Place[]
@@ -240,24 +350,25 @@ function ContainerSection({
   byId: ReadonlyMap<string, CatalogueEntry>
   friends: readonly Friend[]
   onGive: GiveTo
+  words: BagWords
 }) {
   const [query, setQuery] = useState('')
   /** Whether a stack goes to someone one at a time or all at once. */
   const [givingAll, setGivingAll] = useState(false)
   const attuned = attunedCount(state)
   const held = inside(state, container.id)
-  const at = `bag:${container.id}`
+  const at = `${words.at}:${container.id}`
   const adding = open === `${at}:add`
   const items = held.reduce((sum, entry) => sum + entry.count, 0)
-  const placeName = (id: string) => containers.find((place) => place.id === id)?.name ?? 'your bag'
-  const where = (id: string) => (id === ON_YOU ? 'on you' : `in ${placeName(id)}`)
+  const placeName = (id: string) => containers.find((place) => place.id === id)?.name ?? words.bag
+  const where = (id: string) => (id === ON_YOU ? words.loose : `in ${placeName(id)}`)
 
   return (
     <SheetSection
-      id={`bag-${container.id}`}
+      id={`${words.at}-${container.id}`}
       title={
         <>
-          <Backpack aria-hidden /> {container.name}
+          {container.id === ON_YOU ? words.icon : <Backpack aria-hidden />} {container.name}
           {container.path.length > 1 ? (
             <span className="font-semibold tracking-normal normal-case">
               in {container.path.at(-1)}
@@ -318,7 +429,7 @@ function ContainerSection({
                     label={itemName}
                     onChange={(by) => {
                       if (entryHeld.count + by <= 0)
-                        act((current) => removeItem(current, entryHeld.id, itemName))
+                        act((current) => removeItem(current, entryHeld.id, itemName, words.bag))
                       else quiet((current) => adjustItem(current, entryHeld.id, by))
                     }}
                   />
@@ -332,7 +443,7 @@ function ContainerSection({
                       size="sm"
                       onClick={() =>
                         document
-                          .getElementById(`bag-${entryHeld.id}`)
+                          .getElementById(`${words.at}-${entryHeld.id}`)
                           ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                       }
                     >
@@ -386,6 +497,7 @@ function ContainerSection({
                                   { id: target, name: placeName(target) },
                                   itemName,
                                   Boolean(entry?.container),
+                                  words.onto,
                                 ),
                               )
                             }
@@ -428,9 +540,11 @@ function ContainerSection({
                     <PlayButton
                       size="sm"
                       variant="plain"
-                      onClick={() => act((current) => removeItem(current, entryHeld.id, itemName))}
+                      onClick={() =>
+                        act((current) => removeItem(current, entryHeld.id, itemName, words.bag))
+                      }
                     >
-                      <X aria-hidden /> Take it out of your bag
+                      <X aria-hidden /> Take it out of {words.bag}
                     </PlayButton>
                     {holds.length ? <Hint>Empty it first: move what’s inside.</Hint> : null}
                   </div>
@@ -447,7 +561,7 @@ function ContainerSection({
             className="text-muted-foreground hover:text-foreground flex min-h-[52px] w-full cursor-pointer items-center gap-2 px-3 text-left font-semibold"
           >
             <Plus aria-hidden className="size-5" />{' '}
-            {container.id === ON_YOU ? 'Add an item' : `Put something in ${container.name}`}
+            {container.id === ON_YOU ? words.add : `Put something in ${container.name}`}
           </button>
         </li>
       </RowList>
@@ -476,11 +590,11 @@ function ContainerSection({
                 if (entry.unique) {
                   const elsewhere = state.bag.find((candidate) => candidate.item === entry.id)
                   if (!elsewhere) return 'add'
-                  return elsewhere.in === container.id ? 'you have it' : where(elsewhere.in)
+                  return elsewhere.in === container.id ? words.hasIt : where(elsewhere.in)
                 }
                 if (entry.container) return 'add'
                 const have = held.find((candidate) => candidate.item === entry.id)?.count
-                return have ? `you have ${have}` : 'add'
+                return have ? `${words.has} ${have}` : 'add'
               }}
               onAdd={(entry) =>
                 act(

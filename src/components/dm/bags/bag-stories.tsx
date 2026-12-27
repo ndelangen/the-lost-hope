@@ -27,12 +27,12 @@ export type StoryGroup = { label: string; rows: readonly StoryRow[] }
  */
 export function BagStories({
   groups,
-  pcs,
+  owners,
   onAdd,
 }: {
   groups: readonly StoryGroup[]
-  pcs: readonly { pc: string; name: string }[]
-  onAdd: (pc: string, item: string) => void
+  owners: readonly { owner: string; name: string }[]
+  onAdd: (owner: string, item: string) => void
 }) {
   return (
     <div className="grid gap-4">
@@ -45,7 +45,12 @@ export function BagStories({
             </h2>
             <ul className="border-border bg-card divide-border grid divide-y rounded-2xl border-2 px-3">
               {group.rows.map((row) => (
-                <StoryLine key={row.id} row={row} pcs={pcs} onAdd={(pc) => onAdd(pc, row.id)} />
+                <StoryLine
+                  key={row.id}
+                  row={row}
+                  owners={owners}
+                  onAdd={(owner) => onAdd(owner, row.id)}
+                />
               ))}
             </ul>
           </section>
@@ -62,12 +67,12 @@ export function BagStories({
 
 function StoryLine({
   row,
-  pcs,
+  owners,
   onAdd,
 }: {
   row: StoryRow
-  pcs: readonly { pc: string; name: string }[]
-  onAdd: (pc: string) => void
+  owners: readonly { owner: string; name: string }[]
+  onAdd: (owner: string) => void
 }) {
   const [open, setOpen] = useState(false)
   return (
@@ -114,8 +119,8 @@ function StoryLine({
             onChange={(event) => event.target.value && onAdd(event.target.value)}
           >
             <option value="">Put it in a bag…</option>
-            {pcs.map(({ pc, name }) => (
-              <option key={pc} value={pc}>
+            {owners.map(({ owner, name }) => (
+              <option key={owner} value={owner}>
                 {name}
               </option>
             ))}

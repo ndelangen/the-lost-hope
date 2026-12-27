@@ -14,7 +14,7 @@ const Search = z.strictObject({
   /** The period whose changes show: `s16` a session evening, `h16` the time at home after it. */
   period: z.string().optional().catch(undefined),
   /** The PC on show on a phone, and the one the log is narrowed to. */
-  pc: z.string().optional().catch(undefined),
+  owner: z.string().optional().catch(undefined),
   /** Only what the period changed. */
   changed: z.boolean().optional().catch(undefined),
   /** Part of an item's name, to find it in every bag. */
@@ -53,8 +53,8 @@ function BagsRoute() {
       <header>
         <h1 className="text-3xl font-bold">Bags</h1>
         <p className="text-muted-foreground text-sm">
-          What every character carries, live from their sheets. Change anything here. Effects and
-          tokens are on{' '}
+          What every character carries, live from their sheets, and what is in the ship’s hold.
+          Change anything here. Effects and tokens are on{' '}
           <Link to="/dm/players" className="underline underline-offset-2">
             Players
           </Link>

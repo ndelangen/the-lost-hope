@@ -2,6 +2,7 @@
 import { useConvexConnectionState, useMutation, useQuery } from 'convex/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import { isShip, vehicleOf } from '#/lib/bag-owners'
 import type { Coin } from '#/lib/player-sheet'
 import { countedAt, UNRECORDED_MAX_HP } from '#/lib/player-sheet-store'
 
@@ -64,6 +65,16 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
       // The store will refuse it too, and say why.
     }
   })
+  const sendAboard = useMutation(api.holds.stow).withOptimisticUpdate((local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.pc })
+    if (!current) return
+    try {
+      const { rest } = takeOut(current.inventory, args.id, args.count)
+      local.setQuery(api.sheets.get, { pc: args.pc }, { ...current, inventory: rest })
+    } catch {
+      // The store will refuse it too, and say why.
+    }
+  })
   const sendCoins = useMutation(api.sheets.giveCoins).withOptimisticUpdate((local, args) => {
     const current = local.getQuery(api.sheets.get, { pc: args.from })
     if (!current || current.coins[args.coin] < args.amount) return
@@ -101,26 +112,38 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     return () => clearTimeout(timer)
   }, [pending])
 
+  const wait = useCallback(<Result>(write: Promise<Result>) => {
+    setPending((count) => count + 1)
+    return write.finally(() => setPending((count) => count - 1))
+  }, [])
+
+  const track = useCallback(
+    (write: Promise<unknown>) => {
+      wait(write).catch(() => setRefused((count) => count + 1))
+    },
+    [wait],
+  )
+
   const apply = useCallback(
     (changes: readonly SheetChange[]) => {
-      if (!changes.length) return
-      setPending((count) => count + 1)
-      change({ pc, changes: [...changes] })
-        .catch(() => setRefused((count) => count + 1))
-        .finally(() => setPending((count) => count - 1))
+      if (changes.length) track(change({ pc, changes: [...changes] }))
     },
-    [change, pc],
+    [change, pc, track],
   )
 
   const give = useCallback(
     (to: string, id: string, count: number, unique: boolean) =>
-      sendGift({ from: pc, to, id, count, unique }),
-    [sendGift, pc],
+      wait<unknown>(
+        isShip(to)
+          ? sendAboard({ vehicle: vehicleOf(to), pc, id, count, unique })
+          : sendGift({ from: pc, to, id, count, unique }),
+      ),
+    [sendGift, sendAboard, pc, wait],
   )
 
   const giveCoins = useCallback(
-    (to: string, coin: Coin, amount: number) => sendCoins({ from: pc, to, coin, amount }),
-    [sendCoins, pc],
+    (to: string, coin: Coin, amount: number) => wait(sendCoins({ from: pc, to, coin, amount })),
+    [sendCoins, pc, wait],
   )
 
   const fields = useMemo((): SheetFields | undefined => {
@@ -134,7 +157,11 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     /** The stored sheet, undefined while it loads or is being created. */
     fields,
     apply,
-    /** Hand some of an entry to another PC; it fails when the store refuses. */
+    /** Counts another write among the ones not saved yet, and says so when it is refused. */
+    track,
+    /** Counts another write among the ones not saved yet; the caller says when it is refused. */
+    wait,
+    /** Hand some of an entry to another PC, or put it in a ship's hold; it fails when the store refuses. */
     give,
     /** Hand coins of one kind to another PC; it fails when the store refuses. */
     giveCoins,

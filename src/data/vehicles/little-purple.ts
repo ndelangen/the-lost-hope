@@ -9,7 +9,12 @@ export default createVehicle({
   travels: ['air', 'sea'],
   size: { length: 34, beam: 9, decks: 2 },
   armament: [
-    { count: 4, weapon: 'cannon', mount: 'two on each side of the open deck amidships' },
+    {
+      count: 4,
+      weapon: 'cannon',
+      ammunition: refs.items.cannonball,
+      mount: 'two on each side of the open deck amidships',
+    },
     { count: 1, weapon: 'boarding cannon', mount: 'below deck, firing straight through the bow' },
   ],
   owner: refs.organizations.beasts_and_dwarf,
@@ -144,6 +149,21 @@ export default createVehicle({
   notes: [
     [
       'A commissioned airship intended for a small crew, with eight rooms, a kitchen and cargo space. Its agreed design uses a rechargeable magical crystal and a retractable four-metre mast.',
+    ],
+    [
+      'Her stores include a ',
+      refs.items.mop,
+      ', a ',
+      refs.items.pot_of_pitch,
+      ', a ',
+      refs.items.water_cask,
+      ' and a set of ',
+      refs.items.signal_flags,
+      '. For the guns there is a ',
+      refs.items.rammer_and_sponge,
+      ', and a ',
+      refs.items.powder_charge,
+      ' goes in with every shot.',
     ],
   ],
 })

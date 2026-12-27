@@ -70,14 +70,14 @@ export function itemStories(): ItemStory[] {
 
 /** Who has each item now, by its id: each PC with how many. */
 export function holdersById(bags: readonly Holder[]) {
-  const holders = new Map<string, { pc: string; name: string; count: number }[]>()
-  for (const { pc, name, inventory } of bags)
+  const holders = new Map<string, { owner: string; name: string; count: number }[]>()
+  for (const { owner, short: name, inventory } of bags)
     for (const entry of inventory) {
       const id = itemId(entry.item)
       const known = holders.get(id) ?? []
-      const mine = known.find((holder) => holder.pc === pc)
+      const mine = known.find((holder) => holder.owner === owner)
       if (mine) mine.count += entry.count
-      else holders.set(id, [...known, { pc, name, count: entry.count }])
+      else holders.set(id, [...known, { owner, name, count: entry.count }])
     }
   return holders
 }

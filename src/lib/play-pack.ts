@@ -2,6 +2,7 @@ import type { Spell } from '#/definitions/library'
 import type { PrintedStatBlock } from '#/definitions/stat-block'
 import type { Suggestion } from '#/definitions/suggestion'
 
+import type { BagOwner } from './bag-owners'
 import type { OwnedCreature } from './owned-creature'
 import type { EffectAbout } from './player-sheet'
 import type { Sheet } from './player-sheet-build'
@@ -21,6 +22,8 @@ export type PlayPack = {
   /** The campaign's effect records, by key: what the DM may put on the character. */
   effects: Readonly<Record<string, { name: string; text: string }>>
   companion?: { printed: PrintedStatBlock; owned: OwnedCreature }
+  /** The party's ships, each with a hold to keep things in, by the id of its bag. */
+  ships: readonly Pick<BagOwner, 'key' | 'name'>[]
   /** What we would like the player to look at in their character. */
   suggestions: readonly Suggestion[]
   /** The build that made it. The page's code only reads a pack of its own build. */
