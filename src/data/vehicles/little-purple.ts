@@ -9,7 +9,12 @@ export default createVehicle({
   travels: ['air', 'sea'],
   size: { length: 34, beam: 9, decks: 2 },
   armament: [
-    { count: 4, weapon: 'cannon', mount: 'two on each side of the open deck amidships' },
+    {
+      count: 4,
+      weapon: 'cannon',
+      ammunition: refs.items.cannonball,
+      mount: 'two on each side of the open deck amidships',
+    },
     { count: 1, weapon: 'boarding cannon', mount: 'below deck, firing straight through the bow' },
   ],
   owner: refs.organizations.beasts_and_dwarf,

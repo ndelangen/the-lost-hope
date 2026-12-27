@@ -16,6 +16,7 @@ import { testPaladinSheet } from './player-sheet-test-sheet'
 
 const sheet = testPaladinSheet()
 const pack: PlayPack = {
+  ships: [],
   suggestions: [],
   build: 'test',
   sheet,

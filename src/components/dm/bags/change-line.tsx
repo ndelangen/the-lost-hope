@@ -74,7 +74,7 @@ export function ChangeLine({
 }: {
   line: LineView
   actions: LineActions
-  onShowItem?: (pc: string, name: string) => void
+  onShowItem?: (owner: string, name: string) => void
   /** Off where the bag's owner is already clear. */
   showWhose?: boolean
 }) {
@@ -94,7 +94,7 @@ export function ChangeLine({
                   type="button"
                   className={cn(chip, STEP_TONE[step.tone], 'cursor-pointer hover:underline')}
                   title={`Show ${step.name} on the board`}
-                  onClick={() => onShowItem(line.pc, step.name!)}
+                  onClick={() => onShowItem(line.owner, step.name!)}
                 >
                   {step.text}
                 </button>

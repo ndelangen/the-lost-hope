@@ -39,6 +39,7 @@ import {
   GiTribalPendant,
   GiBandageRoll,
   GiMeat,
+  GiCannonBall,
   GiBookmarklet,
   GiSecretBook,
   GiRobe,
@@ -54,6 +55,7 @@ export const ITEM_ICONS = {
   'gi/GiBreastplate': GiBreastplate,
   'gi/GiToken': GiToken,
   'gi/GiMeat': GiMeat,
+  'gi/GiCannonBall': GiCannonBall,
 
   'gi/GiAncientSword': GiAncientSword,
   'gi/GiScabbard': GiScabbard,

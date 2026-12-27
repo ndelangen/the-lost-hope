@@ -10,7 +10,6 @@ import {
   stackId,
   takeOut,
   type InventoryEntry,
-  type SheetFields,
 } from '../../convex/model'
 import {
   bagDiff,
@@ -26,9 +25,10 @@ import {
   type LogLine,
   type Net,
 } from './bag-log'
+import { isShip, type BagOwner } from './bag-owners'
 import type { PlayCatalogue } from './play-pack'
 import { addItem, COINS, moveItem, moveTargets, type Coin, type PlayState } from './player-sheet'
-import { fieldsOf, playStateOf } from './player-sheet-store'
+import { bagState, fieldsOf } from './player-sheet-store'
 
 /**
  * The DM's bag board: every PC's bag and purse as columns to read and edit, with what a period
@@ -94,8 +94,12 @@ export type BoardGroup = {
 }
 
 export type BoardColumn = {
-  pc: string
+  owner: string
   name: string
+  /** What the board calls them in a sentence: "Cassian", "Little Purple". */
+  short: string
+  /** A ship's hold: no purse, and nobody to attune. */
+  ship: boolean
   avatar?: string
   coins: { coin: Coin; amount: number; mark?: Net }[]
   groups: BoardGroup[]
@@ -118,7 +122,7 @@ export type BoardFilter = {
   changedOnly?: boolean
 }
 
-type Listed = { key: string; name: string; avatar?: string }
+type Listed = Pick<BagOwner, 'key' | 'name' | 'short' | 'avatar' | 'ship'>
 
 const netOf = ({ net, changes, byPlayer }: Net): Net => ({ net, changes, byPlayer })
 
@@ -132,15 +136,16 @@ function contentsOf(inventory: readonly InventoryEntry[], id: string): Inventory
   return found
 }
 
-/** One PC's bag as a column: the character first, then each container with what is in it. */
+/** One bag as a column: what is loose first, then each container with what is in it. */
 export function boardColumn(
-  pc: Listed,
+  owner: Listed,
   bag: Bag,
   facts: (id: string) => ItemKind,
   net: BagNet | undefined,
   filter: BoardFilter = {},
 ): BoardColumn {
   const { inventory } = bag
+  const top = owner.ship ? 'Loose in the hold' : `On ${owner.short}`
   // A container has an id of its own, where a stack is named after its place: that tells them
   // apart for an item the list doesn't know.
   const isContainer = (entry: InventoryEntry) =>
@@ -155,7 +160,7 @@ export function boardColumn(
       name: kind.name,
       count: entry.count,
       attuned: entry.attuned,
-      attunes: Boolean(kind.attunement) || entry.attuned,
+      attunes: !owner.ship && (Boolean(kind.attunement) || entry.attuned),
       single: Boolean(kind.unique) || isContainer(entry),
       container: isContainer(entry),
       holds: contentsOf(inventory, entry.id).length,
@@ -167,7 +172,7 @@ export function boardColumn(
   const byName = (left: BoardRow, right: BoardRow) => left.name.localeCompare(right.name)
   const nameOf = (id: string) => {
     const entry = inventory.find((candidate) => candidate.id === id)
-    return entry ? facts(itemId(entry.item)).name : 'On them'
+    return entry ? facts(itemId(entry.item)).name : top
   }
 
   const groups: BoardGroup[] = []
@@ -175,7 +180,7 @@ export function boardColumn(
     const inside = inventory.filter((entry) => entry.in === id)
     groups.push({
       id,
-      name: container ? facts(itemId(container.item)).name : 'On them',
+      name: container ? facts(itemId(container.item)).name : top,
       ...(container && container.in !== ON_YOU ? { inside: nameOf(container.in) } : {}),
       ...(container ? { container: row(container) } : {}),
       rows: inside
@@ -197,10 +202,12 @@ export function boardColumn(
     : groups
   const held = new Set(inventory.map((entry) => itemId(entry.item)))
   return {
-    pc: pc.key,
-    name: pc.name,
-    ...(pc.avatar ? { avatar: pc.avatar } : {}),
-    coins: COINS.map((coin) => ({
+    owner: owner.key,
+    name: owner.name,
+    short: owner.short,
+    ship: Boolean(owner.ship),
+    ...(owner.avatar ? { avatar: owner.avatar } : {}),
+    coins: (owner.ship ? [] : COINS).map((coin) => ({
       coin,
       amount: bag.coins[coin],
       ...(net?.coins[coin] ? { mark: net.coins[coin] } : {}),
@@ -216,7 +223,7 @@ export function boardColumn(
       .filter((entry) => matches(entry.name, filter.find))
       .toSorted((left, right) => left.name.localeCompare(right.name)),
     places: [
-      { id: ON_YOU, name: `On ${pc.name}` },
+      { id: ON_YOU, name: top },
       ...inventory.filter(isContainer).map((entry) => ({ id: entry.id, name: nameOf(entry.id) })),
     ],
     changes: net?.changes ?? 0,
@@ -251,7 +258,7 @@ export function holdersOf(columns: readonly BoardColumn[], find: string) {
       .flatMap((group) => [...group.rows, ...(group.container ? [group.container] : [])])
       .filter((row) => matches(row.name, find))
     const count = rows.reduce((sum, row) => sum + row.count, 0)
-    return count ? [{ pc: column.pc, name: column.name, count }] : []
+    return count ? [{ owner: column.owner, name: column.short, count }] : []
   })
 }
 
@@ -265,32 +272,30 @@ export type AuditRow = {
   /** Whose bag: "Cassian", or "Swift to Auren" for a hand-over. */
   whose: string
   /** The PC whose bag to show on the board. */
-  pc: string
+  owner: string
   steps: { text: string; tone: 'in' | 'out' | 'moved'; item?: string; name?: string }[]
   /** A later change took this one back. */
   takenBack: boolean
 }
 
-const firstName = (name: string) => name.split(' ')[0] ?? name
-
-/** A log line in the DM's words. */
+/** A log line in the DM's words. `names` has what each bag's owner is called. */
 export function auditRow(
   line: LogLine,
   names: Readonly<Record<string, string>>,
   facts: ItemFacts,
 ): AuditRow {
-  const name = (pc: string) => firstName(names[pc] ?? pc)
+  const name = (owner: string) => names[owner] ?? owner
   const by = line.source === 'dm' ? 'DM' : 'Player'
   return {
     id: line.id,
     when: whenText(line.at),
     who: line.undoes ? `${by} took back` : by,
     whose: line.to
-      ? `${name(line.pc)} to ${name(line.to)}`
+      ? `${name(line.owner)} to ${name(line.to)}`
       : line.other
-        ? `${name(line.pc)}, with ${name(line.other)}`
-        : name(line.pc),
-    pc: line.pc,
+        ? `${name(line.owner)}, with ${name(line.other)}`
+        : name(line.owner),
+    owner: line.owner,
     steps: stepTexts(line, facts).map((step) => ({
       text: step.text,
       tone: line.to ? 'moved' : step.by > 0 ? 'in' : 'out',
@@ -304,29 +309,22 @@ export function auditRow(
 export const linesOfItem = (
   lines: readonly LogLine[],
   period: BagPeriod,
-  pc: string,
+  owner: string,
   item: string,
-) => filterLines(lines, { period, pc, item })
+) => filterLines(lines, { period, owner, item })
 
 /** The lines behind a purse's marks: what the period did to one PC's coins. */
-export const linesOfPurse = (lines: readonly LogLine[], period: BagPeriod, pc: string) =>
-  filterLines(lines, { period, pc, coins: true })
+export const linesOfPurse = (lines: readonly LogLine[], period: BagPeriod, owner: string) =>
+  filterLines(lines, { period, owner, coins: true })
 
 // --- What the DM does ---------------------------------------------------------------------------
 
 /** What a press worked out: the writes and what to say, or why it can't be done. */
 export type Deed = { writes: BagWrite[]; said: string } | { refused: string }
 
-export type Holder = Bag & { pc: string; name: string }
+export type Holder = Bag & { owner: string; short: string }
 
-const stateOf = (bag: Bag): PlayState =>
-  playStateOf(
-    { ...freshSheet(0), inventory: [...bag.inventory], coins: { ...bag.coins } },
-    0,
-    () => {
-      throw new Error('A bag has no effects')
-    },
-  )
+const stateOf = (bag: Bag): PlayState => bagState(bag.inventory, bag.coins)
 
 const bagOf = (state: PlayState): Bag => {
   const { inventory, coins } = fieldsOf(state)
@@ -361,12 +359,11 @@ function deed(
     }
     const change = bagDiff(holder, after)
     const undo = bagDiff(after, holder)
-    if (change && undo) writes.push({ pc: holder.pc, change, undo, ...(other ? { other } : {}) })
+    if (change && undo)
+      writes.push({ owner: holder.owner, change, undo, ...(other ? { other } : {}) })
   }
   return writes.length ? { writes, said } : { refused: 'That changes nothing.' }
 }
-
-const first = (holder: Holder) => firstName(holder.name)
 
 /** One of an item from the campaign's list, on the character or in one of their containers. */
 export function addToBag(
@@ -377,7 +374,7 @@ export function addToBag(
   newId: () => string,
 ): Deed {
   if (kind.unique && holder.inventory.some((entry) => itemId(entry.item) === item))
-    return { refused: `${first(holder)} already has ${kind.name}, and there is only one.` }
+    return { refused: `${holder.short} already has ${kind.name}, and there is only one.` }
   const { state } = addItem(
     stateOf(holder),
     item,
@@ -386,7 +383,7 @@ export function addToBag(
     { ...kind, newId: newId() },
     () => '',
   )
-  return deed([{ holder, after: bagOf(state) }], `Added ${kind.name} to ${first(holder)}.`)
+  return deed([{ holder, after: bagOf(state) }], `Added ${kind.name} to ${holder.short}.`)
 }
 
 /** Sets how many of an entry there are; 0 takes it out of the bag. */
@@ -404,7 +401,7 @@ export function setCount(holder: Holder, id: string, count: number, kind: ItemKi
   const inventory = holder.inventory.map((held) => (held.id === id ? { ...held, count } : held))
   return deed(
     [{ holder, after: { ...holder, inventory } }],
-    `${first(holder)} now has ${count} ${kind.name}.`,
+    `${holder.short} now has ${count} ${kind.name}.`,
   )
 }
 
@@ -426,8 +423,8 @@ export function removeFromBag(
     return deed(
       [{ holder, after: { ...holder, inventory } }],
       all.length
-        ? `Removed ${kind.name} from ${first(holder)}, with the ${all.length} ${all.length === 1 ? 'thing' : 'things'} in it.`
-        : `Removed ${kind.name} from ${first(holder)}.`,
+        ? `Removed ${kind.name} from ${holder.short}, with the ${all.length} ${all.length === 1 ? 'thing' : 'things'} in it.`
+        : `Removed ${kind.name} from ${holder.short}.`,
     )
   }
   let state = stateOf(holder)
@@ -439,7 +436,7 @@ export function removeFromBag(
   const kept = bagOf(state)
   return deed(
     [{ holder, after: { ...kept, inventory: kept.inventory.filter((entry) => entry.id !== id) } }],
-    `Removed ${kind.name} from ${first(holder)}. What was in it stays on ${first(holder)}.`,
+    `Removed ${kind.name} from ${holder.short}. What was in it stays on ${holder.short}.`,
   )
 }
 
@@ -454,11 +451,11 @@ export function changeCoins(holder: Holder, coin: Coin, typed: string): Deed {
   const amount = relative ? holder.coins[coin] + Number(text) : Number(text)
   if (amount < 0)
     return {
-      refused: `${first(holder)} has only ${holder.coins[coin].toLocaleString('en')} ${coin}.`,
+      refused: `${holder.short} has only ${holder.coins[coin].toLocaleString('en')} ${coin}.`,
     }
   return deed(
     [{ holder, after: { ...holder, coins: { ...holder.coins, [coin]: amount } } }],
-    `${first(holder)} now has ${amount.toLocaleString('en')} ${coin} (${signedCount(amount - holder.coins[coin])}).`,
+    `${holder.short} now has ${amount.toLocaleString('en')} ${coin} (${signedCount(amount - holder.coins[coin])}).`,
   )
 }
 
@@ -472,7 +469,7 @@ export function moveInBag(
   const { state } = moveItem(stateOf(holder), id, to, kind.name, Boolean(kind.container))
   return deed(
     [{ holder, after: bagOf(state) }],
-    `Moved ${first(holder)}’s ${kind.name} ${to.id === ON_YOU ? 'onto them' : `into ${to.name}`}.`,
+    `Moved ${holder.short}’s ${kind.name} ${to.id === ON_YOU ? (isShip(holder.owner) ? 'out of its container' : 'onto them') : `into ${to.name}`}.`,
   )
 }
 
@@ -480,7 +477,7 @@ export function moveInBag(
 export function attuneInBag(holder: Holder, id: string, attuned: boolean, kind: ItemKind): Deed {
   if (attuned && holder.inventory.filter((entry) => entry.attuned).length >= ATTUNEMENT_LIMIT)
     return {
-      refused: `${first(holder)} is attuned to ${ATTUNEMENT_LIMIT} items already. End one first.`,
+      refused: `${holder.short} is attuned to ${ATTUNEMENT_LIMIT} items already. End one first.`,
     }
   const inventory = holder.inventory.map((entry) =>
     entry.id === id ? { ...entry, attuned } : entry,
@@ -488,8 +485,8 @@ export function attuneInBag(holder: Holder, id: string, attuned: boolean, kind: 
   return deed(
     [{ holder, after: { ...holder, inventory } }],
     attuned
-      ? `${first(holder)} is attuned to ${kind.name}.`
-      : `Ended ${first(holder)}’s attunement to ${kind.name}.`,
+      ? `${holder.short} is attuned to ${kind.name}.`
+      : `Ended ${holder.short}’s attunement to ${kind.name}.`,
   )
 }
 
@@ -507,18 +504,18 @@ export function handItem(
   const entry = from.inventory.find((candidate) => candidate.id === id)
   if (!entry) return { refused: 'That item is no longer in the bag.' }
   if (!Number.isInteger(count) || count < 1 || count > entry.count)
-    return { refused: `${first(from)} has ${entry.count} to hand over.` }
+    return { refused: `${from.short} has ${entry.count} to hand over.` }
   if (kind.unique && to.inventory.some((held) => itemId(held.item) === itemId(entry.item)))
-    return { refused: `${first(to)} already has ${kind.name}, and there is only one.` }
+    return { refused: `${to.short} already has ${kind.name}, and there is only one.` }
   try {
     const { rest, handed } = takeOut([...from.inventory], id, count)
     const inventory = handOver([...to.inventory], handed, Boolean(kind.unique))
     return deed(
       [
-        { holder: from, after: { ...from, inventory: rest }, other: to.pc },
-        { holder: to, after: { ...to, inventory }, other: from.pc },
+        { holder: from, after: { ...from, inventory: rest }, other: to.owner },
+        { holder: to, after: { ...to, inventory }, other: from.owner },
       ],
-      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${first(from)} to ${first(to)}.${entry.attuned ? ` ${first(from)}’s attunement to it ended.` : ''}`,
+      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
     )
   } catch (error) {
     return { refused: plainRefusal((error as Error).message) }
@@ -531,17 +528,17 @@ export function handCoins(from: Holder, to: Holder, coin: Coin, typed: string): 
   if (!Number.isInteger(amount) || amount < 1)
     return { refused: 'Type how many coins to hand over.' }
   if (amount > from.coins[coin])
-    return { refused: `${first(from)} has only ${from.coins[coin].toLocaleString('en')} ${coin}.` }
+    return { refused: `${from.short} has only ${from.coins[coin].toLocaleString('en')} ${coin}.` }
   const purse = (holder: Holder, by: number) => ({
     ...holder,
     coins: { ...holder.coins, [coin]: holder.coins[coin] + by },
   })
   return deed(
     [
-      { holder: from, after: purse(from, -amount), other: to.pc },
-      { holder: to, after: purse(to, amount), other: from.pc },
+      { holder: from, after: purse(from, -amount), other: to.owner },
+      { holder: to, after: purse(to, amount), other: from.owner },
     ],
-    `Handed ${amount.toLocaleString('en')} ${coin} from ${first(from)} to ${first(to)}.`,
+    `Handed ${amount.toLocaleString('en')} ${coin} from ${from.short} to ${to.short}.`,
   )
 }
 
@@ -561,16 +558,21 @@ export const undoOf = (
   }))
 
 /**
- * Whether the store will take the writes with the sheets as they are now: the refusal in the DM's
+ * Whether the store will take the writes with the bags as they are now: the refusal in the DM's
  * words, or nothing when they will land. The store hides its own reason outside development.
  */
 export function refusalOf(
   writes: readonly BagWrite[],
-  sheets: readonly (SheetFields & { pc: string })[],
+  bags: readonly Holder[],
 ): string | undefined {
   for (const write of writes) {
-    const sheet = sheets.find((candidate) => candidate.pc === write.pc)
-    if (!sheet) return 'That character has no sheet yet.'
+    const bag = bags.find((candidate) => candidate.owner === write.owner)
+    if (!bag) return 'That character has no sheet yet.'
+    const sheet = {
+      ...freshSheet(0),
+      inventory: [...bag.inventory],
+      coins: { ...bag.coins },
+    }
     try {
       if (write.other) checkEnough(sheet, write.change)
       applyChange(sheet, write.change, 0)

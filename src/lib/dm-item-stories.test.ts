@@ -31,12 +31,17 @@ describe('itemStories', () => {
 describe('holdersById', () => {
   it('adds up one item over a bag and lists every PC who has it', () => {
     const holders = holdersById([
-      { pc: 'a', name: 'A', coins, inventory: [held(gear('rope'), 1), held(gear('rope'), 2, 'x')] },
-      { pc: 'b', name: 'B', coins, inventory: [held(gear('rope'), 1)] },
+      {
+        owner: 'a',
+        short: 'A',
+        coins,
+        inventory: [held(gear('rope'), 1), held(gear('rope'), 2, 'x')],
+      },
+      { owner: 'b', short: 'B', coins, inventory: [held(gear('rope'), 1)] },
     ])
     expect(holders.get('equipment:rope')).toEqual([
-      { pc: 'a', name: 'A', count: 3 },
-      { pc: 'b', name: 'B', count: 1 },
+      { owner: 'a', name: 'A', count: 3 },
+      { owner: 'b', name: 'B', count: 1 },
     ])
   })
 })
@@ -47,7 +52,7 @@ describe('goneFromLog', () => {
       ({
         _id: id,
         _creationTime: 0,
-        pc: 'a',
+        owner: 'a',
         at: Number(id),
         source: 'player',
         items: [{ item, by }],

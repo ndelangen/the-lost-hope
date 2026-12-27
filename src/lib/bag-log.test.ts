@@ -61,7 +61,7 @@ const bag = (name: string, inventory: InventoryEntry[] = [], gp = 0): Bag & { na
 })
 
 let made = 0
-const entry = (fields: Partial<LoggedEntry> & { pc: string; at: number }): LoggedEntry => ({
+const entry = (fields: Partial<LoggedEntry> & { owner: string; at: number }): LoggedEntry => ({
   _id: `e${++made}`,
   source: 'player',
   items: [],
@@ -151,22 +151,22 @@ describe('periods', () => {
 describe('the log as lines', () => {
   it('reads the two entries of a hand-over as one line, giver first', () => {
     const lines = logLines([
-      entry({ pc: 'auren', at: 10, coins: { gp: 50 }, other: 'swift' }),
-      entry({ pc: 'swift', at: 10, coins: { gp: -50 }, other: 'auren' }),
-      entry({ pc: 'devan', at: 20, source: 'dm', items: [{ item: rope, by: 1 }] }),
+      entry({ owner: 'auren', at: 10, coins: { gp: 50 }, other: 'swift' }),
+      entry({ owner: 'swift', at: 10, coins: { gp: -50 }, other: 'auren' }),
+      entry({ owner: 'devan', at: 20, source: 'dm', items: [{ item: rope, by: 1 }] }),
     ])
     expect(lines).toHaveLength(2)
-    expect(lines[0]).toMatchObject({ pc: 'devan', source: 'dm', takenBack: false })
-    expect(lines[1]).toMatchObject({ pc: 'swift', to: 'auren', coins: { gp: 50 } })
-    expect(lines[1]!.entries.map((side) => side.pc)).toEqual(['swift', 'auren'])
+    expect(lines[0]).toMatchObject({ owner: 'devan', source: 'dm', takenBack: false })
+    expect(lines[1]).toMatchObject({ owner: 'swift', to: 'auren', coins: { gp: 50 } })
+    expect(lines[1]!.entries.map((side) => side.owner)).toEqual(['swift', 'auren'])
     expect(stepTexts(lines[1]!, facts).map((step) => step.text)).toEqual(['50 gp'])
     expect(stepTexts(lines[0]!, facts).map((step) => step.text)).toEqual(['+1 rope'])
   })
 
   it('marks a line taken back, and not once that take-back was undone', () => {
-    const came = entry({ pc: 'devan', at: 1, items: [{ item: rope, by: 1 }] })
+    const came = entry({ owner: 'devan', at: 1, items: [{ item: rope, by: 1 }] })
     const back = entry({
-      pc: 'devan',
+      owner: 'devan',
       at: 2,
       source: 'dm',
       items: [{ item: rope, by: -1 }],
@@ -174,7 +174,7 @@ describe('the log as lines', () => {
     })
     expect(logLines([came, back]).map((line) => line.takenBack)).toEqual([false, true])
     const again = entry({
-      pc: 'devan',
+      owner: 'devan',
       at: 3,
       source: 'dm',
       items: [{ item: rope, by: 1 }],
@@ -192,15 +192,15 @@ describe('the log as lines', () => {
     )
     const lines = logLines([
       entry({
-        pc: 'devan',
+        owner: 'devan',
         at: at('2026-12-22T20:00:00Z'),
         source: 'dm',
         items: [{ item: rope, by: 1 }],
       }),
-      entry({ pc: 'auren', at: at('2026-12-25T20:00:00Z'), items: [{ item: torch, by: 2 }] }),
-      entry({ pc: 'auren', at: at('2026-12-26T20:00:00Z'), coins: { gp: 5 } }),
+      entry({ owner: 'auren', at: at('2026-12-25T20:00:00Z'), items: [{ item: torch, by: 2 }] }),
+      entry({ owner: 'auren', at: at('2026-12-26T20:00:00Z'), coins: { gp: 5 } }),
     ])
-    expect(filterLines(lines, { pc: 'auren' })).toHaveLength(2)
+    expect(filterLines(lines, { owner: 'auren' })).toHaveLength(2)
     expect(filterLines(lines, { by: 'dm' })).toHaveLength(1)
     expect(filterLines(lines, { item: 'equipment:torch' })).toHaveLength(1)
     expect(filterLines(lines, { coins: true })).toHaveLength(1)
@@ -218,11 +218,11 @@ describe('net totals', () => {
   it('adds up a period per PC, and keeps what came and went', () => {
     const nets = netChanges(
       [
-        entry({ pc: 'cass', at: 5, items: [{ item: torch, by: 10 }] }),
-        entry({ pc: 'cass', at: 6, items: [{ item: torch, by: -10 }] }),
-        entry({ pc: 'cass', at: 7, source: 'dm', coins: { gp: 500 } }),
-        entry({ pc: 'cass', at: 99, items: [{ item: rope, by: 1 }] }),
-        entry({ pc: 'swift', at: 8, items: [{ item: rope, by: -3 }] }),
+        entry({ owner: 'cass', at: 5, items: [{ item: torch, by: 10 }] }),
+        entry({ owner: 'cass', at: 6, items: [{ item: torch, by: -10 }] }),
+        entry({ owner: 'cass', at: 7, source: 'dm', coins: { gp: 500 } }),
+        entry({ owner: 'cass', at: 99, items: [{ item: rope, by: 1 }] }),
+        entry({ owner: 'swift', at: 8, items: [{ item: rope, by: -3 }] }),
       ],
       { key: 'x', kind: 'home', label: '', start: 0, end: 50 },
     )
@@ -238,20 +238,20 @@ describe('net totals', () => {
 
 describe('taking a line back', () => {
   const newId = () => 'c-new'
-  const line = (fields: Partial<LoggedEntry> & { pc: string }) =>
+  const line = (fields: Partial<LoggedEntry> & { owner: string }) =>
     logLines([entry({ at: 1, ...fields })])[0]!
 
   it('takes out what came in, exactly', () => {
     const devan = bag('Devan', [held(rope, 3)], 9)
     const plan = takeBack(
-      line({ pc: 'devan', items: [{ item: rope, by: 2 }], coins: { gp: 4 } }),
+      line({ owner: 'devan', items: [{ item: rope, by: 2 }], coins: { gp: 4 } }),
       { devan },
       facts,
       newId,
     )
     expect(plan.notes).toEqual([])
     expect(plan.writes).toHaveLength(1)
-    expect(plan.writes[0]).toMatchObject({ pc: 'devan', undoes: expect.any(String) })
+    expect(plan.writes[0]).toMatchObject({ owner: 'devan', undoes: expect.any(String) })
     const next = after(devan, plan.writes[0]!.change)
     expect(next).toEqual({ inventory: [held(rope, 1)], coins: purse(5) })
     expect(after(next, plan.writes[0]!.undo)).toEqual({
@@ -263,7 +263,7 @@ describe('taking a line back', () => {
   it('finds an item that was moved into a container since', () => {
     const devan = bag('Devan', [container('c1'), held(rope, 2, 'c1')])
     const plan = takeBack(
-      line({ pc: 'devan', items: [{ item: rope, by: 2 }] }),
+      line({ owner: 'devan', items: [{ item: rope, by: 2 }] }),
       { devan },
       facts,
       newId,
@@ -275,13 +275,13 @@ describe('taking a line back', () => {
   it('says so when the item is split over containers and it has to choose', () => {
     const devan = bag('Devan', [held(rope, 1), container('c1'), held(rope, 5, 'c1')])
     const plan = takeBack(
-      line({ pc: 'devan', items: [{ item: rope, by: 2 }] }),
+      line({ owner: 'devan', items: [{ item: rope, by: 2 }] }),
       { devan },
       facts,
       newId,
     )
     expect(plan.notes).toEqual([
-      'Devan keeps rope in more than one place. It comes off them first, then out of a container.',
+      'Devan keeps rope in more than one place. Loose ones go first, then what is in a container.',
     ])
     expect(after(devan, plan.writes[0]!.change).inventory).toEqual([
       container('c1'),
@@ -292,7 +292,7 @@ describe('taking a line back', () => {
   it('takes what is left of something partly used, and says how much', () => {
     const devan = bag('Devan', [held(torch, 3)])
     const plan = takeBack(
-      line({ pc: 'devan', items: [{ item: torch, by: 10 }] }),
+      line({ owner: 'devan', items: [{ item: torch, by: 10 }] }),
       { devan },
       facts,
       newId,
@@ -303,7 +303,7 @@ describe('taking a line back', () => {
 
   it('does nothing when it was all used or handed on, and says why', () => {
     const plan = takeBack(
-      line({ pc: 'devan', items: [{ item: torch, by: 10 }], coins: { gp: 5 } }),
+      line({ owner: 'devan', items: [{ item: torch, by: 10 }], coins: { gp: 5 } }),
       { devan: bag('Devan') },
       facts,
       newId,
@@ -315,7 +315,7 @@ describe('taking a line back', () => {
   it('leaves a container that now holds things', () => {
     const devan = bag('Devan', [container('c1'), held(rope, 1, 'c1')])
     const plan = takeBack(
-      line({ pc: 'devan', items: [{ item: pack, by: 1 }] }),
+      line({ owner: 'devan', items: [{ item: pack, by: 1 }] }),
       { devan },
       facts,
       newId,
@@ -328,7 +328,7 @@ describe('taking a line back', () => {
     const devan = bag('Devan', [container('c1'), held(rope, 1, 'c1'), held(crown)])
     const plan = takeBack(
       line({
-        pc: 'devan',
+        owner: 'devan',
         items: [
           { item: rope, by: -2 },
           { item: pack, by: -1 },
@@ -358,14 +358,14 @@ describe('taking a line back', () => {
   it('sends a hand-over back from the taker to the giver, as far as the taker still has it', () => {
     const [handed] = logLines([
       entry({
-        pc: 'swift',
+        owner: 'swift',
         at: 1,
         items: [{ item: torch, by: -5 }],
         coins: { gp: -50 },
         other: 'auren',
       }),
       entry({
-        pc: 'auren',
+        owner: 'auren',
         at: 1,
         items: [{ item: torch, by: 5 }],
         coins: { gp: 50 },
@@ -375,7 +375,7 @@ describe('taking a line back', () => {
     const bags = { swift: bag('Swift', [], 10), auren: bag('Auren', [held(torch, 2)], 80) }
     const plan = takeBack(handed!, bags, facts, newId)
     expect(plan.notes).toEqual(['Auren has only 2 of the 5 torch left.'])
-    expect(plan.writes.map((write) => [write.pc, write.other])).toEqual([
+    expect(plan.writes.map((write) => [write.owner, write.other])).toEqual([
       ['swift', 'auren'],
       ['auren', 'swift'],
     ])

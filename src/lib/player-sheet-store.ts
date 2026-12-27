@@ -1,9 +1,11 @@
 import {
   atMaxHp,
   changeBetween,
+  freshSheet,
   itemId,
   type Effect,
   type HeldSpell,
+  type InventoryEntry,
   type ItemRef,
   type SheetChange,
   type SheetFields,
@@ -196,6 +198,15 @@ export function fieldsOf(state: PlayState): SheetFields {
     curseTokens: state.curseTokens,
   }
 }
+
+/** A bag on its own, a ship's hold say, as a sheet state: the sheet's item rules work on it. */
+export const bagState = (
+  inventory: readonly InventoryEntry[],
+  coins: SheetFields['coins'] = freshSheet(0).coins,
+): PlayState =>
+  playStateOf({ ...freshSheet(0), inventory: [...inventory], coins: { ...coins } }, 0, () => {
+    throw new Error('A bag has no effects')
+  })
 
 /** One action as the store applies it, or nothing when the state didn't change. */
 export function changeOf(before: PlayState, after: PlayState): SheetChange | undefined {

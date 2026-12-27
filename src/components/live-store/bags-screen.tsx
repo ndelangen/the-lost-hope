@@ -17,6 +17,7 @@ import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Select } from '#/components/ui/select'
+import vehicleRecords from '#/data/vehicles/_index'
 import {
   bagPeriods,
   dayText,
@@ -32,6 +33,14 @@ import {
   type BagWrite,
   type LogLine,
 } from '#/lib/bag-log'
+import {
+  isShip,
+  loggedEntryOf,
+  partyShips,
+  pcOwner,
+  storedSides,
+  vehicleOf,
+} from '#/lib/bag-owners'
 import { resolveRef } from '#/lib/campaign'
 import {
   addToBag,
@@ -70,9 +79,11 @@ import { cn } from '#/lib/utils'
 import { api } from '../../../convex/_generated/api'
 import { LiveStoreProvider } from './live-store-provider'
 
-const PCS = campaignPickablePcs()
-const NAMES = Object.fromEntries(PCS.map((pc) => [pc.key, pc.name]))
-const firstName = (name: string) => name.split(' ')[0] ?? name
+/** Every bag on the page: the characters', then the party's ships'. */
+const OWNERS = [...campaignPickablePcs().map(pcOwner), ...partyShips(vehicleRecords)]
+const NAMES = Object.fromEntries(OWNERS.map((owner) => [owner.key, owner.short]))
+
+const NO_COINS = { cp: 0, sp: 0, gp: 0, pp: 0 }
 
 /** What the bags page keeps in its URL. */
 export type BagsSearch = {
@@ -83,7 +94,7 @@ export type BagsSearch = {
   /** The period whose changes are marked and listed; the newest when absent. */
   period?: string
   /** The PC on show where one fits, and the one the log is narrowed to. */
-  pc?: string
+  owner?: string
   /** The board shows only what the period changed. */
   changed?: boolean
   /** Part of an item's name, to find it in every bag. */
@@ -105,7 +116,7 @@ type Props = {
 }
 
 /**
- * The DM's bags page: every PC's bag and purse on one board to edit, the log of what changed them
+ * The DM's bags page: every PC's bag and purse and the ship's hold on one board to edit, the log of what changed them
  * over the same period, and the items the party has come across. Every edit can be undone, and a logged change taken back.
  */
 export function BagsScreen(props: Props) {
@@ -120,7 +131,9 @@ type Done = { writes: BagWrite[]; said: string; logged: (string | null)[] }
 
 function Bags({ search, onSearch, sessions, stories }: Props) {
   const sheets = useQuery(api.sheets.all)
-  const entries = useQuery(api.sheets.bagLog, { since: 0 })
+  const holds = useQuery(api.holds.all)
+  const stored = useQuery(api.sheets.bagLog, { since: 0 })
+  const entries = useMemo(() => stored?.map(loggedEntryOf), [stored])
   const send = useMutation(api.sheets.changeSeveral)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
   const [now, setNow] = useState(() => Date.now())
@@ -145,34 +158,44 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const lines = useMemo(() => logLines(entries ?? []), [entries])
   const nets = useMemo(() => netChanges(entries ?? [], period), [entries, period])
 
-  if (!sheets || !entries || !catalogue)
+  if (!sheets || !holds || !entries || !catalogue)
     return <p className="text-muted-foreground text-sm">Connecting to the sheets…</p>
 
-  const holder = (pc: string): Holder | undefined => {
-    const sheet = sheets.find((candidate) => candidate.pc === pc)
-    return sheet && { pc, name: NAMES[pc] ?? pc, inventory: sheet.inventory, coins: sheet.coins }
+  const holder = (owner: string): Holder | undefined => {
+    const short = NAMES[owner] ?? owner
+    if (isShip(owner)) {
+      // A hold nobody has used yet is empty.
+      const hold = holds.find((candidate) => candidate.vehicle === vehicleOf(owner))
+      return { owner, short, inventory: hold?.inventory ?? [], coins: NO_COINS }
+    }
+    const sheet = sheets.find((candidate) => candidate.pc === owner)
+    return sheet && { owner, short, inventory: sheet.inventory, coins: sheet.coins }
   }
   const filter = { find: search.find, changedOnly: search.changed }
-  const slots: BoardSlot[] = PCS.map((pc) => {
-    const held = holder(pc.key)
+  const slots: BoardSlot[] = OWNERS.map((owner) => {
+    const held = holder(owner.key)
     return held
-      ? boardColumn(pc, held, facts, nets.get(pc.key), filter)
-      : { pc: pc.key, name: pc.name, ...(pc.avatar ? { avatar: pc.avatar } : {}), missing: true }
+      ? boardColumn(owner, held, facts, nets.get(owner.key), filter)
+      : { owner: owner.key, ...owner, missing: true }
   })
   const columns = slots.flatMap((slot) => ('missing' in slot ? [] : [slot]))
-  const shownPc = PCS.some((pc) => pc.key === search.pc) ? search.pc! : (PCS[0]?.key ?? '')
+  const shownOwner = OWNERS.some((owner) => owner.key === search.owner)
+    ? search.owner!
+    : (OWNERS[0]?.key ?? '')
 
   // --- Writing ---------------------------------------------------------------------------------
 
   const write = (writes: readonly BagWrite[], text: string, undone?: Done) => {
-    const refusal = refusalOf(writes, sheets)
+    const refusal = refusalOf(
+      writes,
+      OWNERS.flatMap((owner) => holder(owner.key) ?? []),
+    )
     if (refusal) return setSaid({ text: refusal, refused: true })
     if (undone) undoing.current = true
     send({
-      writes: writes.map(({ pc, change, other, undoes }) => ({
-        pc,
+      writes: writes.map(({ owner, change, other, undoes }) => ({
+        ...storedSides({ owner, ...(other ? { other } : {}) }),
         changes: [change],
-        ...(other ? { other } : {}),
         ...(undoes ? { undoes } : {}),
       })),
       source: 'dm',
@@ -203,12 +226,12 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     if (last && !undoing.current)
       write(undoOf(last.writes, last.logged), `Undone: ${last.said}`, last)
   }
-  const on = (pc: string, deedOf: (held: Holder) => Deed | undefined) => {
-    const held = holder(pc)
+  const on = (owner: string, deedOf: (held: Holder) => Deed | undefined) => {
+    const held = holder(owner)
     if (held) act(deedOf(held))
   }
-  const kindOf = (pc: string, id: string) => {
-    const entry = holder(pc)?.inventory.find((candidate) => candidate.id === id)
+  const kindOf = (owner: string, id: string) => {
+    const entry = holder(owner)?.inventory.find((candidate) => candidate.id === id)
     return facts(entry ? `${entry.item.ref}:${entry.item.key}` : id)
   }
 
@@ -216,9 +239,9 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     const line = lines.find((candidate) => candidate.id === id)
     if (!line) return
     const bags = Object.fromEntries(
-      PCS.flatMap((pc) => {
-        const held = holder(pc.key)
-        return held ? [[pc.key, { ...held, name: firstName(held.name) }]] : []
+      OWNERS.flatMap((owner) => {
+        const held = holder(owner.key)
+        return held ? [[owner.key, { ...held, name: held.short }]] : []
       }),
     )
     const plan = takeBack(line, bags, facts, newContainerId)
@@ -255,53 +278,59 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       setAsk(undefined)
       setOpen(next)
     },
-    onPickPc: (pc) => onSearch({ pc }),
-    onAdd: (pc, item) =>
-      on(pc, (held) => addToBag(held, item, facts(item), ON_YOU, newContainerId)),
-    onCoins: (pc, coin, typed) => on(pc, (held) => changeCoins(held, coin, typed)),
-    onHandCoins: (pc, to, coin, typed) =>
-      on(pc, (held) => {
+    onPickOwner: (owner) => onSearch({ owner }),
+    onAdd: (owner, item) =>
+      on(owner, (held) => addToBag(held, item, facts(item), ON_YOU, newContainerId)),
+    onCoins: (owner, coin, typed) => on(owner, (held) => changeCoins(held, coin, typed)),
+    onHandCoins: (owner, to, coin, typed) =>
+      on(owner, (held) => {
         const taker = holder(to)
         return taker && handCoins(held, taker, coin, typed)
       }),
-    onCount: (pc, id, count) => on(pc, (held) => setCount(held, id, count, kindOf(pc, id))),
-    onRemove: (pc, id, contents) =>
-      on(pc, (held) => removeFromBag(held, id, kindOf(pc, id), contents)),
-    onMove: (pc, id, place) =>
-      on(pc, (held) => {
-        const column = columns.find((candidate) => candidate.pc === pc)
+    onCount: (owner, id, count) =>
+      on(owner, (held) => setCount(held, id, count, kindOf(owner, id))),
+    onRemove: (owner, id, contents) =>
+      on(owner, (held) => removeFromBag(held, id, kindOf(owner, id), contents)),
+    onMove: (owner, id, place) =>
+      on(owner, (held) => {
+        const column = columns.find((candidate) => candidate.owner === owner)
         const to = column?.places.find((candidate) => candidate.id === place)
-        return to && moveInBag(held, id, to, kindOf(pc, id))
+        return to && moveInBag(held, id, to, kindOf(owner, id))
       }),
-    onAttune: (pc, id, attuned) => on(pc, (held) => attuneInBag(held, id, attuned, kindOf(pc, id))),
-    onHand: (pc, id, to, count) =>
-      on(pc, (held) => {
+    onAttune: (owner, id, attuned) =>
+      on(owner, (held) => attuneInBag(held, id, attuned, kindOf(owner, id))),
+    onHand: (owner, id, to, count) =>
+      on(owner, (held) => {
         const taker = holder(to)
-        return taker && handItem(held, taker, id, count, kindOf(pc, id))
+        return taker && handItem(held, taker, id, count, kindOf(owner, id))
       }),
-    onHistory: (pc, item) => onSearch({ view: 'log', pc, item, by: undefined, period: 'all' }),
+    onHistory: (owner, item) =>
+      onSearch({ view: 'log', owner, item, by: undefined, period: 'all' }),
     onDropRow: (from, to) => {
-      if (from.pc === to.pc) return actions.onMove(from.pc, from.id, to.place)
-      const entry = holder(from.pc)?.inventory.find((candidate) => candidate.id === from.id)
-      if (entry) actions.onHand(from.pc, from.id, to.pc, entry.count)
+      if (from.owner === to.owner) return actions.onMove(from.owner, from.id, to.place)
+      const entry = holder(from.owner)?.inventory.find((candidate) => candidate.id === from.id)
+      if (entry) actions.onHand(from.owner, from.id, to.owner, entry.count)
     },
   }
 
-  const openHolder = open && holder(open.pc)
-  const openColumn = open && columns.find((column) => column.pc === open.pc)
+  const openHolder = open && holder(open.owner)
+  const openColumn = open && columns.find((column) => column.owner === open.owner)
   const detail =
     open && openHolder && openColumn
       ? open.id === 'purse'
-        ? { changes: linesOfPurse(lines, period, open.pc).map(view), places: [] }
+        ? { changes: linesOfPurse(lines, period, open.owner).map(view), places: [] }
         : open.id.startsWith('gone:')
           ? {
-              changes: linesOfItem(lines, period, open.pc, open.id.slice(5)).map(view),
+              changes: linesOfItem(lines, period, open.owner, open.id.slice(5)).map(view),
               places: [],
             }
           : {
-              changes: linesOfItem(lines, period, open.pc, itemIdOf(openHolder, open.id) ?? '').map(
-                view,
-              ),
+              changes: linesOfItem(
+                lines,
+                period,
+                open.owner,
+                itemIdOf(openHolder, open.id) ?? '',
+              ).map(view),
               places: placesFor(openHolder, openColumn, open.id),
             }
       : undefined
@@ -310,7 +339,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   const shownLines = filterLines(lines, {
     ...(period.kind === 'all' ? {} : { period }),
-    ...(search.pc ? { pc: search.pc } : {}),
+    ...(search.owner ? { owner: search.owner } : {}),
     ...(search.by ? { by: search.by } : {}),
     ...(search.item ? { item: search.item } : {}),
   })
@@ -332,9 +361,9 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       .map((hit) => ({ id: hit.id, name: hit.name, type: CATALOGUE_TYPE_LABELS[hit.type] }))
   const holders = search.find?.trim()
     ? holdersOf(
-        PCS.flatMap((pc) => {
-          const held = holder(pc.key)
-          return held ? [boardColumn(pc, held, facts, undefined, {})] : []
+        OWNERS.flatMap((owner) => {
+          const held = holder(owner.key)
+          return held ? [boardColumn(owner, held, facts, undefined, {})] : []
         }),
         search.find,
       )
@@ -345,7 +374,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   // --- The items so far ------------------------------------------------------------------------
 
-  const heldNow = holdersById(PCS.flatMap((pc) => holder(pc.key) ?? []))
+  const heldNow = holdersById(OWNERS.flatMap((owner) => holder(owner.key) ?? []))
   const storyIds = new Set(stories.map((story) => story.id))
   const find = search.find?.trim().toLowerCase() ?? ''
   const storyRows = stories
@@ -488,21 +517,21 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       {itemsView ? (
         <BagStories
           groups={storyGroups}
-          pcs={PCS.map((pc) => ({ pc: pc.key, name: firstName(pc.name) }))}
+          owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
           onAdd={actions.onAdd}
         />
       ) : logView ? (
         <BagAudit
           groups={groups}
-          pcs={PCS.map((pc) => ({ pc: pc.key, name: firstName(pc.name) }))}
+          owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
           filters={{
-            ...(search.pc ? { pc: search.pc } : {}),
+            ...(search.owner ? { owner: search.owner } : {}),
             ...(search.by ? { by: search.by } : {}),
             ...(search.item ? { item: facts(search.item).name } : {}),
           }}
           onFilter={onSearch}
-          onShowItem={(pc, name) =>
-            onSearch({ view: undefined, pc, find: name, changed: undefined, item: undefined })
+          onShowItem={(owner, name) =>
+            onSearch({ view: undefined, owner, find: name, changed: undefined, item: undefined })
           }
           actions={lineActions}
           {...(period.kind === 'all' ? {} : { wider: () => onSearch({ period: 'all' }) })}
@@ -513,14 +542,14 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
             <p className="text-sm" aria-live="polite">
               <span className="text-muted-foreground">Has it: </span>
               {holders.map((held, index) => (
-                <span key={held.pc}>
+                <span key={held.owner}>
                   {index ? ', ' : ''}
                   <button
                     type="button"
                     className="cursor-pointer font-semibold underline-offset-2 hover:underline"
-                    onClick={() => onSearch({ pc: held.pc })}
+                    onClick={() => onSearch({ owner: held.owner })}
                   >
-                    {firstName(held.name)} ×{held.count}
+                    {held.name} ×{held.count}
                   </button>
                 </span>
               ))}
@@ -542,7 +571,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           ) : null}
           <BagBoard
             slots={slots}
-            shownPc={shownPc}
+            shownOwner={shownOwner}
             open={open}
             detail={detail}
             search={search8}
@@ -550,8 +579,8 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
             filtering={Boolean(search.find?.trim()) || Boolean(search.changed)}
           />
           <p className="text-muted-foreground text-xs">
-            Drag an item onto a container to move it, or onto another character to hand it over.
-            Every row also opens the same actions as buttons. A new item lands on the character.
+            Drag an item onto a container to move it, or onto another character or the ship to hand
+            it over. Every row also opens the same actions as buttons.
           </p>
         </>
       )}
@@ -604,7 +633,7 @@ function storyRow(story: ItemStory, heldNow: ReturnType<typeof holdersById>): St
       <ItemIcon icon={story.icon} className="size-9 p-1" />
     ),
     where: has ? (
-      has.map(({ name, count }) => firstName(name) + (count > 1 ? ` ×${count}` : '')).join(', ')
+      has.map(({ name, count }) => name + (count > 1 ? ` ×${count}` : '')).join(', ')
     ) : holder ? (
       <EntityReference kind={holder.kind} slug={holder.slug} />
     ) : undefined,

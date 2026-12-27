@@ -12,7 +12,7 @@ export type AuditGroup = {
 }
 
 export type AuditFilters = {
-  pc?: string
+  owner?: string
   by?: 'dm' | 'player'
   /** The item the log is narrowed to, by name. */
   item?: string
@@ -24,7 +24,7 @@ export type AuditFilters = {
  */
 export function BagAudit({
   groups,
-  pcs,
+  owners,
   filters,
   onFilter,
   onShowItem,
@@ -32,16 +32,16 @@ export function BagAudit({
   wider,
 }: {
   groups: readonly AuditGroup[]
-  pcs: readonly { pc: string; name: string }[]
+  owners: readonly { owner: string; name: string }[]
   filters: AuditFilters
   /** Changes the filters it names; `undefined` clears one. */
   onFilter: (patch: {
-    pc?: string | undefined
+    owner?: string | undefined
     by?: 'dm' | 'player' | undefined
     item?: undefined
   }) => void
   /** Shows an item of a line in its bag on the board. */
-  onShowItem: (pc: string, name: string) => void
+  onShowItem: (owner: string, name: string) => void
   actions: LineActions
   /** Widens the log to everything recorded, where it shows one period. */
   wider?: () => void
@@ -51,17 +51,17 @@ export function BagAudit({
     <div className="grid gap-3">
       <div className="flex flex-wrap items-end gap-2">
         <div className="grid gap-0.5 text-xs font-semibold">
-          <span aria-hidden>Character</span>
+          <span aria-hidden>Whose bag</span>
           <Select
-            aria-label="Character"
-            value={filters.pc ?? ''}
+            aria-label="Whose bag"
+            value={filters.owner ?? ''}
             className="h-9"
             containerClassName="w-40"
-            onChange={(event) => onFilter({ pc: event.target.value || undefined })}
+            onChange={(event) => onFilter({ owner: event.target.value || undefined })}
           >
             <option value="">Everyone</option>
-            {pcs.map(({ pc, name }) => (
-              <option key={pc} value={pc}>
+            {owners.map(({ owner, name }) => (
+              <option key={owner} value={owner}>
                 {name}
               </option>
             ))}
@@ -118,7 +118,7 @@ export function BagAudit({
       ))}
       {count === 0 ? (
         <p className="border-border text-muted-foreground rounded-2xl border-2 border-dashed p-4 text-sm">
-          No changes{filters.pc || filters.by || filters.item ? ' match' : ' were recorded'}.
+          No changes{filters.owner || filters.by || filters.item ? ' match' : ' were recorded'}.
         </p>
       ) : null}
       {wider ? (

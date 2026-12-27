@@ -2,18 +2,20 @@
 import { v } from 'convex/values'
 
 import type { Doc } from './_generated/dataModel'
-import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
+import { mutation, query, type QueryCtx } from './_generated/server'
+import { findSheet, logBag, requireHold, requireSheet, save, saveHold } from './bags'
 import {
   applyChange,
+  applyHoldChange,
   atMaxHp,
   checkEnough,
-  bagChangeBetween,
   bagLogSource,
   checkFields,
   coin,
   effect,
   freshSheet,
   handOver,
+  holdChange,
   itemId,
   itemRef,
   sheetChange,
@@ -24,11 +26,11 @@ import {
   steppedField,
   stepSpent,
   takeOut,
-  type BagLogEntry,
   type SheetFields,
 } from './model'
 
 const pc = v.string()
+const NO_COINS = { cp: 0, sp: 0, gp: 0, pp: 0 }
 
 /** Every optional field of a sheet, unset: what a change that cleared one has to write. */
 const clearedOptionals = {
@@ -39,54 +41,7 @@ const clearedOptionals = {
   companion: undefined,
 } satisfies Partial<Record<keyof SheetFields, undefined>>
 
-async function findSheet(ctx: QueryCtx, key: string) {
-  return ctx.db
-    .query('sheets')
-    .withIndex('by_pc', (q) => q.eq('pc', key))
-    .unique()
-}
-
-async function requireSheet(ctx: MutationCtx, key: string): Promise<Doc<'sheets'>> {
-  const sheet = await findSheet(ctx, key)
-  if (!sheet) throw new Error(`No live sheet for ${key} yet: create it first`)
-  return sheet
-}
-
-/** Who changed a bag: the player from their sheet unless said otherwise. */
-type Origin = Pick<BagLogEntry, 'source' | 'other' | 'undoes'>
-const BY_PLAYER: Origin = { source: 'player' }
-
-/**
- * Logs what a write brings into or takes out of a PC's bag, and returns the entry's id; nothing
- * when it holds the same.
- */
-async function logBag(
-  ctx: MutationCtx,
-  sheet: Doc<'sheets'>,
-  after: Partial<SheetFields>,
-  origin: Origin,
-) {
-  const change = bagChangeBetween(sheet, {
-    inventory: after.inventory ?? sheet.inventory,
-    coins: after.coins ?? sheet.coins,
-  })
-  return change
-    ? ctx.db.insert('bagLog', { pc: sheet.pc, at: Date.now(), ...origin, ...change })
-    : undefined
-}
-
-async function save(
-  ctx: MutationCtx,
-  sheet: Doc<'sheets'>,
-  change: Partial<SheetFields>,
-  origin = BY_PLAYER,
-) {
-  checkFields(change)
-  await logBag(ctx, sheet, change, origin)
-  await ctx.db.patch(sheet._id, { ...change, updatedAt: Date.now() })
-}
-
-/** Every change to a PC's bag or purse from a moment on, oldest first. */
+/** Every change to a PC's bag or purse, or a ship's hold, from a moment on, oldest first. */
 export const bagLog = query({
   args: { since: v.number() },
   handler: (ctx, args) =>
@@ -198,47 +153,66 @@ async function isTakenBack(ctx: QueryCtx, id: string): Promise<boolean> {
   return undone.includes(false)
 }
 
+const writeFields = {
+  other: v.optional(v.string()),
+  otherVehicle: v.optional(v.string()),
+  undoes: v.optional(v.string()),
+}
+
 /**
- * Changes several PCs' sheets in one write: all of it lands or none of it. The DM's bag board uses
- * it to move things between PCs and to take a logged change back. `other` names the PC the things
- * went to or came from, and `undoes` the log entry this takes back. A hand-over is
+ * Changes several PCs' sheets and ships' holds in one write: all of it lands or none of it. The DM's bag board uses
+ * it to move things between PCs and to take a logged change back. `other` names the PC,
+ * and `otherVehicle` the ship, the things went to or came from, and `undoes` the log entry this takes back. A hand-over is
  * refused when the giver no longer has that much, and so is taking back an entry twice. Returns each
  * write's log entry id in order, or null for a write the log has nothing on.
  */
 export const changeSeveral = mutation({
   args: {
     writes: v.array(
-      v.object({
-        pc,
-        changes: v.array(sheetChange),
-        other: v.optional(v.string()),
-        undoes: v.optional(v.string()),
-      }),
+      v.union(
+        v.object({ pc, changes: v.array(sheetChange), ...writeFields }),
+        v.object({ vehicle: v.string(), changes: v.array(holdChange), ...writeFields }),
+      ),
     ),
     source: v.optional(bagLogSource),
   },
   handler: async (ctx, args) => {
     const now = Date.now()
-    if (new Set(args.writes.map((write) => write.pc)).size !== args.writes.length)
-      throw new Error('Each PC can be changed once in one write')
+    const targets = args.writes.map((write) =>
+      'pc' in write ? `pc:${write.pc}` : `vehicle:${write.vehicle}`,
+    )
+    if (new Set(targets).size !== targets.length)
+      throw new Error('Each bag can be changed once in one write')
     const logged: (string | null)[] = []
     // One after the other: each write reads the sheet as the store has it.
     /* oxlint-disable no-await-in-loop */
     for (const write of args.writes) {
-      const sheet = await requireSheet(ctx, write.pc)
-      const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
-      if (write.other) for (const entry of write.changes) checkEnough(fields, entry)
       if (write.undoes && (await isTakenBack(ctx, write.undoes)))
         throw new Error('That change was already taken back')
+      const handedOver = write.other !== undefined || write.otherVehicle !== undefined
+      const origin = {
+        source: args.source ?? 'player',
+        ...(write.other ? { other: write.other } : {}),
+        ...(write.otherVehicle ? { otherVehicle: write.otherVehicle } : {}),
+        ...(write.undoes ? { undoes: write.undoes } : {}),
+      } as const
+      if ('vehicle' in write) {
+        const hold = await requireHold(ctx, write.vehicle)
+        if (handedOver)
+          for (const entry of write.changes)
+            checkEnough({ inventory: hold.inventory, coins: NO_COINS }, entry)
+        const inventory = write.changes.reduce(applyHoldChange, hold.inventory)
+        logged.push((await saveHold(ctx, hold, inventory, origin)) ?? null)
+        continue
+      }
+      const sheet = await requireSheet(ctx, write.pc)
+      const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
+      if (handedOver) for (const entry of write.changes) checkEnough(fields, entry)
       const next = write.changes.reduce(
         (current, entry) => applyChange(current, entry, now),
         fields,
       )
-      const entry = await logBag(ctx, sheet, next, {
-        source: args.source ?? 'player',
-        ...(write.other ? { other: write.other } : {}),
-        ...(write.undoes ? { undoes: write.undoes } : {}),
-      })
+      const entry = await logBag(ctx, sheet, next, origin)
       logged.push(entry ?? null)
       await ctx.db.patch(_id, { ...clearedOptionals, ...next, updatedAt: now })
     }

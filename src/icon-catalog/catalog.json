@@ -105246,10 +105246,13 @@
         "Explosions",
         "Ammunition"
       ],
-      "classification": "questionable",
-      "classificationReason": "Modern or technical concept that may not fit a classical-fantasy campaign.",
+      "classification": "useful",
+      "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/cannon-ball.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/cannonball.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiCannonShot",
@@ -314740,6 +314743,7 @@
       "usedIn": [
         "src/components/campaign-shell/sidebar-data.ts",
         "src/components/player-screen/dock/parts.tsx",
+        "src/components/player-sheet/bag-tab.tsx",
         "src/lib/entity-kind-visuals.ts",
         "src/lib/location-icons.tsx",
         "src/lib/vehicle-icons.tsx"

@@ -155,13 +155,19 @@ export function unrecordedPart(period: BagPeriod, since: number): 'none' | 'star
 
 // --- The log as lines ---------------------------------------------------------------------------
 
-export type LoggedEntry = BagLogEntry & { _id: string }
+/** A log entry by whose bag it is: a PC's or a ship's, see `bag-owners.ts`. */
+export type LoggedEntry = Pick<BagLogEntry, 'at' | 'source' | 'undoes' | 'items' | 'coins'> & {
+  _id: string
+  owner: string
+  /** The bag on the other side of a hand-over. */
+  other?: string
+}
 
 type ItemStep = { item: ItemRef; by: number }
 type CoinSteps = Partial<Record<Coin, number>>
 
 /**
- * One thing that happened: a change to one PC's bag, or a hand-over from `pc` to `to` (the two
+ * One thing that happened: a change to one bag, or a hand-over from `owner` to `to` (the two
  * entries the store wrote for it). A hand-over's steps count what moved, above 0.
  */
 export type LogLine = {
@@ -169,10 +175,10 @@ export type LogLine = {
   id: string
   at: number
   source: BagLogEntry['source']
-  pc: string
-  /** Who got it, when `pc` handed it over. */
+  owner: string
+  /** Who got it, when `owner` handed it over. */
   to?: string
-  /** The other PC of a hand-over whose second entry is missing: only this side is known. */
+  /** The other bag of a hand-over whose second entry is missing: only this side is known. */
   other?: string
   items: ItemStep[]
   coins: CoinSteps
@@ -192,8 +198,8 @@ const stepsKey = (items: readonly ItemStep[], coins: CoinSteps, sign: 1 | -1) =>
 
 /** Whether two entries are the two sides of one hand-over. */
 const mirrors = (left: LoggedEntry, right: LoggedEntry) =>
-  left.other === right.pc &&
-  right.other === left.pc &&
+  left.other === right.owner &&
+  right.other === left.owner &&
   left.source === right.source &&
   Math.abs(left.at - right.at) <= 1000 &&
   stepsKey(left.items, left.coins, 1) === stepsKey(right.items, right.coins, -1)
@@ -227,8 +233,8 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
       id: idOf(giver),
       at: giver.at,
       source: giver.source,
-      pc: giver.pc,
-      ...(taker ? { to: taker.pc } : giver.other ? { other: giver.other } : {}),
+      owner: giver.owner,
+      ...(taker ? { to: taker.owner } : giver.other ? { other: giver.other } : {}),
       items: taker ? giver.items.map((step) => ({ ...step, by: -step.by })) : giver.items,
       coins: taker
         ? Object.fromEntries(Object.entries(giver.coins).map(([coin, by]) => [coin, -by]))
@@ -243,8 +249,8 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
 
 export type LineFilter = {
   period?: BagPeriod
-  /** Lines that touch this PC's bag. */
-  pc?: string
+  /** Lines that touch this bag. */
+  owner?: string
   by?: BagLogEntry['source']
   /** Lines that move this item, by its id (`equipment:rope`). */
   item?: string
@@ -256,7 +262,7 @@ export function filterLines(lines: readonly LogLine[], filter: LineFilter): LogL
   return lines.filter(
     (line) =>
       (!filter.period || within(filter.period, line.at)) &&
-      (!filter.pc || line.pc === filter.pc || line.to === filter.pc) &&
+      (!filter.owner || line.owner === filter.owner || line.to === filter.owner) &&
       (!filter.by || line.source === filter.by) &&
       (!filter.item || line.items.some((step) => itemId(step.item) === filter.item)) &&
       (!filter.coins || COINS.some((coin) => line.coins[coin])),
@@ -288,7 +294,7 @@ export type BagNet = {
   byPlayer: number
 }
 
-/** What the entries of a period add up to, for each PC they touch. */
+/** What the entries of a period add up to, for each bag they touch. */
 export function netChanges(
   entries: readonly LoggedEntry[],
   period: BagPeriod,
@@ -296,13 +302,13 @@ export function netChanges(
   const nets = new Map<string, BagNet>()
   for (const entry of entries) {
     if (!within(period, entry.at)) continue
-    const net: BagNet = nets.get(entry.pc) ?? {
+    const net: BagNet = nets.get(entry.owner) ?? {
       items: new Map(),
       coins: {},
       changes: 0,
       byPlayer: 0,
     }
-    nets.set(entry.pc, net)
+    nets.set(entry.owner, net)
     net.changes += 1
     const player = entry.source === 'player' ? 1 : 0
     net.byPlayer += player
@@ -337,12 +343,12 @@ export type Bag = { inventory: readonly InventoryEntry[]; coins: Readonly<Record
 /** What the campaign's item list says about an item, by its id. */
 export type ItemFacts = (id: string) => { name: string; unique?: boolean; container?: boolean }
 
-/** One PC's part of a change the DM makes, with the change that undoes it. */
+/** One bag's part of a change the DM makes, with the change that undoes it. */
 export type BagWrite = {
-  pc: string
+  owner: string
   change: SheetChange
   undo: SheetChange
-  /** The PC the things went to or came from. */
+  /** The bag the things went to or came from. */
   other?: string
   /** The log entry this takes back. */
   undoes?: string
@@ -440,13 +446,13 @@ export function takeBack(
   newId: () => string,
 ): TakeBack {
   const notes: string[] = []
-  const working = (pc: string): Working | undefined => {
-    const bag = bags[pc]
+  const working = (owner: string): Working | undefined => {
+    const bag = bags[owner]
     return bag && { name: bag.name, inventory: [...bag.inventory], coins: { ...bag.coins } }
   }
-  const from = working(line.pc)
+  const from = working(line.owner)
   const to = line.to ? working(line.to) : undefined
-  if (!from || (line.to && !to)) return { writes: [], notes: ['That sheet is gone.'] }
+  if (!from || (line.to && !to)) return { writes: [], notes: ['That bag is gone.'] }
 
   /** Takes `count` of an item away from a bag and says what could not be taken. */
   const remove = (bag: Working, item: ItemRef, count: number) => {
@@ -461,7 +467,7 @@ export function takeBack(
       notes.push(`${bag.name} has only ${taken} of the ${count} ${name} left.`)
     if (chose)
       notes.push(
-        `${bag.name} keeps ${name} in more than one place. It comes off them first, then out of a container.`,
+        `${bag.name} keeps ${name} in more than one place. Loose ones go first, then what is in a container.`,
       )
     return taken
   }
@@ -523,16 +529,16 @@ export function takeBack(
   }
 
   const writes = [
-    { pc: line.pc, bag: from, other: line.to ?? line.other },
-    ...(to && line.to ? [{ pc: line.to, bag: to, other: line.pc }] : []),
-  ].flatMap(({ pc, bag, other }): BagWrite[] => {
-    const before = bags[pc]!
+    { owner: line.owner, bag: from, other: line.to ?? line.other },
+    ...(to && line.to ? [{ owner: line.to, bag: to, other: line.owner }] : []),
+  ].flatMap(({ owner, bag, other }): BagWrite[] => {
+    const before = bags[owner]!
     const change = bagDiff(before, bag)
     const undo = bagDiff(bag, before)
     // oxlint-disable-next-line no-underscore-dangle -- Convex names every document's id `_id`
-    const undoes = line.entries.find((entry) => entry.pc === pc)?._id
+    const undoes = line.entries.find((entry) => entry.owner === owner)?._id
     return change && undo
-      ? [{ pc, change, undo, ...(other ? { other } : {}), ...(undoes ? { undoes } : {}) }]
+      ? [{ owner, change, undo, ...(other ? { other } : {}), ...(undoes ? { undoes } : {}) }]
       : []
   })
   return { writes, notes }

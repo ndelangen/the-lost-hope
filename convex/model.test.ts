@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   applyChange,
+  applyHoldChange,
   attune,
   bagChangeBetween,
   changeBetween,
@@ -407,5 +408,15 @@ describe('bagChangeBetween', () => {
     expect(
       bagChangeBetween(packed([pack, held(rope)]), packed([pack, held(rope, true, 'c-1')])),
     ).toBeUndefined()
+  })
+})
+
+describe('applyHoldChange', () => {
+  it('uses items up one step at a time, down to none', () => {
+    const [pile] = [{ ...held(rope), count: 2 }]
+    const use = { items: [{ id: pile.id, item: rope, in: ON_YOU, by: -1 }] }
+    const left = applyHoldChange([pile], use)
+    expect(left).toEqual([{ ...pile, count: 1 }])
+    expect(applyHoldChange(left, use)).toEqual([])
   })
 })

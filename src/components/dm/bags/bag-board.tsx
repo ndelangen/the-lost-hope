@@ -5,6 +5,7 @@ import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Select } from '#/components/ui/select'
+import { isShip } from '#/lib/bag-owners'
 import type { BoardColumn, BoardGroup, BoardRow } from '#/lib/dm-bags'
 import { COIN_NAMES, COINS, type Coin } from '#/lib/player-sheet'
 import { cn } from '#/lib/utils'
@@ -12,7 +13,7 @@ import { cn } from '#/lib/utils'
 import { ChangeLine, MarkChip, markTitle, type LineActions, type LineView } from './change-line'
 
 /** What is open in a column: an entry by its id, `gone:<item>` for one that left, or `purse`. */
-export type OpenRow = { pc: string; id: string }
+export type OpenRow = { owner: string; id: string }
 
 /** What the open row needs beyond its own row: its changes in the period, and where it can go. */
 export type OpenDetail = {
@@ -21,30 +22,31 @@ export type OpenDetail = {
 }
 
 /** A PC on the board: their bag, or only who they are while they have no sheet. */
-export type BoardSlot = BoardColumn | { pc: string; name: string; avatar?: string; missing: true }
+export type BoardSlot =
+  | BoardColumn
+  | { owner: string; name: string; short: string; avatar?: string; missing: true }
 
 export type BoardActions = LineActions & {
   onOpen: (open: OpenRow | undefined) => void
-  onAdd: (pc: string, item: string) => void
-  onCoins: (pc: string, coin: Coin, typed: string) => void
-  onHandCoins: (pc: string, to: string, coin: Coin, typed: string) => void
-  onCount: (pc: string, id: string, count: number) => void
-  onRemove: (pc: string, id: string, contents: 'remove' | 'keep') => void
-  onMove: (pc: string, id: string, place: string) => void
-  onAttune: (pc: string, id: string, attuned: boolean) => void
-  onHand: (pc: string, id: string, to: string, count: number) => void
+  onAdd: (owner: string, item: string) => void
+  onCoins: (owner: string, coin: Coin, typed: string) => void
+  onHandCoins: (owner: string, to: string, coin: Coin, typed: string) => void
+  onCount: (owner: string, id: string, count: number) => void
+  onRemove: (owner: string, id: string, contents: 'remove' | 'keep') => void
+  onMove: (owner: string, id: string, place: string) => void
+  onAttune: (owner: string, id: string, attuned: boolean) => void
+  onHand: (owner: string, id: string, to: string, count: number) => void
   /** Opens the log on one PC's changes to an item, or to anything. */
-  onHistory: (pc: string, item?: string) => void
+  onHistory: (owner: string, item?: string) => void
   /** A row dragged onto a place: a container of the same PC, or another PC. */
-  onDropRow: (from: OpenRow, to: { pc: string; place: string }) => void
-  onPickPc: (pc: string) => void
+  onDropRow: (from: OpenRow, to: { owner: string; place: string }) => void
+  onPickOwner: (owner: string) => void
 }
 
 type Hit = { id: string; name: string; type: string }
 
 const label = 'text-muted-foreground text-xs font-semibold tracking-wider uppercase'
 const DRAG_TYPE = 'application/x-bag-row'
-const firstName = (name: string) => name.split(' ')[0] ?? name
 
 /**
  * Every PC's bag and purse side by side, each editable in place. Where the board is too narrow
@@ -52,7 +54,7 @@ const firstName = (name: string) => name.split(' ')[0] ?? name
  */
 export function BagBoard({
   slots,
-  shownPc,
+  shownOwner,
   open,
   detail,
   search,
@@ -61,7 +63,7 @@ export function BagBoard({
 }: {
   slots: readonly BoardSlot[]
   /** The PC on show where only one fits. */
-  shownPc: string
+  shownOwner: string
   open: OpenRow | undefined
   detail: OpenDetail | undefined
   /** Items matching what the DM typed; undefined while the item list loads. */
@@ -71,20 +73,20 @@ export function BagBoard({
   filtering: boolean
 }) {
   const others = slots.flatMap((slot) =>
-    'missing' in slot ? [] : [{ pc: slot.pc, name: firstName(slot.name) }],
+    'missing' in slot ? [] : [{ owner: slot.owner, name: slot.short }],
   )
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
-      <nav aria-label="Character" className="flex flex-wrap gap-1.5 @2xl:hidden">
+      <nav aria-label="Whose bag" className="flex flex-wrap gap-1.5 @2xl:hidden">
         {slots.map((slot) => (
           <button
-            key={slot.pc}
+            key={slot.owner}
             type="button"
-            aria-pressed={slot.pc === shownPc}
-            onClick={() => actions.onPickPc(slot.pc)}
+            aria-pressed={slot.owner === shownOwner}
+            onClick={() => actions.onPickOwner(slot.owner)}
             className={cn(
               'flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1.5 text-sm font-semibold',
-              slot.pc === shownPc
+              slot.owner === shownOwner
                 ? 'border-primary bg-primary/10'
                 : 'border-border text-muted-foreground',
             )}
@@ -92,7 +94,7 @@ export function BagBoard({
             {slot.avatar ? (
               <Avatar src={slot.avatar} sizes="24px" maxWidth={64} className="size-6" />
             ) : null}
-            {firstName(slot.name)}
+            {slot.short}
             {'missing' in slot || slot.byPlayer === 0 ? null : (
               <span className="rounded-full bg-amber-500/25 px-1.5 text-xs tabular-nums">
                 <span className="sr-only">changes from the player’s sheet: </span>
@@ -104,7 +106,15 @@ export function BagBoard({
       </nav>
       <ul className="grid items-start gap-3 @2xl:grid-cols-[repeat(auto-fit,minmax(13.25rem,1fr))]">
         {slots.map((slot) => (
-          <li key={slot.pc} className={cn('min-w-0', slot.pc !== shownPc && 'hidden @2xl:block')}>
+          <li
+            key={slot.owner}
+            className={cn(
+              'min-w-0',
+              slot.owner !== shownOwner && 'hidden @2xl:block',
+              // A ship is a band above the bags, so it is in sight and near enough to drag onto.
+              isShip(slot.owner) && '@2xl:order-first @2xl:col-span-full',
+            )}
+          >
             {'missing' in slot ? (
               <section className="border-border rounded-2xl border-2 border-dashed p-3">
                 <ColumnHead name={slot.name} avatar={slot.avatar} />
@@ -115,9 +125,9 @@ export function BagBoard({
             ) : (
               <Column
                 column={slot}
-                open={open?.pc === slot.pc ? open.id : undefined}
-                detail={open?.pc === slot.pc ? detail : undefined}
-                others={others.filter((other) => other.pc !== slot.pc)}
+                open={open?.owner === slot.owner ? open.id : undefined}
+                detail={open?.owner === slot.owner ? detail : undefined}
+                others={others.filter((other) => other.owner !== slot.owner)}
                 search={search}
                 actions={actions}
                 filtering={filtering}
@@ -150,7 +160,7 @@ function ColumnHead({
   )
 }
 
-type Other = { pc: string; name: string }
+type Other = { owner: string; name: string }
 
 function Column({
   column,
@@ -169,10 +179,10 @@ function Column({
   actions: BoardActions
   filtering: boolean
 }) {
-  const { pc } = column
-  const who = firstName(column.name)
+  const { owner } = column
+  const who = column.short
   const [over, setOver] = useState<string>()
-  const toggle = (id: string) => actions.onOpen(open === id ? undefined : { pc, id })
+  const toggle = (id: string) => actions.onOpen(open === id ? undefined : { owner, id })
   const drop = (place: string) => ({
     onDragOver: (event: DragEvent) => {
       if (!event.dataTransfer.types.includes(DRAG_TYPE)) return
@@ -185,18 +195,19 @@ function Column({
       setOver(undefined)
       if (!data) return
       event.preventDefault()
-      actions.onDropRow(JSON.parse(data) as OpenRow, { pc, place })
+      actions.onDropRow(JSON.parse(data) as OpenRow, { owner, place })
     },
   })
   const editor = (row: BoardRow) =>
     open === row.id && detail ? (
       <RowEditor
-        pc={pc}
+        owner={owner}
         who={who}
         row={row}
         detail={detail}
         others={others}
         attunedCount={column.attunedCount}
+        ship={column.ship}
         actions={actions}
       />
     ) : null
@@ -204,9 +215,10 @@ function Column({
 
   return (
     <section
-      aria-label={`${column.name}’s bag`}
+      aria-label={column.ship ? `${column.name}’s hold` : `${column.name}’s bag`}
       className={cn(
         'border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2.5 rounded-2xl border-2 p-2.5',
+        column.ship && 'items-start @2xl:grid-cols-[repeat(auto-fill,minmax(13.25rem,1fr))]',
         column.byPlayer > 0 && 'border-amber-500/50',
       )}
     >
@@ -218,7 +230,7 @@ function Column({
               'cursor-pointer text-left text-xs font-semibold underline-offset-2 hover:underline',
               column.byPlayer ? 'text-amber-800 dark:text-amber-300' : 'text-muted-foreground',
             )}
-            onClick={() => actions.onHistory(pc)}
+            onClick={() => actions.onHistory(owner)}
           >
             {column.changes} {column.changes === 1 ? 'change' : 'changes'},{' '}
             {column.byPlayer === 0 ? 'all yours' : `${column.byPlayer} from the player’s sheet`}
@@ -228,63 +240,65 @@ function Column({
         )}
       </ColumnHead>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-1">
-        <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-2 gap-y-1">
-          {column.coins.map(({ coin, amount }) => (
-            <label key={coin} className="flex min-w-0 items-center gap-1">
-              <span className={cn(label, 'w-5 shrink-0')}>{coin}</span>
-              <CoinField
-                key={amount}
-                amount={amount}
-                label={`${who}’s ${COIN_NAMES[coin].toLowerCase()} pieces. Type an amount to set it, or +50 or -20 to add or take away`}
-                onCommit={(typed) => actions.onCoins(pc, coin, typed)}
-              />
-            </label>
-          ))}
-        </div>
-        <button
-          type="button"
-          aria-expanded={open === 'purse'}
-          onClick={() => toggle('purse')}
-          className="text-muted-foreground hover:text-foreground flex cursor-pointer flex-wrap items-center gap-1 text-left text-xs"
-        >
-          <ChevronDown
-            aria-hidden
-            className={cn('size-3.5 transition-transform', open === 'purse' && 'rotate-180')}
-          />
-          {purseMarks.map(({ coin, mark }) => (
-            <span key={coin} title={markTitle(mark!)} className="flex items-center gap-1">
-              <span className="sr-only">{COIN_NAMES[coin]} pieces: </span>
-              <span aria-hidden>{coin}</span>
-              <MarkChip mark={mark!} className="px-1" />
-            </span>
-          ))}
-          {purseMarks.length ? 'Coin changes, hand coins over' : 'Hand coins over'}
-        </button>
-        {open === 'purse' && detail ? (
-          <Panel>
-            <Changes
-              lines={detail.changes}
-              actions={actions}
-              empty="No coin changes in this period."
+      {column.ship ? null : (
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-1">
+          <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-2 gap-y-1">
+            {column.coins.map(({ coin, amount }) => (
+              <label key={coin} className="flex min-w-0 items-center gap-1">
+                <span className={cn(label, 'w-5 shrink-0')}>{coin}</span>
+                <CoinField
+                  key={amount}
+                  amount={amount}
+                  label={`${who}’s ${COIN_NAMES[coin].toLowerCase()} pieces. Type an amount to set it, or +50 or -20 to add or take away`}
+                  onCommit={(typed) => actions.onCoins(owner, coin, typed)}
+                />
+              </label>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-expanded={open === 'purse'}
+            onClick={() => toggle('purse')}
+            className="text-muted-foreground hover:text-foreground flex cursor-pointer flex-wrap items-center gap-1 text-left text-xs"
+          >
+            <ChevronDown
+              aria-hidden
+              className={cn('size-3.5 transition-transform', open === 'purse' && 'rotate-180')}
             />
-            {others.length ? (
-              <HandCoins
-                who={who}
-                others={others}
-                onHand={(to, coin, typed) => actions.onHandCoins(pc, to, coin, typed)}
+            {purseMarks.map(({ coin, mark }) => (
+              <span key={coin} title={markTitle(mark!)} className="flex items-center gap-1">
+                <span className="sr-only">{COIN_NAMES[coin]} pieces: </span>
+                <span aria-hidden>{coin}</span>
+                <MarkChip mark={mark!} className="px-1" />
+              </span>
+            ))}
+            {purseMarks.length ? 'Coin changes, hand coins over' : 'Hand coins over'}
+          </button>
+          {open === 'purse' && detail ? (
+            <Panel>
+              <Changes
+                lines={detail.changes}
+                actions={actions}
+                empty="No coin changes in this period."
               />
-            ) : null}
-          </Panel>
-        ) : null}
-      </div>
+              {others.length ? (
+                <HandCoins
+                  who={who}
+                  others={others.filter((other) => !isShip(other.owner))}
+                  onHand={(to, coin, typed) => actions.onHandCoins(owner, to, coin, typed)}
+                />
+              ) : null}
+            </Panel>
+          ) : null}
+        </div>
+      )}
 
-      <AddItem who={who} search={search} onAdd={(item) => actions.onAdd(pc, item)} />
+      <AddItem who={who} search={search} onAdd={(item) => actions.onAdd(owner, item)} />
 
       {column.groups.map((group) => (
         <Group
           key={group.id}
-          pc={pc}
+          owner={owner}
           group={group}
           who={who}
           open={open}
@@ -325,7 +339,7 @@ function Column({
                         size="sm"
                         variant="ghost"
                         className="justify-self-start"
-                        onClick={() => actions.onHistory(pc, gone.item)}
+                        onClick={() => actions.onHistory(owner, gone.item)}
                       >
                         <History aria-hidden className="size-3.5" /> All of its history
                       </Button>
@@ -376,7 +390,7 @@ function Changes({
 }
 
 function Group({
-  pc,
+  owner,
   group,
   who,
   open,
@@ -385,7 +399,7 @@ function Group({
   onToggle,
   editor,
 }: {
-  pc: string
+  owner: string
   group: BoardGroup
   who: string
   open: string | undefined
@@ -411,7 +425,7 @@ function Group({
       {container ? (
         <>
           <ItemRow
-            pc={pc}
+            owner={owner}
             row={container}
             who={who}
             open={open === container.id}
@@ -421,7 +435,7 @@ function Group({
           {editor(container)}
         </>
       ) : (
-        <h3 className={cn(label, 'px-1.5')}>On {who}</h3>
+        <h3 className={cn(label, 'px-1.5')}>{group.name}</h3>
       )}
       <ul
         className={cn(
@@ -431,7 +445,7 @@ function Group({
       >
         {group.rows.map((row) => (
           <li key={row.id}>
-            <ItemRow pc={pc} row={row} who={who} open={open === row.id} onToggle={onToggle} />
+            <ItemRow owner={owner} row={row} who={who} open={open === row.id} onToggle={onToggle} />
             {editor(row)}
           </li>
         ))}
@@ -447,14 +461,14 @@ function Group({
 
 /** One entry of a bag: its name, how many, and what the period did to it. It opens its editor. */
 function ItemRow({
-  pc,
+  owner,
   row,
   who,
   open,
   onToggle,
   heading,
 }: {
-  pc: string
+  owner: string
   row: BoardRow
   who: string
   open: boolean
@@ -467,7 +481,7 @@ function ItemRow({
       type="button"
       draggable
       onDragStart={(event) => {
-        event.dataTransfer.setData(DRAG_TYPE, JSON.stringify({ pc, id: row.id }))
+        event.dataTransfer.setData(DRAG_TYPE, JSON.stringify({ owner, id: row.id }))
         event.dataTransfer.effectAllowed = 'move'
       }}
       data-row={row.id}
@@ -501,24 +515,27 @@ function ItemRow({
 }
 
 function RowEditor({
-  pc,
+  owner,
   who,
   row,
   detail,
   others,
   attunedCount,
+  ship,
   actions,
 }: {
-  pc: string
+  owner: string
   who: string
   row: BoardRow
   detail: OpenDetail
   others: readonly Other[]
   attunedCount: number
+  /** The row is in a ship's hold. */
+  ship: boolean
   actions: BoardActions
 }) {
   const [removing, setRemoving] = useState(false)
-  const [to, setTo] = useState(others[0]?.pc ?? '')
+  const [to, setTo] = useState(others[0]?.owner ?? '')
   const [some, setSome] = useState(String(row.count))
   // The stack may have shrunk since the number was typed.
   const amount = Number(some) > row.count ? String(row.count) : some
@@ -535,7 +552,7 @@ function RowEditor({
             <Button
               size="icon"
               aria-label={`One ${row.name} less`}
-              onClick={() => actions.onCount(pc, row.id, row.count - 1)}
+              onClick={() => actions.onCount(owner, row.id, row.count - 1)}
             >
               <Minus aria-hidden className="size-4" />
             </Button>
@@ -543,12 +560,12 @@ function RowEditor({
               key={row.count}
               value={row.count}
               label={`Exact number of ${row.name}`}
-              onCommit={(count) => actions.onCount(pc, row.id, count)}
+              onCommit={(count) => actions.onCount(owner, row.id, count)}
             />
             <Button
               size="icon"
               aria-label={`One ${row.name} more`}
-              onClick={() => actions.onCount(pc, row.id, row.count + 1)}
+              onClick={() => actions.onCount(owner, row.id, row.count + 1)}
             >
               <Plus aria-hidden className="size-4" />
             </Button>
@@ -560,7 +577,7 @@ function RowEditor({
             aria-pressed={row.attuned}
             title={`${who} is attuned to ${attunedCount} of 3 items`}
             className={cn(row.attuned && 'border-teal-500/60 bg-teal-500/15')}
-            onClick={() => actions.onAttune(pc, row.id, !row.attuned)}
+            onClick={() => actions.onAttune(owner, row.id, !row.attuned)}
           >
             <Link2 aria-hidden className="size-3.5" />
             {row.attuned ? 'Attuned. End it' : 'Attune'}
@@ -569,7 +586,7 @@ function RowEditor({
         <Button
           size="sm"
           variant="ghost"
-          onClick={() => actions.onHistory(pc, row.item)}
+          onClick={() => actions.onHistory(owner, row.item)}
           title={`Every logged change to ${who}’s ${row.name}`}
         >
           <History aria-hidden className="size-3.5" /> History
@@ -580,7 +597,7 @@ function RowEditor({
           className="ml-auto"
           aria-expanded={row.holds ? removing : undefined}
           onClick={() =>
-            row.holds ? setRemoving(!removing) : actions.onRemove(pc, row.id, 'remove')
+            row.holds ? setRemoving(!removing) : actions.onRemove(owner, row.id, 'remove')
           }
         >
           <Trash2 aria-hidden className="size-3.5" /> Remove
@@ -595,14 +612,14 @@ function RowEditor({
             <Button
               size="sm"
               className={WRAPS}
-              onClick={() => actions.onRemove(pc, row.id, 'keep')}
+              onClick={() => actions.onRemove(owner, row.id, 'keep')}
             >
-              Remove it, keep the {things} on {who}
+              Remove it, keep the {things} {ship ? 'in the hold' : `on ${who}`}
             </Button>
             <Button
               size="sm"
               className={WRAPS}
-              onClick={() => actions.onRemove(pc, row.id, 'remove')}
+              onClick={() => actions.onRemove(owner, row.id, 'remove')}
             >
               Remove it and the {things}
             </Button>
@@ -614,13 +631,15 @@ function RowEditor({
       ) : null}
       {detail.places.length ? (
         <div className="grid gap-0.5 text-xs font-semibold">
-          <span aria-hidden>Move within {who}’s bag</span>
+          <span aria-hidden>
+            Move within {who}’s {ship ? 'hold' : 'bag'}
+          </span>
           <Select
             aria-label={`Move ${who}’s ${row.name} to`}
             value=""
             className="h-8"
             onChange={(event) =>
-              event.target.value && actions.onMove(pc, row.id, event.target.value)
+              event.target.value && actions.onMove(owner, row.id, event.target.value)
             }
           >
             <option value="">Move to…</option>
@@ -637,11 +656,11 @@ function RowEditor({
           className="grid gap-0.5"
           onSubmit={(event) => {
             event.preventDefault()
-            actions.onHand(pc, row.id, to, row.single ? 1 : Number(amount))
+            actions.onHand(owner, row.id, to, row.single ? 1 : Number(amount))
           }}
         >
           <span className="text-xs font-semibold">
-            Hand to another character{row.holds ? `, with the ${things} in it` : ''}
+            Hand over{row.holds ? `, with the ${things} in it` : ''}
           </span>
           <div className="flex flex-wrap gap-1">
             {row.single || row.count === 1 ? null : (
@@ -661,7 +680,7 @@ function RowEditor({
               className="h-8"
             >
               {others.map((other) => (
-                <option key={other.pc} value={other.pc}>
+                <option key={other.owner} value={other.owner}>
                   {other.name}
                 </option>
               ))}
@@ -687,7 +706,7 @@ function HandCoins({
 }) {
   const [amount, setAmount] = useState('')
   const [coin, setCoin] = useState<Coin>('gp')
-  const [to, setTo] = useState(others[0]?.pc ?? '')
+  const [to, setTo] = useState(others[0]?.owner ?? '')
   return (
     <form
       className="grid gap-0.5"
@@ -728,7 +747,7 @@ function HandCoins({
           className="h-8"
         >
           {others.map((other) => (
-            <option key={other.pc} value={other.pc}>
+            <option key={other.owner} value={other.owner}>
               {other.name}
             </option>
           ))}

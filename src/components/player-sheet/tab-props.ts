@@ -36,7 +36,7 @@ export const CONCENTRATION_ID = 'concentration'
 export const showConcentration = () =>
   document.getElementById(CONCENTRATION_ID)?.scrollIntoView({ block: 'center' })
 
-/** Another character at the table, who can be handed things. */
+/** Another character at the table, or a ship of the party, who can be handed things. */
 export type Friend = { key: string; name: string }
 
 /** Hand `count` of an entry to another character; `unique` when the item is one of a kind. */

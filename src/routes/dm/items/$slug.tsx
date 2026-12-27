@@ -110,7 +110,9 @@ function DmItemRoute() {
         <div className="grid gap-6 p-6">
           <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="border-border grid content-start gap-1 rounded-lg border p-3">
-              <dt className="text-muted-foreground text-xs font-semibold uppercase">Held by PCs</dt>
+              <dt className="text-muted-foreground text-xs font-semibold uppercase">
+                Held by the party
+              </dt>
               <dd>
                 <LiveDmItemHolders item={key} owner={item.currentOwner} carrier={item.carriedBy} />
               </dd>
