@@ -295,19 +295,28 @@ function Column({
 
       <AddItem who={who} search={search} onAdd={(item) => actions.onAdd(owner, item)} />
 
-      {column.groups.map((group) => (
-        <Group
-          key={group.id}
-          owner={owner}
-          group={group}
-          who={who}
-          open={open}
-          over={over === group.id}
-          drop={drop(group.id)}
-          onToggle={toggle}
-          editor={editor}
-        />
-      ))}
+      <div
+        className={cn(
+          column.ship
+            ? 'space-y-2.5 @2xl:col-span-full @2xl:columns-[13rem] @2xl:gap-3'
+            : 'contents',
+        )}
+      >
+        {column.groups.map((group) => (
+          <Group
+            key={group.id}
+            owner={owner}
+            group={group}
+            who={who}
+            open={open}
+            over={over === group.id}
+            drop={drop(group.id)}
+            flows={column.ship}
+            onToggle={toggle}
+            editor={editor}
+          />
+        ))}
+      </div>
       {filtering && column.shown === 0 && column.gone.length === 0 ? (
         <p className="text-muted-foreground text-sm">Nothing here matches.</p>
       ) : null}
@@ -396,6 +405,7 @@ function Group({
   open,
   over,
   drop,
+  flows,
   onToggle,
   editor,
 }: {
@@ -410,6 +420,8 @@ function Group({
     onDragLeave: () => void
     onDrop: (event: DragEvent) => void
   }
+  /** Its rows run on into the next column of the page. */
+  flows?: boolean
   onToggle: (id: string) => void
   editor: (row: BoardRow) => ReactNode
 }) {
@@ -418,7 +430,8 @@ function Group({
     <div
       {...drop}
       className={cn(
-        'grid grid-cols-[minmax(0,1fr)] gap-0.5 rounded-lg',
+        'rounded-lg',
+        !flows && 'grid grid-cols-[minmax(0,1fr)] gap-0.5',
         over && 'ring-primary ring-2',
       )}
     >
@@ -439,12 +452,12 @@ function Group({
       )}
       <ul
         className={cn(
-          'grid grid-cols-[minmax(0,1fr)]',
+          !flows && 'grid grid-cols-[minmax(0,1fr)]',
           container && 'border-border ml-2 border-l pl-1',
         )}
       >
         {group.rows.map((row) => (
-          <li key={row.id}>
+          <li key={row.id} className="break-inside-avoid">
             <ItemRow owner={owner} row={row} who={who} open={open === row.id} onToggle={onToggle} />
             {editor(row)}
           </li>
