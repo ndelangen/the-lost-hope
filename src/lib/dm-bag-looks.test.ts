@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { itemLooks, shelves, tilesByKind } from './dm-bag-looks'
+import { itemLooks, tilesByKind } from './dm-bag-looks'
 import type { BoardGroup, BoardRow } from './dm-bags'
 
 const looks = itemLooks({
@@ -76,22 +76,5 @@ describe('tilesByKind', () => {
       ['food', ['c']],
     ])
     expect(kinds[3]?.tiles[0]?.inside).toBe('backpack')
-  })
-})
-
-describe('shelves', () => {
-  it('lists an item once with everyone who has it', () => {
-    const [arms] = shelves(
-      [
-        { owner: 'auren', groups: [loose([row('a', 'equipment:shield', 2)])] },
-        { owner: 'devan', groups: [loose([row('b', 'equipment:shield')])] },
-      ],
-      looks,
-    )
-    expect(arms?.items).toHaveLength(1)
-    expect(arms?.items[0]?.holders.map(({ owner, count }) => [owner, count])).toEqual([
-      ['auren', 2],
-      ['devan', 1],
-    ])
   })
 })

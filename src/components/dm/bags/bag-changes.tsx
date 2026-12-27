@@ -215,11 +215,9 @@ function Row({
           </>
         )}
         {row.item ? (
-          <ItemPicture
-            look={looks.look(row.item)}
-            name={row.name ?? ''}
-            className={cn('size-9', row.takenBack && 'opacity-50')}
-          />
+          <span className={cn('bags-row-pic', row.takenBack && 'opacity-50')}>
+            <ItemPicture look={looks.look(row.item)} name={row.name ?? ''} />
+          </span>
         ) : (
           <span className="text-muted-foreground flex size-9 items-center justify-center">
             <Coins aria-hidden className="size-5" />

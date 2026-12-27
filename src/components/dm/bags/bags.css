@@ -1,0 +1,667 @@
+/*
+ * The DM's bags page: where things are and how they behave, whatever the look. A look
+ * (look-ink.css, look-game.css) sets the colours, the type, the surfaces and the motion on
+ * `.bags-stage[data-look]`. Only the bags page links these files.
+ */
+
+/* ---------------------------------------------------------------- The stage */
+
+.bags-stage {
+  position: fixed;
+  inset: 0;
+  /* Over everything the site keeps on screen, its screen bar included. */
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  color: var(--foreground);
+  background: var(--background);
+  --slot: 4rem;
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-thunk: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  .bags-stage {
+    --ease-thunk: linear(0, 0.36 9%, 0.87 22%, 1.07 33%, 1.03 44%, 0.99 58%, 1);
+  }
+}
+.bags-stage button,
+.bags-stage select {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.bags-stage svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.bags-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.75rem;
+}
+.bags-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.bags-title {
+  margin-right: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.bags-tabs {
+  display: flex;
+  gap: 0.125rem;
+}
+.bags-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.bags-tabs b {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.bags-looks {
+  margin-left: auto;
+}
+.bags-input {
+  height: 2.25rem;
+  min-width: 0;
+  padding: 0 0.7rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: inherit;
+  outline: none;
+}
+.bags-find {
+  width: 15rem;
+}
+.bags-found {
+  font-size: 0.875rem;
+}
+.bags-found button {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bags-body {
+  flex: 1;
+  width: 100%;
+  max-width: 92rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem 6rem;
+}
+/* Changes and Past items: a column of the site's own lists, on the look's ground. */
+.bags-page {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  max-width: 64rem;
+}
+.bags-quiet,
+.bags-hint {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* ---------------------------------------------------------------- Faces and pictures */
+
+.bags-face {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 700;
+  background: var(--muted);
+}
+.bags-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--slot);
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+}
+.bags-pic[data-standin='true'] > svg {
+  width: 54%;
+  height: 54%;
+}
+.bags-row-pic {
+  --slot: 2.25rem;
+  display: block;
+  flex: none;
+}
+.bags-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--kind);
+}
+.bags-kind b {
+  font-variant-numeric: tabular-nums;
+}
+.bags-stage [data-kind='special'] {
+  --kind: var(--kind-special);
+}
+.bags-stage [data-kind='arms'] {
+  --kind: var(--kind-arms);
+}
+.bags-stage [data-kind='tools'] {
+  --kind: var(--kind-tools);
+}
+.bags-stage [data-kind='food'] {
+  --kind: var(--kind-food);
+}
+
+/* ---------------------------------------------------------------- Every bag, closed */
+
+.bags-party {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 5vh;
+}
+@media (max-width: 1100px) {
+  .bags-party {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .bags-party {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bags-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 2rem 0.75rem 1.5rem;
+  text-align: center;
+}
+.bags-card[data-dim] {
+  opacity: 0.4;
+}
+.bags-card > .bags-face {
+  width: 9rem;
+  height: 9rem;
+}
+.bags-card-name {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.bags-card-purse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.25rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.bags-card-kinds {
+  display: flex;
+  gap: 0.85rem;
+  min-height: 1.25rem;
+}
+.bags-card-peek {
+  --slot: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--slot);
+}
+.bags-card-peek .bags-pic {
+  border-radius: 0.4rem;
+}
+.bags-card-peek small {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* ---------------------------------------------------------------- One bag, open */
+
+.bags-open {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 22rem;
+  gap: 2rem;
+  align-items: start;
+}
+.bags-rail {
+  position: sticky;
+  top: 5rem;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+.bags-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.bags-rail-face {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+}
+.bags-rail-face .bags-face {
+  width: 4rem;
+  height: 4rem;
+}
+.bags-rail-name {
+  max-width: 6.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* What letting go here will do, said beside the face the item is over. */
+.bags-rail-give {
+  position: absolute;
+  top: 1.2rem;
+  left: calc(100% + 0.9rem);
+  z-index: 30;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.bags-rail-face[data-over] .bags-rail-give {
+  opacity: 1;
+}
+
+.bags-satchel {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+}
+.bags-satchel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.bags-satchel-head > .bags-face {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.bags-satchel-head h2 {
+  font-size: 2rem;
+  line-height: 1;
+}
+.bags-purse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bags-coin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.bags-coin input {
+  width: 4.2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* A coin: a small disc in its metal. */
+.bags-coin i,
+.bags-card-purse i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff8 0 18%, transparent 19%), var(--coin, #d9a520);
+  box-shadow: inset 0 0 0 1px #0003;
+}
+[data-coin='pp'] {
+  --coin: #b9c4d0;
+}
+[data-coin='gp'] {
+  --coin: #e0aa1e;
+}
+[data-coin='sp'] {
+  --coin: #a9adb3;
+}
+[data-coin='cp'] {
+  --coin: #b9703b;
+}
+
+.bags-add {
+  position: relative;
+  flex: 1 1 9rem;
+  max-width: 16rem;
+  margin-left: auto;
+}
+.bags-add > input {
+  width: 100%;
+}
+.bags-add-hits {
+  position: absolute;
+  inset: calc(100% + 0.3rem) 0 auto;
+  z-index: 30;
+  display: grid;
+  padding: 0.25rem;
+}
+.bags-add-hits button {
+  --slot: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem;
+  font-size: 0.875rem;
+  text-align: left;
+}
+.bags-add-hits button > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bags-shelf {
+  display: grid;
+  gap: 0.6rem;
+}
+.bags-shelf-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bags-shelf-head i {
+  flex: 1;
+  height: 1px;
+}
+.bags-shelf-head > span:last-child {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.bags-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--cell, 5.6rem));
+  gap: var(--gap, 0.4rem);
+}
+.bags-well {
+  display: none;
+}
+.bags-slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bags-slot img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.bags-slot:hover,
+.bags-slot:focus-visible {
+  z-index: 5;
+}
+.bags-slot[data-lifted] .bags-pic {
+  opacity: 0.25;
+}
+.bags-count {
+  position: absolute;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.bags-mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+/* The whole name, and where the thing is, over the slot the pointer is on. */
+.bags-tip {
+  position: absolute;
+  bottom: calc(100% + 0.45rem);
+  left: 50%;
+  z-index: 30;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.4rem 0.65rem;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 90ms linear,
+    transform 140ms var(--ease-snap);
+}
+.bags-tip b {
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.bags-tip small {
+  font-size: 0.75rem;
+}
+.bags-slot:hover .bags-tip,
+.bags-slot:focus-visible .bags-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.bags-open[data-dragging] .bags-tip {
+  opacity: 0;
+}
+.bags-open[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The picture that follows the pointer. */
+.bags-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: none;
+  pointer-events: none;
+}
+.bags-ghost[data-on] {
+  display: block;
+}
+.bags-ghost > .bags-pic {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- The open item */
+
+.bags-detail {
+  position: sticky;
+  top: 5rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+}
+.bags-hint {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.bags-item {
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  text-align: center;
+}
+.bags-item-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+}
+.bags-item-art {
+  --slot: 10.5rem;
+}
+.bags-item-art .bags-pic {
+  border-radius: 1rem;
+}
+.bags-item-name {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.bags-holding {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 0.8rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.85rem;
+  text-align: left;
+}
+.bags-holding > header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.bags-holding > header .bags-face {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.bags-holding > header p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+.bags-holding > header small {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.bags-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.bags-stepper .bags-key {
+  width: 2rem;
+  padding: 0;
+}
+.bags-stepper input,
+.bags-give h3 input {
+  width: 3rem;
+  height: 2rem;
+  padding: 0 0.3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bags-give {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+}
+.bags-give h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: pre;
+}
+.bags-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.bags-faces button {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 4.4rem;
+  padding: 0.35rem 0.1rem;
+  font-size: 0.75rem;
+}
+.bags-faces .bags-face {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.bags-faces span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bags-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bags-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- What was just done */
+
+.bags-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: min(40rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  font-size: 0.9375rem;
+  transform: translateX(-50%);
+}
+
+/* A long list of containers must not push the panel wider than it is. */
+.bags-more select {
+  min-width: 0;
+  max-width: 100%;
+}

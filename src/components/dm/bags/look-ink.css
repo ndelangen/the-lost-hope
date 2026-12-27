@@ -1,0 +1,470 @@
+/*
+ * The bags in paper and ink: the look of the players' sheet at /play (its sheet.css), so the DM
+ * holds the same object the players do. Warm paper, ink for what you press, names in a book face,
+ * keys that travel onto their lower edge, pictures pressed into the page.
+ */
+
+.bags-stage[data-look='ink'] {
+  --background: oklch(0.957 0.017 82);
+  --foreground: oklch(0.21 0.02 82);
+  --card: oklch(0.99 0.008 82);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.925 0.021 82);
+  --muted-foreground: oklch(0.43 0.03 82);
+  --accent: oklch(0.9 0.028 82);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.84 0.03 82);
+  --input: oklch(0.76 0.035 82);
+  --primary: oklch(0.29 0.03 60);
+  --primary-foreground: oklch(0.985 0.008 82);
+  --ring: var(--primary);
+  --story: ui-serif, 'New York', 'Iowan Old Style', Palatino, 'Noto Serif', Georgia, serif;
+  --kind-special: oklch(0.42 0.16 305);
+  --kind-arms: oklch(0.44 0.16 25);
+  --kind-tools: oklch(0.42 0.1 245);
+  --kind-food: oklch(0.45 0.11 65);
+  --edge: color-mix(in oklab, var(--primary) 26%, var(--border));
+  --cell: 5.75rem;
+  --gap: 0.9rem 0.5rem;
+
+  /* Paper: light falling from the top left, and a grain. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 12% 0%, oklch(0.985 0.012 85), transparent 60%), var(--background);
+}
+html.dark .bags-stage[data-look='ink'] {
+  --background: oklch(0.15 0.018 82);
+  --foreground: oklch(0.94 0.014 85);
+  --card: oklch(0.2 0.022 82);
+  --muted: oklch(0.25 0.027 82);
+  --muted-foreground: oklch(0.74 0.03 82);
+  --accent: oklch(0.29 0.032 82);
+  --border: oklch(0.33 0.03 82);
+  --input: oklch(0.42 0.035 82);
+  --primary: oklch(0.9 0.025 85);
+  --primary-foreground: oklch(0.19 0.02 82);
+  --kind-special: oklch(0.8 0.12 305);
+  --kind-arms: oklch(0.78 0.13 25);
+  --kind-tools: oklch(0.8 0.09 245);
+  --kind-food: oklch(0.82 0.11 75);
+  background:
+    radial-gradient(120% 90% at 12% 0%, oklch(0.2 0.02 82), transparent 60%), var(--background);
+}
+
+/* ---------------------------------------------------------------- Type and the bar */
+
+[data-look='ink'] :is(.bags-title, .bags-card-name, .bags-satchel-head h2, .bags-item-name) {
+  font-family: var(--story);
+  font-weight: 700;
+  letter-spacing: 0.004em;
+}
+[data-look='ink'] .bags-bar {
+  background: var(--background);
+}
+/* The bar's lower edge: ink that fades out at both ends, as under the sheet's header. */
+[data-look='ink'] .bags-bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  opacity: 0.65;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary) 14%,
+    var(--primary) 86%,
+    transparent
+  );
+}
+[data-look='ink'] .bags-home {
+  color: var(--muted-foreground);
+}
+[data-look='ink'] .bags-home:hover {
+  color: var(--foreground);
+}
+[data-look='ink'] .bags-tabs button {
+  position: relative;
+  font-family: var(--story);
+  font-size: 1rem;
+  color: var(--muted-foreground);
+}
+[data-look='ink'] .bags-tabs button[aria-pressed='true'] {
+  color: var(--foreground);
+  font-weight: 700;
+}
+/* One marker under the place that shows. */
+[data-look='ink'] .bags-tabs button::after {
+  content: '';
+  position: absolute;
+  inset: auto 18% 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform 240ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-tabs button[aria-pressed='true']::after {
+  transform: none;
+}
+[data-look='ink'] .bags-tabs b {
+  padding: 0 0.4rem;
+  border-radius: 99px;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+[data-look='ink'] .bags-input {
+  border: 1px solid var(--input);
+  border-radius: 0.6rem;
+  background: var(--card);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+[data-look='ink'] .bags-input:focus {
+  border-color: var(--primary);
+}
+
+/* ---------------------------------------------------------------- Things you press */
+
+/* A key has a lower edge and travels onto it. */
+[data-look='ink'] :is(.bags-key, .bags-card, .bags-item-close) {
+  border: 1px solid var(--edge);
+  border-radius: 0.6rem;
+  background: var(--card);
+  box-shadow: 0 2px 0 0 var(--edge);
+  transition: transform 140ms var(--ease-snap);
+}
+[data-look='ink'] :is(.bags-key, .bags-card, .bags-item-close):active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 var(--edge);
+  transition-duration: 0ms;
+}
+[data-look='ink'] .bags-key[data-strong] {
+  --edge: color-mix(in oklab, var(--primary) 70%, black);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+[data-look='ink'] .bags-key[data-danger] {
+  color: oklch(0.45 0.17 25);
+}
+html.dark [data-look='ink'] .bags-key[data-danger] {
+  color: oklch(0.78 0.13 25);
+}
+[data-look='ink'] .bags-key[aria-pressed='true'] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+[data-look='ink'] .bags-back {
+  color: var(--muted-foreground);
+}
+[data-look='ink'] .bags-back:hover {
+  color: var(--foreground);
+}
+
+/* ---------------------------------------------------------------- Faces and pictures */
+
+[data-look='ink'] .bags-face {
+  box-shadow: 0 0 0 1px var(--edge);
+}
+/* A picture is pressed into the page. */
+[data-look='ink'] .bags-pic {
+  background: var(--muted);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.16),
+    0 0 0 1px var(--edge);
+}
+[data-look='ink'] .bags-pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.22);
+  pointer-events: none;
+}
+/* Not painted yet: an ink sketch on hatched paper. */
+[data-look='ink'] .bags-pic[data-standin='true'] {
+  color: var(--primary);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 5px,
+      color-mix(in oklab, var(--primary) 9%, transparent) 5px 6px
+    ),
+    var(--card);
+  box-shadow: 0 0 0 1px var(--edge);
+  outline: 1px dashed color-mix(in oklab, var(--primary) 45%, transparent);
+  outline-offset: -5px;
+}
+
+/* ---------------------------------------------------------------- Every bag, closed */
+
+@keyframes bags-ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+[data-look='ink'] .bags-party > li {
+  animation: bags-ink-in 240ms var(--ease-snap) backwards;
+}
+[data-look='ink'] .bags-card {
+  border-radius: 1.1rem;
+  box-shadow: 0 3px 0 0 var(--edge);
+}
+[data-look='ink'] .bags-card:hover {
+  --edge: var(--primary);
+}
+[data-look='ink'] .bags-card:active {
+  transform: translateY(3px);
+}
+[data-look='ink'] .bags-card > .bags-face {
+  transition: transform 240ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-card:hover > .bags-face {
+  transform: scale(1.05);
+}
+[data-look='ink'] .bags-card-purse {
+  color: var(--muted-foreground);
+}
+
+/* ---------------------------------------------------------------- One bag, open */
+
+[data-look='ink'] .bags-rail-face .bags-face {
+  transition: transform 180ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-rail-face {
+  color: var(--muted-foreground);
+}
+[data-look='ink'] .bags-rail-face[aria-pressed='true'] {
+  color: var(--foreground);
+  font-weight: 700;
+}
+[data-look='ink'] .bags-rail-face[aria-pressed='true'] .bags-face {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--primary);
+}
+[data-look='ink'] .bags-rail-face:hover .bags-face {
+  transform: scale(1.06);
+}
+/* While an item is carried, the other faces wait for it inside a dashed ring. */
+[data-look='ink'] [data-dragging] .bags-rail-face:not([aria-pressed='true']) .bags-face {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 4px var(--edge);
+  outline: 2px dashed var(--primary);
+  outline-offset: 5px;
+}
+[data-look='ink'] .bags-rail-face[data-over] .bags-face {
+  transform: scale(1.22);
+  outline-style: solid;
+}
+[data-look='ink'] .bags-rail-give {
+  color: var(--primary-foreground);
+  border-radius: 0.5rem;
+  background: var(--primary);
+}
+@keyframes bags-ink-land {
+  35% {
+    transform: scale(1.18);
+  }
+}
+@keyframes bags-ink-wash {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+  }
+}
+[data-look='ink'] .bags-rail-face[data-landed] .bags-face {
+  animation: bags-ink-land 420ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-rail-face[data-landed]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--primary);
+  pointer-events: none;
+  animation: bags-ink-wash 420ms linear forwards;
+}
+
+/* A kind's heading: small capitals from the story, and a hairline running to its count. */
+[data-look='ink'] .bags-shelf-head .bags-kind {
+  font-family: var(--story);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+[data-look='ink'] .bags-shelf-head i {
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+[data-look='ink'] .bags-slot {
+  gap: 0.3rem;
+  animation: bags-ink-in 180ms var(--ease-snap) backwards;
+}
+[data-look='ink'] .bags-slot .bags-pic {
+  transition: transform 180ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-slot:hover .bags-pic {
+  transform: translateY(-3px);
+}
+[data-look='ink'] .bags-slot:active .bags-pic {
+  transform: translateY(1px);
+  transition-duration: 0ms;
+}
+[data-look='ink'] .bags-slot[aria-pressed='true'] .bags-pic {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--primary);
+}
+[data-look='ink'] .bags-slot-name {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+[data-look='ink'] .bags-slot[aria-pressed='true'] .bags-slot-name {
+  font-weight: 700;
+}
+/* How many: an ink stamp on the picture's corner. */
+[data-look='ink'] .bags-count {
+  top: calc(var(--slot) - 1rem);
+  left: calc(50% + var(--slot) / 2 - 1rem);
+  min-width: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.4rem;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  box-shadow: 0 0 0 2px var(--background);
+  transform: rotate(-6deg);
+}
+[data-look='ink'] .bags-mark {
+  top: -0.35rem;
+  left: calc(50% - var(--slot) / 2 - 0.35rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+[data-look='ink'] .bags-mark[data-mark='container'] {
+  left: calc(50% + var(--slot) / 2 - 0.9rem);
+}
+[data-look='ink'] .bags-tip,
+[data-look='ink'] .bags-add-hits {
+  color: var(--primary-foreground);
+  border-radius: 0.6rem;
+  background: var(--primary);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.2);
+}
+[data-look='ink'] .bags-tip small {
+  opacity: 0.8;
+}
+[data-look='ink'] .bags-add-hits {
+  color: var(--foreground);
+  border: 1px solid var(--edge);
+  background: var(--card);
+}
+[data-look='ink'] .bags-add-hits button {
+  border-radius: 0.4rem;
+}
+[data-look='ink'] .bags-add-hits button:hover {
+  background: var(--accent);
+}
+
+/* The carried picture: lifted off the page, a little askew. */
+@keyframes bags-ink-lift {
+  from {
+    transform: none;
+    box-shadow: 0 0 0 1px var(--edge);
+  }
+}
+[data-look='ink'] .bags-ghost > .bags-pic {
+  transform: rotate(-5deg) scale(1.14);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 14px 22px -6px rgb(40 25 5 / 0.45);
+  animation: bags-ink-lift 180ms var(--ease-thunk);
+}
+
+/* ---------------------------------------------------------------- The open item */
+
+@keyframes bags-ink-slip {
+  from {
+    opacity: 0;
+    transform: translateX(14px) rotate(0.6deg);
+  }
+}
+/* A slip of paper laid beside the bag. */
+[data-look='ink'] .bags-item {
+  border: 1px solid var(--edge);
+  border-top: 4px double var(--primary);
+  border-radius: 0.4rem 0.4rem 1rem 1rem;
+  background: var(--card);
+  box-shadow: 0 10px 24px -14px rgb(40 25 5 / 0.5);
+  animation: bags-ink-slip 240ms var(--ease-snap);
+}
+[data-look='ink'] .bags-item-close {
+  border-radius: 50%;
+}
+[data-look='ink'] .bags-holding {
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 0 0;
+}
+[data-look='ink'] .bags-give h3 {
+  font-family: var(--story);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+[data-look='ink'] .bags-faces button {
+  border-radius: 0.6rem;
+}
+[data-look='ink'] .bags-faces button .bags-face {
+  transition: transform 180ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-faces button:hover {
+  background: var(--accent);
+}
+[data-look='ink'] .bags-faces button:hover .bags-face {
+  transform: scale(1.1);
+}
+[data-look='ink'] .bags-faces button:active .bags-face {
+  transform: scale(0.94);
+  transition-duration: 0ms;
+}
+[data-look='ink'] .bags-hint {
+  font-family: var(--story);
+  font-style: italic;
+}
+
+@keyframes bags-ink-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+[data-look='ink'] .bags-toast {
+  border: 1px solid var(--edge);
+  border-radius: 0.9rem;
+  background: var(--card);
+  box-shadow: 0 10px 28px -8px rgb(40 25 5 / 0.45);
+  animation: bags-ink-toast 240ms var(--ease-thunk);
+}
+[data-look='ink'] .bags-toast[data-refused] {
+  border-color: oklch(0.55 0.2 25);
+}

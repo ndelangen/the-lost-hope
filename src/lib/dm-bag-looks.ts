@@ -2,7 +2,7 @@ import type { BoardColumn, BoardRow } from './dm-bags'
 
 /**
  * How the DM's bags page shows items so they are told apart by looking: each item's picture or
- * icon and the kind it is filed under, and the bags laid out by owner or by item.
+ * icon and the kind it is filed under, and a bag's entries as tiles under those kinds.
  */
 
 /** The few kinds the bags page files every item under. */
@@ -147,42 +147,4 @@ export function tilesByKind(
       .filter((tile) => tile.look.kind === kind)
       .toSorted((left, right) => left.name.localeCompare(right.name)),
   })).filter((group) => group.tiles.length > 0)
-}
-
-/** One item across every bag: who has it and how many, with each holder's entries. */
-export type ShelfItem = {
-  item: string
-  name: string
-  look: ItemLook
-  holders: { owner: string; count: number; tiles: BagTile[] }[]
-}
-
-/** Every bag's items by kind, each item once with who has it: "who has the rope?" by looking. */
-export function shelves(
-  columns: readonly Pick<BoardColumn, 'owner' | 'groups'>[],
-  looks: (id: string) => ItemLook,
-): { kind: BagKind; items: ShelfItem[] }[] {
-  const found = new Map<string, ShelfItem>()
-  for (const column of columns)
-    for (const { tiles } of tilesByKind(column, looks))
-      for (const tile of tiles) {
-        const so = found.get(tile.item) ?? {
-          item: tile.item,
-          name: tile.name,
-          look: tile.look,
-          holders: [],
-        }
-        found.set(tile.item, so)
-        const holder = so.holders.find((candidate) => candidate.owner === column.owner)
-        if (holder) {
-          holder.count += tile.count
-          holder.tiles.push(tile)
-        } else so.holders.push({ owner: column.owner, count: tile.count, tiles: [tile] })
-      }
-  return BAG_KINDS.map((kind) => ({
-    kind,
-    items: [...found.values()]
-      .filter((item) => item.look.kind === kind)
-      .toSorted((left, right) => left.name.localeCompare(right.name)),
-  })).filter((shelf) => shelf.items.length > 0)
 }

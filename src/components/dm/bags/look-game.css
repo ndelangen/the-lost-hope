@@ -1,0 +1,605 @@
+/*
+ * The bags as a role-playing game's inventory screen: a dark hall lit from above, the party down
+ * the side, slots sunk into the board with each item lit in the colour of its kind, and the
+ * picked item held up large. The stage also carries `dark`, so the site's own lists inside it
+ * (Changes, Past items) take their dark colours.
+ */
+
+.bags-stage[data-look='game'] {
+  --background: oklch(0.15 0.022 268);
+  --foreground: oklch(0.94 0.012 85);
+  --card: oklch(0.21 0.028 268);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.25 0.03 268);
+  --muted-foreground: oklch(0.76 0.025 268);
+  --accent: oklch(0.29 0.04 268);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.36 0.035 268);
+  --input: oklch(0.42 0.04 268);
+  --primary: oklch(0.84 0.13 85);
+  --primary-foreground: oklch(0.18 0.03 80);
+  --ring: var(--primary);
+  --gold: oklch(0.84 0.13 85);
+  --title: ui-serif, 'New York', 'Iowan Old Style', Palatino, 'Noto Serif', Georgia, serif;
+  --kind-special: oklch(0.76 0.17 305);
+  --kind-arms: oklch(0.72 0.19 22);
+  --kind-tools: oklch(0.78 0.11 235);
+  --kind-food: oklch(0.82 0.15 75);
+  --well: oklch(0.105 0.018 268);
+  --slot: 4.25rem;
+  --cell: 4.75rem;
+  --gap: 0.45rem;
+
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(90% 60% at 50% -10%, oklch(0.34 0.08 285), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, oklch(0.2 0.05 320 / 0.6), transparent 70%),
+    linear-gradient(oklch(0.17 0.025 268), oklch(0.105 0.018 268));
+  background-attachment: local, fixed, fixed, fixed;
+}
+
+/* ---------------------------------------------------------------- Type and the bar */
+
+[data-look='game'] :is(.bags-title, .bags-card-name, .bags-satchel-head h2, .bags-item-name) {
+  font-family: var(--title);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(oklch(0.95 0.07 90), oklch(0.74 0.14 75));
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.6));
+}
+[data-look='game'] .bags-bar {
+  background: linear-gradient(oklch(0.13 0.02 268 / 0.96), oklch(0.13 0.02 268 / 0.82));
+  box-shadow: 0 10px 24px -12px #000;
+  backdrop-filter: blur(6px);
+}
+[data-look='game'] .bags-bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  opacity: 0.55;
+}
+[data-look='game'] :is(.bags-home, .bags-back) {
+  color: var(--muted-foreground);
+}
+[data-look='game'] :is(.bags-home, .bags-back):hover {
+  color: var(--gold);
+}
+[data-look='game'] .bags-tabs button {
+  font-family: var(--title);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  transition:
+    color 120ms linear,
+    border-color 120ms linear;
+}
+[data-look='game'] .bags-tabs button:hover {
+  color: var(--foreground);
+}
+[data-look='game'] .bags-tabs button[aria-pressed='true'] {
+  color: var(--gold);
+  border-color: color-mix(in oklab, var(--gold) 55%, transparent);
+  background: linear-gradient(oklch(0.84 0.13 85 / 0.14), transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+[data-look='game'] .bags-tabs b {
+  padding: 0 0.4rem;
+  border-radius: 99px;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0;
+  color: var(--primary-foreground);
+  background: var(--gold);
+}
+[data-look='game'] .bags-input {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.6);
+}
+[data-look='game'] .bags-input::placeholder {
+  color: oklch(0.62 0.025 268);
+}
+[data-look='game'] .bags-input:focus {
+  border-color: var(--gold);
+}
+[data-look='game'] .bags-found button {
+  color: var(--gold);
+}
+
+/* ---------------------------------------------------------------- Things you press */
+
+[data-look='game'] :is(.bags-key, .bags-item-close) {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: linear-gradient(oklch(0.3 0.035 268), oklch(0.2 0.03 268));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 2px 0 #000;
+  transition:
+    transform 120ms var(--ease-snap),
+    border-color 120ms linear;
+}
+[data-look='game'] :is(.bags-key, .bags-item-close):hover {
+  border-color: var(--gold);
+}
+[data-look='game'] :is(.bags-key, .bags-item-close):active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.6);
+  transition-duration: 0ms;
+}
+[data-look='game'] .bags-key:is([data-strong], [aria-pressed='true']) {
+  color: var(--primary-foreground);
+  border-color: oklch(0.6 0.12 75);
+  background: linear-gradient(oklch(0.9 0.11 90), oklch(0.72 0.14 75));
+}
+[data-look='game'] .bags-key[data-danger] {
+  color: oklch(0.78 0.15 22);
+}
+[data-look='game'] select.bags-key option {
+  color: #000;
+}
+
+/* ---------------------------------------------------------------- Faces and pictures */
+
+[data-look='game'] .bags-face {
+  box-shadow:
+    0 0 0 2px var(--well),
+    0 0 0 3px oklch(0.55 0.06 80);
+}
+/* An item sits in a frame of its kind's colour. */
+[data-look='game'] .bags-pic {
+  border-radius: 0.4rem;
+  background: var(--well);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 2px color-mix(in oklab, var(--kind, var(--border)) 70%, #000);
+}
+/* Not painted yet: its sign glowing in the dark of the slot. */
+[data-look='game'] .bags-pic[data-standin='true'] {
+  color: var(--kind);
+  background:
+    radial-gradient(
+      circle at 50% 55%,
+      color-mix(in oklab, var(--kind) 34%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(oklch(0.2 0.03 268), var(--well));
+}
+[data-look='game'] .bags-pic[data-standin='true'] > svg {
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--kind) 70%, transparent));
+}
+
+/* ---------------------------------------------------------------- Every bag, closed */
+
+@keyframes bags-game-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+}
+[data-look='game'] .bags-party {
+  padding-top: 7vh;
+}
+[data-look='game'] .bags-party > li {
+  animation: bags-game-rise 420ms var(--ease-thunk) backwards;
+}
+/* A banner for each of the party. */
+[data-look='game'] .bags-card {
+  position: relative;
+  padding: 2.5rem 0.75rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background:
+    radial-gradient(80% 45% at 50% 0%, oklch(0.36 0.07 285 / 0.6), transparent 75%),
+    linear-gradient(oklch(0.23 0.03 268), oklch(0.15 0.022 268));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 18px 40px -18px #000;
+  transition:
+    transform 240ms var(--ease-thunk),
+    border-color 140ms linear,
+    box-shadow 140ms linear;
+}
+[data-look='game'] .bags-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px oklch(0.84 0.13 85 / 0.35),
+    0 26px 50px -18px #000,
+    0 0 44px -10px oklch(0.84 0.13 85 / 0.45);
+}
+[data-look='game'] .bags-card:active {
+  transform: translateY(-3px) scale(0.985);
+  transition-duration: 0ms;
+}
+[data-look='game'] .bags-card > .bags-face {
+  box-shadow:
+    0 0 0 3px var(--well),
+    0 0 0 5px oklch(0.62 0.09 80),
+    0 12px 26px -6px #000;
+  transition: transform 240ms var(--ease-thunk);
+}
+[data-look='game'] .bags-card:hover > .bags-face {
+  transform: scale(1.06);
+}
+[data-look='game'] .bags-card-name {
+  margin-top: 0.4rem;
+  font-size: 1.35rem;
+}
+[data-look='game'] .bags-card-purse {
+  color: oklch(0.88 0.08 88);
+}
+[data-look='game'] .bags-card-peek {
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+/* ---------------------------------------------------------------- One bag, open */
+
+[data-look='game'] .bags-rail {
+  padding: 0.9rem 0.4rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: linear-gradient(oklch(0.2 0.028 268 / 0.85), oklch(0.14 0.02 268 / 0.85));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+[data-look='game'] .bags-rail-face {
+  color: var(--muted-foreground);
+}
+[data-look='game'] .bags-rail-face .bags-face {
+  transition:
+    transform 200ms var(--ease-thunk),
+    box-shadow 140ms linear;
+}
+[data-look='game'] .bags-rail-face:hover .bags-face {
+  transform: scale(1.08);
+}
+[data-look='game'] .bags-rail-face[aria-pressed='true'] {
+  color: var(--gold);
+  font-weight: 700;
+}
+[data-look='game'] .bags-rail-face[aria-pressed='true'] .bags-face {
+  box-shadow:
+    0 0 0 2px var(--well),
+    0 0 0 4px var(--gold),
+    0 0 18px oklch(0.84 0.13 85 / 0.5);
+}
+/* While an item is carried, the others' rings breathe. */
+@keyframes bags-game-wait {
+  50% {
+    box-shadow:
+      0 0 0 2px var(--well),
+      0 0 0 4px var(--gold),
+      0 0 22px 2px oklch(0.84 0.13 85 / 0.55);
+  }
+}
+[data-look='game'] [data-dragging] .bags-rail-face:not([aria-pressed='true']) .bags-face {
+  animation: bags-game-wait 900ms ease-in-out infinite;
+}
+[data-look='game'] [data-dragging] .bags-rail-face[aria-pressed='true'] {
+  opacity: 0.35;
+}
+[data-look='game'] .bags-rail-face[data-over] .bags-face {
+  transform: scale(1.28);
+  animation: none;
+  box-shadow:
+    0 0 0 2px var(--well),
+    0 0 0 5px var(--gold),
+    0 0 34px 6px oklch(0.84 0.13 85 / 0.75);
+}
+[data-look='game'] .bags-rail-face[data-over] {
+  color: var(--gold);
+}
+[data-look='game'] .bags-rail-give {
+  color: var(--primary-foreground);
+  border-radius: 0.35rem;
+  background: linear-gradient(oklch(0.9 0.11 90), oklch(0.72 0.14 75));
+  box-shadow: 0 6px 18px #000;
+}
+@keyframes bags-game-land {
+  30% {
+    transform: scale(1.3);
+  }
+}
+@keyframes bags-game-burst {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+[data-look='game'] .bags-rail-face[data-landed] .bags-face {
+  animation: bags-game-land 480ms var(--ease-thunk);
+}
+[data-look='game'] .bags-rail-face[data-landed]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 4rem;
+  height: 4rem;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 24px var(--gold);
+  pointer-events: none;
+  animation: bags-game-burst 520ms var(--ease-snap) forwards;
+}
+
+[data-look='game'] .bags-satchel {
+  padding: 1.4rem 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: linear-gradient(oklch(0.2 0.028 268 / 0.88), oklch(0.145 0.02 268 / 0.88));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 30px 60px -30px #000;
+}
+[data-look='game'] .bags-satchel-head h2 {
+  font-size: 1.7rem;
+}
+[data-look='game'] .bags-satchel-head > .bags-face {
+  box-shadow:
+    0 0 0 2px var(--well),
+    0 0 0 4px oklch(0.62 0.09 80);
+}
+[data-look='game'] .bags-shelf-head .bags-kind {
+  font-family: var(--title);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-look='game'] .bags-shelf-head i {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--kind) 55%, transparent),
+    transparent
+  );
+}
+
+/* The board: rows of wells, filled or waiting. */
+[data-look='game'] .bags-grid {
+  grid-template-columns: repeat(8, var(--cell));
+}
+[data-look='game'] :is(.bags-slot, .bags-well) {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 0.5rem;
+  background: var(--well);
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.75),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05),
+    0 1px 0 rgb(255 255 255 / 0.06);
+}
+@keyframes bags-game-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+[data-look='game'] .bags-slot .bags-pic {
+  transition:
+    transform 180ms var(--ease-thunk),
+    box-shadow 120ms linear;
+  animation: bags-game-pop 240ms var(--ease-thunk) backwards;
+  animation-delay: inherit;
+}
+[data-look='game'] .bags-slot:hover .bags-pic {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 2px var(--kind),
+    0 10px 18px -4px #000,
+    0 0 22px -2px var(--kind);
+}
+[data-look='game'] .bags-slot:active .bags-pic {
+  transform: scale(0.96);
+  transition-duration: 0ms;
+}
+/* The picked item: a gold frame, and brackets at the slot's corners. */
+[data-look='game'] .bags-slot[aria-pressed='true'] .bags-pic {
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 3px var(--gold),
+    0 0 26px oklch(0.84 0.13 85 / 0.6);
+}
+[data-look='game'] .bags-slot[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / 10px 2px,
+    linear-gradient(var(--gold), var(--gold)) top left / 2px 10px,
+    linear-gradient(var(--gold), var(--gold)) top right / 10px 2px,
+    linear-gradient(var(--gold), var(--gold)) top right / 2px 10px,
+    linear-gradient(var(--gold), var(--gold)) bottom left / 10px 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom left / 2px 10px,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 10px 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 2px 10px;
+  background-repeat: no-repeat;
+}
+/* Names stay off the board: the pointer and the picked item say them. */
+[data-look='game'] .bags-slot-name {
+  display: none;
+}
+[data-look='game'] .bags-count {
+  right: 0.3rem;
+  bottom: 0.2rem;
+  z-index: 2;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 0 2px #000,
+    0 1px 2px #000,
+    1px 0 2px #000,
+    -1px 0 2px #000,
+    0 -1px 2px #000;
+}
+[data-look='game'] .bags-mark {
+  top: 0.1rem;
+  left: 0.1rem;
+  z-index: 2;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  color: var(--primary-foreground);
+  background: var(--gold);
+  box-shadow: 0 0 0 1px #000;
+}
+[data-look='game'] .bags-mark[data-mark='container'] {
+  right: 0.1rem;
+  left: auto;
+  color: var(--foreground);
+  background: oklch(0.3 0.04 268);
+}
+[data-look='game'] .bags-tip,
+[data-look='game'] .bags-add-hits {
+  border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent);
+  border-radius: 0.4rem;
+  background: oklch(0.12 0.02 268 / 0.97);
+  box-shadow: 0 10px 26px #000;
+}
+[data-look='game'] .bags-tip b {
+  color: var(--kind, var(--foreground));
+}
+[data-look='game'] .bags-tip small {
+  color: var(--muted-foreground);
+}
+[data-look='game'] .bags-add-hits button {
+  border-radius: 0.3rem;
+}
+[data-look='game'] .bags-add-hits button:hover {
+  background: var(--accent);
+}
+
+/* The carried item: held up over the board, glowing. */
+@keyframes bags-game-lift {
+  from {
+    transform: none;
+  }
+}
+[data-look='game'] .bags-ghost > .bags-pic {
+  transform: rotate(-7deg) scale(1.25);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 2px var(--gold),
+    0 22px 30px -8px #000,
+    0 0 30px oklch(0.84 0.13 85 / 0.55);
+  animation: bags-game-lift 200ms var(--ease-thunk);
+}
+
+/* ---------------------------------------------------------------- The open item */
+
+@keyframes bags-game-show {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes bags-game-held {
+  from {
+    transform: translateY(14px) scale(0.7) rotate(-8deg);
+  }
+}
+[data-look='game'] .bags-hint {
+  border: 1px dashed var(--border);
+  border-radius: 0.7rem;
+}
+[data-look='game'] .bags-item {
+  padding-top: 1.75rem;
+  border: 1px solid color-mix(in oklab, var(--kind) 45%, var(--border));
+  border-radius: 0.7rem;
+  background:
+    radial-gradient(
+      70% 16rem at 50% 0%,
+      color-mix(in oklab, var(--kind) 30%, transparent),
+      transparent 75%
+    ),
+    linear-gradient(oklch(0.21 0.028 268), oklch(0.145 0.02 268));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 30px 60px -30px #000;
+  animation: bags-game-show 200ms var(--ease-snap);
+}
+[data-look='game'] .bags-item-art .bags-pic {
+  border-radius: 0.6rem;
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 3px var(--kind),
+    0 18px 34px -10px #000,
+    0 0 50px -6px var(--kind);
+  animation: bags-game-held 420ms var(--ease-thunk);
+}
+[data-look='game'] .bags-item-name {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+[data-look='game'] .bags-holding {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: oklch(0.12 0.02 268 / 0.6);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.5);
+}
+[data-look='game'] .bags-give h3 {
+  font-family: var(--title);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+[data-look='game'] .bags-faces button {
+  border-radius: 0.4rem;
+  color: var(--muted-foreground);
+}
+[data-look='game'] .bags-faces button .bags-face {
+  transition:
+    transform 180ms var(--ease-thunk),
+    box-shadow 120ms linear;
+}
+[data-look='game'] .bags-faces button:hover {
+  color: var(--gold);
+}
+[data-look='game'] .bags-faces button:hover .bags-face {
+  transform: scale(1.14);
+  box-shadow:
+    0 0 0 2px var(--well),
+    0 0 0 4px var(--gold),
+    0 0 18px oklch(0.84 0.13 85 / 0.6);
+}
+[data-look='game'] .bags-faces button:active .bags-face {
+  transform: scale(0.94);
+  transition-duration: 0ms;
+}
+
+@keyframes bags-game-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+}
+[data-look='game'] .bags-toast {
+  border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent);
+  border-radius: 0.5rem;
+  background: oklch(0.13 0.02 268 / 0.97);
+  box-shadow: 0 16px 40px #000;
+  animation: bags-game-toast 240ms var(--ease-thunk);
+}
+[data-look='game'] .bags-toast[data-refused] {
+  border-color: oklch(0.65 0.2 22);
+}

@@ -1,27 +1,25 @@
+import { Backpack, History, Link2, Minus, Plus, Trash2, X } from 'lucide-react'
+import { useState, type PointerEvent } from 'react'
 import {
-  Backpack,
-  Hammer,
-  History,
-  Link2,
-  Minus,
-  Plus,
-  Sparkles,
-  Swords,
-  Trash2,
-  Utensils,
-  X,
-} from 'lucide-react'
-import { useState } from 'react'
+  GiCrossedSwords,
+  GiCrystalBall,
+  GiKnapsack,
+  GiMeal,
+  GiRoundBottomFlask,
+  GiThrownSpear,
+} from 'react-icons/gi'
 
 import { LibraryImage } from '#/components/library/library-image'
 import { Avatar } from '#/components/ui/avatar'
-import { Button } from '#/components/ui/button'
-import { Input } from '#/components/ui/input'
-import { Select } from '#/components/ui/select'
 import { BAG_KIND_NAMES, type BagKind, type BagTile, type ItemLook } from '#/lib/dm-bag-looks'
 import { ItemIcon } from '#/lib/item-icons'
 import { COIN_NAMES, type Coin } from '#/lib/player-sheet'
 import { cn } from '#/lib/utils'
+
+/*
+ * The pieces the bags page is built from. They carry `bags-*` class names and no looks of their
+ * own: a look's stylesheet (`look-*.css`) draws them.
+ */
 
 /** Whose bag: a character or a ship, as the page shows them. */
 export type BagFace = { owner: string; name: string; avatar?: string; ship: boolean }
@@ -47,14 +45,12 @@ export type NowActions = {
 
 export type ItemHit = { id: string; name: string; look: ItemLook }
 
-const KIND_ICONS = { special: Sparkles, arms: Swords, tools: Hammer, food: Utensils } as const
-
-const KIND_TONES: Record<BagKind, string> = {
-  special: 'text-violet-700 dark:text-violet-300',
-  arms: 'text-rose-700 dark:text-rose-300',
-  tools: 'text-sky-700 dark:text-sky-300',
-  food: 'text-amber-700 dark:text-amber-300',
-}
+const KIND_ICONS = {
+  special: GiCrystalBall,
+  arms: GiCrossedSwords,
+  tools: GiKnapsack,
+  food: GiMeal,
+} as const
 
 /** A kind's icon in its colour, with its name where there is room for it. */
 export function KindMark({
@@ -68,122 +64,126 @@ export function KindMark({
 }) {
   const Icon = KIND_ICONS[kind]
   return (
-    <span
-      className={cn('flex items-center gap-1 text-sm font-semibold', KIND_TONES[kind])}
-      title={BAG_KIND_NAMES[kind]}
-    >
-      <Icon aria-hidden className="size-4" />
+    <span className="bags-kind" data-kind={kind} title={BAG_KIND_NAMES[kind]}>
+      <Icon aria-hidden />
       {named ? BAG_KIND_NAMES[kind] : <span className="sr-only">{BAG_KIND_NAMES[kind]}</span>}
-      {count === undefined ? null : <span className="tabular-nums">{count}</span>}
+      {count === undefined ? null : <b>{count}</b>}
     </span>
   )
 }
 
-/** An item's artwork, or its icon or first letter where it has none, as a square. */
+/** What stands in for an item nobody painted yet: its own icon, or one for what it is. */
+function StandIn({ look, name }: { look: ItemLook; name: string }) {
+  if (look.icon) return <ItemIcon icon={look.icon} className="size-auto" />
+  const Icon = /potion|flask|vial/i.test(name)
+    ? GiRoundBottomFlask
+    : /javelin|spear/i.test(name)
+      ? GiThrownSpear
+      : KIND_ICONS[look.kind]
+  return <Icon aria-hidden />
+}
+
+/** An item's artwork as a square, or a drawn stand-in where it has none. */
 export function ItemPicture({
   look,
   name,
-  className,
+  size = 64,
 }: {
   look: ItemLook
   name: string
-  className?: string
+  /** How wide it shows, in pixels, to pick the file by. */
+  size?: 64 | 192
 }) {
-  const box = cn('bg-muted block shrink-0 rounded-lg object-cover', className)
-  if (look.picture?.startsWith('/assets/library/'))
-    return <LibraryImage src={look.picture} alt="" sizes="64px" maxWidth={128} className={box} />
-  if (look.picture) return <Avatar src={look.picture} sizes="64px" maxWidth={128} className={box} />
+  const sizes = `${size}px`
+  const maxWidth = size === 64 ? 128 : 384
+  const art = 'bags-art size-full rounded-[inherit] object-cover'
   return (
-    <span
-      aria-hidden
-      className={cn(box, 'text-muted-foreground flex items-center justify-center font-semibold')}
-    >
-      {look.icon ? <ItemIcon icon={look.icon} className="size-1/2" /> : name.slice(0, 1)}
-    </span>
-  )
-}
-
-/** A face to recognise a bag's owner by, with their name for screen readers and on hover. */
-export function Face({ face, className }: { face: BagFace; className?: string }) {
-  return face.avatar ? (
-    <Avatar src={face.avatar} alt={face.name} sizes="48px" maxWidth={128} className={className} />
-  ) : (
-    <span
-      className={cn(
-        'bg-muted flex shrink-0 items-center justify-center rounded-full text-xs font-semibold',
-        className,
+    <span className="bags-pic" data-art data-kind={look.kind} data-standin={!look.picture}>
+      {look.picture?.startsWith('/assets/library/') ? (
+        <LibraryImage src={look.picture} alt="" sizes={sizes} maxWidth={maxWidth} className={art} />
+      ) : look.picture ? (
+        <Avatar src={look.picture} sizes={sizes} maxWidth={maxWidth} className={art} />
+      ) : (
+        <StandIn look={look} name={name} />
       )}
-    >
-      {face.name.slice(0, 1)}
     </span>
   )
 }
 
-/** One entry of a bag as a picture to press: how many on its corner, its name under it. */
-export function ItemTile({
-  name,
-  look,
-  count,
-  attuned,
-  container,
+/** A plain round portrait to recognise a bag's owner by. */
+export function Face({ face, className }: { face: BagFace; className?: string }) {
+  return (
+    <span className={cn('bags-face', className)}>
+      {face.avatar ? (
+        <Avatar src={face.avatar} alt="" sizes="160px" maxWidth={384} className="size-full" />
+      ) : (
+        face.name.slice(0, 1)
+      )}
+    </span>
+  )
+}
+
+/** One entry of a bag as a slot: its picture to press or pick up, how many, and its name. */
+export function Slot({
+  tile,
   active,
+  lifted,
+  delay,
   onOpen,
-  children,
+  onPointerDown,
 }: {
-  name: string
-  look: ItemLook
-  /** Shown from 2 up. */
-  count?: number
-  attuned?: boolean
-  container?: boolean
-  active?: boolean
+  tile: BagTile
+  /** Its detail is open. */
+  active: boolean
+  /** It is being carried: the slot shows where it came from. */
+  lifted: boolean
+  /** How long it waits before it arrives as the bag opens, in milliseconds. */
+  delay: number
   onOpen: () => void
-  /** What goes under the name: who has it. */
-  children?: React.ReactNode
+  onPointerDown: (event: PointerEvent<HTMLElement>) => void
 }) {
   return (
     <button
       type="button"
-      data-tile={name}
+      className="bags-slot"
+      data-tile={tile.name}
+      data-kind={tile.look.kind}
+      data-lifted={lifted || undefined}
+      aria-pressed={active}
+      aria-label={tile.count > 1 ? `${tile.name}, ${tile.count}` : tile.name}
+      style={{ animationDelay: `${delay}ms` }}
       onClick={onOpen}
-      className={cn(
-        'hover:bg-accent flex w-[5.25rem] cursor-pointer flex-col items-center gap-1 rounded-xl p-1.5 text-center',
-        active && 'bg-accent ring-primary ring-2',
-      )}
+      onPointerDown={onPointerDown}
+      onDragStart={(event) => event.preventDefault()}
     >
-      <span className="relative">
-        <ItemPicture look={look} name={name} className="size-16 text-xl" />
-        {count !== undefined && count > 1 ? (
-          <span className="bg-foreground text-background absolute -right-1.5 -bottom-1 rounded-full px-1.5 text-xs font-bold tabular-nums">
-            {count}
-          </span>
-        ) : null}
-        {attuned ? (
-          <span
-            title="Attuned"
-            className="absolute -top-1 -left-1 rounded-full bg-teal-600 p-0.5 text-white"
-          >
-            <Link2 aria-hidden className="size-3" />
-          </span>
-        ) : null}
-        {container ? (
-          <span
-            title="Holds other things"
-            className="bg-card border-border absolute -top-1 -right-1.5 rounded-full border p-0.5"
-          >
-            <Backpack aria-hidden className="size-3" />
-          </span>
-        ) : null}
+      <ItemPicture look={tile.look} name={tile.name} />
+      {tile.count > 1 ? <span className="bags-count">{tile.count}</span> : null}
+      {tile.attuned ? (
+        <span className="bags-mark" data-mark="attuned" title="Attuned">
+          <Link2 aria-hidden />
+        </span>
+      ) : null}
+      {tile.container ? (
+        <span className="bags-mark" data-mark="container" title="Holds other things">
+          <Backpack aria-hidden />
+        </span>
+      ) : null}
+      <span className="bags-slot-name" aria-hidden>
+        {tile.name}
       </span>
-      <span className="line-clamp-2 w-full text-xs leading-tight [overflow-wrap:anywhere]">
-        {name}
+      <span className="bags-tip" aria-hidden>
+        <b>{tile.name}</b>
+        <small>
+          {BAG_KIND_NAMES[tile.look.kind]}
+          {tile.inside ? ` · in ${tile.inside}` : ''}
+          {tile.count > 1 ? ` · ${tile.count}` : ''}
+        </small>
       </span>
-      {children}
     </button>
   )
 }
 
-/** Finds an item on the campaign's list by typing; picking a hit puts one in the bag. */
+/** Finds an item on the campaign's list by typing; picking a hit hands it on. */
 export function AddBox({
   label,
   search,
@@ -197,18 +197,18 @@ export function AddBox({
   const [query, setQuery] = useState('')
   const hits = query.trim() && search ? search(query) : []
   return (
-    <div className="relative w-64">
-      <Input
+    <div className="bags-add">
+      <input
         type="search"
+        className="bags-input"
         aria-label={label}
         placeholder={`${label}…`}
         disabled={!search}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        className="h-9"
       />
       {query.trim() ? (
-        <ul className="border-border bg-card absolute inset-x-0 top-10 z-20 grid rounded-xl border-2 p-1 shadow-lg">
+        <ul className="bags-add-hits">
           {hits.map((hit) => (
             <li key={hit.id}>
               <button
@@ -218,16 +218,15 @@ export function AddBox({
                   setQuery('')
                   onPick(hit.id)
                 }}
-                className="hover:bg-accent flex w-full cursor-pointer items-center gap-2 rounded-lg p-1 text-left text-sm"
               >
-                <ItemPicture look={hit.look} name={hit.name} className="size-8" />
-                <span className="min-w-0 flex-1 truncate">{hit.name}</span>
-                <Plus aria-hidden className="text-muted-foreground size-4" />
+                <ItemPicture look={hit.look} name={hit.name} />
+                <span>{hit.name}</span>
+                <Plus aria-hidden />
               </button>
             </li>
           ))}
           {hits.length === 0 ? (
-            <li className="text-muted-foreground p-1 text-xs">Nothing on the item list matches.</li>
+            <li className="bags-quiet">Nothing on the item list matches.</li>
           ) : null}
         </ul>
       ) : null}
@@ -249,15 +248,15 @@ export function CoinField({
 }) {
   const shown = amount.toLocaleString('en')
   return (
-    <label className="flex items-center gap-1">
-      <span className="text-muted-foreground text-xs font-semibold uppercase">{coin}</span>
-      <Input
+    <label className="bags-coin" data-coin={coin}>
+      <i aria-hidden />
+      <input
         key={amount}
         inputMode="text"
+        className="bags-input"
         aria-label={`${who}’s ${COIN_NAMES[coin].toLowerCase()} pieces. Type an amount to set it, or +50 or -20 to add or take away`}
         title="Type an amount to set it, or +50 or -20 to add or take away"
         defaultValue={shown}
-        className="h-8 w-20 px-1.5 text-right tabular-nums"
         onFocus={(event) => event.target.select()}
         onKeyDown={(event) => {
           if (event.key === 'Enter') event.currentTarget.blur()
@@ -268,6 +267,7 @@ export function CoinField({
           if (typed && typed !== shown && typed !== String(amount)) onCommit(typed)
         }}
       />
+      <span>{coin}</span>
     </label>
   )
 }
@@ -280,8 +280,8 @@ export type PanelEntry = {
 }
 
 /**
- * The open item, beside the bags: its picture, and for each bag that has it how many, who to
- * hand it to, and the rarer actions.
+ * The open item, beside the bag: its picture large, and for each bag that has it how many, the
+ * faces to hand it to, and the rarer actions.
  */
 export function ItemPanel({
   item,
@@ -303,53 +303,64 @@ export function ItemPanel({
   onClose: () => void
 }) {
   return (
-    <aside
-      aria-label={name}
-      className="border-border bg-card fixed top-16 right-0 bottom-0 z-30 grid w-[22rem] content-start gap-4 overflow-y-auto border-l-2 p-4 shadow-2xl"
-    >
-      <div className="flex items-start gap-3">
-        <ItemPicture look={look} name={name} className="size-24 text-3xl" />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg leading-tight font-bold">{name}</h2>
-          <KindMark kind={look.kind} named />
-        </div>
-        <Button size="icon" variant="ghost" aria-label="Close" onClick={onClose}>
-          <X aria-hidden className="size-4" />
-        </Button>
+    <section className="bags-item" aria-label={name} data-kind={look.kind}>
+      <button type="button" className="bags-item-close" aria-label="Close" onClick={onClose}>
+        <X aria-hidden />
+      </button>
+      <div className="bags-item-art">
+        <ItemPicture look={look} name={name} size={192} />
       </div>
+      <h2 className="bags-item-name">{name}</h2>
+      <KindMark kind={look.kind} named />
       {entries.map((entry) => (
-        <PanelHolding
+        <Holding
           key={`${entry.face.owner}:${entry.tile.id}`}
           entry={entry}
           others={faces.filter((face) => face.owner !== entry.face.owner)}
           actions={actions}
         />
       ))}
-      {entries.length === 0 ? (
-        <p className="text-muted-foreground text-sm">Nobody has it.</p>
-      ) : null}
-      <section aria-label={`Add one ${name}`} className="grid gap-1.5">
-        <p className="text-xs font-semibold">Add one to</p>
-        <div className="flex flex-wrap gap-1">
-          {faces.map((face) => (
-            <button
-              key={face.owner}
-              type="button"
-              aria-label={`Add one ${name} to ${face.name}`}
-              onClick={() => actions.onAdd(face.owner, item)}
-              className="hover:bg-accent flex w-[3.9rem] cursor-pointer flex-col items-center gap-0.5 rounded-lg p-1 text-xs"
-            >
-              <Face face={face} className="size-8" />
-              <span className="w-full truncate">{face.name}</span>
-            </button>
-          ))}
-        </div>
+      {entries.length === 0 ? <p className="bags-quiet">Nobody has it.</p> : null}
+      <section aria-label={`Add one ${name}`} className="bags-give">
+        <h3>Add one to</h3>
+        <FaceRow
+          faces={faces}
+          label={(face) => `Add one ${name} to ${face.name}`}
+          onPick={(owner) => actions.onAdd(owner, item)}
+        />
       </section>
-    </aside>
+    </section>
   )
 }
 
-function PanelHolding({
+/** A row of faces to press: one press does the thing for that bag. */
+function FaceRow({
+  faces,
+  label,
+  onPick,
+}: {
+  faces: readonly BagFace[]
+  label: (face: BagFace) => string
+  onPick: (owner: string) => void
+}) {
+  return (
+    <div className="bags-faces">
+      {faces.map((face) => (
+        <button
+          key={face.owner}
+          type="button"
+          aria-label={label(face)}
+          onClick={() => onPick(face.owner)}
+        >
+          <Face face={face} />
+          <span>{face.name}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function Holding({
   entry: { face, tile, places },
   others,
   actions,
@@ -361,35 +372,34 @@ function PanelHolding({
   const { owner } = face
   const [some, setSome] = useState(String(tile.count))
   const amount = Math.min(Number(some) || 1, tile.count)
+  const counted = !tile.single
   return (
-    <section
-      aria-label={`${face.name}’s ${tile.name}`}
-      className="border-border grid gap-3 rounded-xl border p-3"
-    >
-      <div className="flex items-center gap-2">
-        <Face face={face} className="size-9" />
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="font-semibold">{face.name}</p>
-          <p className="text-muted-foreground text-xs">
+    <section aria-label={`${face.name}’s ${tile.name}`} className="bags-holding">
+      <header>
+        <Face face={face} />
+        <p>
+          <b>{face.name}</b>
+          <small>
             {tile.inside ? `in ${tile.inside}` : face.ship ? 'loose in the hold' : 'on them'}
             {tile.holds ? ` · holds ${tile.holds}` : ''}
-          </p>
-        </div>
-        {tile.single ? null : (
-          <fieldset aria-label={`How many ${tile.name} ${face.name} has`} className="flex gap-0.5">
-            <Button
-              size="icon"
+          </small>
+        </p>
+        {counted ? (
+          <fieldset aria-label={`How many ${tile.name} ${face.name} has`} className="bags-stepper">
+            <button
+              type="button"
+              className="bags-key"
               aria-label={`One ${tile.name} less`}
               onClick={() => actions.onCount(owner, tile.id, tile.count - 1)}
             >
-              <Minus aria-hidden className="size-4" />
-            </Button>
-            <Input
+              <Minus aria-hidden />
+            </button>
+            <input
               key={tile.count}
               inputMode="numeric"
+              className="bags-input"
               aria-label={`Exact number of ${tile.name}`}
               defaultValue={tile.count}
-              className="h-8 w-12 px-1 text-center tabular-nums"
               onFocus={(event) => event.target.select()}
               onKeyDown={(event) => {
                 if (event.key === 'Enter') event.currentTarget.blur()
@@ -401,65 +411,58 @@ function PanelHolding({
                   actions.onCount(owner, tile.id, Number(typed))
               }}
             />
-            <Button
-              size="icon"
+            <button
+              type="button"
+              className="bags-key"
               aria-label={`One ${tile.name} more`}
               onClick={() => actions.onCount(owner, tile.id, tile.count + 1)}
             >
-              <Plus aria-hidden className="size-4" />
-            </Button>
+              <Plus aria-hidden />
+            </button>
           </fieldset>
-        )}
-      </div>
+        ) : null}
+      </header>
 
-      <div className="grid gap-1.5">
-        <div className="flex items-center gap-2 text-xs font-semibold">
-          <span>Give</span>
-          {tile.single || tile.count === 1 ? null : (
-            <Input
+      <div className="bags-give">
+        <h3>
+          Give
+          {counted && tile.count > 1 ? (
+            <input
               inputMode="numeric"
+              className="bags-input"
               aria-label={`How many ${tile.name} to give, of ${tile.count}`}
               value={some}
               onChange={(event) => setSome(event.target.value.replace(/\D/g, ''))}
-              className="h-7 w-12 px-1 text-center tabular-nums"
             />
+          ) : (
+            ' '
           )}
-          <span>to</span>
-        </div>
-        <div className="flex flex-wrap gap-1">
-          {others.map((other) => (
-            <button
-              key={other.owner}
-              type="button"
-              aria-label={`Give ${face.name}’s ${tile.name} to ${other.name}`}
-              onClick={() => actions.onHand(owner, tile.id, other.owner, tile.single ? 1 : amount)}
-              className="hover:bg-accent flex w-[4.4rem] cursor-pointer flex-col items-center gap-0.5 rounded-lg p-1 text-xs"
-            >
-              <Face face={other} className="size-10" />
-              <span className="w-full truncate">{other.name}</span>
-            </button>
-          ))}
-        </div>
+          to
+        </h3>
+        <FaceRow
+          faces={others}
+          label={(other) => `Give ${face.name}’s ${tile.name} to ${other.name}`}
+          onPick={(to) => actions.onHand(owner, tile.id, to, counted ? amount : 1)}
+        />
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="bags-more">
         {tile.attunes ? (
-          <Button
-            size="sm"
+          <button
+            type="button"
+            className="bags-key"
             aria-pressed={tile.attuned}
-            className={cn(tile.attuned && 'border-teal-500/60 bg-teal-500/15')}
             onClick={() => actions.onAttune(owner, tile.id, !tile.attuned)}
           >
-            <Link2 aria-hidden className="size-3.5" />
+            <Link2 aria-hidden />
             {tile.attuned ? 'Attuned. End it' : 'Attune'}
-          </Button>
+          </button>
         ) : null}
         {places.length ? (
-          <Select
+          <select
+            className="bags-key"
             aria-label={`Move ${face.name}’s ${tile.name} to`}
             value=""
-            className="h-8"
-            containerClassName="w-32"
             onChange={(event) =>
               event.target.value && actions.onMove(owner, tile.id, event.target.value)
             }
@@ -470,25 +473,25 @@ function PanelHolding({
                 {place.name}
               </option>
             ))}
-          </Select>
+          </select>
         ) : null}
-        <Button
-          size="sm"
-          variant="ghost"
+        <button
+          type="button"
+          className="bags-key"
           title="Every logged change to it"
           onClick={() => actions.onHistory(owner, tile.item)}
         >
-          <History aria-hidden className="size-3.5" /> History
-        </Button>
-        <Button
-          size="sm"
-          variant="ghost"
-          className="text-red-700 dark:text-red-400"
+          <History aria-hidden /> History
+        </button>
+        <button
+          type="button"
+          className="bags-key"
+          data-danger
           title={tile.holds ? 'Removes it and leaves what it holds' : undefined}
           onClick={() => actions.onRemove(owner, tile.id, 'keep')}
         >
-          <Trash2 aria-hidden className="size-3.5" /> Remove
-        </Button>
+          <Trash2 aria-hidden /> Remove
+        </button>
       </div>
     </section>
   )
