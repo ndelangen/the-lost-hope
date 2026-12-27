@@ -6,7 +6,9 @@ export default createEvent({
   notes: [
     [
       refs.pcs.cassian_veyl,
-      ' bought twenty kilograms of meat to replace the lost supplies and feed ',
+      ' bought twenty kilograms of ',
+      refs.items.raw_meat,
+      ' to replace the lost supplies and feed ',
       refs.beasts.wolfie,
       '. The party also bought two sacrificial goats for possible future tracking rituals. No new ritual was performed.',
     ],

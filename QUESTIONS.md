@@ -448,9 +448,9 @@ Build one only when the party pushes on it.
   - [Swift's Mask](/events/detail/swift-gains-the-mask-card) must be used daily, but its psychic damage amount and exact uses and transformation limits are unclear. The [Mimic Cloak](/items/detail/mimic-cloak) grants +2 Armor Class and demands feeding after long rests; the recording garbles the exact feeding cost.
   - Transcript 01:22, 01:29 through 01:30, 01:35 through 01:37, 02:21 through 02:24, and 03:25. Swift's initial lawful-good change was replaced with Sun and does not remain active.
 
-- What are Cassian's confirmed purchase costs and final money balance?
+- What is Cassian's final money balance?
   - Roulette paid 3,000 gold, split 2,000 to Cassian and 1,000 to Swift. The treasure draw produced 10,000 platinum, equivalent to 100,000 gold. The withdrawal roll set a ten-percent toll, leaving 90,000 gold from that chest. Cassian paid 10,000 for two of Jim's effects and 4,500 for Devan's +1 plate commission.
-  - The author confirmed [the replacement Bag of Holding](/items/detail/cassian-s-replacement-bag-of-holding) is fully paid, with no debt. The recording alternates between bag prices and recalculates Cassian's remaining money several times. Its exact purchase cost and his final balance remain unconfirmed. No numeric cash balance has been added to his inventory.
+  - The author confirmed [the replacement Bag of Holding](/items/detail/cassian-s-replacement-bag-of-holding) cost 5,500 gold, fully paid. The recording recalculates Cassian's remaining money several times, so his final balance remains unconfirmed.
   - Transcript 00:37 through 00:42, 01:41 through 01:54, 02:17 through 02:20, and 02:54 through 03:03. The armour is commissioned, not yet collected; its completion time is also unclear.
 
 - What was Devan trying to locate when the DM gave a southern direction?
