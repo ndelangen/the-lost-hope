@@ -321,6 +321,7 @@ export default createScene({
             ['To the Fingers, and to anyone who can hold a knife,'],
             ['Two names.'],
             [refs.pcs.devan, '. ', refs.pcs.cassian_veyl, '.'],
+            ['They reached ', refs.locations.rustmoor, ' this evening, as the moon came up.'],
             ['Eight thousand gold for each. The others are of no interest.'],
             ['Do not mistake this for anger. It is accounting.'],
             ['— ', refs.npcs.the_father],
@@ -338,6 +339,11 @@ export default createScene({
               ', and she is right: he does not sleep. But this same night he is called away while the others are asleep, in ',
               refs.scenes.light_walks_auren_through_fajanet,
               '. Let the players discover for themselves that nobody was standing watch.',
+            ],
+            [
+              'They have been in town for a few hours, and the letter already says so: someone is tracking them. Let the players notice that line themselves. How the Hand does it is not decided, and ',
+              refs.npcs.ilsa_corrow,
+              ' does not say.',
             ],
             [
               'Do not tell the players why it is these two, and do not confirm a guess. It is their puzzle. ',
@@ -376,6 +382,16 @@ export default createScene({
             [
               refs.npcs.ilsa_corrow,
               ': “You really don’t know? Oh, that’s delightful.” She says no more about it.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiMagnifyingGlass',
+          when: [['They ask how the Father knew they were here.']],
+          response: [
+            [
+              refs.npcs.ilsa_corrow,
+              ': “He always knows where you are. I only had to read my mail.”',
             ],
           ],
         },
