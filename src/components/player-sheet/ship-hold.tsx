@@ -22,6 +22,7 @@ export function ShipHold({
   catalogue,
   takers,
   track,
+  wait,
   onSaid,
 }: {
   ship: Friend
@@ -31,6 +32,8 @@ export function ShipHold({
   onClose: () => void
   /** Counts a write as not saved until it lands, and says so when it is refused. */
   track: (write: Promise<unknown>) => void
+  /** Counts a write as not saved until it lands; a refusal is the caller's to tell. */
+  wait: (write: Promise<unknown>) => Promise<unknown>
   /** Says what changed, with what takes it back when it can be. */
   onSaid: (message: string, undo?: () => void) => void
 } & Pick<TabProps, 'open' | 'onOpen'>) {
@@ -74,7 +77,7 @@ export function ShipHold({
     const what = `${count > 1 ? `${count} ` : ''}${name}`
     const you = to.key === takers[0]?.key
     onClose()
-    sendTake({ vehicle, pc: to.key, id: entry.id, count, unique })
+    wait(sendTake({ vehicle, pc: to.key, id: entry.id, count, unique }))
       .then(() => onSaid(you ? `You took ${what} from the hold.` : `Gave ${what} to ${to.name}.`))
       .catch((error: unknown) =>
         onSaid(

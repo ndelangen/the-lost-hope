@@ -419,4 +419,21 @@ describe('applyHoldChange', () => {
     expect(left).toEqual([{ ...pile, count: 1 }])
     expect(applyHoldChange(left, use)).toEqual([])
   })
+
+  it('refuses a move of items someone else took first, so none are made from nothing', () => {
+    const chest: InventoryEntry = { ...held(bag), id: 'chest' }
+    const pile = { ...held(rope), count: 5 }
+    const intoChest = {
+      items: [
+        { id: pile.id, item: rope, in: ON_YOU, by: -5 },
+        { id: 'chest/rope', item: rope, in: 'chest', by: 5 },
+      ],
+    }
+    expect(applyHoldChange([chest, pile], intoChest)).toEqual([
+      chest,
+      { ...pile, id: 'chest/rope', in: 'chest' },
+    ])
+    expect(() => applyHoldChange([chest], intoChest)).toThrow('5 of 0')
+    expect(() => applyHoldChange([chest, { ...pile, count: 4 }], intoChest)).toThrow('5 of 4')
+  })
 })

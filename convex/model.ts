@@ -585,8 +585,13 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
   return next
 }
 
-/** A hold's inventory after a change, by the same rules as a character's. */
+/**
+ * A hold's inventory after a change, by the same rules as a character's. Everyone shares a hold, so
+ * what a change takes may be gone by now: it is refused whole then, or a move would put things in a
+ * chest that someone else already has.
+ */
 export function applyHoldChange(inventory: InventoryEntry[], change: HoldChange): InventoryEntry[] {
+  checkEnough({ inventory, coins: freshSheet(0).coins }, change)
   return applyChange({ ...freshSheet(0), inventory }, change, 0).inventory
 }
 

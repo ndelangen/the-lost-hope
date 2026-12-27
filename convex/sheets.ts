@@ -30,7 +30,6 @@ import {
 } from './model'
 
 const pc = v.string()
-const NO_COINS = { cp: 0, sp: 0, gp: 0, pp: 0 }
 
 /** Every optional field of a sheet, unset: what a change that cleared one has to write. */
 const clearedOptionals = {
@@ -198,9 +197,6 @@ export const changeSeveral = mutation({
       } as const
       if ('vehicle' in write) {
         const hold = await requireHold(ctx, write.vehicle)
-        if (handedOver)
-          for (const entry of write.changes)
-            checkEnough({ inventory: hold.inventory, coins: NO_COINS }, entry)
         const inventory = write.changes.reduce(applyHoldChange, hold.inventory)
         logged.push((await saveHold(ctx, hold, inventory, origin)) ?? null)
         continue

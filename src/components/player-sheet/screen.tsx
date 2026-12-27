@@ -323,6 +323,7 @@ function LiveSheet({
       onGive={live.give}
       onGiveCoins={live.giveCoins}
       track={live.track}
+      wait={live.wait}
       {...device}
     />
   )
@@ -339,6 +340,7 @@ function PlaySheet({
   onGive,
   onGiveCoins,
   track,
+  wait,
   onSetting,
   onSwitch,
   suggestions,
@@ -360,6 +362,8 @@ function PlaySheet({
   onGiveCoins: (to: string, coin: Coin, amount: number) => Promise<unknown>
   /** Counts a write that is not the sheet's own, such as one to a ship's hold, as unsaved. */
   track: (write: Promise<unknown>) => void
+  /** The same, for a write whose refusal the caller tells the player about. */
+  wait: (write: Promise<unknown>) => Promise<unknown>
   onSetting: (setting: Partial<PlaySettings>) => void
   onSwitch: () => void
   /** How many suggestions there are for this character, and how many are unanswered. */
@@ -724,6 +728,7 @@ function PlaySheet({
                   catalogue={catalogue}
                   takers={[{ key: sheet.key, name: 'You' }, ...friends]}
                   track={track}
+                  wait={wait}
                   onSaid={(message, takeBack) =>
                     setToast({ message, ...(takeBack ? { undo: takeBack } : {}) })
                   }

@@ -112,12 +112,17 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     return () => clearTimeout(timer)
   }, [pending])
 
-  const track = useCallback((write: Promise<unknown>) => {
+  const wait = useCallback(<Result>(write: Promise<Result>) => {
     setPending((count) => count + 1)
-    write
-      .catch(() => setRefused((count) => count + 1))
-      .finally(() => setPending((count) => count - 1))
+    return write.finally(() => setPending((count) => count - 1))
   }, [])
+
+  const track = useCallback(
+    (write: Promise<unknown>) => {
+      wait(write).catch(() => setRefused((count) => count + 1))
+    },
+    [wait],
+  )
 
   const apply = useCallback(
     (changes: readonly SheetChange[]) => {
@@ -128,15 +133,17 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
 
   const give = useCallback(
     (to: string, id: string, count: number, unique: boolean) =>
-      isShip(to)
-        ? sendAboard({ vehicle: vehicleOf(to), pc, id, count, unique })
-        : sendGift({ from: pc, to, id, count, unique }),
-    [sendGift, sendAboard, pc],
+      wait<unknown>(
+        isShip(to)
+          ? sendAboard({ vehicle: vehicleOf(to), pc, id, count, unique })
+          : sendGift({ from: pc, to, id, count, unique }),
+      ),
+    [sendGift, sendAboard, pc, wait],
   )
 
   const giveCoins = useCallback(
-    (to: string, coin: Coin, amount: number) => sendCoins({ from: pc, to, coin, amount }),
-    [sendCoins, pc],
+    (to: string, coin: Coin, amount: number) => wait(sendCoins({ from: pc, to, coin, amount })),
+    [sendCoins, pc, wait],
   )
 
   const fields = useMemo((): SheetFields | undefined => {
@@ -152,6 +159,8 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     apply,
     /** Counts another write among the ones not saved yet, and says so when it is refused. */
     track,
+    /** Counts another write among the ones not saved yet; the caller says when it is refused. */
+    wait,
     /** Hand some of an entry to another PC, or put it in a ship's hold; it fails when the store refuses. */
     give,
     /** Hand coins of one kind to another PC; it fails when the store refuses. */
