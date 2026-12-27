@@ -10,6 +10,24 @@ import type { LoggedEntry } from './bag-log'
 const SHIP = 'vehicle:'
 
 export const shipOwner = (vehicle: string) => `${SHIP}${vehicle}`
+
+/**
+ * The DM's holding area: where things wait that the DM took out of a bag, until they go to another
+ * bag or are removed for good. The store keeps it as a hold under a key no vehicle has, so it is
+ * the same on every device of the DM's. It is nobody's bag: no page for players lists it.
+ */
+const HOLDING_VEHICLE = 'dm_holding'
+export const DM_HOLDING = shipOwner(HOLDING_VEHICLE)
+export const DM_HOLDING_OWNER: BagOwner = {
+  key: DM_HOLDING,
+  name: 'Holding area',
+  short: 'your holding area',
+  ship: true,
+}
+
+/** The stored holds that are a ship's: every one but the DM's holding area. */
+export const shipHolds = <Hold extends { vehicle: string }>(holds: readonly Hold[]): Hold[] =>
+  holds.filter((hold) => hold.vehicle !== HOLDING_VEHICLE)
 export const isShip = (owner: string) => owner.startsWith(SHIP)
 /** The vehicle's campaign key behind a ship's id. */
 export const vehicleOf = (owner: string) => owner.slice(SHIP.length)

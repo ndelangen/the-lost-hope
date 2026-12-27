@@ -1,4 +1,4 @@
-import type { Item } from '#/definitions/item'
+import type { CampaignItemCategory, Item } from '#/definitions/item'
 import type { Equipment, MagicItem } from '#/definitions/library'
 
 import { contentToText } from './campaign'
@@ -25,6 +25,8 @@ export type CatalogueEntry = {
   id: string
   name: string
   type: CatalogueType
+  /** What kind of thing it is: its own category, or its library entry's. */
+  category: CampaignItemCategory
   /** It only works for someone attuned to it. */
   attunement: boolean
   /**
@@ -119,6 +121,7 @@ export function buildCatalogue(
       id: `item:${key}`,
       name: item.name,
       type: 'campaign',
+      category: magic?.category ?? gear?.category ?? item.category ?? 'Other',
       attunement: Boolean(magic?.attunement) || /requires attunement/i.test(notes),
       ...(item.stack ? {} : { unique: true as const }),
       ...(item.container || magic?.container || gear?.container
@@ -134,6 +137,7 @@ export function buildCatalogue(
     id: `equipment:${key}`,
     name: item.name,
     type: 'gear',
+    category: item.category,
     attunement: false,
     ...(item.container ? { container: true as const } : {}),
     about: equipmentAbout(item),
@@ -142,6 +146,7 @@ export function buildCatalogue(
     id: `magicItem:${key}`,
     name: item.name,
     type: 'magic',
+    category: item.category,
     attunement: Boolean(item.attunement),
     ...(item.container ? { container: true as const } : {}),
     about: magicAbout(item),

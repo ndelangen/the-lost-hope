@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
+import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { LiveBagsScreen } from '#/components/live-holdings'
 import { sortedSessions } from '#/lib/campaign'
 import { itemStories } from '#/lib/dm-item-stories'
@@ -10,7 +11,7 @@ const Search = z.strictObject({
   place: z.enum(['changes', 'past']).optional().catch(undefined),
   /** The period whose changes show: `s16` a session evening, `h16` the time at home after it. */
   period: z.string().optional().catch(undefined),
-  /** The bag on show on a phone, and the one the changes are narrowed to. */
+  /** The bag that is open, and the one the changes are narrowed to. */
   owner: z.string().optional().catch(undefined),
   /** Part of an item's name, to find it in every bag or among the past items. */
   find: z.string().optional().catch(undefined),
@@ -18,8 +19,6 @@ const Search = z.strictObject({
   dm: z.literal(true).optional().catch(undefined),
   /** The changes narrowed to one item, by its id. */
   item: z.string().optional().catch(undefined),
-  /** Temporary, while two looks are tried: paper and ink (the default), or a game's inventory. */
-  look: z.enum(['ink', 'game']).optional().catch(undefined),
 })
 
 export const Route = createFileRoute('/dm/bags')({
@@ -46,6 +45,8 @@ function BagsRoute() {
   const navigate = Route.useNavigate()
   return (
     <div className="grid gap-3">
+      <DmQuickLinks stackAt="never" />
+      <h1 className="text-2xl font-bold">Bags</h1>
       <LiveBagsScreen
         search={search}
         sessions={SESSIONS}

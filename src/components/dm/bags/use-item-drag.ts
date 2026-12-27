@@ -1,20 +1,29 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
-/** The entry that is picked up: whose bag it is in, and which entry. */
-export type DragSource = { owner: string; id: string }
+/** The entry that is picked up: whose bag it is in, which entry, and how many there are. */
+export type DragSource = { owner: string; id: string; count: number }
+
+/** How many go over, on the carried picture's corner; a stack also says how to send fewer. */
+const BADGE =
+  'bg-primary text-primary-foreground absolute -right-2 -bottom-2 rounded-full px-1.5 text-xs font-semibold whitespace-nowrap tabular-nums'
+const HINT =
+  'bg-card text-muted-foreground border-border absolute top-full left-1/2 mt-3 -translate-x-1/2 rounded-md border px-1.5 py-0.5 text-[11px] whitespace-nowrap'
 
 /** How far the pointer travels before a press becomes a drag, in pixels. */
 const SLACK = 6
 
 /**
  * Picks an item up with the mouse and carries it to a bag's face: a copy of its picture follows
- * the pointer, anything marked `data-drop-owner` takes it, and it flies into the face it is let
- * go on or back to its slot.
+ * the pointer, anything marked `data-drop-owner` takes it, and it flies into what it is let go
+ * on or back to its slot. A stack goes whole, unless the wheel or the arrow keys count it down on
+ * the way. A finger scrolls the page instead: touch screens hand things over with buttons.
  */
-export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
+export function useItemDrag(onDrop: (from: DragSource, to: string, amount: number) => void) {
   const ghost = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState<DragSource>()
   const [over, setOver] = useState<string>()
+  /** How many of the carried stack will be handed over. */
+  const [amount, setAmount] = useState(1)
   const [landed, setLanded] = useState<string>()
   /** A drag just ended: the click that follows it opens nothing. */
   const dragged = useRef(false)
@@ -30,7 +39,7 @@ export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
   }, [landed])
 
   const start = (event: ReactPointerEvent<HTMLElement>, source: DragSource) => {
-    if (event.button !== 0) return
+    if (event.button !== 0 || event.pointerType !== 'mouse') return
     dragged.current = false
     const slot = event.currentTarget
     const art = slot.querySelector<HTMLElement>('[data-art]') ?? slot
@@ -38,6 +47,17 @@ export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
     let live = false
     let target: string | undefined
     let half = 0
+    let some = source.count
+    const badge = document.createElement('b')
+    badge.className = BADGE
+    const hint = document.createElement('small')
+    hint.className = HINT
+    hint.textContent = 'Scroll for fewer'
+    const count = (next: number) => {
+      some = Math.min(Math.max(next, 1), source.count)
+      badge.textContent = some === source.count ? String(some) : `${some} of ${source.count}`
+      setAmount(some)
+    }
 
     const place = (x: number, y: number) => {
       if (ghost.current) ghost.current.style.transform = `translate(${x - half}px, ${y - half}px)`
@@ -75,11 +95,15 @@ export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
         dragged.current = true
         half = art.getBoundingClientRect().width / 2
         if (ghost.current) {
-          ghost.current.replaceChildren(art.cloneNode(true))
+          ghost.current.replaceChildren(
+            art.cloneNode(true),
+            ...(source.count > 1 ? [badge, hint] : []),
+          )
           ghost.current.style.width = `${half * 2}px`
           ghost.current.style.height = `${half * 2}px`
           ghost.current.setAttribute('data-on', '')
         }
+        count(source.count)
         setDragging(source)
       }
       place(moved.clientX, moved.clientY)
@@ -102,12 +126,22 @@ export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
         fly(face, true, () => {
           end()
           setLanded(to)
-          drop.current(source, to)
+          drop.current(source, to, some)
         })
       else fly(art, false, end)
     }
+    const wheel = (turned: WheelEvent) => {
+      if (!live) return
+      turned.preventDefault()
+      count(some + (turned.deltaY > 0 ? -1 : 1))
+    }
     const key = (pressed: KeyboardEvent) => {
-      if (pressed.key !== 'Escape' || !live) return
+      if (!live) return
+      if (pressed.key === 'ArrowDown' || pressed.key === 'ArrowUp') {
+        pressed.preventDefault()
+        count(some + (pressed.key === 'ArrowDown' ? -1 : 1))
+      }
+      if (pressed.key !== 'Escape') return
       stop.current?.()
       stop.current = undefined
       fly(art, false, end)
@@ -117,11 +151,13 @@ export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', up)
     window.addEventListener('keydown', key)
+    window.addEventListener('wheel', wheel, { passive: false })
     stop.current = () => {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
       window.removeEventListener('keydown', key)
+      window.removeEventListener('wheel', wheel)
     }
   }
 
@@ -129,6 +165,8 @@ export function useItemDrag(onDrop: (from: DragSource, to: string) => void) {
     /** The element the carried picture is drawn in; put it once on the page. */
     ghost,
     dragging,
+    /** How many of the carried stack go over, as the wheel or the arrow keys set it. */
+    amount,
     /** The bag the pointer is over, when it would take the item. */
     over,
     /** The bag an item just landed in, for a moment. */

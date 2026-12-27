@@ -9,7 +9,7 @@ import {
   type ItemRef,
 } from '../../convex/model'
 import { logLines, type LoggedEntry } from './bag-log'
-import { loggedEntryOf, storedSides } from './bag-owners'
+import { DM_HOLDING, DM_HOLDING_OWNER, loggedEntryOf, shipHolds, storedSides } from './bag-owners'
 import {
   addToBag,
   attuneInBag,
@@ -39,11 +39,37 @@ const ring = (key: string): ItemRef => ({ ref: 'magicItem', key })
 const crown: ItemRef = { ref: 'item', key: 'crown' }
 
 const facts = itemFactsOf([
-  { id: 'equipment:rope', name: 'Rope', type: 'gear', attunement: false },
-  { id: 'equipment:torch', name: 'Torch', type: 'gear', attunement: false },
-  { id: 'equipment:backpack', name: 'Backpack', type: 'gear', attunement: false, container: true },
-  { id: 'item:crown', name: 'Crown', type: 'campaign', attunement: true, unique: true },
-  { id: 'magicItem:ring_a', name: 'Ring A', type: 'magic', attunement: true },
+  {
+    id: 'equipment:rope',
+    name: 'Rope',
+    type: 'gear',
+    category: 'Adventuring Gear',
+    attunement: false,
+  },
+  {
+    id: 'equipment:torch',
+    name: 'Torch',
+    type: 'gear',
+    category: 'Adventuring Gear',
+    attunement: false,
+  },
+  {
+    id: 'equipment:backpack',
+    name: 'Backpack',
+    type: 'gear',
+    category: 'Adventuring Gear',
+    attunement: false,
+    container: true,
+  },
+  {
+    id: 'item:crown',
+    name: 'Crown',
+    type: 'campaign',
+    category: 'Other',
+    attunement: true,
+    unique: true,
+  },
+  { id: 'magicItem:ring_a', name: 'Ring A', type: 'magic', category: 'Ring', attunement: true },
 ])
 
 const held = (item: ItemRef, count = 1, into = ON_YOU, attuned = false): InventoryEntry => ({
@@ -123,6 +149,15 @@ describe('the board', () => {
     expect(found.shown).toBe(2)
     expect(holdersOf([found], 'ro')).toEqual([{ owner: 'auren', name: 'Auren', count: 3 }])
     expect(boardColumn(owner, auren, facts, { find: 'backp' }).shown).toBe(2)
+  })
+
+  it('leaves out a container that only holds a match', () => {
+    const found = boardColumn(owner, auren, facts, { find: 'ring' })
+    expect(found.groups).toMatchObject([{ id: 'c2', name: 'Backpack', rows: [{ name: 'Ring A' }] }])
+    expect(found.groups[0]!.container).toBeUndefined()
+    expect(found.shown).toBe(1)
+    const packs = boardColumn(owner, auren, facts, { find: 'backp' })
+    expect(packs.groups.map((group) => group.container?.id)).toEqual(['c1', 'c2'])
   })
 
   it('names an item the list doesn’t know by its key, and still sees its container', () => {
@@ -380,6 +415,78 @@ describe('a ship’s hold', () => {
       ].map((entry) => loggedEntryOf(entry as Parameters<typeof loggedEntryOf>[0])),
     )
     expect(lines).toMatchObject([{ owner: ship.key, to: 'auren', items: [{ item: torch, by: 2 }] }])
+  })
+})
+
+describe('the DM’s holding area', () => {
+  const area = (inventory: InventoryEntry[] = []): Holder => ({
+    owner: DM_HOLDING,
+    short: DM_HOLDING_OWNER.short,
+    inventory,
+    coins: purse(),
+  })
+  const names = { auren: 'Auren', [DM_HOLDING]: DM_HOLDING_OWNER.short }
+
+  it('takes part of a stack out of a bag and hands it on, each to undo', () => {
+    const auren = holder('auren', [held(torch, 10)])
+    const taken = handItem(auren, area(), stackId(torch, ON_YOU), 4, facts('equipment:torch'))
+    if ('refused' in taken) throw new Error(taken.refused)
+    expect(taken.said).toBe('Handed 4 Torch from Auren to your holding area.')
+    expect(taken.writes.map(storedSides)).toEqual([
+      { pc: 'auren', otherVehicle: 'dm_holding' },
+      { vehicle: 'dm_holding', other: 'auren' },
+    ])
+    const [left, waiting] = done(taken, auren, area())
+    expect(left!.inventory).toMatchObject([{ count: 6 }])
+    expect(waiting!.inventory).toMatchObject([{ count: 4 }])
+
+    const swift = holder('swift')
+    const given = handItem(
+      { ...area(), inventory: waiting!.inventory },
+      swift,
+      stackId(torch, ON_YOU),
+      4,
+      facts('equipment:torch'),
+    )
+    const [emptied, got] = done(given, { ...area(), inventory: waiting!.inventory }, swift)
+    expect(emptied!.inventory).toEqual([])
+    expect(got!.inventory).toMatchObject([{ count: 4 }])
+  })
+
+  it('is no ship’s hold to anything that lists the holds', () => {
+    expect(
+      shipHolds([{ vehicle: 'little_purple' }, { vehicle: 'dm_holding' }]).map(
+        (hold) => hold.vehicle,
+      ),
+    ).toEqual(['little_purple'])
+  })
+
+  it('logs its moves as the DM’s, in plain words, hidden with the rest of the DM’s', () => {
+    const base = { at: 5, source: 'dm' as const, coins: {} }
+    const lines = logLines(
+      [
+        {
+          ...base,
+          _id: 'a',
+          pc: 'auren',
+          otherVehicle: 'dm_holding',
+          items: [{ item: torch, by: -4 }],
+        },
+        {
+          ...base,
+          _id: 'b',
+          vehicle: 'dm_holding',
+          other: 'auren',
+          items: [{ item: torch, by: 4 }],
+        },
+        { ...base, _id: 'c', at: 6, vehicle: 'dm_holding', items: [{ item: torch, by: -4 }] },
+      ].map((entry) => loggedEntryOf(entry as Parameters<typeof loggedEntryOf>[0])),
+    )
+    expect(changeList(lines, lines, names, facts, false).entries).toEqual([])
+    const all = changeList(lines, lines, names, facts, true)
+    expect(
+      all.entries.map((entry) => entry.kind === 'row' && `${entry.row.whose}: ${entry.row.text}`),
+    ).toEqual(['Your holding area: −4 Torch', 'Auren to your holding area: 4 Torch'])
   })
 })
 

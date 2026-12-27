@@ -84,7 +84,7 @@ export type BoardGroup = {
   name: string
   /** The container this one is in, when it is not on the character. */
   inside?: string
-  /** The container itself; the character has none. */
+  /** The container itself; the character has none, and a find that it doesn't match hides it. */
   container?: BoardRow
   rows: BoardRow[]
 }
@@ -183,7 +183,13 @@ export function boardColumn(
 
   const filtering = Boolean(filter.find?.trim())
   const kept = filtering
-    ? groups.filter((group) => group.rows.length > 0 || (group.container && shows(group.container)))
+    ? groups
+        .filter((group) => group.rows.length > 0 || (group.container && shows(group.container)))
+        // A container that only holds a match is where the match is, not a match itself.
+        .map(({ container, ...group }) => ({
+          ...group,
+          ...(container && shows(container) ? { container } : {}),
+        }))
     : groups
   return {
     owner: owner.key,
@@ -334,11 +340,13 @@ export function changeList(
     const head = {
       when: whenText(line.at),
       who: line.undoes ? `${by} took back` : by,
-      whose: line.to
+      // A name that reads as words ("your holding area") starts the line with a capital.
+      whose: (line.to
         ? `${name(line.owner)} to ${name(line.to)}`
         : line.other
           ? `${name(line.owner)}, with ${name(line.other)}`
-          : name(line.owner),
+          : name(line.owner)
+      ).replace(/^./u, (first) => first.toUpperCase()),
       bags: line.to ? [line.owner, line.to] : [line.owner],
     }
     const rows = stepsOf(line).map((step): ChangeRow => {

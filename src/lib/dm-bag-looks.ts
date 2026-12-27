@@ -1,19 +1,70 @@
-import type { BoardColumn, BoardRow } from './dm-bags'
+import type { CampaignItemCategory } from '#/definitions/item'
+
+import { DM_HOLDING, type BagOwner } from './bag-owners'
+import { boardColumn, type BoardColumn, type BoardRow, type Holder, type ItemKind } from './dm-bags'
+import { ON_YOU, type Coin } from './player-sheet'
+import type { CatalogueEntry } from './player-sheet-catalogue'
 
 /**
  * How the DM's bags page shows items so they are told apart by looking: each item's picture or
- * icon and the kind it is filed under, and a bag's entries as tiles under those kinds.
+ * icon and the kind it is filed under, and a bag as its owner's face, purse and tiles under those
+ * kinds.
  */
 
-/** The few kinds the bags page files every item under. */
-export const BAG_KINDS = ['special', 'arms', 'tools', 'food'] as const
+/** The few kinds the bags page files every item under, in the order it shows them. */
+export const BAG_KINDS = ['special', 'arms', 'ammunition', 'tools', 'gear', 'food'] as const
 export type BagKind = (typeof BAG_KINDS)[number]
 
 export const BAG_KIND_NAMES: Record<BagKind, string> = {
   special: 'Special items',
   arms: 'Weapons and armour',
-  tools: 'Tools and gear',
+  ammunition: 'Ammunition',
+  tools: 'Tools',
+  gear: 'Gear',
   food: 'Food and drink',
+}
+
+/** Where ordinary stock of each category is filed. */
+const KIND_OF_CATEGORY = {
+  'Adventuring Gear': 'gear',
+  Ammunition: 'ammunition',
+  Armor: 'arms',
+  'Food and Drink': 'food',
+  'Mount or Vehicle': 'gear',
+  Other: 'gear',
+  Poison: 'gear',
+  Shield: 'arms',
+  'Tack and Harness': 'gear',
+  Tool: 'tools',
+  'Trade Good': 'gear',
+  Weapon: 'arms',
+  // Only magic items have these.
+  Potion: 'special',
+  Ring: 'special',
+  Rod: 'special',
+  Scroll: 'special',
+  Staff: 'special',
+  Wand: 'special',
+  'Wondrous Item': 'special',
+} as const satisfies Record<CampaignItemCategory, BagKind>
+
+/** The few items the page files apart from their category: the data calls these gear. */
+const KIND_OF_ITEM: Readonly<Record<string, BagKind>> = {
+  'equipment:rations': 'food',
+  'equipment:keg_of_ale': 'food',
+}
+
+/** What the item list says of an item that decides its kind. */
+type Listed = Pick<CatalogueEntry, 'id' | 'type' | 'category' | 'unique'>
+
+/**
+ * The kind an item is filed under: a magic item and a one-of-a-kind campaign item are special;
+ * ordinary stock goes by its category. An item the list doesn't know is gear.
+ */
+export function bagKind(entry: Listed | undefined): BagKind {
+  if (!entry) return 'gear'
+  if (entry.type === 'magic' || (entry.type === 'campaign' && entry.unique)) return 'special'
+  return KIND_OF_ITEM[entry.id] ?? KIND_OF_CATEGORY[entry.category]
 }
 
 /** What an item looks like on the page. */
@@ -25,48 +76,19 @@ export type ItemLook = {
   icon?: string
 }
 
-/** What the looks are read from: the campaign's items and the library's item entries. */
+/** What the looks are read from: the item list, the campaign's items and the library's entries. */
 export type LookSources = {
+  /** The campaign's item list, which says what kind each item is. */
+  catalogue: readonly Listed[]
   /** Campaign items by key. */
   items: Readonly<
-    Record<
-      string,
-      {
-        avatar?: string
-        icon?: string
-        category?: string
-        library?: { ref: string; key: string }
-      }
-    >
+    Record<string, { avatar?: string; icon?: string; library?: { ref: string; key: string } }>
   >
-  /** The library's item entries; empty until they have loaded. */
+  /** The library's item entries, for their pictures; empty until they have loaded. */
   library: readonly {
-    group?: string
     art?: readonly { file: string }[]
     printings: readonly { typed?: unknown }[]
   }[]
-}
-
-/** The shops whose goods are arms, and those whose goods are eaten. */
-const ARMS_SHOPS = new Set(['Blacksmith'])
-const FOOD_SHOPS = new Set([
-  'Bakery',
-  'Butcher',
-  'Confectioner',
-  'Fishmonger',
-  'Greengrocer',
-  'Grocer',
-  'Tavern',
-])
-
-/** A campaign item of one of these categories is ordinary stock, not a special item. */
-const ORDINARY: Readonly<Record<string, BagKind>> = {
-  Ammunition: 'arms',
-  'Food and Drink': 'food',
-  'Adventuring Gear': 'tools',
-  'Mount or Vehicle': 'tools',
-  'Tack and Harness': 'tools',
-  Tool: 'tools',
 }
 
 const keyOf = (entry: unknown) =>
@@ -80,37 +102,27 @@ const typedKey = (typed: unknown): string | undefined => {
 }
 
 /** Reads every item's look, by its id (`item:crown`, `equipment:rope`, `magicItem:wand`). */
-export function itemLooks({ items, library }: LookSources): (id: string) => ItemLook {
-  const entries = new Map<string, { group?: string; picture?: string }>()
+export function itemLooks({ catalogue, items, library }: LookSources): (id: string) => ItemLook {
+  const listed = new Map(catalogue.map((entry) => [entry.id, entry]))
+  const pictures = new Map<string, string>()
   for (const record of library)
     for (const printing of record.printings) {
       const key = typedKey(printing.typed)
-      if (key && !entries.has(key))
-        entries.set(key, {
-          ...(record.group ? { group: record.group } : {}),
-          ...(record.art?.[0] ? { picture: record.art[0].file } : {}),
-        })
+      const picture = record.art?.[0]?.file
+      if (key && picture && !pictures.has(key)) pictures.set(key, picture)
     }
-  const shopKind = (group: string | undefined): BagKind =>
-    group && ARMS_SHOPS.has(group) ? 'arms' : group && FOOD_SHOPS.has(group) ? 'food' : 'tools'
 
   return (id) => {
+    const kind = bagKind(listed.get(id))
     const [ref, key = ''] = id.split(':')
-    if (ref === 'item') {
-      const item = items[key]
-      const entry = item?.library && entries.get(`${item.library.ref}:${item.library.key}`)
-      const picture = item?.avatar ?? entry?.picture
-      return {
-        kind: (item?.category && ORDINARY[item.category]) || 'special',
-        ...(picture ? { picture } : {}),
-        ...(item?.icon ? { icon: item.icon } : {}),
-      }
+    if (ref !== 'item') {
+      const picture = pictures.get(id)
+      return { kind, ...(picture ? { picture } : {}) }
     }
-    const entry = entries.get(id)
-    return {
-      kind: ref === 'magicItem' ? 'special' : shopKind(entry?.group),
-      ...(entry?.picture ? { picture: entry.picture } : {}),
-    }
+    const item = items[key]
+    const picture =
+      item?.avatar ?? (item?.library && pictures.get(`${item.library.ref}:${item.library.key}`))
+    return { kind, ...(picture ? { picture } : {}), ...(item?.icon ? { icon: item.icon } : {}) }
   }
 }
 
@@ -127,7 +139,8 @@ export function tilesByKind(
   looks: (id: string) => ItemLook,
 ): { kind: BagKind; tiles: BagTile[] }[] {
   const tiles = column.groups.flatMap((group) => {
-    const inside = group.container ? { inside: group.name } : {}
+    // A find hides a container that doesn't match; what is in it still says where it is.
+    const inside = group.id === ON_YOU ? {} : { inside: group.name }
     return [
       ...(group.container
         ? [
@@ -147,4 +160,43 @@ export function tilesByKind(
       .filter((tile) => tile.look.kind === kind)
       .toSorted((left, right) => left.name.localeCompare(right.name)),
   })).filter((group) => group.tiles.length > 0)
+}
+
+/** Whose bag: a character, a ship or the DM's holding area, as the page shows them. */
+export type BagFace = {
+  owner: string
+  name: string
+  avatar?: string
+  ship: boolean
+  /** It is the DM's holding area, which has a hand for a face. */
+  holding?: true
+}
+
+/** One bag on the Now view: its face, purse and entries by kind. */
+export type NowBag = BagFace & {
+  /** A character without a sheet in the store: there is no bag to show or to give to. */
+  missing: boolean
+  coins: readonly { coin: Coin; amount: number }[]
+  kinds: readonly { kind: BagKind; tiles: BagTile[] }[]
+}
+
+/** A bag as the Now view shows it, narrowed to a find; `held` is absent without a stored sheet. */
+export function nowBag(
+  owner: BagOwner,
+  held: Holder | undefined,
+  facts: (id: string) => ItemKind,
+  looks: (id: string) => ItemLook,
+  find?: string,
+): NowBag {
+  const face = {
+    owner: owner.key,
+    // A ship goes by its name; a character by the name a sentence uses.
+    name: owner.ship ? owner.name : owner.short,
+    ship: Boolean(owner.ship),
+    ...(owner.avatar ? { avatar: owner.avatar } : {}),
+    ...(owner.key === DM_HOLDING ? { holding: true as const } : {}),
+  }
+  if (!held) return { ...face, missing: true, coins: [], kinds: [] }
+  const column = boardColumn(owner, held, facts, find ? { find } : {})
+  return { ...face, missing: false, coins: column.coins, kinds: tilesByKind(column, looks) }
 }

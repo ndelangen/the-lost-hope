@@ -2,11 +2,11 @@ import { ArrowRight, ChevronDown, Coins, Undo2, X } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '#/components/ui/button'
-import type { ItemLook } from '#/lib/dm-bag-looks'
+import type { BagFace, ItemLook } from '#/lib/dm-bag-looks'
 import type { ChangeBulk, ChangeList, ChangeRow } from '#/lib/dm-bags'
 import { cn } from '#/lib/utils'
 
-import { Face, ItemPicture, type BagFace } from './bag-parts'
+import { Face, ItemPicture } from './bag-parts'
 
 /** How the list shows who and what a change is about: the bags' faces and the items' pictures. */
 export type ChangeLooks = {
@@ -79,7 +79,8 @@ export function BagChanges({
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-1.5">
         <nav aria-label="Whose bag" className="flex flex-wrap gap-1.5">
-          {[undefined, ...looks.faces].map((face) => {
+          {/* The holding area is nobody's bag to narrow the list to. */}
+          {[undefined, ...looks.faces.filter((face) => !face.holding)].map((face) => {
             const owner = face?.owner
             const count = owner ? counts.get(owner) : undefined
             return (
@@ -215,7 +216,7 @@ function Row({
           </>
         )}
         {row.item ? (
-          <span className={cn('bags-row-pic', row.takenBack && 'opacity-50')}>
+          <span className={cn('size-9 shrink-0 rounded-md', row.takenBack && 'opacity-50')}>
             <ItemPicture look={looks.look(row.item)} name={row.name ?? ''} />
           </span>
         ) : (

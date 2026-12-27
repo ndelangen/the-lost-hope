@@ -1,46 +1,49 @@
-import { Backpack, History, Link2, Minus, Plus, Trash2, X } from 'lucide-react'
+import { Backpack, Hammer, Hand, History, Link2, Minus, Plus, Trash2, X } from 'lucide-react'
 import { useState, type PointerEvent } from 'react'
 import {
   GiCrossedSwords,
   GiCrystalBall,
   GiKnapsack,
   GiMeal,
+  GiQuiver,
   GiRoundBottomFlask,
   GiThrownSpear,
 } from 'react-icons/gi'
 
 import { LibraryImage } from '#/components/library/library-image'
 import { Avatar } from '#/components/ui/avatar'
-import { BAG_KIND_NAMES, type BagKind, type BagTile, type ItemLook } from '#/lib/dm-bag-looks'
+import { Button } from '#/components/ui/button'
+import { Card } from '#/components/ui/card'
+import { Input } from '#/components/ui/input'
+import { Select } from '#/components/ui/select'
+import {
+  BAG_KIND_NAMES,
+  type BagFace,
+  type BagKind,
+  type BagTile,
+  type ItemLook,
+} from '#/lib/dm-bag-looks'
 import { ItemIcon } from '#/lib/item-icons'
 import { COIN_NAMES, type Coin } from '#/lib/player-sheet'
 import { cn } from '#/lib/utils'
 
 /*
- * The pieces the bags page is built from. They carry `bags-*` class names and no looks of their
- * own: a look's stylesheet (`look-*.css`) draws them.
+ * The pieces a bag is shown and edited with. They take display-ready props and callbacks and read
+ * no campaign data, library or store, so a player's sheet can use them too.
  */
 
-/** Whose bag: a character or a ship, as the page shows them. */
-export type BagFace = { owner: string; name: string; avatar?: string; ship: boolean }
-
-/** One bag on the Now view: its face, purse and entries by kind. */
-export type NowBag = BagFace & {
-  coins: readonly { coin: Coin; amount: number }[]
-  kinds: readonly { kind: BagKind; tiles: BagTile[] }[]
-}
-
-/** What the DM can do to the bags from the Now view. */
+/** What can be done to the bags from the Now view. */
 export type NowActions = {
   onAdd: (owner: string, item: string) => void
   onCoins: (owner: string, coin: Coin, typed: string) => void
+  onHandCoins: (owner: string, to: string, coin: Coin, typed: string) => void
   onCount: (owner: string, id: string, count: number) => void
   onRemove: (owner: string, id: string, contents: 'remove' | 'keep') => void
   onMove: (owner: string, id: string, place: string) => void
   onAttune: (owner: string, id: string, attuned: boolean) => void
   onHand: (owner: string, id: string, to: string, count: number) => void
-  /** Opens the changes on one bag's item. */
-  onHistory: (owner: string, item: string) => void
+  /** Opens the changes on one bag's item, where there is a log to show. */
+  onHistory?: (owner: string, item: string) => void
 }
 
 export type ItemHit = { id: string; name: string; look: ItemLook }
@@ -48,61 +51,46 @@ export type ItemHit = { id: string; name: string; look: ItemLook }
 const KIND_ICONS = {
   special: GiCrystalBall,
   arms: GiCrossedSwords,
-  tools: GiKnapsack,
+  ammunition: GiQuiver,
+  tools: Hammer,
+  gear: GiKnapsack,
   food: GiMeal,
-} as const
+} as const satisfies Record<BagKind, unknown>
 
-/** A kind's icon in its colour, with its name where there is room for it. */
-export function KindMark({
-  kind,
-  count,
-  named,
-}: {
-  kind: BagKind
-  count?: number
-  named?: boolean
-}) {
+/** A kind's icon with its name. */
+export function KindMark({ kind }: { kind: BagKind }) {
   const Icon = KIND_ICONS[kind]
   return (
-    <span className="bags-kind" data-kind={kind} title={BAG_KIND_NAMES[kind]}>
-      <Icon aria-hidden />
-      {named ? BAG_KIND_NAMES[kind] : <span className="sr-only">{BAG_KIND_NAMES[kind]}</span>}
-      {count === undefined ? null : <b>{count}</b>}
+    <span className="inline-flex items-center gap-1.5">
+      <Icon aria-hidden className="size-4" />
+      {BAG_KIND_NAMES[kind]}
     </span>
   )
 }
 
 /** What stands in for an item nobody painted yet: its own icon, or one for what it is. */
 function StandIn({ look, name }: { look: ItemLook; name: string }) {
-  if (look.icon) return <ItemIcon icon={look.icon} className="size-auto" />
+  if (look.icon) return <ItemIcon icon={look.icon} className="size-3/5" />
   const Icon = /potion|flask|vial/i.test(name)
     ? GiRoundBottomFlask
     : /javelin|spear/i.test(name)
       ? GiThrownSpear
       : KIND_ICONS[look.kind]
-  return <Icon aria-hidden />
+  return <Icon aria-hidden className="size-3/5" />
 }
 
-/** An item's artwork as a square, or a drawn stand-in where it has none. */
-export function ItemPicture({
-  look,
-  name,
-  size = 64,
-}: {
-  look: ItemLook
-  name: string
-  /** How wide it shows, in pixels, to pick the file by. */
-  size?: 64 | 192
-}) {
-  const sizes = `${size}px`
-  const maxWidth = size === 64 ? 128 : 384
-  const art = 'bags-art size-full rounded-[inherit] object-cover'
+/** An item's artwork filling its square, or a drawn stand-in where it has none. */
+export function ItemPicture({ look, name }: { look: ItemLook; name: string }) {
+  const art = 'size-full rounded-none object-cover'
   return (
-    <span className="bags-pic" data-art data-kind={look.kind} data-standin={!look.picture}>
+    <span
+      data-art
+      className="bg-muted text-muted-foreground flex size-full items-center justify-center overflow-hidden rounded-[inherit]"
+    >
       {look.picture?.startsWith('/assets/library/') ? (
-        <LibraryImage src={look.picture} alt="" sizes={sizes} maxWidth={maxWidth} className={art} />
+        <LibraryImage src={look.picture} alt="" sizes="96px" maxWidth={256} className={art} />
       ) : look.picture ? (
-        <Avatar src={look.picture} sizes={sizes} maxWidth={maxWidth} className={art} />
+        <Avatar src={look.picture} sizes="96px" maxWidth={256} className={art} />
       ) : (
         <StandIn look={look} name={name} />
       )}
@@ -112,74 +100,89 @@ export function ItemPicture({
 
 /** A plain round portrait to recognise a bag's owner by. */
 export function Face({ face, className }: { face: BagFace; className?: string }) {
-  return (
-    <span className={cn('bags-face', className)}>
-      {face.avatar ? (
-        <Avatar src={face.avatar} alt="" sizes="160px" maxWidth={384} className="size-full" />
-      ) : (
-        face.name.slice(0, 1)
+  return face.avatar ? (
+    <Avatar src={face.avatar} sizes="96px" maxWidth={256} className={cn('size-10', className)} />
+  ) : (
+    <span
+      className={cn(
+        'bg-muted text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold',
+        className,
       )}
+    >
+      {face.holding ? <Hand aria-hidden className="size-1/2" /> : face.name.slice(0, 1)}
     </span>
   )
 }
+
+const corner =
+  'bg-background/90 text-foreground absolute flex items-center rounded px-1 text-xs font-semibold tabular-nums'
 
 /** One entry of a bag as a slot: its picture to press or pick up, how many, and its name. */
 export function Slot({
   tile,
   active,
   lifted,
-  delay,
   onOpen,
   onPointerDown,
 }: {
   tile: BagTile
-  /** Its detail is open. */
+  /** Its actions are open. */
   active: boolean
   /** It is being carried: the slot shows where it came from. */
   lifted: boolean
-  /** How long it waits before it arrives as the bag opens, in milliseconds. */
-  delay: number
   onOpen: () => void
   onPointerDown: (event: PointerEvent<HTMLElement>) => void
 }) {
   return (
     <button
       type="button"
-      className="bags-slot"
       data-tile={tile.name}
-      data-kind={tile.look.kind}
-      data-lifted={lifted || undefined}
       aria-pressed={active}
       aria-label={tile.count > 1 ? `${tile.name}, ${tile.count}` : tile.name}
-      style={{ animationDelay: `${delay}ms` }}
+      className={cn(
+        'group focus-visible:ring-ring/40 relative aspect-square cursor-pointer rounded-lg border outline-none select-none focus-visible:ring-2',
+        active ? 'border-primary ring-primary/40 ring-2' : 'border-border hover:border-ring',
+        lifted && 'opacity-40',
+      )}
       onClick={onOpen}
       onPointerDown={onPointerDown}
       onDragStart={(event) => event.preventDefault()}
     >
       <ItemPicture look={tile.look} name={tile.name} />
-      {tile.count > 1 ? <span className="bags-count">{tile.count}</span> : null}
-      {tile.attuned ? (
-        <span className="bags-mark" data-mark="attuned" title="Attuned">
-          <Link2 aria-hidden />
+      {tile.count > 1 ? (
+        <span className={cn(corner, 'right-0.5 bottom-0.5')}>{tile.count}</span>
+      ) : null}
+      {tile.attuned || tile.container ? (
+        <span className={cn(corner, 'top-0.5 left-0.5 gap-0.5 py-0.5')}>
+          {tile.attuned ? <Link2 aria-label="Attuned" className="size-3" /> : null}
+          {tile.container ? <Backpack aria-label="Holds other things" className="size-3" /> : null}
         </span>
       ) : null}
-      {tile.container ? (
-        <span className="bags-mark" data-mark="container" title="Holds other things">
-          <Backpack aria-hidden />
-        </span>
-      ) : null}
-      <span className="bags-slot-name" aria-hidden>
-        {tile.name}
-      </span>
-      <span className="bags-tip" aria-hidden>
-        <b>{tile.name}</b>
-        <small>
+      <span
+        aria-hidden
+        className="bg-card text-card-foreground border-border pointer-events-none absolute bottom-full left-1/2 z-20 mb-1 hidden w-max max-w-48 -translate-x-1/2 rounded-md border px-2 py-1 text-left text-xs shadow-md group-hover:block group-focus-visible:block"
+      >
+        <b className="block font-semibold">{tile.name}</b>
+        <span className="text-muted-foreground">
           {BAG_KIND_NAMES[tile.look.kind]}
           {tile.inside ? ` · in ${tile.inside}` : ''}
           {tile.count > 1 ? ` · ${tile.count}` : ''}
-        </small>
+        </span>
       </span>
     </button>
+  )
+}
+
+/** An empty slot, to fill a row out; a `wide` one only where the rows are long. */
+export function Well({ wide }: { wide?: boolean }) {
+  return (
+    <i
+      aria-hidden
+      className={cn(
+        'border-border/70 aspect-square rounded-lg border border-dashed',
+        wide && 'max-sm:hidden',
+      )}
+    />
   )
 }
 
@@ -191,42 +194,45 @@ export function AddBox({
 }: {
   /** "Add an item to Cassian". */
   label: string
-  search: ((query: string) => readonly ItemHit[]) | undefined
+  search: (query: string) => readonly ItemHit[]
   onPick: (item: string) => void
 }) {
   const [query, setQuery] = useState('')
-  const hits = query.trim() && search ? search(query) : []
+  const hits = query.trim() ? search(query) : []
   return (
-    <div className="bags-add">
-      <input
+    <div className="relative w-full sm:w-64">
+      <Input
         type="search"
-        className="bags-input"
         aria-label={label}
         placeholder={`${label}…`}
-        disabled={!search}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
       {query.trim() ? (
-        <ul className="bags-add-hits">
+        <ul className="bg-card border-border absolute inset-x-0 top-full z-30 mt-1 grid rounded-lg border p-1 shadow-md">
           {hits.map((hit) => (
             <li key={hit.id}>
               <button
                 type="button"
                 aria-label={`${label}: ${hit.name}`}
+                className="hover:bg-accent flex w-full cursor-pointer items-center gap-2 rounded-md p-1.5 text-left text-sm"
                 onClick={() => {
                   setQuery('')
                   onPick(hit.id)
                 }}
               >
-                <ItemPicture look={hit.look} name={hit.name} />
-                <span>{hit.name}</span>
-                <Plus aria-hidden />
+                <span className="size-8 shrink-0 rounded-md">
+                  <ItemPicture look={hit.look} name={hit.name} />
+                </span>
+                <span className="min-w-0 flex-1">{hit.name}</span>
+                <Plus aria-hidden className="text-muted-foreground size-4" />
               </button>
             </li>
           ))}
           {hits.length === 0 ? (
-            <li className="bags-quiet">Nothing on the item list matches.</li>
+            <li className="text-muted-foreground p-1.5 text-sm">
+              Nothing on the item list matches.
+            </li>
           ) : null}
         </ul>
       ) : null}
@@ -248,12 +254,11 @@ export function CoinField({
 }) {
   const shown = amount.toLocaleString('en')
   return (
-    <label className="bags-coin" data-coin={coin}>
-      <i aria-hidden />
-      <input
+    <label className="text-muted-foreground flex items-center gap-1 text-xs font-semibold">
+      <Input
         key={amount}
         inputMode="text"
-        className="bags-input"
+        className="text-foreground h-8 w-16 px-2 text-right tabular-nums"
         aria-label={`${who}’s ${COIN_NAMES[coin].toLowerCase()} pieces. Type an amount to set it, or +50 or -20 to add or take away`}
         title="Type an amount to set it, or +50 or -20 to add or take away"
         defaultValue={shown}
@@ -267,74 +272,13 @@ export function CoinField({
           if (typed && typed !== shown && typed !== String(amount)) onCommit(typed)
         }}
       />
-      <span>{coin}</span>
+      {coin}
     </label>
   )
 }
 
-/** One bag's entry of the open item: whose it is, with where it can move. */
-export type PanelEntry = {
-  face: BagFace
-  tile: BagTile
-  places: readonly { id: string; name: string }[]
-}
-
-/**
- * The open item, beside the bag: its picture large, and for each bag that has it how many, the
- * faces to hand it to, and the rarer actions.
- */
-export function ItemPanel({
-  item,
-  name,
-  look,
-  entries,
-  faces,
-  actions,
-  onClose,
-}: {
-  /** The item's id, `equipment:rope`. */
-  item: string
-  name: string
-  look: ItemLook
-  entries: readonly PanelEntry[]
-  /** Every bag, to hand it to. */
-  faces: readonly BagFace[]
-  actions: NowActions
-  onClose: () => void
-}) {
-  return (
-    <section className="bags-item" aria-label={name} data-kind={look.kind}>
-      <button type="button" className="bags-item-close" aria-label="Close" onClick={onClose}>
-        <X aria-hidden />
-      </button>
-      <div className="bags-item-art">
-        <ItemPicture look={look} name={name} size={192} />
-      </div>
-      <h2 className="bags-item-name">{name}</h2>
-      <KindMark kind={look.kind} named />
-      {entries.map((entry) => (
-        <Holding
-          key={`${entry.face.owner}:${entry.tile.id}`}
-          entry={entry}
-          others={faces.filter((face) => face.owner !== entry.face.owner)}
-          actions={actions}
-        />
-      ))}
-      {entries.length === 0 ? <p className="bags-quiet">Nobody has it.</p> : null}
-      <section aria-label={`Add one ${name}`} className="bags-give">
-        <h3>Add one to</h3>
-        <FaceRow
-          faces={faces}
-          label={(face) => `Add one ${name} to ${face.name}`}
-          onPick={(owner) => actions.onAdd(owner, item)}
-        />
-      </section>
-    </section>
-  )
-}
-
 /** A row of faces to press: one press does the thing for that bag. */
-function FaceRow({
+export function FaceRow({
   faces,
   label,
   onPick,
@@ -344,60 +288,102 @@ function FaceRow({
   onPick: (owner: string) => void
 }) {
   return (
-    <div className="bags-faces">
+    <div className="flex flex-wrap gap-0.5">
       {faces.map((face) => (
         <button
           key={face.owner}
           type="button"
           aria-label={label(face)}
+          title={label(face)}
+          className="hover:bg-accent text-muted-foreground hover:text-foreground flex w-12 cursor-pointer flex-col items-center gap-0.5 rounded-lg p-1 text-[11px] leading-tight font-semibold"
           onClick={() => onPick(face.owner)}
         >
-          <Face face={face} />
-          <span>{face.name}</span>
+          <Face face={face} className="size-9" />
+          <span className="w-full truncate">{face.name}</span>
         </button>
       ))}
     </div>
   )
 }
 
-function Holding({
-  entry: { face, tile, places },
+/**
+ * The picked entry of one bag: its name and where it is, how many, the faces to give some or all
+ * of it to, and the rarer actions. On a phone it comes up from the bottom of the screen.
+ */
+export function ItemCard({
+  face,
+  where,
+  keptWhere,
+  giveLabel,
+  tile,
+  places,
   others,
   actions,
+  onClose,
 }: {
-  entry: PanelEntry
+  /** The bag the entry is in. */
+  face: BagFace
+  /** Where it is, in a few words: "Auren", "In your holding area". */
+  where: string
+  /** Where a removed container's things stay: "on Auren", "in the hold". */
+  keptWhere: string
+  /** What a press on another bag's face does: "Give Rope to Swift". */
+  giveLabel: (other: BagFace) => string
+  tile: BagTile
+  /** Where in the bag it can move. */
+  places: readonly { id: string; name: string }[]
+  /** Every other bag that can take it. */
   others: readonly BagFace[]
   actions: NowActions
+  onClose: () => void
 }) {
   const { owner } = face
+  const { onHistory } = actions
   const [some, setSome] = useState(String(tile.count))
+  const [removing, setRemoving] = useState(false)
   const amount = Math.min(Number(some) || 1, tile.count)
   const counted = !tile.single
+  const things = tile.holds === 1 ? 'thing' : `${tile.holds} things`
   return (
-    <section aria-label={`${face.name}’s ${tile.name}`} className="bags-holding">
-      <header>
-        <Face face={face} />
-        <p>
-          <b>{face.name}</b>
-          <small>
-            {tile.inside ? `in ${tile.inside}` : face.ship ? 'loose in the hold' : 'on them'}
-            {tile.holds ? ` · holds ${tile.holds}` : ''}
-          </small>
-        </p>
+    <section
+      aria-label={tile.name}
+      className="max-lg:fixed max-lg:inset-x-2 max-lg:bottom-20 max-lg:z-40 max-lg:max-h-[70dvh] max-lg:overflow-y-auto"
+    >
+      <Card className="grid gap-3 p-3 max-lg:shadow-lg">
+        <div className="flex items-start gap-3">
+          <span className="border-border size-14 shrink-0 rounded-lg border">
+            <ItemPicture look={tile.look} name={tile.name} />
+          </span>
+          <div className="grid min-w-0 flex-1 gap-0.5">
+            <h2 className="leading-tight font-semibold">{tile.name}</h2>
+            <p className="text-muted-foreground text-xs">
+              {where}
+              {tile.inside ? ` · in ${tile.inside}` : ''}
+              {tile.holds ? ` · holds ${things}` : ''}
+              {tile.attuned ? ' · attuned' : ''}
+            </p>
+          </div>
+          <Button size="icon" variant="ghost" aria-label="Close" onClick={onClose}>
+            <X aria-hidden className="size-4" />
+          </Button>
+        </div>
+
         {counted ? (
-          <fieldset aria-label={`How many ${tile.name} ${face.name} has`} className="bags-stepper">
-            <button
-              type="button"
-              className="bags-key"
+          <fieldset
+            aria-label={`How many ${tile.name} there are`}
+            className="flex items-center gap-1"
+          >
+            <Button
+              size="icon"
               aria-label={`One ${tile.name} less`}
               onClick={() => actions.onCount(owner, tile.id, tile.count - 1)}
             >
-              <Minus aria-hidden />
-            </button>
-            <input
+              <Minus aria-hidden className="size-4" />
+            </Button>
+            <Input
               key={tile.count}
               inputMode="numeric"
-              className="bags-input"
+              className="h-8 w-16 px-2 text-center tabular-nums"
               aria-label={`Exact number of ${tile.name}`}
               defaultValue={tile.count}
               onFocus={(event) => event.target.select()}
@@ -411,88 +397,114 @@ function Holding({
                   actions.onCount(owner, tile.id, Number(typed))
               }}
             />
-            <button
-              type="button"
-              className="bags-key"
+            <Button
+              size="icon"
               aria-label={`One ${tile.name} more`}
               onClick={() => actions.onCount(owner, tile.id, tile.count + 1)}
             >
-              <Plus aria-hidden />
-            </button>
+              <Plus aria-hidden className="size-4" />
+            </Button>
           </fieldset>
         ) : null}
-      </header>
 
-      <div className="bags-give">
-        <h3>
-          Give
-          {counted && tile.count > 1 ? (
-            <input
-              inputMode="numeric"
-              className="bags-input"
-              aria-label={`How many ${tile.name} to give, of ${tile.count}`}
-              value={some}
-              onChange={(event) => setSome(event.target.value.replace(/\D/g, ''))}
-            />
-          ) : (
-            ' '
-          )}
-          to
-        </h3>
-        <FaceRow
-          faces={others}
-          label={(other) => `Give ${face.name}’s ${tile.name} to ${other.name}`}
-          onPick={(to) => actions.onHand(owner, tile.id, to, counted ? amount : 1)}
-        />
-      </div>
+        <div className="grid gap-1">
+          <h3 className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold">
+            Give
+            {counted && tile.count > 1 ? (
+              <>
+                <Input
+                  inputMode="numeric"
+                  className="h-7 w-12 px-1 text-center tabular-nums"
+                  aria-label={`How many ${tile.name} to give, of ${tile.count}`}
+                  value={some}
+                  onChange={(event) => setSome(event.target.value.replaceAll(/\D/g, ''))}
+                />
+                of {tile.count}
+              </>
+            ) : null}{' '}
+            to
+          </h3>
+          <FaceRow
+            faces={others}
+            label={giveLabel}
+            onPick={(to) => actions.onHand(owner, tile.id, to, counted ? amount : 1)}
+          />
+        </div>
 
-      <div className="bags-more">
-        {tile.attunes ? (
-          <button
-            type="button"
-            className="bags-key"
-            aria-pressed={tile.attuned}
-            onClick={() => actions.onAttune(owner, tile.id, !tile.attuned)}
-          >
-            <Link2 aria-hidden />
-            {tile.attuned ? 'Attuned. End it' : 'Attune'}
-          </button>
-        ) : null}
-        {places.length ? (
-          <select
-            className="bags-key"
-            aria-label={`Move ${face.name}’s ${tile.name} to`}
-            value=""
-            onChange={(event) =>
-              event.target.value && actions.onMove(owner, tile.id, event.target.value)
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tile.attunes ? (
+            <Button
+              size="sm"
+              aria-pressed={tile.attuned}
+              onClick={() => actions.onAttune(owner, tile.id, !tile.attuned)}
+            >
+              <Link2 aria-hidden className="size-3.5" />
+              {tile.attuned ? 'End attunement' : 'Attune'}
+            </Button>
+          ) : null}
+          {places.length ? (
+            <Select
+              className="h-8 text-xs sm:text-xs"
+              aria-label={`Move ${tile.name} to`}
+              value=""
+              onChange={(event) =>
+                event.target.value && actions.onMove(owner, tile.id, event.target.value)
+              }
+            >
+              <option value="">Move to…</option>
+              {places.map((place) => (
+                <option key={place.id} value={place.id}>
+                  {place.name}
+                </option>
+              ))}
+            </Select>
+          ) : null}
+          {onHistory ? (
+            <Button
+              size="sm"
+              title="Every logged change to it"
+              onClick={() => onHistory(owner, tile.item)}
+            >
+              <History aria-hidden className="size-3.5" /> History
+            </Button>
+          ) : null}
+          <Button
+            size="sm"
+            variant="danger"
+            aria-expanded={tile.holds ? removing : undefined}
+            onClick={() =>
+              tile.holds ? setRemoving(!removing) : actions.onRemove(owner, tile.id, 'remove')
             }
           >
-            <option value="">Move to…</option>
-            {places.map((place) => (
-              <option key={place.id} value={place.id}>
-                {place.name}
-              </option>
-            ))}
-          </select>
+            <Trash2 aria-hidden className="size-3.5" /> Remove
+          </Button>
+        </div>
+
+        {removing && tile.holds ? (
+          <div className="border-border grid gap-1.5 rounded-lg border p-2 text-sm">
+            <p>
+              {tile.name} holds {things}. What happens to {tile.holds === 1 ? 'it' : 'them'}?
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              <Button
+                size="sm"
+                className="h-auto min-h-8 py-1 whitespace-normal"
+                onClick={() => actions.onRemove(owner, tile.id, 'keep')}
+              >
+                Remove it, keep the {things} {keptWhere}
+              </Button>
+              <Button
+                size="sm"
+                variant="danger"
+                className="h-auto min-h-8 py-1 whitespace-normal"
+                onClick={() => actions.onRemove(owner, tile.id, 'remove')}
+              >
+                Remove it and the {things}
+              </Button>
+            </div>
+          </div>
         ) : null}
-        <button
-          type="button"
-          className="bags-key"
-          title="Every logged change to it"
-          onClick={() => actions.onHistory(owner, tile.item)}
-        >
-          <History aria-hidden /> History
-        </button>
-        <button
-          type="button"
-          className="bags-key"
-          data-danger
-          title={tile.holds ? 'Removes it and leaves what it holds' : undefined}
-          onClick={() => actions.onRemove(owner, tile.id, 'keep')}
-        >
-          <Trash2 aria-hidden /> Remove
-        </button>
-      </div>
+      </Card>
     </section>
   )
 }
