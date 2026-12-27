@@ -591,6 +591,21 @@ export default createScene({
           ],
         },
         {
+          icon: 'gi/GiDoubleFaceMask',
+          when: [['They have traded a few lines, or he has kept the page for a while.']],
+          response: [
+            ['A longer message fills the page:'],
+            ['“I’m thankful in a way. In some funny way, I’m alive thanks to you.'],
+            [
+              'If you hadn’t been there, near death (so helpless!), my threat wouldn’t have had enough impact for that paladin to let me go.',
+            ],
+            ['I get it, we’re enemies, but we could forget that for one evening, perhaps?'],
+            [
+              'We all have our motives, and not every encounter needs to result in death saving throws, Cassian.”',
+            ],
+          ],
+        },
+        {
           icon: 'gi/GiCancel',
           when: [['They destroy it.']],
           response: [['Her page loses its magic as well, so she knows. That is an answer too.']],

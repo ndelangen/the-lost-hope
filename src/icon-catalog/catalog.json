@@ -128729,6 +128729,7 @@
         "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/questions-for-light.ts",
+        "src/data/scenes/the-bard-s-new-song.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
