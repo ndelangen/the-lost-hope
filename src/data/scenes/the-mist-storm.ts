@@ -35,6 +35,18 @@ export default createScene({
       ],
       outcomes: [
         {
+          icon: 'gi/GiShipBow',
+          when: [['They are following ', refs.vehicles.the_flying_whale, '.']],
+          response: [
+            [
+              'This is where they lose her. Ahead of them she sails into the white: first her bow, then the crowded decks, then her stern lights, and then there is nothing. The voices of the people aboard carry on a little longer, and stop.',
+            ],
+            [
+              'Then the same choice: over or under. From above there is only white below them, and under it they cannot see far enough to find her.',
+            ],
+          ],
+        },
+        {
           icon: 'gi/GiFeatheredWing',
           when: [['They go over.']],
           response: [['Play the four steps of the cold below, then the fight.']],
@@ -197,6 +209,18 @@ export default createScene({
         { note: [['Nobody knows any more which way they were flying.']] },
       ],
       outcomes: [
+        {
+          icon: 'gi/GiMagnifyingGlass',
+          when: [['They look for ', refs.vehicles.the_flying_whale, '.']],
+          response: [
+            [
+              'She is gone: no lights, no voices, no wreckage. Nothing says which way she went, and they no longer know which way they are facing themselves.',
+            ],
+            [
+              'The fishers have not seen her. The huge thing they saw going south the day before is the flying fortress, not her.',
+            ],
+          ],
+        },
         {
           icon: 'gi/GiShipBow',
           when: [['They look down.']],

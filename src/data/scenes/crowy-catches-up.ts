@@ -69,6 +69,11 @@ export default createScene({
               refs.scenes.leaving_the_sky_islands,
               '.',
             ],
+            [
+              'If they keep following her anyway, they lose her in ',
+              refs.scenes.the_mist_storm,
+              '.',
+            ],
           ],
         },
       ],
