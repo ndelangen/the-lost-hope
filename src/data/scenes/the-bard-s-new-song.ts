@@ -379,7 +379,7 @@ export default createScene({
             [
               'She does not say how the Father knows, or whether ',
               refs.pcs.jim,
-              ' is alive. She lets them keep the letter, gets up and walks out, and counts on nobody risking the room to stop her.',
+              ' is alive. She lets them keep the letter. When the talk is done, play I’ll be seeing you below.',
             ],
           ],
         },
@@ -455,16 +455,16 @@ export default createScene({
             ],
           ],
         },
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [['So are we fighting? Believe it or not, I’m not too eager to level this place.']],
+        },
       ],
       outcomes: [
         {
           icon: 'gi/GiHand',
           when: [['They back down.']],
-          response: [
-            [
-              'She finishes her drink at last, leaves a coin for the bard, and walks out through the front door.',
-            ],
-          ],
+          response: [['Play I’ll be seeing you below.']],
         },
         {
           icon: 'gi/GiCrossedSwords',
@@ -523,6 +523,50 @@ export default createScene({
           ],
         ],
       },
+    },
+    {
+      title: 'I’ll be seeing you',
+      onlyIf: [[refs.npcs.ilsa_corrow, ' leaves without a fight.']],
+      lines: [
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [['I’ll make my exit then. I’ll be seeing you.']],
+        },
+        {
+          do: [
+            [
+              'She finishes her drink at last, leaves a coin for the bard, and squeezes past ',
+              refs.pcs.cassian_veyl,
+              ' on her way to the front door.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'As she passes, she slips a folded note into the jacket of ',
+              refs.pcs.cassian_veyl,
+              '. Say only that she squeezes past, and ask for no roll. Let him find the note later, when he reaches into his pocket or takes the jacket off.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiHand',
+          when: [['Someone says they are watching her hands, or he checks his pockets at once.']],
+          response: [['They catch it: there is a note in his jacket. She is already at the door.']],
+        },
+        {
+          icon: 'gi/GiSecretBook',
+          when: [[refs.pcs.cassian_veyl, ' reads the note.']],
+          response: [
+            [
+              '“Eight thousand gold, and I had my hand in your pocket. Sleep well, handsome.” It is not signed.',
+            ],
+          ],
+        },
+      ],
     },
     {
       title: 'The navy men',
