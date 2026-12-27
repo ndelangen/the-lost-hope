@@ -4,8 +4,11 @@ import { z } from 'zod'
 import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { LiveBagsScreen } from '#/components/live-holdings'
 import { sortedSessions } from '#/lib/campaign'
+import { itemStories } from '#/lib/dm-item-stories'
 
 const Search = z.strictObject({
+  /** The items the party has come across, instead of the board. */
+  past: z.boolean().optional().catch(undefined),
   /** The log of changes instead of the board. */
   view: z.enum(['log']).optional().catch(undefined),
   /** The period whose changes show: `s16` a session evening, `h16` the time at home after it. */
@@ -35,9 +38,11 @@ const SESSIONS = sortedSessions().map((session) => ({
   date: session.data.date,
 }))
 
+const STORIES = itemStories()
+
 /**
- * Every PC's bag and purse for the DM: a board to edit them on, and the log of what changed them
- * since a session, with each change to take back.
+ * Every PC's bag and purse for the DM: a board to edit them on, the log of what changed them since
+ * a session, with each change to take back, and every item the party has come across.
  */
 function BagsRoute() {
   const search = Route.useSearch()
@@ -59,6 +64,7 @@ function BagsRoute() {
       <LiveBagsScreen
         search={search}
         sessions={SESSIONS}
+        stories={STORIES}
         onSearch={(patch) =>
           void navigate({
             search: (before) => ({ ...before, ...patch }),
