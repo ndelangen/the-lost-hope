@@ -422,6 +422,8 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
   const passivePerception =
     printed?.passivePerception ??
     10 + modifiers.wis + pb * proficiencyMultiplier(stats.skills?.perception)
+  const onEverySave =
+    !isCreature(stats) && stats.addsToSaves ? Math.max(1, modifiers[stats.addsToSaves]) : 0
   const derivedMaxHp = !isCreature(stats)
     ? stats.maxHp
     : stats.hitDice
@@ -467,7 +469,8 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
     saves: Object.fromEntries(
       ABILITY_KEYS.map((id) => [
         id,
-        printed?.saves?.[id] ?? modifiers[id] + pb * proficiencyMultiplier(stats.saves?.[id]),
+        printed?.saves?.[id] ??
+          modifiers[id] + pb * proficiencyMultiplier(stats.saves?.[id]) + onEverySave,
       ]),
     ) as Record<AbilityId, number>,
     skills,

@@ -22,15 +22,16 @@ describe('Devan’s sheet', () => {
   it('reads his numbers from his stat block', () => {
     expect(sheet).toMatchObject({
       name: 'Devan',
-      line: 'Half-Orc Paladin 5 · Oath of Glory',
-      maxHp: 44,
+      line: 'Half-Orc Paladin 6 · Oath of Glory',
+      maxHp: 52,
       ac: 21,
       slots: [4, 2],
-      hitDice: [{ count: 5, die: 10 }],
+      hitDice: [{ count: 6, die: 10 }],
       conModifier: 2,
       speed: 30,
       casters: [{ name: 'Paladin', saveDc: 13, attack: 5 }],
-      conSave: 2,
+      // Constitution +2, and +2 from his Aura of Protection.
+      conSave: 4,
     })
     expect(sheet.saves.filter((save) => save.proficient).map((save) => save.id)).toEqual([
       'wis',
@@ -40,10 +41,10 @@ describe('Devan’s sheet', () => {
 
   it('derives attacks, limited features and the healing pool from his abilities', () => {
     expect(sheet.attacks.map(({ name, bonus, damage }) => [name, bonus, damage])).toEqual([
-      ['Steve, Mace of Returning', 8, '1d10 + 5 bludgeoning'],
-      ['Warhammer', 7, '1d8 + 4 bludgeoning'],
-      ['Longsword', 7, '1d8 + 4 slashing'],
-      ['Javelin', 7, '1d6 + 4 piercing'],
+      ['Steve, Mace of Returning', 8, '1d10 + 7 bludgeoning'],
+      ['Warhammer', 7, '1d8 + 6 bludgeoning'],
+      ['Longsword', 7, '1d8 + 6 slashing'],
+      ['Javelin', 7, '1d6 + 6 piercing'],
     ])
     expect(sheet.limited['divine-sense']).toMatchObject({
       name: 'Channel Divinity',
@@ -57,12 +58,17 @@ describe('Devan’s sheet', () => {
     ])
     expect(sheet.automatic.map((ability) => ability.key)).toEqual(['relentless-endurance'])
     expect(sheet.dropToOne).toBe('relentless-endurance')
-    expect(sheet.healingPools).toMatchObject([{ key: 'lay-on-hands', max: 25, curesPoison: true }])
-    expect(sheet.traits.map((ability) => ability.name)).toEqual(['Savage Attacks'])
+    expect(sheet.healingPools).toMatchObject([{ key: 'lay-on-hands', max: 30, curesPoison: true }])
+    expect(sheet.traits.map((ability) => ability.name)).toEqual([
+      'Savage Attacks',
+      'Aura of Protection',
+      'Fighting Style: Dueling',
+      'Alert',
+    ])
     expect(sheet.features).toMatchObject([
       { name: 'Extra Attack', group: 'damage', cost: 'action' },
     ])
-    expect(sheet.attacks[0]).toMatchObject({ group: 'damage', cost: 'action', roll: '1d10 + 5' })
+    expect(sheet.attacks[0]).toMatchObject({ group: 'damage', cost: 'action', roll: '1d10 + 7' })
   })
 
   it('takes his spells from his build and their facts from the library', () => {
@@ -78,7 +84,7 @@ describe('Devan’s sheet', () => {
     expect(sheet.known).toContain('shield_of_faith')
     expect(sheet.known.every((key) => sheet.sheetSpells[key]!.level <= 2)).toBe(true)
     expect(sheet.startsPrepared).toEqual([])
-    // A 5th-level paladin prepares six spells.
+    // A 6th-level paladin prepares six spells.
     expect(sheet.preparedLimit).toBe(6)
     expect(sheet.sheetSpells.divine_smite).toMatchObject({
       level: 1,

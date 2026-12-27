@@ -844,6 +844,9 @@ export const PcStatBlock = z
       .optional()
       .describe('The spells the PC knows, or has in a spellbook, cantrips included'),
     proficiencies: Proficiencies.optional(),
+    addsToSaves: AbilityId.optional().describe(
+      'The ability whose modifier, at least +1, is added to every save, as a paladin’s Aura of Protection does',
+    ),
   })
   .superRefine(checkAbilities)
   .superRefine((block, context) => {

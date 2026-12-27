@@ -115,7 +115,7 @@ describe('the sheet and the live store', () => {
       (current) => takeDamage(current, sheet, 12).state,
     )
     expect(fields).toMatchObject({
-      hp: 32,
+      hp: 40,
       spentSlots: { '1': 1 },
       concentration: { spell: { ref: 'spell', key: 'bless' }, level: 1, started: NOW },
       concentrationCheck: { damage: 12, dc: 10 },
