@@ -19,6 +19,8 @@ const Search = z.strictObject({
   dm: z.literal(true).optional().catch(undefined),
   /** The changes narrowed to one item, by its id. */
   item: z.string().optional().catch(undefined),
+  /** The open bag's slots by kind, instead of by the container they are in. */
+  by: z.literal('kind').optional().catch(undefined),
 })
 
 export const Route = createFileRoute('/dm/bags')({

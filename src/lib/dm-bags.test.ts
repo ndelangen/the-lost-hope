@@ -147,7 +147,23 @@ describe('the board', () => {
       ['Rope'],
     ])
     expect(found.shown).toBe(2)
-    expect(holdersOf([found], 'ro')).toEqual([{ owner: 'auren', name: 'Auren', count: 3 }])
+    expect(holdersOf([found], 'ro')).toEqual([
+      {
+        owner: 'auren',
+        name: 'Auren',
+        count: 3,
+        places: [
+          { id: ON_YOU, count: 1 },
+          { id: 'c1', inside: 'Backpack', count: 2 },
+        ],
+      },
+    ])
+    // A container that matches is found where it sits.
+    const packs = boardColumn(owner, auren, facts, { find: 'backp' })
+    expect(holdersOf([packs], 'backp')[0]!.places).toEqual([
+      { id: ON_YOU, count: 1 },
+      { id: 'c1', inside: 'Backpack', count: 1 },
+    ])
     expect(boardColumn(owner, auren, facts, { find: 'backp' }).shown).toBe(2)
   })
 
@@ -415,6 +431,21 @@ describe('a ship’s hold', () => {
       ].map((entry) => loggedEntryOf(entry as Parameters<typeof loggedEntryOf>[0])),
     )
     expect(lines).toMatchObject([{ owner: ship.key, to: 'auren', items: [{ item: torch, by: 2 }] }])
+  })
+})
+
+describe('a full container', () => {
+  it('is handed over with what is in it, and says so', () => {
+    const auren = holder('auren', [container('c1'), held(rope, 2, 'c1'), held(torch, 5, 'c1')])
+    const swift = holder('swift')
+    const deed = handItem(auren, swift, 'c1', 1, facts('equipment:backpack'))
+    if ('refused' in deed) throw new Error(deed.refused)
+    expect(deed.said).toBe(
+      `Handed Backpack from ${auren.short} to ${swift.short}, with the 2 things in it.`,
+    )
+    const [left, got] = done(deed, auren, swift)
+    expect(left!.inventory).toEqual([])
+    expect(got!.inventory).toHaveLength(3)
   })
 })
 

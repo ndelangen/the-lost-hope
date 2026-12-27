@@ -40,7 +40,7 @@ import {
   vehicleOf,
 } from '#/lib/bag-owners'
 import { resolveRef } from '#/lib/campaign'
-import { itemLooks, nowBag, tilesByKind } from '#/lib/dm-bag-looks'
+import { bagTiles, itemLooks, nowBag } from '#/lib/dm-bag-looks'
 import {
   addToBag,
   attuneInBag,
@@ -100,6 +100,8 @@ export type BagsSearch = {
   dm?: true
   /** The changes narrowed to one item, by its id. */
   item?: string
+  /** The open bag's slots are grouped by kind; without it, by the container they are in. */
+  by?: 'kind'
 }
 
 type Props = {
@@ -282,9 +284,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     const held = owner && holder(owner.key)
     if (!picked || !owner || !held) return undefined
     const column = boardColumn(owner, held, facts)
-    const tile = tilesByKind(column, looks)
-      .flatMap((group) => group.tiles)
-      .find((candidate) => candidate.id === picked.id)
+    const tile = bagTiles(column, looks).find((candidate) => candidate.id === picked.id)
     return (
       tile && {
         face: nowBag(owner, held, facts, looks),
@@ -307,10 +307,16 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       on(owner, (held) => setCount(held, id, count, kindOf(owner, id))),
     onRemove: (owner, id, contents) =>
       on(owner, (held) => removeFromBag(held, id, kindOf(owner, id), contents)),
-    onMove: (owner, id, place) =>
+    onMove: (owner, id, to) =>
       on(owner, (held) => {
-        const to = pickedEntry?.places.find((candidate) => candidate.id === place)
-        return to && moveInBag(held, id, to, kindOf(owner, id))
+        const listed = ALL.find((candidate) => candidate.key === owner)
+        if (!listed) return undefined
+        const into = placesFor(held, boardColumn(listed, held, facts), id).find(
+          (candidate) => candidate.id === to,
+        )
+        return into
+          ? moveInBag(held, id, into, kindOf(owner, id))
+          : { refused: 'It can’t go there: a container can’t go inside itself.' }
       }),
     onAttune: (owner, id, attuned) =>
       on(owner, (held) => attuneInBag(held, id, attuned, kindOf(owner, id))),
@@ -457,18 +463,21 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
             {holders.length ? (
               <>
                 Has it:{' '}
-                {holders.map((held, index) => (
-                  <span key={held.owner}>
-                    {index ? ', ' : ''}
-                    <button
-                      type="button"
-                      className={linked}
-                      onClick={() => onSearch({ owner: held.owner })}
-                    >
-                      {held.name} ×{held.count}
-                    </button>
-                  </span>
-                ))}
+                {holders.flatMap((held, first) =>
+                  held.places.map((at, index) => (
+                    <span key={`${held.owner}:${at.id}`}>
+                      {first || index ? ', ' : ''}
+                      <button
+                        type="button"
+                        className={linked}
+                        onClick={() => onSearch({ owner: held.owner, by: undefined })}
+                      >
+                        {held.name} ×{at.count}
+                        {at.inside ? ` in ${at.inside}` : ''}
+                      </button>
+                    </span>
+                  )),
+                )}
               </>
             ) : (
               'Nobody has it.'
@@ -563,6 +572,8 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           bags={bags}
           holding={holding}
           open={open}
+          by={search.by ?? 'container'}
+          onBy={(by) => onSearch({ by: by === 'kind' ? by : undefined })}
           picked={pickedEntry && picked}
           finding={Boolean(find)}
           search={search8}

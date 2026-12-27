@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
-/** The entry that is picked up: whose bag it is in, which entry, and how many there are. */
-export type DragSource = { owner: string; id: string; count: number }
+/**
+ * The entry that is picked up: whose bag it is in, which entry, how many there are, and the drop
+ * target it already sits in, which won't take it again.
+ */
+export type DragSource = { owner: string; id: string; count: number; at: string }
 
 /** How many go over, on the carried picture's corner; a stack also says how to send fewer. */
 const BADGE =
@@ -14,7 +17,7 @@ const SLACK = 6
 
 /**
  * Picks an item up with the mouse and carries it to a bag's face: a copy of its picture follows
- * the pointer, anything marked `data-drop-owner` takes it, and it flies into what it is let go
+ * the pointer, the nearest thing marked `data-drop-owner` takes it, and it flies into what it is let go
  * on or back to its slot. A stack goes whole, unless the wheel or the arrow keys count it down on
  * the way. A finger scrolls the page instead: touch screens hand things over with buttons.
  */
@@ -110,7 +113,7 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       const found = document
         .elementFromPoint(moved.clientX, moved.clientY)
         ?.closest<HTMLElement>('[data-drop-owner]')?.dataset.dropOwner
-      const next = found === source.owner ? undefined : found
+      const next = found === source.at ? undefined : found
       if (next !== target) {
         target = next
         setOver(next)

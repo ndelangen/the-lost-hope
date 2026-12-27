@@ -129,36 +129,45 @@ export function itemLooks({ catalogue, items, library }: LookSources): (id: stri
 /** One entry of a bag as a tile: the row the board knows, where it is and how it looks. */
 export type BagTile = BoardRow & {
   look: ItemLook
-  /** The container it is in; nothing when it is loose. */
+  /** Where it sits: `on-you`, or the entry id of the container it is in. */
+  place: string
+  /** The name of the container it is in; nothing when it is loose. */
   inside?: string
 }
 
-/** A bag's entries as tiles under the kinds they are, kinds without entries left out. */
-export function tilesByKind(
+/** Every entry of a bag as a tile, a container before what it holds. */
+export function bagTiles(
   column: Pick<BoardColumn, 'groups'>,
   looks: (id: string) => ItemLook,
-): { kind: BagKind; tiles: BagTile[] }[] {
-  const tiles = column.groups.flatMap((group) => {
-    // A find hides a container that doesn't match; what is in it still says where it is.
-    const inside = group.id === ON_YOU ? {} : { inside: group.name }
-    return [
-      ...(group.container
-        ? [
-            {
-              ...group.container,
-              look: looks(group.container.item),
-              ...(group.inside ? { inside: group.inside } : {}),
-            },
-          ]
-        : []),
-      ...group.rows.map((row) => ({ ...row, look: looks(row.item), ...inside })),
-    ]
-  })
+): BagTile[] {
+  const names = new Map(column.groups.map((group) => [group.id, group.name]))
+  const at = (place: string) => {
+    const inside = place === ON_YOU ? undefined : names.get(place)
+    return { place, ...(inside ? { inside } : {}) }
+  }
+  return column.groups.flatMap((group) => [
+    ...(group.container
+      ? [{ ...group.container, look: looks(group.container.item), ...at(group.parent ?? ON_YOU) }]
+      : []),
+    ...group.rows.map((row) => ({ ...row, look: looks(row.item), ...at(group.id) })),
+  ])
+}
+
+const byKindThenName = (left: BagTile, right: BagTile) =>
+  BAG_KINDS.indexOf(left.look.kind) - BAG_KINDS.indexOf(right.look.kind) ||
+  left.name.localeCompare(right.name)
+
+/** What sits directly in one place of a bag: the containers among it first, then by kind. */
+export const tilesIn = (tiles: readonly BagTile[], place: string): BagTile[] => {
+  const here = tiles.filter((tile) => tile.place === place).toSorted(byKindThenName)
+  return [...here.filter((tile) => tile.container), ...here.filter((tile) => !tile.container)]
+}
+
+/** Tiles under the kinds they are, kinds without tiles left out. */
+export function tilesByKind(tiles: readonly BagTile[]): { kind: BagKind; tiles: BagTile[] }[] {
   return BAG_KINDS.map((kind) => ({
     kind,
-    tiles: tiles
-      .filter((tile) => tile.look.kind === kind)
-      .toSorted((left, right) => left.name.localeCompare(right.name)),
+    tiles: tiles.filter((tile) => tile.look.kind === kind).toSorted(byKindThenName),
   })).filter((group) => group.tiles.length > 0)
 }
 
@@ -172,12 +181,25 @@ export type BagFace = {
   holding?: true
 }
 
-/** One bag on the Now view: its face, purse and entries by kind. */
+/** A container of a bag, as a place things are in. */
+export type BagPlace = {
+  /** The container's entry id. */
+  id: string
+  name: string
+  /** Where the container itself sits: `on-you`, or another container's id. */
+  parent: string
+}
+
+/**
+ * One bag on the Now view: its face and purse, every entry as a tile that says where it sits, and
+ * its containers. Under a find, only what matches and the containers a match is in.
+ */
 export type NowBag = BagFace & {
   /** A character without a sheet in the store: there is no bag to show or to give to. */
   missing: boolean
   coins: readonly { coin: Coin; amount: number }[]
-  kinds: readonly { kind: BagKind; tiles: BagTile[] }[]
+  tiles: readonly BagTile[]
+  places: readonly BagPlace[]
 }
 
 /** A bag as the Now view shows it, narrowed to a find; `held` is absent without a stored sheet. */
@@ -196,7 +218,15 @@ export function nowBag(
     ...(owner.avatar ? { avatar: owner.avatar } : {}),
     ...(owner.key === DM_HOLDING ? { holding: true as const } : {}),
   }
-  if (!held) return { ...face, missing: true, coins: [], kinds: [] }
+  if (!held) return { ...face, missing: true, coins: [], tiles: [], places: [] }
   const column = boardColumn(owner, held, facts, find ? { find } : {})
-  return { ...face, missing: false, coins: column.coins, kinds: tilesByKind(column, looks) }
+  return {
+    ...face,
+    missing: false,
+    coins: column.coins,
+    tiles: bagTiles(column, looks),
+    places: column.groups
+      .filter((group) => group.id !== ON_YOU)
+      .map((group) => ({ id: group.id, name: group.name, parent: group.parent ?? ON_YOU })),
+  }
 }

@@ -122,6 +122,8 @@ export function Slot({
   tile,
   active,
   lifted,
+  drop,
+  taking,
   onOpen,
   onPointerDown,
 }: {
@@ -130,6 +132,10 @@ export function Slot({
   active: boolean
   /** It is being carried: the slot shows where it came from. */
   lifted: boolean
+  /** A container's key as a place to drop things into. */
+  drop?: string
+  /** Something carried is over it and would go into it. */
+  taking?: boolean
   onOpen: () => void
   onPointerDown: (event: PointerEvent<HTMLElement>) => void
 }) {
@@ -137,12 +143,20 @@ export function Slot({
     <button
       type="button"
       data-tile={tile.name}
+      {...(drop ? { 'data-drop-owner': drop } : {})}
       aria-pressed={active}
-      aria-label={tile.count > 1 ? `${tile.name}, ${tile.count}` : tile.name}
+      aria-label={
+        tile.container
+          ? `${tile.name}, ${tile.holds ? `holds ${tile.holds}` : 'empty'}`
+          : tile.count > 1
+            ? `${tile.name}, ${tile.count}`
+            : tile.name
+      }
       className={cn(
         'group focus-visible:ring-ring/40 relative aspect-square cursor-pointer rounded-lg border outline-none select-none focus-visible:ring-2',
         active ? 'border-primary ring-primary/40 ring-2' : 'border-border hover:border-ring',
         lifted && 'opacity-40',
+        taking && 'ring-ring ring-2',
       )}
       onClick={onOpen}
       onPointerDown={onPointerDown}
@@ -152,10 +166,21 @@ export function Slot({
       {tile.count > 1 ? (
         <span className={cn(corner, 'right-0.5 bottom-0.5')}>{tile.count}</span>
       ) : null}
-      {tile.attuned || tile.container ? (
-        <span className={cn(corner, 'top-0.5 left-0.5 gap-0.5 py-0.5')}>
-          {tile.attuned ? <Link2 aria-label="Attuned" className="size-3" /> : null}
-          {tile.container ? <Backpack aria-label="Holds other things" className="size-3" /> : null}
+      {tile.attuned ? (
+        <span className={cn(corner, 'top-0.5 left-0.5 py-0.5')}>
+          <Link2 aria-label="Attuned" className="size-3" />
+        </span>
+      ) : null}
+      {tile.container ? (
+        <span
+          className={cn(
+            corner,
+            'right-0.5 bottom-0.5 gap-0.5',
+            tile.holds === 0 && 'text-muted-foreground font-normal',
+          )}
+        >
+          <Backpack aria-hidden className="size-3" />
+          {tile.holds}
         </span>
       ) : null}
       <span
@@ -167,6 +192,7 @@ export function Slot({
           {BAG_KIND_NAMES[tile.look.kind]}
           {tile.inside ? ` · in ${tile.inside}` : ''}
           {tile.count > 1 ? ` · ${tile.count}` : ''}
+          {tile.container ? ` · ${tile.holds ? `holds ${tile.holds}` : 'empty'}` : ''}
         </span>
       </span>
     </button>
@@ -258,7 +284,7 @@ export function CoinField({
       <Input
         key={amount}
         inputMode="text"
-        className="text-foreground h-8 w-16 px-2 text-right tabular-nums"
+        className="text-foreground h-8 w-20 px-2 text-right tabular-nums"
         aria-label={`${who}’s ${COIN_NAMES[coin].toLowerCase()} pieces. Type an amount to set it, or +50 or -20 to add or take away`}
         title="Type an amount to set it, or +50 or -20 to add or take away"
         defaultValue={shown}
@@ -344,6 +370,7 @@ export function ItemCard({
   const amount = Math.min(Number(some) || 1, tile.count)
   const counted = !tile.single
   const things = tile.holds === 1 ? 'thing' : `${tile.holds} things`
+  const holds = `${tile.holds} ${tile.holds === 1 ? 'thing' : 'things'}`
   return (
     <section
       aria-label={tile.name}
@@ -359,7 +386,7 @@ export function ItemCard({
             <p className="text-muted-foreground text-xs">
               {where}
               {tile.inside ? ` · in ${tile.inside}` : ''}
-              {tile.holds ? ` · holds ${things}` : ''}
+              {tile.container ? (tile.holds ? ` · holds ${holds}` : ' · empty') : ''}
               {tile.attuned ? ' · attuned' : ''}
             </p>
           </div>
@@ -483,7 +510,7 @@ export function ItemCard({
         {removing && tile.holds ? (
           <div className="border-border grid gap-1.5 rounded-lg border p-2 text-sm">
             <p>
-              {tile.name} holds {things}. What happens to {tile.holds === 1 ? 'it' : 'them'}?
+              {tile.name} holds {holds}. What happens to {tile.holds === 1 ? 'it' : 'them'}?
             </p>
             <div className="flex flex-wrap gap-1.5">
               <Button

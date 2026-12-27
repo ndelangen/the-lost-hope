@@ -87,8 +87,9 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
   chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
 - The store logs what comes into and leaves each bag and purse (table `bagLog`, steps only, never
   whole bags). `/dm/bags` is the DM's page over it, in three places: Now (the bags' faces, one bag open
-  as picture slots by kind, and the DM's holding area; an item is dragged onto a face, into the open
-  bag or into the holding area; pictures and kinds come from `src/lib/dm-bag-looks.ts`, which files
+  as picture slots, and the DM's holding area; the slots are grouped by the container they are in,
+  each container a grid of its own, or by kind with `?by=kind`; an item is dragged onto a face, into
+  the holding area, or onto a container or into its grid to pack it; pictures and kinds come from `src/lib/dm-bag-looks.ts`, which files
   ordinary stock by its category and magic and one-of-a-kind items as special),
   Changes (`?place=changes`: one row for each thing a change did, each to
   take back, players' changes only unless DM activity is on) and Past items (`?place=past`). Its

@@ -84,6 +84,8 @@ export type BoardGroup = {
   name: string
   /** The container this one is in, when it is not on the character. */
   inside?: string
+  /** The place a container sits in: `on-you`, or the entry id of the container around it. */
+  parent?: string
   /** The container itself; the character has none, and a find that it doesn't match hides it. */
   container?: BoardRow
   rows: BoardRow[]
@@ -167,7 +169,7 @@ export function boardColumn(
       id,
       name: container ? facts(itemId(container.item)).name : top,
       ...(container && container.in !== ON_YOU ? { inside: nameOf(container.in) } : {}),
-      ...(container ? { container: row(container) } : {}),
+      ...(container ? { container: row(container), parent: container.in } : {}),
       rows: inside
         .filter((entry) => !isContainer(entry))
         .map(row)
@@ -224,14 +226,36 @@ export function placesFor(bag: Bag, column: Pick<BoardColumn, 'places'>, id: str
   return column.places.filter((place) => allowed.has(place.id))
 }
 
-/** Who holds an item whose name has `find` in it, for "who has the rope?": each PC with how many. */
+/**
+ * Who holds an item whose name has `find` in it, for "who has the rope?": each bag with how many,
+ * and where in the bag they are, loose first.
+ */
 export function holdersOf(columns: readonly BoardColumn[], find: string) {
   return columns.flatMap((column) => {
-    const rows = column.groups
-      .flatMap((group) => [...group.rows, ...(group.container ? [group.container] : [])])
-      .filter((row) => matches(row.name, find))
-    const count = rows.reduce((sum, row) => sum + row.count, 0)
-    return count ? [{ owner: column.owner, name: column.short, count }] : []
+    const places = new Map<string, { id: string; inside?: string; count: number }>()
+    const found = (id: string, inside: string | undefined, row: BoardRow) => {
+      if (!matches(row.name, find)) return
+      const place = places.get(id) ?? { id, ...(inside ? { inside } : {}), count: 0 }
+      places.set(id, { ...place, count: place.count + row.count })
+    }
+    for (const group of column.groups) {
+      // A container that matches is found where it sits, not in itself.
+      if (group.container) found(group.parent ?? ON_YOU, group.inside, group.container)
+      for (const row of group.rows)
+        found(group.id, group.id === ON_YOU ? undefined : group.name, row)
+    }
+    const count = [...places.values()].reduce((sum, place) => sum + place.count, 0)
+    const loose = (place: { id: string }) => (place.id === ON_YOU ? 0 : 1)
+    return count
+      ? [
+          {
+            owner: column.owner,
+            name: column.short,
+            count,
+            places: [...places.values()].toSorted((left, right) => loose(left) - loose(right)),
+          },
+        ]
+      : []
   })
 }
 
@@ -563,6 +587,7 @@ export function handItem(
     return { refused: `${from.short} has ${entry.count} to hand over.` }
   if (kind.unique && to.inventory.some((held) => itemId(held.item) === itemId(entry.item)))
     return { refused: `${to.short} already has ${kind.name}, and there is only one.` }
+  const carried = contentsOf(from.inventory, id).length
   try {
     const { rest, handed } = takeOut([...from.inventory], id, count)
     const inventory = handOver([...to.inventory], handed, Boolean(kind.unique))
@@ -571,7 +596,7 @@ export function handItem(
         { holder: from, after: { ...from, inventory: rest }, other: to.owner },
         { holder: to, after: { ...to, inventory }, other: from.owner },
       ],
-      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
+      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}${carried ? `, with the ${carried === 1 ? 'thing' : `${carried} things`} in it` : ''}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
     )
   } catch (error) {
     return { refused: plainRefusal((error as Error).message) }
