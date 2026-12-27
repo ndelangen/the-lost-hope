@@ -544,9 +544,17 @@ export default createScene({
         {
           note: [
             [
-              'As she passes, she slips a folded note into the jacket of ',
+              'As she passes, she slips a folded page into the jacket of ',
               refs.pcs.cassian_veyl,
-              '. Say only that she squeezes past, and ask for no roll. Let him find the note later, when he reaches into his pocket or takes the jacket off.',
+              '. Say only that she squeezes past, and ask for no roll. Let him find it later, when he reaches into his pocket or takes the jacket off.',
+            ],
+            [
+              'The page is one of a pair of ',
+              libraryRefs.magicItems.scrolls_of_correspondence,
+              ', and she keeps the other. What one of them writes appears on both pages, up to 75 words at a time, as long as both are on the same plane. She knows whether anyone is carrying his.',
+            ],
+            [
+              'She is still their enemy. She writes to tease him and to learn what they are up to, and she may lie. Whether he tells the others is up to his player.',
             ],
           ],
         },
@@ -555,16 +563,37 @@ export default createScene({
         {
           icon: 'gi/GiHand',
           when: [['Someone says they are watching her hands, or he checks his pockets at once.']],
-          response: [['They catch it: there is a note in his jacket. She is already at the door.']],
+          response: [
+            ['They catch it: there is a folded page in his jacket. She is already at the door.'],
+          ],
         },
         {
           icon: 'gi/GiSecretBook',
-          when: [[refs.pcs.cassian_veyl, ' reads the note.']],
+          when: [[refs.pcs.cassian_veyl, ' unfolds the page.']],
+          response: [['It is blank on both sides. It is good vellum, too good for this town.']],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['He writes something on it.']],
           response: [
             [
-              '“Eight thousand gold, and I had my hand in your pocket. Sleep well, handsome.” It is not signed.',
+              'His words stay. A moment later, new ones appear below them in a neat hand: “There you are, handsome.” From here, play her live.',
             ],
           ],
+        },
+        {
+          icon: 'gi/GiShrug',
+          when: [['He leaves it blank.']],
+          response: [
+            [
+              'In a quiet moment, whenever it suits you, words appear by themselves: “Eight thousand gold, and I had my hand in your pocket. Sleep well, handsome.”',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiCancel',
+          when: [['They destroy it.']],
+          response: [['Her page loses its magic as well, so she knows. That is an answer too.']],
         },
       ],
     },
