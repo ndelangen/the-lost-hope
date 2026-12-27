@@ -150,5 +150,20 @@ export default createVehicle({
     [
       'A commissioned airship intended for a small crew, with eight rooms, a kitchen and cargo space. Its agreed design uses a rechargeable magical crystal and a retractable four-metre mast.',
     ],
+    [
+      'Her stores include a ',
+      refs.items.mop,
+      ', a ',
+      refs.items.pot_of_pitch,
+      ', a ',
+      refs.items.water_cask,
+      ' and a set of ',
+      refs.items.signal_flags,
+      '. For the guns there is a ',
+      refs.items.rammer_and_sponge,
+      ', and a ',
+      refs.items.powder_charge,
+      ' goes in with every shot.',
+    ],
   ],
 })

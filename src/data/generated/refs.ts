@@ -747,6 +747,12 @@ export const refs = {
     shell_of_the_hundredth_ask: ref('item', 'shell_of_the_hundredth_ask'),
     bottle_of_seaweed_booze: ref('item', 'bottle_of_seaweed_booze'),
     cannonball: ref('item', 'cannonball'),
+    mop: ref('item', 'mop'),
+    pot_of_pitch: ref('item', 'pot_of_pitch'),
+    powder_charge: ref('item', 'powder_charge'),
+    rammer_and_sponge: ref('item', 'rammer_and_sponge'),
+    signal_flags: ref('item', 'signal_flags'),
+    water_cask: ref('item', 'water_cask'),
   },
   effects: {
     severed_bond_with_jim: ref('effect', 'severed_bond_with_jim'),
