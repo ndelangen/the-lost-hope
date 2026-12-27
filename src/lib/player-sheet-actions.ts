@@ -310,7 +310,8 @@ export function availability(
           : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.spends]?.shortRest : 'none')}`,
       left,
     }
-  const attacks = action.kind === 'attack'
+  const attacks =
+    action.kind === 'attack' || (action.kind === 'spell' && action.spell.spellAttack === true)
   return {
     can: true,
     ...(left ? { left } : {}),

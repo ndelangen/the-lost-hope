@@ -2,6 +2,7 @@ import { Focus, Pin, PinOff } from 'lucide-react'
 import { memo, type ReactNode } from 'react'
 
 import { availability, type Availability, type SheetAction } from '#/lib/player-sheet-actions'
+import type { Sheet, SheetSpell } from '#/lib/player-sheet-build'
 import { bonusNow } from '#/lib/player-sheet-rolls'
 import { signed } from '#/lib/stat-block'
 
@@ -12,8 +13,20 @@ import { RowList } from './layout'
 import type { TabProps } from './tab-props'
 import { useEvent } from './use-event'
 
+/** The dice of a spell and the level it is cast at: a caster with only Pact Magic slots casts at theirs. */
+function spellLine({ atLevel, level }: SheetSpell, sheet: Sheet, free: number | undefined) {
+  const pactOnly = level > 0 && free === undefined && !sheet.slots.length
+  const lowest = pactOnly ? Math.max(level, sheet.pact?.level ?? 0) : level
+  const dice = atLevel[lowest]?.numbers.find(({ roll }) => roll)?.value
+  return [
+    ...(dice ? [dice] : []),
+    ...(free === undefined ? [] : [`${free} free`]),
+    `Lvl ${lowest}`,
+  ].join(' · ')
+}
+
 /** What a row shows at its end: the number to roll with, or what is left. */
-function summaryOf(action: SheetAction, can: Availability): ReactNode {
+function summaryOf(action: SheetAction, can: Availability, sheet: Sheet): ReactNode {
   if (action.kind === 'attack')
     return `${signed(bonusNow(action.attack.bonus, can.can ? can.notes : []))} · ${action.attack.roll}`
   if (action.kind === 'spell')
@@ -22,10 +35,11 @@ function summaryOf(action: SheetAction, can: Availability): ReactNode {
         {action.spell.concentration ? (
           <Focus aria-label="Concentration" className="mr-1 inline size-3.5 align-[-2px]" />
         ) : null}
-        {can.left ? `${can.left.count} free · ` : ''}Lvl {action.spell.level}
+        {spellLine(action.spell, sheet, can.left?.count)}
       </>
     )
   if (action.kind === 'item') return `×${action.count}`
+  if (action.kind === 'feature') return action.ability.numbers?.[0]?.value
   return can.left ? `${can.left.count} of ${can.left.max}` : undefined
 }
 
@@ -120,7 +134,7 @@ const ActionListRow = memo(function ActionListRow({
       pinned={pinned}
       icon={action.icon}
       group={action.group}
-      summary={summaryOf(action, can)}
+      summary={summaryOf(action, can, sheet)}
       warned={can.can && can.notes.length > 0}
       dimmed={can.can ? undefined : can.short}
       open={open}

@@ -44,11 +44,11 @@ describe('Devan’s sheet', () => {
   })
 
   it('derives attacks, limited features and the healing pool from his abilities', () => {
-    expect(sheet.attacks.map(({ name, bonus, damage }) => [name, bonus, damage])).toEqual([
-      ['Steve, Mace of Returning', 8, '1d10 + 5 bludgeoning'],
-      ['Warhammer', 7, '1d8 + 4 bludgeoning'],
-      ['Longsword', 7, '1d8 + 4 slashing'],
-      ['Javelin', 7, '1d6 + 4 piercing'],
+    expect(sheet.attacks.map(({ name, bonus, roll }) => [name, bonus, roll])).toEqual([
+      ['Steve, Mace of Returning', 8, '1d10 + 5'],
+      ['Warhammer', 7, '1d8 + 4'],
+      ['Longsword', 7, '1d8 + 4'],
+      ['Javelin', 7, '1d6 + 4'],
     ])
     expect(sheet.limited['divine-sense']).toMatchObject({
       name: 'Channel Divinity',

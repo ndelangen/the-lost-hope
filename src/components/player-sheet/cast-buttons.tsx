@@ -5,16 +5,21 @@ import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
 import { EASE } from '#/lib/player-sheet-motion'
-import { changesAc } from '#/lib/player-sheet-rolls'
+import { bonusNow, changesAc, type RollNote } from '#/lib/player-sheet-rolls'
+import { differs, type SpellNumber } from '#/lib/spell-rolls'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
-import { castFlourish, play, pop, useChange } from './motion'
+import { castFlourish, pop, useChange } from './motion'
+import { punchDice, RollCard } from './roll-card'
+import { RollNotes } from './roll-notes'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
 
 const idOf = ({ kind, level }: CastOption) => `${kind}:${level}`
+
+const NO_NUMBERS: readonly SpellNumber[] = []
 
 const TOGGLE_LABEL = {
   slot: (level: number) => `Level ${level}`,
@@ -39,12 +44,13 @@ const CAST_LABEL = {
   ritual: () => 'Cast as a ritual',
 } as const satisfies Record<CastOption['kind'], (level: number) => string>
 
-/** What the spell does cast this way, where the level can matter. */
-function doesAt(spell: SheetSpell, { level }: CastOption) {
-  return (
-    spell.atLevel?.[level]?.does ??
-    (level > spell.level ? `Same as at level ${spell.level}` : undefined)
-  )
+/** What the card's numbers are compared with, once you picked another way to cast. */
+function comparison(from: CastOption | undefined, to: CastOption, changed: boolean) {
+  if (!from) return 'Pick another level to see what it changes.'
+  if (from.level === to.level) return 'The same spell: only what it costs you is different.'
+  return changed
+    ? `Changed from level ${from.level} to level ${to.level}.`
+    : `Exactly the same as at level ${from.level}.`
 }
 
 /**
@@ -60,6 +66,7 @@ export function CastButtons({
   options,
   concentratingOn,
   outSaid,
+  notes,
   onCast,
   children,
 }: {
@@ -71,6 +78,8 @@ export function CastButtons({
   concentratingOn?: string
   /** Right above, the row already says that no slot is left and what brings one back. */
   outSaid?: boolean
+  /** What the things on you do to its attack roll. */
+  notes?: readonly RollNote[]
   /** `onYou` when the spell changes your AC and is on yourself. */
   onCast: (kind: CastOption['kind'], level: number, onYou: boolean) => void
   /** The rest of the spell, as it is cast the chosen way. */
@@ -83,7 +92,8 @@ export function CastButtons({
   const asks = protects && spell.entry.range !== 'Self'
   const chosen = options.find((option) => idOf(option) === picked) ?? best ?? options[0]
   const ways = useRef<HTMLDivElement>(null)
-  const doesLine = useRef<HTMLParagraphElement>(null)
+  /** The way picked before this one, to show what is different. */
+  const [from, setFrom] = useState<CastOption>()
   const chosenId = chosen && idOf(chosen)
   // The fill pops into the way you pick, not when the spell opens.
   useChange(picked, () => pop(ways.current?.querySelector('[aria-pressed="true"]'), 0.9, EASE.snap))
@@ -93,7 +103,14 @@ export function CastButtons({
   const unlimited = spell.level === 0 || Boolean(spell.atWill)
   const spendsNothing = ({ kind }: CastOption) =>
     kind === 'ritual' || (kind === 'free' && unlimited)
-  const does = chosen && doesAt(spell, chosen)
+  const numbersOf = (option: CastOption | undefined) =>
+    spell.atLevel[option?.level ?? spell.level]?.numbers ?? NO_NUMBERS
+  const numbers = numbersOf(chosen)
+  const before = from && numbersOf(from)
+  useChange(numbers, (was, now) => {
+    if (differs(was, now)) punchDice(ways.current)
+  })
+  const levels = new Set(options.map(({ level }) => level)).size
   return (
     <div ref={ways} className="grid gap-2">
       {/* What you would be casting comes before how: the full text follows under the button. */}
@@ -111,24 +128,30 @@ export function CastButtons({
           }))}
           chosen={idOf(chosen)}
           onChoose={(id) => {
-            const from = options.findIndex((option) => idOf(option) === chosenId)
-            const to = options.findIndex((option) => idOf(option) === id)
-            // What it does at the level picked comes in from the side you went: up from below.
-            // The line itself stays and is rewritten, so a screen reader says the new text.
-            if (to !== from)
-              play(doesLine.current, {
-                full: [{ offset: 0, opacity: 0, transform: `translateY(${to > from ? 8 : -8}px)` }],
-                calm: [{ offset: 0, opacity: 0 }],
-              })
+            if (id !== chosenId) setFrom(chosen)
             setPicked(id)
           }}
         />
       ) : null}
-      {does ? (
-        <p ref={doesLine} aria-live="polite" className="text-[17px] leading-snug font-bold">
-          {does}
-        </p>
-      ) : null}
+      <RollCard
+        group={spell.group}
+        toHit={
+          spell.spellAttack && spell.yours ? bonusNow(spell.yours.attack, notes ?? []) : undefined
+        }
+        numbers={numbers}
+        before={before}
+        save={
+          spell.save && spell.yours ? { dc: spell.yours.saveDc, ability: spell.save } : undefined
+        }
+        footer={
+          chosen && levels > 1 ? (
+            <p className="text-muted-foreground bg-muted/50 border-t px-3 py-1.5 text-[13px] font-semibold">
+              {comparison(from, chosen, differs(before ?? numbers, numbers))}
+            </p>
+          ) : undefined
+        }
+      />
+      {notes?.length ? <RollNotes notes={notes} /> : null}
       {spell.concentration ? (
         concentratingOn ? (
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[10px] border border-purple-400/50 bg-purple-400/10 px-2.5 py-1.5 text-sm">

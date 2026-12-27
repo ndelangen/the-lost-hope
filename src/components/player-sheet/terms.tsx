@@ -26,6 +26,8 @@ export function TermsProvider({
   children: ReactNode
 }) {
   const [opened, setOpened] = useState<{ scope: string; id: string }>()
+  // Closed for good when another panel shows, so it isn't open again on coming back.
+  if (opened && opened.scope !== scope) setOpened(undefined)
   const open = opened?.scope === scope ? opened.id : undefined
   const value = useMemo(
     () => ({

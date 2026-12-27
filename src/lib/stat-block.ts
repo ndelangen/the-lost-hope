@@ -208,7 +208,7 @@ export type StatPart =
   /** "8 (1d10 + 3) piercing": the average to deal, the dice to roll instead, and the type. */
   | { kind: 'damage'; amount: number; roll: string; type?: RuleRef }
 
-type DerivedDamage = Extract<StatPart, { kind: 'damage' }>
+export type DerivedDamage = Extract<StatPart, { kind: 'damage' }>
 
 type DerivedAttack = {
   /** Added to the d20 for the attack roll: as printed, where the book breaks the formula. */

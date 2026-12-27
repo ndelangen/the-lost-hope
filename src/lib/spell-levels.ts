@@ -4,7 +4,7 @@ import type { Ability } from '#/definitions/stat-block'
 import { contentToText } from './campaign'
 
 /** What a spell needs to say what a bigger slot does with it. */
-type LeveledSpell = { level: number; text: Content }
+export type LeveledSpell = { level: number; text: Content }
 
 const HIGHER_LEVELS = /^(?:Using a Higher-Level Spell Slot|At Higher Levels)\.\s*/
 /** The dice in a line of rules text: "2d8". */
@@ -35,7 +35,8 @@ type Growth =
 
 const leadOf = (spell: LeveledSpell) => contentToText(spell.text[0]).replace(/\s+/g, ' ')
 
-function growthOf(spell: LeveledSpell): Growth | undefined {
+/** What a spell gains from a bigger slot, read from its own sentence about them. */
+export function slotGrowth(spell: LeveledSpell): Growth | undefined {
   const higher = higherLevelsOf(spell.text)
   if (!higher) return undefined
   const lead = leadOf(spell)
@@ -120,7 +121,7 @@ export function atSlotLevel(
   const higher = higherLevelsOf(spell.text)
   if (!higher) return undefined
   const above = level - spell.level
-  const growth = growthOf(spell)
+  const growth = slotGrowth(spell)
   switch (growth?.kind) {
     case 'dice': {
       const lead = leadOf(spell)
@@ -167,7 +168,7 @@ export function atSlotLevel(
 /** Rewrites the numbers in a line of a spell's rules text to those of a slot level. */
 function rewriterFor(spell: LeveledSpell, level: number): ((line: string) => string) | undefined {
   const above = level - spell.level
-  const growth = above > 0 ? growthOf(spell) : undefined
+  const growth = above > 0 ? slotGrowth(spell) : undefined
   switch (growth?.kind) {
     case 'dice':
       return (line) =>
@@ -234,7 +235,7 @@ export function abilityAtSlotLevel<Written extends Ability>(
   const rolled = <Roll extends { dice: string }>(damage: Roll[]) =>
     damage.map((roll) => ({ ...roll, dice: rewrite(roll.dice) }))
   const { attack, save } = ability
-  const more = growthOf(spell)?.kind === 'targets' ? above : 0
+  const more = slotGrowth(spell)?.kind === 'targets' ? above : 0
   return {
     ...ability,
     text: tokens(ability.text),
