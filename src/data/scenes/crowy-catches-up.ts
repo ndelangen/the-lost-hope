@@ -121,8 +121,8 @@ export default createScene({
           when: [['They ask how far it is.']],
           response: [
             [
-              '“South. Over the water. I am a crow, not a map.” Keep it vague: at dusk they lose their bearings, which leads into ',
-              refs.scenes.a_fleet_on_an_empty_sea,
+              '“South. Over the water. I am a crow, not a map.” Keep it vague: they lose their bearings in ',
+              refs.scenes.the_mist_storm,
               '.',
             ],
           ],
@@ -133,12 +133,14 @@ export default createScene({
   outcomes: [
     {
       icon: 'gi/GiPathDistance',
-      when: [['They set course south.']],
+      when: [['They set course, south or anywhere else.']],
       response: [
         [
           'Run ',
+          refs.scenes.the_mist_storm,
+          ', which brings them down to ',
           refs.scenes.a_fleet_on_an_empty_sea,
-          ': the way to ',
+          ' whichever way they fly. The way to ',
           refs.locations.rustmoor,
           ' crosses ',
           refs.locations.the_marshal_s_waters,

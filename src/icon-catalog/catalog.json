@@ -81583,6 +81583,7 @@
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -137249,6 +137250,7 @@
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -137875,6 +137877,7 @@
         "src/data/beasts/giant-spider.ts",
         "src/data/beasts/mimic-chest.ts",
         "src/data/beasts/otyugh.ts",
+        "src/data/beasts/polar-serpent.ts",
         "src/data/beasts/rust-monster.ts",
         "src/data/beasts/sir-fabulous-divine-steed.ts",
         "src/data/beasts/sir-fabulous.ts",
@@ -138497,6 +138500,7 @@
         "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/scenes/we-hope-you-ll-be-back.ts",
         "src/lib/outcome-icons.tsx"
@@ -192625,6 +192629,7 @@
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/event-icons.tsx",
@@ -192790,6 +192795,7 @@
       "usedIn": [
         "src/components/library/library-ability-card.tsx",
         "src/data/beasts/displacer-beast.ts",
+        "src/data/beasts/polar-serpent.ts",
         "src/data/beasts/wolfie.ts",
         "src/data/library/monsters/acquisitions-incorporated.ts",
         "src/data/library/monsters/adventure-atlas-the-mortuary.ts",
@@ -215738,6 +215744,7 @@
         "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/vehicles/little-purple.ts",
         "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx",
@@ -215805,6 +215812,7 @@
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-helm.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/scenes/whose-ship-now.ts",
         "src/data/sessions/the-tempest-bargain.ts",
@@ -237410,6 +237418,7 @@
       "usedIn": [
         "src/data/beasts/displacer-beast.ts",
         "src/data/beasts/otyugh.ts",
+        "src/data/beasts/polar-serpent.ts",
         "src/data/library/monsters/acquisitions-incorporated.ts",
         "src/data/library/monsters/adventure-with-muk.ts",
         "src/data/library/monsters/adventures-in-the-forgotten-realms-deepest-night.ts",

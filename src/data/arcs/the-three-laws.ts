@@ -43,6 +43,11 @@ export default createArc({
   ],
   plots: [
     {
+      name: 'Forced down to the sea',
+      hook: [['A silent storm of mist stands across the sky. Do they go over it, or under it?']],
+      scene: refs.scenes.the_mist_storm,
+    },
+    {
       name: 'A fleet on an empty sea',
       hook: [
         [
