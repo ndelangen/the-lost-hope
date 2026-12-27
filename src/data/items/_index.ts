@@ -30,6 +30,7 @@ import phoenix_feather from './phoenix-feather.ts'
 import pocket_holy_text_of_grimgor from './pocket-holy-text-of-grimgor.ts'
 import purple_dragon_horn from './purple-dragon-horn.ts'
 import rare_dragon_scales from './rare-dragon-scales.ts'
+import raw_meat from './raw-meat.ts'
 import ring_of_hunger from './ring-of-hunger.ts'
 import ring_of_spell_storing from './ring-of-spell-storing.ts'
 import robertos_map_pages from './robertos-map-pages.ts'
@@ -76,6 +77,7 @@ export default {
   phoenix_feather,
   purple_dragon_horn,
   rare_dragon_scales,
+  raw_meat,
   robertos_map_pages,
   letter_from_the_father,
   the_hand_s_directive_on_jim,

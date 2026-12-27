@@ -178764,7 +178764,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/meat.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/raw-meat.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiMeatCleaver",
@@ -261822,6 +261825,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
       "usedIn": [
+        "src/components/dm/bags/bag-board.tsx",
         "src/components/player-sheet/bag-tab.tsx"
       ]
     },
@@ -265660,6 +265664,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/book-open",
       "usedIn": [
+        "src/components/dm/dm-quick-links.tsx",
         "src/components/dm/encounter/dm-screen.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx"
       ]
@@ -271468,6 +271473,7 @@
       "sourceUrl": "https://lucide.dev/icons/chevron-down",
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
+        "src/components/dm/bags/bag-board.tsx",
         "src/components/player-sheet/layout.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/player-sheet/slot-line.tsx",
@@ -288649,8 +288655,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/gift",
       "usedIn": [
-        "src/components/dm/players/give-panel.tsx",
-        "src/components/dm/players/pc-row.tsx"
+        "src/components/dm/players/buy-panel.tsx"
       ]
     },
     {
@@ -302143,6 +302148,7 @@
       "sourceUrl": "https://lucide.dev/icons/minus",
       "usedIn": [
         "src/components/deck-table.tsx",
+        "src/components/dm/bags/bag-board.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/players/pc-row.tsx",
@@ -308600,6 +308606,7 @@
       "sourceUrl": "https://lucide.dev/icons/plus",
       "usedIn": [
         "src/components/deck-table.tsx",
+        "src/components/dm/bags/bag-board.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/encounter/preset-buttons.tsx",
@@ -328500,6 +328507,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/undo-2",
       "usedIn": [
+        "src/components/dm/bags/change-line.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
         "src/components/player-sheet/action-detail.tsx",
@@ -332703,6 +332711,7 @@
       "usedIn": [
         "src/components/campaign-shell.tsx",
         "src/components/deck-table.tsx",
+        "src/components/dm/bags/bag-audit.tsx",
         "src/components/dm/dm-effects-panel.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/combat-status.tsx",

@@ -1,10 +1,8 @@
 import { Gift } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
-import { Select } from '#/components/ui/select'
-import { COIN_NAMES, COINS, type Coin } from '#/lib/player-sheet'
 
 type Hit = { id: string; name: string }
 
@@ -61,86 +59,6 @@ function ItemPicker<Entry extends Hit>({
 }
 
 const heading = 'text-sm font-semibold'
-
-/**
- * Treasure for one PC: an item from the campaign's list, or coins. The find goes to this PC, who
- * shares it out from their own sheet.
- */
-export function PcGivePanel<Entry extends Hit>({
-  name,
-  search,
-  onGiveItem,
-  onGiveCoins,
-  said,
-  held,
-}: {
-  name: string
-  search: ((query: string) => readonly Entry[]) | undefined
-  onGiveItem: (entry: Entry) => void
-  onGiveCoins: (amount: string, coin: Coin) => void
-  /** What the last gift did. */
-  said?: string
-  /** What the PC carries now. */
-  held?: ReactNode
-}) {
-  const [amount, setAmount] = useState('')
-  const [coin, setCoin] = useState<Coin>('gp')
-  return (
-    <div className="grid gap-3">
-      <div className="grid gap-3 @2xl:grid-cols-2 @2xl:gap-6">
-        <div className="grid content-start gap-2">
-          <h4 className={heading}>Give {name} an item</h4>
-          <ItemPicker
-            label={`Item for ${name}`}
-            search={search}
-            hitText={(entry) => entry.name}
-            onPick={onGiveItem}
-          />
-        </div>
-        <form
-          className="grid content-start gap-2"
-          onSubmit={(event) => {
-            event.preventDefault()
-            onGiveCoins(amount, coin)
-            setAmount('')
-          }}
-        >
-          <h4 className={heading}>Give {name} coins</h4>
-          <div className="flex gap-2">
-            <Input
-              inputMode="numeric"
-              aria-label={`Coins for ${name}`}
-              placeholder="How many…"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value.replace(/\D/g, ''))}
-              className="w-28"
-            />
-            <Select
-              aria-label="Which coins"
-              value={coin}
-              onChange={(event) => setCoin(event.target.value as Coin)}
-              containerClassName="w-32"
-              className="h-9"
-            >
-              {COINS.map((kind) => (
-                <option key={kind} value={kind}>
-                  {COIN_NAMES[kind]}
-                </option>
-              ))}
-            </Select>
-            <Button size="sm" variant="primary" type="submit" className="h-9" disabled={!amount}>
-              Give
-            </Button>
-          </div>
-        </form>
-      </div>
-      <output className="text-muted-foreground block min-h-5 text-sm">
-        {said ?? `It lands on ${name}’s sheet; they share it out themselves.`}
-      </output>
-      {held}
-    </div>
-  )
-}
 
 /**
  * A PC buys an item with DM tokens: the DM sets the price agreed at the table, then picks the

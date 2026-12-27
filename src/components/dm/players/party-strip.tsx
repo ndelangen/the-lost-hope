@@ -20,7 +20,7 @@ export function PartyStrip({ rows }: { rows: readonly PartyRow[] }) {
           to="/dm/players"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
         >
-          Sheets, effects and treasure <ArrowRight aria-hidden className="size-4" />
+          Sheets and effects <ArrowRight aria-hidden className="size-4" />
         </Link>
       </div>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2">

@@ -16,6 +16,11 @@ const PlayersScreenChunk = lazy(() =>
     default: module.PlayersScreen,
   })),
 )
+const BagsScreenChunk = lazy(() =>
+  import('#/components/live-store/bags-screen').then((module) => ({
+    default: module.BagsScreen,
+  })),
+)
 const FightSheetsChunk = lazy(() =>
   import('#/components/live-store/fight-sheets').then((module) => ({
     default: module.FightSheetsFeed,
@@ -33,6 +38,17 @@ export function LivePlayersScreen(props: ComponentProps<typeof PlayersScreenChun
     <ClientOnly fallback={null}>
       <Suspense fallback={null}>
         <PlayersScreenChunk {...props} />
+      </Suspense>
+    </ClientOnly>
+  )
+}
+
+/** Every PC's bag and purse for the DM to edit, with the log of what changed them. */
+export function LiveBagsScreen(props: ComponentProps<typeof BagsScreenChunk>) {
+  return (
+    <ClientOnly fallback={null}>
+      <Suspense fallback={null}>
+        <BagsScreenChunk {...props} />
       </Suspense>
     </ClientOnly>
   )
