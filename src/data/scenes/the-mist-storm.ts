@@ -177,7 +177,7 @@ export default createScene({
             'They have no ranged attacks. They fly out of the mist, bite, coil around someone warm and squeeze, and slip back into the white between turns. Beyond about 30 feet nobody can see them, which keeps the party from shooting them on the way in.',
           ],
           [
-            'While one holds somebody it stays on deck, a clear target. Hitting it carries no penalty and no risk to the one it holds; only area spells catch both. For a scare, it can fly off with its victim at half speed, 20 feet a turn: kill it then and they fall.',
+            'While one holds somebody it stays on deck, a clear target. Attacking it carries no penalty, but on a natural 1 the attack hits the friend it holds instead, for normal damage. Area spells catch both. For a scare, it can fly off with its victim at half speed, 20 feet a turn: kill it then and they fall.',
           ],
           ['They ignore ', refs.pcs.auren, ' until he hurts them: he is not warm.'],
           ['Fire does them double damage. A big fire on deck draws them to it.'],
