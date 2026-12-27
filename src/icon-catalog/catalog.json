@@ -81583,6 +81583,7 @@
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -117436,6 +117437,7 @@
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -120514,6 +120516,7 @@
       "usedIn": [
         "src/data/organizations/adventurers-guild.ts",
         "src/data/scenes/boarded-by-the-battle-cruiser.ts",
+        "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
@@ -128728,6 +128731,7 @@
         "src/data/scenes/boozy-asks-cassian-about-the-dead.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/questions-for-light.ts",
+        "src/data/scenes/the-bard-s-new-song.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx"
       ]
@@ -137244,7 +137248,9 @@
       "sourceUrl": "https://game-icons.net/1x1/sbed/falling.html",
       "usedIn": [
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -137871,6 +137877,7 @@
         "src/data/beasts/giant-spider.ts",
         "src/data/beasts/mimic-chest.ts",
         "src/data/beasts/otyugh.ts",
+        "src/data/beasts/polar-serpent.ts",
         "src/data/beasts/rust-monster.ts",
         "src/data/beasts/sir-fabulous-divine-steed.ts",
         "src/data/beasts/sir-fabulous.ts",
@@ -138490,8 +138497,10 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/feathered-wing.html",
       "usedIn": [
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/scenes/we-hope-you-ll-be-back.ts",
         "src/lib/outcome-icons.tsx"
@@ -154489,6 +154498,7 @@
       "usedIn": [
         "src/data/organizations/the-eyeless-hand.ts",
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -171812,6 +171822,7 @@
         "src/data/events/n2-e215.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/event-icons.tsx",
@@ -177146,6 +177157,7 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -192616,9 +192628,11 @@
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/scenes/the-rustmoor-job-board.ts",
         "src/data/scenes/welcomed-like-royalty.ts",
         "src/lib/event-icons.tsx",
@@ -192784,6 +192798,7 @@
       "usedIn": [
         "src/components/library/library-ability-card.tsx",
         "src/data/beasts/displacer-beast.ts",
+        "src/data/beasts/polar-serpent.ts",
         "src/data/beasts/wolfie.ts",
         "src/data/library/monsters/acquisitions-incorporated.ts",
         "src/data/library/monsters/adventure-atlas-the-mortuary.ts",
@@ -198417,6 +198432,7 @@
       "usedIn": [
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
+        "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/hex-is-waiting.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
@@ -207799,6 +207815,7 @@
         "src/data/events/n2-e143.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/lib/event-icons.tsx",
@@ -212663,6 +212680,7 @@
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
+        "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/event-icons.tsx",
         "src/lib/item-icons.tsx",
@@ -215726,7 +215744,10 @@
         "src/data/locations/tempest-sky-bridge-landing.ts",
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/crowy-catches-up.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/vehicles/little-purple.ts",
         "src/lib/location-icons.tsx",
         "src/lib/outcome-icons.tsx",
@@ -215794,6 +215815,7 @@
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/scenes/the-helm.ts",
+        "src/data/scenes/the-mist-storm.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
         "src/data/scenes/whose-ship-now.ts",
         "src/data/sessions/the-tempest-bargain.ts",
@@ -232477,6 +232499,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/surprised.html",
       "usedIn": [
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
@@ -237398,6 +237421,7 @@
       "usedIn": [
         "src/data/beasts/displacer-beast.ts",
         "src/data/beasts/otyugh.ts",
+        "src/data/beasts/polar-serpent.ts",
         "src/data/library/monsters/acquisitions-incorporated.ts",
         "src/data/library/monsters/adventure-with-muk.ts",
         "src/data/library/monsters/adventures-in-the-forgotten-realms-deepest-night.ts",

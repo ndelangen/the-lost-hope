@@ -104,6 +104,13 @@ export default createArc({
       ],
       scene: refs.scenes.the_bard_s_new_song,
       events: [refs.events.n2_e228],
+      notes: [
+        [
+          'If she left the tavern without a fight, ',
+          refs.pcs.cassian_veyl,
+          ' carries one of a pair of linked pages and she has the other, so they can write to each other.',
+        ],
+      ],
     },
     {
       name: 'A price on their heads',

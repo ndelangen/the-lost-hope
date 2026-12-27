@@ -16,7 +16,6 @@ export default createScene({
     refs.npcs.tempest_soldier,
     refs.npcs.bessy,
     refs.npcs.stefanio,
-    refs.npcs.esia,
     refs.npcs.hollin_slowbough,
     refs.npcs.corwin_hale,
     refs.npcs.onana_tempest,
@@ -198,9 +197,11 @@ export default createScene({
             [
               'At ',
               refs.locations.skynet_airship_shipyard,
-              ', ',
+              ', three hulls are going up under a military foreman. ',
               refs.npcs.esia,
-              ' is overseeing three hulls. ',
+              ' is dead (',
+              refs.scenes.leaving_the_sky_islands,
+              '), and nobody says her name. ',
               refs.npcs.hollin_slowbough,
               ' stands at the gate: he repeats a name back before he answers, as always, then: “No visitors… while the yard is… at war. Come back… in a season. Or two.”',
             ],
@@ -322,8 +323,10 @@ export default createScene({
       response: [
         [
           'Run ',
+          refs.scenes.the_mist_storm,
+          ', then ',
           refs.scenes.a_fleet_on_an_empty_sea,
-          '. Leaving in the morning, they fly south all day, and dusk falls before the coast: they lose their bearings, as written there.',
+          '. Leaving in the morning, they meet the storm late in the day, so it is still dusk when they come down to the sea.',
         ],
         [
           'The smoke trail of the fortress is scattered by the next morning: after the first night it cannot be followed.',

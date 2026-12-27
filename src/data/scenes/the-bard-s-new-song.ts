@@ -379,7 +379,7 @@ export default createScene({
             [
               'She does not say how the Father knows, or whether ',
               refs.pcs.jim,
-              ' is alive. She lets them keep the letter, gets up and walks out, and counts on nobody risking the room to stop her.',
+              ' is alive. She lets them keep the letter. When the talk is done, play I’ll be seeing you below.',
             ],
           ],
         },
@@ -455,16 +455,16 @@ export default createScene({
             ],
           ],
         },
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [['So are we fighting? Believe it or not, I’m not too eager to level this place.']],
+        },
       ],
       outcomes: [
         {
           icon: 'gi/GiHand',
           when: [['They back down.']],
-          response: [
-            [
-              'She finishes her drink at last, leaves a coin for the bard, and walks out through the front door.',
-            ],
-          ],
+          response: [['Play I’ll be seeing you below.']],
         },
         {
           icon: 'gi/GiCrossedSwords',
@@ -523,6 +523,94 @@ export default createScene({
           ],
         ],
       },
+    },
+    {
+      title: 'I’ll be seeing you',
+      onlyIf: [[refs.npcs.ilsa_corrow, ' leaves without a fight.']],
+      lines: [
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [['I’ll make my exit then. I’ll be seeing you.']],
+        },
+        {
+          do: [
+            [
+              'She finishes her drink at last, leaves a coin for the bard, and squeezes past ',
+              refs.pcs.cassian_veyl,
+              ' on her way to the front door.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'As she passes, she slips a folded page into the jacket of ',
+              refs.pcs.cassian_veyl,
+              '. Say only that she squeezes past, and ask for no roll. Let him find it later, when he reaches into his pocket or takes the jacket off.',
+            ],
+            [
+              'The page is one of a pair of ',
+              libraryRefs.magicItems.scrolls_of_correspondence,
+              ', and she keeps the other. What one of them writes appears on both pages, up to 75 words at a time, as long as both are on the same plane. She knows whether anyone is carrying his.',
+            ],
+            [
+              'She is still their enemy. She writes to tease him and to learn what they are up to, and she may lie. Whether he tells the others is up to his player.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiHand',
+          when: [['Someone says they are watching her hands, or he checks his pockets at once.']],
+          response: [
+            ['They catch it: there is a folded page in his jacket. She is already at the door.'],
+          ],
+        },
+        {
+          icon: 'gi/GiSecretBook',
+          when: [[refs.pcs.cassian_veyl, ' unfolds the page.']],
+          response: [['It is blank on both sides. It is good vellum, too good for this town.']],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['He writes something on it.']],
+          response: [
+            [
+              'His words stay. A moment later, new ones appear below them in a neat hand: “There you are, handsome.” From here, play her live.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiShrug',
+          when: [['He leaves it blank.']],
+          response: [
+            [
+              'In a quiet moment, whenever it suits you, words appear by themselves: “Eight thousand gold, and I had my hand in your pocket. Sleep well, handsome.”',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiDoubleFaceMask',
+          when: [['They have traded a few lines, or he has kept the page for a while.']],
+          response: [
+            ['A longer message fills the page:'],
+            ['“I’m thankful in a way. In some funny way, I’m alive thanks to you.'],
+            [
+              'If you hadn’t been there, near death (so helpless!), my threat wouldn’t have had enough impact for that paladin to let me go.',
+            ],
+            ['I get it, we’re enemies, but we could forget that for one evening, perhaps?'],
+            [
+              'We all have our motives, and not every encounter needs to result in death saving throws, Cassian.”',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiCancel',
+          when: [['They destroy it.']],
+          response: [['Her page loses its magic as well, so she knows. That is an answer too.']],
+        },
+      ],
     },
     {
       title: 'The navy men',

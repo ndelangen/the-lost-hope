@@ -31,7 +31,7 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
   ...libraryImageSources.map((source) => ({
     ...source,
     // Creature and item art is square, and campaign beasts and items use it as their avatar.
-    role: /^\/assets\/library\/(monsters|items)\//.test(source.logicalSource)
+    role: /^\/assets\/library\/(monsters|creatures|items)\//.test(source.logicalSource)
       ? ('avatar' as const)
       : ('illustration' as const),
     maxWidth: 768,
