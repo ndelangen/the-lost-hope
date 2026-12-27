@@ -30,12 +30,9 @@ export function UndoToast({
     >
       <output
         ref={ENTER.toast}
-        className="bg-foreground text-background pointer-events-auto flex w-full max-w-[536px] items-center gap-2.5 rounded-2xl py-2 pr-2 pl-3.5 text-sm font-semibold shadow-[0_10px_30px_rgb(0_0_0/0.5)] md:max-w-[520px]"
+        className="bg-foreground text-background pointer-events-auto grid w-full max-w-[536px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 rounded-2xl py-2 pr-2 pl-3.5 text-sm font-semibold shadow-[0_10px_30px_rgb(0_0_0/0.5)] md:max-w-[520px]"
       >
-        <span className="min-w-0 flex-1">
-          {message}
-          {note ? <span className="block text-[13px] font-normal opacity-80">{note}</span> : null}
-        </span>
+        <span className="min-w-0">{message}</span>
         {onUndo ? (
           <button
             type="button"
@@ -44,6 +41,12 @@ export function UndoToast({
           >
             <Undo2 aria-hidden className="size-5" /> Undo
           </button>
+        ) : null}
+        {/* The note runs the toast's whole width, under the Undo button too: fewer, longer lines. */}
+        {note ? (
+          <span className="col-span-2 pt-1 pr-1.5 pb-0.5 text-[13px] font-normal opacity-80">
+            {note}
+          </span>
         ) : null}
       </output>
     </div>

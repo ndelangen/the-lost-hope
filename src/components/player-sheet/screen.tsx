@@ -850,8 +850,7 @@ function PlaySheet({
               { said: toast.message, veiled: toast.veiled },
               !settings.showDeathSaves,
             )}
-            // A rule to remember is help: with help off the toast says only what was done.
-            note={help ? toast.note : undefined}
+            note={toast.note}
             aboveDock={hpControl === 'dock'}
             onUndo={toast.undo === undefined ? undefined : () => undo(toast.undo!)}
           />
