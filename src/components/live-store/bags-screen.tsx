@@ -1,22 +1,19 @@
-import { Link } from '@tanstack/react-router'
 import { useMutation, useQuery } from 'convex/react'
 import { Undo2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
-import {
-  BagBoard,
-  type BoardActions,
-  type BoardSlot,
-  type OpenRow,
-} from '#/components/dm/bags/bag-board'
 import { BagChanges, type TakeBackAsk } from '#/components/dm/bags/bag-changes'
+import { ItemPanel, type NowActions, type NowBag } from '#/components/dm/bags/bag-parts'
 import { BagStories, type StoryRow } from '#/components/dm/bags/bag-stories'
+import { NowByBag } from '#/components/dm/bags/now-by-bag'
+import { NowByItem } from '#/components/dm/bags/now-by-item'
 import { EntityReference } from '#/components/entity-reference'
 import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
 import { Select } from '#/components/ui/select'
+import campaignItems from '#/data/items/_index'
 import vehicleRecords from '#/data/vehicles/_index'
 import {
   bagPeriods,
@@ -40,6 +37,7 @@ import {
   vehicleOf,
 } from '#/lib/bag-owners'
 import { resolveRef } from '#/lib/campaign'
+import { itemLooks, shelves, tilesByKind } from '#/lib/dm-bag-looks'
 import {
   addToBag,
   attuneInBag,
@@ -47,7 +45,6 @@ import {
   changeCoins,
   changeList,
   changeRowId,
-  handCoins,
   handItem,
   holdersOf,
   itemFactsOf,
@@ -66,11 +63,12 @@ import { ItemIcon } from '#/lib/item-icons'
 import { fetchPlayFile, PLAY_CATALOGUE_PATH, type PlayCatalogue } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import { ON_YOU } from '#/lib/player-sheet'
+import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import {
-  CATALOGUE_TYPE_LABELS,
-  searchCatalogue,
-  type CatalogueEntry,
-} from '#/lib/player-sheet-catalogue'
+  libraryRecords,
+  loadLibraryIndex,
+  type LibraryIndexRecord,
+} from '#/lib/published-library-data'
 import { cn } from '#/lib/utils'
 
 import { api } from '../../../convex/_generated/api'
@@ -96,8 +94,8 @@ export type BagsSearch = {
   dm?: true
   /** The changes narrowed to one item, by its id. */
   item?: string
-  /** The ship's hold is open on the board. */
-  hold?: true
+  /** Temporary, while two layouts of Now are tried: by bag (`a`, the default) or by item. */
+  layout?: 'a' | 'b'
 }
 
 type Props = {
@@ -138,7 +136,9 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const send = useMutation(api.sheets.changeSeveral)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
   const [now, setNow] = useState(() => Date.now())
-  const [open, setOpen] = useState<OpenRow>()
+  /** The item whose panel is open on Now, by its id. */
+  const [openItem, setOpenItem] = useState<string>()
+  const [library, setLibrary] = useState<readonly LibraryIndexRecord[]>([])
   const [said, setSaid] = useState<{ text: string; refused?: boolean }>()
   const [done, setDone] = useState<readonly Done[]>([])
   const undoing = useRef(false)
@@ -147,6 +147,10 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   useEffect(() => {
     void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(setCatalogue)
   }, [])
+  // The library's item entries bring the pictures; the bags show without them until they load.
+  useEffect(() => {
+    void loadLibraryIndex(['items']).then(() => setLibrary(libraryRecords(['items'])))
+  }, [])
   // The newest period starts and ends by the clock, also on a page left open.
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60_000)
@@ -154,6 +158,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   }, [])
 
   const facts = useMemo(() => itemFactsOf(catalogue), [catalogue])
+  const looks = useMemo(() => itemLooks({ items: campaignItems, library }), [library])
   const periods = useMemo(() => bagPeriods(sessions, now), [sessions, now])
   const period = periodOf(periods, search.period)
   const lines = useMemo(() => logLines(entries ?? []), [entries])
@@ -172,16 +177,11 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     return sheet && { owner, short, inventory: sheet.inventory, coins: sheet.coins }
   }
   const find = search.find?.trim() ?? ''
-  const slots: BoardSlot[] = OWNERS.map((owner) => {
+  // A character without a stored sheet has no bag to show.
+  const columns = OWNERS.flatMap((owner) => {
     const held = holder(owner.key)
-    return held
-      ? boardColumn(owner, held, facts, { find })
-      : { owner: owner.key, ...owner, missing: true }
+    return held ? [boardColumn(owner, held, facts, { find })] : []
   })
-  const columns = slots.flatMap((slot) => ('missing' in slot ? [] : [slot]))
-  const shownOwner = OWNERS.some((owner) => owner.key === search.owner)
-    ? search.owner!
-    : (OWNERS[0]?.key ?? '')
 
   // --- Writing ---------------------------------------------------------------------------------
 
@@ -267,18 +267,10 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   // --- Now -------------------------------------------------------------------------------------
 
-  const actions: BoardActions = {
-    onOpen: setOpen,
-    onPickOwner: (owner) => onSearch({ owner }),
-    onFold: (folded) => onSearch({ hold: folded ? undefined : true }),
+  const actions: NowActions = {
     onAdd: (owner, item) =>
       on(owner, (held) => addToBag(held, item, facts(item), ON_YOU, newContainerId)),
     onCoins: (owner, coin, typed) => on(owner, (held) => changeCoins(held, coin, typed)),
-    onHandCoins: (owner, to, coin, typed) =>
-      on(owner, (held) => {
-        const taker = holder(to)
-        return taker && handCoins(held, taker, coin, typed)
-      }),
     onCount: (owner, id, count) =>
       on(owner, (held) => setCount(held, id, count, kindOf(owner, id))),
     onRemove: (owner, id, contents) =>
@@ -298,25 +290,34 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       }),
     onHistory: (owner, item) =>
       onSearch({ place: 'changes', owner, item, dm: true, period: 'all' }),
-    onDropRow: (from, to) => {
-      if (from.owner !== to.owner) {
-        const entry = holder(from.owner)?.inventory.find((candidate) => candidate.id === from.id)
-        if (entry) actions.onHand(from.owner, from.id, to.owner, entry.count)
-      } else if (to.place) actions.onMove(from.owner, from.id, to.place)
-    },
   }
 
-  const openHolder = open && holder(open.owner)
-  const openColumn = open && columns.find((column) => column.owner === open.owner)
-  const places =
-    open && openHolder && openColumn && open.id !== 'purse'
-      ? placesFor(openHolder, openColumn, open.id)
-      : []
+  const bags: NowBag[] = columns.map((column) => ({
+    owner: column.owner,
+    name: column.short,
+    ship: column.ship,
+    ...(column.avatar ? { avatar: column.avatar } : {}),
+    coins: column.coins,
+    kinds: tilesByKind(column, looks),
+  }))
+  // The open item in every bag that has it, whatever the find hides.
+  const panelEntries = openItem
+    ? OWNERS.flatMap((owner) => {
+        const held = holder(owner.key)
+        const face = bags.find((bag) => bag.owner === owner.key)
+        if (!held || !face) return []
+        const column = boardColumn(owner, held, facts)
+        return tilesByKind(column, looks)
+          .flatMap((group) => group.tiles)
+          .filter((tile) => tile.item === openItem)
+          .map((tile) => ({ face, tile, places: placesFor(held, column, tile.id) }))
+      })
+    : []
 
   const search8 = (query: string) =>
     searchCatalogue(catalogue as readonly CatalogueEntry[], query)
       .slice(0, 8)
-      .map((hit) => ({ id: hit.id, name: hit.name, type: CATALOGUE_TYPE_LABELS[hit.type] }))
+      .map((hit) => ({ id: hit.id, name: hit.name, look: looks(hit.id) }))
   const holders = find ? holdersOf(columns, find) : []
 
   // --- Changes ---------------------------------------------------------------------------------
@@ -383,7 +384,12 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const shown = search.place
 
   return (
-    <div className="@container grid grid-cols-[minmax(0,1fr)] gap-3 pb-24">
+    <div
+      className={cn(
+        '@container grid grid-cols-[minmax(0,1fr)] gap-3 pb-24',
+        shown === undefined && openItem && 'pr-[22rem]',
+      )}
+    >
       <div className="flex flex-wrap items-center gap-2">
         <fieldset
           aria-label="Place"
@@ -443,8 +449,30 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
             className="w-56"
           />
         )}
+        {/* Temporary: goes with the layout that loses. */}
+        {shown === undefined ? (
+          <fieldset aria-label="Layout" className="ml-auto flex items-center gap-1 text-xs">
+            <span className="text-muted-foreground">Try:</span>
+            {(['a', 'b'] as const).map((layout) => (
+              <button
+                key={layout}
+                type="button"
+                aria-pressed={(search.layout ?? 'a') === layout}
+                onClick={() => onSearch({ layout, owner: undefined })}
+                className={cn(
+                  'cursor-pointer rounded-md border px-2 py-1 font-semibold',
+                  (search.layout ?? 'a') === layout
+                    ? 'border-primary bg-accent'
+                    : 'border-border text-muted-foreground',
+                )}
+              >
+                {layout === 'a' ? 'A · by bag' : 'B · by item'}
+              </button>
+            ))}
+          </fieldset>
+        ) : null}
         {shown === undefined && find ? (
-          <p className="text-sm" aria-live="polite">
+          <p className="order-last w-full text-sm" aria-live="polite">
             {holders.length ? (
               <>
                 <span className="text-muted-foreground">Has it: </span>
@@ -518,7 +546,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           </p>
           <BagChanges
             list={list}
-            owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
+            looks={{ faces: bags, look: looks }}
             counts={counts}
             filters={{
               ...(search.owner ? { owner: search.owner } : {}),
@@ -540,24 +568,44 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         </>
       ) : (
         <>
-          <BagBoard
-            slots={slots}
-            shownOwner={shownOwner}
-            open={open}
-            places={places}
-            folded={!search.hold}
-            search={search8}
-            actions={actions}
-            filtering={Boolean(find)}
-          />
-          <p className="text-muted-foreground text-xs">
-            Drag an item onto a container to move it, or onto another character or the ship to hand
-            it over. Every row also opens the same actions as buttons. Effects and tokens are on{' '}
-            <Link to="/dm/players" className="underline underline-offset-2">
-              Players
-            </Link>
-            .
-          </p>
+          {search.layout === 'b' ? (
+            <NowByItem
+              bags={bags}
+              shelves={shelves(
+                columns.filter((column) => !search.owner || column.owner === search.owner),
+                looks,
+              )}
+              owner={search.owner}
+              openItem={openItem}
+              finding={Boolean(find)}
+              search={search8}
+              onPickOwner={(owner) => onSearch({ owner })}
+              onOpenItem={setOpenItem}
+              actions={actions}
+            />
+          ) : (
+            <NowByBag
+              bags={bags}
+              openOwner={search.owner}
+              openItem={openItem}
+              finding={Boolean(find)}
+              search={search8}
+              onOpenBag={(owner) => onSearch({ owner })}
+              onOpenItem={setOpenItem}
+              actions={actions}
+            />
+          )}
+          {openItem ? (
+            <ItemPanel
+              item={openItem}
+              name={facts(openItem).name}
+              look={looks(openItem)}
+              entries={panelEntries}
+              faces={bags}
+              actions={actions}
+              onClose={() => setOpenItem(undefined)}
+            />
+          ) : null}
         </>
       )}
 

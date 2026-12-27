@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { DmQuickLinks } from '#/components/dm/dm-quick-links'
 import { LiveBagsScreen } from '#/components/live-holdings'
 import { sortedSessions } from '#/lib/campaign'
 import { itemStories } from '#/lib/dm-item-stories'
@@ -19,8 +18,8 @@ const Search = z.strictObject({
   dm: z.literal(true).optional().catch(undefined),
   /** The changes narrowed to one item, by its id. */
   item: z.string().optional().catch(undefined),
-  /** The ship's hold is open. */
-  hold: z.literal(true).optional().catch(undefined),
+  /** Temporary, while two layouts of Now are tried: by bag (`a`, the default) or by item. */
+  layout: z.enum(['a', 'b']).optional().catch(undefined),
 })
 
 export const Route = createFileRoute('/dm/bags')({
@@ -47,7 +46,6 @@ function BagsRoute() {
   const navigate = Route.useNavigate()
   return (
     <div className="grid gap-3">
-      <DmQuickLinks stackAt="never" />
       <h1 className="text-2xl font-bold">Bags</h1>
       <LiveBagsScreen
         search={search}

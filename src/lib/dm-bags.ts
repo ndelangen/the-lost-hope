@@ -243,6 +243,10 @@ export type ChangeRow = {
   whose: string
   /** The bag to show it in. */
   owner: string
+  /** The bags it touched, to show their faces: one, or giver then taker. */
+  bags: readonly string[]
+  /** The item's id, for its picture; a purse step has none. */
+  item?: string
   /** "+10 Torch", "−3 Oil", "+500 gp", or "5 Rope" for a hand-over. */
   text: string
   tone: 'in' | 'out' | 'moved'
@@ -258,6 +262,7 @@ export type ChangeBulk = {
   when: string
   who: string
   whose: string
+  bags: readonly string[]
   /** A bag's very first entry in the log: what it held when recording began. */
   first: boolean
   rows: ChangeRow[]
@@ -334,6 +339,7 @@ export function changeList(
         : line.other
           ? `${name(line.owner)}, with ${name(line.other)}`
           : name(line.owner),
+      bags: line.to ? [line.owner, line.to] : [line.owner],
     }
     const rows = stepsOf(line).map((step): ChangeRow => {
       const [said] = stepTexts(step, facts)
@@ -344,7 +350,7 @@ export function changeList(
         owner: line.owner,
         text: said?.text ?? '',
         tone: line.to ? 'moved' : (said?.by ?? 0) > 0 ? 'in' : 'out',
-        ...(said?.item ? { name: facts(said.item).name } : {}),
+        ...(said?.item ? { item: said.item, name: facts(said.item).name } : {}),
         takenBack: line.taken.has(step.step ?? ''),
       }
     })

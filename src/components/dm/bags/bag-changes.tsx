@@ -1,9 +1,18 @@
-import { ChevronDown, Undo2, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Coins, Undo2, X } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '#/components/ui/button'
+import type { ItemLook } from '#/lib/dm-bag-looks'
 import type { ChangeBulk, ChangeList, ChangeRow } from '#/lib/dm-bags'
 import { cn } from '#/lib/utils'
+
+import { Face, ItemPicture, type BagFace } from './bag-parts'
+
+/** How the list shows who and what a change is about: the bags' faces and the items' pictures. */
+export type ChangeLooks = {
+  faces: readonly BagFace[]
+  look: (item: string) => ItemLook
+}
 
 /** A step the DM asked to take back that the bags no longer allow as it was logged. */
 export type TakeBackAsk = {
@@ -36,7 +45,7 @@ const chip = 'rounded-md border px-1.5 py-0.5 text-xs font-semibold tabular-nums
  */
 export function BagChanges({
   list,
-  owners,
+  looks,
   counts,
   filters,
   ask,
@@ -46,7 +55,7 @@ export function BagChanges({
   wider,
 }: {
   list: ChangeList
-  owners: readonly { owner: string; name: string }[]
+  looks: ChangeLooks
   /** How many rows each bag has in the period, whichever bag is picked. */
   counts: ReadonlyMap<string, number>
   filters: {
@@ -70,7 +79,8 @@ export function BagChanges({
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-1.5">
         <nav aria-label="Whose bag" className="flex flex-wrap gap-1.5">
-          {[{ owner: undefined, name: 'Everyone' }, ...owners].map(({ owner, name }) => {
+          {[undefined, ...looks.faces].map((face) => {
+            const owner = face?.owner
             const count = owner ? counts.get(owner) : undefined
             return (
               <button
@@ -79,13 +89,14 @@ export function BagChanges({
                 aria-pressed={filters.owner === owner}
                 onClick={() => onFilter({ owner })}
                 className={cn(
-                  'flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-sm font-semibold',
+                  'flex h-10 cursor-pointer items-center gap-1.5 rounded-full border py-1 pr-3 pl-1.5 text-sm font-semibold',
                   filters.owner === owner
                     ? 'border-primary bg-primary/10'
                     : 'border-border text-muted-foreground',
                 )}
               >
-                {name}
+                {face ? <Face face={face} className="size-7" /> : null}
+                {face?.name ?? 'Everyone'}
                 {count ? (
                   <span className="bg-muted rounded-full px-1.5 text-xs tabular-nums">{count}</span>
                 ) : null}
@@ -126,6 +137,7 @@ export function BagChanges({
                 key={entry.row.id}
                 row={entry.row}
                 ask={ask?.row === entry.row.id ? ask : undefined}
+                looks={looks}
                 onShowItem={onShowItem}
                 actions={actions}
               />
@@ -134,6 +146,7 @@ export function BagChanges({
                 key={entry.bulk.id}
                 bulk={entry.bulk}
                 ask={ask}
+                looks={looks}
                 onShowItem={onShowItem}
                 actions={actions}
               />
@@ -166,12 +179,14 @@ export function BagChanges({
 function Row({
   row,
   ask,
+  looks,
   nested,
   onShowItem,
   actions,
 }: {
   row: ChangeRow
   ask: TakeBackAsk | undefined
+  looks: ChangeLooks
   /** It is one of a folded change's rows, which says when and whose once. */
   nested?: boolean
   onShowItem: (owner: string, name: string) => void
@@ -187,16 +202,28 @@ function Row({
             </span>
             <span
               className={cn(
-                'w-44 shrink-0 text-sm',
+                'flex w-52 shrink-0 items-center gap-1.5 text-sm',
                 row.byPlayer ? 'font-semibold' : 'text-muted-foreground',
               )}
             >
+              <Whose bags={row.bags} faces={looks.faces} />
               {row.whose}
               {row.who === 'Player' ? null : (
                 <span className="text-xs font-normal"> · {row.who}</span>
               )}
             </span>
           </>
+        )}
+        {row.item ? (
+          <ItemPicture
+            look={looks.look(row.item)}
+            name={row.name ?? ''}
+            className={cn('size-9', row.takenBack && 'opacity-50')}
+          />
+        ) : (
+          <span className="text-muted-foreground flex size-9 items-center justify-center">
+            <Coins aria-hidden className="size-5" />
+          </span>
         )}
         {row.name ? (
           <button
@@ -268,11 +295,13 @@ function Row({
 function Bulk({
   bulk,
   ask,
+  looks,
   onShowItem,
   actions,
 }: {
   bulk: ChangeBulk
   ask: TakeBackAsk | undefined
+  looks: ChangeLooks
   onShowItem: (owner: string, name: string) => void
   actions: ChangeActions
 }) {
@@ -287,7 +316,8 @@ function Bulk({
         className="text-muted-foreground hover:text-foreground flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 text-left"
       >
         <span className="w-28 shrink-0 text-xs tabular-nums">{bulk.when}</span>
-        <span className="w-44 shrink-0 text-sm">
+        <span className="flex w-52 shrink-0 items-center gap-1.5 text-sm">
+          <Whose bags={bulk.bags} faces={looks.faces} />
           {bulk.whose}
           {bulk.who === 'Player' ? null : <span className="text-xs"> · {bulk.who}</span>}
         </span>
@@ -310,6 +340,7 @@ function Bulk({
               row={row}
               nested
               ask={ask?.row === row.id ? ask : undefined}
+              looks={looks}
               onShowItem={onShowItem}
               actions={actions}
             />
@@ -318,4 +349,17 @@ function Bulk({
       ) : null}
     </li>
   )
+}
+
+/** The faces of the bags a change touched: one, or giver, an arrow and taker. */
+function Whose({ bags, faces }: { bags: readonly string[]; faces: readonly BagFace[] }) {
+  return bags.map((owner, index) => {
+    const face = faces.find((candidate) => candidate.owner === owner)
+    return (
+      <span key={owner} className="flex shrink-0 items-center gap-1">
+        {index ? <ArrowRight aria-hidden className="size-3.5" /> : null}
+        {face ? <Face face={{ ...face, name: '' }} className="size-7" /> : null}
+      </span>
+    )
+  })
 }
