@@ -7,7 +7,9 @@ export default createScene({
   npcs: [refs.npcs.crowy],
   setup: [
     [
-      'Opens the next session, as ',
+      'Follows ',
+      refs.scenes.leaving_the_sky_islands,
+      ', as ',
       refs.vehicles.little_purple,
       ' leaves the sky islands after ',
       refs.events.n2_e233,
