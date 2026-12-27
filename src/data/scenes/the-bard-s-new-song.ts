@@ -1,3 +1,4 @@
+import { refs as libraryRefs } from '#/data/generated/library-refs.ts'
 import { refs } from '#/data/generated/refs.ts'
 import { create as createScene } from '#/definitions/scene.ts'
 
@@ -11,6 +12,7 @@ export default createScene({
     refs.npcs.hagel_boos,
     refs.npcs.flyn_etchersen,
     refs.npcs.jake_kinner,
+    refs.npcs.ilsa_corrow,
   ],
   setup: [
     [
@@ -38,6 +40,10 @@ export default createScene({
       ' has never heard of ',
       refs.pcs.jim,
       ' and believes every word is his own. He is honest, and no magic is on him to find.',
+    ],
+    [
+      refs.npcs.ilsa_corrow,
+      ' is in the tavern too, disguised, to watch the party. She did not come to fight. Whether anyone notices her is up to the players, and the evening works just as well if nobody does.',
     ],
   ],
   beats: [
@@ -235,6 +241,262 @@ export default createScene({
           ],
         },
       ],
+    },
+    {
+      title: 'The stranger in the corner',
+      lines: [
+        {
+          do: [
+            [
+              'Through the whole song every face was turned to the hearth, except one. In the far corner a grey-haired dock woman in an oilskin coat was watching the party instead. The drink in front of her is still full.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'She is ',
+              refs.npcs.ilsa_corrow,
+              '. She drank a disguise potion before she came in. It works like ',
+              libraryRefs.spells.disguise_self,
+              ' and lasts an hour, or until she wants it to end.',
+            ],
+            [
+              'Say it once, in passing, and move on. Do not ask for a roll: let a player decide to look closer.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiShrug',
+          when: [['Nobody pays her any attention.']],
+          response: [
+            [
+              'She listens for a while and leaves. Where she sat, the full glass is frozen solid, and a small empty vial lies beside it. The ice is a hint for later: her Cone of Cold froze ',
+              refs.npcs.durgan_ashfang,
+              '.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiMagnifyingGlass',
+          when: [['Someone studies her, or touches her.']],
+          response: [
+            [
+              'Studying her is an Intelligence (',
+              refs.rules.investigation,
+              ') check, DC 14. On a success they see through the potion: ',
+              refs.npcs.ilsa_corrow,
+              '. A hand on her arm feels the long coat she really wears, not oilskin.',
+            ],
+            ['On a failure she lifts her glass to them and does not drink.'],
+          ],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['They sit down with her, or recognise her and talk.']],
+          response: [['Play A letter from the Father below.']],
+        },
+        {
+          icon: 'gi/GiCrossedSwords',
+          when: [['They threaten her, or reach for a weapon.']],
+          response: [['Play You want to fight? Here? below.']],
+        },
+      ],
+    },
+    {
+      title: 'A letter from the Father',
+      onlyIf: [['The party talks to ', refs.npcs.ilsa_corrow, ' instead of threatening her.']],
+      lines: [
+        {
+          do: [
+            [
+              'She stays calm, and asks how the warlock is healing. Then she takes a folded letter from her coat and slides it across the table. The ink is clean and the handwriting precise.',
+            ],
+          ],
+        },
+        {
+          say: [
+            ['To the Fingers, and to anyone who can hold a knife,'],
+            ['Two names.'],
+            [refs.pcs.devan, '. ', refs.pcs.cassian_veyl, '.'],
+            ['Eight thousand gold for each. The others are of no interest.'],
+            ['Do not mistake this for anger. It is accounting.'],
+            ['— ', refs.npcs.the_father],
+          ],
+        },
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [['I guess it’s a good thing the robot here doesn’t sleep?']],
+        },
+        {
+          note: [
+            [
+              'She means ',
+              refs.pcs.auren,
+              ', and she is right: he does not sleep. But this same night he is called away while the others are asleep, in ',
+              refs.scenes.light_walks_auren_through_fajanet,
+              '. Let the players discover for themselves that nobody was standing watch.',
+            ],
+            [
+              'Do not tell the players why it is these two, and do not confirm a guess. It is their puzzle. ',
+              refs.pcs.fix,
+              ' gives them the next clue the evening after, when she says that they still care about ',
+              refs.pcs.jim,
+              '.',
+            ],
+            [
+              refs.pcs.devan,
+              ' and ',
+              refs.pcs.cassian_veyl,
+              ' are on the list because they are the two who kept their bond in ',
+              refs.events.n2_e207,
+              '. ',
+              refs.pcs.swift_starblade,
+              ' lost his and ',
+              refs.pcs.auren,
+              ' never met ',
+              refs.pcs.jim,
+              ', so there is no price on them.',
+            ],
+            [
+              'She does not say how the Father knows, or whether ',
+              refs.pcs.jim,
+              ' is alive. She lets them keep the letter, gets up and walks out, and counts on nobody risking the room to stop her.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiPuzzle',
+          when: [['They ask why it is only ', refs.pcs.devan, ' and ', refs.pcs.cassian_veyl, '.']],
+          response: [
+            [
+              refs.npcs.ilsa_corrow,
+              ': “You really don’t know? Oh, that’s delightful.” She says no more about it.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['They ask why she is showing them this, or whether she came to collect.']],
+          response: [
+            [
+              refs.npcs.ilsa_corrow,
+              ': “Tonight? No. I just wanted to see your faces when you read it.”',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiCrossedSwords',
+          when: [['They try to stop her from leaving.']],
+          response: [['Play You want to fight? Here? below.']],
+        },
+      ],
+    },
+    {
+      title: 'You want to fight? Here?',
+      onlyIf: [['The party threatens ', refs.npcs.ilsa_corrow, ' or is about to attack her.']],
+      lines: [
+        {
+          do: [
+            ['She drops the disguise. She does not stand up, and she does not raise her voice.'],
+          ],
+        },
+        {
+          speaker: refs.npcs.ilsa_corrow,
+          say: [
+            [
+              'You want to fight? Here? I could drop one or two spells in here, and blow this place sky high!',
+            ],
+            [
+              'I feel a déjà vu. Except this time it’s fifty innocent bystanders that would die, instead of one, I must say rather handsome, warlock friend.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'It is the same threat that got her off ',
+              refs.vehicles.ride_the_lightning,
+              '. The warlock friend is ',
+              refs.pcs.cassian_veyl,
+              '. Give the players a moment to answer. ',
+              refs.pcs.devan,
+              ' swore that day that she could go; what he owes her now is for his player to decide.',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiHand',
+          when: [['They back down.']],
+          response: [
+            [
+              'She finishes her drink at last, leaves a coin for the bard, and walks out through the front door.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiCrossedSwords',
+          when: [['They attack her anyway.']],
+          response: [
+            [
+              'She says one quiet word. Around the room, some of the people with silver glitter in their eyes stand up. The fight is on.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiWalk',
+          when: [['She gets out.']],
+          response: [
+            [
+              'She is gone in the crowd outside. Her people lose interest, sit down where they are and stare. They remember a voice, and nothing else.',
+            ],
+          ],
+        },
+      ],
+      fight: {
+        opponents: [
+          {
+            creature: refs.npcs.ilsa_corrow,
+            count: 1,
+            plan: [
+              [
+                'She fights to leave, not to win. Arcane Burst at whoever blocks her way, Shield and Counterspell to stay on her feet, and Misty Step to the door on her second turn.',
+              ],
+              [
+                'Fireball and Cone of Cold stay a threat. She casts them only if the party leaves her no way out.',
+              ],
+            ],
+          },
+          {
+            creature: refs.npcs.rustmoor_scavenger,
+            count: 4,
+            plan: [
+              [
+                'Dust users who follow her voice. They get in the way and grab hold, so that she can reach the door.',
+              ],
+            ],
+          },
+        ],
+        tactics: [
+          [
+            'The party does not know how many friends she has here. If the fight goes easily, let two more stand up in the second round. Never tell the players that was all of them.',
+          ],
+          [
+            'Her helpers are victims, like the sailors on ',
+            refs.vehicles.ride_the_lightning,
+            '. A melee attack that brings one to 0 hit points can knock them out instead of killing them: remind the players of that.',
+          ],
+          [
+            'Keep it to two or three rounds. The maze still waits at midnight, and the party gets no long rest before it.',
+          ],
+        ],
+      },
     },
     {
       title: 'The navy men',
