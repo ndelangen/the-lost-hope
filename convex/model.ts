@@ -565,6 +565,24 @@ export function applyChange(fields: SheetFields, change: SheetChange, now: numbe
   return next
 }
 
+/**
+ * Refuses a change that takes more items or coins than the sheet has. `applyChange` stops at zero,
+ * which is right for one sheet but would make goods out of nothing when another sheet gets them.
+ */
+export function checkEnough(
+  { inventory, coins }: Pick<SheetFields, 'inventory' | 'coins'>,
+  change: SheetChange,
+): void {
+  for (const { id, by } of change.items ?? []) {
+    const has = inventory.find((entry) => entry.id === id)?.count ?? 0
+    if (has + by < 0) throw new Error(`Can't give ${-by} of ${has}`)
+  }
+  for (const kind of COIN_KINDS) {
+    const by = change.coins?.[kind] ?? 0
+    if (coins[kind] + by < 0) throw new Error(`Not enough: ${coins[kind]} ${kind}`)
+  }
+}
+
 const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
 
 const sameHeld = (left: HeldSpell | undefined, right: HeldSpell | undefined) =>

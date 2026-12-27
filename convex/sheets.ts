@@ -6,6 +6,7 @@ import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/s
 import {
   applyChange,
   atMaxHp,
+  checkEnough,
   bagChangeBetween,
   bagLogSource,
   checkFields,
@@ -187,11 +188,22 @@ export const change = mutation({
   },
 })
 
+/** Whether a log entry was taken back by one that still counts, not taken back itself. */
+async function isTakenBack(ctx: QueryCtx, id: string): Promise<boolean> {
+  const undoing = await ctx.db
+    .query('bagLog')
+    .withIndex('by_undoes', (q) => q.eq('undoes', id))
+    .collect()
+  const undone = await Promise.all(undoing.map((entry) => isTakenBack(ctx, entry._id)))
+  return undone.includes(false)
+}
+
 /**
  * Changes several PCs' sheets in one write: all of it lands or none of it. The DM's bag board uses
  * it to move things between PCs and to take a logged change back. `other` names the PC the things
- * went to or came from, and `undoes` the log entry this takes back. Returns each write's log entry
- * id in order, or null for a write the log has nothing on.
+ * went to or came from, and `undoes` the log entry this takes back. A hand-over is
+ * refused when the giver no longer has that much, and so is taking back an entry twice. Returns each
+ * write's log entry id in order, or null for a write the log has nothing on.
  */
 export const changeSeveral = mutation({
   args: {
@@ -215,6 +227,9 @@ export const changeSeveral = mutation({
     for (const write of args.writes) {
       const sheet = await requireSheet(ctx, write.pc)
       const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...fields } = sheet
+      if (write.other) for (const entry of write.changes) checkEnough(fields, entry)
+      if (write.undoes && (await isTakenBack(ctx, write.undoes)))
+        throw new Error('That change was already taken back')
       const next = write.changes.reduce(
         (current, entry) => applyChange(current, entry, now),
         fields,

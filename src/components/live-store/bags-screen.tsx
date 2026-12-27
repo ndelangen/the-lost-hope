@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from 'convex/react'
 import { Undo2 } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
 import { BagAudit } from '#/components/dm/bags/bag-audit'
@@ -123,13 +123,20 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const entries = useQuery(api.sheets.bagLog, { since: 0 })
   const send = useMutation(api.sheets.changeSeveral)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
-  const [now] = useState(() => Date.now())
+  const [now, setNow] = useState(() => Date.now())
   const [open, setOpen] = useState<OpenRow>()
   const [said, setSaid] = useState<{ text: string; refused?: boolean }>()
   const [done, setDone] = useState<readonly Done[]>([])
+  const undoing = useRef(false)
   const [ask, setAsk] = useState<TakeBackAsk & { line: string }>()
   useEffect(() => {
     void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(setCatalogue)
+  }, [])
+
+  // The newest period starts and ends by the clock, also on a page left open.
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000)
+    return () => clearInterval(timer)
   }, [])
 
   const facts = useMemo(() => itemFactsOf(catalogue), [catalogue])
@@ -157,9 +164,10 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   // --- Writing ---------------------------------------------------------------------------------
 
-  const write = (writes: readonly BagWrite[], text: string, undoable: boolean) => {
+  const write = (writes: readonly BagWrite[], text: string, undone?: Done) => {
     const refusal = refusalOf(writes, sheets)
     if (refusal) return setSaid({ text: refusal, refused: true })
+    if (undone) undoing.current = true
     send({
       writes: writes.map(({ pc, change, other, undoes }) => ({
         pc,
@@ -172,21 +180,28 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       .then((logged) => {
         setSaid({ text })
         setDone((before) =>
-          undoable ? [...before, { writes: [...writes], said: text, logged }] : before.slice(0, -1),
+          undone
+            ? before.filter((deed) => deed !== undone)
+            : [...before, { writes: [...writes], said: text, logged }],
         )
       })
       .catch(() =>
         setSaid({ text: 'That didn’t save. Nothing was changed. Try it again.', refused: true }),
       )
+      .finally(() => {
+        if (undone) undoing.current = false
+      })
   }
   const act = (deed: Deed | undefined) => {
     if (!deed) return
     if ('refused' in deed) return setSaid({ text: deed.refused, refused: true })
-    write(deed.writes, deed.said, true)
+    write(deed.writes, deed.said)
   }
   const undo = () => {
     const last = done.at(-1)
-    if (last) write(undoOf(last.writes, last.logged), `Undone: ${last.said}`, false)
+    // A second press while the first is saving would undo it twice.
+    if (last && !undoing.current)
+      write(undoOf(last.writes, last.logged), `Undone: ${last.said}`, last)
   }
   const on = (pc: string, deedOf: (held: Holder) => Deed | undefined) => {
     const held = holder(pc)
@@ -219,7 +234,6 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     write(
       plan.writes,
       `Took back ${row.steps.map((step) => step.text).join(', ')} (${row.whose}, ${row.when}).`,
-      true,
     )
   }
 
@@ -265,7 +279,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         const taker = holder(to)
         return taker && handItem(held, taker, id, count, kindOf(pc, id))
       }),
-    onHistory: (pc, item) => onSearch({ view: 'log', pc, item, by: undefined }),
+    onHistory: (pc, item) => onSearch({ view: 'log', pc, item, by: undefined, period: 'all' }),
     onDropRow: (from, to) => {
       if (from.pc === to.pc) return actions.onMove(from.pc, from.id, to.place)
       const entry = holder(from.pc)?.inventory.find((candidate) => candidate.id === from.id)
@@ -316,7 +330,15 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     searchCatalogue(catalogue as readonly CatalogueEntry[], query)
       .slice(0, 8)
       .map((hit) => ({ id: hit.id, name: hit.name, type: CATALOGUE_TYPE_LABELS[hit.type] }))
-  const holders = search.find?.trim() ? holdersOf(columns, search.find) : []
+  const holders = search.find?.trim()
+    ? holdersOf(
+        PCS.flatMap((pc) => {
+          const held = holder(pc.key)
+          return held ? [boardColumn(pc, held, facts, undefined, {})] : []
+        }),
+        search.find,
+      )
+    : []
   const shownView = search.past ? 'items' : (search.view ?? 'board')
   const logView = shownView === 'log'
   const itemsView = shownView === 'items'

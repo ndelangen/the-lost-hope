@@ -331,6 +331,17 @@ describe('what the DM does to a bag', () => {
     expect(
       refusalOf([{ pc: 'auren', change: { coins: { gp: 1 } }, undo: {} }], [sheet]),
     ).toBeUndefined()
+    // A hand-over of more than the giver still has would make goods out of nothing.
+    const give = { items: [{ id: stackId(torch, ON_YOU), item: torch, in: ON_YOU, by: -10 }] }
+    const four = { ...sheet, inventory: [held(torch, 4)] }
+    expect(refusalOf([{ pc: 'auren', other: 'devan', change: give, undo: {} }], [four])).toBe(
+      'There are only 4 to move.',
+    )
+    expect(refusalOf([{ pc: 'auren', change: give, undo: {} }], [four])).toBeUndefined()
+    const pay = { coins: { gp: -(sheet.coins.gp + 1) } }
+    expect(refusalOf([{ pc: 'auren', other: 'devan', change: pay, undo: {} }], [sheet])).toBe(
+      'They no longer have that many coins.',
+    )
     expect(plainRefusal('x is inside itself')).toBe('A container can’t go inside itself.')
     expect(plainRefusal('something new')).toBe(
       'The store refused that change. Nothing was changed.',

@@ -1,5 +1,6 @@
 import {
   applyChange,
+  checkEnough,
   ATTUNEMENT_LIMIT,
   checkFields,
   freshSheet,
@@ -342,6 +343,7 @@ export function plainRefusal(message: string): string {
   if (/does not hold/.test(message)) return 'That item is no longer in the bag.'
   const give = /Can't give (\d+) of (\d+)/.exec(message)
   if (give) return `There are only ${give[2]} to move.`
+  if (/Not enough/.test(message)) return 'They no longer have that many coins.'
   return 'The store refused that change. Nothing was changed.'
 }
 
@@ -570,6 +572,7 @@ export function refusalOf(
     const sheet = sheets.find((candidate) => candidate.pc === write.pc)
     if (!sheet) return 'That character has no sheet yet.'
     try {
+      if (write.other) checkEnough(sheet, write.change)
       applyChange(sheet, write.change, 0)
     } catch (error) {
       return plainRefusal((error as Error).message)

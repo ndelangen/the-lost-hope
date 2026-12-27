@@ -520,6 +520,8 @@ function RowEditor({
   const [removing, setRemoving] = useState(false)
   const [to, setTo] = useState(others[0]?.pc ?? '')
   const [some, setSome] = useState(String(row.count))
+  // The stack may have shrunk since the number was typed.
+  const amount = Number(some) > row.count ? String(row.count) : some
   const things = `${row.holds} ${row.holds === 1 ? 'thing' : 'things'}`
   return (
     <Panel>
@@ -635,7 +637,7 @@ function RowEditor({
           className="grid gap-0.5"
           onSubmit={(event) => {
             event.preventDefault()
-            actions.onHand(pc, row.id, to, row.single ? 1 : Number(some))
+            actions.onHand(pc, row.id, to, row.single ? 1 : Number(amount))
           }}
         >
           <span className="text-xs font-semibold">
@@ -646,7 +648,7 @@ function RowEditor({
               <Input
                 inputMode="numeric"
                 aria-label={`How many ${row.name} to hand over, of ${row.count}`}
-                value={some}
+                value={amount}
                 onChange={(event) => setSome(event.target.value.replace(/\D/g, ''))}
                 className="h-8 w-14 px-2 tabular-nums"
               />
