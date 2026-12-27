@@ -929,6 +929,7 @@ export const refs = {
     light_walks_auren_through_fajanet: ref('scene', 'light_walks_auren_through_fajanet'),
     swift_s_silver_container_opens: ref('scene', 'swift_s_silver_container_opens'),
     the_bard_s_new_song: ref('scene', 'the_bard_s_new_song'),
+    one_evening_of_truce: ref('scene', 'one_evening_of_truce'),
     hex_is_waiting: ref('scene', 'hex_is_waiting'),
     questions_for_light: ref('scene', 'questions_for_light'),
     the_mist_storm: ref('scene', 'the_mist_storm'),
