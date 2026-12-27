@@ -23,7 +23,7 @@ export default createScene({
       refs.locations.nimbus,
       ' and the other islands, ',
       refs.vehicles.the_flying_whale,
-      ' has left and is crowded, going near her is dangerous because people may try to board ',
+      ' has left, heading north, and is crowded, going near her is dangerous because people may try to board ',
       refs.vehicles.little_purple,
       ', and ',
       refs.npcs.esia,
@@ -173,9 +173,7 @@ export default createScene({
             [
               'They can talk. ',
               refs.npcs.sylvia,
-              ' is making for ',
-              refs.locations.rustmoor,
-              ': “It’s the first place that’ll have us!”',
+              ' is heading north: “North! Anywhere that’ll have us!”',
             ],
           ],
         },
@@ -224,7 +222,7 @@ export default createScene({
   outcomes: [
     {
       icon: 'gi/GiFeatheredWing',
-      when: [['The islands fall away behind them.']],
+      when: [['The islands fall away behind them, or they start asking where to go.']],
       response: [['Run ', refs.scenes.crowy_catches_up, '.']],
     },
   ],

@@ -33,12 +33,55 @@ export default createScene({
   ],
   beats: [
     {
+      title: 'Where to?',
+      lines: [
+        {
+          do: [['Let them wonder where to go. Bring in the crow once they have talked it over.']],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiPointing',
+          when: [['They remember the direction south.']],
+          response: [
+            [
+              'That is ',
+              refs.events.n2_e199,
+              '. The fortress escaped south too (',
+              refs.events.n2_e231,
+              '). It is the way they need to go anyway.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiCrossedSwords',
+          when: [['They are keen to fight.']],
+          response: [['Let them make plans. The crow gets there first.']],
+        },
+        {
+          icon: 'gi/GiShipBow',
+          when: [
+            ['They want to follow ', refs.vehicles.the_flying_whale, ', which is heading north.'],
+          ],
+          response: [
+            [
+              'Let them turn north. The crow catches up with them on the way: the guildhall is in the other direction. Coming close to her is still as dangerous as in ',
+              refs.scenes.leaving_the_sky_islands,
+              '.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
       title: 'A crow on the rail',
       lines: [
         {
           do: [
             [
-              'The islands shrink behind the ship. A black speck comes after her, flapping hard. ',
+              'A black speck comes after the ship from ',
+              refs.locations.nimbus,
+              ', flapping hard. ',
               refs.npcs.crowy,
               ' lands on the rail, badly out of breath and badly offended.',
             ],
@@ -51,23 +94,14 @@ export default createScene({
             [
               'You want ',
               refs.npcs.light_13th_marshal,
-              '? Then go to a guildhall. The nearest one is south, in ',
+              '? Then go to a guildhall. The nearest one is in ',
               refs.locations.rustmoor,
-              '.',
+              ', south from here.',
             ],
           ],
         },
         {
-          note: [
-            [
-              refs.locations.rustmoor,
-              ' is the one thing he must get across. He was last seen aboard ',
-              refs.vehicles.little_purple,
-              ' in ',
-              refs.events.n2_e220,
-              '. Where he has been since is not settled.',
-            ],
-          ],
+          note: [[refs.locations.rustmoor, ' is the one thing he must get across.']],
         },
       ],
       outcomes: [
