@@ -110,6 +110,9 @@ export default createArc({
           refs.pcs.cassian_veyl,
           ' carries one of a pair of linked pages and she has the other, so they can write to each other.',
         ],
+        [
+          'On it she offers him one evening of truce, and she means it. If he accepts, that evening still needs a scene.',
+        ],
       ],
     },
     {
