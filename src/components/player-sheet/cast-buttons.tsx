@@ -12,7 +12,7 @@ import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
 import { castFlourish, pop, useChange } from './motion'
-import { punchDice, RollCard } from './roll-card'
+import { rollDiceIn, RollCard } from './roll-card'
 import { RollNotes } from './roll-notes'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
@@ -108,7 +108,7 @@ export function CastButtons({
   const numbers = numbersOf(chosen)
   const before = from && numbersOf(from)
   useChange(numbers, (was, now) => {
-    if (differs(was, now)) punchDice(ways.current)
+    if (differs(was, now)) rollDiceIn(ways.current)
   })
   const levels = new Set(options.map(({ level }) => level)).size
   return (

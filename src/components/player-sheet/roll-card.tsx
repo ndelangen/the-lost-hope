@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 
 import type { ActionGroup } from '#/lib/player-sheet-actions'
-import { DURATION } from '#/lib/player-sheet-motion'
+import { DURATION, EASE } from '#/lib/player-sheet-motion'
 import { changedNumbers, cutAtDice, rolledDice, type SpellNumber } from '#/lib/spell-rolls'
 import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
@@ -12,19 +12,22 @@ import { TONE_TEXT } from './tones'
 
 const WASH: Record<ActionGroup, WashTone> = { damage: 'hurt', healing: 'heal', utility: 'temp' }
 
-/** A number that just became another one: it lands big and settles, too plain to miss. */
-function punch(element: Element | null | undefined) {
+/**
+ * A number that just became another one rolls into its place, up from below when it grew and down
+ * from above when it shrank. It never gets wider than it is, so it stays clear of the words next
+ * to it.
+ */
+function rollIn(element: Element | null | undefined, from: string) {
   play(
     element,
     {
       full: [
-        { opacity: 0.2, transform: 'scale(0.6)' },
-        { opacity: 1, transform: 'scale(1.45)', offset: 0.35 },
-        { transform: 'scale(1)' },
+        { opacity: 0, transform: `translateY(${from}) scale(0.7)` },
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
       ],
       calm: [{ opacity: 0.2 }, { opacity: 1 }],
     },
-    { duration: DURATION.moment },
+    { duration: DURATION.moment, easing: EASE.thunk },
   )
 }
 
@@ -32,8 +35,13 @@ function punch(element: Element | null | undefined) {
 function showChanges(root: Element | null, group: ActionGroup) {
   for (const row of root?.querySelectorAll('[data-changed]') ?? []) {
     wash(row, WASH[group], 0.55)
-    punch(row.querySelector('[data-value]'))
-    pop(row.querySelector('[data-change]'), 1.8)
+    const change = row.querySelector('[data-change]')
+    rollIn(
+      row.querySelector('[data-value]'),
+      change?.textContent?.startsWith('−') ? '-110%' : '110%',
+    )
+    // It grows into its place, so it stays inside the card's edge.
+    pop(change, 0.4)
   }
 }
 
@@ -57,7 +65,7 @@ function Line({
   return (
     <li
       data-changed={change === undefined ? undefined : ''}
-      className="relative flex min-w-0 items-center gap-2.5 px-3 py-1.5"
+      className="relative flex min-w-0 items-center gap-3 overflow-hidden px-3 py-2"
     >
       {value ? (
         <b
@@ -89,8 +97,8 @@ function Line({
 
 /**
  * What to roll, big enough to find at a glance: the d20 to hit, the dice, and the save the targets
- * make. After another level was picked, the numbers that differ from the level before land with a
- * punch and keep a mark of the difference.
+ * make. After another level was picked, the numbers that differ from the level before roll in
+ * and keep a mark of the difference.
  */
 export function RollCard({
   group,
@@ -158,7 +166,7 @@ export function diceMarked(group: ActionGroup, numbers?: readonly SpellNumber[])
     )
 }
 
-/** The dice in the text change with the card's: they land too. */
-export function punchDice(root: Element | null) {
-  for (const dice of root?.querySelectorAll('[data-dice]') ?? []) punch(dice)
+/** The dice in the text change with the card's: they rise into place, clear of the lines around. */
+export function rollDiceIn(root: Element | null) {
+  for (const dice of root?.querySelectorAll('[data-dice]') ?? []) rollIn(dice, '40%')
 }
