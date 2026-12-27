@@ -374,6 +374,8 @@ export type DerivedStats = DerivedStatBlock & {
   initiative: number
   experience: number
   saves: Record<AbilityId, number>
+  /** The part of every save that comes from an aura, already in `saves`; 0 without one. */
+  auraOnSaves: number
   skills: { skill: Skill; label: string; bonus: number }[]
   passivePerception: number
   /** Special senses with their range in feet, in glossary order. */
@@ -422,7 +424,7 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
   const passivePerception =
     printed?.passivePerception ??
     10 + modifiers.wis + pb * proficiencyMultiplier(stats.skills?.perception)
-  const onEverySave =
+  const auraOnSaves =
     !isCreature(stats) && stats.addsToSaves ? Math.max(1, modifiers[stats.addsToSaves]) : 0
   const derivedMaxHp = !isCreature(stats)
     ? stats.maxHp
@@ -470,9 +472,10 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
       ABILITY_KEYS.map((id) => [
         id,
         printed?.saves?.[id] ??
-          modifiers[id] + pb * proficiencyMultiplier(stats.saves?.[id]) + onEverySave,
+          modifiers[id] + pb * proficiencyMultiplier(stats.saves?.[id]) + auraOnSaves,
       ]),
     ) as Record<AbilityId, number>,
+    auraOnSaves,
     skills,
     passivePerception,
     senses: SENSE_KEYS.flatMap((sense) => {

@@ -45,12 +45,13 @@ describe('reminders at the moments the sheet knows', () => {
     ).toContain('Divine Favor')
   })
 
+  // Hideous Laughter leaves him Incapacitated, which stops his Aura of Protection: +5, not +7.
   it('asks for the repeated save of an effect when you take damage', () => {
     const state = addEffect(start(), laughter)
     expect(remindersFor('damaged', sheet, state)).toMatchObject([
       {
         from: 'Hideous Laughter',
-        text: 'You took damage: roll a Wisdom save (d20 +7) against DC 14. A success ends Hideous Laughter.',
+        text: 'You took damage: roll a Wisdom save (d20 +5) against DC 14. A success ends Hideous Laughter.',
       },
     ])
     expect(remindersFor('damaged', sheet, start())).toEqual([])
@@ -59,10 +60,10 @@ describe('reminders at the moments the sheet knows', () => {
   it('keeps what an effect asks every turn as a line on the effect', () => {
     const state = addEffect(start(), laughter)
     expect(standingLines(state.effects[0]!, sheet, state)).toEqual([
-      'At the end of each of your turns: roll a Wisdom save (d20 +7) against DC 14. A success ends Hideous Laughter.',
+      'At the end of each of your turns: roll a Wisdom save (d20 +5) against DC 14. A success ends Hideous Laughter.',
     ])
     const tired = { ...state, exhaustion: 1 }
-    expect(standingLines(tired.effects[0]!, sheet, tired)[0]).toContain('d20 +5')
+    expect(standingLines(tired.effects[0]!, sheet, tired)[0]).toContain('d20 +3')
   })
 
   it('fires the campaign’s own triggers when you drop to 0 HP', () => {

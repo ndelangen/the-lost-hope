@@ -165,7 +165,7 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
   /** Your spell numbers, one entry per ability you cast with, named after the classes that use it. */
   casters: readonly (CastingNumbers & { name: string })[]
   scores: { id: AbilityId; label: string; score: number; modifier: number }[]
-  saves: { id: AbilityId; label: string; bonus: number; proficient: boolean }[]
+  saves: { id: AbilityId; label: string; bonus: number; proficient: boolean; aura: number }[]
   /** Every skill with what you add to the d20, trained or not. */
   checks: SheetCheck[]
   /** Walking speed in feet. */
@@ -537,6 +537,7 @@ export function buildSheet(input: {
       label: rules[id].short ?? rules[id].name,
       bonus: block.saves[id],
       proficient: Boolean(stats.saves?.[id]),
+      aura: block.auraOnSaves,
     })),
     checks: sheetChecks(stats.skills, block),
     speed: stats.speed.walk ?? 0,
