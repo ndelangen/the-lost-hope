@@ -22,8 +22,8 @@ export type StoryRow = {
 export type StoryGroup = { label: string; rows: readonly StoryRow[] }
 
 /**
- * Every item the party has come across, in groups by who has it now. Any of them can be put in a
- * character's bag from here.
+ * The items of the past, in groups by where they went. Any of them can be put in a bag from
+ * here.
  */
 export function BagStories({
   groups,
@@ -58,7 +58,7 @@ export function BagStories({
       )}
       {groups.every((group) => group.rows.length === 0) ? (
         <p className="border-border text-muted-foreground rounded-2xl border-2 border-dashed p-4 text-sm">
-          No item the party has come across matches.
+          No past item matches.
         </p>
       ) : null}
     </div>

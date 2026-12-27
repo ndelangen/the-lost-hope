@@ -1,4 +1,4 @@
-import { Backpack, ChevronDown, History, Link2, Minus, Plus, Trash2 } from 'lucide-react'
+import { Backpack, ChevronDown, Coins, History, Link2, Minus, Plus, Trash2 } from 'lucide-react'
 import { useState, type DragEvent, type ReactNode } from 'react'
 
 import { Avatar } from '#/components/ui/avatar'
@@ -10,23 +10,15 @@ import type { BoardColumn, BoardGroup, BoardRow } from '#/lib/dm-bags'
 import { COIN_NAMES, COINS, type Coin } from '#/lib/player-sheet'
 import { cn } from '#/lib/utils'
 
-import { ChangeLine, MarkChip, markTitle, type LineActions, type LineView } from './change-line'
-
-/** What is open in a column: an entry by its id, `gone:<item>` for one that left, or `purse`. */
+/** What is open in a column: an entry by its id, or `purse`. */
 export type OpenRow = { owner: string; id: string }
-
-/** What the open row needs beyond its own row: its changes in the period, and where it can go. */
-export type OpenDetail = {
-  changes: readonly LineView[]
-  places: readonly { id: string; name: string }[]
-}
 
 /** A PC on the board: their bag, or only who they are while they have no sheet. */
 export type BoardSlot =
   | BoardColumn
   | { owner: string; name: string; short: string; avatar?: string; missing: true }
 
-export type BoardActions = LineActions & {
+export type BoardActions = {
   onOpen: (open: OpenRow | undefined) => void
   onAdd: (owner: string, item: string) => void
   onCoins: (owner: string, coin: Coin, typed: string) => void
@@ -36,11 +28,13 @@ export type BoardActions = LineActions & {
   onMove: (owner: string, id: string, place: string) => void
   onAttune: (owner: string, id: string, attuned: boolean) => void
   onHand: (owner: string, id: string, to: string, count: number) => void
-  /** Opens the log on one PC's changes to an item, or to anything. */
-  onHistory: (owner: string, item?: string) => void
-  /** A row dragged onto a place: a container of the same PC, or another PC. */
-  onDropRow: (from: OpenRow, to: { owner: string; place: string }) => void
+  /** Opens the changes on one bag's item. */
+  onHistory: (owner: string, item: string) => void
+  /** A row dragged onto a place: a container of the same bag, or another bag (no place). */
+  onDropRow: (from: OpenRow, to: { owner: string; place?: string }) => void
   onPickOwner: (owner: string) => void
+  /** Folds a ship's hold to one line, or opens it. */
+  onFold: (folded: boolean) => void
 }
 
 type Hit = { id: string; name: string; type: string }
@@ -49,23 +43,28 @@ const label = 'text-muted-foreground text-xs font-semibold tracking-wider upperc
 const DRAG_TYPE = 'application/x-bag-row'
 
 /**
- * Every PC's bag and purse side by side, each editable in place. Where the board is too narrow
- * for columns it shows one PC, picked from the row of names above it.
+ * What everyone holds now, each bag editable in place: the ship's hold as a band that folds to
+ * one line, then every PC's bag and purse side by side. Where the board is too narrow for columns
+ * it shows one bag, picked from the row of names above it.
  */
 export function BagBoard({
   slots,
   shownOwner,
   open,
-  detail,
+  places,
+  folded,
   search,
   actions,
   filtering,
 }: {
   slots: readonly BoardSlot[]
-  /** The PC on show where only one fits. */
+  /** The bag on show where only one fits. */
   shownOwner: string
   open: OpenRow | undefined
-  detail: OpenDetail | undefined
+  /** Where the open row can move within its bag. */
+  places: readonly { id: string; name: string }[]
+  /** The hold shows as one line, where the bags are side by side. */
+  folded: boolean
   /** Items matching what the DM typed; undefined while the item list loads. */
   search: ((query: string) => readonly Hit[]) | undefined
   actions: BoardActions
@@ -95,12 +94,6 @@ export function BagBoard({
               <Avatar src={slot.avatar} sizes="24px" maxWidth={64} className="size-6" />
             ) : null}
             {slot.short}
-            {'missing' in slot || slot.byPlayer === 0 ? null : (
-              <span className="rounded-full bg-amber-500/25 px-1.5 text-xs tabular-nums">
-                <span className="sr-only">changes from the player’s sheet: </span>
-                {slot.byPlayer}
-              </span>
-            )}
           </button>
         ))}
       </nav>
@@ -126,7 +119,8 @@ export function BagBoard({
               <Column
                 column={slot}
                 open={open?.owner === slot.owner ? open.id : undefined}
-                detail={open?.owner === slot.owner ? detail : undefined}
+                places={open?.owner === slot.owner ? places : []}
+                folded={slot.ship && folded && !filtering}
                 others={others.filter((other) => other.owner !== slot.owner)}
                 search={search}
                 actions={actions}
@@ -162,10 +156,14 @@ function ColumnHead({
 
 type Other = { owner: string; name: string }
 
+/** The whole column as a place to drop on, where a group is one of its containers. */
+const WHOLE_BAG = 'bag'
+
 function Column({
   column,
   open,
-  detail,
+  places,
+  folded,
   others,
   search,
   actions,
@@ -173,7 +171,8 @@ function Column({
 }: {
   column: BoardColumn
   open: string | undefined
-  detail: OpenDetail | undefined
+  places: readonly { id: string; name: string }[]
+  folded: boolean
   others: readonly Other[]
   search: ((query: string) => readonly Hit[]) | undefined
   actions: BoardActions
@@ -187,6 +186,7 @@ function Column({
     onDragOver: (event: DragEvent) => {
       if (!event.dataTransfer.types.includes(DRAG_TYPE)) return
       event.preventDefault()
+      event.stopPropagation()
       setOver(place)
     },
     onDragLeave: () => setOver(undefined),
@@ -195,49 +195,44 @@ function Column({
       setOver(undefined)
       if (!data) return
       event.preventDefault()
-      actions.onDropRow(JSON.parse(data) as OpenRow, { owner, place })
+      event.stopPropagation()
+      actions.onDropRow(JSON.parse(data) as OpenRow, {
+        owner,
+        ...(place === WHOLE_BAG ? {} : { place }),
+      })
     },
   })
   const editor = (row: BoardRow) =>
-    open === row.id && detail ? (
+    open === row.id ? (
       <RowEditor
         owner={owner}
         who={who}
         row={row}
-        detail={detail}
+        places={places}
         others={others}
         attunedCount={column.attunedCount}
         ship={column.ship}
         actions={actions}
       />
     ) : null
-  const purseMarks = column.coins.filter((coin) => coin.mark)
 
   return (
     <section
       aria-label={column.ship ? `${column.name}’s hold` : `${column.name}’s bag`}
+      {...drop(WHOLE_BAG)}
       className={cn(
         'border-border bg-card grid grid-cols-[minmax(0,1fr)] gap-2.5 rounded-2xl border-2 p-2.5',
-        column.ship && 'items-start @2xl:grid-cols-[repeat(auto-fill,minmax(13.25rem,1fr))]',
-        column.byPlayer > 0 && 'border-amber-500/50',
+        column.ship &&
+          'items-center @2xl:grid-cols-[minmax(0,14rem)_minmax(0,16rem)_minmax(0,1fr)] @2xl:gap-x-4',
+        over === WHOLE_BAG && 'ring-primary ring-2',
       )}
     >
-      <ColumnHead name={column.name} avatar={column.avatar}>
-        {column.changes ? (
-          <button
-            type="button"
-            className={cn(
-              'cursor-pointer text-left text-xs font-semibold underline-offset-2 hover:underline',
-              column.byPlayer ? 'text-amber-800 dark:text-amber-300' : 'text-muted-foreground',
-            )}
-            onClick={() => actions.onHistory(owner)}
-          >
-            {column.changes} {column.changes === 1 ? 'change' : 'changes'},{' '}
-            {column.byPlayer === 0 ? 'all yours' : `${column.byPlayer} from the player’s sheet`}
-          </button>
-        ) : (
-          <p className="text-muted-foreground text-xs">Nothing changed in this period</p>
-        )}
+      <ColumnHead name={column.ship ? `${column.name}’s hold` : column.name} avatar={column.avatar}>
+        {column.ship ? (
+          <p className="text-muted-foreground text-xs">
+            {column.kinds} different {column.kinds === 1 ? 'thing' : 'things'}
+          </p>
+        ) : null}
       </ColumnHead>
 
       {column.ship ? null : (
@@ -255,39 +250,28 @@ function Column({
               </label>
             ))}
           </div>
-          <button
-            type="button"
-            aria-expanded={open === 'purse'}
-            onClick={() => toggle('purse')}
-            className="text-muted-foreground hover:text-foreground flex cursor-pointer flex-wrap items-center gap-1 text-left text-xs"
-          >
-            <ChevronDown
-              aria-hidden
-              className={cn('size-3.5 transition-transform', open === 'purse' && 'rotate-180')}
-            />
-            {purseMarks.map(({ coin, mark }) => (
-              <span key={coin} title={markTitle(mark!)} className="flex items-center gap-1">
-                <span className="sr-only">{COIN_NAMES[coin]} pieces: </span>
-                <span aria-hidden>{coin}</span>
-                <MarkChip mark={mark!} className="px-1" />
-              </span>
-            ))}
-            {purseMarks.length ? 'Coin changes, hand coins over' : 'Hand coins over'}
-          </button>
-          {open === 'purse' && detail ? (
-            <Panel>
-              <Changes
-                lines={detail.changes}
-                actions={actions}
-                empty="No coin changes in this period."
+          {others.some((other) => !isShip(other.owner)) ? (
+            <button
+              type="button"
+              aria-expanded={open === 'purse'}
+              onClick={() => toggle('purse')}
+              className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-1 text-left text-xs"
+            >
+              <Coins aria-hidden className="size-3.5" />
+              Hand coins over
+              <ChevronDown
+                aria-hidden
+                className={cn('size-3.5 transition-transform', open === 'purse' && 'rotate-180')}
               />
-              {others.length ? (
-                <HandCoins
-                  who={who}
-                  others={others.filter((other) => !isShip(other.owner))}
-                  onHand={(to, coin, typed) => actions.onHandCoins(owner, to, coin, typed)}
-                />
-              ) : null}
+            </button>
+          ) : null}
+          {open === 'purse' ? (
+            <Panel>
+              <HandCoins
+                who={who}
+                others={others.filter((other) => !isShip(other.owner))}
+                onHand={(to, coin, typed) => actions.onHandCoins(owner, to, coin, typed)}
+              />
             </Panel>
           ) : null}
         </div>
@@ -295,11 +279,28 @@ function Column({
 
       <AddItem who={who} search={search} onAdd={(item) => actions.onAdd(owner, item)} />
 
+      {column.ship ? (
+        <Button
+          size="sm"
+          variant="ghost"
+          aria-expanded={!folded}
+          className="hidden justify-self-end @2xl:inline-flex"
+          onClick={() => actions.onFold(!folded)}
+        >
+          {folded ? 'Show what is in the hold' : 'Fold the hold away'}
+          <ChevronDown
+            aria-hidden
+            className={cn('size-4 transition-transform', !folded && 'rotate-180')}
+          />
+        </Button>
+      ) : null}
+
       <div
         className={cn(
           column.ship
             ? 'space-y-2.5 @2xl:col-span-full @2xl:columns-[13rem] @2xl:gap-3'
             : 'contents',
+          folded && '@2xl:hidden',
         )}
       >
         {column.groups.map((group) => (
@@ -317,48 +318,8 @@ function Column({
           />
         ))}
       </div>
-      {filtering && column.shown === 0 && column.gone.length === 0 ? (
-        <p className="text-muted-foreground text-sm">Nothing here matches.</p>
-      ) : null}
-
-      {column.gone.length ? (
-        <div className="grid gap-1">
-          <h3 className={label}>No longer in the bag</h3>
-          <ul className="grid grid-cols-[minmax(0,1fr)]">
-            {column.gone.map((gone) => {
-              const id = `gone:${gone.item}`
-              return (
-                <li key={id}>
-                  <button
-                    type="button"
-                    aria-expanded={open === id}
-                    onClick={() => toggle(id)}
-                    title={markTitle(gone.mark)}
-                    className={cn(rowButton, 'text-muted-foreground')}
-                  >
-                    <span className="min-w-0 flex-1 truncate line-through decoration-1">
-                      {gone.name}
-                    </span>
-                    <MarkChip mark={gone.mark} />
-                  </button>
-                  {open === id && detail ? (
-                    <Panel>
-                      <Changes lines={detail.changes} actions={actions} empty="" />
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className="justify-self-start"
-                        onClick={() => actions.onHistory(owner, gone.item)}
-                      >
-                        <History aria-hidden className="size-3.5" /> All of its history
-                      </Button>
-                    </Panel>
-                  ) : null}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+      {filtering && column.shown === 0 ? (
+        <p className="text-muted-foreground text-sm @2xl:col-span-full">Nothing here matches.</p>
       ) : null}
     </section>
   )
@@ -375,26 +336,6 @@ function Panel({ children }: { children: ReactNode }) {
     <div className="border-primary/40 bg-muted/40 my-1 grid grid-cols-[minmax(0,1fr)] gap-2 rounded-lg border p-2">
       {children}
     </div>
-  )
-}
-
-function Changes({
-  lines,
-  actions,
-  empty,
-}: {
-  lines: readonly LineView[]
-  actions: LineActions
-  empty: string
-}) {
-  if (lines.length === 0)
-    return empty ? <p className="text-muted-foreground text-xs">{empty}</p> : null
-  return (
-    <ul className="divide-border -my-1 grid divide-y">
-      {lines.map((line) => (
-        <ChangeLine key={line.id} line={line} actions={actions} />
-      ))}
-    </ul>
   )
 }
 
@@ -499,15 +440,9 @@ function ItemRow({
       }}
       data-row={row.id}
       aria-expanded={open}
-      aria-label={`${row.name}${row.single ? '' : `, ${row.count}`}${row.attuned ? ', attuned' : ''}${row.mark ? `, ${markTitle(row.mark)}` : ''}. Edit ${who}’s ${row.name}`}
-      title={row.mark ? markTitle(row.mark) : undefined}
+      aria-label={`${row.name}${row.single ? '' : `, ${row.count}`}${row.attuned ? ', attuned' : ''}. Edit ${who}’s ${row.name}`}
       onClick={() => onToggle(row.id)}
-      className={cn(
-        rowButton,
-        open && 'bg-accent',
-        row.container && 'font-semibold',
-        row.mark?.byPlayer && 'bg-amber-500/10',
-      )}
+      className={cn(rowButton, open && 'bg-accent', row.container && 'font-semibold')}
     >
       {row.container ? (
         <Backpack aria-hidden className="text-muted-foreground size-3.5 shrink-0" />
@@ -522,16 +457,16 @@ function ItemRow({
       {row.count === 1 ? null : (
         <span className="text-muted-foreground shrink-0 tabular-nums">×{row.count}</span>
       )}
-      {row.mark ? <MarkChip mark={row.mark} /> : null}
     </button>
   )
 }
 
+/** What the DM can do to one entry of a bag: how many, who has it, where it is, and its history. */
 function RowEditor({
   owner,
   who,
   row,
-  detail,
+  places,
   others,
   attunedCount,
   ship,
@@ -540,7 +475,8 @@ function RowEditor({
   owner: string
   who: string
   row: BoardRow
-  detail: OpenDetail
+  /** Where it can move within the bag. */
+  places: readonly { id: string; name: string }[]
   others: readonly Other[]
   attunedCount: number
   /** The row is in a ship's hold. */
@@ -555,115 +491,49 @@ function RowEditor({
   const things = `${row.holds} ${row.holds === 1 ? 'thing' : 'things'}`
   return (
     <Panel>
-      <Changes lines={detail.changes} actions={actions} empty="" />
-      <div className="flex flex-wrap items-center gap-1.5">
-        {row.single ? null : (
-          <fieldset
-            aria-label={`How many ${row.name} ${who} has`}
-            className="flex items-center gap-0.5"
-          >
-            <Button
-              size="icon"
-              aria-label={`One ${row.name} less`}
-              onClick={() => actions.onCount(owner, row.id, row.count - 1)}
+      {row.single && !row.attunes ? null : (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {row.single ? null : (
+            <fieldset
+              aria-label={`How many ${row.name} ${who} has`}
+              className="flex items-center gap-0.5"
             >
-              <Minus aria-hidden className="size-4" />
-            </Button>
-            <NumberField
-              key={row.count}
-              value={row.count}
-              label={`Exact number of ${row.name}`}
-              onCommit={(count) => actions.onCount(owner, row.id, count)}
-            />
-            <Button
-              size="icon"
-              aria-label={`One ${row.name} more`}
-              onClick={() => actions.onCount(owner, row.id, row.count + 1)}
-            >
-              <Plus aria-hidden className="size-4" />
-            </Button>
-          </fieldset>
-        )}
-        {row.attunes ? (
-          <Button
-            size="sm"
-            aria-pressed={row.attuned}
-            title={`${who} is attuned to ${attunedCount} of 3 items`}
-            className={cn(row.attuned && 'border-teal-500/60 bg-teal-500/15')}
-            onClick={() => actions.onAttune(owner, row.id, !row.attuned)}
-          >
-            <Link2 aria-hidden className="size-3.5" />
-            {row.attuned ? 'Attuned. End it' : 'Attune'}
-          </Button>
-        ) : null}
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => actions.onHistory(owner, row.item)}
-          title={`Every logged change to ${who}’s ${row.name}`}
-        >
-          <History aria-hidden className="size-3.5" /> History
-        </Button>
-        <Button
-          size="sm"
-          variant="danger"
-          className="ml-auto"
-          aria-expanded={row.holds ? removing : undefined}
-          onClick={() =>
-            row.holds ? setRemoving(!removing) : actions.onRemove(owner, row.id, 'remove')
-          }
-        >
-          <Trash2 aria-hidden className="size-3.5" /> Remove
-        </Button>
-      </div>
-      {removing && row.holds ? (
-        <div className="grid gap-1.5 rounded-lg border border-red-500/40 p-2 text-sm">
-          <p>
-            {row.name} holds {things}.
-          </p>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
+              <Button
+                size="icon"
+                aria-label={`One ${row.name} less`}
+                onClick={() => actions.onCount(owner, row.id, row.count - 1)}
+              >
+                <Minus aria-hidden className="size-4" />
+              </Button>
+              <NumberField
+                key={row.count}
+                value={row.count}
+                label={`Exact number of ${row.name}`}
+                onCommit={(count) => actions.onCount(owner, row.id, count)}
+              />
+              <Button
+                size="icon"
+                aria-label={`One ${row.name} more`}
+                onClick={() => actions.onCount(owner, row.id, row.count + 1)}
+              >
+                <Plus aria-hidden className="size-4" />
+              </Button>
+            </fieldset>
+          )}
+          {row.attunes ? (
             <Button
               size="sm"
-              className={WRAPS}
-              onClick={() => actions.onRemove(owner, row.id, 'keep')}
+              aria-pressed={row.attuned}
+              title={`${who} is attuned to ${attunedCount} of 3 items`}
+              className={cn(row.attuned && 'border-teal-500/60 bg-teal-500/15')}
+              onClick={() => actions.onAttune(owner, row.id, !row.attuned)}
             >
-              Remove it, keep the {things} {ship ? 'in the hold' : `on ${who}`}
+              <Link2 aria-hidden className="size-3.5" />
+              {row.attuned ? 'Attuned. End it' : 'Attune'}
             </Button>
-            <Button
-              size="sm"
-              className={WRAPS}
-              onClick={() => actions.onRemove(owner, row.id, 'remove')}
-            >
-              Remove it and the {things}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setRemoving(false)}>
-              Leave it
-            </Button>
-          </div>
+          ) : null}
         </div>
-      ) : null}
-      {detail.places.length ? (
-        <div className="grid gap-0.5 text-xs font-semibold">
-          <span aria-hidden>
-            Move within {who}’s {ship ? 'hold' : 'bag'}
-          </span>
-          <Select
-            aria-label={`Move ${who}’s ${row.name} to`}
-            value=""
-            className="h-8"
-            onChange={(event) =>
-              event.target.value && actions.onMove(owner, row.id, event.target.value)
-            }
-          >
-            <option value="">Move to…</option>
-            {detail.places.map((place) => (
-              <option key={place.id} value={place.id}>
-                {place.name}
-              </option>
-            ))}
-          </Select>
-        </div>
-      ) : null}
+      )}
       {others.length ? (
         <form
           className="grid gap-0.5"
@@ -703,6 +573,74 @@ function RowEditor({
             </Button>
           </div>
         </form>
+      ) : null}
+      {places.length ? (
+        <div className="grid gap-0.5 text-xs font-semibold">
+          <span aria-hidden>
+            Move within {who}’s {ship ? 'hold' : 'bag'}
+          </span>
+          <Select
+            aria-label={`Move ${who}’s ${row.name} to`}
+            value=""
+            className="h-8"
+            onChange={(event) =>
+              event.target.value && actions.onMove(owner, row.id, event.target.value)
+            }
+          >
+            <option value="">Move to…</option>
+            {places.map((place) => (
+              <option key={place.id} value={place.id}>
+                {place.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => actions.onHistory(owner, row.item)}
+          title={`Every logged change to ${who}’s ${row.name}`}
+        >
+          <History aria-hidden className="size-3.5" /> History
+        </Button>
+        <Button
+          size="sm"
+          variant="danger"
+          aria-expanded={row.holds ? removing : undefined}
+          onClick={() =>
+            row.holds ? setRemoving(!removing) : actions.onRemove(owner, row.id, 'remove')
+          }
+        >
+          <Trash2 aria-hidden className="size-3.5" /> Remove
+        </Button>
+      </div>
+      {removing && row.holds ? (
+        <div className="grid gap-1.5 rounded-lg border border-red-500/40 p-2 text-sm">
+          <p>
+            {row.name} holds {things}.
+          </p>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
+            <Button
+              size="sm"
+              className={WRAPS}
+              onClick={() => actions.onRemove(owner, row.id, 'keep')}
+            >
+              Remove it, keep the {things} {ship ? 'in the hold' : `on ${who}`}
+            </Button>
+            <Button
+              size="sm"
+              className={WRAPS}
+              onClick={() => actions.onRemove(owner, row.id, 'remove')}
+            >
+              Remove it and the {things}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setRemoving(false)}>
+              Leave it
+            </Button>
+          </div>
+        </div>
       ) : null}
     </Panel>
   )

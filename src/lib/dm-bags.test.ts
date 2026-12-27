@@ -8,18 +8,18 @@ import {
   type InventoryEntry,
   type ItemRef,
 } from '../../convex/model'
-import { logLines, netChanges, type LoggedEntry } from './bag-log'
+import { logLines, type LoggedEntry } from './bag-log'
 import { loggedEntryOf, storedSides } from './bag-owners'
 import {
   addToBag,
   attuneInBag,
   boardColumn,
+  changeList,
   changeCoins,
   handCoins,
   handItem,
   holdersOf,
   itemFactsOf,
-  markText,
   moveInBag,
   placesFor,
   plainRefusal,
@@ -99,37 +99,8 @@ describe('the board', () => {
   ]
   const auren = holder('auren', inventory, 100)
   const owner = { key: 'auren', name: 'Auren', short: 'Auren' }
-  const log: LoggedEntry[] = [
-    {
-      _id: 'a',
-      owner: 'auren',
-      at: 1,
-      source: 'player',
-      items: [{ item: rope, by: 2 }],
-      coins: {},
-    },
-    { _id: 'b', owner: 'auren', at: 2, source: 'dm', items: [], coins: { gp: 50 } },
-    {
-      _id: 'c',
-      owner: 'auren',
-      at: 3,
-      source: 'player',
-      items: [{ item: crown, by: 1 }],
-      coins: {},
-    },
-    {
-      _id: 'd',
-      owner: 'auren',
-      at: 4,
-      source: 'player',
-      items: [{ item: crown, by: -1 }],
-      coins: {},
-    },
-  ]
-  const net = netChanges(log, { key: 'all', kind: 'all', label: '', start: 0 }).get('auren')
-
   it('lays a bag out as the character, then each container with what is in it', () => {
-    const column = boardColumn(owner, auren, facts, undefined)
+    const column = boardColumn(owner, auren, facts)
     expect(
       column.groups.map((group) => [group.name, group.inside, group.rows.map((row) => row.name)]),
     ).toEqual([
@@ -140,48 +111,27 @@ describe('the board', () => {
     expect(column.groups[1]!.container).toMatchObject({ id: 'c1', holds: 3, single: true })
     expect(column.places.map((place) => place.name)).toEqual(['On Auren', 'Backpack', 'Backpack'])
     expect(column.attunedCount).toBe(1)
-    expect(column.changes).toBe(0)
+    expect(column.kinds).toBe(4)
   })
 
-  it('marks what the period changed, coins too, and lists what is gone', () => {
-    const column = boardColumn(owner, auren, facts, net)
-    const ropes = column.groups.flatMap((group) => group.rows).filter((row) => row.name === 'Rope')
-    expect(ropes.map((row) => row.mark)).toEqual([
-      { net: 2, changes: 1, byPlayer: 1 },
-      { net: 2, changes: 1, byPlayer: 1 },
-    ])
-    expect(column.coins.find(({ coin }) => coin === 'gp')).toEqual({
-      coin: 'gp',
-      amount: 100,
-      mark: { net: 50, changes: 1, byPlayer: 0 },
-    })
-    expect(column.gone).toEqual([
-      { item: 'item:crown', name: 'Crown', mark: { net: 0, changes: 2, byPlayer: 2 } },
-    ])
-    expect(markText(column.gone[0]!.mark)).toBe('in and out')
-    expect([column.changes, column.byPlayer]).toEqual([4, 3])
-  })
-
-  it('narrows to what changed, or to a name, and says who has it', () => {
-    const changed = boardColumn(owner, auren, facts, net, { changedOnly: true })
-    expect(changed.groups.map((group) => group.rows.map((row) => row.name))).toEqual([
+  it('narrows to a name, and says who has it', () => {
+    const found = boardColumn(owner, auren, facts, { find: 'ro' })
+    expect(found.groups.map((group) => group.rows.map((row) => row.name))).toEqual([
       ['Rope'],
       ['Rope'],
     ])
-    expect(changed.shown).toBe(2)
-    const found = boardColumn(owner, auren, facts, net, { find: 'ro' })
-    expect(found.gone.map((gone) => gone.name)).toEqual(['Crown'])
+    expect(found.shown).toBe(2)
     expect(holdersOf([found], 'ro')).toEqual([{ owner: 'auren', name: 'Auren', count: 3 }])
-    expect(boardColumn(owner, auren, facts, net, { find: 'backp' }).shown).toBe(2)
+    expect(boardColumn(owner, auren, facts, { find: 'backp' }).shown).toBe(2)
   })
 
   it('names an item the list doesn’t know by its key, and still sees its container', () => {
-    const column = boardColumn(owner, auren, itemFactsOf(undefined), undefined)
+    const column = boardColumn(owner, auren, itemFactsOf(undefined))
     expect(column.groups.map((group) => group.name)).toEqual(['On Auren', 'backpack', 'backpack'])
   })
 
   it('offers every place but where an entry is, itself and its own contents', () => {
-    const column = boardColumn(owner, auren, facts, undefined)
+    const column = boardColumn(owner, auren, facts)
     expect(placesFor(auren, column, 'c1').map((place) => place.id)).toEqual([])
     expect(placesFor(auren, column, 'c2').map((place) => place.id)).toEqual([ON_YOU])
     expect(placesFor(auren, column, stackId(rope, ON_YOU)).map((place) => place.id)).toEqual([
@@ -384,7 +334,7 @@ describe('a ship’s hold', () => {
   })
 
   it('shows no purse and offers nobody to attune', () => {
-    const column = boardColumn({ ...ship, ship: true }, hold([held(crown)]), facts, undefined)
+    const column = boardColumn({ ...ship, ship: true }, hold([held(crown)]), facts)
     expect(column.coins).toEqual([])
     expect(column.groups[0]).toMatchObject({
       name: 'Loose in the hold',
@@ -430,5 +380,86 @@ describe('a ship’s hold', () => {
       ].map((entry) => loggedEntryOf(entry as Parameters<typeof loggedEntryOf>[0])),
     )
     expect(lines).toMatchObject([{ owner: ship.key, to: 'auren', items: [{ item: torch, by: 2 }] }])
+  })
+})
+
+describe('the changes list', () => {
+  const names = { auren: 'Auren', swift: 'Swift' }
+  const entry = (fields: Partial<LoggedEntry> & { _id: string; owner: string }): LoggedEntry => ({
+    at: 1,
+    source: 'player',
+    items: [],
+    coins: {},
+    ...fields,
+  })
+  const log = [
+    // What Auren's bag held when recording began.
+    entry({
+      _id: 'first',
+      owner: 'auren',
+      at: 1,
+      items: [
+        { item: rope, by: 1 },
+        { item: torch, by: 10 },
+      ],
+    }),
+    entry({
+      _id: 'two',
+      owner: 'auren',
+      at: 2,
+      items: [{ item: crown, by: 1 }],
+      coins: { gp: 5 },
+    }),
+    entry({ _id: 'dm', owner: 'auren', at: 3, source: 'dm', items: [{ item: rope, by: 2 }] }),
+    entry({
+      _id: 'dm-undo',
+      owner: 'auren',
+      at: 4,
+      source: 'dm',
+      items: [{ item: rope, by: -2 }],
+      undoes: 'dm',
+    }),
+    entry({ _id: 'give', owner: 'auren', at: 5, items: [{ item: torch, by: -3 }], other: 'swift' }),
+    entry({ _id: 'take', owner: 'swift', at: 5, items: [{ item: torch, by: 3 }], other: 'auren' }),
+    entry({
+      _id: 'back',
+      owner: 'auren',
+      at: 6,
+      source: 'dm',
+      items: [{ item: crown, by: -1 }],
+      undoes: 'two#item:crown',
+    }),
+  ]
+  const lines = logLines(log)
+  const texts = (list: ReturnType<typeof changeList>) =>
+    list.entries.map((entry) =>
+      entry.kind === 'row'
+        ? `${entry.row.who}: ${entry.row.text}${entry.row.takenBack ? ' (back)' : ''}`
+        : `${entry.bulk.first ? 'first' : 'bulk'} ${entry.bulk.rows.length}`,
+    )
+
+  it('lists what players did, one row for each thing, the first recording folded', () => {
+    const list = changeList(lines, lines, names, facts, false)
+    expect(texts(list)).toEqual([
+      'Player: 3 Torch',
+      'Player: +1 Crown (back)',
+      'Player: +5 gp',
+      'first 2',
+    ])
+    expect(list.entries[0]).toMatchObject({ row: { whose: 'Auren to Swift', tone: 'moved' } })
+    expect(Object.fromEntries(list.counts)).toEqual({ auren: 2, swift: 1 })
+    expect(list.undone).toBe(0)
+  })
+
+  it('adds the DM’s changes on request, without what the DM undid again', () => {
+    const list = changeList(lines, lines, names, facts, true)
+    expect(texts(list)).toEqual([
+      'DM took back: −1 Crown',
+      'Player: 3 Torch',
+      'Player: +1 Crown (back)',
+      'Player: +5 gp',
+      'first 2',
+    ])
+    expect(list.undone).toBe(2)
   })
 })

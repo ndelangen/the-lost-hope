@@ -186,8 +186,41 @@ export type LogLine = {
   entries: LoggedEntry[]
   /** The entry this took back. */
   undoes?: string
-  /** A later change took it back. */
-  takenBack: boolean
+  /** The steps of it a later change took back, by `stepKeys`. */
+  taken: ReadonlySet<string>
+  /** The one step it was narrowed to, by `stepsOf`: taking it back takes back only that. */
+  step?: string
+}
+
+/**
+ * What `undoes` holds: a log entry's id, or `<id>#<step>` when one of its several steps was taken
+ * back. The store compares the whole string, so it refuses the same step twice and nothing else.
+ */
+const STEP_MARK = '#'
+
+const coinKey = (coin: Coin) => `purse:${coin}`
+
+/** One name for each thing a line changed: an item's id, or `purse:gp`. */
+export const stepKeys = (line: Pick<LogLine, 'items' | 'coins'>): string[] => [
+  ...line.items.map((step) => itemId(step.item)),
+  ...COINS.filter((coin) => line.coins[coin]).map(coinKey),
+]
+
+/** Whether every step of a line was taken back. */
+export const isTakenBack = (line: Pick<LogLine, 'items' | 'coins' | 'taken'>) =>
+  stepKeys(line).every((key) => line.taken.has(key))
+
+/** A line as one line for each thing it changed, each to take back on its own. */
+export function stepsOf(line: LogLine): LogLine[] {
+  return stepKeys(line).map((step) => {
+    const coin = COINS.find((candidate) => coinKey(candidate) === step)
+    return {
+      ...line,
+      items: line.items.filter((candidate) => itemId(candidate.item) === step),
+      coins: coin ? { [coin]: line.coins[coin] } : {},
+      step,
+    }
+  })
 }
 
 const stepsKey = (items: readonly ItemStep[], coins: CoinSteps, sign: 1 | -1) =>
@@ -212,9 +245,19 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
   // oxlint-disable-next-line no-underscore-dangle -- Convex names every document's id `_id`
   const idOf = (entry: LoggedEntry) => entry._id
   // Newest first: a take-back that was itself taken back no longer counts.
-  const takenBack = new Set<string>()
-  for (const entry of entries.toSorted((left, right) => right.at - left.at))
-    if (entry.undoes && !takenBack.has(idOf(entry))) takenBack.add(entry.undoes)
+  const taken = new Map<string, Set<string>>()
+  for (const entry of entries.toSorted((left, right) => right.at - left.at)) {
+    if (!entry.undoes) continue
+    const [target = '', only] = entry.undoes.split(STEP_MARK)
+    const undone = taken.get(idOf(entry))
+    const steps = stepKeys(entry).filter(
+      (key) => !undone?.has(key) && (only === undefined || key === only),
+    )
+    if (steps.length === 0) continue
+    const so = taken.get(target) ?? new Set<string>()
+    taken.set(target, so)
+    for (const key of steps) so.add(key)
+  }
   const paired = new Set<string>()
   const lines: LogLine[] = []
   for (const entry of entries) {
@@ -228,7 +271,7 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
     if (partner) paired.add(idOf(partner))
     const [giver, taker] = partner && !gives(entry) ? [partner, entry] : [entry, partner]
     const both = taker ? [giver, taker] : [giver]
-    const undoes = both.find((side) => side.undoes)?.undoes
+    const undoes = both.find((side) => side.undoes)?.undoes?.split(STEP_MARK)[0]
     lines.push({
       id: idOf(giver),
       at: giver.at,
@@ -241,7 +284,7 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
         : giver.coins,
       entries: both,
       ...(undoes ? { undoes } : {}),
-      takenBack: both.some((side) => takenBack.has(idOf(side))),
+      taken: new Set(both.flatMap((side) => [...(taken.get(idOf(side)) ?? [])])),
     })
   }
   return lines.toSorted((left, right) => right.at - left.at)
@@ -275,65 +318,6 @@ export function linesByPeriod(lines: readonly LogLine[], periods: readonly BagPe
     .filter((period) => period.kind !== 'all')
     .map((period) => ({ period, lines: lines.filter((line) => within(period, line.at)) }))
     .filter((group) => group.lines.length > 0)
-}
-
-// --- Net totals ---------------------------------------------------------------------------------
-
-/**
- * What a period did to one count: the net step, how many changes made it, and how many of those
- * came from the player's own sheet (the ones the DM did not make).
- */
-export type Net = { net: number; changes: number; byPlayer: number }
-
-export type BagNet = {
-  /** By item id. An item added and removed again nets to 0 and is still here. */
-  items: Map<string, Net & { item: ItemRef }>
-  coins: Partial<Record<Coin, Net>>
-  /** How many log entries touched the bag, and how many of those came from the player's sheet. */
-  changes: number
-  byPlayer: number
-}
-
-/** What the entries of a period add up to, for each bag they touch. */
-export function netChanges(
-  entries: readonly LoggedEntry[],
-  period: BagPeriod,
-): Map<string, BagNet> {
-  const nets = new Map<string, BagNet>()
-  for (const entry of entries) {
-    if (!within(period, entry.at)) continue
-    const net: BagNet = nets.get(entry.owner) ?? {
-      items: new Map(),
-      coins: {},
-      changes: 0,
-      byPlayer: 0,
-    }
-    nets.set(entry.owner, net)
-    net.changes += 1
-    const player = entry.source === 'player' ? 1 : 0
-    net.byPlayer += player
-    for (const { item, by } of entry.items) {
-      const id = itemId(item)
-      const so = net.items.get(id) ?? { item, net: 0, changes: 0, byPlayer: 0 }
-      net.items.set(id, {
-        item,
-        net: so.net + by,
-        changes: so.changes + 1,
-        byPlayer: so.byPlayer + player,
-      })
-    }
-    for (const coin of COINS) {
-      const by = entry.coins[coin]
-      if (by === undefined) continue
-      const so = net.coins[coin] ?? { net: 0, changes: 0, byPlayer: 0 }
-      net.coins[coin] = {
-        net: so.net + by,
-        changes: so.changes + 1,
-        byPlayer: so.byPlayer + player,
-      }
-    }
-  }
-  return nets
 }
 
 // --- Taking a line back -------------------------------------------------------------------------
@@ -437,7 +421,8 @@ function putSome(
  * in is taken off the character first and then out of their containers, and what left goes back
  * with more of the same or on the character. Whatever has since been used, handed on or put in a
  * container that now holds things is left alone and named in `notes`. A hand-over goes back from
- * the taker to the giver, only as far as the taker still has it.
+ * the taker to the giver, only as far as the taker still has it. A line narrowed to one step
+ * (`stepsOf`) takes back that step and nothing else.
  */
 export function takeBack(
   line: LogLine,
@@ -535,8 +520,13 @@ export function takeBack(
     const before = bags[owner]!
     const change = bagDiff(before, bag)
     const undo = bagDiff(bag, before)
-    // oxlint-disable-next-line no-underscore-dangle -- Convex names every document's id `_id`
-    const undoes = line.entries.find((entry) => entry.owner === owner)?._id
+    /* oxlint-disable no-underscore-dangle -- Convex names every document's id `_id` */
+    const entry = line.entries.find((candidate) => candidate.owner === owner)
+    // An entry of one step is taken back whole, so the store also knows when that is undone.
+    const undoes =
+      entry &&
+      (line.step && stepKeys(entry).length > 1 ? `${entry._id}${STEP_MARK}${line.step}` : entry._id)
+    /* oxlint-enable no-underscore-dangle */
     return change && undo
       ? [{ owner, change, undo, ...(other ? { other } : {}), ...(undoes ? { undoes } : {}) }]
       : []

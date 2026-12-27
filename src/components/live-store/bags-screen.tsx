@@ -1,17 +1,17 @@
+import { Link } from '@tanstack/react-router'
 import { useMutation, useQuery } from 'convex/react'
 import { Undo2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
-import { BagAudit } from '#/components/dm/bags/bag-audit'
 import {
   BagBoard,
   type BoardActions,
   type BoardSlot,
   type OpenRow,
 } from '#/components/dm/bags/bag-board'
+import { BagChanges, type TakeBackAsk } from '#/components/dm/bags/bag-changes'
 import { BagStories, type StoryRow } from '#/components/dm/bags/bag-stories'
-import type { LineView, TakeBackAsk } from '#/components/dm/bags/change-line'
 import { EntityReference } from '#/components/entity-reference'
 import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
@@ -20,18 +20,16 @@ import { Select } from '#/components/ui/select'
 import vehicleRecords from '#/data/vehicles/_index'
 import {
   bagPeriods,
-  dayText,
   filterLines,
-  linesByPeriod,
   logLines,
-  netChanges,
   periodOf,
   recordedSince,
+  stepsOf,
+  stepTexts,
   takeBack,
   unrecordedPart,
   whenText,
   type BagWrite,
-  type LogLine,
 } from '#/lib/bag-log'
 import {
   isShip,
@@ -45,15 +43,14 @@ import { resolveRef } from '#/lib/campaign'
 import {
   addToBag,
   attuneInBag,
-  auditRow,
   boardColumn,
   changeCoins,
+  changeList,
+  changeRowId,
   handCoins,
   handItem,
   holdersOf,
   itemFactsOf,
-  linesOfItem,
-  linesOfPurse,
   moveInBag,
   newContainerId,
   placesFor,
@@ -87,22 +84,20 @@ const NO_COINS = { cp: 0, sp: 0, gp: 0, pp: 0 }
 
 /** What the bags page keeps in its URL. */
 export type BagsSearch = {
-  /** The log instead of the board. */
-  view?: 'log'
-  /** The items the party has come across instead of the board. */
-  past?: boolean
-  /** The period whose changes are marked and listed; the newest when absent. */
+  /** The place on show: what changed, or the items of the past; without it, the bags as they are. */
+  place?: 'changes' | 'past'
+  /** The period whose changes are listed; the newest when absent. */
   period?: string
-  /** The PC on show where one fits, and the one the log is narrowed to. */
+  /** The bag on show where one fits, and the one the changes are narrowed to. */
   owner?: string
-  /** The board shows only what the period changed. */
-  changed?: boolean
-  /** Part of an item's name, to find it in every bag. */
+  /** Part of an item's name, to find it in every bag or among the past items. */
   find?: string
-  /** The log narrowed to changes the DM or a player's sheet made. */
-  by?: 'dm' | 'player'
-  /** The log narrowed to one item, by its id. */
+  /** The changes list the DM's own changes with the players'. */
+  dm?: true
+  /** The changes narrowed to one item, by its id. */
   item?: string
+  /** The ship's hold is open on the board. */
+  hold?: true
 }
 
 type Props = {
@@ -115,9 +110,15 @@ type Props = {
   stories: readonly ItemStory[]
 }
 
+const PLACES = [
+  { place: undefined, name: 'Now' },
+  { place: 'changes', name: 'Changes' },
+  { place: 'past', name: 'Past items' },
+] as const
+
 /**
- * The DM's bags page: every PC's bag and purse and the ship's hold on one board to edit, the log of what changed them
- * over the same period, and the items the party has come across. Every edit can be undone, and a logged change taken back.
+ * The DM's bags page, in three places: what everyone holds now, to edit; what changed over a
+ * period, each change to take back; and the items of the past. Every edit can be undone.
  */
 export function BagsScreen(props: Props) {
   return (
@@ -141,11 +142,11 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const [said, setSaid] = useState<{ text: string; refused?: boolean }>()
   const [done, setDone] = useState<readonly Done[]>([])
   const undoing = useRef(false)
-  const [ask, setAsk] = useState<TakeBackAsk & { line: string }>()
+  const [ask, setAsk] = useState<TakeBackAsk>()
+
   useEffect(() => {
     void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(setCatalogue)
   }, [])
-
   // The newest period starts and ends by the clock, also on a page left open.
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60_000)
@@ -156,7 +157,6 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const periods = useMemo(() => bagPeriods(sessions, now), [sessions, now])
   const period = periodOf(periods, search.period)
   const lines = useMemo(() => logLines(entries ?? []), [entries])
-  const nets = useMemo(() => netChanges(entries ?? [], period), [entries, period])
 
   if (!sheets || !holds || !entries || !catalogue)
     return <p className="text-muted-foreground text-sm">Connecting to the sheets…</p>
@@ -171,11 +171,11 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     const sheet = sheets.find((candidate) => candidate.pc === owner)
     return sheet && { owner, short, inventory: sheet.inventory, coins: sheet.coins }
   }
-  const filter = { find: search.find, changedOnly: search.changed }
+  const find = search.find?.trim() ?? ''
   const slots: BoardSlot[] = OWNERS.map((owner) => {
     const held = holder(owner.key)
     return held
-      ? boardColumn(owner, held, facts, nets.get(owner.key), filter)
+      ? boardColumn(owner, held, facts, { find })
       : { owner: owner.key, ...owner, missing: true }
   })
   const columns = slots.flatMap((slot) => ('missing' in slot ? [] : [slot]))
@@ -235,50 +235,42 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     return facts(entry ? `${entry.item.ref}:${entry.item.key}` : id)
   }
 
-  const takeLineBack = (id: string, confirmed: boolean) => {
-    const line = lines.find((candidate) => candidate.id === id)
-    if (!line) return
+  /** Takes back one row of the changes: one thing a logged change did, and nothing else of it. */
+  const takeRowBack = (row: string, confirmed: boolean) => {
+    const step = lines.flatMap(stepsOf).find((candidate) => changeRowId(candidate) === row)
+    if (!step) return
     const bags = Object.fromEntries(
       OWNERS.flatMap((owner) => {
         const held = holder(owner.key)
         return held ? [[owner.key, { ...held, name: held.short }]] : []
       }),
     )
-    const plan = takeBack(line, bags, facts, newContainerId)
+    const plan = takeBack(step, bags, facts, newContainerId)
     if (plan.writes.length === 0)
       return setAsk({
-        line: id,
+        row,
         can: false,
         notes: plan.notes.length ? plan.notes : ['The bags already hold what this would put back.'],
       })
-    if (plan.notes.length && !confirmed) return setAsk({ line: id, can: true, notes: plan.notes })
+    if (plan.notes.length && !confirmed) return setAsk({ row, can: true, notes: plan.notes })
     setAsk(undefined)
-    const row = auditRow(line, NAMES, facts)
+    const whose = step.to
+      ? `${NAMES[step.owner] ?? step.owner} to ${NAMES[step.to] ?? step.to}`
+      : (NAMES[step.owner] ?? step.owner)
     write(
       plan.writes,
-      `Took back ${row.steps.map((step) => step.text).join(', ')} (${row.whose}, ${row.when}).`,
+      `Took back ${stepTexts(step, facts)
+        .map((text) => text.text)
+        .join(', ')} (${whose}, ${whenText(step.at)}).`,
     )
   }
 
-  const view = (line: LogLine): LineView => ({
-    ...auditRow(line, NAMES, facts),
-    ...(ask?.line === line.id ? { ask: { notes: ask.notes, can: ask.can } } : {}),
-  })
-  const lineActions = {
-    onTakeBack: (line: string) => takeLineBack(line, false),
-    onConfirm: (line: string) => takeLineBack(line, true),
-    onLeave: () => setAsk(undefined),
-  }
-
-  // --- The board -------------------------------------------------------------------------------
+  // --- Now -------------------------------------------------------------------------------------
 
   const actions: BoardActions = {
-    ...lineActions,
-    onOpen: (next) => {
-      setAsk(undefined)
-      setOpen(next)
-    },
+    onOpen: setOpen,
     onPickOwner: (owner) => onSearch({ owner }),
+    onFold: (folded) => onSearch({ hold: folded ? undefined : true }),
     onAdd: (owner, item) =>
       on(owner, (held) => addToBag(held, item, facts(item), ON_YOU, newContainerId)),
     onCoins: (owner, coin, typed) => on(owner, (held) => changeCoins(held, coin, typed)),
@@ -305,282 +297,266 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         return taker && handItem(held, taker, id, count, kindOf(owner, id))
       }),
     onHistory: (owner, item) =>
-      onSearch({ view: 'log', owner, item, by: undefined, period: 'all' }),
+      onSearch({ place: 'changes', owner, item, dm: true, period: 'all' }),
     onDropRow: (from, to) => {
-      if (from.owner === to.owner) return actions.onMove(from.owner, from.id, to.place)
-      const entry = holder(from.owner)?.inventory.find((candidate) => candidate.id === from.id)
-      if (entry) actions.onHand(from.owner, from.id, to.owner, entry.count)
+      if (from.owner !== to.owner) {
+        const entry = holder(from.owner)?.inventory.find((candidate) => candidate.id === from.id)
+        if (entry) actions.onHand(from.owner, from.id, to.owner, entry.count)
+      } else if (to.place) actions.onMove(from.owner, from.id, to.place)
     },
   }
 
   const openHolder = open && holder(open.owner)
   const openColumn = open && columns.find((column) => column.owner === open.owner)
-  const detail =
-    open && openHolder && openColumn
-      ? open.id === 'purse'
-        ? { changes: linesOfPurse(lines, period, open.owner).map(view), places: [] }
-        : open.id.startsWith('gone:')
-          ? {
-              changes: linesOfItem(lines, period, open.owner, open.id.slice(5)).map(view),
-              places: [],
-            }
-          : {
-              changes: linesOfItem(
-                lines,
-                period,
-                open.owner,
-                itemIdOf(openHolder, open.id) ?? '',
-              ).map(view),
-              places: placesFor(openHolder, openColumn, open.id),
-            }
-      : undefined
+  const places =
+    open && openHolder && openColumn && open.id !== 'purse'
+      ? placesFor(openHolder, openColumn, open.id)
+      : []
 
-  // --- The log ---------------------------------------------------------------------------------
-
-  const shownLines = filterLines(lines, {
-    ...(period.kind === 'all' ? {} : { period }),
-    ...(search.owner ? { owner: search.owner } : {}),
-    ...(search.by ? { by: search.by } : {}),
-    ...(search.item ? { item: search.item } : {}),
-  })
-  const groups =
-    period.kind === 'all'
-      ? linesByPeriod(shownLines, periods).map((group) => ({
-          label: group.period.label,
-          lines: group.lines.map(view),
-        }))
-      : shownLines.length
-        ? [{ label: period.label, lines: shownLines.map(view) }]
-        : []
-
-  const since = recordedSince(entries)
-  const missing = unrecordedPart(period, since)
   const search8 = (query: string) =>
     searchCatalogue(catalogue as readonly CatalogueEntry[], query)
       .slice(0, 8)
       .map((hit) => ({ id: hit.id, name: hit.name, type: CATALOGUE_TYPE_LABELS[hit.type] }))
-  const holders = search.find?.trim()
-    ? holdersOf(
-        OWNERS.flatMap((owner) => {
-          const held = holder(owner.key)
-          return held ? [boardColumn(owner, held, facts, undefined, {})] : []
-        }),
-        search.find,
-      )
-    : []
-  const shownView = search.past ? 'items' : (search.view ?? 'board')
-  const logView = shownView === 'log'
-  const itemsView = shownView === 'items'
+  const holders = find ? holdersOf(columns, find) : []
 
-  // --- The items so far ------------------------------------------------------------------------
+  // --- Changes ---------------------------------------------------------------------------------
+
+  const inPeriod = period.kind === 'all' ? {} : { period }
+  const ofItem = search.item ? { item: search.item } : {}
+  const everything = Boolean(search.dm)
+  const list = changeList(
+    lines,
+    filterLines(lines, {
+      ...inPeriod,
+      ...ofItem,
+      ...(search.owner ? { owner: search.owner } : {}),
+    }),
+    NAMES,
+    facts,
+    everything,
+  )
+  const { counts } = changeList(
+    lines,
+    filterLines(lines, { ...inPeriod, ...ofItem }),
+    NAMES,
+    facts,
+    everything,
+  )
+  // What the tab says: what players did since the last session that still stands.
+  const newest = periods[0]
+  const sinceSession = changeList(
+    lines,
+    newest ? filterLines(lines, { period: newest }) : [],
+    NAMES,
+    facts,
+    false,
+  ).entries.filter((entry) => entry.kind === 'row' && !entry.row.takenBack).length
+  const since = recordedSince(entries)
+  const missing = unrecordedPart(period, since)
+
+  // --- Past items ------------------------------------------------------------------------------
 
   const heldNow = holdersById(OWNERS.flatMap((owner) => holder(owner.key) ?? []))
   const storyIds = new Set(stories.map((story) => story.id))
-  const find = search.find?.trim().toLowerCase() ?? ''
-  const storyRows = stories
-    .filter((story) => story.name.toLowerCase().includes(find))
-    .map((story) => ({
-      story,
-      holders: heldNow.get(story.id) ?? [],
-      row: storyRow(story, heldNow),
-    }))
+  const named = (name: string) => name.toLowerCase().includes(find.toLowerCase())
+  const pastStories = stories.filter((story) => !heldNow.has(story.id) && named(story.name))
   const goneRows: StoryRow[] = goneFromLog(lines, heldNow, storyIds)
     .map((id) => ({
       id,
       name: facts(id).name,
-      seen: 'An ordinary item. The audit has its history.',
+      seen: 'An ordinary item. Changes has its history.',
     }))
-    .filter((row) => row.name.toLowerCase().includes(find))
-  const lostStories = storyRows.filter(({ story, holders: has }) => !has.length && !story.holder)
+    .filter((row) => named(row.name))
   const storyGroups = [
-    { label: 'In nobody’s bag', rows: [...lostStories.map(({ row }) => row), ...goneRows] },
+    {
+      label: 'In nobody’s bag',
+      rows: [...pastStories.filter((story) => !story.holder).map(storyRow), ...goneRows],
+    },
     {
       label: 'With an NPC, a group or a ship',
-      rows: storyRows
-        .filter(({ story, holders: has }) => !has.length && story.holder)
-        .map(({ row }) => row),
-    },
-    {
-      label: 'In a bag now',
-      rows: storyRows.filter(({ holders: has }) => has.length).map(({ row }) => row),
+      rows: pastStories.filter((story) => story.holder).map(storyRow),
     },
   ]
-  const lostMatches = find
-    ? storyRows.filter(({ holders: has }) => !has.length).length + goneRows.length
-    : 0
+  const pastMatches = find ? pastStories.length + goneRows.length : 0
+  const heldStories = stories.filter((story) => heldNow.has(story.id) && named(story.name))
+
+  const shown = search.place
 
   return (
     <div className="@container grid grid-cols-[minmax(0,1fr)] gap-3 pb-24">
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <fieldset
-          aria-label="View"
+          aria-label="Place"
           className="border-border bg-muted/40 flex h-9 items-center gap-1 rounded-lg border p-1"
         >
-          {(['board', 'log', 'items'] as const).map((name) => (
+          {PLACES.map(({ place, name }) => (
             <button
               key={name}
               type="button"
-              aria-pressed={shownView === name}
-              onClick={() =>
-                onSearch({
-                  view: name === 'log' ? 'log' : undefined,
-                  past: name === 'items' ? true : undefined,
-                })
-              }
+              aria-pressed={shown === place}
+              onClick={() => onSearch({ place })}
               className={cn(
-                'h-7 cursor-pointer rounded-md px-3 text-sm font-medium',
-                shownView === name
+                'flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium',
+                shown === place
                   ? 'bg-background border-border/50 border shadow-sm'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {name === 'board'
-                ? 'Board'
-                : name === 'items'
-                  ? 'Items so far'
-                  : `Audit${lines.length ? ` (${shownLines.length})` : ''}`}
+              {name}
+              {place === 'changes' && sinceSession ? (
+                <span
+                  className="rounded-full bg-amber-500/25 px-1.5 text-xs tabular-nums"
+                  title="What players changed since the last session"
+                >
+                  {sinceSession}
+                  <span className="sr-only"> by players since the last session</span>
+                </span>
+              ) : null}
             </button>
           ))}
         </fieldset>
-        {itemsView ? null : (
-          <div className="grid min-w-0 gap-0.5 text-xs font-semibold">
-            <span aria-hidden>Changes in</span>
-            <Select
-              aria-label="Changes in"
-              value={period.key}
-              className="h-9"
-              containerClassName="w-64 max-w-full"
-              onChange={(event) =>
-                onSearch({
-                  period: event.target.value === periods[0]?.key ? undefined : event.target.value,
-                })
-              }
-            >
-              {periods.map((option) => (
-                <option key={option.key} value={option.key}>
-                  {option.label}
-                </option>
-              ))}
-            </Select>
-          </div>
+        {shown === 'changes' ? (
+          <Select
+            aria-label="Changes in"
+            value={period.key}
+            className="h-9"
+            containerClassName="w-64 max-w-full"
+            onChange={(event) =>
+              onSearch({
+                period: event.target.value === periods[0]?.key ? undefined : event.target.value,
+              })
+            }
+          >
+            {periods.map((option) => (
+              <option key={option.key} value={option.key}>
+                {option.label}
+              </option>
+            ))}
+          </Select>
+        ) : (
+          <Input
+            type="search"
+            aria-label={shown === 'past' ? 'Find a past item' : 'Find an item in every bag'}
+            placeholder={shown === 'past' ? 'Find a past item…' : 'Who has the… rope, potion'}
+            value={search.find ?? ''}
+            onChange={(event) => onSearch({ find: event.target.value || undefined })}
+            className="w-56"
+          />
         )}
-        {logView ? null : (
-          <>
-            <div className="grid gap-0.5 text-xs font-semibold">
-              <span aria-hidden>{itemsView ? 'Find an item' : 'Find an item in every bag'}</span>
-              <Input
-                type="search"
-                aria-label="Find an item in every bag"
-                placeholder="Rope, potion…"
-                value={search.find ?? ''}
-                onChange={(event) => onSearch({ find: event.target.value || undefined })}
-                className="w-48"
-              />
-            </div>
-            {itemsView ? null : (
-              <label className="border-border flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-2.5 text-sm font-medium">
-                <input
-                  type="checkbox"
-                  checked={Boolean(search.changed)}
-                  onChange={(event) => onSearch({ changed: event.target.checked || undefined })}
-                />
-                Only what changed
-              </label>
+        {shown === undefined && find ? (
+          <p className="text-sm" aria-live="polite">
+            {holders.length ? (
+              <>
+                <span className="text-muted-foreground">Has it: </span>
+                {holders.map((held, index) => (
+                  <span key={held.owner}>
+                    {index ? ', ' : ''}
+                    <button
+                      type="button"
+                      className="cursor-pointer font-semibold underline-offset-2 hover:underline"
+                      onClick={() => onSearch({ owner: held.owner })}
+                    >
+                      {held.name} ×{held.count}
+                    </button>
+                  </span>
+                ))}
+              </>
+            ) : (
+              <span className="text-muted-foreground">Nobody has it.</span>
             )}
-          </>
-        )}
+            {pastMatches ? (
+              <>
+                {' '}
+                <button
+                  type="button"
+                  className="cursor-pointer font-semibold underline underline-offset-2"
+                  onClick={() => onSearch({ place: 'past' })}
+                >
+                  {pastMatches} among the past items
+                </button>
+              </>
+            ) : null}
+          </p>
+        ) : null}
       </div>
 
-      <p className="text-muted-foreground text-sm">
-        {itemsView
-          ? 'Every special item that has come up in play, and who has it now. Ordinary gear is here only if it left a bag after bags were first recorded.'
-          : period.kind === 'all'
-            ? `Everything since ${whenText(since)}, when bags were first recorded.`
-            : `${whenText(period.start)} to ${period.end ? whenText(period.end) : 'now'}.`}{' '}
-        {logView || itemsView
-          ? null
-          : period.end
-            ? 'The board shows the bags as they are now. The marks say what that period changed.'
-            : 'A solid mark is a change from the player’s own sheet. A dashed one is yours.'}
-      </p>
-      {missing === 'none' || itemsView ? null : (
-        <p
-          role="note"
-          className="rounded-lg border border-amber-500/60 bg-amber-500/10 p-2 text-sm"
-        >
-          {missing === 'all'
-            ? `Nothing was recorded in this period. Bags are on record from ${whenText(since)}.`
-            : `This period starts before bags were recorded. Changes before ${whenText(since)} are not here, so a bag can differ from ${dayText(period.start)} in ways this page can’t show.`}
-        </p>
-      )}
-
-      {itemsView ? (
-        <BagStories
-          groups={storyGroups}
-          owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
-          onAdd={actions.onAdd}
-        />
-      ) : logView ? (
-        <BagAudit
-          groups={groups}
-          owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
-          filters={{
-            ...(search.owner ? { owner: search.owner } : {}),
-            ...(search.by ? { by: search.by } : {}),
-            ...(search.item ? { item: facts(search.item).name } : {}),
-          }}
-          onFilter={onSearch}
-          onShowItem={(owner, name) =>
-            onSearch({ view: undefined, owner, find: name, changed: undefined, item: undefined })
-          }
-          actions={lineActions}
-          {...(period.kind === 'all' ? {} : { wider: () => onSearch({ period: 'all' }) })}
-        />
+      {shown === 'past' ? (
+        <>
+          <p className="text-muted-foreground text-sm">
+            Special items that came up in play and are in no character’s bag now, and ordinary gear
+            that left a bag since bags were recorded.
+            {heldStories.length ? (
+              <>
+                {' '}
+                <button
+                  type="button"
+                  className="cursor-pointer font-semibold underline underline-offset-2"
+                  onClick={() => onSearch({ place: undefined })}
+                >
+                  {heldStories.length} more {heldStories.length === 1 ? 'is' : 'are'} in a bag now
+                </button>
+              </>
+            ) : null}
+          </p>
+          <BagStories
+            groups={storyGroups}
+            owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
+            onAdd={actions.onAdd}
+          />
+        </>
+      ) : shown === 'changes' ? (
+        <>
+          <p className="text-muted-foreground text-sm">
+            {period.kind === 'all'
+              ? `Everything since ${whenText(since)}, when bags were first recorded.`
+              : `${whenText(period.start)} to ${period.end ? whenText(period.end) : 'now'}.`}
+            {missing === 'all'
+              ? ` Nothing was recorded then: bags are on record from ${whenText(since)}.`
+              : missing === 'start'
+                ? ` Bags are on record from ${whenText(since)}, so earlier changes are not here.`
+                : ''}
+          </p>
+          <BagChanges
+            list={list}
+            owners={OWNERS.map((owner) => ({ owner: owner.key, name: owner.short }))}
+            counts={counts}
+            filters={{
+              ...(search.owner ? { owner: search.owner } : {}),
+              ...(search.item ? { item: facts(search.item).name } : {}),
+              everything,
+            }}
+            ask={ask}
+            onFilter={onSearch}
+            onShowItem={(owner, name) =>
+              onSearch({ place: undefined, owner, find: name, item: undefined })
+            }
+            actions={{
+              onTakeBack: (row) => takeRowBack(row, false),
+              onConfirm: (row) => takeRowBack(row, true),
+              onLeave: () => setAsk(undefined),
+            }}
+            {...(period.kind === 'all' ? {} : { wider: () => onSearch({ period: 'all' }) })}
+          />
+        </>
       ) : (
         <>
-          {holders.length ? (
-            <p className="text-sm" aria-live="polite">
-              <span className="text-muted-foreground">Has it: </span>
-              {holders.map((held, index) => (
-                <span key={held.owner}>
-                  {index ? ', ' : ''}
-                  <button
-                    type="button"
-                    className="cursor-pointer font-semibold underline-offset-2 hover:underline"
-                    onClick={() => onSearch({ owner: held.owner })}
-                  >
-                    {held.name} ×{held.count}
-                  </button>
-                </span>
-              ))}
-            </p>
-          ) : search.find?.trim() ? (
-            <p className="text-muted-foreground text-sm" aria-live="polite">
-              Nobody has an item with “{search.find.trim()}” in its name.
-            </p>
-          ) : null}
-          {lostMatches ? (
-            <button
-              type="button"
-              className="w-fit cursor-pointer text-sm font-semibold underline underline-offset-2"
-              onClick={() => onSearch({ past: true })}
-            >
-              {lostMatches === 1 ? '1 item' : `${lostMatches} items`} from earlier in the campaign{' '}
-              {lostMatches === 1 ? 'matches' : 'match'} too
-            </button>
-          ) : null}
           <BagBoard
             slots={slots}
             shownOwner={shownOwner}
             open={open}
-            detail={detail}
+            places={places}
+            folded={!search.hold}
             search={search8}
             actions={actions}
-            filtering={Boolean(search.find?.trim()) || Boolean(search.changed)}
+            filtering={Boolean(find)}
           />
           <p className="text-muted-foreground text-xs">
             Drag an item onto a container to move it, or onto another character or the ship to hand
-            it over. Every row also opens the same actions as buttons.
+            it over. Every row also opens the same actions as buttons. Effects and tokens are on{' '}
+            <Link to="/dm/players" className="underline underline-offset-2">
+              Players
+            </Link>
+            .
           </p>
         </>
       )}
@@ -614,14 +590,8 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   )
 }
 
-const itemIdOf = (held: Holder, id: string) => {
-  const entry = held.inventory.find((candidate) => candidate.id === id)
-  return entry && `${entry.item.ref}:${entry.item.key}`
-}
-
-/** An item's story as the list shows it: its picture, when it turned up and who has it. */
-function storyRow(story: ItemStory, heldNow: ReturnType<typeof holdersById>): StoryRow {
-  const has = heldNow.get(story.id)
+/** A past item's story as the list shows it: its picture, when it turned up and who has it. */
+function storyRow(story: ItemStory): StoryRow {
   const holder = story.holder && resolveRef(story.holder)
   return {
     id: story.id,
@@ -632,11 +602,7 @@ function storyRow(story: ItemStory, heldNow: ReturnType<typeof holdersById>): St
     ) : (
       <ItemIcon icon={story.icon} className="size-9 p-1" />
     ),
-    where: has ? (
-      has.map(({ name, count }) => name + (count > 1 ? ` ×${count}` : '')).join(', ')
-    ) : holder ? (
-      <EntityReference kind={holder.kind} slug={holder.slug} />
-    ) : undefined,
+    ...(holder ? { where: <EntityReference kind={holder.kind} slug={holder.slug} /> } : {}),
     seen: (
       <>
         {story.first.session === story.last.session

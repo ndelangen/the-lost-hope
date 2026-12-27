@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
 import { DmQuickLinks } from '#/components/dm/dm-quick-links'
@@ -7,22 +7,20 @@ import { sortedSessions } from '#/lib/campaign'
 import { itemStories } from '#/lib/dm-item-stories'
 
 const Search = z.strictObject({
-  /** The items the party has come across, instead of the board. */
-  past: z.boolean().optional().catch(undefined),
-  /** The log of changes instead of the board. */
-  view: z.enum(['log']).optional().catch(undefined),
+  /** What changed, or the items of the past, instead of the bags as they are now. */
+  place: z.enum(['changes', 'past']).optional().catch(undefined),
   /** The period whose changes show: `s16` a session evening, `h16` the time at home after it. */
   period: z.string().optional().catch(undefined),
-  /** The PC on show on a phone, and the one the log is narrowed to. */
+  /** The bag on show on a phone, and the one the changes are narrowed to. */
   owner: z.string().optional().catch(undefined),
-  /** Only what the period changed. */
-  changed: z.boolean().optional().catch(undefined),
-  /** Part of an item's name, to find it in every bag. */
+  /** Part of an item's name, to find it in every bag or among the past items. */
   find: z.string().optional().catch(undefined),
-  /** The log narrowed to who made the change. */
-  by: z.enum(['dm', 'player']).optional().catch(undefined),
-  /** The log narrowed to one item, by its id. */
+  /** The changes list the DM's own changes too. */
+  dm: z.literal(true).optional().catch(undefined),
+  /** The changes narrowed to one item, by its id. */
   item: z.string().optional().catch(undefined),
+  /** The ship's hold is open. */
+  hold: z.literal(true).optional().catch(undefined),
 })
 
 export const Route = createFileRoute('/dm/bags')({
@@ -41,26 +39,16 @@ const SESSIONS = sortedSessions().map((session) => ({
 const STORIES = itemStories()
 
 /**
- * Every PC's bag and purse for the DM: a board to edit them on, the log of what changed them since
- * a session, with each change to take back, and every item the party has come across.
+ * The bags for the DM, in three places: what every character and the ship's hold holds now, to
+ * edit; what changed since a session, each change to take back; and the items of the past.
  */
 function BagsRoute() {
   const search = Route.useSearch()
   const navigate = Route.useNavigate()
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-3">
       <DmQuickLinks stackAt="never" />
-      <header>
-        <h1 className="text-3xl font-bold">Bags</h1>
-        <p className="text-muted-foreground text-sm">
-          What every character carries, live from their sheets, and what is in the ship’s hold.
-          Change anything here. Effects and tokens are on{' '}
-          <Link to="/dm/players" className="underline underline-offset-2">
-            Players
-          </Link>
-          .
-        </p>
-      </header>
+      <h1 className="text-2xl font-bold">Bags</h1>
       <LiveBagsScreen
         search={search}
         sessions={SESSIONS}

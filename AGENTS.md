@@ -86,10 +86,12 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
   `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
   chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
 - The store logs what comes into and leaves each bag and purse (table `bagLog`, steps only, never
-  whole bags). `/dm/bags` is the DM's board over it: every PC's bag to edit, what a period changed
-  marked on the items, and the audit with each change to take back. Its periods, net totals and
-  take-backs are pure functions in `src/lib/bag-log.ts`; the board and the DM's edits are in
-  `src/lib/dm-bags.ts`. The items the party has come across, held or not, come from played events
+  whole bags). `/dm/bags` is the DM's page over it, in three places: Now (every bag to edit, with no
+  sign of what changed), Changes (`?place=changes`: one row for each thing a change did, each to
+  take back, players' changes only unless DM activity is on) and Past items (`?place=past`). Its
+  periods and take-backs are pure functions in `src/lib/bag-log.ts`; the board, the changes list
+  and the DM's edits are in `src/lib/dm-bags.ts`. A take-back of one step of an entry with several
+  is logged with `undoes` as `<entry id>#<step>`. The items the party has come across, held or not, come from played events
   (`src/lib/dm-item-stories.ts`). The DM's writes go through `sheets.changeSeveral` with `source: 'dm'`; a
   change made through Play as is logged as the player's.
 - A ship of the party's has a hold (table `holds`, by the vehicle's key), which every player and the
