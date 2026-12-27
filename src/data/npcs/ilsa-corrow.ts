@@ -10,13 +10,11 @@ export default createNPC({
   ],
   motivations: [
     [
-      'Hold ',
+      'Get back at ',
+      refs.organizations.beasts_and_dwarf,
+      ' for the loss of ',
       refs.vehicles.ride_the_lightning,
-      ' for ',
-      refs.npcs.the_father,
-      ' and keep it firing on the ',
-      refs.organizations.tempest_family,
-      '. If she cannot keep the ship, nobody gets it.',
+      '. She is a recurring enemy until they kill her. For now she watches them from the shadows, in disguise, and learns how they fight. Each time she comes back, she uses something she has seen.',
     ],
   ],
   background: [
