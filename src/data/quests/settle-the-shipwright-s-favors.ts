@@ -43,5 +43,14 @@ export default createQuest({
       ', not an accepted job.',
     ],
   ],
+  background: [
+    [
+      'Both favors were meant to get members of the ',
+      refs.organizations.tempest_family,
+      ' killed. Why is in the motivations of ',
+      refs.npcs.esia,
+      '. She is executed in the purge, so nobody will ever call them in.',
+    ],
+  ],
   status: 'open',
 })

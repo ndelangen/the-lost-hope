@@ -14,13 +14,23 @@ export default createNPC({
       '. Her name is transcribed inconsistently.',
     ],
   ],
+  secretMemberships: [
+    { organization: refs.organizations.the_eyeless_hand, status: 'active', rank: 'Member' },
+  ],
   motivations: [
     [
-      'She wants to build the important ships: to work in the ',
+      'She was ousted from the royal military shipyard of the ',
       refs.organizations.tempest_family,
-      '’s war shipyard, or at least build some of their war ships. She is stuck at a small commercial yard. ',
+      ' and holds a grudge over it. She wants to build the important ships, and is stuck at a small commercial yard. ',
       refs.npcs.brend_tempest,
-      ' blocks her, on the grounds that someone still has to build the commercial ships, and he is not wrong.',
+      ' keeps her there, on the grounds that someone still has to build the commercial ships, and he is not wrong.',
+    ],
+    [
+      'She works for ',
+      refs.organizations.the_eyeless_hand,
+      ', and that is why she was trying to get members of the ',
+      refs.organizations.tempest_family,
+      ' killed. The two favors she asked of the party were meant for that.',
     ],
   ],
   stats: refs.creatures.commoner,

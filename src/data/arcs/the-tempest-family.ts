@@ -35,7 +35,10 @@ export default createArc({
     {
       name: 'The shipwright’s favours',
       hook: [
-        ['', refs.npcs.esia, ' is owed two favours. Which Tempest does the first one point at?'],
+        [
+          refs.npcs.esia,
+          ' is owed two favours, and dies in the purge. What does the party do when they learn the favours were meant to get Tempests killed?',
+        ],
       ],
       npcs: [refs.npcs.esia, refs.npcs.charles_tempest],
     },
@@ -249,6 +252,18 @@ export default createArc({
       npcs: [refs.npcs.onana_tempest],
       scene: refs.scenes.questions_for_light,
       events: [refs.events.n2_e232],
+    },
+    {
+      name: 'The exodus',
+      hook: [
+        [
+          'Everyone who can is fleeing the sky islands, and ',
+          refs.vehicles.the_flying_whale,
+          ' is dangerously full. How close does the party dare to come?',
+        ],
+      ],
+      scene: refs.scenes.leaving_the_sky_islands,
+      events: [refs.events.n2_e233],
     },
     {
       name: 'A heading for Rustmoor',

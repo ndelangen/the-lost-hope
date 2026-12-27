@@ -117436,6 +117436,7 @@
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -137244,6 +137245,7 @@
       "sourceUrl": "https://game-icons.net/1x1/sbed/falling.html",
       "usedIn": [
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -138490,6 +138492,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/feathered-wing.html",
       "usedIn": [
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/the-sky-islands-at-war.ts",
@@ -154489,6 +154492,7 @@
       "usedIn": [
         "src/data/organizations/the-eyeless-hand.ts",
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -171812,6 +171816,7 @@
         "src/data/events/n2-e215.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/event-icons.tsx",
@@ -177146,6 +177151,7 @@
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -192613,6 +192619,7 @@
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/crowy-catches-up.ts",
         "src/data/scenes/hex-is-waiting.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
@@ -207796,6 +207803,7 @@
         "src/data/events/n2-e143.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/lib/event-icons.tsx",
@@ -215724,6 +215732,7 @@
         "src/data/locations/tempest-sky-bridge-landing.ts",
         "src/data/scenes/a-fleet-on-an-empty-sea.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/data/vehicles/little-purple.ts",
         "src/lib/location-icons.tsx",
@@ -232475,6 +232484,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/surprised.html",
       "usedIn": [
+        "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
