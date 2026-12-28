@@ -120789,6 +120789,7 @@
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/cross-mark.html",
       "usedIn": [
+        "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -213794,6 +213795,7 @@
         "src/data/scenes/a-game-of-bubbles.ts",
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/picking-up-swift-at-nimbus.ts",

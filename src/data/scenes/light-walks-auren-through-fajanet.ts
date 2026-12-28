@@ -608,7 +608,7 @@ export default createScene({
               'I have waited outside your world since before it had a name. I am done waiting. I want feet to stand on it. I want hands to close around it.',
             ],
             [
-              'They carved you to make you obey. I do not need to carve. I can wait until there is nobody left to call for. Or you can say yes.',
+              'You know what it is to be used. I would not have to force you. I can wait until there is nobody left to call for. Or you can say yes.',
             ],
             ['Be my vehicle of destruction.'],
           ],
@@ -621,6 +621,9 @@ export default createScene({
               ' what ',
               refs.npcs.magister_orrin_valdrek,
               ' did to him, a body that somebody else aims.',
+            ],
+            [
+              'The other players are listening and do not know his backstory, so the line only hints at it. His own player will understand.',
             ],
           ],
         },
