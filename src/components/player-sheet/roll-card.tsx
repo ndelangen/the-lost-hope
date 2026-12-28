@@ -13,17 +13,17 @@ import { TONE_TEXT } from './tones'
 const WASH: Record<ActionGroup, WashTone> = { damage: 'hurt', healing: 'heal', utility: 'temp' }
 
 /**
- * A number that just became another one rolls into its place, up from below when it grew and down
- * from above when it shrank. It never gets wider than it is, so it stays clear of the words next
- * to it.
+ * A number that just became another one grows into its place. It stays on its own line and never
+ * gets noticeably wider than it is, so at no moment does it stand crooked or touch the words
+ * next to it.
  */
-function rollIn(element: Element | null | undefined, from: string) {
+function growIn(element: Element | null | undefined) {
   play(
     element,
     {
       full: [
-        { opacity: 0, transform: `translateY(${from}) scale(0.7)` },
-        { opacity: 1, transform: 'translateY(0) scale(1)' },
+        { opacity: 0.1, transform: 'scale(0.5)' },
+        { opacity: 1, transform: 'scale(1)' },
       ],
       calm: [{ opacity: 0.2 }, { opacity: 1 }],
     },
@@ -35,17 +35,13 @@ function rollIn(element: Element | null | undefined, from: string) {
 function showChanges(root: Element | null, group: ActionGroup) {
   for (const row of root?.querySelectorAll('[data-changed]') ?? []) {
     wash(row, WASH[group], 0.55)
-    const change = row.querySelector('[data-change]')
-    rollIn(
-      row.querySelector('[data-value]'),
-      change?.textContent?.startsWith('−') ? '-110%' : '110%',
-    )
+    growIn(row.querySelector('[data-value]'))
     // It grows into its place, so it stays inside the card's edge.
-    pop(change, 0.4)
+    pop(row.querySelector('[data-change]'), 0.4)
   }
 }
 
-/** One line of the card: the number big, and what it is next to it. */
+/** One line of the card: the number big, and what it is next to it. The lines share their columns. */
 function Line({
   value,
   says,
@@ -65,13 +61,13 @@ function Line({
   return (
     <li
       data-changed={change === undefined ? undefined : ''}
-      className="relative flex min-w-0 items-center gap-3 overflow-hidden px-3 py-2"
+      className="relative col-span-3 grid grid-cols-subgrid items-center px-3 py-2"
     >
       {value ? (
         <b
           data-value
           className={cn(
-            'shrink-0 origin-left leading-tight whitespace-nowrap tabular-nums',
+            'origin-left leading-tight whitespace-nowrap tabular-nums',
             small ? 'text-lg' : 'text-[28px]',
             className,
           )}
@@ -79,14 +75,20 @@ function Line({
           {value}
         </b>
       ) : null}
-      <span className="min-w-0 flex-1 leading-tight">
+      <span
+        className={cn(
+          'min-w-0 leading-tight',
+          // The words take the room of what isn't there: the number, or the difference.
+          !value && !change ? 'col-span-3' : !value || !change ? 'col-span-2' : '',
+        )}
+      >
         <span className="block text-[15px] font-semibold">{says}</span>
         {when ? <span className="text-muted-foreground block text-[13px]">{when}</span> : null}
       </span>
       {change ? (
         <b
           data-change
-          className="bg-foreground text-background shrink-0 rounded-full px-2 py-0.5 text-sm whitespace-nowrap tabular-nums"
+          className="bg-foreground text-background rounded-full px-2 py-0.5 text-sm whitespace-nowrap tabular-nums"
         >
           {change}
         </b>
@@ -97,8 +99,8 @@ function Line({
 
 /**
  * What to roll, big enough to find at a glance: the d20 to hit, the dice, and the save the targets
- * make. After another level was picked, the numbers that differ from the level before roll in
- * and keep a mark of the difference.
+ * make. After another level was picked, the numbers that differ from the level before grow into
+ * place and keep a mark of the difference.
  */
 export function RollCard({
   group,
@@ -126,7 +128,12 @@ export function RollCard({
   if (!numbers.length && toHit === undefined && !save) return footer ?? null
   return (
     <div className="bg-card overflow-hidden rounded-xl border">
-      <ul ref={list} aria-label="What to roll" aria-live="polite" className="divide-y">
+      <ul
+        ref={list}
+        aria-label="What to roll"
+        aria-live="polite"
+        className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 divide-y"
+      >
         {toHit === undefined ? null : <Line value={`d20 ${signed(toHit)}`} says="to hit" />}
         {shown.map((number, index) => (
           <Line
@@ -166,7 +173,7 @@ export function diceMarked(group: ActionGroup, numbers?: readonly SpellNumber[])
     )
 }
 
-/** The dice in the text change with the card's: they rise into place, clear of the lines around. */
+/** The dice in the text change with the card's: they grow into place, clear of the words around. */
 export function rollDiceIn(root: Element | null) {
-  for (const dice of root?.querySelectorAll('[data-dice]') ?? []) rollIn(dice, '40%')
+  for (const dice of root?.querySelectorAll('[data-dice]') ?? []) growIn(dice)
 }
