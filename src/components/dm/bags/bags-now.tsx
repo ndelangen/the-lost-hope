@@ -105,7 +105,8 @@ export function BagsNow({
   const drag = useItemDrag((from, to, amount) => {
     const [owner = '', into] = to.split('|')
     if (owner !== from.owner) return actions.onHand(from.owner, from.id, owner, amount, into)
-    if (into !== from.id) actions.onMove(owner, from.id, into ?? ON_YOU)
+    if (into !== from.id)
+      actions.onMove(owner, from.id, into ?? ON_YOU, amount < from.count ? amount : undefined)
   })
   // The slots keep the same handlers from render to render, so only a changed slot draws again.
   const latest = useRef({ by, onPick })
@@ -241,7 +242,8 @@ export function BagsNow({
 
   const whose = new Map(visible.flatMap((bag) => bag.tiles.map((tile) => [tile, bag] as const)))
   // The holding area shows what waits in it; what a waiting container holds comes along unseen.
-  const held = tilesIn(holding.tiles, ON_YOU)
+  // A search shows a match wherever it waits, also inside a waiting container.
+  const held = finding ? holding.tiles : tilesIn(holding.tiles, ON_YOU)
   const holdingKey = dropKey(holding.owner, ON_YOU)
   const quiet = 'text-muted-foreground text-sm'
 

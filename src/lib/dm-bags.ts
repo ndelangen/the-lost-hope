@@ -496,7 +496,46 @@ export function moveInBag(
   id: string,
   to: { id: string; name: string },
   kind: ItemKind,
+  some?: number,
 ): Deed {
+  const moving = holder.inventory.find((entry) => entry.id === id)
+  // Part of a stack: the rest stays where it was, and so does the attunement.
+  const part =
+    moving && !kind.container && some !== undefined && some >= 1 && some < moving.count
+      ? some
+      : undefined
+  if (moving && part !== undefined) {
+    const there = stackId(moving.item, to.id)
+    const joins = moving.in !== to.id && holder.inventory.some((entry) => entry.id === there)
+    const inventory =
+      moving.in === to.id
+        ? holder.inventory
+        : holder.inventory.map((entry) =>
+            entry === moving
+              ? { ...entry, count: entry.count - part }
+              : entry.id === there
+                ? { ...entry, count: entry.count + part }
+                : entry,
+          )
+    return deed(
+      [
+        {
+          holder,
+          after: {
+            coins: holder.coins,
+            inventory:
+              joins || moving.in === to.id
+                ? inventory
+                : [
+                    { id: there, item: moving.item, in: to.id, count: part, attuned: false },
+                    ...inventory,
+                  ],
+          },
+        },
+      ],
+      `Moved ${part} of ${holder.short}’s ${kind.name} ${to.id === ON_YOU ? (isShip(holder.owner) ? 'out of its container' : 'onto them') : `into ${to.name}`}.`,
+    )
+  }
   const { state } = moveItem(stateOf(holder), id, to, kind.name, Boolean(kind.container))
   return deed(
     [{ holder, after: bagOf(state) }],

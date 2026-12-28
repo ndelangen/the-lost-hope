@@ -38,7 +38,8 @@ export type NowActions = {
   onHandCoins: (owner: string, to: string, coin: Coin, typed: string) => void
   onCount: (owner: string, id: string, count: number) => void
   onRemove: (owner: string, id: string, contents: 'remove' | 'keep') => void
-  onMove: (owner: string, id: string, place: string) => void
+  /** `some` moves that many of a stack and leaves the rest. */
+  onMove: (owner: string, id: string, place: string, some?: number) => void
   onAttune: (owner: string, id: string, attuned: boolean) => void
   /** Hands it to another bag, onto them or into the container of theirs that `into` names. */
   onHand: (owner: string, id: string, to: string, count: number, into?: string) => void

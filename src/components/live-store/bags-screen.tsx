@@ -194,6 +194,8 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   // After the first render, so the server's page and the browser's agree.
   useEffect(() => setDone(rememberedDeeds()), [])
   const undoing = useRef(false)
+  /** The writes still saving: Undo waits for them, or it would undo the one before. */
+  const saving = useRef(0)
   const [ask, setAsk] = useState<TakeBackAsk>()
 
   useEffect(() => {
@@ -301,6 +303,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     if (refusal && undone) return forget(undone, `${refusal} ${NO_UNDO}`)
     if (refusal) return setSaid({ text: refusal, refused: true })
     if (undone) undoing.current = true
+    saving.current += 1
     // An action that ends the picked entry (all given, removed, counted to none) ends its card.
     const ended =
       !pick && !undone && picked && goneAfter(writes, everyHolder, picked.owner, picked.id)
@@ -338,6 +341,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           setSaid({ text: 'That didn’t save. Nothing was changed. Try it again.', refused: true })
       })
       .finally(() => {
+        saving.current -= 1
         if (undone) undoing.current = false
       })
   }
@@ -359,6 +363,11 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     const last = done.at(-1)
     // A second press while the first is saving would undo it twice.
     if (!last || undoing.current) return
+    if (saving.current > 0)
+      return setSaid({
+        text: 'Still saving your last change. Try Undo again in a moment.',
+        refused: true,
+      })
     // Changes may have taken part of it back already, which the store can't tell from this.
     const logged = new Set(last.logged)
     const partlyBack = lines.some(
@@ -452,7 +461,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       on(owner, (held) => setCount(held, id, count, kindOf(owner, id))),
     onRemove: (owner, id, contents) =>
       on(owner, (held) => removeFromBag(held, id, kindOf(owner, id), contents)),
-    onMove: (owner, id, to) =>
+    onMove: (owner, id, to, some) =>
       on(owner, (held) => {
         const listed = ALL.find((candidate) => candidate.key === owner)
         if (!listed) return undefined
@@ -460,11 +469,12 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           (candidate) => candidate.id === to,
         )
         if (!into) return { refused: 'It can’t go there: a container can’t go inside itself.' }
-        const deed = moveInBag(held, id, into, kindOf(owner, id))
+        const deed = moveInBag(held, id, into, kindOf(owner, id), some)
         const before = `${owner}|${id}`
         const kind = kindOf(owner, id)
         const after = `${owner}|${idAfterMove(held, id, to, Boolean(kind.container))}`
-        if ('refused' in deed || after === before) return deed
+        // Part of a stack leaves the entry where it was, under its own id.
+        if ('refused' in deed || after === before || some !== undefined) return deed
         write(deed.writes, deed.said, undefined, { before, after })
         return undefined
       }),

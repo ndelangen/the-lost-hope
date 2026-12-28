@@ -300,6 +300,36 @@ describe('what the DM does to a bag', () => {
     expect('writes' in moved && moved.writes[0]!.change.coins).toBeUndefined()
   })
 
+  it('moves part of a stack into a container and leaves the rest', () => {
+    const auren = holder('auren', [held(torch, 10), container('c1'), held(torch, 1, 'c1')])
+    const moved = moveInBag(
+      auren,
+      stackId(torch, ON_YOU),
+      { id: 'c1', name: 'Backpack' },
+      facts('equipment:torch'),
+      2,
+    )
+    expect('writes' in moved && moved.said).toBe('Moved 2 of Auren’s Torch into Backpack.')
+    const after = done(moved, auren)[0]!.inventory
+    expect(after.find((entry) => entry.id === stackId(torch, ON_YOU))?.count).toBe(8)
+    expect(after.find((entry) => entry.id === stackId(torch, 'c1'))?.count).toBe(3)
+    expect(refusalOf('writes' in moved ? moved.writes : [], [auren])).toBeUndefined()
+    // Into a place with none of it yet, a new stack starts there.
+    const fresh = holder('auren', [held(torch, 10), container('c1')])
+    const started = done(
+      moveInBag(
+        fresh,
+        stackId(torch, ON_YOU),
+        { id: 'c1', name: 'Backpack' },
+        facts('equipment:torch'),
+        4,
+      ),
+      fresh,
+    )[0]!.inventory
+    expect(started.find((entry) => entry.id === stackId(torch, 'c1'))?.count).toBe(4)
+    expect(started.find((entry) => entry.id === stackId(torch, ON_YOU))?.count).toBe(6)
+  })
+
   it('attunes up to three items, and says so in plain words past that', () => {
     const rings = ['a', 'b', 'c'].map((key) => held(ring(`ring_${key}`), 1, ON_YOU, true))
     const auren = holder('auren', [...rings, held(crown)])

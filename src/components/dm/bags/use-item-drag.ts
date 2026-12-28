@@ -49,6 +49,9 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
 
   const start = useCallback((event: ReactPointerEvent<HTMLElement>, source: DragSource) => {
     if (event.button !== 0 || event.pointerType !== 'mouse') return
+    // A press whose release never arrived still listens: end it before this one starts.
+    stop.current?.()
+    stop.current = undefined
     dragged.current = false
     // Set once the press becomes a drag: a plain click leaves an earlier drag's ending alone.
     let mine = -1
@@ -144,6 +147,14 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
         })
       else fly(art, false, end)
     }
+    /** The browser took the pointer away: nothing is dropped, the picture goes home. */
+    const cancel = () => {
+      stop.current?.()
+      stop.current = undefined
+      if (!live) return
+      dragged.current = false
+      fly(art, false, end)
+    }
     const wheel = (turned: WheelEvent) => {
       // One thing has nothing to count: the wheel scrolls the page as ever.
       if (!live || source.count < 2) return
@@ -168,13 +179,13 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
 
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
-    window.addEventListener('pointercancel', up)
+    window.addEventListener('pointercancel', cancel)
     window.addEventListener('keydown', key)
     window.addEventListener('wheel', wheel, { passive: false })
     stop.current = () => {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
-      window.removeEventListener('pointercancel', up)
+      window.removeEventListener('pointercancel', cancel)
       window.removeEventListener('keydown', key)
       window.removeEventListener('wheel', wheel)
     }
