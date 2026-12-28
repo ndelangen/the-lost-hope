@@ -25,7 +25,9 @@ export function actNumbers(
   ability: Ability,
   summary: readonly StatPart[] | undefined = [],
 ): ActNumber[] {
-  const { save } = ability
+  // An attack's summary holds its attack numbers: a save it also asks for only decides what else
+  // the hit does, which its steps say.
+  const save = ability.attack ? undefined : ability.save
   let when = save ? (save.onSuccess === 'half' ? 'Half if they save' : 'If they fail') : 'On a hit'
   return summary.flatMap((part): ActNumber[] => {
     const note = part.kind === 'value' && part.note ? { note: part.note } : {}

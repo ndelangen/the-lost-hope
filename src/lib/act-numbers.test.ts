@@ -35,6 +35,14 @@ it('gives an attack its d20, its average with the dice, and its two-handed damag
   ])
 })
 
+it('keeps an attack that also asks for a save an attack', () => {
+  const claws = { attack: {}, save: { ability: 'con', onSuccess: 'none' } } as unknown as Ability
+  expect(actNumbers(claws, [{ kind: 'value', text: '+4' }, damage(7, '2d4 + 2')])).toMatchObject([
+    { value: 'd20 + 4', says: 'to hit' },
+    { value: '7', when: 'On a hit' },
+  ])
+})
+
 it('gives a save its DC and says what saving does', () => {
   expect(saving(8, 28)).toMatchObject([
     { value: 'DC 15', says: 'They roll a Dexterity save' },
