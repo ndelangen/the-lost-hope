@@ -30,14 +30,15 @@ import {
 } from '#/lib/player-sheet-actions'
 import type { Sheet, SheetAbility, SheetSpell } from '#/lib/player-sheet-build'
 import { remindersFor } from '#/lib/player-sheet-reminders'
-import { bonusNow } from '#/lib/player-sheet-rolls'
-import { signed } from '#/lib/stat-block'
+import { bonusNow, type RollNote } from '#/lib/player-sheet-rolls'
+import { LONGEST } from '#/lib/spell-rolls'
 import { cn } from '#/lib/utils'
 
 import { CastButtons } from './cast-buttons'
 import { Pips, PlayButton, RoundButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint, Inline } from './layout'
+import { diceMarked, RollCard } from './roll-card'
 import { RollNotes } from './roll-notes'
 import type { TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
@@ -75,7 +76,13 @@ export function ActionDetail({
       {action.kind === 'attack' ? (
         <AttackDetail action={action} availability={availability} tab={tab} />
       ) : action.kind === 'spell' ? (
-        <SpellDetail spell={action.spell} at={action.id} tab={tab} outSaid={!availability.can} />
+        <SpellDetail
+          spell={action.spell}
+          at={action.id}
+          tab={tab}
+          outSaid={!availability.can}
+          notes={availability.can ? availability.notes : []}
+        />
       ) : action.kind === 'use' ? (
         <UseDetail action={action} tab={tab} />
       ) : action.kind === 'pool' ? (
@@ -98,25 +105,20 @@ function AbilityText({ ability, sheet }: { ability: SheetAbility; sheet: Sheet }
   if (ability.steps?.length)
     return (
       <>
+        {ability.numbers ? <RollCard group={ability.group} numbers={ability.numbers} /> : null}
         <AbilitySteps steps={ability.steps} block={sheet.block} />
         {ability.area ? <AreaDiagram shape={ability.area.shape} area={ability.area} /> : null}
       </>
     )
   return ability.text.length ? (
     <p>
-      <AbilityTextView text={ability.text} block={sheet.block} />
+      <AbilityTextView
+        text={ability.text}
+        block={sheet.block}
+        renderText={diceMarked(ability.group)}
+      />
     </p>
   ) : null
-}
-
-/** Your own numbers for a spell: what you add to its attack roll, or the DC its targets save against. */
-function spellNumbers({ yours, ...spell }: SheetSpell): string | undefined {
-  if (!yours) return undefined
-  const parts = [
-    ...(spell.spellAttack ? [`roll a d20 ${signed(yours.attack)} to hit`] : []),
-    ...(spell.save ? [`targets make a ${spell.save} save against your DC ${yours.saveDc}`] : []),
-  ]
-  return parts.length ? `For you: ${parts.join('; ')}.` : undefined
 }
 
 /** The attack's numbers with what is on you worked in, and what a hit lets you add. */
@@ -136,11 +138,11 @@ function AttackDetail({
   return (
     <>
       {action.lead ? <p>{action.lead}</p> : null}
-      <p>
-        Roll a d20 and add{' '}
-        <b className="tabular-nums">{signed(bonusNow(action.attack.bonus, notes))}</b>. On a hit:{' '}
-        <b className="tabular-nums">{action.attack.damage}</b>.
-      </p>
+      <RollCard
+        group={action.group}
+        toHit={bonusNow(action.attack.bonus, notes)}
+        numbers={action.attack.numbers}
+      />
       <RollNotes notes={notes} />
       {/* What a hit adds shows with the hit. */}
       {action.attack.addsTo ? null : <AbilityText ability={action.attack} sheet={sheet} />}
@@ -195,17 +197,19 @@ export function SpellDetail({
   at,
   tab,
   outSaid,
+  notes,
 }: {
   spell: SheetSpell
   at: string
   tab: Tab
   /** The row already says why it can't be cast right now. */
   outSaid?: boolean
+  /** What the things on you do to its attack roll. */
+  notes?: readonly RollNote[]
 }) {
   const [whole, setWhole] = useState(false)
   const { sheet, state, act } = tab
   const held = state.concentration ? sheet.sheetSpells[state.concentration.spell] : undefined
-  const numbers = spellNumbers(spell)
   return (
     <CastButtons
       at={at}
@@ -213,6 +217,7 @@ export function SpellDetail({
       options={castOptions(state, sheet, spell.key)}
       concentratingOn={held && held.key !== spell.key ? held.name : undefined}
       outSaid={outSaid}
+      notes={notes}
       onCast={(kind: CastOption['kind'], level, onYou) => {
         const effect = onYou ? { id: newEffectId(), duration: spell.entry.duration } : undefined
         act((current) => cast(current, sheet, spell.key, kind, level, effect), {
@@ -224,21 +229,22 @@ export function SpellDetail({
     >
       {(chosen) => {
         const level = chosen?.level ?? spell.level
-        const text = spell.atLevel?.[level]?.text ?? spell.entry.text
-        const does = spell.atLevel?.[level]?.does
+        const text = spell.atLevel[level]?.text ?? spell.entry.text
+        const numbers = spell.atLevel[level]?.numbers ?? []
+        const lasts = numbers.find(({ says }) => says === LONGEST)?.value
         const facts = [
           level > spell.level ? `Level ${spell.level}, cast at ${level}` : `Level ${spell.level}`,
           spell.entry.castingTime,
           `Range: ${spell.entry.range}`,
-          does?.startsWith('Lasts ') ? does : `Lasts: ${spell.entry.duration}`,
+          lasts ? `Lasts: up to ${lasts}` : `Lasts: ${spell.entry.duration}`,
         ]
         return (
           <>
             <ContentRenderer
               content={whole ? text : text.slice(0, SPELL_LEAD)}
               className="text-[15px]"
+              renderText={diceMarked(spell.group, numbers)}
             />
-            {numbers ? <p className="text-[15px] font-semibold">{numbers}</p> : null}
             {spell.area ? <AreaDiagram shape={spell.area.shape} area={spell.area} /> : null}
             {text.length > SPELL_LEAD ? (
               <div>
@@ -419,9 +425,11 @@ function ItemDetail({ action, tab }: { action: ActionOf<'item'>; tab: Tab }) {
       <p className="line-clamp-4">{entry.about}</p>
       {heals ? (
         <>
-          <Hint>
-            Drink it, roll <b className="text-foreground">{heals}</b> and type the total.
-          </Hint>
+          <RollCard
+            group="healing"
+            numbers={[{ value: heals, says: 'hit points back', roll: true }]}
+          />
+          <Hint>Drink it, roll the dice and type the total.</Hint>
           <div className="flex items-center gap-2">
             <input
               className="border-input bg-background focus:outline-primary h-11 w-full min-w-0 flex-1 rounded-xl border-2 px-3 text-[17px] font-semibold tabular-nums focus:outline-2 focus:outline-offset-1"

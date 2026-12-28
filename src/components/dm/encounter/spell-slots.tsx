@@ -6,11 +6,12 @@ import { RuleTerm } from '#/components/rule-term'
 import { refs } from '#/data/generated/refs'
 import type { EntityRef } from '#/definitions/kind'
 import type { Spell } from '#/definitions/library'
+import { actNumbers, healingNumbers, type ActNumber } from '#/lib/act-numbers'
 import { playableStats } from '#/lib/dm-encounter'
 import type { UseCount } from '#/lib/encounter'
 import type { SheetInFight } from '#/lib/encounter-live-pcs'
 import { loadSpell } from '#/lib/load-spell'
-import { abilityAtSlotLevel, atSlotLevel } from '#/lib/spell-levels'
+import { abilityAtSlotLevel, atSlotLevel, slotGrowth } from '#/lib/spell-levels'
 import type { AnyStatBlock } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
 
@@ -133,7 +134,7 @@ export function useSlotLevel(spell: Spell | undefined, casting: SlotCasting | un
     chosen &&
     (atSlotLevel(spell, chosen.level, casting?.modifier) ??
       (chosen.level > spell.level ? `Same as at level ${spell.level}` : undefined))
-  return { levels, chosen, does, pick: setPicked }
+  return { levels, chosen, does, pick: (id?: string) => setPicked(id) }
 }
 
 /** The one-slot rule, said for a moment after a cast that spends a slot on the caster's turn. */
@@ -166,12 +167,15 @@ export function SlotLevelPicker({
   spell,
   slot: { levels, chosen, does, pick },
   cast = false,
+  numbersShown = false,
 }: {
   /** The spell's name, for screen readers. */
   spell: string
   slot: ReturnType<typeof useSlotLevel>
   /** It was cast: the level it was cast at stands. */
   cast?: boolean
+  /** The dice stand right under this, with what the level changed in them. */
+  numbersShown?: boolean
 }) {
   return (
     <div className="grid gap-2">
@@ -183,7 +187,7 @@ export function SlotLevelPicker({
           onChoose={pick}
         />
       ) : null}
-      {does ? (
+      {does && !numbersShown ? (
         <p aria-live="polite" className="font-bold">
           {does}
         </p>
@@ -231,6 +235,13 @@ export function SlotAbilityDetail({
     return { ability: raised, block: playableStats({ ...stats, abilities } as AnyStatBlock) }
     // oxlint-disable-next-line react/exhaustive-deps -- only the chosen level's number matters
   }, [ability, block, stats, spell, chosen?.level])
+  const printed = actNumbers(cast.ability, cast.block.abilities[ability.key]?.summary)
+  const numbers = printed.length ? printed : healingNumbers(slot.does)
+  const [before, setBefore] = useState<readonly ActNumber[]>()
+  const pick = (id?: string) => {
+    if (id !== chosen?.id) setBefore(numbers)
+    slot.pick(id)
+  }
 
   return (
     <AbilityDetail
@@ -238,7 +249,17 @@ export function SlotAbilityDetail({
       title={ability.name}
       ability={cast.ability}
       block={cast.block}
-      lead={<SlotLevelPicker spell={ability.name} slot={slot} />}
+      numbers={numbers}
+      before={before}
+      lead={
+        <SlotLevelPicker
+          spell={ability.name}
+          slot={{ ...slot, pick }}
+          numbersShown={
+            spell && slotGrowth(spell)?.kind === 'dice' && numbers.some(({ roll }) => roll)
+          }
+        />
+      }
     >
       {chosen ? (
         <div className="flex flex-wrap items-center gap-3">

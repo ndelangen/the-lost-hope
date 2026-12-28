@@ -1,10 +1,12 @@
 /* oxlint-disable no-underscore-dangle -- Convex names every document's own fields `_id` and `_creationTime` */
 import { useConvexConnectionState, useMutation, useQuery } from 'convex/react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { liveStore } from '#/components/live-store/live-store-provider'
 import { isShip, vehicleOf } from '#/lib/bag-owners'
 import type { Coin } from '#/lib/player-sheet'
 import { countedAt, UNRECORDED_MAX_HP } from '#/lib/player-sheet-store'
+import { same } from '#/lib/same'
 
 import { api } from '../../../convex/_generated/api'
 import {
@@ -17,6 +19,20 @@ import {
 
 /** A change that has been waiting this long shows as not saved yet, even while connected. */
 const SLOW_MS = 1500
+
+/** How long a sheet asked for ahead of its screen is kept waiting for that screen. */
+const WARM_MS = 20_000
+
+/**
+ * Ask the live store for a PC's sheet before the screen that shows it is drawn: the connection is
+ * made and the answer is there by the time the screen asks. A page that never shows the sheet
+ * lets go of it again.
+ */
+export function warmLiveSheet(pc: string) {
+  const store = liveStore()
+  store.prewarmQuery({ query: api.sheets.get, args: { pc }, extendSubscriptionFor: WARM_MS })
+  store.prewarmQuery({ query: api.sheets.pcs, args: {}, extendSubscriptionFor: WARM_MS })
+}
 
 /**
  * The PCs whose hit points this page has matched to its own maximum. Once is enough: two pages
@@ -83,7 +99,13 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
   })
   const withSheets = useQuery(api.sheets.pcs)
   const connection = useConvexConnectionState()
-  const [pending, setPending] = useState(0)
+  // How many changes are on their way is counted outside of what is drawn: nearly every one is
+  // saved within a moment, and the sheet has nothing to show for it. Only once changes wait
+  // (offline, or for longer than SLOW_MS) is their number put on screen.
+  const pending = useRef(0)
+  const slowTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const showsWaiting = useRef(false)
+  const [waiting, setWaiting] = useState(0)
   const [slow, setSlow] = useState(false)
   const [refused, setRefused] = useState(0)
 
@@ -103,19 +125,36 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     matchMaxHp({ pc, maxHp, unrecorded: UNRECORDED_MAX_HP[pc] }).catch(() => undefined)
   }, [stored, matchMaxHp, pc, maxHp])
 
+  const offline = !connection.isWebSocketConnected
   useEffect(() => {
-    if (pending === 0) {
+    showsWaiting.current = offline || slow
+    if (showsWaiting.current) setWaiting(pending.current)
+  }, [offline, slow])
+  useEffect(() => () => clearTimeout(slowTimer.current), [])
+
+  /** One change more or less is on its way. Whenever the number moves, the wait starts again. */
+  const tally = useCallback((by: 1 | -1) => {
+    pending.current += by
+    clearTimeout(slowTimer.current)
+    if (pending.current === 0) {
       setSlow(false)
+      setWaiting(0)
       return
     }
-    const timer = setTimeout(() => setSlow(true), SLOW_MS)
-    return () => clearTimeout(timer)
-  }, [pending])
-
-  const wait = useCallback(<Result>(write: Promise<Result>) => {
-    setPending((count) => count + 1)
-    return write.finally(() => setPending((count) => count - 1))
+    if (showsWaiting.current) setWaiting(pending.current)
+    slowTimer.current = setTimeout(() => {
+      setSlow(true)
+      setWaiting(pending.current)
+    }, SLOW_MS)
   }, [])
+
+  const wait = useCallback(
+    <Result>(write: Promise<Result>) => {
+      tally(1)
+      return write.finally(() => tally(-1))
+    },
+    [tally],
+  )
 
   const track = useCallback(
     (write: Promise<unknown>) => {
@@ -146,12 +185,16 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     [sendCoins, pc, wait],
   )
 
+  // The store confirms every change by sending the sheet again. When that says what the screen
+  // already shows, the sheet keeps the object it has, so nothing is drawn a second time.
+  const kept = useRef<SheetFields>(undefined)
   const fields = useMemo((): SheetFields | undefined => {
     if (!stored) return undefined
     const { _id, _creationTime, pc: _pc, updatedAt: _updatedAt, ...rest } = stored
-    return countedAt(pc, rest, maxHp)
+    const next = countedAt(pc, rest, maxHp)
+    if (!kept.current || !same(kept.current, next)) kept.current = next
+    return kept.current
   }, [stored, pc, maxHp])
-  const offline = !connection.isWebSocketConnected
 
   return {
     /** The stored sheet, undefined while it loads or is being created. */
@@ -168,7 +211,7 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
     /** The PCs with a live sheet, who can be handed things; undefined while it loads. */
     withSheets,
     /** Changes that have not reached the store: shown once offline or slow, not on every tap. */
-    unsaved: offline || slow ? pending : 0,
+    unsaved: offline || slow ? waiting : 0,
     /** Connected before and not now: the first connection still being made is not "offline". */
     offline: offline && connection.hasEverConnected,
     /** How many changes the store refused; each one was taken back on screen. */

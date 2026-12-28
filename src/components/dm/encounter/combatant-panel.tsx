@@ -23,6 +23,7 @@ import type { CombatStatusActions } from './combat-status'
 import { ActionBar, type CombatantActsProps } from './combatant-acts'
 import { CombatantPlan } from './combatant-plan'
 import { useDensity } from './density'
+import { useHpFlash } from './flash'
 import { HpBar } from './hp-bar'
 import { EditableNumber, HpControl } from './hp-control'
 import { IconButton } from './icon-button'
@@ -251,9 +252,11 @@ export function CombatantPanel({
       {combatant.tracked ? (
         <div className="flex flex-wrap items-start gap-3">
           {fromSheet ? (
-            <SheetHp live={live} />
+            <SheetHp key={combatant.id} live={live} />
           ) : (
             <HpControl
+              // Its own per combatant, so picking another one is no change in hit points.
+              key={combatant.id}
               name={combatant.name}
               live={live}
               onAdjust={actions.adjustHp}
@@ -347,8 +350,10 @@ export function CombatantPanel({
 function SheetHp({ live }: { live: LiveStats }) {
   const focus = useDensity() === 'focus'
   const fraction = hpFraction(live)
+  const box = useHpFlash<HTMLDivElement>(live.hp)
   return (
     <div
+      ref={box}
       className={cn(
         'border-border bg-card grid content-center gap-1 px-3',
         focus ? 'h-14 min-w-44 rounded-xl border-2' : 'h-10 min-w-32 rounded-lg border',

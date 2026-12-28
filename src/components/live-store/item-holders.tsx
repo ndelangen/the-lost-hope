@@ -6,6 +6,7 @@ import { Button } from '#/components/ui/button'
 import pcRecords from '#/data/pcs/_index'
 import vehicleRecords from '#/data/vehicles/_index'
 import type { EntityRef } from '#/definitions/kind'
+import { shipHolds } from '#/lib/bag-owners'
 import { canSaveRecords, saveRecordEdits, type RecordEdit } from '#/lib/dev-records'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import { sheetFor } from '#/lib/player-sheet-build'
@@ -34,7 +35,7 @@ function HolderList({ item, fallback }: ItemHoldersProps) {
   const pcs = useQuery(api.sheets.holders, { item: { ref: 'item', key: item } })
   const holds = useQuery(api.holds.all)
   if (!pcs || !holds) return <p className="text-muted-foreground text-sm">Checking…</p>
-  const ships = holds
+  const ships = shipHolds(holds)
     .map(({ vehicle, inventory }) => ({
       vehicle,
       count: inventory

@@ -79,23 +79,40 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
 - `/play` loads no library books. The build writes each playable PC's sheet, the party's spells,
   the campaign effects and their companion into `/play-pack/<pc>.json`, and the bag's item list
   into `/play-pack/catalogue.json` and `catalogue-abouts.json` (`scripts/play-packs.ts`, built by
-  `src/lib/play-pack-build.ts`; `vite dev` serves them live). Keep the screen's imports off the
+  `src/lib/play-pack-build.ts`; `vite dev` serves them live). A third file, `catalogue-looks.json`,
+  is only for the DM's bags page: each item's category, its picture's resized copies, price and
+  weight; `/play` never loads it. Keep the screen's imports off the
   library, the name tables and the fight tracker: whatever it needs goes into the pack.
 - What PCs hold (items and coins) lives only on their sheets: a campaign item's `currentOwner` and
   `carriedBy` name NPCs and groups, never a PC. Item and PC pages read PC holders through
   `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
   chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
 - The store logs what comes into and leaves each bag and purse (table `bagLog`, steps only, never
-  whole bags). `/dm/bags` is the DM's board over it: every PC's bag to edit, what a period changed
-  marked on the items, and the audit with each change to take back. Its periods, net totals and
-  take-backs are pure functions in `src/lib/bag-log.ts`; the board and the DM's edits are in
-  `src/lib/dm-bags.ts`. The items the party has come across, held or not, come from played events
-  (`src/lib/dm-item-stories.ts`). The DM's writes go through `sheets.changeSeveral` with `source: 'dm'`; a
+  whole bags). `/dm/bags` is the DM's page over it, in three places: Now (the bags that are switched on, each a section
+  of picture slots, and the DM's holding area; the faces switch bags on and off, kept in `?show=`;
+  the slots are grouped by the container they are in, by kind with `?by=kind`, or the whole party's
+  together with `?by=party`; an item is dragged onto a face, into another bag or the holding area,
+  or onto a container or its slots to pack it; the picked item's card, kept in `?pick=`, says what it
+  is from the play catalogue's abouts, read when the first card opens, and links to its page
+  through `item-page-link.tsx`; pictures and kinds come from the pack's `catalogue-looks.json`
+  through `src/lib/dm-bag-looks.ts`, which files ordinary stock by its category and magic and
+  one-of-a-kind items as special, so the page loads no library index; Undo's list is kept in the
+  tab's session storage, so it outlasts a visit to an item's page),
+  Changes (`?place=changes`: one row for each thing a change did, each to
+  take back, players' changes only unless DM activity is on) and Past items (`?place=past`). Its
+  periods and take-backs are pure functions in `src/lib/bag-log.ts`; a bag's layout, the changes list
+  and the DM's edits are in `src/lib/dm-bags.ts`. A take-back of one step of an entry with several
+  is logged with `undoes` as `<entry id>#<step>`. The items the party has come across, held or not, come from played events
+  (`src/lib/dm-item-stories.ts`). Its pieces
+  (`src/components/dm/bags/bag-parts.tsx`, `use-item-drag.ts`) take display-ready props, use only the
+  shared UI components and colour tokens, and import no library, registry or store, so `/play` can use them. The DM's writes go through `sheets.changeSeveral` with `source: 'dm'`; a
   change made through Play as is logged as the player's.
 - A ship of the party's has a hold (table `holds`, by the vehicle's key), which every player and the
   DM share: an inventory like a PC's, without coins or attunement. `convex/holds.ts` changes it and
-  hands things between a hold and a PC, `/play` shows it under Bag, and `/dm/bags` as a band above
-  the bags. `src/lib/bag-owners.ts` gives PCs and ships one id each and says which ships have a hold.
+  hands things between a hold and a PC, `/play` shows it under Bag, and `/dm/bags` as one of
+  the bags. The DM's holding area is a hold too, under the key `dm_holding`, which no vehicle has: things the
+  DM took out of a bag wait there. It is nobody's bag, so whatever lists the holds for players reads
+  them through `shipHolds`. `src/lib/bag-owners.ts` gives PCs and ships one id each and says which ships have a hold.
   A gun's shot is its `ammunition`, an item ref on the vehicle.
 - A release deploys the store first and then the site (see Releases), so the store's functions are
   live before the site that calls them.

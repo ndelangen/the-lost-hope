@@ -14,11 +14,11 @@ import {
   BAG_LOG_STARTS,
   bagPeriods,
   filterLines,
-  linesByPeriod,
+  isTakenBack,
   logLines,
-  netChanges,
   periodOf,
   recordedSince,
+  stepsOf,
   stepTexts,
   takeBack,
   unrecordedPart,
@@ -156,7 +156,8 @@ describe('the log as lines', () => {
       entry({ owner: 'devan', at: 20, source: 'dm', items: [{ item: rope, by: 1 }] }),
     ])
     expect(lines).toHaveLength(2)
-    expect(lines[0]).toMatchObject({ owner: 'devan', source: 'dm', takenBack: false })
+    expect(lines[0]).toMatchObject({ owner: 'devan', source: 'dm' })
+    expect(isTakenBack(lines[0]!)).toBe(false)
     expect(lines[1]).toMatchObject({ owner: 'swift', to: 'auren', coins: { gp: 50 } })
     expect(lines[1]!.entries.map((side) => side.owner)).toEqual(['swift', 'auren'])
     expect(stepTexts(lines[1]!, facts).map((step) => step.text)).toEqual(['50 gp'])
@@ -172,7 +173,7 @@ describe('the log as lines', () => {
       items: [{ item: rope, by: -1 }],
       undoes: came._id,
     })
-    expect(logLines([came, back]).map((line) => line.takenBack)).toEqual([false, true])
+    expect(logLines([came, back]).map(isTakenBack)).toEqual([false, true])
     const again = entry({
       owner: 'devan',
       at: 3,
@@ -181,7 +182,7 @@ describe('the log as lines', () => {
       undoes: back._id,
     })
     const lines = logLines([came, back, again])
-    expect(lines.map((line) => line.takenBack)).toEqual([false, true, false])
+    expect(lines.map(isTakenBack)).toEqual([false, true, false])
     expect(lines[0]!.undoes).toBe(back._id)
   })
 
@@ -205,34 +206,88 @@ describe('the log as lines', () => {
     expect(filterLines(lines, { item: 'equipment:torch' })).toHaveLength(1)
     expect(filterLines(lines, { coins: true })).toHaveLength(1)
     expect(filterLines(lines, { period: periods[1]! })).toHaveLength(1)
-    expect(
-      linesByPeriod(lines, periods).map((group) => [group.period.key, group.lines.length]),
-    ).toEqual([
-      ['h20', 2],
-      ['s20', 1],
-    ])
   })
 })
 
-describe('net totals', () => {
-  it('adds up a period per PC, and keeps what came and went', () => {
-    const nets = netChanges(
-      [
-        entry({ owner: 'cass', at: 5, items: [{ item: torch, by: 10 }] }),
-        entry({ owner: 'cass', at: 6, items: [{ item: torch, by: -10 }] }),
-        entry({ owner: 'cass', at: 7, source: 'dm', coins: { gp: 500 } }),
-        entry({ owner: 'cass', at: 99, items: [{ item: rope, by: 1 }] }),
-        entry({ owner: 'swift', at: 8, items: [{ item: rope, by: -3 }] }),
+describe('one step of a line', () => {
+  const came = entry({
+    owner: 'devan',
+    at: 1,
+    items: [
+      { item: rope, by: 2 },
+      { item: torch, by: 10 },
+    ],
+    coins: { gp: 4 },
+  })
+
+  it('splits a line into one line for each thing it changed', () => {
+    const steps = stepsOf(logLines([came])[0]!)
+    expect(steps.map((step) => step.step)).toEqual([
+      'equipment:rope',
+      'equipment:torch',
+      'purse:gp',
+    ])
+    expect(steps.map((step) => stepTexts(step, facts).map((text) => text.text))).toEqual([
+      ['+2 rope'],
+      ['+10 torch'],
+      ['+4 gp'],
+    ])
+  })
+
+  it('takes back only that step, and names the step in what it undoes', () => {
+    const devan = bag('Devan', [held(rope, 3), held(torch, 10)], 9)
+    const [, torches] = stepsOf(logLines([came])[0]!)
+    const plan = takeBack(torches!, { devan }, facts, () => 'c-new')
+    expect(plan.notes).toEqual([])
+    expect(plan.writes[0]!.undoes).toBe(`${came._id}#equipment:torch`)
+    expect(after(devan, plan.writes[0]!.change)).toEqual({
+      inventory: [held(rope, 3)],
+      coins: purse(9),
+    })
+  })
+
+  it('takes an entry of one step back whole, so undoing that is known to the store', () => {
+    const one = entry({ owner: 'devan', at: 1, items: [{ item: torch, by: 10 }] })
+    const devan = bag('Devan', [held(torch, 10)])
+    const [step] = stepsOf(logLines([one])[0]!)
+    expect(takeBack(step!, { devan }, facts, () => 'c-new').writes[0]!.undoes).toBe(one._id)
+  })
+
+  it('marks only the step that was taken back, until that is undone', () => {
+    const back = entry({
+      owner: 'devan',
+      at: 2,
+      source: 'dm',
+      items: [{ item: torch, by: -10 }],
+      undoes: `${came._id}#equipment:torch`,
+    })
+    const [taken, first] = logLines([came, back])
+    expect([...first!.taken]).toEqual(['equipment:torch'])
+    expect(isTakenBack(first!)).toBe(false)
+    expect(taken!.undoes).toBe(came._id)
+    const again = entry({
+      owner: 'devan',
+      at: 3,
+      source: 'dm',
+      items: [{ item: torch, by: 10 }],
+      undoes: back._id,
+    })
+    expect([...logLines([came, back, again])[2]!.taken]).toEqual([])
+  })
+
+  it('counts a whole take-back for every step it put back', () => {
+    const back = entry({
+      owner: 'devan',
+      at: 2,
+      source: 'dm',
+      items: [
+        { item: rope, by: -2 },
+        { item: torch, by: -10 },
       ],
-      { key: 'x', kind: 'home', label: '', start: 0, end: 50 },
-    )
-    const cass = nets.get('cass')!
-    expect(cass.changes).toBe(3)
-    expect(cass.byPlayer).toBe(2)
-    expect(cass.items.get('equipment:torch')).toMatchObject({ net: 0, changes: 2, byPlayer: 2 })
-    expect(cass.items.has('equipment:rope')).toBe(false)
-    expect(cass.coins.gp).toEqual({ net: 500, changes: 1, byPlayer: 0 })
-    expect(nets.get('swift')!.items.get('equipment:rope')!.net).toBe(-3)
+      coins: { gp: -4 },
+      undoes: came._id,
+    })
+    expect(isTakenBack(logLines([came, back])[1]!)).toBe(true)
   })
 })
 

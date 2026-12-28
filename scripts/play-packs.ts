@@ -17,6 +17,7 @@ import { libraryCatalogPlugin } from './library-catalog.ts'
 const ROUTE = /^\/play-pack\/([\w-]+)\.json$/u
 const CATALOGUE = 'catalogue'
 const ABOUTS = 'catalogue-abouts'
+const LOOKS = 'catalogue-looks'
 const MODULE = '/src/lib/play-pack-build.ts'
 /** The build id in `vite dev`, for the packs and the page alike. */
 export const DEV_BUILD = 'dev'
@@ -27,10 +28,14 @@ type PlayPackModule = typeof import('../src/lib/play-pack-build.ts')
 const load = (server: ViteDevServer) =>
   server.ssrLoadModule(MODULE) as unknown as Promise<PlayPackModule>
 
-/** One file's contents by its name: the catalogue, what its items are, or a character's pack. */
+/**
+ * One file's contents by its name: the catalogue, what its items are, how the DM's bags page shows
+ * them, or a character's pack.
+ */
 async function contentsOf(module: PlayPackModule, name: string, build: string): Promise<unknown> {
   if (name === CATALOGUE) return (await module.buildPlayCatalogue()).catalogue
   if (name === ABOUTS) return (await module.buildPlayCatalogue()).abouts
+  if (name === LOOKS) return (await module.buildPlayCatalogue()).looks
   const pack = await module.buildPlayPack(name)
   return pack && { ...pack, build }
 }
@@ -73,7 +78,7 @@ async function writePlayPacks() {
     const build = buildId()
     await mkdir(OUT_DIR, { recursive: true })
     await Promise.all(
-      [CATALOGUE, ABOUTS, ...module.playPackKeys()].map(async (name) => {
+      [CATALOGUE, ABOUTS, LOOKS, ...module.playPackKeys()].map(async (name) => {
         const contents = await contentsOf(module, name, build)
         if (!contents) throw new Error(`Nothing to write for play pack ${name}`)
         const file = path.join(OUT_DIR, `${name}.json`)

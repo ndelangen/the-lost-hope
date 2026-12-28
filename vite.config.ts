@@ -86,6 +86,9 @@ function warmFirstRenderPlugin(): Plugin {
   }
 }
 
+/** Where the build puts the files it names by their content. netlify.toml names the same folder. */
+const HASHED_ASSETS_DIR = 'assets/hashed'
+
 const config = defineConfig(({ mode, command }) => {
   const publicPagePaths = readPublicPagePaths(process.cwd())
   // Handouts are prerendered so their QR codes work on the live site, but stay out of the sitemap.
@@ -98,6 +101,10 @@ const config = defineConfig(({ mode, command }) => {
 
   return {
     build: {
+      // Everything the build names by its content goes in a folder of its own, apart from the
+      // pictures under /assets that keep their names: netlify.toml lets browsers keep this folder
+      // for good, so a page opened again fetches none of its code a second time.
+      assetsDir: HASHED_ASSETS_DIR,
       rolldownOptions: {
         output: {
           codeSplitting: {

@@ -186,7 +186,7 @@ describe('whether it can be done right now', () => {
     const spent = {
       ...start(),
       spentUses: { 'divine-sense': 2 },
-      spentPools: { 'lay-on-hands': 25 },
+      spentPools: { 'lay-on-hands': 30 },
     }
     expect(availability(named('Channel Divinity: Divine Sense'), sheet, spent)).toMatchObject({
       can: false,

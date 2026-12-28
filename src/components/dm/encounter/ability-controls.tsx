@@ -7,6 +7,7 @@ import type { EntityRef } from '#/definitions/kind'
 import type { Ability } from '#/definitions/stat-block'
 import { ABILITY_ICONS } from '#/lib/ability-icons'
 import { attackReach } from '#/lib/ability-index'
+import { actNumbers, type ActNumber } from '#/lib/act-numbers'
 import type { AreaShape } from '#/lib/area-grid'
 import type { DerivedStatBlock } from '#/lib/dm-ability-text'
 import type { UseCount } from '#/lib/encounter'
@@ -16,10 +17,10 @@ import { cn } from '#/lib/utils'
 import { ReachLabel } from '../ability-quick-list'
 import { AbilitySteps } from './ability-steps'
 import { AbilityTextView, abilityPlainText, type ReferencedAbility } from './ability-text'
+import { ActCard } from './act-card'
 import { useDensity } from './density'
 import { EditableNumber } from './hp-control'
 import { ActionButton, IconButton } from './icon-button'
-import { StatParts } from './stat-parts'
 
 const INTENT_CLASS = {
   damage: 'text-red-600 dark:text-red-400 border-red-500/40 bg-red-500/5 hover:bg-red-500/15',
@@ -115,6 +116,8 @@ export function AbilityDetail({
   spell,
   className,
   lead,
+  before,
+  numbers = actNumbers(ability, block.abilities[ability.key]?.summary),
   children,
 }: {
   title: ReactNode
@@ -129,11 +132,14 @@ export function AbilityDetail({
   className?: string
   /** What to choose before reading its steps, such as a spell's level. */
   lead?: ReactNode
+  /** Its numbers, where its stat block doesn't hold them, such as what a spell heals. */
+  numbers?: readonly ActNumber[]
+  /** The numbers it showed before another level was picked, to say what that changed. */
+  before?: readonly ActNumber[]
   /** Controls of the page's own for this ability, shown under its rules. */
   children?: ReactNode
 }) {
   const focus = useDensity() === 'focus'
-  const summary = block.abilities[ability.key]?.summary
   const steps = block.steps?.[ability.key]
   const reach = attackReach(ability)
   // An emanation's squares depend on the creature's size, which its steps' term already draws.
@@ -153,14 +159,10 @@ export function AbilityDetail({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className={cn('font-semibold', focus && 'text-lg')}>{title}</h3>
-        {summary || reach ? (
-          <p className="text-muted-foreground flex flex-wrap items-baseline gap-x-2 text-sm">
-            {reach ? <ReachLabel reach={reach} className="text-sm" /> : null}
-            {summary ? <StatParts parts={summary} /> : null}
-          </p>
-        ) : null}
+        {reach ? <ReachLabel reach={reach} className="text-muted-foreground text-sm" /> : null}
       </div>
       {lead}
+      <ActCard numbers={numbers} before={before} />
       <div className={cn(focus ? 'text-base' : 'text-sm')}>
         {steps ? (
           <AbilitySteps steps={steps} block={block} describe={describe} />

@@ -26,11 +26,11 @@ describe('what class levels give a PC', () => {
     expect(pcLevel(pcs.revin_grumblefist)).toBeUndefined()
     expect(classLine(pcs.auren)).toBe('Artificer 4 / Wizard 2')
     expect(classLine(pcs.jim)).toBe('Bard / Sorcerer 5')
-    expect(classLine(pcs.devan)).toBe('Paladin 5')
+    expect(classLine(pcs.devan)).toBe('Paladin 6')
   })
 
   it('gives Hit Point Dice per die size, and none while a class level is unknown', () => {
-    expect(hitDiceOf(pcs.devan)).toEqual(['5d10'])
+    expect(hitDiceOf(pcs.devan)).toEqual(['6d10'])
     expect(hitDiceOf(pcs.auren)).toEqual(['4d8', '2d6'])
     expect(hitDiceOf(pcs.jim)).toBeUndefined()
     expect(

@@ -208,7 +208,7 @@ export type StatPart =
   /** "8 (1d10 + 3) piercing": the average to deal, the dice to roll instead, and the type. */
   | { kind: 'damage'; amount: number; roll: string; type?: RuleRef }
 
-type DerivedDamage = Extract<StatPart, { kind: 'damage' }>
+export type DerivedDamage = Extract<StatPart, { kind: 'damage' }>
 
 type DerivedAttack = {
   /** Added to the d20 for the attack roll: as printed, where the book breaks the formula. */
@@ -374,6 +374,8 @@ export type DerivedStats = DerivedStatBlock & {
   initiative: number
   experience: number
   saves: Record<AbilityId, number>
+  /** The part of every save that comes from an aura, already in `saves`; 0 without one. */
+  auraOnSaves: number
   skills: { skill: Skill; label: string; bonus: number }[]
   passivePerception: number
   /** Special senses with their range in feet, in glossary order. */
@@ -422,6 +424,8 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
   const passivePerception =
     printed?.passivePerception ??
     10 + modifiers.wis + pb * proficiencyMultiplier(stats.skills?.perception)
+  const auraOnSaves =
+    !isCreature(stats) && stats.addsToSaves ? Math.max(1, modifiers[stats.addsToSaves]) : 0
   const derivedMaxHp = !isCreature(stats)
     ? stats.maxHp
     : stats.hitDice
@@ -467,9 +471,11 @@ export function deriveStatBlock(stats: AnyStatBlock): DerivedStats {
     saves: Object.fromEntries(
       ABILITY_KEYS.map((id) => [
         id,
-        printed?.saves?.[id] ?? modifiers[id] + pb * proficiencyMultiplier(stats.saves?.[id]),
+        printed?.saves?.[id] ??
+          modifiers[id] + pb * proficiencyMultiplier(stats.saves?.[id]) + auraOnSaves,
       ]),
     ) as Record<AbilityId, number>,
+    auraOnSaves,
     skills,
     passivePerception,
     senses: SENSE_KEYS.flatMap((sense) => {

@@ -65047,5 +65047,25 @@
     "id": "library-900784b10461406bfe55",
     "logicalSource": "/assets/library/items/crossbow-heavy.webp",
     "repositoryPath": "assets/images/content/library-release/items/crossbow-heavy.webp"
+  },
+  {
+    "id": "library-f45d427657ebc0e1a9bc",
+    "logicalSource": "/assets/library/items/ale-mug.webp",
+    "repositoryPath": "assets/images/content/library-release/items/ale-mug.webp"
+  },
+  {
+    "id": "library-962be62c7c912e0e53d2",
+    "logicalSource": "/assets/library/items/bread-loaf.webp",
+    "repositoryPath": "assets/images/content/library-release/items/bread-loaf.webp"
+  },
+  {
+    "id": "library-576875b37c4366045664",
+    "logicalSource": "/assets/library/items/cheese-wedge.webp",
+    "repositoryPath": "assets/images/content/library-release/items/cheese-wedge.webp"
+  },
+  {
+    "id": "library-22ce1514d42c4ecc88aa",
+    "logicalSource": "/assets/library/items/common-wine-bottle.webp",
+    "repositoryPath": "assets/images/content/library-release/items/common-wine-bottle.webp"
   }
 ]

@@ -1,18 +1,25 @@
 import { Focus } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 
 import { CastLevelToggle } from '#/components/cast-level-toggle'
 import { suggestedCast, type CastOption } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
-import { changesAc } from '#/lib/player-sheet-rolls'
+import { EASE } from '#/lib/player-sheet-motion'
+import { bonusNow, changesAc, type RollNote } from '#/lib/player-sheet-rolls'
+import { differs, type SpellNumber } from '#/lib/spell-rolls'
 
 import { PlayButton } from './controls'
 import { GROUP_LOOK } from './groups'
 import { Hint } from './layout'
+import { castFlourish, pop, useChange } from './motion'
+import { rollDiceIn, RollCard } from './roll-card'
+import { RollNotes } from './roll-notes'
 import { showConcentration } from './tab-props'
 import { Term, TermNote } from './terms'
 
 const idOf = ({ kind, level }: CastOption) => `${kind}:${level}`
+
+const NO_NUMBERS: readonly SpellNumber[] = []
 
 const TOGGLE_LABEL = {
   slot: (level: number) => `Level ${level}`,
@@ -37,19 +44,21 @@ const CAST_LABEL = {
   ritual: () => 'Cast as a ritual',
 } as const satisfies Record<CastOption['kind'], (level: number) => string>
 
-/** What the spell does cast this way, where the level can matter. */
-function doesAt(spell: SheetSpell, { level }: CastOption) {
-  return (
-    spell.atLevel?.[level]?.does ??
-    (level > spell.level ? `Same as at level ${spell.level}` : undefined)
-  )
+/** What the card's numbers are compared with, once you picked another way to cast. */
+function comparison(from: CastOption | undefined, to: CastOption, changed: boolean) {
+  if (!from) return 'Pick another level to see what it changes.'
+  if (from.level === to.level) return 'The same spell: only what it costs you is different.'
+  return changed
+    ? `Changed from level ${from.level} to level ${to.level}.`
+    : `Exactly the same as at level ${from.level}.`
 }
 
 /**
- * Casting one spell: pick the free cast, the ritual, the Pact Magic slot or a slot level on top,
- * each with the dots of what is left as the slot line shows them, see what the spell does that
- * way, then cast it: the button says what it spends. A concentration spell says what casting it does
- * to the spell you are holding. A spell that changes AC and can go on anyone asks who it is on.
+ * Casting one spell: read in a line what it does, pick the free cast, the ritual, the Pact Magic
+ * slot or a slot level, each with the dots of what is left as the slot line shows them, see what
+ * the spell does that way, then cast it: the button says what it spends. A concentration spell says
+ * what casting it does to the spell you are holding. A spell that changes AC and can go on anyone
+ * asks who it is on.
  */
 export function CastButtons({
   at,
@@ -57,6 +66,7 @@ export function CastButtons({
   options,
   concentratingOn,
   outSaid,
+  notes,
   onCast,
   children,
 }: {
@@ -68,6 +78,8 @@ export function CastButtons({
   concentratingOn?: string
   /** Right above, the row already says that no slot is left and what brings one back. */
   outSaid?: boolean
+  /** What the things on you do to its attack roll. */
+  notes?: readonly RollNote[]
   /** `onYou` when the spell changes your AC and is on yourself. */
   onCast: (kind: CastOption['kind'], level: number, onYou: boolean) => void
   /** The rest of the spell, as it is cast the chosen way. */
@@ -79,15 +91,30 @@ export function CastButtons({
   const protects = changesAc(spell.key)
   const asks = protects && spell.entry.range !== 'Self'
   const chosen = options.find((option) => idOf(option) === picked) ?? best ?? options[0]
+  const ways = useRef<HTMLDivElement>(null)
+  /** The way picked before this one, to show what is different. */
+  const [from, setFrom] = useState<CastOption>()
+  const chosenId = chosen && idOf(chosen)
+  // The fill pops into the way you pick, not when the spell opens.
+  useChange(picked, () => pop(ways.current?.querySelector('[aria-pressed="true"]'), 0.9, EASE.snap))
   const pact = options.some((option) => option.kind === 'pact')
   const { Icon, tone } = GROUP_LOOK[spell.group]
   // A cantrip or an at-will spell never runs out, so it shows no count.
   const unlimited = spell.level === 0 || Boolean(spell.atWill)
   const spendsNothing = ({ kind }: CastOption) =>
     kind === 'ritual' || (kind === 'free' && unlimited)
-  const does = chosen && doesAt(spell, chosen)
+  const numbersOf = (option: CastOption | undefined) =>
+    spell.atLevel[option?.level ?? spell.level]?.numbers ?? NO_NUMBERS
+  const numbers = numbersOf(chosen)
+  const before = from && numbersOf(from)
+  useChange(numbers, (was, now) => {
+    if (differs(was, now)) rollDiceIn(ways.current)
+  })
+  const levels = new Set(options.map(({ level }) => level)).size
   return (
-    <div className="grid gap-2">
+    <div ref={ways} className="grid gap-2">
+      {/* What you would be casting comes before how: the full text follows under the button. */}
+      {spell.gist ? <p className="text-[15px] leading-snug">{spell.gist}</p> : null}
       {/* A cantrip or an at-will spell alone has nothing to count or pick. */}
       {chosen && (options.length > 1 || !spendsNothing(chosen)) ? (
         <CastLevelToggle
@@ -100,14 +127,31 @@ export function CastButtons({
               : { count: { left: option.left, max: option.max } }),
           }))}
           chosen={idOf(chosen)}
-          onChoose={setPicked}
+          onChoose={(id) => {
+            if (id !== chosenId) setFrom(chosen)
+            setPicked(id)
+          }}
         />
       ) : null}
-      {does ? (
-        <p aria-live="polite" className="text-[17px] leading-snug font-bold">
-          {does}
-        </p>
-      ) : null}
+      <RollCard
+        group={spell.group}
+        toHit={
+          spell.spellAttack && spell.yours ? bonusNow(spell.yours.attack, notes ?? []) : undefined
+        }
+        numbers={numbers}
+        before={before}
+        save={
+          spell.save && spell.yours ? { dc: spell.yours.saveDc, ability: spell.save } : undefined
+        }
+        footer={
+          chosen && levels > 1 ? (
+            <p className="text-muted-foreground bg-muted/50 border-t px-3 py-1.5 text-[13px] font-semibold">
+              {comparison(from, chosen, differs(before ?? numbers, numbers))}
+            </p>
+          ) : undefined
+        }
+      />
+      {notes?.length ? <RollNotes notes={notes} /> : null}
       {spell.concentration ? (
         concentratingOn ? (
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[10px] border border-purple-400/50 bg-purple-400/10 px-2.5 py-1.5 text-sm">
@@ -171,9 +215,15 @@ export function CastButtons({
           block
           tone={tone}
           disabled={chosen.left <= 0}
-          onClick={() => {
+          onClick={(event) => {
             // Keep showing what was cast, even when that was the last slot of its level.
             setPicked(idOf(chosen))
+            // The moment of the cast plays on the row's icon, which stays when the row closes.
+            castFlourish(
+              event.currentTarget.closest('[data-row]')?.querySelector('[data-tile]'),
+              spell.group,
+              chosen.level,
+            )
             onCast(chosen.kind, chosen.level, protects && !(asks && other))
           }}
           className="justify-between text-left"

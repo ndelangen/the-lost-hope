@@ -8,22 +8,21 @@ import {
   itemId,
   ON_YOU,
   stackId,
+  stepItem,
   takeOut,
   type InventoryEntry,
 } from '../../convex/model'
 import {
   bagDiff,
-  filterLines,
+  isTakenBack,
   signedCount,
+  stepsOf,
   stepTexts,
   whenText,
   type Bag,
-  type BagNet,
-  type BagPeriod,
   type BagWrite,
   type ItemFacts,
   type LogLine,
-  type Net,
 } from './bag-log'
 import { isShip, type BagOwner } from './bag-owners'
 import type { PlayCatalogue } from './play-pack'
@@ -31,9 +30,9 @@ import { addItem, COINS, moveItem, moveTargets, type Coin, type PlayState } from
 import { bagState, fieldsOf } from './player-sheet-store'
 
 /**
- * The DM's bag board: every PC's bag and purse as columns to read and edit, with what a period
- * changed marked on the items, and each edit as a change the store applies with one that undoes
- * it. The rules of a bag (containers, stacks, attunement) are the player sheet's own.
+ * The DM's bags page: every PC's bag and purse as columns to read and edit, each edit as a change
+ * the store applies with one that undoes it, and the log as one row for each thing that changed.
+ * The rules of a bag (containers, stacks, attunement) are the player sheet's own.
  */
 
 // --- What the item list says --------------------------------------------------------------------
@@ -61,7 +60,7 @@ export function itemFactsOf(catalogue: PlayCatalogue | undefined): (id: string) 
   }
 }
 
-// --- The board ----------------------------------------------------------------------------------
+// --- A bag laid out -------------------------------------------------------------------------------
 
 export type BoardRow = {
   /** The inventory entry's id. */
@@ -78,53 +77,33 @@ export type BoardRow = {
   container: boolean
   /** How many entries a container holds, however deep. */
   holds: number
-  /** What the period did to this item in the whole bag. */
-  mark?: Net
 }
 
 export type BoardGroup = {
   /** `on-you`, or the container's entry id. */
   id: string
   name: string
-  /** The container this one is in, when it is not on the character. */
-  inside?: string
-  /** The container itself; the character has none. */
+  /** The place a container sits in: `on-you`, or the entry id of the container around it. */
+  parent?: string
+  /** The container itself; the character has none, and a find that it doesn't match hides it. */
   container?: BoardRow
   rows: BoardRow[]
 }
 
 export type BoardColumn = {
-  owner: string
-  name: string
-  /** What the board calls them in a sentence: "Cassian", "Little Purple". */
-  short: string
-  /** A ship's hold: no purse, and nobody to attune. */
-  ship: boolean
-  avatar?: string
-  coins: { coin: Coin; amount: number; mark?: Net }[]
+  /** A ship's hold has no purse. */
+  coins: { coin: Coin; amount: number }[]
   groups: BoardGroup[]
-  /** Items the period changed that are no longer in the bag. */
-  gone: { item: string; name: string; mark: Net }[]
   /** Where an entry can go: the character and every container. */
   places: { id: string; name: string }[]
-  /** How many log entries touched the bag in the period, and how many came from the player's sheet. */
-  changes: number
-  byPlayer: number
-  /** Rows on show, with the filters on. */
-  shown: number
-  attunedCount: number
 }
 
-export type BoardFilter = {
+type BoardFilter = {
   /** Part of an item's name. */
   find?: string
-  /** Only what the period changed. */
-  changedOnly?: boolean
 }
 
-type Listed = Pick<BagOwner, 'key' | 'name' | 'short' | 'avatar' | 'ship'>
-
-const netOf = ({ net, changes, byPlayer }: Net): Net => ({ net, changes, byPlayer })
+type Listed = Pick<BagOwner, 'short' | 'ship'>
 
 const matches = (name: string, find: string | undefined) =>
   !find?.trim() || name.toLowerCase().includes(find.trim().toLowerCase())
@@ -141,7 +120,6 @@ export function boardColumn(
   owner: Listed,
   bag: Bag,
   facts: (id: string) => ItemKind,
-  net: BagNet | undefined,
   filter: BoardFilter = {},
 ): BoardColumn {
   const { inventory } = bag
@@ -150,29 +128,34 @@ export function boardColumn(
   // apart for an item the list doesn't know.
   const isContainer = (entry: InventoryEntry) =>
     Boolean(facts(itemId(entry.item)).container) || entry.id !== stackId(entry.item, entry.in)
+  // Two containers of one name in a bag go by a number each, in the order the bag holds them.
+  const numbered = new Map<string, string>()
+  const containers = inventory.filter(isContainer)
+  for (const entry of containers) {
+    const { name } = facts(itemId(entry.item))
+    const same = containers.filter((other) => facts(itemId(other.item)).name === name)
+    numbered.set(entry.id, same.length > 1 ? `${name} ${same.indexOf(entry) + 1}` : name)
+  }
   const row = (entry: InventoryEntry): BoardRow => {
     const item = itemId(entry.item)
     const kind = facts(item)
-    const mark = net?.items.get(item)
     return {
       id: entry.id,
       item,
-      name: kind.name,
+      name: numbered.get(entry.id) ?? kind.name,
       count: entry.count,
       attuned: entry.attuned,
       attunes: !owner.ship && (Boolean(kind.attunement) || entry.attuned),
       single: Boolean(kind.unique) || isContainer(entry),
       container: isContainer(entry),
       holds: contentsOf(inventory, entry.id).length,
-      ...(mark ? { mark: netOf(mark) } : {}),
     }
   }
-  const shows = (candidate: BoardRow) =>
-    matches(candidate.name, filter.find) && (!filter.changedOnly || Boolean(candidate.mark))
+  const shows = (candidate: BoardRow) => matches(candidate.name, filter.find)
   const byName = (left: BoardRow, right: BoardRow) => left.name.localeCompare(right.name)
   const nameOf = (id: string) => {
     const entry = inventory.find((candidate) => candidate.id === id)
-    return entry ? facts(itemId(entry.item)).name : top
+    return entry ? (numbered.get(id) ?? facts(itemId(entry.item)).name) : top
   }
 
   const groups: BoardGroup[] = []
@@ -180,9 +163,8 @@ export function boardColumn(
     const inside = inventory.filter((entry) => entry.in === id)
     groups.push({
       id,
-      name: container ? facts(itemId(container.item)).name : top,
-      ...(container && container.in !== ON_YOU ? { inside: nameOf(container.in) } : {}),
-      ...(container ? { container: row(container) } : {}),
+      name: container ? nameOf(container.id) : top,
+      ...(container ? { container: row(container), parent: container.in } : {}),
       rows: inside
         .filter((entry) => !isContainer(entry))
         .map(row)
@@ -196,43 +178,23 @@ export function boardColumn(
   }
   walk(ON_YOU)
 
-  const filtering = Boolean(filter.find?.trim()) || Boolean(filter.changedOnly)
+  const filtering = Boolean(filter.find?.trim())
   const kept = filtering
-    ? groups.filter((group) => group.rows.length > 0 || (group.container && shows(group.container)))
+    ? groups
+        .filter((group) => group.rows.length > 0 || (group.container && shows(group.container)))
+        // A container that only holds a match is where the match is, not a match itself.
+        .map(({ container, ...group }) => ({
+          ...group,
+          ...(container && shows(container) ? { container } : {}),
+        }))
     : groups
-  const held = new Set(inventory.map((entry) => itemId(entry.item)))
   return {
-    owner: owner.key,
-    name: owner.name,
-    short: owner.short,
-    ship: Boolean(owner.ship),
-    ...(owner.avatar ? { avatar: owner.avatar } : {}),
-    coins: (owner.ship ? [] : COINS).map((coin) => ({
-      coin,
-      amount: bag.coins[coin],
-      ...(net?.coins[coin] ? { mark: net.coins[coin] } : {}),
-    })),
+    coins: (owner.ship ? [] : COINS).map((coin) => ({ coin, amount: bag.coins[coin] })),
     groups: kept,
-    gone: [...(net?.items ?? [])]
-      .filter(([id]) => !held.has(id))
-      .map(([id, mark]) => ({
-        item: id,
-        name: facts(id).name,
-        mark: netOf(mark),
-      }))
-      .filter((entry) => matches(entry.name, filter.find))
-      .toSorted((left, right) => left.name.localeCompare(right.name)),
     places: [
       { id: ON_YOU, name: top },
       ...inventory.filter(isContainer).map((entry) => ({ id: entry.id, name: nameOf(entry.id) })),
     ],
-    changes: net?.changes ?? 0,
-    byPlayer: net?.byPlayer ?? 0,
-    shown: kept.reduce(
-      (sum, group) => sum + group.rows.length + (group.container && shows(group.container) ? 1 : 0),
-      0,
-    ),
-    attunedCount: inventory.filter((entry) => entry.attuned).length,
   }
 }
 
@@ -248,74 +210,143 @@ export function placesFor(bag: Bag, column: Pick<BoardColumn, 'places'>, id: str
   return column.places.filter((place) => allowed.has(place.id))
 }
 
-/** "+2", "−3", or "in and out" for something that came and went: what a mark says. */
-export const markText = (mark: Net) => (mark.net === 0 ? 'in and out' : signedCount(mark.net))
-
-/** Who holds an item whose name has `find` in it, for "who has the rope?": each PC with how many. */
-export function holdersOf(columns: readonly BoardColumn[], find: string) {
-  return columns.flatMap((column) => {
-    const rows = column.groups
-      .flatMap((group) => [...group.rows, ...(group.container ? [group.container] : [])])
-      .filter((row) => matches(row.name, find))
-    const count = rows.reduce((sum, row) => sum + row.count, 0)
-    return count ? [{ owner: column.owner, name: column.short, count }] : []
-  })
-}
-
 // --- The log, ready to show ---------------------------------------------------------------------
 
-export type AuditRow = {
+/** One thing a logged change did, in the DM's words, to take back on its own. */
+export type ChangeRow = {
+  /** The line's id and the step's key: names the row, also in a take-back. */
   id: string
   when: string
   /** Who made it: "DM", "Player", "DM took back". */
   who: string
+  byPlayer: boolean
   /** Whose bag: "Cassian", or "Swift to Auren" for a hand-over. */
   whose: string
-  /** The PC whose bag to show on the board. */
+  /** The bag to show it in. */
   owner: string
-  steps: { text: string; tone: 'in' | 'out' | 'moved'; item?: string; name?: string }[]
-  /** A later change took this one back. */
+  /** The bags it touched, to show their faces: one, or giver then taker. */
+  bags: readonly string[]
+  /** The item's id, for its picture; a purse step has none. */
+  item?: string
+  /** "+10 Torch", "−3 Oil", "+500 gp", or "5 Rope" for a hand-over. */
+  text: string
+  tone: 'in' | 'out' | 'moved'
+  /** The item's name, to find it in the bags; a purse step has none. */
+  name?: string
+  /** A later change took this step back. */
   takenBack: boolean
 }
 
-/** A log line in the DM's words. `names` has what each bag's owner is called. */
-export function auditRow(
-  line: LogLine,
-  names: Readonly<Record<string, string>>,
-  facts: ItemFacts,
-): AuditRow {
-  const name = (owner: string) => names[owner] ?? owner
-  const by = line.source === 'dm' ? 'DM' : 'Player'
-  return {
-    id: line.id,
-    when: whenText(line.at),
-    who: line.undoes ? `${by} took back` : by,
-    whose: line.to
-      ? `${name(line.owner)} to ${name(line.to)}`
-      : line.other
-        ? `${name(line.owner)}, with ${name(line.other)}`
-        : name(line.owner),
-    owner: line.owner,
-    steps: stepTexts(line, facts).map((step) => ({
-      text: step.text,
-      tone: line.to ? 'moved' : step.by > 0 ? 'in' : 'out',
-      ...(step.item ? { item: step.item, name: facts(step.item).name } : {}),
-    })),
-    takenBack: line.takenBack,
-  }
+/** The rows of one logged change that are shown folded: many things at once. */
+export type ChangeBulk = {
+  id: string
+  when: string
+  who: string
+  whose: string
+  bags: readonly string[]
+  /** A bag's very first entry in the log: what it held when recording began. */
+  first: boolean
+  rows: ChangeRow[]
 }
 
-/** The lines behind one item's mark on the board: what the period did to it in one PC's bag. */
-export const linesOfItem = (
-  lines: readonly LogLine[],
-  period: BagPeriod,
-  owner: string,
-  item: string,
-) => filterLines(lines, { period, owner, item })
+export type ChangeList = {
+  /** Newest first: a row on its own, or the rows of a bulk change folded together. */
+  entries: ({ kind: 'row'; row: ChangeRow } | { kind: 'bulk'; bulk: ChangeBulk })[]
+  /** How many rows there are for each bag, folded ones and taken-back ones left out. */
+  counts: ReadonlyMap<string, number>
+  /** The DM's own changes that were undone again, and their undoing, which are left out. */
+  undone: number
+}
 
-/** The lines behind a purse's marks: what the period did to one PC's coins. */
-export const linesOfPurse = (lines: readonly LogLine[], period: BagPeriod, owner: string) =>
-  filterLines(lines, { period, owner, coins: true })
+/** A change of more things than this at once is folded into one entry. */
+const BULK_FROM = 6
+
+export const changeRowId = (line: Pick<LogLine, 'id' | 'step'>) => `${line.id}#${line.step ?? ''}`
+
+/** The oldest line of each bag when it only brought things in: the bag as recording found it. */
+function firstRecordings(lines: readonly LogLine[]): Set<string> {
+  const oldest = new Map<string, LogLine>()
+  for (const line of lines) {
+    const so = oldest.get(line.owner)
+    if (!so || line.at < so.at) oldest.set(line.owner, line)
+  }
+  return new Set(
+    [...oldest.values()]
+      .filter(
+        (line) =>
+          !line.to &&
+          !line.undoes &&
+          line.items.length > 1 &&
+          line.items.every((step) => step.by > 0),
+      )
+      .map((line) => line.id),
+  )
+}
+
+/**
+ * The log for the Changes view: one row for each thing a change did. `shown` is what the filters
+ * left of `lines`, the whole log. Without `everything` only what came from a player's sheet is
+ * listed. A change of many things at once is folded, and a change of the DM's own that was undone
+ * again is left out together with its undoing.
+ */
+export function changeList(
+  lines: readonly LogLine[],
+  shown: readonly LogLine[],
+  names: Readonly<Record<string, string>>,
+  facts: ItemFacts,
+  everything: boolean,
+): ChangeList {
+  const name = (owner: string) => names[owner] ?? owner
+  const firsts = firstRecordings(lines)
+  const byEntry = new Map(
+    lines.flatMap((line) =>
+      // oxlint-disable-next-line no-underscore-dangle -- Convex names every document's id `_id`
+      line.entries.map((entry) => [entry._id, line] as const),
+    ),
+  )
+  const ownUndone = (line: LogLine) =>
+    line.source === 'dm' &&
+    (isTakenBack(line) || (line.undoes ? byEntry.get(line.undoes)?.source === 'dm' : false))
+  const kept = shown.filter((line) => (everything ? !ownUndone(line) : line.source === 'player'))
+
+  const counts = new Map<string, number>()
+  const entries = kept.flatMap((line): ChangeList['entries'] => {
+    const by = line.source === 'dm' ? 'DM' : 'Player'
+    const head = {
+      when: whenText(line.at),
+      who: line.undoes ? `${by} took back` : by,
+      // A name that reads as words ("your holding area") starts the line with a capital.
+      whose: (line.to
+        ? `${name(line.owner)} to ${name(line.to)}`
+        : line.other
+          ? `${name(line.owner)}, with ${name(line.other)}`
+          : name(line.owner)
+      ).replace(/^./u, (first) => first.toUpperCase()),
+      bags: line.to ? [line.owner, line.to] : [line.owner],
+    }
+    const rows = stepsOf(line).map((step): ChangeRow => {
+      const [said] = stepTexts(step, facts)
+      return {
+        ...head,
+        id: changeRowId(step),
+        byPlayer: line.source === 'player',
+        owner: line.owner,
+        text: said?.text ?? '',
+        tone: line.to ? 'moved' : (said?.by ?? 0) > 0 ? 'in' : 'out',
+        ...(said?.item ? { item: said.item, name: facts(said.item).name } : {}),
+        takenBack: line.taken.has(step.step ?? ''),
+      }
+    })
+    const first = firsts.has(line.id)
+    if (first || rows.length >= BULK_FROM)
+      return [{ kind: 'bulk', bulk: { ...head, id: line.id, first, rows } }]
+    const open = rows.filter((row) => !row.takenBack).length
+    for (const owner of line.to ? [line.owner, line.to] : [line.owner])
+      counts.set(owner, (counts.get(owner) ?? 0) + open)
+    return rows.map((row) => ({ kind: 'row', row }))
+  })
+  return { entries, counts, undone: everything ? shown.length - kept.length : 0 }
+}
 
 // --- What the DM does ---------------------------------------------------------------------------
 
@@ -465,12 +496,62 @@ export function moveInBag(
   id: string,
   to: { id: string; name: string },
   kind: ItemKind,
+  some?: number,
 ): Deed {
+  const moving = holder.inventory.find((entry) => entry.id === id)
+  // Part of a stack: the rest stays where it was, and so does the attunement.
+  const part =
+    moving && !kind.container && some !== undefined && some >= 1 && some < moving.count
+      ? some
+      : undefined
+  if (moving && part !== undefined) {
+    const there = stackId(moving.item, to.id)
+    const joins = moving.in !== to.id && holder.inventory.some((entry) => entry.id === there)
+    const inventory =
+      moving.in === to.id
+        ? holder.inventory
+        : holder.inventory.map((entry) =>
+            entry === moving
+              ? { ...entry, count: entry.count - part }
+              : entry.id === there
+                ? { ...entry, count: entry.count + part }
+                : entry,
+          )
+    return deed(
+      [
+        {
+          holder,
+          after: {
+            coins: holder.coins,
+            inventory:
+              joins || moving.in === to.id
+                ? inventory
+                : [
+                    { id: there, item: moving.item, in: to.id, count: part, attuned: false },
+                    ...inventory,
+                  ],
+          },
+        },
+      ],
+      `Moved ${part} of ${holder.short}’s ${kind.name} ${to.id === ON_YOU ? (isShip(holder.owner) ? 'out of its container' : 'onto them') : `into ${to.name}`}.`,
+    )
+  }
   const { state } = moveItem(stateOf(holder), id, to, kind.name, Boolean(kind.container))
   return deed(
     [{ holder, after: bagOf(state) }],
     `Moved ${holder.short}’s ${kind.name} ${to.id === ON_YOU ? (isShip(holder.owner) ? 'out of its container' : 'onto them') : `into ${to.name}`}.`,
   )
+}
+
+/**
+ * The id an entry has once it is moved to `place`: a stack is named after where it is, a container
+ * keeps its own id, also one that was stored under a stack's.
+ */
+export function idAfterMove(holder: Holder, id: string, place: string, container: boolean): string {
+  const entry = holder.inventory.find((candidate) => candidate.id === id)
+  return entry && !container && entry.id === stackId(entry.item, entry.in)
+    ? stackId(entry.item, place)
+    : id
 }
 
 /** Attunes a PC to an item they hold, or ends it. */
@@ -490,9 +571,23 @@ export function attuneInBag(holder: Holder, id: string, attuned: boolean, kind: 
   )
 }
 
+/** Puts what was handed over into one of the taker's containers instead of on them. */
+function packInto(inventory: InventoryEntry[], handed: InventoryEntry[], place: string) {
+  const [given, ...inside] = handed
+  if (!given) return inventory
+  return inside.length || given.id !== stackId(given.item, given.in)
+    ? [...inventory, { ...given, in: place }, ...inside]
+    : stepItem(
+        inventory,
+        { id: stackId(given.item, place), item: given.item, in: place },
+        given.count,
+      )
+}
+
 /**
  * Hands some of an entry from one PC to another: a container goes whole, with what is in it. It
- * lands on the other character, and an attunement to it ends.
+ * lands on the other character, or in the container of theirs that `into` names, and an attunement
+ * to it ends.
  */
 export function handItem(
   from: Holder,
@@ -500,6 +595,7 @@ export function handItem(
   id: string,
   count: number,
   kind: ItemKind,
+  into?: { id: string; name: string },
 ): Deed {
   const entry = from.inventory.find((candidate) => candidate.id === id)
   if (!entry) return { refused: 'That item is no longer in the bag.' }
@@ -507,15 +603,19 @@ export function handItem(
     return { refused: `${from.short} has ${entry.count} to hand over.` }
   if (kind.unique && to.inventory.some((held) => itemId(held.item) === itemId(entry.item)))
     return { refused: `${to.short} already has ${kind.name}, and there is only one.` }
+  const carried = contentsOf(from.inventory, id).length
   try {
     const { rest, handed } = takeOut([...from.inventory], id, count)
-    const inventory = handOver([...to.inventory], handed, Boolean(kind.unique))
+    const packed = into && into.id !== ON_YOU ? into : undefined
+    const inventory = packed
+      ? packInto([...to.inventory], handed, packed.id)
+      : handOver([...to.inventory], handed, Boolean(kind.unique))
     return deed(
       [
         { holder: from, after: { ...from, inventory: rest }, other: to.owner },
         { holder: to, after: { ...to, inventory }, other: from.owner },
       ],
-      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
+      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}${packed ? `, into ${packed.name}` : ''}${carried ? `, with the ${carried === 1 ? 'thing' : `${carried} things`} in it` : ''}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
     )
   } catch (error) {
     return { refused: plainRefusal((error as Error).message) }
@@ -557,9 +657,15 @@ export const undoOf = (
     ...(logged[index] ? { undoes: logged[index] } : {}),
   }))
 
+/** A change that takes an item out of one place in a bag and puts it in another. */
+const movesInBag = (change: BagWrite['change']) =>
+  Boolean(change.items?.some((step) => step.by < 0) && change.items.some((step) => step.by > 0))
+
 /**
  * Whether the store will take the writes with the bags as they are now: the refusal in the DM's
  * words, or nothing when they will land. The store hides its own reason outside development.
+ * A move inside one bag is checked as a hand-over is: taking more than there is would otherwise
+ * stop at nothing while the other half still adds the full count.
  */
 export function refusalOf(
   writes: readonly BagWrite[],
@@ -574,13 +680,83 @@ export function refusalOf(
       coins: { ...bag.coins },
     }
     try {
-      if (write.other) checkEnough(sheet, write.change)
+      if (write.other || movesInBag(write.change)) checkEnough(sheet, write.change)
       applyChange(sheet, write.change, 0)
     } catch (error) {
       return plainRefusal((error as Error).message)
     }
   }
   return undefined
+}
+
+/** Whether the writes, once the store takes them, leave `owner`'s bag without the entry `id`. */
+export function goneAfter(
+  writes: readonly BagWrite[],
+  bags: readonly Holder[],
+  owner: string,
+  id: string,
+): boolean {
+  const bag = bags.find((candidate) => candidate.owner === owner)
+  if (!bag) return true
+  const sheet = { ...freshSheet(0), inventory: [...bag.inventory], coins: { ...bag.coins } }
+  try {
+    const after = writes
+      .filter((write) => write.owner === owner)
+      .reduce((current, write) => applyChange(current, write.change, 0), sheet)
+    return !after.inventory.some((entry) => entry.id === id)
+  } catch {
+    // A change the store refuses changes nothing.
+    return !bag.inventory.some((entry) => entry.id === id)
+  }
+}
+
+/** A change the DM made on the bags page, as Undo keeps it between pages. */
+export type DoneDeed = {
+  writes: BagWrite[]
+  said: string
+  /** The log entries the store wrote for it, one for each write. */
+  logged: (string | null)[]
+  /** The entry's place in the URL before and after a move that renamed it. */
+  pick?: { before: string; after: string }
+}
+
+/** Raised when the kept shape changes, so a list kept by an older page is dropped. */
+const DEEDS_VERSION = 1
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null
+
+const isDeed = (value: unknown): value is DoneDeed =>
+  isRecord(value) &&
+  typeof value.said === 'string' &&
+  Array.isArray(value.logged) &&
+  value.logged.every((id) => id === null || typeof id === 'string') &&
+  Array.isArray(value.writes) &&
+  value.writes.every(
+    (write) =>
+      isRecord(write) &&
+      typeof write.owner === 'string' &&
+      isRecord(write.change) &&
+      isRecord(write.undo),
+  ) &&
+  (value.pick === undefined ||
+    (isRecord(value.pick) &&
+      typeof value.pick.before === 'string' &&
+      typeof value.pick.after === 'string'))
+
+/** The kept list as text. Only the last few stay: a long evening need not all be undoable. */
+export const deedsText = (deeds: readonly DoneDeed[]) =>
+  JSON.stringify({ version: DEEDS_VERSION, deeds: deeds.slice(-30) })
+
+/** Reads a kept list back; anything that is not one, or is of another version, gives none. */
+export function deedsFrom(text: string | null): DoneDeed[] {
+  try {
+    const kept: unknown = JSON.parse(text ?? 'null')
+    if (!isRecord(kept) || kept.version !== DEEDS_VERSION || !Array.isArray(kept.deeds)) return []
+    return kept.deeds.every(isDeed) ? kept.deeds : []
+  } catch {
+    return []
+  }
 }
 
 /** A new container's id, as the player sheet names them. */

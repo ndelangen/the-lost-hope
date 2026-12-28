@@ -2,6 +2,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Water Cask',
+  avatar: '/assets/items/water-cask.webp',
   icon: 'gi/GiWaterGallon',
   category: 'Food and Drink',
   currentOwner: null,

@@ -9,6 +9,7 @@ import { cn } from '#/lib/utils'
 
 import type { CombatState } from './combat-status'
 import { ConditionBadges } from './condition-markers'
+import { useHpFlash } from './flash'
 import { HpBar } from './hp-bar'
 import { ScreenLetter } from './screen-letter'
 
@@ -147,9 +148,7 @@ export function InitiativeRail({
                       {fraction === undefined ? null : <HpBar fraction={fraction} />}
                     </span>
                     {row.tracked && row.live.hp !== undefined ? (
-                      <span>
-                        {row.live.hp}/{row.live.maxHp}
-                      </span>
+                      <RailHp hp={row.live.hp} maxHp={row.live.maxHp} />
                     ) : null}
                     {row.live.ac !== undefined ? (
                       <span className="flex items-center gap-0.5" title="Armor class">
@@ -168,5 +167,15 @@ export function InitiativeRail({
         Drag to change the order, or Alt and an arrow key.
       </p>
     </nav>
+  )
+}
+
+/** A combatant's hit points in the order of turns, flashing when they change. */
+function RailHp({ hp, maxHp }: Pick<LiveStats, 'hp' | 'maxHp'>) {
+  const shown = useHpFlash<HTMLSpanElement>(hp)
+  return (
+    <span ref={shown} className="rounded-sm">
+      {hp}/{maxHp}
+    </span>
   )
 }

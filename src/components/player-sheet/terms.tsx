@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 
 import { useHelp } from './help'
+import { ENTER } from './motion'
 
 /**
  * Rule words explained in place: tapping a dotted word opens its explanation right under the
@@ -16,19 +17,28 @@ const TermsContext = createContext<Terms>({ texts: {}, open: undefined, toggle: 
 
 export function TermsProvider({
   texts,
+  scope,
   children,
 }: {
   texts: Readonly<Record<string, string>>
+  /** The panel showing. A word opened on one panel is closed again when another shows. */
+  scope: string
   children: ReactNode
 }) {
-  const [open, setOpen] = useState<string>()
+  const [opened, setOpened] = useState<{ scope: string; id: string }>()
+  // Closed for good when another panel shows, so it isn't open again on coming back.
+  if (opened && opened.scope !== scope) setOpened(undefined)
+  const open = opened?.scope === scope ? opened.id : undefined
   const value = useMemo(
     () => ({
       texts,
       open,
-      toggle: (id: string) => setOpen((current) => (current === id ? undefined : id)),
+      toggle: (id: string) =>
+        setOpened((current) =>
+          current?.scope === scope && current.id === id ? undefined : { scope, id },
+        ),
     }),
-    [texts, open],
+    [texts, open, scope],
   )
   return <TermsContext value={value}>{children}</TermsContext>
 }
@@ -62,7 +72,10 @@ export function TermNote({ at }: { at: string }) {
   const text = texts[open.slice(at.length + 1)]
   if (!text) return null
   return (
-    <p className="bg-muted text-foreground border-primary rounded-[10px] border-l-[3px] px-2.5 py-2 text-sm font-normal tracking-normal normal-case">
+    <p
+      ref={ENTER.open}
+      className="bg-muted text-foreground border-primary rounded-[10px] border-l-[3px] px-2.5 py-2 text-sm font-normal tracking-normal normal-case"
+    >
       {text}
     </p>
   )

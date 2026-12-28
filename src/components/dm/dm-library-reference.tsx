@@ -8,8 +8,18 @@ import { type LibraryLink, loadLibraryLink } from '#/lib/library-links'
 const className =
   'text-primary inline-flex items-baseline gap-1 font-medium underline-offset-4 hover:underline'
 
-/** A library entry named in DM prose, linked to its library page once the catalog has loaded. */
-export function DmLibraryReference({ reference }: { reference: EntityRef<LinkedLibraryKind> }) {
+/**
+ * A library entry named in DM prose, linked to its library page once the catalog has loaded. With
+ * a `label` the link says that instead of the entry's name, and an entry without a page shows
+ * nothing.
+ */
+export function DmLibraryReference({
+  reference,
+  label,
+}: {
+  reference: EntityRef<LinkedLibraryKind>
+  label?: string
+}) {
   const [link, setLink] = useState<LibraryLink | null>()
   useEffect(() => {
     let current = true
@@ -23,7 +33,7 @@ export function DmLibraryReference({ reference }: { reference: EntityRef<LinkedL
 
   const icon = <BookOpen aria-hidden className="size-3.5 self-center opacity-70" />
   if (!link) {
-    return (
+    return label ? null : (
       <span className="inline-flex items-baseline gap-1 font-medium">
         {icon}
         {link === null ? reference.key : '…'}
@@ -33,7 +43,7 @@ export function DmLibraryReference({ reference }: { reference: EntityRef<LinkedL
   return 'spell' in link ? (
     <Link to="/library/spells/$key" params={{ key: link.spell }} className={className}>
       {icon}
-      {link.name}
+      {label ?? link.name}
     </Link>
   ) : (
     <Link
@@ -42,7 +52,7 @@ export function DmLibraryReference({ reference }: { reference: EntityRef<LinkedL
       className={className}
     >
       {icon}
-      {link.name}
+      {label ?? link.name}
     </Link>
   )
 }

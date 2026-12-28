@@ -20,6 +20,8 @@ const NETLIFY_FILES_PER_DIRECTORY = 54_000
 const ROOT = process.cwd()
 const OUTPUT_DIRECTORY = join(ROOT, 'dist/client')
 const ASSET_DIRECTORY = join(OUTPUT_DIRECTORY, 'assets')
+// The files the build names by their content: `build.assetsDir` in vite.config.ts.
+const HASHED_DIRECTORY = join(ASSET_DIRECTORY, 'hashed')
 const REPRESENTATIVE_ROUTES = ['/', '/events', '/pcs/detail/jim', '/locations/map', '/questions']
 const BASELINE_SHARED_ENTRY_GZIP = 2_973_770
 const IMAGE_ROLE_MAX_WIDTH = new Map([
@@ -262,12 +264,12 @@ async function auditHtmlAndReport(): Promise<void> {
   console.log(`Wrote ${output}`)
 }
 
-const catalogChunks = (await readdir(ASSET_DIRECTORY)).filter((file) =>
+const catalogChunks = (await readdir(HASHED_DIRECTORY)).filter((file) =>
   /^published-library(?:-catalog-.*)?-[\w-]+\.js$/u.test(file),
 )
 assert(catalogChunks.length > 0, 'No published library catalog chunks were emitted')
 for (const file of catalogChunks) {
-  const { size } = await stat(join(ASSET_DIRECTORY, file))
+  const { size } = await stat(join(HASHED_DIRECTORY, file))
   assert(size < 10_000_000, `Library asset ${file} exceeds 10 MB`)
 }
 

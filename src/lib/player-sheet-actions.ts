@@ -13,7 +13,7 @@ import type {
   SheetAttack,
   SheetSpell,
 } from './player-sheet-build'
-import type { CatalogueEntry } from './player-sheet-catalogue'
+import { catalogueById, type CatalogueEntry } from './player-sheet-catalogue'
 import { cantAct, rollNotes, type OnYou, type RollNote } from './player-sheet-rolls'
 
 /**
@@ -136,7 +136,7 @@ export function usableItems(
   bag: readonly BagEntry[],
   catalogue: readonly CatalogueEntry[] | undefined,
 ): SheetAction[] {
-  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const byId = catalogueById(catalogue)
   // The same item in two containers is one action, with every one of them counted.
   const counts = new Map<string, number>()
   for (const held of bag) counts.set(held.item, (counts.get(held.item) ?? 0) + held.count)
@@ -310,7 +310,8 @@ export function availability(
           : `Used up: ${backText(action.kind === 'use' ? sheet.limited[action.ability.spends]?.shortRest : 'none')}`,
       left,
     }
-  const attacks = action.kind === 'attack'
+  const attacks =
+    action.kind === 'attack' || (action.kind === 'spell' && action.spell.spellAttack === true)
   return {
     can: true,
     ...(left ? { left } : {}),

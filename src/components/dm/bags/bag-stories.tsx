@@ -11,6 +11,8 @@ export type StoryRow = {
   picture?: ReactNode
   /** The item's DM page. */
   slug?: string
+  /** The link to the item's own page, for one without a DM page. */
+  page?: ReactNode
   /** Who has it now, in words or links. */
   where?: ReactNode
   /** The first and last time it turned up. */
@@ -22,8 +24,8 @@ export type StoryRow = {
 export type StoryGroup = { label: string; rows: readonly StoryRow[] }
 
 /**
- * Every item the party has come across, in groups by who has it now. Any of them can be put in a
- * character's bag from here.
+ * The items of the past, in groups by where they went. Any of them can be put in a bag from
+ * here.
  */
 export function BagStories({
   groups,
@@ -43,7 +45,7 @@ export function BagStories({
               {group.label}
               <span className="tabular-nums">{group.rows.length}</span>
             </h2>
-            <ul className="border-border bg-card divide-border grid divide-y rounded-2xl border-2 px-3">
+            <ul className="divide-border border-border grid divide-y border-y">
               {group.rows.map((row) => (
                 <StoryLine
                   key={row.id}
@@ -57,9 +59,7 @@ export function BagStories({
         ) : null,
       )}
       {groups.every((group) => group.rows.length === 0) ? (
-        <p className="border-border text-muted-foreground rounded-2xl border-2 border-dashed p-4 text-sm">
-          No item the party has come across matches.
-        </p>
+        <p className="text-muted-foreground text-sm">No past item matches.</p>
       ) : null}
     </div>
   )
@@ -90,7 +90,7 @@ function StoryLine({
                 {row.name}
               </Link>
             ) : (
-              row.name
+              (row.page ?? row.name)
             )}
           </h3>
           <div className="text-muted-foreground text-xs">{row.seen}</div>

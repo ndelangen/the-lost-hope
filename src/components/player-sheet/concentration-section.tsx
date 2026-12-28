@@ -1,8 +1,10 @@
 import { Focus } from 'lucide-react'
+import { memo, useRef } from 'react'
 
 import { ContentRenderer } from '#/components/content-renderer'
 import type { PlayState } from '#/lib/player-sheet'
 import type { SheetSpell } from '#/lib/player-sheet-build'
+import { DURATION, EASE } from '#/lib/player-sheet-motion'
 import type { RollNote } from '#/lib/player-sheet-rolls'
 import { signed } from '#/lib/stat-block'
 import { cn } from '#/lib/utils'
@@ -10,6 +12,8 @@ import { cn } from '#/lib/utils'
 import { PlayButton } from './controls'
 import { Rule } from './help'
 import { Hint } from './layout'
+import { endFocus } from './moments'
+import { ENTER, play, useChange } from './motion'
 import { RollNotes } from './roll-notes'
 import { CONCENTRATION_ID } from './tab-props'
 import { TONES, TONE_TEXT } from './tones'
@@ -18,8 +22,11 @@ import { TONES, TONE_TEXT } from './tones'
  * Concentration as its own part of the sheet: the spell you are holding, how long it lasts and
  * what it does, the saving throw that keeps it when you take damage, and the button that lets it
  * go. After damage it asks whether you made the save.
+ *
+ * A ring round its mark shows the hold: it closes when you start, stands open while a save is
+ * asked for, snaps shut when you keep the spell and flies apart when you lose it.
  */
-export function ConcentrationSection({
+export const ConcentrationSection = memo(function ConcentrationSection({
   spell,
   checks: [check, ...later],
   conSave,
@@ -40,13 +47,32 @@ export function ConcentrationSection({
   onKeep: () => void
   onLose: () => void
 }) {
+  const mark = useRef<SVGSVGElement>(null)
+  const ring = useRef<HTMLElement>(null)
+  // Letting go yourself is quieter than losing it.
+  const letGo = useRef(false)
+  useChange(spell?.key, (_, now) => {
+    // The ring closes round the mark as you start to hold a spell, not when the sheet loads
+    // with one held.
+    if (now)
+      play(
+        ring.current,
+        {
+          full: [{ offset: 0, opacity: 0, transform: 'scale(1.9)' }],
+          calm: [{ offset: 0, opacity: 0 }],
+        },
+        { duration: DURATION.settle, easing: EASE.thunk },
+      )
+    else endFocus(mark.current, !letGo.current)
+    letGo.current = false
+  })
   if (!spell)
     return (
       <p
         id={CONCENTRATION_ID}
         className="text-muted-foreground flex scroll-mt-52 items-center gap-2 rounded-xl border border-dashed px-3 py-2 text-sm md:col-span-2"
       >
-        <Focus aria-hidden className="size-4 shrink-0" />
+        <Focus ref={mark} aria-hidden className="size-4 shrink-0" />
         <span>
           Not <Rule rule="concentration">concentrating</Rule> on a spell.
         </span>
@@ -58,8 +84,18 @@ export function ConcentrationSection({
       aria-label="Concentration"
       className={cn('grid scroll-mt-52 gap-2 rounded-2xl border-2 p-3 md:col-span-2', TONES.conc)}
     >
-      <div className="flex items-center gap-2">
-        <Focus aria-hidden className={cn('size-5 shrink-0', TONE_TEXT.conc)} />
+      <div className="flex items-center gap-2.5">
+        <span className={cn('relative mx-0.5 grid shrink-0', TONE_TEXT.conc)}>
+          <Focus aria-hidden className="size-5" />
+          {/* Another spell is another hold: its ring closes anew. */}
+          <i
+            key={spell.key}
+            ref={ring}
+            aria-hidden
+            data-gap={check ? '' : undefined}
+            className="sheet-ring"
+          />
+        </span>
         <h2 className="min-w-0 flex-1 leading-tight">
           <span className={cn('block text-xs font-bold tracking-wider uppercase', TONE_TEXT.conc)}>
             <Rule rule="concentration">Concentrating on</Rule>
@@ -74,6 +110,7 @@ export function ConcentrationSection({
       {check ? (
         <div
           role="alert"
+          ref={ENTER.open}
           className="bg-background/70 grid gap-2 rounded-xl border-2 border-purple-400 p-2.5"
         >
           <p>
@@ -110,7 +147,13 @@ export function ConcentrationSection({
             (Stunned, for example).
           </Hint>
           <div>
-            <PlayButton size="sm" onClick={onStop}>
+            <PlayButton
+              size="sm"
+              onClick={() => {
+                letGo.current = true
+                onStop()
+              }}
+            >
               Stop concentrating
             </PlayButton>
           </div>
@@ -118,4 +161,4 @@ export function ConcentrationSection({
       )}
     </section>
   )
-}
+})

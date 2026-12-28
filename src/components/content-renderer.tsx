@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, type ReactNode } from 'react'
 
 import { DmReferenceContext } from '#/components/dm-reference-context'
 import { EntityReference } from '#/components/entity-reference'
@@ -25,37 +25,49 @@ type ContentAtom = ContentParagraph[number]
 type ExternalLink = Extract<ContentAtom, { type: 'link' }>
 type Media = Extract<ContentAtom, { type: 'image' | 'video' | 'audio' | 'map' }>
 
+type RenderText = (text: string) => ReactNode
+const asIs: RenderText = (text) => text
+
 export function ContentRenderer({
   content,
   className,
+  renderText = asIs,
 }: {
   content: AnyContent
   className?: string
+  /** How plain words show, for a page that marks something in them. */
+  renderText?: RenderText
 }) {
   return (
     <Stack gap="md" className={cn('text-sm leading-relaxed', className)}>
       {content.map((item, index) => (
         // oxlint-disable-next-line react/no-array-index-key -- content parts lack stable ids
-        <ContentPart key={index} part={item} />
+        <ContentPart key={index} part={item} renderText={renderText} />
       ))}
     </Stack>
   )
 }
 
-function ContentPart({ part }: { part: ContentParagraph | ContentAtom }) {
+function ContentPart({
+  part,
+  renderText,
+}: {
+  part: ContentParagraph | ContentAtom
+  renderText: RenderText
+}) {
   if (typeof part === 'string') {
-    return <p>{part}</p>
+    return <p>{renderText(part)}</p>
   }
 
   if (Array.isArray(part)) {
     if (isInlineRun(part)) {
-      return <InlineRun items={part} />
+      return <InlineRun items={part} renderText={renderText} />
     }
     return (
       <>
         {part.map((child, index) => (
           // oxlint-disable-next-line react/no-array-index-key -- content parts lack stable ids
-          <ContentPart key={index} part={child} />
+          <ContentPart key={index} part={child} renderText={renderText} />
         ))}
       </>
     )
@@ -110,7 +122,7 @@ function ContentPart({ part }: { part: ContentParagraph | ContentAtom }) {
  * Renders a flat array of plain-text segments and entity references as one
  * paragraph — text flows together with references as inline links.
  */
-function InlineRun({ items }: { items: ContentParagraph }) {
+function InlineRun({ items, renderText }: { items: ContentParagraph; renderText: RenderText }) {
   let before = ''
   return (
     <p className="leading-relaxed">
@@ -128,7 +140,7 @@ function InlineRun({ items }: { items: ContentParagraph }) {
         before += typeof item === 'string' ? item : 'x'
         if (typeof item === 'string') {
           // oxlint-disable-next-line react/no-array-index-key -- content runs lack stable ids
-          return <span key={index}>{item}</span>
+          return <span key={index}>{renderText(item)}</span>
         }
         if (isReference(item)) {
           return (

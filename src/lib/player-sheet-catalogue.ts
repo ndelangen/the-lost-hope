@@ -1,4 +1,4 @@
-import type { Item } from '#/definitions/item'
+import type { CampaignItemCategory, Item } from '#/definitions/item'
 import type { Equipment, MagicItem } from '#/definitions/library'
 
 import { contentToText } from './campaign'
@@ -53,6 +53,12 @@ export function healingDice(name: string, text: string): string | undefined {
   const dice =
     row?.[1] ?? new RegExp(String.raw`regains? (${DICE}) hit points?`, 'i').exec(text)?.[1]
   return dice?.replace(/\s+/g, '')
+}
+
+/** A catalogue entry with its category, which only the DM's bags page files items by. */
+export type CategorisedEntry = CatalogueEntry & {
+  /** What kind of thing it is: its own category, or its library entry's. */
+  category: CampaignItemCategory
 }
 
 const firstParagraph = (content: unknown) =>
@@ -110,8 +116,8 @@ export function buildCatalogue(
   >,
   equipment: ReadonlyMap<string, Equipment>,
   magicItems: ReadonlyMap<string, MagicItem>,
-): CatalogueEntry[] {
-  const campaign = Object.entries(campaignItems).map(([key, item]): CatalogueEntry => {
+): CategorisedEntry[] {
+  const campaign = Object.entries(campaignItems).map(([key, item]): CategorisedEntry => {
     const magic = item.library?.ref === 'magicItem' ? magicItems.get(item.library.key) : undefined
     const gear = item.library?.ref === 'equipment' ? equipment.get(item.library.key) : undefined
     const notes = contentToText(item.notes ?? [])
@@ -119,6 +125,7 @@ export function buildCatalogue(
       id: `item:${key}`,
       name: item.name,
       type: 'campaign',
+      category: magic?.category ?? gear?.category ?? item.category ?? 'Other',
       attunement: Boolean(magic?.attunement) || /requires attunement/i.test(notes),
       ...(item.stack ? {} : { unique: true as const }),
       ...(item.container || magic?.container || gear?.container
@@ -130,18 +137,20 @@ export function buildCatalogue(
       ...(magic && magicUse(magic) ? { use: magicUse(magic) } : {}),
     }
   })
-  const gear = [...equipment].map(([key, item]): CatalogueEntry => ({
+  const gear = [...equipment].map(([key, item]): CategorisedEntry => ({
     id: `equipment:${key}`,
     name: item.name,
     type: 'gear',
+    category: item.category,
     attunement: false,
     ...(item.container ? { container: true as const } : {}),
     about: equipmentAbout(item),
   }))
-  const magic = [...magicItems].map(([key, item]): CatalogueEntry => ({
+  const magic = [...magicItems].map(([key, item]): CategorisedEntry => ({
     id: `magicItem:${key}`,
     name: item.name,
     type: 'magic',
+    category: item.category,
     attunement: Boolean(item.attunement),
     ...(item.container ? { container: true as const } : {}),
     about: magicAbout(item),
@@ -153,6 +162,25 @@ export function buildCatalogue(
 /** How many items show before the player types, and at most while they search. */
 const SUGGESTED = 6
 const MATCHES = 12
+
+const EMPTY_INDEX: ReadonlyMap<string, CatalogueEntry> = new Map()
+const indexes = new WeakMap<readonly CatalogueEntry[], ReadonlyMap<string, CatalogueEntry>>()
+
+/**
+ * The catalogue by item id. A catalogue holds thousands of items and the sheet looks things up
+ * on every change, so each list is indexed once and the index kept for as long as the list lives.
+ */
+export function catalogueById(
+  catalogue: readonly CatalogueEntry[] | undefined,
+): ReadonlyMap<string, CatalogueEntry> {
+  if (!catalogue) return EMPTY_INDEX
+  let index = indexes.get(catalogue)
+  if (!index) {
+    index = new Map(catalogue.map((entry) => [entry.id, entry]))
+    indexes.set(catalogue, index)
+  }
+  return index
+}
 
 /**
  * Search the catalogue by name or type. Names that start with the words typed come first; with

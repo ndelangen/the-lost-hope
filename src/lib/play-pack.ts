@@ -7,6 +7,7 @@ import type { OwnedCreature } from './owned-creature'
 import type { EffectAbout } from './player-sheet'
 import type { Sheet } from './player-sheet-build'
 import type { CatalogueEntry } from './player-sheet-catalogue'
+import { EARLY_PACK, type EarlyPack } from './player-sheet-first-paint'
 import { rules } from './rules'
 
 /**
@@ -42,15 +43,30 @@ export type PlayCatalogueAbouts = Readonly<Record<string, string>>
 /** Where the site serves the catalogue and what its items are. */
 export const PLAY_CATALOGUE_PATH = '/play-pack/catalogue.json'
 export const PLAY_CATALOGUE_ABOUTS_PATH = '/play-pack/catalogue-abouts.json'
+/** What the DM's bags page needs of each item: its category, picture, price and weight. */
+export const PLAY_CATALOGUE_LOOKS_PATH = '/play-pack/catalogue-looks.json'
 
 /** The site's play-pack files, each read once per page; a failed read is tried again when asked. */
 const fetched = new Map<string, Promise<unknown>>()
+
+/**
+ * The answer to a file the page's head already asked for, before this code had loaded, taken once.
+ * Asked for again (after a failed read, or by a reload) the file is fetched anew.
+ */
+function askedEarly(path: string): Promise<Response> | undefined {
+  if (typeof window === 'undefined') return undefined
+  const page = window as unknown as Record<string, EarlyPack | undefined>
+  const early = page[EARLY_PACK]
+  if (early?.path !== path) return undefined
+  delete page[EARLY_PACK]
+  return early.response
+}
 
 /** Read one of the play-pack files. A missing character's pack reads as null. */
 export function fetchPlayFile<T>(path: string): Promise<T> {
   let request = fetched.get(path)
   if (!request) {
-    request = fetch(path).then((response) => {
+    request = (askedEarly(path) ?? fetch(path)).then((response) => {
       if (response.status === 404) return null
       if (!response.ok) throw new Error(`${path}: ${response.status}`)
       return response.json()

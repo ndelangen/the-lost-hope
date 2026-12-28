@@ -16,16 +16,18 @@ export default createPC({
   status: 'active',
   species: 'Half-Orc',
   height: 2.1,
-  classes: [{ class: 'paladin', subclass: 'Oath of Glory', level: 5 }],
+  classes: [{ class: 'paladin', subclass: 'Oath of Glory', level: 6 }],
   stats: {
     size: 'medium',
     type: 'humanoid',
     ac: 21,
     armor: 'plate +1, shield',
-    maxHp: 44,
+    maxHp: 52,
     speed: { walk: 30 },
     scores: { str: 18, dex: 14, con: 14, int: 12, wis: 14, cha: 15 },
     saves: { wis: 'proficient', cha: 'proficient' },
+    addsToSaves: 'cha',
+    initiative: 'proficient',
     skills: {
       athletics: 'proficient',
       intimidation: 'proficient',
@@ -86,6 +88,42 @@ export default createPC({
         ],
       },
       {
+        key: 'aura-of-protection',
+        name: 'Aura of Protection',
+        timing: 'trait',
+        icon: 'gi/GiHealingShield',
+        text: [
+          'You and your friends within 10 ft. of you add +2 (your Charisma modifier) to every ',
+          refs.rules.saving_throw,
+          '. Your own saves already count it. It stops while you are ',
+          refs.rules.incapacitated,
+          '.',
+        ],
+        effects: [],
+      },
+      {
+        key: 'dueling',
+        name: 'Fighting Style: Dueling',
+        timing: 'trait',
+        icon: 'gi/GiMaceHead',
+        text: [
+          '+2 damage with a melee weapon you hold in one hand while you hold no other weapon; a shield is fine. It is already counted in your attacks.',
+        ],
+        effects: [],
+      },
+      {
+        key: 'alert',
+        name: 'Alert',
+        timing: 'trait',
+        icon: 'gi/GiHourglass',
+        text: [
+          'You add your proficiency bonus to ',
+          refs.rules.initiative,
+          ', which is already counted. Right after you roll it, you can swap places in the turn order with a friend who agrees.',
+        ],
+        effects: [],
+      },
+      {
         key: 'extra-attack',
         name: 'Extra Attack',
         timing: 'action',
@@ -107,10 +145,14 @@ export default createPC({
           kind: 'melee',
           ability: 'str',
           magic: 1,
-          damage: [{ dice: '1d10', type: refs.rules.bludgeoning, addModifier: true }],
+          damage: [
+            { dice: '1d10', type: refs.rules.bludgeoning, addModifier: true, printedBonus: 7 },
+          ],
         },
         text: [
-          'Magical against ',
+          'Sap: a target you hit has ',
+          refs.rules.disadvantage,
+          ' on its next attack roll before the start of your next turn. Magical against ',
           refs.rules.resistance,
           ' and ',
           refs.rules.immunity,
@@ -126,10 +168,12 @@ export default createPC({
         attack: {
           kind: 'melee',
           ability: 'str',
-          damage: [{ dice: '1d8', type: refs.rules.bludgeoning, addModifier: true }],
+          damage: [
+            { dice: '1d8', type: refs.rules.bludgeoning, addModifier: true, printedBonus: 6 },
+          ],
         },
         text: [
-          'Push: you can push a Large or smaller target up to 10 ft. straight away from you. Two-handed it deals 1d10 instead.',
+          'Push: you can push a Large or smaller target up to 10 ft. straight away from you. Two-handed it deals 1d10 + 4 instead, without Dueling.',
         ],
       },
       {
@@ -141,13 +185,9 @@ export default createPC({
         attack: {
           kind: 'melee',
           ability: 'str',
-          damage: [{ dice: '1d8', type: refs.rules.slashing, addModifier: true }],
+          damage: [{ dice: '1d8', type: refs.rules.slashing, addModifier: true, printedBonus: 6 }],
         },
-        text: [
-          'Sap: the target has ',
-          refs.rules.disadvantage,
-          ' on its next attack roll before the start of your next turn.',
-        ],
+        text: ['Two-handed it deals 1d10 + 4 instead, without Dueling.'],
       },
       {
         key: 'javelin',
@@ -159,7 +199,7 @@ export default createPC({
           kind: 'ranged',
           ability: 'str',
           range: [30, 120],
-          damage: [{ dice: '1d6', type: refs.rules.piercing, addModifier: true }],
+          damage: [{ dice: '1d6', type: refs.rules.piercing, addModifier: true, printedBonus: 6 }],
         },
         text: ['You carry seven.'],
       },
@@ -196,7 +236,7 @@ export default createPC({
           refs.rules.poisoned,
           ' condition instead.',
         ],
-        pool: 25,
+        pool: 30,
         recharge: 'Long rest',
         effects: [],
       },
@@ -231,7 +271,7 @@ export default createPC({
         intent: 'healing',
         icon: 'gi/GiRallyTheTroops',
         text: [
-          'Right after you cast Divine Smite, you can hand out 2d8 + 5 ',
+          'Right after you cast Divine Smite, you can hand out 2d8 + 6 ',
           refs.rules.temporary_hit_points,
           ', divided as you like among creatures within 30 ft. of you, yourself included.',
         ],

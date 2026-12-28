@@ -2,6 +2,7 @@
  * The player's own preferences for the player sheet at `/play`: how the sheet works for them, not
  * what is on it. Remembered per device.
  */
+import { readAnimations, type Animations } from './player-sheet-motion'
 
 /** The ways to change hit points. The first is what a player gets until they pick another. */
 export const HP_CONTROLS = [
@@ -34,6 +35,10 @@ export type PlaySettings = {
   awake: boolean
   /** Whether the spell slots stay in view while you scroll the Combat panel. */
   stickySlots: boolean
+  /** Whether your death saves' results show while you are dying. Hidden, they are still counted. */
+  showDeathSaves: boolean
+  /** How much the sheet moves: as the phone asks, always, or never. */
+  animations: Animations
 }
 
 export const DEFAULT_SETTINGS: PlaySettings = {
@@ -41,6 +46,8 @@ export const DEFAULT_SETTINGS: PlaySettings = {
   help: true,
   awake: true,
   stickySlots: true,
+  showDeathSaves: true,
+  animations: 'phone',
 }
 
 /** The settings in something untrusted (the browser's storage): anything unknown is the default. */
@@ -52,6 +59,8 @@ export function readSettings(raw: unknown): PlaySettings {
     help: record.help !== false,
     awake: record.awake !== false,
     stickySlots: record.stickySlots !== false,
+    showDeathSaves: record.showDeathSaves !== false,
+    animations: readAnimations(record.animations),
   }
 }
 
