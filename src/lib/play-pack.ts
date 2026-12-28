@@ -43,6 +43,8 @@ export type PlayCatalogueAbouts = Readonly<Record<string, string>>
 /** Where the site serves the catalogue and what its items are. */
 export const PLAY_CATALOGUE_PATH = '/play-pack/catalogue.json'
 export const PLAY_CATALOGUE_ABOUTS_PATH = '/play-pack/catalogue-abouts.json'
+/** What the DM's bags page needs of each item: its category, picture, price and weight. */
+export const PLAY_CATALOGUE_LOOKS_PATH = '/play-pack/catalogue-looks.json'
 
 /** The site's play-pack files, each read once per page; a failed read is tried again when asked. */
 const fetched = new Map<string, Promise<unknown>>()

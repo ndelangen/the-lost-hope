@@ -2904,7 +2904,7 @@ export default createEquipment({
     category: 'Adventuring Gear',
     detail: 'Spellcasting Focus',
     price: { amount: 1, coin: 'gp' },
-    text: [],
+    text: [['A Druid or Ranger can use a Sprig of Mistletoe as a Spellcasting Focus.']],
     publication: refs.publications.srd_5_2_1,
   },
   stabling_per_day: {
@@ -3043,7 +3043,11 @@ export default createEquipment({
     detail: 'Spellcasting Focus',
     price: { amount: 5, coin: 'gp' },
     weight: 4,
-    text: [],
+    text: [
+      [
+        'A Druid or Ranger can use a Wooden Staff as a Spellcasting Focus. This staff can also be used as a Quarterstaff.',
+      ],
+    ],
     publication: refs.publications.srd_5_2_1,
   },
   yew_wand: {
@@ -3052,7 +3056,7 @@ export default createEquipment({
     detail: 'Spellcasting Focus',
     price: { amount: 10, coin: 'gp' },
     weight: 1,
-    text: [],
+    text: [['A Druid or Ranger can use a Yew Wand as a Spellcasting Focus.']],
     publication: refs.publications.srd_5_2_1,
   },
 })

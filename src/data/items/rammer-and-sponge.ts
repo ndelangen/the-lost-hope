@@ -2,6 +2,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Rammer and Sponge',
+  avatar: '/assets/items/rammer-and-sponge.webp',
   icon: 'gi/GiWoodStick',
   category: 'Mount or Vehicle',
   currentOwner: null,

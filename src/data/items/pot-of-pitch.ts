@@ -2,6 +2,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Pot of Pitch',
+  avatar: '/assets/items/pot-of-pitch.webp',
   icon: 'gi/GiFoundryBucket',
   category: 'Mount or Vehicle',
   currentOwner: null,
