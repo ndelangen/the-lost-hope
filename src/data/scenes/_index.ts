@@ -18,6 +18,7 @@ import leaving_the_sky_islands from './leaving-the-sky-islands.ts'
 import light_walks_auren_through_fajanet from './light-walks-auren-through-fajanet.ts'
 import onana_calls_the_party_to_war from './onana-calls-the-party-to-war.ts'
 import onana_sends_the_party_on from './onana-sends-the-party-on.ts'
+import one_evening_of_truce from './one-evening-of-truce.ts'
 import picking_up_swift_at_nimbus from './picking-up-swift-at-nimbus.ts'
 import questions_for_light from './questions-for-light.ts'
 import running_from_the_battle_cruiser from './running-from-the-battle-cruiser.ts'
@@ -73,6 +74,7 @@ export default {
   light_walks_auren_through_fajanet,
   swift_s_silver_container_opens,
   the_bard_s_new_song,
+  one_evening_of_truce,
   hex_is_waiting,
   questions_for_light,
   the_mist_storm,

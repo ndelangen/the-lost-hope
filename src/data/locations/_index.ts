@@ -186,6 +186,8 @@ import the_eastern_gulf from './the-eastern-gulf.ts'
 import the_flying_whale from './the-flying-whale.ts'
 import the_grand_hall from './the-grand-hall.ts'
 import the_green_light from './the-green-light.ts'
+import the_last_rivet_upstairs from './the-last-rivet-upstairs.ts'
+import the_last_rivet from './the-last-rivet.ts'
 import the_marshal_s_deep from './the-marshal-s-deep.ts'
 import the_marshal_s_waters from './the-marshal-s-waters.ts'
 import the_mending_floor from './the-mending-floor.ts'
@@ -299,6 +301,8 @@ export default {
   flying_bazaar_kitchen,
   foundry_nine,
   rustmoor,
+  the_last_rivet,
+  the_last_rivet_upstairs,
   rustmoor_guildhall,
   rustmoor_guildhall_booth,
   rustmoor_guildhall_bunk_room,

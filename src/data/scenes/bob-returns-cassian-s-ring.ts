@@ -339,7 +339,9 @@ export default createScene({
       when: [['They have time to kill until midnight.']],
       response: [
         [
-          'Some shopping, and a tavern. Lead them to the tavern and run ',
+          'Some shopping, and a tavern. Lead them to ',
+          refs.locations.the_last_rivet,
+          ' and run ',
           refs.scenes.the_bard_s_new_song,
           '.',
         ],

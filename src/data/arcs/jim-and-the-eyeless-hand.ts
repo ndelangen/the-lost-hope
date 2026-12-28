@@ -110,10 +110,19 @@ export default createArc({
           refs.pcs.cassian_veyl,
           ' carries one of a pair of linked pages and she has the other, so they can write to each other.',
         ],
+      ],
+    },
+    {
+      name: 'One evening of truce',
+      hook: [
         [
-          'On it she offers him one evening of truce, and she means it. If he accepts, that evening still needs a scene.',
+          refs.npcs.ilsa_corrow,
+          ' offers ',
+          refs.pcs.cassian_veyl,
+          ' one evening of truce, and she means it. Does he go, and what does it cost him later?',
         ],
       ],
+      scene: refs.scenes.one_evening_of_truce,
     },
     {
       name: 'A price on their heads',
