@@ -755,6 +755,7 @@ export const refs = {
     rammer_and_sponge: ref('item', 'rammer_and_sponge'),
     signal_flags: ref('item', 'signal_flags'),
     water_cask: ref('item', 'water_cask'),
+    tobin_s_armadillo_pipe: ref('item', 'tobin_s_armadillo_pipe'),
   },
   effects: {
     severed_bond_with_jim: ref('effect', 'severed_bond_with_jim'),

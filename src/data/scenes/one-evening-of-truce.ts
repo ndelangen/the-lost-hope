@@ -183,20 +183,38 @@ export default createScene({
         },
       ],
     },
-  ],
-  outcomes: [
     {
-      icon: 'gi/GiCrossedSwords',
-      when: [['The party breaks the truce and attacks her.']],
-      response: [
-        [
-          'She looks at ',
-          refs.pcs.cassian_veyl,
-          ', not at whoever drew first. Then she fights her way out, as in “You want to fight? Here?” in ',
-          refs.scenes.the_bard_s_new_song,
-          '. She kept her word and brought nobody. Her page stays silent from then on.',
-        ],
+      title: 'The truce breaks',
+      onlyIf: [['The party attacks ', refs.npcs.ilsa_corrow, ' during the evening.']],
+      lines: [
+        {
+          do: [
+            [
+              'She looks at ',
+              refs.pcs.cassian_veyl,
+              ', not at whoever drew first. She kept her word and brought nobody.',
+            ],
+          ],
+        },
+        {
+          note: [['Her page stays silent from then on.']],
+        },
       ],
+      fight: {
+        opponents: [
+          {
+            creature: refs.npcs.ilsa_corrow,
+            count: 1,
+            plan: [
+              [
+                'She fights her way out, as in “You want to fight? Here?” in ',
+                refs.scenes.the_bard_s_new_song,
+                ': Shield and Counterspell to stay on her feet, then Misty Step to the door. She does not cast Fireball or Cone of Cold in a full room.',
+              ],
+            ],
+          },
+        ],
+      },
     },
   ],
 })

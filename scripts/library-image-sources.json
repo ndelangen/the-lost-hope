@@ -65067,5 +65067,10 @@
     "id": "library-22ce1514d42c4ecc88aa",
     "logicalSource": "/assets/library/items/common-wine-bottle.webp",
     "repositoryPath": "assets/images/content/library-release/items/common-wine-bottle.webp"
+  },
+  {
+    "id": "library-c277458228b36b8aaa2e",
+    "logicalSource": "/assets/library/items/armadillo-pipe.webp",
+    "repositoryPath": "assets/images/content/library-release/items/armadillo-pipe.webp"
   }
 ]
