@@ -114229,14 +114229,25 @@
     "printings": [
       {
         "id": "srd-5-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_1"
+        },
         "label": "SRD 5.1",
+        "edition": "2014 fifth edition",
+        "status": "Published rules",
+        "player": [],
         "gm": [],
-        "player": [
-          {
-            "title": "Item details",
-            "lines": ["Rarity · common", "Type · Potion", "Weight · 0.5 lb."]
+        "typed": {
+          "magicItem": {
+            "ref": "magicItem",
+            "key": "potion_of_healing"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_1"
           }
-        ]
+        }
       },
       {
         "id": "printing-f0587e89f18f56eb8e4d",
@@ -266590,15 +266601,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 40000 GP", "A magical flying vessel capable of air travel."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "airship"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -266973,19 +266987,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 3 GP",
-              "Weight · 2 lb",
-              "Ammunition for weapons that use bullets, firearm. Comes in a pack of 10. Typically stored in a pouch."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "firearm_bullets_10"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -267671,15 +267684,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 CP", "Weight · 1 lb", "A dart."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "dart"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       },
       {
         "id": "srd-5-1",
@@ -267721,18 +267737,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 1 GP",
-              "A Druidic Focus is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "sprig_of_mistletoe"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -267757,19 +267773,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 10 GP",
-              "Weight · 1 lb",
-              "A Druidic Focus is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "yew_wand"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -267794,19 +267809,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 5 GP",
-              "Weight · 4 lb",
-              "A Druidic Focus is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus. This staff can also be used as a Quarterstaff."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "wooden_staff"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -268108,7 +268122,7 @@
   {
     "type": "items",
     "slug": "holy-symbol-amulet",
-    "name": "Holy Symbol, Amulet)",
+    "name": "Holy Symbol, Amulet",
     "summary": "",
     "group": "Equipment",
     "groups": ["Equipment"],
@@ -268120,19 +268134,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 5 GP",
-              "Weight · 1 lb",
-              "A Holy Symbol Amulet is bejeweled or painted to channel divine magic. A Cleric or Paladin can use it as a Spellcasting Focus. It can be worn around the neck or held in hand."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "amulet"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -268145,7 +268158,7 @@
   {
     "type": "items",
     "slug": "holy-symbol-emblem",
-    "name": "Holy Symbol, Emblem)",
+    "name": "Holy Symbol, Emblem",
     "summary": "",
     "group": "Equipment",
     "groups": ["Equipment"],
@@ -268157,18 +268170,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 5 GP",
-              "A Holy Symbol Emblem is bejeweled or painted to channel divine magic. A Cleric or Paladin can use it as a Spellcasting Focus. It must be borne on fabric (such as a tabard or banner) or a Shield."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "emblem"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -268193,19 +268206,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 5 GP",
-              "Weight · 2 lb",
-              "A Holy Symbol Reliquary is bejeweled or painted to channel divine magic. A Cleric or Paladin can use it as a Spellcasting Focus. It must be held in hand."
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "reliquary"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -268420,15 +268432,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 5 SP", "Weight · 2 lb", "A javelin."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "javelin"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       },
       {
         "id": "srd-5-1",
@@ -269065,19 +269080,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": [
-              "Price · 3 GP",
-              "Weight · 2 lb",
-              "Ability: Charisma. Utilize: Identify a musical piece (DC 15)"
-            ]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "horn"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -269287,15 +269301,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 500 GP", "Weight · 10 lb", "A musket."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "musket"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -269597,15 +269614,18 @@
           "key": "srd_5_2_1"
         },
         "label": "SRD 5.2.1",
-        "edition": "2024 fifth edition",
-        "status": "Published rules",
-        "player": [
-          {
-            "title": "Rules",
-            "lines": ["Price · 250 GP", "Weight · 3 lb", "A pistol."]
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "pistol"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
           }
-        ],
-        "gm": []
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
       }
     ],
     "art": [
@@ -271744,6 +271764,26 @@
     "groups": ["Equipment"],
     "printings": [
       {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "crystal"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      },
+      {
         "id": "srd-5-1",
         "publication": {
           "ref": "publication",
@@ -271776,6 +271816,26 @@
     "group": "Equipment",
     "groups": ["Equipment"],
     "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "rod"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      },
       {
         "id": "srd-5-1",
         "publication": {
@@ -271810,6 +271870,26 @@
     "groups": ["Equipment"],
     "printings": [
       {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "staff"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      },
+      {
         "id": "srd-5-1",
         "publication": {
           "ref": "publication",
@@ -271842,6 +271922,26 @@
     "group": "Equipment",
     "groups": ["Equipment"],
     "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "wand"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      },
       {
         "id": "srd-5-1",
         "publication": {
@@ -272593,6 +272693,26 @@
     "group": "Equipment",
     "groups": ["Equipment"],
     "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "orb"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      },
       {
         "id": "srd-5-1",
         "publication": {
@@ -310348,6 +310468,150 @@
     "art": [
       {
         "file": "/assets/library/items/many-keyholes-dagger.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "ale-mug",
+    "name": "Ale (mug)",
+    "summary": "",
+    "group": "Equipment",
+    "groups": ["Equipment"],
+    "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "ale_mug"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/ale-mug.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "bread-loaf",
+    "name": "Bread (loaf)",
+    "summary": "",
+    "group": "Equipment",
+    "groups": ["Equipment"],
+    "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "bread_loaf"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/bread-loaf.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "cheese-wedge",
+    "name": "Cheese (wedge)",
+    "summary": "",
+    "group": "Equipment",
+    "groups": ["Equipment"],
+    "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "cheese_wedge"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/cheese-wedge.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
+  },
+  {
+    "type": "items",
+    "slug": "common-wine-bottle",
+    "name": "Common Wine (bottle)",
+    "summary": "",
+    "group": "Equipment",
+    "groups": ["Equipment"],
+    "printings": [
+      {
+        "id": "srd-5-2-1",
+        "publication": {
+          "ref": "publication",
+          "key": "srd_5_2_1"
+        },
+        "label": "SRD 5.2.1",
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "common_wine_bottle"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "srd_5_2_1"
+          }
+        },
+        "edition": "2024 fifth edition",
+        "status": "Published rules"
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/common-wine-bottle.webp",
         "credit": "OpenAI ImageGen"
       }
     ]

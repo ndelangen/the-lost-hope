@@ -2,6 +2,7 @@ import { create as createItem } from '#/definitions/item.ts'
 
 export default createItem({
   name: 'Powder Charge',
+  avatar: '/assets/items/powder-charge.webp',
   icon: 'gi/GiPowderBag',
   category: 'Ammunition',
   currentOwner: null,
