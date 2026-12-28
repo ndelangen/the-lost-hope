@@ -1,5 +1,5 @@
 import { Backpack, Hammer, Hand, History, Link2, Minus, Plus, Trash2, X } from 'lucide-react'
-import { useState, type PointerEvent } from 'react'
+import { useState, type PointerEvent, type ReactNode } from 'react'
 import {
   GiCrossedSwords,
   GiCrystalBall,
@@ -13,7 +13,6 @@ import {
 import { LibraryImage } from '#/components/library/library-image'
 import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
-import { Card } from '#/components/ui/card'
 import { Input } from '#/components/ui/input'
 import { Select } from '#/components/ui/select'
 import {
@@ -41,7 +40,8 @@ export type NowActions = {
   onRemove: (owner: string, id: string, contents: 'remove' | 'keep') => void
   onMove: (owner: string, id: string, place: string) => void
   onAttune: (owner: string, id: string, attuned: boolean) => void
-  onHand: (owner: string, id: string, to: string, count: number) => void
+  /** Hands it to another bag, onto them or into the container of theirs that `into` names. */
+  onHand: (owner: string, id: string, to: string, count: number, into?: string) => void
   /** Opens the changes on one bag's item, where there is a log to show. */
   onHistory?: (owner: string, item: string) => void
 }
@@ -122,6 +122,7 @@ export function Slot({
   tile,
   active,
   lifted,
+  holder,
   drop,
   taking,
   onOpen,
@@ -132,6 +133,8 @@ export function Slot({
   active: boolean
   /** It is being carried: the slot shows where it came from. */
   lifted: boolean
+  /** Whose it is, where slots of several bags stand together. */
+  holder?: BagFace
   /** A container's key as a place to drop things into. */
   drop?: string
   /** Something carried is over it and would go into it. */
@@ -153,8 +156,8 @@ export function Slot({
             : tile.name
       }
       className={cn(
-        'group focus-visible:ring-ring/40 relative aspect-square cursor-pointer rounded-lg border outline-none select-none focus-visible:ring-2',
-        active ? 'border-primary ring-primary/40 ring-2' : 'border-border hover:border-ring',
+        'group focus-visible:ring-ring/40 relative aspect-square cursor-pointer rounded-lg outline-none select-none focus-visible:ring-2',
+        active ? 'ring-primary ring-2' : 'hover:ring-ring/60 hover:ring-1',
         lifted && 'opacity-40',
         taking && 'ring-ring ring-2',
       )}
@@ -169,6 +172,11 @@ export function Slot({
       {tile.attuned ? (
         <span className={cn(corner, 'top-0.5 left-0.5 py-0.5')}>
           <Link2 aria-label="Attuned" className="size-3" />
+        </span>
+      ) : null}
+      {holder ? (
+        <span className="absolute -top-1 -right-1" title={holder.name}>
+          <Face face={holder} className="ring-background size-5 text-[10px] ring-2" />
         </span>
       ) : null}
       {tile.container ? (
@@ -189,6 +197,7 @@ export function Slot({
       >
         <b className="block font-semibold">{tile.name}</b>
         <span className="text-muted-foreground">
+          {holder ? `${holder.name} · ` : ''}
           {BAG_KIND_NAMES[tile.look.kind]}
           {tile.inside ? ` · in ${tile.inside}` : ''}
           {tile.count > 1 ? ` · ${tile.count}` : ''}
@@ -199,17 +208,9 @@ export function Slot({
   )
 }
 
-/** An empty slot, to fill a row out; a `wide` one only where the rows are long. */
-export function Well({ wide }: { wide?: boolean }) {
-  return (
-    <i
-      aria-hidden
-      className={cn(
-        'border-border/70 aspect-square rounded-lg border border-dashed',
-        wide && 'max-sm:hidden',
-      )}
-    />
-  )
+/** A faint empty slot, to fill a row out. */
+export function Well() {
+  return <i aria-hidden className="bg-muted/30 aspect-square rounded-lg" />
 }
 
 /** Finds an item on the campaign's list by typing; picking a hit hands it on. */
@@ -333,8 +334,9 @@ export function FaceRow({
 }
 
 /**
- * The picked entry of one bag: its name and where it is, how many, the faces to give some or all
- * of it to, and the rarer actions. On a phone it comes up from the bottom of the screen.
+ * The picked entry of one bag: its name and where it is, what it is and the way to its page, how
+ * many, the faces to give some or all of it to, and the rarer actions. On a phone it comes up from
+ * the bottom of the screen.
  */
 export function ItemCard({
   face,
@@ -342,6 +344,8 @@ export function ItemCard({
   keptWhere,
   giveLabel,
   tile,
+  about,
+  page,
   places,
   others,
   actions,
@@ -356,6 +360,10 @@ export function ItemCard({
   /** What a press on another bag's face does: "Give Rope to Swift". */
   giveLabel: (other: BagFace) => string
   tile: BagTile
+  /** What it is and does, in a few lines. */
+  about?: string
+  /** The link to the item's own page, where it has one. */
+  page?: ReactNode
   /** Where in the bag it can move. */
   places: readonly { id: string; name: string }[]
   /** Every other bag that can take it. */
@@ -374,11 +382,11 @@ export function ItemCard({
   return (
     <section
       aria-label={tile.name}
-      className="max-lg:fixed max-lg:inset-x-2 max-lg:bottom-20 max-lg:z-40 max-lg:max-h-[70dvh] max-lg:overflow-y-auto"
+      className="max-lg:bg-card max-lg:border-border grid gap-3 max-lg:fixed max-lg:inset-x-2 max-lg:bottom-20 max-lg:z-40 max-lg:max-h-[70dvh] max-lg:overflow-y-auto max-lg:rounded-xl max-lg:border max-lg:p-3 max-lg:shadow-lg"
     >
-      <Card className="grid gap-3 p-3 max-lg:shadow-lg">
+      <>
         <div className="flex items-start gap-3">
-          <span className="border-border size-14 shrink-0 rounded-lg border">
+          <span className="size-14 shrink-0 rounded-lg">
             <ItemPicture look={tile.look} name={tile.name} />
           </span>
           <div className="grid min-w-0 flex-1 gap-0.5">
@@ -394,6 +402,13 @@ export function ItemCard({
             <X aria-hidden className="size-4" />
           </Button>
         </div>
+
+        {about || page ? (
+          <div className="grid gap-1 text-sm">
+            {about ? <p className="line-clamp-6">{about}</p> : null}
+            {page}
+          </div>
+        ) : null}
 
         {counted ? (
           <fieldset
@@ -508,7 +523,7 @@ export function ItemCard({
         </div>
 
         {removing && tile.holds ? (
-          <div className="border-border grid gap-1.5 rounded-lg border p-2 text-sm">
+          <div className="grid gap-1.5 text-sm">
             <p>
               {tile.name} holds {holds}. What happens to {tile.holds === 1 ? 'it' : 'them'}?
             </p>
@@ -531,7 +546,7 @@ export function ItemCard({
             </div>
           </div>
         ) : null}
-      </Card>
+      </>
     </section>
   )
 }

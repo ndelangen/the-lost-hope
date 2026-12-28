@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronDown, Coins, Undo2, X } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
 import type { BagFace, ItemLook } from '#/lib/dm-bag-looks'
@@ -12,6 +12,8 @@ import { Face, ItemPicture } from './bag-parts'
 export type ChangeLooks = {
   faces: readonly BagFace[]
   look: (item: string) => ItemLook
+  /** The link to an item's own page, where it has one. */
+  page: (item: string) => ReactNode
 }
 
 /** A step the DM asked to take back that the bags no longer allow as it was logged. */
@@ -90,10 +92,8 @@ export function BagChanges({
                 aria-pressed={filters.owner === owner}
                 onClick={() => onFilter({ owner })}
                 className={cn(
-                  'flex h-10 cursor-pointer items-center gap-1.5 rounded-full border py-1 pr-3 pl-1.5 text-sm font-semibold',
-                  filters.owner === owner
-                    ? 'border-primary bg-primary/10'
-                    : 'border-border text-muted-foreground',
+                  'hover:bg-accent flex h-10 cursor-pointer items-center gap-1.5 rounded-full py-1 pr-3 pl-1.5 text-sm font-semibold',
+                  filters.owner === owner ? 'bg-accent' : 'text-muted-foreground',
                 )}
               >
                 {face ? <Face face={face} className="size-7" /> : null}
@@ -125,13 +125,13 @@ export function BagChanges({
       </div>
 
       {empty ? (
-        <p className="border-border text-muted-foreground rounded-2xl border-2 border-dashed p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {filters.everything
             ? 'Nothing changed here in this period.'
             : 'No player changed anything here in this period.'}
         </p>
       ) : (
-        <ul className="border-border bg-card divide-border grid divide-y rounded-2xl border-2 px-3">
+        <ul className="divide-border border-border grid divide-y border-y">
           {list.entries.map((entry) =>
             entry.kind === 'row' ? (
               <Row
@@ -243,6 +243,7 @@ function Row({
             {row.text}
           </span>
         )}
+        {row.item ? <span className="text-xs">{looks.page(row.item)}</span> : null}
         <span className="ml-auto">
           {row.takenBack ? (
             <span className="text-muted-foreground px-1.5 text-xs">Taken back</span>

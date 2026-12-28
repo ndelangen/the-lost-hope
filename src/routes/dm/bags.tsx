@@ -11,7 +11,7 @@ const Search = z.strictObject({
   place: z.enum(['changes', 'past']).optional().catch(undefined),
   /** The period whose changes show: `s16` a session evening, `h16` the time at home after it. */
   period: z.string().optional().catch(undefined),
-  /** The bag that is open, and the one the changes are narrowed to. */
+  /** The bag the changes are narrowed to. */
   owner: z.string().optional().catch(undefined),
   /** Part of an item's name, to find it in every bag or among the past items. */
   find: z.string().optional().catch(undefined),
@@ -19,8 +19,12 @@ const Search = z.strictObject({
   dm: z.literal(true).optional().catch(undefined),
   /** The changes narrowed to one item, by its id. */
   item: z.string().optional().catch(undefined),
-  /** The open bag's slots by kind, instead of by the container they are in. */
-  by: z.literal('kind').optional().catch(undefined),
+  /** The bags that show on Now, by owner with commas between; all of them without it. */
+  show: z.string().optional().catch(undefined),
+  /** The slots by kind in each bag, or the whole party's by kind, instead of by container. */
+  by: z.enum(['kind', 'party']).optional().catch(undefined),
+  /** The entry whose card is open on Now: its bag's owner, a bar, and the entry's id. */
+  pick: z.string().optional().catch(undefined),
 })
 
 export const Route = createFileRoute('/dm/bags')({

@@ -6,7 +6,8 @@ import { ContentRenderer } from '#/components/content-renderer'
 import { BagChanges, type TakeBackAsk } from '#/components/dm/bags/bag-changes'
 import { ItemCard, type NowActions } from '#/components/dm/bags/bag-parts'
 import { BagStories, type StoryRow } from '#/components/dm/bags/bag-stories'
-import { BagsNow, type Picked } from '#/components/dm/bags/bags-now'
+import { BagsNow } from '#/components/dm/bags/bags-now'
+import { ItemPageLink } from '#/components/dm/bags/item-page-link'
 import { EntityReference } from '#/components/entity-reference'
 import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
@@ -50,7 +51,6 @@ import {
   changeRowId,
   handCoins,
   handItem,
-  holdersOf,
   itemFactsOf,
   moveInBag,
   newContainerId,
@@ -64,7 +64,13 @@ import {
 } from '#/lib/dm-bags'
 import { goneFromLog, holdersById, type ItemStory } from '#/lib/dm-item-stories'
 import { ItemIcon } from '#/lib/item-icons'
-import { fetchPlayFile, PLAY_CATALOGUE_PATH, type PlayCatalogue } from '#/lib/play-pack'
+import {
+  fetchPlayFile,
+  PLAY_CATALOGUE_ABOUTS_PATH,
+  PLAY_CATALOGUE_PATH,
+  type PlayCatalogue,
+  type PlayCatalogueAbouts,
+} from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 import { ON_YOU } from '#/lib/player-sheet'
 import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalogue'
@@ -100,8 +106,12 @@ export type BagsSearch = {
   dm?: true
   /** The changes narrowed to one item, by its id. */
   item?: string
-  /** The open bag's slots are grouped by kind; without it, by the container they are in. */
-  by?: 'kind'
+  /** The bags that show on Now, by owner with commas between; all of them without it. */
+  show?: string
+  /** The slots by kind in each bag, or the whole party's by kind; without it, by container. */
+  by?: 'kind' | 'party'
+  /** The entry whose card is open on Now: its bag's owner, a bar, and the entry's id. */
+  pick?: string
 }
 
 type Props = {
@@ -143,8 +153,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const send = useMutation(api.sheets.changeSeveral)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
   const [now, setNow] = useState(() => Date.now())
-  /** The entry whose actions are open on Now. */
-  const [picked, setPicked] = useState<Picked>()
+  const [abouts, setAbouts] = useState<PlayCatalogueAbouts>({})
   const [library, setLibrary] = useState<readonly LibraryIndexRecord[]>([])
   const [said, setSaid] = useState<{ text: string; refused?: boolean }>()
   const [done, setDone] = useState<readonly Done[]>([])
@@ -153,6 +162,8 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   useEffect(() => {
     void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(setCatalogue)
+    // What each item is, as the players' bag says it.
+    void fetchPlayFile<PlayCatalogueAbouts>(PLAY_CATALOGUE_ABOUTS_PATH).then(setAbouts)
   }, [])
   // The library's item entries bring the pictures; the bags show without them until they load.
   useEffect(() => {
@@ -195,10 +206,6 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
   const find = search.find?.trim() ?? ''
   // A character without a stored sheet has no bag: it is left out of everything but the faces.
   const everyHolder = ALL.flatMap((owner) => holder(owner.key) ?? [])
-  const columns = OWNERS.flatMap((owner) => {
-    const held = holder(owner.key)
-    return held ? [boardColumn(owner, held, facts, { find })] : []
-  })
 
   // --- Writing ---------------------------------------------------------------------------------
 
@@ -278,6 +285,12 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   // --- Now -------------------------------------------------------------------------------------
 
+  /** The entry whose card is open, kept in the address so it is still open after a visit to its page. */
+  const bar = search.pick?.indexOf('|') ?? -1
+  const picked =
+    search.pick && bar > 0
+      ? { owner: search.pick.slice(0, bar), id: search.pick.slice(bar + 1) }
+      : undefined
   /** The picked entry as its bag holds it now, whatever the find hides; nothing once it is gone. */
   const pickedEntry = (() => {
     const owner = ALL.find((candidate) => candidate.key === picked?.owner)
@@ -320,10 +333,15 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       }),
     onAttune: (owner, id, attuned) =>
       on(owner, (held) => attuneInBag(held, id, attuned, kindOf(owner, id))),
-    onHand: (owner, id, to, count) =>
+    onHand: (owner, id, to, count, into) =>
       on(owner, (held) => {
         const taker = holder(to)
-        return taker && handItem(held, taker, id, count, kindOf(owner, id))
+        const listed = ALL.find((candidate) => candidate.key === to)
+        const place =
+          taker && listed && into
+            ? boardColumn(listed, taker, facts).places.find((candidate) => candidate.id === into)
+            : undefined
+        return taker && handItem(held, taker, id, count, kindOf(owner, id), place)
       }),
     // The holding area's history is the item's: it is nobody's bag to narrow the changes to.
     onHistory: (owner, item) =>
@@ -338,13 +356,16 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   const bags = OWNERS.map((owner) => nowBag(owner, holder(owner.key), facts, looks, find))
   const holding = nowBag(DM_HOLDING_OWNER, holder(DM_HOLDING), facts, looks, find)
-  const open = bags.find((bag) => bag.owner === search.owner) ?? bags[0]
+  const switchedOn = search.show?.split(',') ?? []
+  const bagsOn = bags
+    .map((bag) => bag.owner)
+    .filter((owner) => switchedOn.length === 0 || switchedOn.includes(owner))
+  const foundNow = bags.reduce((sum, bag) => sum + bag.tiles.length, 0) + holding.tiles.length
 
   const search8 = (query: string) =>
     searchCatalogue(catalogue as readonly CatalogueEntry[], query)
       .slice(0, 8)
       .map((hit) => ({ id: hit.id, name: hit.name, look: looks(hit.id) }))
-  const holders = find ? holdersOf(columns, find) : []
 
   // --- Changes ---------------------------------------------------------------------------------
 
@@ -391,6 +412,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     .map((id) => ({
       id,
       name: facts(id).name,
+      page: <ItemPageLink item={id} label={facts(id).name} />,
       seen: 'An ordinary item. Changes has its history.',
     }))
     .filter((row) => named(row.name))
@@ -460,28 +482,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         )}
         {shown === undefined && find ? (
           <p className="text-sm" aria-live="polite">
-            {holders.length ? (
-              <>
-                Has it:{' '}
-                {holders.flatMap((held, first) =>
-                  held.places.map((at, index) => (
-                    <span key={`${held.owner}:${at.id}`}>
-                      {first || index ? ', ' : ''}
-                      <button
-                        type="button"
-                        className={linked}
-                        onClick={() => onSearch({ owner: held.owner, by: undefined })}
-                      >
-                        {held.name} ×{at.count}
-                        {at.inside ? ` in ${at.inside}` : ''}
-                      </button>
-                    </span>
-                  )),
-                )}
-              </>
-            ) : (
-              'Nobody has it.'
-            )}
+            {foundNow ? null : 'Nobody has it.'}
             {pastMatches ? (
               <>
                 {' '}
@@ -547,7 +548,11 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           </p>
           <BagChanges
             list={list}
-            looks={{ faces: [...bags, holding], look: looks }}
+            looks={{
+              faces: [...bags, holding],
+              look: looks,
+              page: (item) => <ItemPageLink item={item} label="Page" />,
+            }}
             counts={counts}
             filters={{
               ...(search.owner ? { owner: search.owner } : {}),
@@ -557,7 +562,13 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
             ask={ask}
             onFilter={onSearch}
             onShowItem={(owner, name) =>
-              onSearch({ place: undefined, owner, find: name, item: undefined })
+              onSearch({
+                place: undefined,
+                owner: undefined,
+                show: owner,
+                find: name,
+                item: undefined,
+              })
             }
             actions={{
               onTakeBack: (row) => takeRowBack(row, false),
@@ -571,9 +582,10 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         <BagsNow
           bags={bags}
           holding={holding}
-          open={open}
+          shown={bagsOn}
+          onShow={(owners) => onSearch({ show: owners?.join(',') })}
           by={search.by ?? 'container'}
-          onBy={(by) => onSearch({ by: by === 'kind' ? by : undefined })}
+          onBy={(by) => onSearch({ by: by === 'container' ? undefined : by })}
           picked={pickedEntry && picked}
           finding={Boolean(find)}
           search={search8}
@@ -582,6 +594,8 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
               <ItemCard
                 key={`${pickedEntry.face.owner}:${pickedEntry.tile.id}`}
                 {...pickedEntry}
+                {...(abouts[pickedEntry.tile.item] ? { about: abouts[pickedEntry.tile.item] } : {})}
+                page={<ItemPageLink item={pickedEntry.tile.item} label="Open its page" />}
                 where={pickedEntry.face.holding ? 'In your holding area' : pickedEntry.face.name}
                 keptWhere={
                   pickedEntry.face.holding
@@ -599,12 +613,11 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
                   (bag) => !bag.missing && bag.owner !== pickedEntry.face.owner,
                 )}
                 actions={actions}
-                onClose={() => setPicked(undefined)}
+                onClose={() => onSearch({ pick: undefined })}
               />
             ) : undefined
           }
-          onOpenBag={(owner) => onSearch({ owner })}
-          onPick={setPicked}
+          onPick={(entry) => onSearch({ pick: `${entry.owner}|${entry.id}` })}
           actions={actions}
         />
       )}

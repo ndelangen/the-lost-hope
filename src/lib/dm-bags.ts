@@ -8,6 +8,7 @@ import {
   itemId,
   ON_YOU,
   stackId,
+  stepItem,
   takeOut,
   type InventoryEntry,
 } from '../../convex/model'
@@ -140,13 +141,21 @@ export function boardColumn(
   // apart for an item the list doesn't know.
   const isContainer = (entry: InventoryEntry) =>
     Boolean(facts(itemId(entry.item)).container) || entry.id !== stackId(entry.item, entry.in)
+  // Two containers of one name in a bag go by a number each, in the order the bag holds them.
+  const numbered = new Map<string, string>()
+  const containers = inventory.filter(isContainer)
+  for (const entry of containers) {
+    const { name } = facts(itemId(entry.item))
+    const same = containers.filter((other) => facts(itemId(other.item)).name === name)
+    numbered.set(entry.id, same.length > 1 ? `${name} ${same.indexOf(entry) + 1}` : name)
+  }
   const row = (entry: InventoryEntry): BoardRow => {
     const item = itemId(entry.item)
     const kind = facts(item)
     return {
       id: entry.id,
       item,
-      name: kind.name,
+      name: numbered.get(entry.id) ?? kind.name,
       count: entry.count,
       attuned: entry.attuned,
       attunes: !owner.ship && (Boolean(kind.attunement) || entry.attuned),
@@ -159,7 +168,7 @@ export function boardColumn(
   const byName = (left: BoardRow, right: BoardRow) => left.name.localeCompare(right.name)
   const nameOf = (id: string) => {
     const entry = inventory.find((candidate) => candidate.id === id)
-    return entry ? facts(itemId(entry.item)).name : top
+    return entry ? (numbered.get(id) ?? facts(itemId(entry.item)).name) : top
   }
 
   const groups: BoardGroup[] = []
@@ -167,7 +176,7 @@ export function boardColumn(
     const inside = inventory.filter((entry) => entry.in === id)
     groups.push({
       id,
-      name: container ? facts(itemId(container.item)).name : top,
+      name: container ? nameOf(container.id) : top,
       ...(container && container.in !== ON_YOU ? { inside: nameOf(container.in) } : {}),
       ...(container ? { container: row(container), parent: container.in } : {}),
       rows: inside
@@ -224,39 +233,6 @@ export function placesFor(bag: Bag, column: Pick<BoardColumn, 'places'>, id: str
     ),
   )
   return column.places.filter((place) => allowed.has(place.id))
-}
-
-/**
- * Who holds an item whose name has `find` in it, for "who has the rope?": each bag with how many,
- * and where in the bag they are, loose first.
- */
-export function holdersOf(columns: readonly BoardColumn[], find: string) {
-  return columns.flatMap((column) => {
-    const places = new Map<string, { id: string; inside?: string; count: number }>()
-    const found = (id: string, inside: string | undefined, row: BoardRow) => {
-      if (!matches(row.name, find)) return
-      const place = places.get(id) ?? { id, ...(inside ? { inside } : {}), count: 0 }
-      places.set(id, { ...place, count: place.count + row.count })
-    }
-    for (const group of column.groups) {
-      // A container that matches is found where it sits, not in itself.
-      if (group.container) found(group.parent ?? ON_YOU, group.inside, group.container)
-      for (const row of group.rows)
-        found(group.id, group.id === ON_YOU ? undefined : group.name, row)
-    }
-    const count = [...places.values()].reduce((sum, place) => sum + place.count, 0)
-    const loose = (place: { id: string }) => (place.id === ON_YOU ? 0 : 1)
-    return count
-      ? [
-          {
-            owner: column.owner,
-            name: column.short,
-            count,
-            places: [...places.values()].toSorted((left, right) => loose(left) - loose(right)),
-          },
-        ]
-      : []
-  })
 }
 
 // --- The log, ready to show ---------------------------------------------------------------------
@@ -570,9 +546,23 @@ export function attuneInBag(holder: Holder, id: string, attuned: boolean, kind: 
   )
 }
 
+/** Puts what was handed over into one of the taker's containers instead of on them. */
+function packInto(inventory: InventoryEntry[], handed: InventoryEntry[], place: string) {
+  const [given, ...inside] = handed
+  if (!given) return inventory
+  return inside.length || given.id !== stackId(given.item, given.in)
+    ? [...inventory, { ...given, in: place }, ...inside]
+    : stepItem(
+        inventory,
+        { id: stackId(given.item, place), item: given.item, in: place },
+        given.count,
+      )
+}
+
 /**
  * Hands some of an entry from one PC to another: a container goes whole, with what is in it. It
- * lands on the other character, and an attunement to it ends.
+ * lands on the other character, or in the container of theirs that `into` names, and an attunement
+ * to it ends.
  */
 export function handItem(
   from: Holder,
@@ -580,6 +570,7 @@ export function handItem(
   id: string,
   count: number,
   kind: ItemKind,
+  into?: { id: string; name: string },
 ): Deed {
   const entry = from.inventory.find((candidate) => candidate.id === id)
   if (!entry) return { refused: 'That item is no longer in the bag.' }
@@ -590,13 +581,16 @@ export function handItem(
   const carried = contentsOf(from.inventory, id).length
   try {
     const { rest, handed } = takeOut([...from.inventory], id, count)
-    const inventory = handOver([...to.inventory], handed, Boolean(kind.unique))
+    const packed = into && into.id !== ON_YOU ? into : undefined
+    const inventory = packed
+      ? packInto([...to.inventory], handed, packed.id)
+      : handOver([...to.inventory], handed, Boolean(kind.unique))
     return deed(
       [
         { holder: from, after: { ...from, inventory: rest }, other: to.owner },
         { holder: to, after: { ...to, inventory }, other: from.owner },
       ],
-      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}${carried ? `, with the ${carried === 1 ? 'thing' : `${carried} things`} in it` : ''}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
+      `Handed ${count > 1 ? `${count} ` : ''}${kind.name} from ${from.short} to ${to.short}${packed ? `, into ${packed.name}` : ''}${carried ? `, with the ${carried === 1 ? 'thing' : `${carried} things`} in it` : ''}.${entry.attuned ? ` ${from.short}’s attunement to it ended.` : ''}`,
     )
   } catch (error) {
     return { refused: plainRefusal((error as Error).message) }

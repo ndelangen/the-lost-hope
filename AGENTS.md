@@ -86,10 +86,12 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
   `src/components/live-holdings.tsx`, which loads the Convex client in the browser as its own
   chunk. Only `/play`, `/__store-test` and those lazy components may load the Convex client.
 - The store logs what comes into and leaves each bag and purse (table `bagLog`, steps only, never
-  whole bags). `/dm/bags` is the DM's page over it, in three places: Now (the bags' faces, one bag open
-  as picture slots, and the DM's holding area; the slots are grouped by the container they are in,
-  each container a grid of its own, or by kind with `?by=kind`; an item is dragged onto a face, into
-  the holding area, or onto a container or into its grid to pack it; pictures and kinds come from `src/lib/dm-bag-looks.ts`, which files
+  whole bags). `/dm/bags` is the DM's page over it, in three places: Now (the bags that are switched on, each a section
+  of picture slots, and the DM's holding area; the faces switch bags on and off, kept in `?show=`;
+  the slots are grouped by the container they are in, by kind with `?by=kind`, or the whole party's
+  together with `?by=party`; an item is dragged onto a face, into another bag or the holding area,
+  or onto a container or its slots to pack it; the picked item's card, kept in `?pick=`, says what it
+  is from the play catalogue's abouts and links to its page through `item-page-link.tsx`; pictures and kinds come from `src/lib/dm-bag-looks.ts`, which files
   ordinary stock by its category and magic and one-of-a-kind items as special),
   Changes (`?place=changes`: one row for each thing a change did, each to
   take back, players' changes only unless DM activity is on) and Past items (`?place=past`). Its

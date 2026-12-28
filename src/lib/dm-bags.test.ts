@@ -18,7 +18,6 @@ import {
   changeCoins,
   handCoins,
   handItem,
-  holdersOf,
   itemFactsOf,
   moveInBag,
   placesFor,
@@ -131,45 +130,34 @@ describe('the board', () => {
       column.groups.map((group) => [group.name, group.inside, group.rows.map((row) => row.name)]),
     ).toEqual([
       ['On Auren', undefined, ['Rope', 'Torch']],
-      ['Backpack', undefined, ['Rope']],
-      ['Backpack', 'Backpack', ['Ring A']],
+      ['Backpack 1', undefined, ['Rope']],
+      ['Backpack 2', 'Backpack 1', ['Ring A']],
     ])
     expect(column.groups[1]!.container).toMatchObject({ id: 'c1', holds: 3, single: true })
-    expect(column.places.map((place) => place.name)).toEqual(['On Auren', 'Backpack', 'Backpack'])
+    expect(column.places.map((place) => place.name)).toEqual([
+      'On Auren',
+      'Backpack 1',
+      'Backpack 2',
+    ])
     expect(column.attunedCount).toBe(1)
     expect(column.kinds).toBe(4)
   })
 
-  it('narrows to a name, and says who has it', () => {
+  it('narrows to a name', () => {
     const found = boardColumn(owner, auren, facts, { find: 'ro' })
     expect(found.groups.map((group) => group.rows.map((row) => row.name))).toEqual([
       ['Rope'],
       ['Rope'],
     ])
     expect(found.shown).toBe(2)
-    expect(holdersOf([found], 'ro')).toEqual([
-      {
-        owner: 'auren',
-        name: 'Auren',
-        count: 3,
-        places: [
-          { id: ON_YOU, count: 1 },
-          { id: 'c1', inside: 'Backpack', count: 2 },
-        ],
-      },
-    ])
-    // A container that matches is found where it sits.
-    const packs = boardColumn(owner, auren, facts, { find: 'backp' })
-    expect(holdersOf([packs], 'backp')[0]!.places).toEqual([
-      { id: ON_YOU, count: 1 },
-      { id: 'c1', inside: 'Backpack', count: 1 },
-    ])
     expect(boardColumn(owner, auren, facts, { find: 'backp' }).shown).toBe(2)
   })
 
   it('leaves out a container that only holds a match', () => {
     const found = boardColumn(owner, auren, facts, { find: 'ring' })
-    expect(found.groups).toMatchObject([{ id: 'c2', name: 'Backpack', rows: [{ name: 'Ring A' }] }])
+    expect(found.groups).toMatchObject([
+      { id: 'c2', name: 'Backpack 2', rows: [{ name: 'Ring A' }] },
+    ])
     expect(found.groups[0]!.container).toBeUndefined()
     expect(found.shown).toBe(1)
     const packs = boardColumn(owner, auren, facts, { find: 'backp' })
@@ -178,7 +166,11 @@ describe('the board', () => {
 
   it('names an item the list doesn’t know by its key, and still sees its container', () => {
     const column = boardColumn(owner, auren, itemFactsOf(undefined))
-    expect(column.groups.map((group) => group.name)).toEqual(['On Auren', 'backpack', 'backpack'])
+    expect(column.groups.map((group) => group.name)).toEqual([
+      'On Auren',
+      'backpack 1',
+      'backpack 2',
+    ])
   })
 
   it('offers every place but where an entry is, itself and its own contents', () => {
@@ -431,6 +423,52 @@ describe('a ship’s hold', () => {
       ].map((entry) => loggedEntryOf(entry as Parameters<typeof loggedEntryOf>[0])),
     )
     expect(lines).toMatchObject([{ owner: ship.key, to: 'auren', items: [{ item: torch, by: 2 }] }])
+  })
+})
+
+describe('handing into a container', () => {
+  it('puts a stack straight into the taker’s container, beside what is on them', () => {
+    const auren = holder('auren', [held(rope, 3)])
+    const devan = holder('devan', [held(rope, 1), container('c9')])
+    const deed = handItem(auren, devan, stackId(rope, ON_YOU), 2, facts('equipment:rope'), {
+      id: 'c9',
+      name: 'Backpack',
+    })
+    if ('refused' in deed) throw new Error(deed.refused)
+    expect(deed.said).toBe('Handed 2 Rope from Auren to Devan, into Backpack.')
+    const [left, got] = done(deed, auren, devan)
+    expect(left!.inventory).toEqual([held(rope, 1)])
+    expect(got!.inventory).toEqual([held(rope, 1), container('c9'), held(rope, 2, 'c9')])
+  })
+
+  it('puts a container there with what is in it', () => {
+    const auren = holder('auren', [container('c1'), held(torch, 5, 'c1')])
+    const devan = holder('devan', [container('c9')])
+    const deed = handItem(auren, devan, 'c1', 1, facts('equipment:backpack'), {
+      id: 'c9',
+      name: 'Backpack',
+    })
+    if ('refused' in deed) throw new Error(deed.refused)
+    const [, got] = done(deed, auren, devan)
+    expect(got!.inventory).toEqual([container('c9'), container('c1', 'c9'), held(torch, 5, 'c1')])
+  })
+})
+
+describe('two containers of one name', () => {
+  it('go by a number each, in headings and places', () => {
+    const owner = { key: 'auren', name: 'Auren', short: 'Auren' }
+    const auren = holder('auren', [container('c1'), container('c2'), held(rope, 2, 'c2')])
+    const column = boardColumn(owner, auren, facts)
+    expect(column.groups.map((group) => [group.name, group.container?.name])).toEqual([
+      ['On Auren', undefined],
+      ['Backpack 1', 'Backpack 1'],
+      ['Backpack 2', 'Backpack 2'],
+    ])
+    expect(column.places.map((place) => place.name)).toEqual([
+      'On Auren',
+      'Backpack 1',
+      'Backpack 2',
+    ])
   })
 })
 
