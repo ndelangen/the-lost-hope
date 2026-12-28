@@ -189,7 +189,7 @@ export default createScene({
           refs.pcs.cassian_veyl,
           ', not at whoever drew first. Then she fights her way out, as in “You want to fight? Here?” in ',
           refs.scenes.the_bard_s_new_song,
-          ', but alone: she kept her word and brought nobody. Her page stays silent from then on.',
+          '. She kept her word and brought nobody. Her page stays silent from then on.',
         ],
       ],
     },

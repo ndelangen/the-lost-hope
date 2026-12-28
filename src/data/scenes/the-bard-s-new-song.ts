@@ -22,7 +22,7 @@ export default createScene({
       refs.scenes.bob_returns_cassian_s_ring,
       ', while they kill time before the maze at midnight. They end up in a tavern. ',
       refs.npcs.tobin_reedwhistle,
-      ' is by the hearth with a new song called “Still Alive”, written last night.',
+      ' is on a small platform by the front door with a new song called “Still Alive”, written last night.',
     ],
     [
       'What the party does not know: the song is a message from ',
@@ -43,7 +43,7 @@ export default createScene({
     ],
     [
       refs.npcs.ilsa_corrow,
-      ' is in the tavern too, disguised, to watch the party. She did not come to fight. Whether anyone notices her is up to the players, and the evening works just as well if nobody does.',
+      ' is in the tavern too, disguised, to watch the party. She came to spy on them, alone, and not to fight. Whether anyone notices her is up to the players, and the evening works just as well if nobody does.',
     ],
   ],
   beats: [
@@ -248,7 +248,7 @@ export default createScene({
         {
           do: [
             [
-              'Through the whole song every face was turned to the hearth, except one. In the far corner a grey-haired dock woman in an oilskin coat was watching the party instead. The drink in front of her is still full.',
+              'Through the whole song every face was turned to the bard, except one. In the far corner a grey-haired dock woman in an oilskin coat was watching the party instead. The drink in front of her is still full.',
             ],
           ],
         },
@@ -428,7 +428,9 @@ export default createScene({
       lines: [
         {
           do: [
-            ['She drops the disguise. She does not stand up, and she does not raise her voice.'],
+            [
+              'She drops the disguise while nobody but the party is looking. She does not stand up, and she keeps her voice low enough that only they can hear it. Under the table, a tiny ember turns between her fingers.',
+            ],
           ],
         },
         {
@@ -445,6 +447,11 @@ export default createScene({
         {
           note: [
             [
+              'She was spying, she has been caught, and she is bluffing her way out. A Fireball would kill everyone in here and bring all of ',
+              refs.locations.rustmoor,
+              ' down on her, so she does not want to cast it any more than the party wants her to.',
+            ],
+            [
               'It is the same threat that got her off ',
               refs.vehicles.ride_the_lightning,
               '. The warlock friend is ',
@@ -459,6 +466,29 @@ export default createScene({
           speaker: refs.npcs.ilsa_corrow,
           say: [['So are we fighting? Believe it or not, I’m not too eager to level this place.']],
         },
+        {
+          do: [
+            [
+              'The rest of the tavern has heard none of it. What they see is four armed strangers standing over a woman who was having a quiet drink. The music stops, chairs scrape, and the tavern owner leans over the bar: “Why are you pestering the woman?! She’s not bothering you!”',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'Others join in: “Leave her be!” “Sit down, or get out!” ',
+              refs.npcs.ilsa_corrow,
+              ' lowers her eyes and lets them.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'These are ordinary people, not her helpers. Nobody here knows her or works for her. They simply side with the person who looks harassed.',
+            ],
+          ],
+        },
       ],
       outcomes: [
         {
@@ -471,7 +501,27 @@ export default createScene({
           when: [['They attack her anyway.']],
           response: [
             [
-              'She says one quiet word. Around the room, some of the people with silver glitter in their eyes stand up. The fight is on.',
+              'The tavern sees the party strike first. People scream, dive under tables and run for the front door, and the way out fills up. The fight is on.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiConversation',
+          when: [['They tell the tavern who she really is.']],
+          response: [
+            [
+              'Nobody here has heard of her. The owner: “I don’t care if she’s the queen of the sky islands. She paid for her drink.” ',
+              refs.npcs.ilsa_corrow,
+              ' looks hurt.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiMagnifyingGlass',
+          when: [['They call her bluff.']],
+          response: [
+            [
+              'Her smile stays, and the ember goes out. “All right. But they’ll still throw you out before me.” She gets up to leave.',
             ],
           ],
         },
@@ -480,7 +530,7 @@ export default createScene({
           when: [['She gets out.']],
           response: [
             [
-              'She is gone in the crowd outside. Her people lose interest, sit down where they are and stare. They remember a voice, and nothing else.',
+              'She is gone in the crowd outside. In here everyone is looking at the party, and the owner wants them out.',
             ],
           ],
         },
@@ -495,28 +545,14 @@ export default createScene({
                 'She fights to leave, not to win. Arcane Burst at whoever blocks her way, Shield and Counterspell to stay on her feet, and Misty Step to the door on her second turn.',
               ],
               [
-                'Fireball and Cone of Cold stay a threat. She casts them only if the party leaves her no way out.',
-              ],
-            ],
-          },
-          {
-            creature: refs.npcs.rustmoor_scavenger,
-            count: 4,
-            plan: [
-              [
-                'Dust users who follow her voice. They get in the way and grab hold, so that she can reach the door.',
+                'Fireball and Cone of Cold stay a bluff. She does not cast them in this room, with fifty people in it.',
               ],
             ],
           },
         ],
         tactics: [
           [
-            'The party does not know how many friends she has here. If the fight goes easily, let two more stand up in the second round. Never tell the players that was all of them.',
-          ],
-          [
-            'Her helpers are victims, like the sailors on ',
-            refs.vehicles.ride_the_lightning,
-            '. A melee attack that brings one to 0 hit points can knock them out instead of killing them: remind the players of that.',
+            'She is alone. The guests do not fight for her: they panic and run, and they are in everybody’s way. Ask who is standing behind her before anyone throws a big spell.',
           ],
           [
             'Keep it to two or three rounds. The maze still waits at midnight, and the party gets no long rest before it.',
