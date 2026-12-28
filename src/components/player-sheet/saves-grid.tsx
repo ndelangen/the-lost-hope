@@ -23,7 +23,7 @@ export const SavesGrid = memo(function SavesGrid({
   on: Pick<OnYou, 'effects' | 'exhaustion'>
 }) {
   const rows = saves.map((save) => {
-    const notes = rollNotes(on, { kind: 'save', ability: save.id })
+    const notes = rollNotes(on, { kind: 'save', ability: save.id, aura: save.aura })
     return { ...save, notes, now: bonusNow(save.bonus, notes) }
   })
   // One line per effect, however many saves it touches.

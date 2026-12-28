@@ -60,7 +60,11 @@ const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 function saveLine(effect: PlayEffect, sheet: Sheet, state: PlayState) {
   const save = effect.repeatSave
   if (!save) return undefined
-  const notes = rollNotes(state, { kind: 'save', ability: save.ability })
+  const notes = rollNotes(state, {
+    kind: 'save',
+    ability: save.ability,
+    aura: sheet.block.auraOnSaves,
+  })
   const bonus = bonusNow(sheet.block.saves[save.ability], notes)
   return `roll a ${rules[save.ability].name} save (d20 ${signed(bonus)})${
     save.dc ? ` against DC ${save.dc}` : ''

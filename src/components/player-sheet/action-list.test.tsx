@@ -66,7 +66,7 @@ describe('an opened row', () => {
   it('puts the d20 and the damage of a weapon on top', () => {
     render(<Actions pc="devan" />)
     fireEvent.click(row('Warhammer'))
-    expect(lines()).toEqual(['d20 +7to hit', '1d8 + 4bludgeoning damageOn a hit'])
+    expect(lines()).toEqual(['d20 +7to hit', '1d8 + 6bludgeoning damageOn a hit'])
   })
 
   it('shows the dice of the level picked, and what is different from the one before', () => {

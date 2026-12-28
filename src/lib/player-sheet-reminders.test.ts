@@ -45,6 +45,7 @@ describe('reminders at the moments the sheet knows', () => {
     ).toContain('Divine Favor')
   })
 
+  // Hideous Laughter leaves him Incapacitated, which stops his Aura of Protection: +5, not +7.
   it('asks for the repeated save of an effect when you take damage', () => {
     const state = addEffect(start(), laughter)
     expect(remindersFor('damaged', sheet, state)).toMatchObject([
