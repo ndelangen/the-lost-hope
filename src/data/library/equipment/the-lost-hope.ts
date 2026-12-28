@@ -153,6 +153,19 @@ export default createEquipment({
     text: [['Shows tracks in fresh snow and common changes after a thaw.']],
     publication: refs.publications.the_lost_hope,
   },
+  armadillo_pipe: {
+    name: 'Armadillo pipe',
+    category: 'Adventuring Gear',
+    price: { amount: 40, coin: 'gp' },
+    priceEstimated: true,
+    text: [
+      [
+        'A smoking pipe that rolls up into a scaled metal ball the size of a fist. Twist it and it unrolls band by band, like an armadillo without a head, and its ringed tail swings out as the stem.',
+      ],
+    ],
+    effects: [],
+    publication: refs.publications.the_lost_hope,
+  },
   atomizer_bulb_and_bottle: {
     name: 'Atomizer bulb and bottle',
     category: 'Adventuring Gear',

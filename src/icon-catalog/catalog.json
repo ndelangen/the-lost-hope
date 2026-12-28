@@ -85222,7 +85222,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/armadillo-tail.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/tobin-s-armadillo-pipe.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiArmBandage",
@@ -120535,7 +120538,6 @@
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
         "src/data/scenes/onana-calls-the-party-to-war.ts",
-        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-mill.ts",

@@ -10722,6 +10722,7 @@ type Keys = {
     | 'arcane_focus_rod'
     | 'arcane_focus_wand'
     | 'arctic_tracks_handbook'
+    | 'armadillo_pipe'
     | 'arrows_20'
     | 'assassins_blood'
     | 'atomizer_bulb_and_bottle'

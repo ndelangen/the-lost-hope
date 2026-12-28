@@ -126557,6 +126557,46 @@
   },
   {
     "type": "items",
+    "slug": "armadillo-pipe",
+    "name": "Armadillo pipe",
+    "group": "Artificer",
+    "groups": ["Artificer"],
+    "summary": "A smoking pipe that rolls up into a scaled metal ball the size of a fist. Twist it and it unrolls band by band, like an armadillo without a head, and its ringed tail swings out as the stem.",
+    "price": "40 gp (estimate)",
+    "rating": {
+      "cool": 5,
+      "useful": 2
+    },
+    "printings": [
+      {
+        "id": "original",
+        "label": "The Lost Hope",
+        "gm": [],
+        "typed": {
+          "equipment": {
+            "ref": "equipment",
+            "key": "armadillo_pipe"
+          },
+          "publication": {
+            "ref": "publication",
+            "key": "the_lost_hope"
+          }
+        },
+        "publication": {
+          "ref": "publication",
+          "key": "the_lost_hope"
+        }
+      }
+    ],
+    "art": [
+      {
+        "file": "/assets/library/items/armadillo-pipe.webp",
+        "credit": "OpenAI ImageGen"
+      }
+    ]
+  },
+  {
+    "type": "items",
     "slug": "sunfold-fruit",
     "name": "Sunfold fruit",
     "group": "Herbalist",

@@ -49,6 +49,7 @@ import steve_the_interrogation_rock from './steve-the-interrogation-rock.ts'
 import swifts_silver_container from './swifts-silver-container.ts'
 import the_hand_s_directive_on_jim from './the-hand-s-directive-on-jim.ts'
 import the_twin_caskets from './the-twin-caskets.ts'
+import tobin_s_armadillo_pipe from './tobin-s-armadillo-pipe.ts'
 import water_cask from './water-cask.ts'
 
 export default {
@@ -105,4 +106,5 @@ export default {
   rammer_and_sponge,
   signal_flags,
   water_cask,
+  tobin_s_armadillo_pipe,
 }

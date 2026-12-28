@@ -6,7 +6,9 @@ export default createNPC({
   avatar: '/assets/npcs/tobin-reedwhistle-portrait.webp',
   notes: [
     [
-      'A worn, bitter travelling bard who thinks nothing lasts. He smokes a high-tech folding pipe, like a metal robotic armadillo without a head: scaled bands that roll up into a ball, and a ringed tail for a stem.',
+      'A worn, bitter travelling bard who thinks nothing lasts. He smokes ',
+      refs.items.tobin_s_armadillo_pipe,
+      ', a scaled metal ball that unrolls into a pipe.',
     ],
   ],
   motivations: [
