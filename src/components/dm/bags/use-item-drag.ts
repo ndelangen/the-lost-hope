@@ -35,6 +35,8 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
   /** A drag just ended: the click that follows it opens nothing. */
   const dragged = useRef(false)
   const stop = useRef<() => void>(undefined)
+  /** Clears the picture of a drag whose release never arrived. */
+  const quit = useRef<() => void>(undefined)
   /** Counts the drags, so one that is still flying home leaves the next one alone. */
   const run = useRef(0)
   const drop = useRef(onDrop)
@@ -52,6 +54,7 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
     // A press whose release never arrived still listens: end it before this one starts.
     stop.current?.()
     stop.current = undefined
+    quit.current?.()
     dragged.current = false
     // Set once the press becomes a drag: a plain click leaves an earlier drag's ending alone.
     let mine = -1
@@ -177,6 +180,9 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       fly(art, false, end)
     }
 
+    quit.current = () => {
+      if (live) end()
+    }
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', cancel)

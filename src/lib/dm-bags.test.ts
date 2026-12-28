@@ -314,6 +314,19 @@ describe('what the DM does to a bag', () => {
     expect(after.find((entry) => entry.id === stackId(torch, ON_YOU))?.count).toBe(8)
     expect(after.find((entry) => entry.id === stackId(torch, 'c1'))?.count).toBe(3)
     expect(refusalOf('writes' in moved ? moved.writes : [], [auren])).toBeUndefined()
+    // Part of a stack dropped where it already is changes nothing, and is not logged.
+    const inPack = holder('auren', [container('c1'), held(torch, 5, 'c1')])
+    expect(
+      refused(
+        moveInBag(
+          inPack,
+          stackId(torch, 'c1'),
+          { id: 'c1', name: 'Backpack' },
+          facts('equipment:torch'),
+          2,
+        ),
+      ),
+    ).toBe('That changes nothing.')
     // Into a place with none of it yet, a new stack starts there.
     const fresh = holder('auren', [held(torch, 10), container('c1')])
     const started = done(
