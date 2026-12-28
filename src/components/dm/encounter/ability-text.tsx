@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react'
-import { useId, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useId, useRef, useState, type ReactNode } from 'react'
 
 import { RuleTerm } from '#/components/rule-term'
 import { SpellTerm } from '#/components/spell-term'
@@ -44,17 +44,25 @@ export function AbilityTextView({
   text,
   block,
   describe,
+  renderText,
 }: {
   text: AbilityText
   block: DerivedStatBlock
   describe?: (key: string) => ReferencedAbility | undefined
+  /** How plain words show, for a page that marks something in them. */
+  renderText?: (text: string) => ReactNode
 }) {
   return (
     <>
-      {abilityTextSegments(text, block).map((segment, index) => (
-        // oxlint-disable-next-line react/no-array-index-key -- segments are positional
-        <Segment key={index} segment={segment} describe={describe} />
-      ))}
+      {abilityTextSegments(text, block).map((segment, index) =>
+        segment.kind === 'text' && renderText ? (
+          // oxlint-disable-next-line react/no-array-index-key -- segments are positional
+          <Fragment key={index}>{renderText(segment.text)}</Fragment>
+        ) : (
+          // oxlint-disable-next-line react/no-array-index-key -- segments are positional
+          <Segment key={index} segment={segment} describe={describe} />
+        ),
+      )}
     </>
   )
 }

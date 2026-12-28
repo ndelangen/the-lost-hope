@@ -21,12 +21,16 @@ export const TONES = {
 
 export type Tone = keyof typeof TONES
 
+/**
+ * The colour alone, for a word, a number or an icon. On the sheet's paper and its tinted grounds
+ * a word needs the dark shade to be read (4.5:1 at least): amber needs one darker still.
+ */
 export const TONE_TEXT = {
-  hurt: 'text-red-600 dark:text-red-400',
-  heal: 'text-emerald-600 dark:text-emerald-400',
-  temp: 'text-sky-600 dark:text-sky-400',
-  utility: 'text-blue-600 dark:text-blue-400',
-  conc: 'text-purple-600 dark:text-purple-400',
-  cond: 'text-amber-600 dark:text-amber-400',
-  attune: 'text-teal-600 dark:text-teal-400',
+  hurt: 'text-red-700 dark:text-red-400',
+  heal: 'text-emerald-700 dark:text-emerald-400',
+  temp: 'text-sky-700 dark:text-sky-400',
+  utility: 'text-blue-700 dark:text-blue-400',
+  conc: 'text-purple-700 dark:text-purple-400',
+  cond: 'text-amber-800 dark:text-amber-400',
+  attune: 'text-teal-700 dark:text-teal-400',
 } as const satisfies Record<Tone, string>

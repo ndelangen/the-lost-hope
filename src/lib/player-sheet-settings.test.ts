@@ -9,12 +9,14 @@ import {
 } from './player-sheet-settings'
 
 describe('player settings', () => {
-  it('starts with the keypad at your thumb, help on and the spell slots in view', () => {
+  it('starts with the keypad at your thumb, help on, the spell slots in view and motion as the phone asks', () => {
     expect(DEFAULT_SETTINGS).toEqual({
       hpControl: 'sheet',
       help: true,
       awake: true,
       stickySlots: true,
+      showDeathSaves: true,
+      animations: 'phone',
     })
     expect(readSettings(undefined)).toEqual(DEFAULT_SETTINGS)
     expect(readSettings('nonsense')).toEqual(DEFAULT_SETTINGS)
@@ -23,17 +25,29 @@ describe('player settings', () => {
   it('keeps what the player picked', () => {
     for (const control of HP_CONTROLS)
       expect(
-        readSettings({ hpControl: control.key, help: false, awake: false, stickySlots: false }),
+        readSettings({
+          hpControl: control.key,
+          help: false,
+          awake: false,
+          stickySlots: false,
+          showDeathSaves: false,
+          animations: 'full',
+        }),
       ).toEqual({
         hpControl: control.key,
         help: false,
         awake: false,
         stickySlots: false,
+        showDeathSaves: false,
+        animations: 'full',
       })
+    expect(readSettings({ animations: 'off' }).animations).toBe('off')
   })
 
   it('drops a choice it does not know', () => {
-    expect(readSettings({ hpControl: 'slider', help: 'yes' })).toEqual(DEFAULT_SETTINGS)
+    expect(readSettings({ hpControl: 'slider', help: 'yes', animations: 'wild' })).toEqual(
+      DEFAULT_SETTINGS,
+    )
   })
 
   it('explains each way to change HP in one line', () => {

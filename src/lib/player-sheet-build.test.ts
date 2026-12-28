@@ -12,7 +12,12 @@ import { playablePc } from './pc-build'
 import { campaignPickablePcs, pickablePcs } from './play-pickable'
 import { castOptions, freshState } from './player-sheet'
 import { buildSheet, lingerOf, sheetFor } from './player-sheet-build'
-import { buildCatalogue, healingDice, searchCatalogue } from './player-sheet-catalogue'
+import {
+  buildCatalogue,
+  catalogueById,
+  healingDice,
+  searchCatalogue,
+} from './player-sheet-catalogue'
 import { itemRefOf } from './player-sheet-store'
 import { testPaladinSheet } from './player-sheet-test-sheet'
 
@@ -40,11 +45,11 @@ describe('Devan’s sheet', () => {
   })
 
   it('derives attacks, limited features and the healing pool from his abilities', () => {
-    expect(sheet.attacks.map(({ name, bonus, damage }) => [name, bonus, damage])).toEqual([
-      ['Steve, Mace of Returning', 8, '1d10 + 7 bludgeoning'],
-      ['Warhammer', 7, '1d8 + 6 bludgeoning'],
-      ['Longsword', 7, '1d8 + 6 slashing'],
-      ['Javelin', 7, '1d6 + 6 piercing'],
+    expect(sheet.attacks.map(({ name, bonus, roll }) => [name, bonus, roll])).toEqual([
+      ['Steve, Mace of Returning', 8, '1d10 + 7'],
+      ['Warhammer', 7, '1d8 + 6'],
+      ['Longsword', 7, '1d8 + 6'],
+      ['Javelin', 7, '1d6 + 6'],
     ])
     expect(sheet.limited['divine-sense']).toMatchObject({
       name: 'Channel Divinity',
@@ -279,6 +284,15 @@ describe('the sheet’s item catalogue', () => {
     expect(hits[0]?.name).toBe('Javelin')
     expect(hits.length).toBeLessThanOrEqual(12)
     expect(searchCatalogue(catalogue, 'zzzz')).toEqual([])
+  })
+
+  it('indexes a catalogue by item id once, and an unloaded one as empty', async () => {
+    const catalogue = buildCatalogue(items, await loadAllEquipment(), new Map())
+    const index = catalogueById(catalogue)
+    expect(index.get('equipment:javelin')?.name).toBe('Javelin')
+    expect(index.size).toBe(catalogue.length)
+    expect(catalogueById(catalogue)).toBe(index)
+    expect(catalogueById(undefined).size).toBe(0)
   })
 })
 

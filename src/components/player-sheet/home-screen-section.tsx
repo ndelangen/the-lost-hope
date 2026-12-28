@@ -21,9 +21,9 @@ import {
 } from '#/lib/home-screen'
 
 import { PlayButton } from './controls'
+import { GroupTitle } from './layout'
 import { useDeviceStore } from './use-device-store'
 
-const GROUP_TITLE = 'text-muted-foreground text-xs font-bold tracking-wider uppercase'
 const CARD = 'bg-card flex w-full items-start gap-2.5 rounded-2xl border px-3 py-2.5 text-left'
 const NOTE = 'text-muted-foreground text-[13px] leading-snug'
 
@@ -99,7 +99,7 @@ export function HomeScreenSection() {
 
   return (
     <section className="grid gap-1.5">
-      <h3 className={GROUP_TITLE}>Home screen</h3>
+      <GroupTitle>Home screen</GroupTitle>
       {offer === 'installed' ? (
         <p className={`${NOTE} flex items-center gap-1.5`}>
           <Check aria-hidden className="size-4 shrink-0" />

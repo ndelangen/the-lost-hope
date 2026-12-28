@@ -1,15 +1,18 @@
 import { Minus, Plus, TriangleAlert, X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 
 import { RuleExplanation } from '#/components/rule-term'
 import { MAX_EXHAUSTION, type PlayEffect } from '#/lib/player-sheet'
 import type { LastingEffect } from '#/lib/player-sheet-build'
+import { arrivals } from '#/lib/player-sheet-motion'
 import { ruleRef } from '#/lib/rules'
 import { cn } from '#/lib/utils'
 
 import { PlayButton, Tag } from './controls'
 import { useHelp } from './help'
 import { CompactRow, Hint, Inline, RowList, SheetSection } from './layout'
+import { land } from './moments'
+import { useChange, wash } from './motion'
 import { TONE_TEXT } from './tones'
 
 const LEAD = (
@@ -24,7 +27,8 @@ const LEAD = (
 /**
  * "On you right now": the conditions and effects on the character, your exhaustion, and what the
  * campaign left on you for good. Each is one line that opens what it does and a button to end it, the DM's too;
- * what an effect asks of you every turn stays visible under its line.
+ * what an effect asks of you every turn stays visible under its line. A new one lands on the
+ * list with an amber wash, whoever put it there.
  */
 export function EffectsSection({
   effects,
@@ -58,6 +62,19 @@ export function EffectsSection({
   const help = useHelp()
   const have = new Set(effects.map((effect) => effect.name))
   const none = !effects.length && !exhaustion && !lasting.length
+  const list = useRef<HTMLUListElement>(null)
+  // Exhaustion stands after the effects, as a row of its own.
+  const rows = useMemo(
+    () => [...effects.map((effect) => effect.id), ...(exhaustion > 0 ? ['exhaustion'] : [])],
+    [effects, exhaustion],
+  )
+  useChange(rows, (before, now) => {
+    for (const index of arrivals(before, now)) {
+      const row = list.current?.children[index]
+      land(row)
+      wash(row, 'cond')
+    }
+  })
   return (
     <SheetSection
       title={
@@ -69,7 +86,7 @@ export function EffectsSection({
       {none ? (
         <Hint>Nothing. Effects your DM puts on you show up here by themselves.</Hint>
       ) : (
-        <RowList>
+        <RowList ref={list}>
           {effects.map((effect) => {
             const id = `effect:${effect.id}:info`
             const lines = standing(effect)

@@ -1,6 +1,6 @@
 import { Undo2 } from 'lucide-react'
 
-import type { HistoryEntry } from '#/lib/player-sheet-history'
+import { saidOf, type HistoryEntry } from '#/lib/player-sheet-history'
 
 import { BottomSheet } from './bottom-sheet'
 import { PlayButton } from './controls'
@@ -12,10 +12,13 @@ import { Hint } from './layout'
  */
 export function HistorySheet({
   history,
+  veil,
   onUndo,
   onClose,
 }: {
   history: readonly HistoryEntry[]
+  /** The player hides how their death saves went: the list doesn't give it away either. */
+  veil: boolean
   onUndo: (id: number) => void
   onClose: () => void
 }) {
@@ -32,19 +35,22 @@ export function HistorySheet({
       </div>
       {history.length ? (
         <ol className="bg-card divide-border m-0 list-none divide-y rounded-2xl border p-0">
-          {history.map((entry, index) => (
-            <li key={entry.id} className="flex min-h-12 items-center gap-2 py-1 pr-1.5 pl-3">
-              <span className="min-w-0 flex-1 text-sm">{entry.said}</span>
-              <PlayButton
-                size="sm"
-                variant="plain"
-                aria-label={`Undo back to before: ${entry.said}`}
-                onClick={() => onUndo(entry.id)}
-              >
-                <Undo2 aria-hidden /> {index === 0 ? 'Undo' : `Undo ${index + 1}`}
-              </PlayButton>
-            </li>
-          ))}
+          {history.map((entry, index) => {
+            const said = saidOf(entry, veil)
+            return (
+              <li key={entry.id} className="flex min-h-12 items-center gap-2 py-1 pr-1.5 pl-3">
+                <span className="min-w-0 flex-1 text-sm">{said}</span>
+                <PlayButton
+                  size="sm"
+                  variant="plain"
+                  aria-label={`Undo back to before: ${said}`}
+                  onClick={() => onUndo(entry.id)}
+                >
+                  <Undo2 aria-hidden /> {index === 0 ? 'Undo' : `Undo ${index + 1}`}
+                </PlayButton>
+              </li>
+            )
+          })}
         </ol>
       ) : (
         <p className="text-muted-foreground rounded-xl border border-dashed px-3 py-2 text-sm">
