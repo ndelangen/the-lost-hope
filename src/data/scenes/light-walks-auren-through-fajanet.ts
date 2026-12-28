@@ -889,19 +889,16 @@ export default createScene({
         tactics: [
           [
             refs.npcs.light_13th_marshal,
-            ' wants the memory, not a corpse. He makes two Necrotic Burst attacks on his turn instead of three, and never uses Blight or Circle of Death.',
-          ],
-          [
-            'The duel lasts three rounds at most. If ',
+            ' fights at full strength. This is not a fair fight and is not meant to be: by refusing, ',
             refs.pcs.auren,
-            ' is still standing at the end of the third, he has won.',
+            ' has sealed his fate, and he will most likely be down within two rounds.',
           ],
           [
             'At 0 ',
             refs.rules.hit_points,
-            ' he does not make death saves: ',
+            ' he does not make death saves. ',
             refs.npcs.light_13th_marshal,
-            ' catches him and it is over. ',
+            ' wants the memory, not a corpse: he catches him and it is over. ',
             refs.pcs.auren,
             ' can also give in at any moment.',
           ],
@@ -932,26 +929,12 @@ export default createScene({
         {
           note: [
             [
-              'A player should know what he is fighting for. Tell him before the first roll: “He is not trying to kill you. Stay on your feet for three rounds and you keep it.”',
+              'Give the player one honest warning before the first roll: “He is a marshal. You do not think you can win this. Do you still want to fight him?”',
             ],
           ],
         },
       ],
       outcomes: [
-        {
-          icon: 'gi/GiLaurels',
-          when: [[refs.pcs.auren, ' is still standing after three rounds.']],
-          response: [
-            [
-              refs.npcs.light_13th_marshal,
-              ' lowers his hand, out of breath. “Then we are not finished, you and I.” ',
-              refs.pcs.auren,
-              ' keeps the perfect memory, and ',
-              refs.npcs.light_13th_marshal,
-              ' does not trust him with it. The conflict between them starts here.',
-            ],
-          ],
-        },
         {
           icon: 'gi/GiFalling',
           when: [[refs.pcs.auren, ' drops, or gives in.']],
@@ -964,6 +947,28 @@ export default createScene({
               ' gives him all his ',
               refs.rules.hit_points,
               ' back before he sends him home, and looks older for it.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiLaurels',
+          when: [
+            [
+              'Against all odds, ',
+              refs.pcs.auren,
+              ' brings ',
+              refs.npcs.light_13th_marshal,
+              ' down.',
+            ],
+          ],
+          response: [
+            [
+              refs.npcs.light_13th_marshal,
+              ' yields before the last blow, out of breath. “Then we are not finished, you and I.” ',
+              refs.pcs.auren,
+              ' keeps the perfect memory, and ',
+              refs.npcs.light_13th_marshal,
+              ' does not trust him with it. The conflict between them starts here.',
             ],
           ],
         },
