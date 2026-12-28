@@ -101018,6 +101018,7 @@
       "sourceUrl": "https://game-icons.net/1x1/delapouite/broom.html",
       "usedIn": [
         "src/data/items/mop.ts",
+        "src/lib/dm-bag-looks.test.ts",
         "src/lib/item-icons.tsx"
       ]
     },
@@ -121687,6 +121688,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/crystal-ball.html",
       "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx",
         "src/data/arcs/cassian-s-past.ts",
         "src/data/npcs/madame-esmeralda.ts",
         "src/data/npcs/onana-tempest.ts",
@@ -168279,6 +168281,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/knapsack.html",
       "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx",
         "src/data/items/cassian-s-replacement-bag-of-holding.ts",
         "src/data/locations/scrapwheel-mill-yard.ts",
         "src/lib/item-icons.tsx"
@@ -178728,7 +178731,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/meal.html",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx"
+      ]
     },
     {
       "id": "gi/GiMeat",
@@ -202918,7 +202923,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/quiver.html",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx"
+      ]
     },
     {
       "id": "gi/GiRabbit",
@@ -208148,6 +208155,7 @@
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/round-bottom-flask.html",
       "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx",
         "src/data/items/flask-of-never-ending-booze.ts",
         "src/lib/item-icons.tsx"
       ]
@@ -239015,7 +239023,9 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/thrown-spear.html",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx"
+      ]
     },
     {
       "id": "gi/GiThrust",
@@ -260407,6 +260417,7 @@
       "classificationReason": "Manually classified as questionable from the /_icons review page.",
       "sourceUrl": "https://lucide.dev/icons/arrow-right",
       "usedIn": [
+        "src/components/dm/bags/bag-changes.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/player-sheet/rest-summary.tsx"
       ]
@@ -261845,7 +261856,8 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/backpack",
       "usedIn": [
-        "src/components/dm/bags/bag-board.tsx",
+        "src/components/dm/bags/bag-parts.tsx",
+        "src/components/dm/bags/bags-now.tsx",
         "src/components/player-sheet/bag-tab.tsx"
       ]
     },
@@ -271493,7 +271505,8 @@
       "sourceUrl": "https://lucide.dev/icons/chevron-down",
       "usedIn": [
         "src/components/campaign-shell/sidebar.tsx",
-        "src/components/dm/bags/bag-board.tsx",
+        "src/components/dm/bags/bag-changes.tsx",
+        "src/components/dm/bags/bags-now.tsx",
         "src/components/player-sheet/layout.tsx",
         "src/components/player-sheet/prepared-chooser.tsx",
         "src/components/player-sheet/slot-line.tsx",
@@ -277905,7 +277918,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/coins",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bag-changes.tsx"
+      ]
     },
     {
       "id": "lucide/Columns2",
@@ -290452,7 +290467,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hammer",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx"
+      ]
     },
     {
       "id": "lucide/HammerBallPeen",
@@ -290513,7 +290530,10 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hand",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bag-parts.tsx",
+        "src/components/dm/bags/bags-now.tsx"
+      ]
     },
     {
       "id": "lucide/Handbag",
@@ -290573,7 +290593,9 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/hand-coins",
-      "usedIn": []
+      "usedIn": [
+        "src/components/dm/bags/bags-now.tsx"
+      ]
     },
     {
       "id": "lucide/HandFist",
@@ -302168,7 +302190,7 @@
       "sourceUrl": "https://lucide.dev/icons/minus",
       "usedIn": [
         "src/components/deck-table.tsx",
-        "src/components/dm/bags/bag-board.tsx",
+        "src/components/dm/bags/bag-parts.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/players/pc-row.tsx",
@@ -308626,7 +308648,8 @@
       "sourceUrl": "https://lucide.dev/icons/plus",
       "usedIn": [
         "src/components/deck-table.tsx",
-        "src/components/dm/bags/bag-board.tsx",
+        "src/components/dm/bags/bag-parts.tsx",
+        "src/components/dm/bags/bags-now.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/hp-control.tsx",
         "src/components/dm/encounter/preset-buttons.tsx",
@@ -328528,7 +328551,7 @@
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/undo-2",
       "usedIn": [
-        "src/components/dm/bags/change-line.tsx",
+        "src/components/dm/bags/bag-changes.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
         "src/components/player-sheet/action-detail.tsx",
@@ -330186,6 +330209,7 @@
       "sourceUrl": "https://lucide.dev/icons/users",
       "usedIn": [
         "src/components/campaign-shell/sidebar-data.ts",
+        "src/components/dm/bags/bags-now.tsx",
         "src/components/dm/dm-quick-links.tsx",
         "src/components/player-screen/fleet-roster-on-screen.tsx",
         "src/lib/entity-kind-visuals.ts"
@@ -332732,7 +332756,8 @@
       "usedIn": [
         "src/components/campaign-shell.tsx",
         "src/components/deck-table.tsx",
-        "src/components/dm/bags/bag-audit.tsx",
+        "src/components/dm/bags/bag-changes.tsx",
+        "src/components/dm/bags/bag-parts.tsx",
         "src/components/dm/dm-effects-panel.tsx",
         "src/components/dm/encounter/add-enemies-sheet.tsx",
         "src/components/dm/encounter/combat-status.tsx",

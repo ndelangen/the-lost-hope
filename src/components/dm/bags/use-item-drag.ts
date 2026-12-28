@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
 
 /**
  * The entry that is picked up: whose bag it is in, which entry, how many there are, and the drop
- * target it already sits in, which won't take it again.
+ * targets that won't take it, such as the place it already sits in.
  */
-export type DragSource = { owner: string; id: string; count: number; at: string }
+export type DragSource = { owner: string; id: string; count: number; stays: readonly string[] }
 
 /** How many go over, on the carried picture's corner; a stack also says how to send fewer. */
 const BADGE =
@@ -25,12 +31,12 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
   const ghost = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState<DragSource>()
   const [over, setOver] = useState<string>()
-  /** How many of the carried stack will be handed over. */
-  const [amount, setAmount] = useState(1)
   const [landed, setLanded] = useState<string>()
   /** A drag just ended: the click that follows it opens nothing. */
   const dragged = useRef(false)
   const stop = useRef<() => void>(undefined)
+  /** Counts the drags, so one that is still flying home leaves the next one alone. */
+  const run = useRef(0)
   const drop = useRef(onDrop)
   drop.current = onDrop
 
@@ -41,9 +47,11 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
     return () => clearTimeout(timer)
   }, [landed])
 
-  const start = (event: ReactPointerEvent<HTMLElement>, source: DragSource) => {
+  const start = useCallback((event: ReactPointerEvent<HTMLElement>, source: DragSource) => {
     if (event.button !== 0 || event.pointerType !== 'mouse') return
     dragged.current = false
+    run.current += 1
+    const mine = run.current
     const slot = event.currentTarget
     const art = slot.querySelector<HTMLElement>('[data-art]') ?? slot
     const from = { x: event.clientX, y: event.clientY }
@@ -59,15 +67,14 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
     const count = (next: number) => {
       some = Math.min(Math.max(next, 1), source.count)
       badge.textContent = some === source.count ? String(some) : `${some} of ${source.count}`
-      setAmount(some)
     }
 
     const place = (x: number, y: number) => {
       if (ghost.current) ghost.current.style.transform = `translate(${x - half}px, ${y - half}px)`
     }
     const end = () => {
-      stop.current?.()
-      stop.current = undefined
+      // A new drag has started meanwhile: the picture and the state are its own now.
+      if (run.current !== mine) return
       if (ghost.current) {
         ghost.current.removeAttribute('data-on')
         ghost.current.replaceChildren()
@@ -113,7 +120,7 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       const found = document
         .elementFromPoint(moved.clientX, moved.clientY)
         ?.closest<HTMLElement>('[data-drop-owner]')?.dataset.dropOwner
-      const next = found === source.at ? undefined : found
+      const next = found !== undefined && source.stays.includes(found) ? undefined : found
       if (next !== target) {
         target = next
         setOver(next)
@@ -123,6 +130,8 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       stop.current?.()
       stop.current = undefined
       if (!live) return
+      // The flag is for the click this release makes; without one it must not swallow the next.
+      setTimeout(() => (dragged.current = false), 0)
       const to = target
       const face = to ? document.querySelector(`[data-drop-owner="${CSS.escape(to)}"]`) : undefined
       if (to && face)
@@ -134,19 +143,21 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       else fly(art, false, end)
     }
     const wheel = (turned: WheelEvent) => {
-      if (!live) return
+      // One thing has nothing to count: the wheel scrolls the page as ever.
+      if (!live || source.count < 2) return
       turned.preventDefault()
       count(some + (turned.deltaY > 0 ? -1 : 1))
     }
     const key = (pressed: KeyboardEvent) => {
       if (!live) return
-      if (pressed.key === 'ArrowDown' || pressed.key === 'ArrowUp') {
+      if (source.count > 1 && (pressed.key === 'ArrowDown' || pressed.key === 'ArrowUp')) {
         pressed.preventDefault()
         count(some + (pressed.key === 'ArrowDown' ? -1 : 1))
       }
       if (pressed.key !== 'Escape') return
       stop.current?.()
       stop.current = undefined
+      setTimeout(() => (dragged.current = false), 0)
       fly(art, false, end)
     }
 
@@ -162,24 +173,23 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       window.removeEventListener('keydown', key)
       window.removeEventListener('wheel', wheel)
     }
-  }
+  }, [])
+  const endedDrag = useCallback(() => {
+    const was = dragged.current
+    dragged.current = false
+    return was
+  }, [])
 
   return {
     /** The element the carried picture is drawn in; put it once on the page. */
     ghost,
     dragging,
-    /** How many of the carried stack go over, as the wheel or the arrow keys set it. */
-    amount,
     /** The bag the pointer is over, when it would take the item. */
     over,
     /** The bag an item just landed in, for a moment. */
     landed,
     start,
     /** Whether the click now being handled only ended a drag. */
-    endedDrag: () => {
-      const was = dragged.current
-      dragged.current = false
-      return was
-    },
+    endedDrag,
   }
 }

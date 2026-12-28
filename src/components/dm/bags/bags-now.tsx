@@ -1,5 +1,5 @@
 import { Backpack, ChevronDown, Hand, HandCoins, Plus, Users } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useCallback, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
@@ -62,7 +62,9 @@ type Props = {
 const HOLDING_ROW = 4
 
 const taking = 'ring-ring ring-2 ring-offset-4 ring-offset-background'
-const grid = 'grid grid-cols-4 gap-1.5 sm:grid-cols-8'
+// Eight a row, but never so small that a count covers the picture.
+const grid =
+  'grid grid-cols-4 gap-1.5 sm:grid-cols-8 lg:grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] xl:grid-cols-8'
 const label = 'text-muted-foreground flex items-center justify-between text-sm font-semibold'
 
 const GROUPINGS = [
@@ -103,10 +105,37 @@ export function BagsNow({
   const drag = useItemDrag((from, to, amount) => {
     const [owner = '', into] = to.split('|')
     if (owner !== from.owner) return actions.onHand(from.owner, from.id, owner, amount, into)
-    const place = into ?? ON_YOU
-    if (dropKey(owner, place) !== from.at && place !== from.id)
-      actions.onMove(owner, from.id, place)
+    if (into !== from.id) actions.onMove(owner, from.id, into ?? ON_YOU)
   })
+  // The slots keep the same handlers from render to render, so only a changed slot draws again.
+  const latest = useRef({ by, onPick })
+  latest.current = { by, onPick }
+  const { start, endedDrag } = drag
+  const openSlot = useCallback(
+    (owner: string, tile: BagTile) => {
+      if (!endedDrag()) latest.current.onPick({ owner, id: tile.id })
+    },
+    [endedDrag],
+  )
+  const pressSlot = useCallback(
+    (event: PointerEvent<HTMLElement>, owner: string, tile: BagTile) => {
+      const loose = tile.place === ON_YOU
+      start(event, {
+        owner,
+        id: tile.id,
+        count: tile.single ? 1 : tile.count,
+        stays: [
+          dropKey(owner, tile.place),
+          // What is on its owner stays there when dropped on their face.
+          ...(loose ? [dropKey(owner)] : []),
+          // Only the grouping by container shows where things are, so only there a drop on the
+          // bag or its face takes a thing out of its container.
+          ...(latest.current.by === 'container' ? [] : [dropKey(owner), dropKey(owner, ON_YOU)]),
+        ],
+      })
+    },
+    [start],
+  )
   const over = (key: string) => drag.over === key || drag.landed === key
 
   const everyone = bags.every((bag) => shown.includes(bag.owner))
@@ -134,22 +163,14 @@ export function BagsNow({
     return (
       <Slot
         key={`${bag.owner}:${tile.id}`}
+        owner={bag.owner}
         tile={tile}
         active={picked?.owner === bag.owner && picked.id === tile.id}
         lifted={drag.dragging?.owner === bag.owner && drag.dragging.id === tile.id}
         {...(holder ? { holder } : {})}
         {...(key ? { drop: key, taking: over(key) } : {})}
-        onOpen={() => {
-          if (!drag.endedDrag()) onPick({ owner: bag.owner, id: tile.id })
-        }}
-        onPointerDown={(event) =>
-          drag.start(event, {
-            owner: bag.owner,
-            id: tile.id,
-            count: tile.single ? 1 : tile.count,
-            at: dropKey(bag.owner, tile.place),
-          })
-        }
+        onOpen={openSlot}
+        onPointerDown={pressSlot}
       />
     )
   }
@@ -226,7 +247,7 @@ export function BagsNow({
     <div className="grid gap-x-5 gap-y-4 lg:grid-cols-[5rem_minmax(0,1fr)_17rem] lg:items-start">
       <nav
         aria-label="Whose bags show"
-        className="flex gap-1 overflow-x-auto p-1 lg:sticky lg:top-4 lg:flex-col"
+        className="flex gap-1 overflow-x-auto p-1 lg:sticky lg:top-[4.5rem] lg:flex-col"
       >
         <button
           type="button"
@@ -354,7 +375,7 @@ export function BagsNow({
         )}
       </div>
 
-      <aside className="lg:border-border grid gap-4 lg:sticky lg:top-4 lg:border-l lg:pl-5">
+      <aside className="lg:border-border grid gap-4 lg:sticky lg:top-[4.5rem] lg:border-l lg:pl-5">
         <section
           aria-label="Holding area"
           data-drop-owner={holdingKey}

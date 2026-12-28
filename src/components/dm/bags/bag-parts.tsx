@@ -1,5 +1,5 @@
 import { Backpack, Hammer, Hand, History, Link2, Minus, Plus, Trash2, X } from 'lucide-react'
-import { useState, type PointerEvent, type ReactNode } from 'react'
+import { memo, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import {
   GiCrossedSwords,
   GiCrystalBall,
@@ -10,7 +10,6 @@ import {
   GiThrownSpear,
 } from 'react-icons/gi'
 
-import { LibraryImage } from '#/components/library/library-image'
 import { Avatar } from '#/components/ui/avatar'
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
@@ -24,6 +23,7 @@ import {
 } from '#/lib/dm-bag-looks'
 import { ItemIcon } from '#/lib/item-icons'
 import { COIN_NAMES, type Coin } from '#/lib/player-sheet'
+import { candidateSrc } from '#/lib/responsive-images'
 import { cn } from '#/lib/utils'
 
 /*
@@ -68,31 +68,41 @@ export function KindMark({ kind }: { kind: BagKind }) {
   )
 }
 
+const STAND_INS = { flask: GiRoundBottomFlask, spear: GiThrownSpear } as const
+
 /** What stands in for an item nobody painted yet: its own icon, or one for what it is. */
-function StandIn({ look, name }: { look: ItemLook; name: string }) {
+function StandIn({ look }: { look: ItemLook }) {
   if (look.icon) return <ItemIcon icon={look.icon} className="size-3/5" />
-  const Icon = /potion|flask|vial/i.test(name)
-    ? GiRoundBottomFlask
-    : /javelin|spear/i.test(name)
-      ? GiThrownSpear
-      : KIND_ICONS[look.kind]
+  const Icon = look.standIn ? STAND_INS[look.standIn] : KIND_ICONS[look.kind]
   return <Icon aria-hidden className="size-3/5" />
 }
 
+/** The widest copy a slot's picture ever needs: a 64 px square on a dense screen. */
+const SHARP = 128
+
 /** An item's artwork filling its square, or a drawn stand-in where it has none. */
-export function ItemPicture({ look, name }: { look: ItemLook; name: string }) {
-  const art = 'size-full rounded-none object-cover'
+export function ItemPicture({ look }: { look: ItemLook }) {
+  const art = look.picture
   return (
     <span
       data-art
       className="bg-muted text-muted-foreground flex size-full items-center justify-center overflow-hidden rounded-[inherit]"
     >
-      {look.picture?.startsWith('/assets/library/') ? (
-        <LibraryImage src={look.picture} alt="" sizes="96px" maxWidth={256} className={art} />
-      ) : look.picture ? (
-        <Avatar src={look.picture} sizes="96px" maxWidth={256} className={art} />
+      {art ? (
+        <img
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          src={candidateSrc(art.base, art.widths.find((width) => width >= SHARP) ?? SHARP)}
+          srcSet={art.widths
+            .map((width) => `${candidateSrc(art.base, width)} ${width}w`)
+            .join(', ')}
+          sizes="64px"
+          className="size-full object-cover"
+        />
       ) : (
-        <StandIn look={look} name={name} />
+        <StandIn look={look} />
       )}
     </span>
   )
@@ -101,7 +111,7 @@ export function ItemPicture({ look, name }: { look: ItemLook; name: string }) {
 /** A plain round portrait to recognise a bag's owner by. */
 export function Face({ face, className }: { face: BagFace; className?: string }) {
   return face.avatar ? (
-    <Avatar src={face.avatar} sizes="96px" maxWidth={256} className={cn('size-10', className)} />
+    <Avatar src={face.avatar} sizes="48px" maxWidth={128} className={cn('size-10', className)} />
   ) : (
     <span
       className={cn(
@@ -117,8 +127,12 @@ export function Face({ face, className }: { face: BagFace; className?: string })
 const corner =
   'bg-background/90 text-foreground absolute flex items-center rounded px-1 text-xs font-semibold tabular-nums'
 
-/** One entry of a bag as a slot: its picture to press or pick up, how many, and its name. */
-export function Slot({
+/**
+ * One entry of a bag as a slot: its picture to press or pick up, how many, and its name. It only
+ * draws again when what it shows changes, so its handlers have to stay the same between renders.
+ */
+export const Slot = memo(function Slot({
+  owner,
   tile,
   active,
   lifted,
@@ -128,6 +142,8 @@ export function Slot({
   onOpen,
   onPointerDown,
 }: {
+  /** The bag it is in. */
+  owner: string
   tile: BagTile
   /** Its actions are open. */
   active: boolean
@@ -139,13 +155,14 @@ export function Slot({
   drop?: string
   /** Something carried is over it and would go into it. */
   taking?: boolean
-  onOpen: () => void
-  onPointerDown: (event: PointerEvent<HTMLElement>) => void
+  onOpen: (owner: string, tile: BagTile) => void
+  onPointerDown: (event: PointerEvent<HTMLElement>, owner: string, tile: BagTile) => void
 }) {
   return (
     <button
       type="button"
       data-tile={tile.name}
+      data-entry={`${owner}|${tile.id}`}
       {...(drop ? { 'data-drop-owner': drop } : {})}
       aria-pressed={active}
       aria-label={
@@ -161,11 +178,11 @@ export function Slot({
         lifted && 'opacity-40',
         taking && 'ring-ring ring-2',
       )}
-      onClick={onOpen}
-      onPointerDown={onPointerDown}
+      onClick={() => onOpen(owner, tile)}
+      onPointerDown={(event) => onPointerDown(event, owner, tile)}
       onDragStart={(event) => event.preventDefault()}
     >
-      <ItemPicture look={tile.look} name={tile.name} />
+      <ItemPicture look={tile.look} />
       {tile.count > 1 ? (
         <span className={cn(corner, 'right-0.5 bottom-0.5')}>{tile.count}</span>
       ) : null}
@@ -206,7 +223,7 @@ export function Slot({
       </span>
     </button>
   )
-}
+})
 
 /** A faint empty slot, to fill a row out. */
 export function Well() {
@@ -249,7 +266,7 @@ export function AddBox({
                 }}
               >
                 <span className="size-8 shrink-0 rounded-md">
-                  <ItemPicture look={hit.look} name={hit.name} />
+                  <ItemPicture look={hit.look} />
                 </span>
                 <span className="min-w-0 flex-1">{hit.name}</span>
                 <Plus aria-hidden className="text-muted-foreground size-4" />
@@ -345,6 +362,7 @@ export function ItemCard({
   giveLabel,
   tile,
   about,
+  worth,
   page,
   places,
   others,
@@ -362,6 +380,8 @@ export function ItemCard({
   tile: BagTile
   /** What it is and does, in a few lines. */
   about?: string
+  /** What the books say it costs and weighs: "2 gp · 3 lb". */
+  worth?: string
   /** The link to the item's own page, where it has one. */
   page?: ReactNode
   /** Where in the bag it can move. */
@@ -373,21 +393,38 @@ export function ItemCard({
 }) {
   const { owner } = face
   const { onHistory } = actions
-  const [some, setSome] = useState(String(tile.count))
+  /** How many to give, once typed; untouched, it is all of them, however many that becomes. */
+  const [some, setSome] = useState<string>()
   const [removing, setRemoving] = useState(false)
-  const amount = Math.min(Number(some) || 1, tile.count)
+  const amount = Math.min(Number(some ?? tile.count) || 1, tile.count)
+  // A card that opens takes the focus, so the keyboard is at its actions and not back in the bag.
+  const card = useRef<HTMLElement>(null)
+  useEffect(() => card.current?.focus({ preventScroll: true }), [])
+  // Escape closes it while the keyboard is in it.
+  const close = useRef(onClose)
+  close.current = onClose
+  useEffect(() => {
+    const key = (pressed: KeyboardEvent) => {
+      if (pressed.key === 'Escape' && card.current?.contains(document.activeElement))
+        close.current()
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [])
   const counted = !tile.single
   const things = tile.holds === 1 ? 'thing' : `${tile.holds} things`
   const holds = `${tile.holds} ${tile.holds === 1 ? 'thing' : 'things'}`
   return (
     <section
+      ref={card}
+      tabIndex={-1}
       aria-label={tile.name}
-      className="max-lg:bg-card max-lg:border-border grid gap-3 max-lg:fixed max-lg:inset-x-2 max-lg:bottom-20 max-lg:z-40 max-lg:max-h-[70dvh] max-lg:overflow-y-auto max-lg:rounded-xl max-lg:border max-lg:p-3 max-lg:shadow-lg"
+      className="max-lg:bg-card max-lg:border-border grid gap-3 outline-none max-lg:fixed max-lg:inset-x-2 max-lg:bottom-20 max-lg:z-40 max-lg:max-h-[70dvh] max-lg:overflow-y-auto max-lg:rounded-xl max-lg:border max-lg:p-3 max-lg:shadow-lg"
     >
       <>
         <div className="flex items-start gap-3">
           <span className="size-14 shrink-0 rounded-lg">
-            <ItemPicture look={tile.look} name={tile.name} />
+            <ItemPicture look={tile.look} />
           </span>
           <div className="grid min-w-0 flex-1 gap-0.5">
             <h2 className="leading-tight font-semibold">{tile.name}</h2>
@@ -403,9 +440,10 @@ export function ItemCard({
           </Button>
         </div>
 
-        {about || page ? (
+        {about || worth || page ? (
           <div className="grid gap-1 text-sm">
             {about ? <p className="line-clamp-6">{about}</p> : null}
+            {worth ? <p className="text-muted-foreground">{worth}</p> : null}
             {page}
           </div>
         ) : null}
@@ -458,7 +496,7 @@ export function ItemCard({
                   inputMode="numeric"
                   className="h-7 w-12 px-1 text-center tabular-nums"
                   aria-label={`How many ${tile.name} to give, of ${tile.count}`}
-                  value={some}
+                  value={some ?? String(tile.count)}
                   onChange={(event) => setSome(event.target.value.replaceAll(/\D/g, ''))}
                 />
                 of {tile.count}

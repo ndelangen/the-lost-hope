@@ -217,7 +217,7 @@ function Row({
         )}
         {row.item ? (
           <span className={cn('size-9 shrink-0 rounded-md', row.takenBack && 'opacity-50')}>
-            <ItemPicture look={looks.look(row.item)} name={row.name ?? ''} />
+            <ItemPicture look={looks.look(row.item)} />
           </span>
         ) : (
           <span className="text-muted-foreground flex size-9 items-center justify-center">

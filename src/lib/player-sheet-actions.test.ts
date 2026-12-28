@@ -23,7 +23,6 @@ const catalogue: CatalogueEntry[] = [
     id: 'magicItem:potion_of_greater_healing',
     name: 'Potion of Greater Healing',
     type: 'magic',
-    category: 'Potion',
     attunement: false,
     about: '',
     use: { heals: '4d4+4' },

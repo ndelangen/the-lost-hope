@@ -18,6 +18,7 @@ import {
   changeCoins,
   handCoins,
   handItem,
+  idAfterMove,
   itemFactsOf,
   moveInBag,
   placesFor,
@@ -42,21 +43,18 @@ const facts = itemFactsOf([
     id: 'equipment:rope',
     name: 'Rope',
     type: 'gear',
-    category: 'Adventuring Gear',
     attunement: false,
   },
   {
     id: 'equipment:torch',
     name: 'Torch',
     type: 'gear',
-    category: 'Adventuring Gear',
     attunement: false,
   },
   {
     id: 'equipment:backpack',
     name: 'Backpack',
     type: 'gear',
-    category: 'Adventuring Gear',
     attunement: false,
     container: true,
   },
@@ -64,11 +62,10 @@ const facts = itemFactsOf([
     id: 'item:crown',
     name: 'Crown',
     type: 'campaign',
-    category: 'Other',
     attunement: true,
     unique: true,
   },
-  { id: 'magicItem:ring_a', name: 'Ring A', type: 'magic', category: 'Ring', attunement: true },
+  { id: 'magicItem:ring_a', name: 'Ring A', type: 'magic', attunement: true },
 ])
 
 const held = (item: ItemRef, count = 1, into = ON_YOU, attuned = false): InventoryEntry => ({
@@ -127,11 +124,11 @@ describe('the board', () => {
   it('lays a bag out as the character, then each container with what is in it', () => {
     const column = boardColumn(owner, auren, facts)
     expect(
-      column.groups.map((group) => [group.name, group.inside, group.rows.map((row) => row.name)]),
+      column.groups.map((group) => [group.name, group.parent, group.rows.map((row) => row.name)]),
     ).toEqual([
       ['On Auren', undefined, ['Rope', 'Torch']],
-      ['Backpack 1', undefined, ['Rope']],
-      ['Backpack 2', 'Backpack 1', ['Ring A']],
+      ['Backpack 1', ON_YOU, ['Rope']],
+      ['Backpack 2', 'c1', ['Ring A']],
     ])
     expect(column.groups[1]!.container).toMatchObject({ id: 'c1', holds: 3, single: true })
     expect(column.places.map((place) => place.name)).toEqual([
@@ -139,8 +136,13 @@ describe('the board', () => {
       'Backpack 1',
       'Backpack 2',
     ])
-    expect(column.attunedCount).toBe(1)
-    expect(column.kinds).toBe(4)
+  })
+
+  it('says what id an entry has after a move: a stack is named after its place', () => {
+    const bag = holder('auren', [held(torch, 2), { ...held(pack), id: 'c1' }], 0)
+    expect(idAfterMove(bag, stackId(torch, ON_YOU), 'c1')).toBe(stackId(torch, 'c1'))
+    expect(idAfterMove(bag, 'c1', 'c2')).toBe('c1')
+    expect(idAfterMove(bag, 'gone', 'c1')).toBe('gone')
   })
 
   it('narrows to a name', () => {
@@ -149,8 +151,6 @@ describe('the board', () => {
       ['Rope'],
       ['Rope'],
     ])
-    expect(found.shown).toBe(2)
-    expect(boardColumn(owner, auren, facts, { find: 'backp' }).shown).toBe(2)
   })
 
   it('leaves out a container that only holds a match', () => {
@@ -159,7 +159,6 @@ describe('the board', () => {
       { id: 'c2', name: 'Backpack 2', rows: [{ name: 'Ring A' }] },
     ])
     expect(found.groups[0]!.container).toBeUndefined()
-    expect(found.shown).toBe(1)
     const packs = boardColumn(owner, auren, facts, { find: 'backp' })
     expect(packs.groups.map((group) => group.container?.id)).toEqual(['c1', 'c2'])
   })
@@ -356,6 +355,13 @@ describe('what the DM does to a bag', () => {
       'There are only 4 to move.',
     )
     expect(refusalOf([{ owner: 'auren', change: give, undo: {} }], [four])).toBeUndefined()
+    // So would a move inside one bag: the take stops at 4 while the other place still gets 10.
+    const move = {
+      items: [...give.items, { id: stackId(torch, 'c1'), item: torch, in: 'c1', by: 10 }],
+    }
+    expect(refusalOf([{ owner: 'auren', change: move, undo: {} }], [four])).toBe(
+      'There are only 4 to move.',
+    )
     const pay = { coins: { gp: -(sheet.coins.gp + 1) } }
     expect(refusalOf([{ owner: 'auren', other: 'devan', change: pay, undo: {} }], [sheet])).toBe(
       'They no longer have that many coins.',

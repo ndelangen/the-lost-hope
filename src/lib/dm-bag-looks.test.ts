@@ -1,23 +1,37 @@
 import { describe, expect, it } from 'vitest'
 
 import { stackId } from '../../convex/model'
-import { bagKind, bagTiles, itemLooks, nowBag, tilesByKind, tilesIn } from './dm-bag-looks'
+import {
+  bagKind,
+  bagTiles,
+  buildCatalogueLooks,
+  itemLooks,
+  nowBag,
+  tilesByKind,
+  tilesIn,
+} from './dm-bag-looks'
 import type { BoardGroup, BoardRow } from './dm-bags'
 import { buildPlayCatalogue } from './play-pack-build'
 
-const looks = itemLooks({
-  catalogue: [
-    { id: 'item:crown', type: 'campaign', category: 'Wondrous Item', unique: true },
-    { id: 'item:mop', type: 'campaign', category: 'Adventuring Gear' },
-    { id: 'item:cloak', type: 'campaign', category: 'Wondrous Item', unique: true },
-    { id: 'equipment:shield', type: 'gear', category: 'Armor' },
-    { id: 'equipment:bread', type: 'gear', category: 'Food and Drink' },
-    { id: 'equipment:backpack', type: 'gear', category: 'Adventuring Gear' },
+/** The campaign's real catalogue, built once for the tests that read it. */
+const realCatalogue = buildPlayCatalogue()
+
+const built = buildCatalogueLooks({
+  entries: [
+    { id: 'item:crown', category: 'Wondrous Item' },
+    { id: 'item:mop', category: 'Adventuring Gear' },
+    { id: 'item:cloak', category: 'Wondrous Item' },
+    { id: 'item:chest', category: 'Adventuring Gear' },
+    { id: 'equipment:shield', category: 'Armor' },
+    { id: 'equipment:bread', category: 'Food and Drink' },
+    { id: 'equipment:backpack', category: 'Adventuring Gear' },
+    { id: 'equipment:chest', category: 'Adventuring Gear' },
   ],
   items: {
     crown: { avatar: '/crown.jpg' },
     mop: { icon: 'gi/GiBroom' },
     cloak: { library: { ref: 'magicItem', key: 'cloak_of_protection' } },
+    chest: { library: { ref: 'equipment', key: 'chest' } },
   },
   library: [
     {
@@ -29,8 +43,37 @@ const looks = itemLooks({
       art: [{ file: '/assets/library/items/cloak.webp' }],
       printings: [{ typed: { magicItem: { ref: 'magicItem', key: 'cloak_of_protection' } } }],
     },
+    {
+      art: [{ file: '/assets/library/items/lost.webp' }],
+      printings: [{ typed: { equipment: { ref: 'equipment', key: 'backpack' } } }],
+    },
   ],
+  worth: new Map([
+    ['equipment:shield', { price: '10 gp', weight: 6 }],
+    ['equipment:chest', { price: '5 gp', weight: 25 }],
+  ]),
+  // The crown was resized to more widths than a slot needs; nobody resized the lost picture.
+  sized: (source) =>
+    source === '/crown.jpg'
+      ? { base: 'https://media/crown', widths: [32, 64, 128, 256, 512] }
+      : source.endsWith('lost.webp')
+        ? undefined
+        : { base: `https://media${source}`, widths: [32, 64, 128, 256] },
 })
+
+const looks = itemLooks(
+  [
+    { id: 'item:crown', name: 'Crown', type: 'campaign', unique: true },
+    { id: 'item:mop', name: 'Mop', type: 'campaign' },
+    { id: 'item:cloak', name: 'Cloak', type: 'campaign', unique: true },
+    { id: 'equipment:shield', name: 'Shield', type: 'gear' },
+    { id: 'equipment:bread', name: 'Bread', type: 'gear' },
+    { id: 'equipment:backpack', name: 'Backpack', type: 'gear' },
+    { id: 'magicItem:potion', name: 'Potion of Healing', type: 'magic' },
+    { id: 'equipment:javelin', name: 'Javelin', type: 'gear' },
+  ],
+  built,
+)
 
 const row = (id: string, item: string, count = 1): BoardRow => ({
   id,
@@ -45,27 +88,81 @@ const row = (id: string, item: string, count = 1): BoardRow => ({
 })
 const loose = (rows: BoardRow[]): BoardGroup => ({ id: 'on-you', name: 'On them', rows })
 
-describe('itemLooks', () => {
-  it('reads a picture and a kind from the campaign item or its library entry', () => {
-    expect(looks('item:crown')).toEqual({ kind: 'special', picture: '/crown.jpg' })
-    expect(looks('item:mop')).toEqual({ kind: 'gear', icon: 'gi/GiBroom' })
-    expect(looks('item:cloak')).toEqual({
-      kind: 'special',
-      picture: '/assets/library/items/cloak.webp',
+describe('buildCatalogueLooks', () => {
+  it('lists each item’s category, its own picture or its library entry’s, and what it is worth', () => {
+    expect(built.widths).toEqual([[32, 64, 128, 256]])
+    expect(built.items).toEqual({
+      'item:crown': { category: 'Wondrous Item', picture: ['https://media/crown', 0] },
+      'item:mop': { category: 'Adventuring Gear', icon: 'gi/GiBroom' },
+      'item:cloak': {
+        category: 'Wondrous Item',
+        picture: ['https://media/assets/library/items/cloak.webp', 0],
+      },
+      // A campaign item costs and weighs what its library entry does.
+      'item:chest': { category: 'Adventuring Gear', price: '5 gp', weight: 25 },
+      'equipment:shield': {
+        category: 'Armor',
+        picture: ['https://media/assets/library/items/shield.webp', 0],
+        price: '10 gp',
+        weight: 6,
+      },
+      'equipment:bread': { category: 'Food and Drink' },
+      // A picture without resized copies is left out: the slot draws a stand-in.
+      'equipment:backpack': { category: 'Adventuring Gear' },
+      'equipment:chest': { category: 'Adventuring Gear', price: '5 gp', weight: 25 },
     })
+  })
+})
+
+describe('itemLooks', () => {
+  it('reads a picture and a kind from the looks file', () => {
+    const widths = [32, 64, 128, 256]
+    expect(looks('item:crown')).toEqual({
+      kind: 'special',
+      picture: { base: 'https://media/crown', widths },
+    })
+    expect(looks('item:mop')).toEqual({ kind: 'gear', icon: 'gi/GiBroom' })
     expect(looks('equipment:shield')).toEqual({
       kind: 'arms',
-      picture: '/assets/library/items/shield.webp',
+      picture: { base: 'https://media/assets/library/items/shield.webp', widths },
     })
     expect(looks('equipment:bread')).toEqual({ kind: 'food' })
     expect(looks('equipment:unknown')).toEqual({ kind: 'gear' })
+  })
+
+  it('gives an unpainted flask or spear a stand-in of its own', () => {
+    expect(looks('magicItem:potion')).toEqual({ kind: 'special', standIn: 'flask' })
+    expect(looks('equipment:javelin')).toEqual({ kind: 'gear', standIn: 'spear' })
+  })
+
+  it('files everything as it can before the looks file is here', () => {
+    const early = itemLooks([{ id: 'equipment:shield', name: 'Shield', type: 'gear' }], undefined)
+    expect(early('equipment:shield')).toEqual({ kind: 'gear' })
+  })
+})
+
+describe('the looks file of the real catalogue', () => {
+  it('names every item of the catalogue and leaves the category out of the players’ list', async () => {
+    const { catalogue, looks: real } = await realCatalogue
+    expect(Object.keys(real.items).toSorted()).toEqual(
+      catalogue.map((entry) => entry.id).toSorted(),
+    )
+    expect(catalogue.some((entry) => 'category' in entry)).toBe(false)
+    expect(real.items['equipment:longsword']).toMatchObject({ category: 'Weapon', price: '15 gp' })
+    const painted = Object.values(real.items).filter((item) => item.picture)
+    expect(painted.length).toBeGreaterThan(100)
+    for (const { picture } of painted) expect(real.widths[picture![1]]).toContain(128)
   })
 })
 
 describe('bagKind', () => {
   it('files the campaign’s real items by what they are, not by the shop that sells them', async () => {
-    const { catalogue } = await buildPlayCatalogue()
-    const kind = (id: string) => bagKind(catalogue.find((entry) => entry.id === id))
+    const { catalogue, looks: real } = await realCatalogue
+    const kind = (id: string) =>
+      bagKind(
+        catalogue.find((entry) => entry.id === id),
+        real.items[id]?.category,
+      )
     expect({
       bolts: kind('equipment:bolts_20'),
       hammer: kind('equipment:hammer'),
@@ -88,13 +185,9 @@ describe('bagKind', () => {
   })
 
   it('files a magic item and a one-of-a-kind campaign item as special, whatever its category', () => {
-    expect(bagKind({ id: 'magicItem:sword', type: 'magic', category: 'Weapon' })).toBe('special')
-    expect(bagKind({ id: 'item:plate', type: 'campaign', category: 'Armor', unique: true })).toBe(
-      'special',
-    )
-    expect(bagKind({ id: 'item:shot', type: 'campaign', category: 'Ammunition' })).toBe(
-      'ammunition',
-    )
+    expect(bagKind({ id: 'magicItem:sword', type: 'magic' }, 'Weapon')).toBe('special')
+    expect(bagKind({ id: 'item:plate', type: 'campaign', unique: true }, 'Armor')).toBe('special')
+    expect(bagKind({ id: 'item:shot', type: 'campaign' }, 'Ammunition')).toBe('ammunition')
   })
 })
 

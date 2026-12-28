@@ -15,7 +15,6 @@ import {
   bagPeriods,
   filterLines,
   isTakenBack,
-  linesByPeriod,
   logLines,
   periodOf,
   recordedSince,
@@ -207,12 +206,6 @@ describe('the log as lines', () => {
     expect(filterLines(lines, { item: 'equipment:torch' })).toHaveLength(1)
     expect(filterLines(lines, { coins: true })).toHaveLength(1)
     expect(filterLines(lines, { period: periods[1]! })).toHaveLength(1)
-    expect(
-      linesByPeriod(lines, periods).map((group) => [group.period.key, group.lines.length]),
-    ).toEqual([
-      ['h20', 2],
-      ['s20', 1],
-    ])
   })
 })
 

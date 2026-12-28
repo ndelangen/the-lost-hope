@@ -230,12 +230,13 @@ const stepsKey = (items: readonly ItemStep[], coins: CoinSteps, sign: 1 | -1) =>
   ])
 
 /** Whether two entries are the two sides of one hand-over. */
-const mirrors = (left: LoggedEntry, right: LoggedEntry) =>
-  left.other === right.owner &&
-  right.other === left.owner &&
-  left.source === right.source &&
-  Math.abs(left.at - right.at) <= 1000 &&
-  stepsKey(left.items, left.coins, 1) === stepsKey(right.items, right.coins, -1)
+/**
+ * What one half of a hand-over is told by: who gave, who took, who did it and what went over. Two
+ * entries are the halves of one hand-over when one's key, with its steps turned around, is the
+ * other's, and they were saved within a second.
+ */
+const halfKey = (owner: string, other: string, entry: LoggedEntry, sign: 1 | -1) =>
+  `${owner}>${other}>${entry.source}>${stepsKey(entry.items, entry.coins, sign)}`
 
 const gives = (entry: LoggedEntry) =>
   (entry.items[0]?.by ?? COINS.map((coin) => entry.coins[coin]).find(Boolean) ?? 0) < 0
@@ -258,15 +259,29 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
     taken.set(target, so)
     for (const key of steps) so.add(key)
   }
+  // Each entry under what its other half would look like, so a pair is found without going
+  // through the whole log for every entry.
+  const halves = new Map<string, LoggedEntry[]>()
+  for (const entry of entries) {
+    if (!entry.other) continue
+    const key = halfKey(entry.owner, entry.other, entry, -1)
+    const alike = halves.get(key)
+    if (alike) alike.push(entry)
+    else halves.set(key, [entry])
+  }
   const paired = new Set<string>()
   const lines: LogLine[] = []
   for (const entry of entries) {
     if (paired.has(idOf(entry))) continue
     const partner = entry.other
-      ? entries.find(
-          (candidate) =>
-            candidate !== entry && !paired.has(idOf(candidate)) && mirrors(entry, candidate),
-        )
+      ? halves
+          .get(halfKey(entry.other, entry.owner, entry, 1))
+          ?.find(
+            (candidate) =>
+              candidate !== entry &&
+              !paired.has(idOf(candidate)) &&
+              Math.abs(entry.at - candidate.at) <= 1000,
+          )
       : undefined
     if (partner) paired.add(idOf(partner))
     const [giver, taker] = partner && !gives(entry) ? [partner, entry] : [entry, partner]
@@ -310,14 +325,6 @@ export function filterLines(lines: readonly LogLine[], filter: LineFilter): LogL
       (!filter.item || line.items.some((step) => itemId(step.item) === filter.item)) &&
       (!filter.coins || COINS.some((coin) => line.coins[coin])),
   )
-}
-
-/** Lines under the period each fell in, newest period first; periods without lines are left out. */
-export function linesByPeriod(lines: readonly LogLine[], periods: readonly BagPeriod[]) {
-  return periods
-    .filter((period) => period.kind !== 'all')
-    .map((period) => ({ period, lines: lines.filter((line) => within(period, line.at)) }))
-    .filter((group) => group.lines.length > 0)
 }
 
 // --- Taking a line back -------------------------------------------------------------------------
@@ -463,7 +470,7 @@ export function takeBack(
     if (put === 0) notes.push(`${bag.name} already has ${name}, and there is only one.`)
     if (chose)
       notes.push(
-        `${bag.name} keeps ${name} in more than one place. The audit doesn’t say where it was, so it goes with the first.`,
+        `${bag.name} keeps ${name} in more than one place. The log doesn’t say where it was, so it goes with the first.`,
       )
     return put
   }

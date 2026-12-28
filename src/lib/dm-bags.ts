@@ -60,7 +60,7 @@ export function itemFactsOf(catalogue: PlayCatalogue | undefined): (id: string) 
   }
 }
 
-// --- The board ----------------------------------------------------------------------------------
+// --- A bag laid out -------------------------------------------------------------------------------
 
 export type BoardRow = {
   /** The inventory entry's id. */
@@ -83,8 +83,6 @@ export type BoardGroup = {
   /** `on-you`, or the container's entry id. */
   id: string
   name: string
-  /** The container this one is in, when it is not on the character. */
-  inside?: string
   /** The place a container sits in: `on-you`, or the entry id of the container around it. */
   parent?: string
   /** The container itself; the character has none, and a find that it doesn't match hides it. */
@@ -93,30 +91,19 @@ export type BoardGroup = {
 }
 
 export type BoardColumn = {
-  owner: string
-  name: string
-  /** What the board calls them in a sentence: "Cassian", "Little Purple". */
-  short: string
-  /** A ship's hold: no purse, and nobody to attune. */
-  ship: boolean
-  avatar?: string
+  /** A ship's hold has no purse. */
   coins: { coin: Coin; amount: number }[]
   groups: BoardGroup[]
   /** Where an entry can go: the character and every container. */
   places: { id: string; name: string }[]
-  /** Rows on show, with the filter on. */
-  shown: number
-  /** How many different things the bag holds, whatever the filter. */
-  kinds: number
-  attunedCount: number
 }
 
-export type BoardFilter = {
+type BoardFilter = {
   /** Part of an item's name. */
   find?: string
 }
 
-type Listed = Pick<BagOwner, 'key' | 'name' | 'short' | 'avatar' | 'ship'>
+type Listed = Pick<BagOwner, 'short' | 'ship'>
 
 const matches = (name: string, find: string | undefined) =>
   !find?.trim() || name.toLowerCase().includes(find.trim().toLowerCase())
@@ -177,7 +164,6 @@ export function boardColumn(
     groups.push({
       id,
       name: container ? nameOf(container.id) : top,
-      ...(container && container.in !== ON_YOU ? { inside: nameOf(container.in) } : {}),
       ...(container ? { container: row(container), parent: container.in } : {}),
       rows: inside
         .filter((entry) => !isContainer(entry))
@@ -203,23 +189,12 @@ export function boardColumn(
         }))
     : groups
   return {
-    owner: owner.key,
-    name: owner.name,
-    short: owner.short,
-    ship: Boolean(owner.ship),
-    ...(owner.avatar ? { avatar: owner.avatar } : {}),
     coins: (owner.ship ? [] : COINS).map((coin) => ({ coin, amount: bag.coins[coin] })),
     groups: kept,
     places: [
       { id: ON_YOU, name: top },
       ...inventory.filter(isContainer).map((entry) => ({ id: entry.id, name: nameOf(entry.id) })),
     ],
-    shown: kept.reduce(
-      (sum, group) => sum + group.rows.length + (group.container && shows(group.container) ? 1 : 0),
-      0,
-    ),
-    kinds: new Set(inventory.map((entry) => itemId(entry.item))).size,
-    attunedCount: inventory.filter((entry) => entry.attuned).length,
   }
 }
 
@@ -529,6 +504,15 @@ export function moveInBag(
   )
 }
 
+/**
+ * The id an entry has once it is moved to `place`: a stack is named after where it is, a container
+ * keeps its own id.
+ */
+export function idAfterMove(holder: Holder, id: string, place: string): string {
+  const entry = holder.inventory.find((candidate) => candidate.id === id)
+  return entry && entry.id === stackId(entry.item, entry.in) ? stackId(entry.item, place) : id
+}
+
 /** Attunes a PC to an item they hold, or ends it. */
 export function attuneInBag(holder: Holder, id: string, attuned: boolean, kind: ItemKind): Deed {
   if (attuned && holder.inventory.filter((entry) => entry.attuned).length >= ATTUNEMENT_LIMIT)
@@ -632,9 +616,15 @@ export const undoOf = (
     ...(logged[index] ? { undoes: logged[index] } : {}),
   }))
 
+/** A change that takes an item out of one place in a bag and puts it in another. */
+const movesInBag = (change: BagWrite['change']) =>
+  Boolean(change.items?.some((step) => step.by < 0) && change.items.some((step) => step.by > 0))
+
 /**
  * Whether the store will take the writes with the bags as they are now: the refusal in the DM's
  * words, or nothing when they will land. The store hides its own reason outside development.
+ * A move inside one bag is checked as a hand-over is: taking more than there is would otherwise
+ * stop at nothing while the other half still adds the full count.
  */
 export function refusalOf(
   writes: readonly BagWrite[],
@@ -649,7 +639,7 @@ export function refusalOf(
       coins: { ...bag.coins },
     }
     try {
-      if (write.other) checkEnough(sheet, write.change)
+      if (write.other || movesInBag(write.change)) checkEnough(sheet, write.change)
       applyChange(sheet, write.change, 0)
     } catch (error) {
       return plainRefusal((error as Error).message)

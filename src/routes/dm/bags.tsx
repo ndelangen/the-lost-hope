@@ -57,10 +57,11 @@ function BagsRoute() {
         search={search}
         sessions={SESSIONS}
         stories={STORIES}
-        onSearch={(patch) =>
+        onSearch={(patch, push) =>
           void navigate({
             search: (before) => ({ ...before, ...patch }),
-            replace: true,
+            // Typing and filtering leave no steps; a move to another place is one Back undoes.
+            replace: push !== 'push',
             resetScroll: false,
           })
         }

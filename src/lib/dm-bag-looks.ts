@@ -55,40 +55,80 @@ const KIND_OF_ITEM: Readonly<Record<string, BagKind>> = {
 }
 
 /** What the item list says of an item that decides its kind. */
-type Listed = Pick<CatalogueEntry, 'id' | 'type' | 'category' | 'unique'>
+type Listed = Pick<CatalogueEntry, 'id' | 'type' | 'unique'>
 
 /**
  * The kind an item is filed under: a magic item and a one-of-a-kind campaign item are special;
  * ordinary stock goes by its category. An item the list doesn't know is gear.
  */
-export function bagKind(entry: Listed | undefined): BagKind {
+export function bagKind(
+  entry: Listed | undefined,
+  category: CampaignItemCategory | undefined,
+): BagKind {
   if (!entry) return 'gear'
   if (entry.type === 'magic' || (entry.type === 'campaign' && entry.unique)) return 'special'
-  return KIND_OF_ITEM[entry.id] ?? KIND_OF_CATEGORY[entry.category]
+  return KIND_OF_ITEM[entry.id] ?? (category ? KIND_OF_CATEGORY[category] : 'gear')
 }
+
+/** A picture's resized copies: the shared start of their addresses, and the widths there are. */
+export type ItemArt = { base: string; widths: readonly number[] }
+
+/** A drawn stand-in that says more than the item's kind does. */
+export type StandIn = 'flask' | 'spear'
+
+/** The stand-in an unpainted item gets by its name, where its kind's icon would say too little. */
+export const standInOf = (name: string): StandIn | undefined =>
+  /potion|flask|vial/i.test(name) ? 'flask' : /javelin|spear/i.test(name) ? 'spear' : undefined
 
 /** What an item looks like on the page. */
 export type ItemLook = {
   kind: BagKind
   /** Its artwork: a campaign item's own, or its library entry's. */
-  picture?: string
+  picture?: ItemArt
   /** A campaign item's icon, for one without artwork. */
   icon?: string
+  standIn?: StandIn
 }
 
-/** What the looks are read from: the item list, the campaign's items and the library's entries. */
+/**
+ * What the DM's bags page needs of every item beyond the players' list, as one file of the play
+ * pack: its category, its picture's resized copies, and what the books say it costs and weighs.
+ */
+export type CatalogueLooks = {
+  /** The lists of widths pictures were resized to; a picture names one by its place here. */
+  widths: readonly (readonly number[])[]
+  items: Readonly<
+    Record<
+      string,
+      {
+        category: CampaignItemCategory
+        picture?: readonly [base: string, widths: number]
+        icon?: string
+        price?: string
+        /** Pounds. */
+        weight?: number
+      }
+    >
+  >
+}
+
+/** What the looks file is built from. */
 export type LookSources = {
-  /** The campaign's item list, which says what kind each item is. */
-  catalogue: readonly Listed[]
+  /** Every item a bag can hold, with its category. */
+  entries: readonly { id: string; category: CampaignItemCategory }[]
   /** Campaign items by key. */
   items: Readonly<
     Record<string, { avatar?: string; icon?: string; library?: { ref: string; key: string } }>
   >
-  /** The library's item entries, for their pictures; empty until they have loaded. */
+  /** The library's item entries, for their pictures. */
   library: readonly {
     art?: readonly { file: string }[]
     printings: readonly { typed?: unknown }[]
   }[]
+  /** What the books say a piece of equipment costs and weighs, by its id. */
+  worth: ReadonlyMap<string, { price?: string; weight?: number }>
+  /** A picture's resized copies, where it has any. */
+  sized: (source: string) => ItemArt | undefined
 }
 
 const keyOf = (entry: unknown) =>
@@ -101,9 +141,20 @@ const typedKey = (typed: unknown): string | undefined => {
   return undefined
 }
 
-/** Reads every item's look, by its id (`item:crown`, `equipment:rope`, `magicItem:wand`). */
-export function itemLooks({ catalogue, items, library }: LookSources): (id: string) => ItemLook {
-  const listed = new Map(catalogue.map((entry) => [entry.id, entry]))
+/** A slot never draws a picture wider than this, so the file leaves the larger copies out. */
+const WIDEST = 256
+
+/**
+ * Builds the looks file. A campaign item shows its own picture, or its library entry's; it costs
+ * and weighs what that entry does.
+ */
+export function buildCatalogueLooks({
+  entries,
+  items,
+  library,
+  worth,
+  sized,
+}: LookSources): CatalogueLooks {
   const pictures = new Map<string, string>()
   for (const record of library)
     for (const printing of record.printings) {
@@ -111,18 +162,48 @@ export function itemLooks({ catalogue, items, library }: LookSources): (id: stri
       const picture = record.art?.[0]?.file
       if (key && picture && !pictures.has(key)) pictures.set(key, picture)
     }
-
-  return (id) => {
-    const kind = bagKind(listed.get(id))
+  const widths: number[][] = []
+  const listOf = (art: ItemArt) => {
+    const list = art.widths.filter((width) => width <= WIDEST)
+    const at = widths.findIndex((known) => known.join() === list.join())
+    return at === -1 ? widths.push(list) - 1 : at
+  }
+  const looks = entries.map(({ id, category }) => {
     const [ref, key = ''] = id.split(':')
-    if (ref !== 'item') {
-      const picture = pictures.get(id)
-      return { kind, ...(picture ? { picture } : {}) }
+    const item = ref === 'item' ? items[key] : undefined
+    const entry = item?.library ? `${item.library.ref}:${item.library.key}` : id
+    const source = item?.avatar ?? pictures.get(entry)
+    const art = source ? sized(source) : undefined
+    return [
+      id,
+      {
+        category,
+        ...(art ? { picture: [art.base, listOf(art)] as const } : {}),
+        ...(item?.icon ? { icon: item.icon } : {}),
+        ...worth.get(entry),
+      },
+    ] as const
+  })
+  return { widths, items: Object.fromEntries(looks) }
+}
+
+/** Reads every item's look, by its id (`item:crown`, `equipment:rope`, `magicItem:wand`). */
+export function itemLooks(
+  catalogue: readonly (Listed & { name: string })[],
+  looks: CatalogueLooks | undefined,
+): (id: string) => ItemLook {
+  const listed = new Map(catalogue.map((entry) => [entry.id, entry]))
+  return (id) => {
+    const entry = listed.get(id)
+    const known = looks?.items[id]
+    const widths = known?.picture && looks?.widths[known.picture[1]]
+    const standIn = entry && standInOf(entry.name)
+    return {
+      kind: bagKind(entry, known?.category),
+      ...(known?.picture && widths ? { picture: { base: known.picture[0], widths } } : {}),
+      ...(known?.icon ? { icon: known.icon } : {}),
+      ...(standIn ? { standIn } : {}),
     }
-    const item = items[key]
-    const picture =
-      item?.avatar ?? (item?.library && pictures.get(`${item.library.ref}:${item.library.key}`))
-    return { kind, ...(picture ? { picture } : {}), ...(item?.icon ? { icon: item.icon } : {}) }
   }
 }
 

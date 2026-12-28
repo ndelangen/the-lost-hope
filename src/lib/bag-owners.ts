@@ -4,7 +4,7 @@ import type { LoggedEntry } from './bag-log'
 
 /**
  * Whose bag it is, as one id: a PC's campaign key, or a ship's as `vehicle:little_purple`. The
- * store keeps the two apart (sheets and holds); the board and the player's sheet treat them alike.
+ * store keeps the two apart (sheets and holds); the DM's bags page and the player's sheet treat them alike.
  */
 
 const SHIP = 'vehicle:'

@@ -25,8 +25,6 @@ export type CatalogueEntry = {
   id: string
   name: string
   type: CatalogueType
-  /** What kind of thing it is: its own category, or its library entry's. */
-  category: CampaignItemCategory
   /** It only works for someone attuned to it. */
   attunement: boolean
   /**
@@ -55,6 +53,12 @@ export function healingDice(name: string, text: string): string | undefined {
   const dice =
     row?.[1] ?? new RegExp(String.raw`regains? (${DICE}) hit points?`, 'i').exec(text)?.[1]
   return dice?.replace(/\s+/g, '')
+}
+
+/** A catalogue entry with its category, which only the DM's bags page files items by. */
+export type CategorisedEntry = CatalogueEntry & {
+  /** What kind of thing it is: its own category, or its library entry's. */
+  category: CampaignItemCategory
 }
 
 const firstParagraph = (content: unknown) =>
@@ -112,8 +116,8 @@ export function buildCatalogue(
   >,
   equipment: ReadonlyMap<string, Equipment>,
   magicItems: ReadonlyMap<string, MagicItem>,
-): CatalogueEntry[] {
-  const campaign = Object.entries(campaignItems).map(([key, item]): CatalogueEntry => {
+): CategorisedEntry[] {
+  const campaign = Object.entries(campaignItems).map(([key, item]): CategorisedEntry => {
     const magic = item.library?.ref === 'magicItem' ? magicItems.get(item.library.key) : undefined
     const gear = item.library?.ref === 'equipment' ? equipment.get(item.library.key) : undefined
     const notes = contentToText(item.notes ?? [])
@@ -133,7 +137,7 @@ export function buildCatalogue(
       ...(magic && magicUse(magic) ? { use: magicUse(magic) } : {}),
     }
   })
-  const gear = [...equipment].map(([key, item]): CatalogueEntry => ({
+  const gear = [...equipment].map(([key, item]): CategorisedEntry => ({
     id: `equipment:${key}`,
     name: item.name,
     type: 'gear',
@@ -142,7 +146,7 @@ export function buildCatalogue(
     ...(item.container ? { container: true as const } : {}),
     about: equipmentAbout(item),
   }))
-  const magic = [...magicItems].map(([key, item]): CatalogueEntry => ({
+  const magic = [...magicItems].map(([key, item]): CategorisedEntry => ({
     id: `magicItem:${key}`,
     name: item.name,
     type: 'magic',
