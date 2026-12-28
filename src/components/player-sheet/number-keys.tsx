@@ -4,11 +4,14 @@ import { cn } from '#/lib/utils'
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 const KEY =
-  'bg-muted active:bg-accent grid h-12 cursor-pointer place-items-center rounded-xl text-center text-[21px] font-bold'
+  'sheet-key bg-muted active:bg-accent grid h-12 cursor-pointer place-items-center rounded-xl text-center text-[21px] font-bold'
 
 /**
  * The sheet's own number keys, with the amount typed so far above them. It never opens the
  * phone's keyboard. Amounts stop at three digits.
+ *
+ * A digit is the tap made most often in a fight, so it stays the cheapest: the key travels under
+ * the thumb and the amount is simply there.
  */
 export function NumberKeys({
   digits,

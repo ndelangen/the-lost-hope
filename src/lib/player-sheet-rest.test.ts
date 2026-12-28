@@ -18,9 +18,9 @@ describe('what a rest changed', () => {
       concentration: { spell: 'bless', level: 1 },
     }
     expect(restLines(worn, longRest(worn, sheet).state, sheet)).toEqual([
-      { name: 'Hit points', from: '12', to: '44' },
+      { name: 'Hit points', from: '12', to: '52' },
       { name: 'Level 1 slots', from: '1', to: '4' },
-      { name: 'Hit dice (d10)', from: '3', to: '5' },
+      { name: 'Hit dice (d10)', from: '4', to: '6' },
       { name: 'Exhaustion', from: '2', to: '1' },
       { name: 'Concentration', from: 'Bless', to: 'none' },
     ])

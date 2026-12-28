@@ -101,7 +101,7 @@ describe('encounterDifficulty', () => {
       roster,
       (id) => id === 'npc:cloaked_snatcher:1',
     )
-    expect(budget).toEqual({ low: 500, moderate: 750, high: 1100 })
+    expect(budget).toEqual({ low: 600, moderate: 1000, high: 1400 })
     expect(standingXp).toBe(200)
   })
 

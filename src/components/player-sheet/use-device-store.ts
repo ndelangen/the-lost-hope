@@ -28,7 +28,7 @@ export type DeviceStore = {
   settings: PlaySettings
 }
 
-const STORAGE_KEY = 'lost-hope:player-sheet:v1'
+export const STORAGE_KEY = 'lost-hope:player-sheet:v1'
 /** Tells every reader in this window that the store changed; `storage` only reaches others. */
 const CHANGE_EVENT = 'lost-hope:player-sheet'
 /** What the first client frame sees, before the browser's storage is read. */
@@ -70,8 +70,16 @@ function parse(raw: string | null): DeviceStore {
   }
 }
 
-/** The character this device last picked, read straight from storage, for loading ahead. */
-export const storedPc = () => parse(readRaw()).pc
+/**
+ * The character this page is about to show, read straight from storage, for loading ahead: the
+ * one its address asks for (the DM's "Play as"), or else this device's last pick. Nobody on a
+ * device that hasn't been given the code.
+ */
+export function openingPc(): string | null {
+  const store = parse(readRaw())
+  if (!store.unlocked || typeof location === 'undefined') return null
+  return new URLSearchParams(location.search).get('pc') || store.pc
+}
 
 function subscribe(onChange: () => void) {
   addEventListener('storage', onChange)

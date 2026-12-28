@@ -32,12 +32,16 @@ import { sheetChecks, type SheetCheck } from './player-sheet-checks'
 import { ABILITY_KEYS, isRuleRef, rules, type AbilityId, type RuleKey } from './rules'
 import { spellArea, type SpellArea } from './spell-area'
 import { spellChoices } from './spell-choices'
-import { atSlotLevel, spellTextAt } from './spell-levels'
+import { SPELL_GISTS } from './spell-gists'
+import { spellTextAt } from './spell-levels'
+import { cantripTextAt, spellNumbers, type SpellNumber } from './spell-rolls'
 import {
   damageLabel,
   deriveAttack,
+  deriveSaveDamage,
   deriveStatBlock,
   proficiencyOf,
+  type DerivedDamage,
   type DerivedStats,
   type PlayablePcStats,
 } from './stat-block'
@@ -57,6 +61,8 @@ export type SheetAbility = Pick<Ability, 'key' | 'name' | 'icon' | 'text' | 'add
    * catches, the save and your DC, and what a failure does. Its text is in the steps.
    */
   steps?: readonly DmStep[]
+  /** The dice of what a failed save does, for one that hurts. */
+  numbers?: readonly SpellNumber[]
   /** The area of effect its save catches, to draw on the grid. */
   area?: SpellArea
   group: ActionGroup
@@ -73,8 +79,8 @@ export type LimitedAbility = SheetAbility & {
 
 export type SheetAttack = SheetAbility & {
   bonus: number
-  /** "1d10 + 5 bludgeoning". */
-  damage: string
+  /** What a hit rolls: "1d10 + 5", bludgeoning damage. */
+  numbers: readonly SpellNumber[]
   /** The dice alone, for a line with little room: "1d10 + 5". */
   roll: string
   /** Made with a weapon, not a spell's own attack: smites and Sneak Attack go with these. */
@@ -90,11 +96,13 @@ export type SheetSpell = RulesSpell & {
   icon?: string
   /** The first part of the casting time, e.g. "Bonus Action". */
   time: string
+  /** What it does in one line, whatever the level it is cast at. */
+  gist?: string
   /**
-   * What it does with a slot of each level the character has, where the level matters, and its
-   * text with that level's numbers where they are not the printed ones.
+   * What to roll and what else its level decides, at each level the character can cast it at (0
+   * for a cantrip), and its text with that level's numbers where they are not the printed ones.
    */
-  atLevel?: Readonly<Record<number, { does: string; text?: Content }>>
+  atLevel: Readonly<Record<number, { numbers: readonly SpellNumber[]; text?: Content }>>
   group: ActionGroup
   /** It is cast right after you hit with a weapon, such as a smite. */
   afterHit?: true
@@ -165,7 +173,7 @@ export type Sheet = Omit<PlayRules, 'preparing'> & {
   /** Your spell numbers, one entry per ability you cast with, named after the classes that use it. */
   casters: readonly (CastingNumbers & { name: string })[]
   scores: { id: AbilityId; label: string; score: number; modifier: number }[]
-  saves: { id: AbilityId; label: string; bonus: number; proficient: boolean }[]
+  saves: { id: AbilityId; label: string; bonus: number; proficient: boolean; aura: number }[]
   /** Every skill with what you add to the d20, trained or not. */
   checks: SheetCheck[]
   /** Walking speed in feet. */
@@ -195,6 +203,18 @@ const SAVE = /\b(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) s
 
 const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
+/** Damage as what to roll and what it is, for `when` it is dealt. */
+const damageNumbers = (
+  damage: readonly Pick<DerivedDamage, 'roll' | 'type'>[],
+  when: string,
+): SpellNumber[] =>
+  damage.map(({ roll, type }) => ({
+    value: roll,
+    says: `${type ? `${damageLabel(type)} ` : ''}damage`,
+    when,
+    roll: true,
+  }))
+
 function sheetAbility(ability: Ability, stats: PlayablePcStats): SheetAbility {
   return {
     key: ability.key,
@@ -205,6 +225,9 @@ function sheetAbility(ability: Ability, stats: PlayablePcStats): SheetAbility {
     // The sheet says what it costs on its own, so the steps start after that.
     ...(ability.save && !ability.attack
       ? { steps: abilitySteps(ability, stats, ability.timing).slice(1) }
+      : {}),
+    ...(ability.save?.onFail.damage?.length && !ability.attack
+      ? { numbers: damageNumbers(deriveSaveDamage(ability.save, stats), 'If it fails the save') }
       : {}),
     ...(ability.save && 'area' in ability.save.target
       ? {
@@ -245,7 +268,7 @@ function opportunityAttack(
     cost: 'reaction',
     bonus: block.modifier.str + proficiencyOf(stats),
     roll: damage,
-    damage: `${damage} bludgeoning`,
+    numbers: [{ value: damage, says: 'bludgeoning damage', when: 'On a hit', roll: true }],
     weapon: true,
   }
 }
@@ -264,16 +287,22 @@ function sheetSpell(
   free: PcSpell['free'],
   icon: string | undefined,
   levels: readonly number[],
-  casting: { modifier?: number; yours?: CastingNumbers },
+  casting: { modifier?: number; yours?: CastingNumbers; characterLevel: number },
 ): SheetSpell {
   const paragraphs = entry.text.map(contentToText)
   const atLevel = Object.fromEntries(
-    levels.flatMap((level) => {
-      if (entry.level === 0 || level < entry.level) return []
-      const does = atSlotLevel(entry, level, casting.modifier)
-      const text = spellTextAt(entry, level)
-      return does ? [[level, { does, ...(text ? { text } : {}) }]] : []
-    }),
+    [entry.level, ...(entry.level === 0 ? [] : levels.filter((level) => level > entry.level))].map(
+      (level) => {
+        const text =
+          level === 0
+            ? cantripTextAt(key, entry.text, casting.characterLevel)
+            : spellTextAt(entry, level)
+        return [
+          level,
+          { numbers: spellNumbers(key, entry, level, casting), ...(text ? { text } : {}) },
+        ]
+      },
+    ),
   )
   const save = paragraphs.map((paragraph) => SAVE.exec(paragraph)).find(Boolean)
   const area = spellArea(paragraphs)
@@ -293,7 +322,8 @@ function sheetSpell(
     ...(casting.yours ? { yours: casting.yours } : {}),
     ...(icon ? { icon } : {}),
     time: entry.castingTime.split(',')[0]!,
-    ...(Object.keys(atLevel).length ? { atLevel } : {}),
+    ...(SPELL_GISTS[key] ? { gist: SPELL_GISTS[key] } : {}),
+    atLevel,
     // The first paragraph says what the spell does; later ones may hold a summoned stat block.
     group: spellGroup(paragraphs[0] ?? ''),
     ...(/\bRitual\b/.test(entry.castingTime) ? { ritual: true as const } : {}),
@@ -375,9 +405,13 @@ export function buildSheet(input: {
     saveDc: 8 + block.proficiencyBonus + block.modifier[ability],
     attack: block.proficiencyBonus + block.modifier[ability],
   })
+  const characterLevel = (pc.classes ?? []).reduce((sum, { level = 0 }) => sum + level, 0)
   const castingOf = (key: PcSpell['class']) => {
     const ability = (key && castingAbilityOfClass(key)) ?? ownCasting
-    return ability ? { modifier: block.modifier[ability], yours: castingNumbers(ability) } : {}
+    return {
+      characterLevel,
+      ...(ability ? { modifier: block.modifier[ability], yours: castingNumbers(ability) } : {}),
+    }
   }
   const casterNames = new Map<AbilityId, string[]>()
   for (const entry of preparations) {
@@ -445,9 +479,7 @@ export function buildSheet(input: {
         ...(spell ? {} : { weapon: true as const }),
         bonus: attack.bonus,
         roll: attack.damage.map((damage) => damage.roll).join(' + '),
-        damage: attack.damage
-          .map((damage) => `${damage.roll}${damage.type ? ` ${damageLabel(damage.type)}` : ''}`)
-          .join(' + '),
+        numbers: damageNumbers(attack.damage, 'On a hit'),
         melee: ability.attack!.kind === 'melee' && !spell,
         average: attack.damage.reduce((sum, damage) => sum + damage.amount, 0),
       }
@@ -537,6 +569,7 @@ export function buildSheet(input: {
       label: rules[id].short ?? rules[id].name,
       bonus: block.saves[id],
       proficient: Boolean(stats.saves?.[id]),
+      aura: block.auraOnSaves,
     })),
     checks: sheetChecks(stats.skills, block),
     speed: stats.speed.walk ?? 0,

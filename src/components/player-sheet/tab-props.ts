@@ -22,6 +22,8 @@ export type TabProps = {
       context?: TriggerContext
       /** Something to remember, said under what changed for as long as that shows. */
       note?: string
+      /** What to say of it instead while the player hides how their death saves went. */
+      veiled?: string
     },
   ) => void
   /** A change too small to announce, such as fixing a count. */

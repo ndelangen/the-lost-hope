@@ -260,6 +260,14 @@ describe('a PC stat block', () => {
     )
   })
 
+  it('adds a paladin’s aura to every save, trained or not, and at least 1', () => {
+    const saves = (cha: number) =>
+      deriveStatBlock({ ...devan, scores: { ...devan.scores, cha }, addsToSaves: 'cha' }).saves
+    const plain = deriveStatBlock(devan).saves
+    expect(saves(16)).toMatchObject({ wis: plain.wis + 3, dex: plain.dex + 3 })
+    expect(saves(8)).toMatchObject({ wis: plain.wis + 1, dex: plain.dex + 1 })
+  })
+
   it('adds a magic weapon bonus to the attack roll and its damage', () => {
     expect(plainStatParts(abilitySummary(devan.abilities[1]!, devan)!)).toBe(
       '+8, 10 (1d10 + 5) bludgeoning',

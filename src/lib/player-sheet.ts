@@ -341,8 +341,14 @@ export function setTemp(state: PlayState, amount: number): Change {
 
 export type DeathRoll = 'success' | 'failure' | 'twenty' | 'one'
 
-/** The d20 a dying character rolls at the start of each turn, as the player read it. */
-export function deathSave(state: PlayState, roll: DeathRoll): Change {
+/** What a death save is called while the player hides how their saves went. */
+export const DEATH_SAVE_NOTED = 'Death save noted.'
+
+/**
+ * The d20 a dying character rolls at the start of each turn, as the player read it. A secret one
+ * is counted the same, but the sentence (which the undo list keeps) doesn't say how it went.
+ */
+export function deathSave(state: PlayState, roll: DeathRoll, secret = false): Change {
   if (!state.dying || state.dead) return say(state)
   if (roll === 'twenty') {
     const { dying: _dying, lostConcentration, ...up } = state
@@ -357,8 +363,9 @@ export function deathSave(state: PlayState, roll: DeathRoll): Change {
     3,
     state.dying.failures + (roll === 'failure' ? 1 : roll === 'one' ? 2 : 0),
   )
-  const said =
-    roll === 'success'
+  const said = secret
+    ? DEATH_SAVE_NOTED
+    : roll === 'success'
       ? 'Death save: success.'
       : roll === 'one'
         ? 'A 1: two failures.'

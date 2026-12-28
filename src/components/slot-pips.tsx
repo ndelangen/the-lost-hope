@@ -25,8 +25,10 @@ export function SlotPips({
           // oxlint-disable-next-line react/no-array-index-key -- dots are positional
           key={index}
           aria-hidden
+          // The player sheet restyles and animates the dots through these two hooks.
+          data-on={index < left ? '' : undefined}
           className={cn(
-            'block size-3 shrink-0 rounded-full border-[1.5px] border-current',
+            'slot-pip block size-3 shrink-0 rounded-full border-[1.5px] border-current',
             index < left ? 'bg-current' : 'border-dashed opacity-70',
           )}
         />

@@ -184,6 +184,14 @@ describe('death saves', () => {
     expect(deathSave(one, 'failure').state.dead).toBe(true)
   })
 
+  it('counts a secret roll the same without saying how it went', () => {
+    for (const roll of ['success', 'failure', 'one'] as const) {
+      const secret = deathSave(down(), roll, true)
+      expect(secret.state).toEqual(deathSave(down(), roll).state)
+      expect(secret.said).toBe('Death save noted.')
+    }
+  })
+
   it('gets you up with 1 HP on a 20', () => {
     const { state } = deathSave(down(), 'twenty')
     expect(state.hp).toBe(1)

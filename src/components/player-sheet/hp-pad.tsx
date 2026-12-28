@@ -134,7 +134,7 @@ function Apply({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'grid h-[60px] cursor-pointer place-items-center content-center gap-px rounded-xl border-2 text-center font-bold disabled:cursor-default disabled:opacity-40',
+        'sheet-key grid h-[60px] cursor-pointer place-items-center content-center gap-px rounded-xl border-2 text-center font-bold disabled:cursor-default disabled:opacity-40',
         TONES[tone],
       )}
     >

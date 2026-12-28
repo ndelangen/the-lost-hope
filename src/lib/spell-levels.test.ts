@@ -94,7 +94,10 @@ describe('the party’s spells no open book prints', () => {
     const cassian = sheetFor('cassian_veyl')!
     expect(cassian.sheetSpells.hunger_of_hadar).toMatchObject({ level: 3, concentration: true })
     expect(cassian.alwaysPrepared).toContain('hunger_of_hadar')
-    expect(cassian.sheetSpells.armor_of_agathys!.atLevel?.[3]?.does).toMatch(/^15 temporary/)
+    expect(cassian.sheetSpells.armor_of_agathys!.atLevel[3]?.numbers[0]).toMatchObject({
+      value: '15',
+      says: 'temporary hit points',
+    })
     expect(sheetFor('auren')!.limited['free:sanctuary']).toMatchObject({ max: 1 })
     expect(sheetFor('swift_starblade')!.sheetSpells.catapult_xanathar).toMatchObject({
       level: 1,

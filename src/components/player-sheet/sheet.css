@@ -1,0 +1,594 @@
+/*
+ * The player sheet at /play: what it is made of and how it moves.
+ *
+ * The sheet marks <html> while it shows:
+ *   data-sheet   it is the sheet
+ *   data-motion  full, calm or off (src/lib/player-sheet-motion.ts)
+ *
+ * Every character's sheet looks the same: paper and ink. Colour keeps meaning what a thing does
+ * (damage red, healing green, utility blue and the rest).
+ *
+ * Everything that moves is written under `data-motion`, never under the phone's own
+ * reduced-motion query: the player's Animations setting decides, and `off` has no rules at all.
+ * Only transform and opacity animate. What moves once as it arrives is played by script
+ * (`ENTER` in motion.ts), so nothing here starts over when the setting changes.
+ *
+ * Only the sheet's page links this file (src/routes/play.tsx). It stands outside every layer, so
+ * a rule here beats a utility class on the same element whatever the order: a class of this file
+ * sets nothing that the elements it is on also set with a utility.
+ */
+
+/* ---------------------------------------------------------------- Paper and ink */
+
+html[data-sheet] {
+  --background: oklch(0.957 0.017 82);
+  --foreground: oklch(0.21 0.02 82);
+  --card: oklch(0.99 0.008 82);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.925 0.021 82);
+  --muted-foreground: oklch(0.43 0.03 82);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.9 0.028 82);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.84 0.03 82);
+  --input: oklch(0.76 0.035 82);
+  --primary: oklch(0.29 0.03 60);
+  --primary-foreground: oklch(0.985 0.008 82);
+  --ring: var(--primary);
+
+  /* Names from the story are set in a book face; every number and button stays in the system's. */
+  --sheet-story: ui-serif, 'New York', 'Iowan Old Style', Palatino, 'Noto Serif', Georgia, serif;
+
+  /* How long things take, and how they move. The same numbers are in player-sheet-motion.ts. */
+  --m-press: 140ms;
+  --m-tick: 120ms;
+  --m-swift: 180ms;
+  --m-settle: 240ms;
+  --m-moment: 420ms;
+  --m-grand: 600ms;
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-thunk: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-out: cubic-bezier(0.4, 0, 1, 1);
+
+  /*
+   * The colour of each concept, for what a change leaves for a moment (a wash, a spark). Written
+   * out here, the 400 shade of the palette the classes use, so this file needs nothing from the
+   * site's stylesheet.
+   */
+  --sheet-hurt: oklch(70.4% 0.191 22.216);
+  --sheet-heal: oklch(76.5% 0.177 163.223);
+  --sheet-temp: oklch(74.6% 0.16 232.661);
+  --sheet-cond: oklch(82.8% 0.189 84.429);
+  --sheet-hold: oklch(71.4% 0.203 305.504);
+
+  -webkit-tap-highlight-color: transparent;
+  /* Taps are taps: no wait to see whether a second one makes it a zoom. */
+  touch-action: manipulation;
+}
+
+/*
+ * On paper and its tinted grounds, four damage types' inks (acid, fire, poison, radiant) are too
+ * pale to read: here they are a shade darker. The site's other pages keep theirs.
+ */
+html[data-sheet]:not(.dark) {
+  --color-lime-700: oklch(45.3% 0.124 130.933);
+  --color-orange-700: oklch(47% 0.157 37.304);
+  --color-green-700: oklch(44.8% 0.119 151.328);
+  --color-amber-700: oklch(47.3% 0.137 46.201);
+}
+
+html.dark[data-sheet] {
+  --primary: oklch(0.9 0.025 85);
+  --primary-foreground: oklch(0.19 0.02 82);
+
+  --background: oklch(0.15 0.018 82);
+  --foreground: oklch(0.94 0.014 85);
+  --card: oklch(0.2 0.022 82);
+  --muted: oklch(0.25 0.027 82);
+  --muted-foreground: oklch(0.74 0.03 82);
+  --accent: oklch(0.29 0.032 82);
+  --border: oklch(0.33 0.03 82);
+  --input: oklch(0.42 0.035 82);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  html[data-sheet] {
+    /* A spring that seats itself with a little overshoot. */
+    --ease-thunk: linear(0, 0.36 9%, 0.87 22%, 1.07 33%, 1.03 44%, 0.99 58%, 1);
+  }
+}
+
+/* ---------------------------------------------------------------- Type */
+
+.sheet-story {
+  font-family: var(--sheet-story);
+  letter-spacing: 0.004em;
+}
+
+/* A section's heading: small capitals from the story, with a hairline running to its count. */
+.sheet-heading {
+  font-family: var(--sheet-story);
+  letter-spacing: 0.09em;
+}
+.sheet-hairline {
+  flex: 1 1 0;
+  min-width: 0.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ---------------------------------------------------------------- Plates: the bars that stay */
+
+/* Opaque, so the phone has nothing to blur while the page scrolls under them. */
+.sheet-plate {
+  background-color: var(--background);
+}
+/* The header's lower edge: a hairline, and ink fading out at both ends. */
+.sheet-plate-rule::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary) 14%,
+    var(--primary) 86%,
+    transparent
+  );
+  opacity: 0.65;
+}
+
+/* At 0 HP the portrait loses its colour. */
+[data-life='down'] img,
+[data-life='dead'] img {
+  filter: grayscale(1);
+}
+
+/* ---------------------------------------------------------------- Things you press */
+
+/*
+ * A key: anything you press has a lower edge and travels onto it under your thumb. It goes down
+ * at once and comes back in --m-press.
+ */
+.sheet-key {
+  --key-edge: color-mix(in oklab, currentColor 26%, var(--border));
+  box-shadow: 0 2px 0 0 var(--key-edge);
+}
+.sheet-key:disabled {
+  box-shadow: 0 1px 0 0 var(--key-edge);
+}
+/* A key filled with ink has an edge of the same ink, a shade down. */
+.sheet-key-ink {
+  --key-edge: color-mix(in oklab, var(--primary) 70%, black);
+}
+/* Only the travel is animated (the phone moves it without redrawing); the edge switches at once. */
+html[data-motion='full'] .sheet-key {
+  transition: transform var(--m-press) var(--ease-snap);
+}
+html[data-motion='full'] .sheet-key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 var(--key-edge);
+  transition-duration: 0ms;
+}
+/* Where nothing travels, a pressed key says so in colour: its edge goes and it takes a tint. */
+html[data-motion='calm'] .sheet-key:active:not(:disabled),
+html[data-motion='off'] .sheet-key:active:not(:disabled) {
+  box-shadow: inset 0 0 0 99px color-mix(in oklab, currentColor 10%, transparent);
+}
+
+/* A row answers the thumb with a tint, at once. */
+.sheet-row:active {
+  background-color: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+/* An icon's tile, pressed into the page. */
+.sheet-tile {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.16);
+}
+.dark .sheet-tile {
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+/* Armour Class sits on a shield. */
+.sheet-shield {
+  border-radius: 0.875rem 0.875rem 50% 50% / 0.875rem 0.875rem 34% 34%;
+}
+
+/* ---------------------------------------------------------------- Hit points: the vial */
+
+.sheet-vial {
+  position: relative;
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--muted);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+}
+.dark .sheet-vial {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.55);
+}
+/* Each layer is as wide as the vial and scaled to its share, so a change never lays out. */
+.sheet-vial > i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+}
+/* Quarter marks. */
+.sheet-vial::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      90deg,
+      transparent calc(100% - 1.5px),
+      color-mix(in oklab, var(--card) 75%, transparent) 0
+    )
+    0 0 / 25% 100%;
+}
+html[data-motion='full'] .sheet-vial > i {
+  transition: transform var(--m-settle) var(--ease-thunk);
+}
+/* What was lost stays a beat as a pale ghost, then drains. */
+html[data-motion='full'] .sheet-vial > .ghost {
+  transition: transform 320ms var(--ease-out) 240ms;
+}
+html[data-motion='calm'] .sheet-vial > .ghost {
+  transition: transform 0ms linear 320ms;
+}
+/* A change you took back was never lost: no ghost. */
+html[data-motion] [data-undone] .sheet-vial > .ghost {
+  transition: none;
+}
+
+/* ---------------------------------------------------------------- Slots: coals */
+
+/*
+ * A slot you have left is a lit bead; a spent one is the dashed ring it leaves. These rules beat
+ * the dots' own utility classes on purpose: outside the sheet the dots stay as they are.
+ */
+html[data-sheet] .slot-pip {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  background: none;
+  border-style: dashed;
+  border-color: color-mix(in oklab, currentColor 50%, transparent);
+  opacity: 1;
+}
+html[data-sheet] .slot-pip::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    color-mix(in oklab, currentColor 62%, white) 0 15%,
+    currentColor 50%
+  );
+  opacity: 0;
+  transform: scale(0.35);
+}
+html[data-sheet] .slot-pip[data-on]::before {
+  opacity: 1;
+  transform: none;
+}
+html.dark[data-sheet] .slot-pip[data-on]::before {
+  box-shadow: 0 0 5px color-mix(in oklab, currentColor 45%, transparent);
+}
+/* Coming back, a coal seats itself; spent, it shrinks away under its spark. */
+html[data-motion='full'] .slot-pip::before {
+  transition:
+    transform var(--m-settle) var(--ease-out),
+    opacity var(--m-settle) linear;
+}
+html[data-motion='full'] .slot-pip[data-on]::before {
+  transition:
+    transform var(--m-swift) var(--ease-thunk),
+    opacity var(--m-tick) linear;
+}
+html[data-motion='calm'] .slot-pip::before {
+  transform: none;
+  transition: opacity var(--m-swift) linear;
+}
+
+/* The same for the big dots you tap to fix a count. */
+.sheet-dot {
+  position: relative;
+}
+.sheet-dot::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    color-mix(in oklab, var(--dot, currentColor) 62%, white) 0 13%,
+    var(--dot, currentColor) 50%
+  );
+  opacity: 0;
+  transform: scale(0.35);
+}
+.sheet-dot[data-on]::before {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion='full'] .sheet-dot::before {
+  transition:
+    transform var(--m-settle) var(--ease-out),
+    opacity var(--m-settle) linear;
+}
+html[data-motion='full'] .sheet-dot[data-on]::before {
+  transition:
+    transform var(--m-swift) var(--ease-thunk),
+    opacity var(--m-tick) linear;
+}
+html[data-motion='calm'] .sheet-dot::before {
+  transform: none;
+  transition: opacity var(--m-swift) linear;
+}
+
+/* ---------------------------------------------------------------- The tab bar */
+
+/* One marker for the panel showing; it slides to the tab you tap and seats itself. */
+.sheet-tabmark {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 25%;
+  height: 3px;
+  pointer-events: none;
+  transform: translateX(calc(var(--tab, 0) * 100%));
+}
+.sheet-tabmark::before {
+  content: '';
+  position: absolute;
+  inset: 0 18%;
+  border-radius: 0 0 3px 3px;
+  background: var(--primary);
+}
+html[data-motion='full'] .sheet-tabmark {
+  transition: transform var(--m-settle) var(--ease-thunk);
+}
+/* A tab's icon dips under the thumb and comes back. */
+html[data-motion='full'] .sheet-tab > svg {
+  transition: transform var(--m-press) var(--ease-snap);
+}
+html[data-motion='full'] .sheet-tab:active > svg {
+  transform: translateY(1.5px) scale(0.9);
+  transition-duration: 0ms;
+}
+html[data-motion='calm'] .sheet-tab:active,
+html[data-motion='off'] .sheet-tab:active {
+  background-color: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+/* ---------------------------------------------------------------- Switches */
+
+.sheet-thumb {
+  transform: translateX(0);
+}
+[aria-checked='true'] .sheet-thumb {
+  transform: translateX(20px);
+}
+html[data-motion='full'] .sheet-thumb {
+  transition: transform var(--m-swift) var(--ease-thunk);
+}
+
+html[data-motion='full'] .sheet-turn {
+  transition: transform var(--m-swift) var(--ease-snap);
+}
+
+/* ---------------------------------------------------------------- Entrances */
+
+/*
+ * What arrives (a toast, a sheet, what opens under a row) is played once by script as it is put
+ * on the page: `ENTER` in motion.ts. Only the wake of a row's icon is left to the stylesheet.
+ */
+/* What opens over the sheet grows from the bar it hangs under. */
+.sheet-drop {
+  transform-origin: top center;
+}
+/* The row's icon wakes as its row opens. */
+@keyframes sheet-wake {
+  45% {
+    transform: scale(1.14);
+  }
+}
+html[data-motion='full'] [aria-expanded='true'] > [data-tile] {
+  animation: sheet-wake var(--m-swift) var(--ease-snap);
+}
+
+/* ---------------------------------------------------------------- What a change leaves for a moment */
+
+/* A wash of colour over something that just changed: it shows nothing until `wash()` plays it. */
+.sheet-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--primary);
+}
+.sheet-wash[data-tone='hurt'] {
+  background: var(--sheet-hurt);
+}
+.sheet-wash[data-tone='heal'] {
+  background: var(--sheet-heal);
+}
+.sheet-wash[data-tone='temp'] {
+  background: var(--sheet-temp);
+}
+.sheet-wash[data-tone='cond'] {
+  background: var(--sheet-cond);
+}
+.sheet-wash[data-tone='conc'] {
+  background: var(--sheet-hold);
+}
+
+/*
+ * A number that lifts off a count that changed: a mark at the end of the count's line that shows
+ * nothing until `lift()` writes the change into it. The line it is on is its frame, and it stays
+ * inside it.
+ */
+.sheet-lift {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin-top: -0.5em;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  /* Readable over whatever it crosses. */
+  text-shadow:
+    0 0 2px var(--card),
+    0 0 5px var(--card);
+}
+
+/* ---------------------------------------------------------------- Concentration: the ring */
+
+html[data-sheet] {
+  --sheet-conc: oklch(55.8% 0.288 302.321);
+}
+html.dark[data-sheet] {
+  --sheet-conc: var(--sheet-hold);
+}
+/* A ring round the mark of the spell you hold. While a save is asked for, it stands open. */
+.sheet-ring {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sheet-ring[data-gap] {
+  border-top-color: transparent;
+  transform: rotate(45deg);
+}
+/*
+ * It snaps shut again when you keep the spell. Closing round the mark as you start to hold a
+ * spell is played by the section itself, so a sheet that loads while you concentrate stays still.
+ */
+html[data-motion='full'] .sheet-ring {
+  transition: transform var(--m-settle) var(--ease-thunk);
+}
+
+/* ---------------------------------------------------------------- A choice that is picked */
+
+/* The filled mark of the choice you picked: it seats itself in its ring. */
+.sheet-pick {
+  opacity: 0;
+  transform: scale(0.4);
+}
+[aria-pressed='true'] > * > .sheet-pick {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion='full'] .sheet-pick {
+  transition:
+    transform var(--m-swift) var(--ease-thunk),
+    opacity var(--m-tick) linear;
+}
+html[data-motion='calm'] .sheet-pick {
+  transform: none;
+  transition: opacity var(--m-swift) linear;
+}
+
+/* ---------------------------------------------------------------- A long rest */
+
+/* One band of light that crosses the sheet once, on the layer the sparks fly on. */
+.sheet-sparks > .sheet-band {
+  width: 70%;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--primary) 16%, transparent) 30%,
+    color-mix(in oklab, white 34%, transparent) 50%,
+    color-mix(in oklab, var(--primary) 16%, transparent) 70%,
+    transparent
+  );
+}
+
+/* ---------------------------------------------------------------- The moment of a cast */
+
+/* Where a cast's sparks fly: one layer over the whole sheet that never takes a tap. */
+.sheet-sparks {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.sheet-sparks > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* ---------------------------------------------------------------- The sheet arrives */
+
+/*
+ * As the sheet takes the place of its bones, the portrait settles into place once. Only
+ * while the header is marked as arriving: an animation that stayed on these would keep their own
+ * transitions off the compositor for good.
+ */
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+html[data-motion='full'] [data-arrive] [data-life] {
+  animation: sheet-portrait-in var(--m-moment) var(--ease-snap) backwards;
+}
+html[data-motion='calm'] [data-arrive] [data-life] {
+  animation: sheet-fade var(--m-swift) linear backwards;
+}
+/* And the vial fills to what you have. */
+@keyframes sheet-vial-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+html[data-motion='full'] [data-arrive] .sheet-vial > i {
+  animation: sheet-vial-in var(--m-moment) var(--ease-snap) backwards;
+}
+html[data-motion='full'] [data-arrive] .sheet-vial > .temp {
+  animation: sheet-fade var(--m-moment) var(--ease-out) backwards;
+}
+
+/* ---------------------------------------------------------------- Loading */
+
+/*
+ * The bones of the sheet, shown until it loads. They are in the page the server sends, where only
+ * the script in the head knows who is looking: they show on a page it marked as the sheet, and
+ * stay hidden on a device that has no character yet.
+ */
+.sheet-bones {
+  display: none;
+}
+html[data-sheet] .sheet-bones {
+  display: block;
+}
+/* Each bone takes its corners from a utility class. */
+.sheet-bone {
+  display: block;
+  background: var(--muted);
+}

@@ -156214,6 +156214,7 @@
       "usedIn": [
         "src/data/npcs/silas-wren.ts",
         "src/data/pcs/auren.ts",
+        "src/data/pcs/devan.ts",
         "src/data/pcs/jim.ts",
         "src/lib/ability-icons.tsx"
       ]
@@ -161327,6 +161328,7 @@
       "usedIn": [
         "src/data/npcs/the-1st-marshal.ts",
         "src/data/npcs/the-fiddler.ts",
+        "src/data/pcs/devan.ts",
         "src/data/pcs/jim.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/chaos-on-the-sky-islands.ts",
@@ -282482,6 +282484,7 @@
       "usedIn": [
         "src/components/dm/players/effects-panel.tsx",
         "src/components/player-sheet/roleplay-tab.tsx",
+        "src/components/player-sheet/status-banner.tsx",
         "src/lib/ability-icons.tsx"
       ]
     },
@@ -282559,6 +282562,7 @@
         "src/components/dm/players/effects-panel.tsx",
         "src/components/dm/players/party-strip.tsx",
         "src/components/dm/players/pc-row.tsx",
+        "src/components/player-sheet/status-banner.tsx",
         "src/components/search/site-hit-meta.tsx",
         "src/lib/condition-icons.tsx",
         "src/routes/dm/locations/$slug.tsx"

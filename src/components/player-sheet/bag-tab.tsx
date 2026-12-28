@@ -9,7 +9,7 @@ import {
   Ship,
   X,
 } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { memo, useRef, useState, type ReactNode } from 'react'
 
 import {
   addItem,
@@ -30,13 +30,17 @@ import {
 } from '#/lib/player-sheet'
 import {
   CATALOGUE_TYPE_LABELS,
+  catalogueById,
   searchCatalogue,
   type CatalogueEntry,
 } from '#/lib/player-sheet-catalogue'
+import { arrivals } from '#/lib/player-sheet-motion'
 import { cn } from '#/lib/utils'
 
 import { PlayButton, Stepper, Tag } from './controls'
-import { Hint, Inline, RowList, SheetSection } from './layout'
+import { Hint, Inline, PANEL_PART, RowList, SheetSection } from './layout'
+import { flip, land } from './moments'
+import { useChange, wash } from './motion'
 import { COLUMN, type Friend, type GiveCoinsTo, type GiveTo, type TabProps } from './tab-props'
 import { Term, TermNote } from './terms'
 import { TONE_TEXT } from './tones'
@@ -59,7 +63,7 @@ const newContainerId = () => `c-${Date.now().toString(36)}${Math.random().toStri
  * only come from the campaign's own list, found by searching it; magic ones can be attuned, three
  * at most.
  */
-export function BagTab({
+export const BagTab = memo(function BagTab({
   state,
   open,
   onOpen,
@@ -85,7 +89,7 @@ export function BagTab({
 }) {
   const [coinAmount, setCoinAmount] = useState('')
   const attuned = attunedCount(state)
-  const byId = new Map(catalogue?.map((entry) => [entry.id, entry]))
+  const byId = catalogueById(catalogue)
   const containers = placesOf(state, byId, 'On you')
 
   return (
@@ -108,7 +112,7 @@ export function BagTab({
             ))}
           </div>
         ) : null}
-        <SheetSection title="Coins">
+        <SheetSection lead title="Coins">
           <RowList>
             {COINS.map((coin) => {
               const name = COIN_NAMES[coin]
@@ -121,7 +125,7 @@ export function BagTab({
                 if (enough) setCoinAmount('')
               }
               return (
-                <li key={coin}>
+                <li key={coin} data-row>
                   <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2 pl-3">
                     <button
                       type="button"
@@ -134,15 +138,10 @@ export function BagTab({
                       className="flex min-h-[52px] min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-2 pr-1 text-left"
                     >
                       <span className="grid w-7 shrink-0 place-items-center">
-                        <span
-                          className={cn(
-                            'block size-[22px] rounded-full border-2 border-black/35 shadow-[inset_0_0_0_2px_rgb(255_255_255/0.25)]',
-                            COIN_FACE[coin],
-                          )}
-                        />
+                        <CoinFace coin={coin} count={state.coins[coin]} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <b className="block leading-tight">{name}</b>
+                        <b className="sheet-story block leading-tight">{name}</b>
                         <small className="text-muted-foreground block text-[13px]">
                           Tap for a bigger amount
                         </small>
@@ -205,7 +204,7 @@ export function BagTab({
       </div>
 
       <div className={COLUMN}>
-        <p className="flex items-center gap-1.5 text-[15px]">
+        <p className={cn(PANEL_PART, 'flex items-center gap-1.5 text-[15px]')}>
           <span className={cn('inline-flex items-center gap-1', TONE_TEXT.attune)}>
             <Link aria-hidden className="size-4" />
             <Term at="attune" term="attune">
@@ -233,6 +232,23 @@ export function BagTab({
       </div>
       {holds}
     </>
+  )
+})
+
+/** One kind of coin as a coin. When you get more of it, it flips. */
+function CoinFace({ coin, count }: { coin: Coin; count: number }) {
+  const face = useRef<HTMLSpanElement>(null)
+  useChange(count, (before, now) => {
+    if (now > before) flip(face.current)
+  })
+  return (
+    <span
+      ref={face}
+      className={cn(
+        'block size-[22px] rounded-full border-2 border-black/35 shadow-[inset_0_0_0_2px_rgb(255_255_255/0.25)]',
+        COIN_FACE[coin],
+      )}
+    />
   )
 }
 
@@ -362,10 +378,21 @@ function ContainerSection({
   const items = held.reduce((sum, entry) => sum + entry.count, 0)
   const placeName = (id: string) => containers.find((place) => place.id === id)?.name ?? words.bag
   const where = (id: string) => (id === ON_YOU ? words.loose : `in ${placeName(id)}`)
+  const list = useRef<HTMLUListElement>(null)
+  // What is put in, moved in or handed to you arrives on the list.
+  const ids = held.map((entry) => entry.id)
+  useChange(ids.join(' '), (before) => {
+    for (const index of arrivals(before.split(' '), ids)) {
+      const row = list.current?.children[index]
+      land(row)
+      wash(row, 'ink', 0.22)
+    }
+  })
 
   return (
     <SheetSection
       id={`${words.at}-${container.id}`}
+      lead={words === YOUR_BAG && container.id === ON_YOU}
       title={
         <>
           {container.id === ON_YOU ? words.icon : <Backpack aria-hidden />} {container.name}
@@ -378,7 +405,7 @@ function ContainerSection({
       }
       count={<span className="tabular-nums">{items === 1 ? '1 item' : `${items} items`}</span>}
     >
-      <RowList>
+      <RowList ref={list}>
         {held.map((entryHeld) => {
           const entry = byId.get(entryHeld.item)
           const itemName = entry?.name ?? (catalogue ? 'Unknown item' : '…')
@@ -392,7 +419,7 @@ function ContainerSection({
             containers.map((place) => place.id).filter((place) => place !== ON_YOU),
           )
           return (
-            <li key={entryHeld.id}>
+            <li key={entryHeld.id} data-row className="relative">
               <div className="flex min-h-[60px] items-center gap-1.5 py-1 pr-2">
                 <button
                   type="button"
@@ -400,7 +427,7 @@ function ContainerSection({
                   onClick={() => onOpen(id)}
                   className="min-h-[52px] min-w-0 flex-1 cursor-pointer py-2 pr-1 pl-3 text-left"
                 >
-                  <b className="flex items-center gap-1.5 leading-tight">
+                  <b className="sheet-story flex items-center gap-1.5 leading-tight">
                     {entry?.container ? (
                       <Backpack aria-hidden className="text-muted-foreground size-4 shrink-0" />
                     ) : null}
@@ -698,7 +725,7 @@ function SearchResults({
                 className="flex min-h-[54px] w-full cursor-pointer items-center gap-3 px-3 py-1.5 text-left"
               >
                 <span className="min-w-0 flex-1">
-                  <b className="block leading-tight">{entry.name}</b>
+                  <b className="sheet-story block leading-tight">{entry.name}</b>
                   <small className="text-muted-foreground line-clamp-2 text-[13px]">
                     {[
                       CATALOGUE_TYPE_LABELS[entry.type],
