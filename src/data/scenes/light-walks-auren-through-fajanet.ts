@@ -13,7 +13,7 @@ export default createScene({
     refs.locations.rare_animal_dealer_s_premises,
     refs.locations.fajanet_guildhall,
   ],
-  npcs: [refs.npcs.light_13th_marshal, refs.npcs.hex],
+  npcs: [refs.npcs.light_13th_marshal, refs.npcs.hex, refs.npcs.throne_figure_in_jim_s_vision],
   setup: [
     [
       'Before he answers anything, ',
@@ -37,7 +37,7 @@ export default createScene({
       refs.locations.rustmoor,
       ', so this is a scene for one player while the others watch. He is in ',
       refs.locations.fajanet,
-      ' for only a few hours, and whatever happens, if he lives he is back before the party wakes.',
+      ' for only a few hours, and whatever happens, he is back before the party wakes.',
     ],
     [
       'Give the other players something to do at the table meanwhile: the “Still Alive” sheet that ',
@@ -61,7 +61,7 @@ export default createScene({
       refs.events.n2_e218,
       ') and attached himself to his adventurers. ',
       refs.npcs.light_13th_marshal,
-      ' has learned what he once was: a man put into a body of metal, by a maker who is now dead. He does not know what he is now, and he is willing to let the shadow take him to find out.',
+      ' has learned what he once was: a man put into a body of metal, by a maker who is now dead. He does not know what he is now, and he lets the shadow come within a hair of him to find out. He never lets it have him.',
     ],
     [
       'The walk comes after the party has been to ',
@@ -89,14 +89,11 @@ export default createScene({
         {
           note: [
             [
-              'Warn ',
+              'Nothing in this scene can kill ',
               refs.pcs.auren,
-              '’s player beforehand: if he takes the wrong actions in this scene, his character risks permanent death. Do not say how.',
-            ],
-            [
-              'A lot has to go wrong for him to die: he has to refuse ',
+              '. ',
               refs.npcs.light_13th_marshal,
-              '’s price and then win the save against him, or never ask to be saved and lose the night.',
+              ' always gets to him in time. Do not tell his player that: let the night feel deadly.',
             ],
           ],
         },
@@ -442,7 +439,7 @@ export default createScene({
         {
           note: [
             [
-              'Keep, even when short on time. The price he names when he saves him tonight hangs on this.',
+              'Keep, even when short on time. The price he names after he saves him tonight hangs on this.',
             ],
           ],
         },
@@ -517,7 +514,7 @@ export default createScene({
             [
               'The offer is the arc he holds out to ',
               refs.pcs.auren,
-              ': to become more human again. The player may turn it down, and if he does, that is the conflict. The first thing that has to go is the perfect memory, which is the price he names tonight when he saves him.',
+              ': to become more human again. The player may turn it down, and if he does, that is the conflict. The first thing that has to go is the perfect memory, which is the price he names tonight once he has saved him.',
             ],
           ],
         },
@@ -567,26 +564,181 @@ export default createScene({
             [
               'Voices start to whisper to ',
               refs.pcs.auren,
-              ', compelling him the way the runes on his core once did. Then shadowy tentacles slide down the empty street.',
+              ', compelling him the way the runes on his core once did. Then comes the first flash.',
+            ],
+          ],
+        },
+        {
+          say: [
+            [
+              'You are standing in the park. You are also standing nowhere. No ground, no sky, no sound. Both are true at once.',
+            ],
+            ['In the dark, something turns to look at you.'],
+          ],
+        },
+        { speaker: refs.npcs.throne_figure_in_jim_s_vision, say: [['There you are.']] },
+        {
+          do: [
+            [
+              'He is only in the park again. The ',
+              refs.items.dagger_of_the_zodiac_signs,
+              ' in his arm is ice cold.',
             ],
           ],
         },
         {
           note: [
             [
-              'Watch how big his fear is. Surprise and fear that fit the danger are what a being that did not know would show; fear far beyond it is the second tell.',
-            ],
-          ],
-        },
-        {
-          note: [
-            [
-              refs.npcs.light_13th_marshal,
-              ' waits for ',
+              'This is the Shadow itself, speaking through the ',
+              refs.items.dagger_of_the_zodiac_signs,
+              '. Only ',
               refs.pcs.auren,
-              ' to want to be saved: to call for him, ask to come inside, or run for a door. When he does, ',
+              ' sees and hears it. It is threatening and persuasive at once, and it wants one thing: a step into the material world.',
+            ],
+          ],
+        },
+        { do: [['Shadowy tentacles slide down the empty street. The second flash is longer.']] },
+        {
+          say: [['The park is still there, thin as paper. The dark is not. It is very close now.']],
+        },
+        {
+          speaker: refs.npcs.throne_figure_in_jim_s_vision,
+          say: [
+            [
+              'I have waited outside your world since before it had a name. I am done waiting. I want feet to stand on it. I want hands to close around it.',
+            ],
+            [
+              'They carved you to make you obey. I do not need to carve. I can wait until there is nobody left to call for. Or you can say yes.',
+            ],
+            ['Be my vehicle of destruction.'],
+          ],
+        },
+        {
+          note: [
+            [
+              'The hints that saying yes is a terrible idea: it says outright that it wants destruction, and it offers ',
+              refs.pcs.auren,
+              ' what ',
+              refs.npcs.magister_orrin_valdrek,
+              ' did to him, a body that somebody else aims.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'Watch how big his fear is. Surprise and fear that fit the danger are what a being that did not know would show; fear far beyond it is the second tell. ',
               refs.npcs.light_13th_marshal,
-              ' is suddenly there.',
+              ' cannot see the flashes, so do not count fear of those against him.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'The arm reaches out',
+      lines: [
+        {
+          say: [
+            [
+              'The tentacles come for you. Your arm rises to meet them, palm open, fingers spread. You are not doing this.',
+            ],
+            ['They slow down. They know it.'],
+          ],
+        },
+        { do: [['Stop talking and ask him: “What do you do?”']] },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiRun',
+          when: [
+            [
+              refs.pcs.auren,
+              ' calls for ',
+              refs.npcs.light_13th_marshal,
+              ', asks to come inside, or runs for a door.',
+            ],
+          ],
+          response: [
+            [
+              'The arm still reaches back towards the dark. ',
+              refs.npcs.light_13th_marshal,
+              ' has heard him, and trusts him the more for it.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiSunrise',
+          when: [[refs.pcs.auren, ' fights the arm.']],
+          response: [
+            [
+              'He makes a ',
+              refs.rules.wis,
+              ' ',
+              refs.rules.saving_throw,
+              ' against the voices. On a success he drags the arm back to his side, and the tentacles lunge after it. On a fail it keeps reaching. Either way ',
+              refs.npcs.light_13th_marshal,
+              ' sees him fight it, and that counts for him.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiDoubleFaceMask',
+          when: [[refs.pcs.auren, ' says yes, or lets it happen.']],
+          response: [
+            [
+              'The arm stretches out gladly. ',
+              refs.npcs.light_13th_marshal,
+              ' stops it all the same, but he saw it, and he will not ask ',
+              refs.pcs.auren,
+              ' about the perfect memory: he takes it (see the price below).',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'One millimetre short',
+      lines: [
+        {
+          note: [
+            [
+              'This happens whatever ',
+              refs.pcs.auren,
+              ' did. ',
+              refs.npcs.light_13th_marshal,
+              ' was watching all along.',
+            ],
+          ],
+        },
+        {
+          say: [
+            ['A tentacle uncurls to meet your hand. An arm’s length. A finger’s width. A hair.'],
+            [
+              'And then there is a carpet under your feet, and lamplight, and the smell of ink. Your arm is still reaching, for nothing.',
+            ],
+          ],
+        },
+        {
+          do: [
+            [
+              'With the tentacle one millimetre from his hand, ',
+              refs.npcs.light_13th_marshal,
+              ' has ported him inside, into his office in the ',
+              refs.locations.fajanet_guildhall,
+              '. Behind ',
+              refs.pcs.auren,
+              ' he closes a door that was not there.',
+            ],
+          ],
+        },
+        { speaker: refs.npcs.light_13th_marshal, say: [['That was not you reaching.']] },
+        {
+          note: [
+            [
+              'He says it looking at the arm. He now knows that something speaks through the ',
+              refs.items.dagger_of_the_zodiac_signs,
+              '. He does not say what it is.',
             ],
           ],
         },
@@ -597,7 +749,7 @@ export default createScene({
       onlyIf: [
         [
           refs.pcs.auren,
-          ' wants to be saved and has a perfect memory, by his own answer or by the tells in his answers.',
+          ' has a perfect memory, by his own answer or by the tells in his answers.',
         ],
       ],
       lines: [
@@ -605,7 +757,9 @@ export default createScene({
           note: [
             [
               refs.npcs.light_13th_marshal,
-              ' names his price before he lifts a finger: he saves him, but the perfect memory must be disabled. Nothing ',
+              ' names his price now that ',
+              refs.pcs.auren,
+              ' is safe: the perfect memory must be disabled. Nothing ',
               refs.pcs.auren,
               ' already remembers is taken: he only loses the ability to record everything perfectly from now on.',
             ],
@@ -654,7 +808,7 @@ export default createScene({
               ' only watches, and makes a note of it.',
             ],
             [
-              'On a fail, or if he refused the price, ',
+              'On a fail, or if he said yes to the dark, ',
               refs.npcs.light_13th_marshal,
               ' does it to him.',
             ],
@@ -669,11 +823,7 @@ export default createScene({
             [
               'The statement catches ',
               refs.pcs.auren,
-              '’s mind in a loop and holds him for a moment. If he refused the price, he first makes a DC 18 ',
-              refs.rules.cha,
-              ' ',
-              refs.rules.saving_throw,
-              ' to keep it out. ',
+              '’s mind in a loop and holds him for a moment. ',
               refs.npcs.light_13th_marshal,
               ' uses the moment to reach into his mind and bring in just enough chaos that from now on he no longer records everything perfectly, so that what he sees next is of no use to ',
               refs.npcs.the_father,
@@ -686,15 +836,9 @@ export default createScene({
             [
               'If ',
               refs.pcs.auren,
-              ' refused the price and wins that ',
-              refs.rules.cha,
-              ' ',
-              refs.rules.saving_throw,
-              ', he keeps the perfect recording, and ',
+              ' refuses the price, ',
               refs.npcs.light_13th_marshal,
-              ' lets go of him. He steps back into the dark and leaves him outside. The shadow takes ',
-              refs.pcs.auren,
-              ', and he dies.',
+              ' does not argue. He puts down his pen. Roll for initiative: see the duel below.',
             ],
           ],
         },
@@ -706,7 +850,7 @@ export default createScene({
               ' has been accused of not telling the whole truth.',
             ],
             [
-              'Either way the perfect recording stops, and everything he already remembers stays. What the saves decide is who does it: ',
+              'Everything he already remembers stays. What the save decides is who switches the recording off: ',
               refs.pcs.auren,
               ' choosing for himself is the first step toward becoming human by his own hand. The DC 15 is a proposal.',
             ],
@@ -719,9 +863,7 @@ export default createScene({
         },
         {
           note: [
-            [
-              'He says this as the price of saving him, before he pulls him in. The wording is a draft: it gives the vibe and is not finished yet.',
-            ],
+            ['The wording is a draft: it gives the vibe and is not finished yet.'],
             [
               'His reason, which he does not give on the walk: he answers it only if ',
               refs.pcs.auren,
@@ -735,125 +877,141 @@ export default createScene({
               refs.pcs.jim,
               ' who can be replaced is killed.',
             ],
+          ],
+        },
+      ],
+    },
+    {
+      title: 'The duel over his memory',
+      onlyIf: [[refs.pcs.auren, ' refuses to give up his perfect memory.']],
+      fight: {
+        opponents: [{ creature: refs.npcs.light_13th_marshal }],
+        tactics: [
+          [
+            refs.npcs.light_13th_marshal,
+            ' wants the memory, not a corpse. He makes two Necrotic Burst attacks on his turn instead of three, and never uses Blight or Circle of Death.',
+          ],
+          [
+            'The duel lasts three rounds at most. If ',
+            refs.pcs.auren,
+            ' is still standing at the end of the third, he has won.',
+          ],
+          [
+            'At 0 ',
+            refs.rules.hit_points,
+            ' he does not make death saves: ',
+            refs.npcs.light_13th_marshal,
+            ' catches him and it is over. ',
+            refs.pcs.auren,
+            ' can also give in at any moment.',
+          ],
+          [
+            'The room is full of paper, and every sheet is somebody. When a blast such as Thunderwave would hit the shelves, ',
+            refs.npcs.light_13th_marshal,
+            ' throws himself in front of them and makes only one attack on his next turn.',
+          ],
+        ],
+      },
+      lines: [
+        {
+          speaker: refs.npcs.light_13th_marshal,
+          say: [['I had hoped you would choose it yourself.']],
+        },
+        { speaker: refs.npcs.light_13th_marshal, say: [['Mind the papers.']] },
+        {
+          note: [
             [
-              'If ',
+              'The papers are a hint ',
               refs.pcs.auren,
-              ' refuses, ',
+              ' can use, and a question for him: they clearly matter more to ',
               refs.npcs.light_13th_marshal,
-              ' still tries to save him by force. Only if ',
+              ' than he does himself. He does not explain why.',
+            ],
+          ],
+        },
+        {
+          note: [
+            [
+              'A player should know what he is fighting for. Tell him before the first roll: “He is not trying to kill you. Stay on your feet for three rounds and you keep it.”',
+            ],
+          ],
+        },
+      ],
+      outcomes: [
+        {
+          icon: 'gi/GiLaurels',
+          when: [[refs.pcs.auren, ' is still standing after three rounds.']],
+          response: [
+            [
+              refs.npcs.light_13th_marshal,
+              ' lowers his hand, out of breath. “Then we are not finished, you and I.” ',
               refs.pcs.auren,
-              ' also beats the paradox is he left to the shadow.',
+              ' keeps the perfect memory, and ',
+              refs.npcs.light_13th_marshal,
+              ' does not trust him with it. The conflict between them starts here.',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiFalling',
+          when: [[refs.pcs.auren, ' drops, or gives in.']],
+          response: [
+            [
+              '“Everything I tell you is a lie.” The perfect recording stops, and everything he already remembers stays.',
+            ],
+            [
+              refs.npcs.light_13th_marshal,
+              ' gives him all his ',
+              refs.rules.hit_points,
+              ' back before he sends him home, and looks older for it.',
             ],
           ],
         },
       ],
     },
     {
-      title: 'Saved, or alone in the dark',
+      title: 'Back before dawn',
       lines: [
         {
           note: [
             ['However the night went, ', refs.npcs.light_13th_marshal, ' still answers nothing.'],
           ],
         },
-      ],
-      outcomes: [
         {
-          icon: 'gi/GiSurprised',
-          when: [[refs.npcs.light_13th_marshal, ' saves ', refs.pcs.auren, '.']],
-          response: [
+          do: [
             [
               refs.npcs.light_13th_marshal,
-              ' pulls ',
-              refs.pcs.auren,
-              ' in, and the shadows draw back. He walks him to the ',
+              ' sends him back through the booth of the ',
               refs.locations.fajanet_guildhall,
-              ' and sends him back through the booth.',
-            ],
-            [
-              'Nightfall in ',
+              '. Nightfall in ',
               refs.locations.fajanet,
               ' is dawn in ',
               refs.locations.rustmoor,
               ': ',
               refs.pcs.auren,
-              ' steps out of the booth before the others wake, and is with the party for their second day there.',
+              ' steps out before the others wake, and is with the party for their second day there.',
             ],
+          ],
+        },
+        {
+          note: [
             [
               refs.pcs.auren,
-              ' has passed. Now ',
+              ' has passed the walk. Now ',
               refs.npcs.light_13th_marshal,
               ' will answer, once the party comes to ask: ',
               refs.scenes.questions_for_light,
               '.',
             ],
+          ],
+        },
+        {
+          note: [
             [
               'The fear he showed still counts. If it came too early or too big, ',
               refs.npcs.light_13th_marshal,
-              ' saves him anyway, but he has noted it.',
+              ' has noted it.',
             ],
-          ],
-        },
-        {
-          icon: 'gi/GiShadowGrasp',
-          when: [[refs.pcs.auren, ' refused the price and beat the paradox.']],
-          response: [
-            [
-              refs.npcs.light_13th_marshal,
-              ' leaves him outside, and the shadow takes him. ',
-              refs.pcs.auren,
-              ' dies: the shadow kills him and takes him into the ',
-              refs.locations.shadow_realm,
-              '.',
-            ],
-          ],
-        },
-        {
-          icon: 'gi/GiDoubleFaceMask',
-          when: [[refs.pcs.auren, ' never asks to be saved.']],
-          response: [
-            [
-              refs.npcs.light_13th_marshal,
-              ' stays out of sight. ',
-              refs.pcs.auren,
-              ' makes a ',
-              refs.rules.wis,
-              ' ',
-              refs.rules.saving_throw,
-              ' against the voices, and the tentacles come for him. He can still call for help at any moment.',
-            ],
-          ],
-          followUps: [
-            {
-              icon: 'gi/GiSunrise',
-              when: [[refs.pcs.auren, ' holds out on his own: fighting, hiding or resisting.']],
-              response: [
-                [
-                  'He does not have to last the whole night. Once he has held out long enough, ',
-                  refs.npcs.light_13th_marshal,
-                  ' steps out of the dark as if nothing happened, asks how the walk was, and walks him to the booth.',
-                ],
-                [
-                  'The whole visit lasts only a few hours. ',
-                  refs.pcs.auren,
-                  ' is back in ',
-                  refs.locations.rustmoor,
-                  ' before the party wakes.',
-                ],
-              ],
-            },
-            {
-              icon: 'gi/GiShadowGrasp',
-              when: [['The shadow takes ', refs.pcs.auren, '.']],
-              response: [
-                [
-                  refs.pcs.auren,
-                  ' has not passed the walk, and he dies: the shadow kills him and takes him into the ',
-                  refs.locations.shadow_realm,
-                  '.',
-                ],
-              ],
-            },
           ],
         },
       ],

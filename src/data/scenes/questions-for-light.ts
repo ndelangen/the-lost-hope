@@ -310,7 +310,7 @@ export default createScene({
       when: [
         [
           refs.pcs.auren,
-          ' asks why his perfect memory had to be switched off (',
+          ' asks why his perfect memory had to go, switched off or not (',
           refs.scenes.light_walks_auren_through_fajanet,
           ').',
         ],
@@ -337,6 +337,11 @@ export default createScene({
         ['“I have not written all these years to make this last.'],
         ['“So it had to go. For his sake, and for mine.”'],
         [
+          'If ',
+          refs.pcs.auren,
+          ' won the duel and still has it, he ends instead: “So it has to go. For his sake, and for mine. I have not changed my mind.”',
+        ],
+        [
           'The other room belongs to ',
           refs.npcs.the_father,
           '. The one no longer needed is ',
@@ -347,45 +352,6 @@ export default createScene({
           refs.npcs.light_13th_marshal,
           ' could stop writing and lose no one, but the Dust would then flow forever, and his plan needs the world to pay the price and give it up.',
         ],
-      ],
-    },
-    {
-      icon: 'gi/GiShadowGrasp',
-      when: [
-        [
-          'The shadow took ',
-          refs.pcs.auren,
-          ' on the walk (',
-          refs.scenes.light_walks_auren_through_fajanet,
-          '), and they ask where he is.',
-        ],
-      ],
-      response: [
-        ['He does not raise it himself. Asked, he says: “The shadow took him. I let it.”'],
-      ],
-      followUps: [
-        {
-          icon: 'gi/GiConversation',
-          when: [['They ask why.']],
-          response: [
-            [
-              '“He would not let me switch off his perfect memory, and I could not let it fall into the wrong hands. Now I know what he was.”',
-            ],
-          ],
-        },
-        {
-          icon: 'gi/GiSecretBook',
-          when: [['They ask what he was, or what Light knows of him.']],
-          response: [
-            [
-              'His books hold what the guild tracks on anyone it deals with: who ',
-              refs.pcs.auren,
-              ' was, what he did, and the intel and operations he touched. They hold nothing that kept him from getting lost: ',
-              refs.pcs.auren,
-              ' never used Arcane Dust, and the shadow only kills and takes people. He answers each question truthfully from those records and from what he saw on the walk. It costs him nothing to say.',
-            ],
-          ],
-        },
       ],
     },
   ],

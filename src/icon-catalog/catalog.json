@@ -137257,6 +137257,7 @@
       "usedIn": [
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
+        "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/taking-back-a-battle-cruiser.ts",
         "src/data/scenes/the-mist-storm.ts",
         "src/lib/outcome-icons.tsx"
@@ -170215,6 +170216,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/laurels.html",
       "usedIn": [
         "src/data/quests/make-abraham-known-among-his-peers.ts",
+        "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/data/scenes/two-crews-one-crystal.ts",
@@ -208788,6 +208790,7 @@
       "usedIn": [
         "src/data/scenes/four-stomps-under-the-moon.ts",
         "src/data/scenes/garran-comes-for-the-cruiser.ts",
+        "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/lib/outcome-icons.tsx"
       ]
     },
@@ -213738,8 +213741,6 @@
         "src/data/npcs/light-13th-marshal.ts",
         "src/data/npcs/sergeant-collins.ts",
         "src/data/npcs/silas-wren.ts",
-        "src/data/scenes/light-walks-auren-through-fajanet.ts",
-        "src/data/scenes/questions-for-light.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/event-icons.tsx",
         "src/lib/location-icons.tsx",
@@ -232525,7 +232526,6 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/surprised.html",
       "usedIn": [
         "src/data/scenes/leaving-the-sky-islands.ts",
-        "src/data/scenes/light-walks-auren-through-fajanet.ts",
         "src/data/scenes/the-working-folk-of-the-caves.ts",
         "src/lib/outcome-icons.tsx"
       ]

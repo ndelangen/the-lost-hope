@@ -162,6 +162,15 @@ export default createArc({
       ],
       notes: [
         [
+          'If ',
+          refs.pcs.auren,
+          ' wins the duel over his perfect memory, he keeps it and ',
+          refs.npcs.light_13th_marshal,
+          ' does not trust him with it. The danger from ',
+          refs.npcs.the_father,
+          ' then stays open.',
+        ],
+        [
           'Not worked out yet: if the player takes up the arc of becoming more human, the DM wants pointers on how to make that happen.',
         ],
       ],
