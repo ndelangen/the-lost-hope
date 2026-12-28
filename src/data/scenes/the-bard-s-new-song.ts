@@ -4,8 +4,14 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'The bard’s new song',
-  location: refs.locations.rustmoor,
-  illustrations: ['/assets/scenes/the-bard-s-new-song.webp'],
+  location: refs.locations.the_last_rivet,
+  battleMaps: [refs.locations.the_last_rivet, refs.locations.the_last_rivet_upstairs],
+  illustrations: [
+    '/assets/scenes/the-bard-s-new-song.webp',
+    '/assets/scenes/the-stranger-in-the-corner.webp',
+    '/assets/scenes/ilsa-bluffs-in-the-tavern.webp',
+    '/assets/scenes/cassian-and-the-blank-page.webp',
+  ],
   handouts: ['still_alive'],
   npcs: [
     refs.npcs.tobin_reedwhistle,
@@ -20,9 +26,11 @@ export default createScene({
       refs.locations.rustmoor,
       ', after ',
       refs.scenes.bob_returns_cassian_s_ring,
-      ', while they kill time before the maze at midnight. They end up in a tavern. ',
+      ', while they kill time before the maze at midnight. They end up in ',
+      refs.locations.the_last_rivet,
+      '. ',
       refs.npcs.tobin_reedwhistle,
-      ' is on a small platform by the front door with a new song called “Still Alive”, written last night.',
+      ' is on the small platform by the front door with a new song called “Still Alive”, written last night.',
     ],
     [
       'What the party does not know: the song is a message from ',
@@ -50,6 +58,16 @@ export default createScene({
     {
       title: 'A silver for a song',
       lines: [
+        {
+          do: [
+            [
+              'Describe the taproom: the long bar, the round tables, the fire in the hearth, and the potted flower beside it.',
+            ],
+          ],
+        },
+        {
+          note: [['The flower will be important later. Mention it once, in passing, and move on.']],
+        },
         {
           do: [
             [
@@ -109,6 +127,7 @@ export default createScene({
     },
     {
       title: 'Still Alive',
+      illustrations: ['/assets/scenes/the-bard-s-new-song.webp'],
       lines: [
         {
           note: [
@@ -244,11 +263,12 @@ export default createScene({
     },
     {
       title: 'The stranger in the corner',
+      illustrations: ['/assets/scenes/the-stranger-in-the-corner.webp'],
       lines: [
         {
           do: [
             [
-              'Through the whole song every face was turned to the bard, except one. In the far corner a grey-haired dock woman in an oilskin coat was watching the party instead. The drink in front of her is still full.',
+              'Through the whole song every face was turned to the bard, except one. At the small table in the far corner, beyond the bar, a grey-haired dock woman in an oilskin coat was watching the party instead. The drink in front of her is still full.',
             ],
           ],
         },
@@ -424,6 +444,7 @@ export default createScene({
     },
     {
       title: 'You want to fight? Here?',
+      illustrations: ['/assets/scenes/ilsa-bluffs-in-the-tavern.webp'],
       onlyIf: [['The party threatens ', refs.npcs.ilsa_corrow, ' or is about to attack her.']],
       lines: [
         {
@@ -562,6 +583,7 @@ export default createScene({
     },
     {
       title: 'I’ll be seeing you',
+      illustrations: ['/assets/scenes/cassian-and-the-blank-page.webp'],
       onlyIf: [[refs.npcs.ilsa_corrow, ' leaves without a fight.']],
       lines: [
         {

@@ -92405,7 +92405,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/bed-lamp.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-last-rivet-upstairs.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBee",
@@ -92664,7 +92667,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/beer-horn.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-last-rivet.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBeerStein",

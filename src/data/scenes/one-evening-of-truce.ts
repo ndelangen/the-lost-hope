@@ -3,7 +3,9 @@ import { create as createScene } from '#/definitions/scene.ts'
 
 export default createScene({
   name: 'One evening of truce',
-  location: refs.locations.rustmoor,
+  location: refs.locations.the_last_rivet,
+  battleMaps: [refs.locations.the_last_rivet],
+  illustrations: ['/assets/scenes/one-evening-of-truce.webp'],
   npcs: [refs.npcs.ilsa_corrow],
   setup: [
     [
@@ -15,7 +17,9 @@ export default createScene({
       refs.scenes.the_bard_s_new_song,
       '). Play it on a quiet evening of his choice, not on the evening of ',
       refs.scenes.fix_s_last_delivery,
-      '. She picks the place: the same tavern and the same corner table. If the party has left ',
+      '. She picks the place: ',
+      refs.locations.the_last_rivet,
+      ', at the same corner table. If the party has left ',
       refs.locations.rustmoor,
       ', any crowded tavern will do.',
     ],
@@ -29,6 +33,7 @@ export default createScene({
   beats: [
     {
       title: 'The same table',
+      illustrations: ['/assets/scenes/one-evening-of-truce.webp'],
       lines: [
         {
           do: [

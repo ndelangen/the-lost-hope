@@ -426,7 +426,7 @@ export default createScene({
     },
     {
       icon: 'gi/GiNightSleep',
-      when: [['Afterwards the party goes to bed at the tavern.']],
+      when: [['Afterwards the party goes to bed at ', refs.locations.the_last_rivet, '.']],
       response: [
         [
           refs.pcs.auren,

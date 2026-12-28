@@ -476,6 +476,8 @@ export const refs = {
     flying_bazaar_kitchen: ref('location', 'flying_bazaar_kitchen'),
     foundry_nine: ref('location', 'foundry_nine'),
     rustmoor: ref('location', 'rustmoor'),
+    the_last_rivet: ref('location', 'the_last_rivet'),
+    the_last_rivet_upstairs: ref('location', 'the_last_rivet_upstairs'),
     rustmoor_guildhall: ref('location', 'rustmoor_guildhall'),
     rustmoor_guildhall_booth: ref('location', 'rustmoor_guildhall_booth'),
     rustmoor_guildhall_bunk_room: ref('location', 'rustmoor_guildhall_bunk_room'),
