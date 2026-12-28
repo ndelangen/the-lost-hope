@@ -63,7 +63,7 @@ export default createScene({
           do: [
             [
               refs.npcs.tobin_reedwhistle,
-              ' unfolds a small pipe, lights it, and looks the party over above the bowl without much interest. Something in the bowl glitters silver, and the smoke smells sweet and faintly of metal.',
+              ' takes a brass ball out of his coat. It clicks open, segment by segment, into a small clockwork pipe. He lights it and looks the party over above the bowl without much interest. Something in the bowl glitters silver, and the smoke smells sweet and faintly of metal.',
             ],
           ],
         },
