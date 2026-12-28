@@ -114236,7 +114236,7 @@
         "label": "SRD 5.1",
         "edition": "2014 fifth edition",
         "status": "Published rules",
-        "player": [],
+        "player": [{ "title": "Item details", "lines": ["Weight · 0.5 lb."] }],
         "gm": [],
         "typed": {
           "magicItem": {

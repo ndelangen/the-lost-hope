@@ -126,6 +126,8 @@ export function BagsNow({
         count: tile.single ? 1 : tile.count,
         stays: [
           dropKey(owner, tile.place),
+          // A container can't go into itself.
+          ...(tile.container ? [dropKey(owner, tile.id)] : []),
           // What is on its owner stays there when dropped on their face.
           ...(loose ? [dropKey(owner)] : []),
           // Only the grouping by container shows where things are, so only there a drop on the
@@ -378,8 +380,10 @@ export function BagsNow({
       <aside className="lg:border-border grid gap-4 lg:sticky lg:top-[4.5rem] lg:border-l lg:pl-5">
         <section
           aria-label="Holding area"
+          data-bag={holding.owner}
+          tabIndex={-1}
           data-drop-owner={holdingKey}
-          className={cn('grid gap-2 rounded-lg', over(holdingKey) && taking)}
+          className={cn('grid gap-2 rounded-lg outline-none', over(holdingKey) && taking)}
         >
           <h2 className="flex items-center gap-1.5 text-sm font-semibold">
             <Hand aria-hidden className="size-4" /> Holding area
@@ -466,8 +470,14 @@ function BagSection({
   return (
     <section
       aria-label={`${bag.name}’s bag`}
+      data-bag={bag.owner}
+      tabIndex={-1}
       {...(drop ? { 'data-drop-owner': drop } : {})}
-      className={cn('grid gap-3', !first && 'border-border border-t pt-5', takes && taking)}
+      className={cn(
+        'grid gap-3 outline-none',
+        !first && 'border-border border-t pt-5',
+        takes && taking,
+      )}
     >
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="text-lg leading-none font-semibold">

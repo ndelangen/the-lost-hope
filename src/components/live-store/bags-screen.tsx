@@ -49,6 +49,9 @@ import {
   changeList,
   changeRowId,
   handCoins,
+  deedsFrom,
+  deedsText,
+  goneAfter,
   handItem,
   idAfterMove,
   itemFactsOf,
@@ -60,10 +63,12 @@ import {
   setCount,
   undoOf,
   type Deed,
+  type DoneDeed,
   type Holder,
 } from '#/lib/dm-bags'
 import { goneFromLog, holdersById, type ItemStory } from '#/lib/dm-item-stories'
 import { ItemIcon } from '#/lib/item-icons'
+import { LIVE_STORE_URL } from '#/lib/live-store/deployment'
 import {
   fetchPlayFile,
   PLAY_CATALOGUE_ABOUTS_PATH,
@@ -88,17 +93,22 @@ const NAMES = Object.fromEntries(ALL.map((owner) => [owner.key, owner.short]))
 
 const NO_COINS = { cp: 0, sp: 0, gp: 0, pp: 0 }
 
+/** What a refused Undo adds, once its change is off the list. */
+const NO_UNDO = 'It can no longer be undone from here; Changes can still take it back.'
+
 /** The changes list before there is anything to list. */
 const NO_CHANGES = changeList([], [], NAMES, itemFactsOf(undefined), false)
 
-/** Where the DM's last changes wait between pages, so Undo still works after a visit elsewhere. */
-const UNDO_KEY = 'dm-bags-undo'
+/**
+ * Where the DM's last changes wait between pages, so Undo still works after a visit elsewhere. One
+ * list for each store, so changes made on one are never undone on another.
+ */
+const UNDO_KEY = `dm-bags-undo:${LIVE_STORE_URL}`
 
 /** The changes this browser tab can still undo, oldest first. */
 function rememberedDeeds(): readonly Done[] {
   try {
-    const kept: unknown = JSON.parse(sessionStorage.getItem(UNDO_KEY) ?? '[]')
-    return Array.isArray(kept) ? kept : []
+    return deedsFrom(sessionStorage.getItem(UNDO_KEY))
   } catch {
     return []
   }
@@ -106,8 +116,7 @@ function rememberedDeeds(): readonly Done[] {
 
 function rememberDeeds(deeds: readonly Done[]) {
   try {
-    // A long evening's changes need not all stay undoable.
-    sessionStorage.setItem(UNDO_KEY, JSON.stringify(deeds.slice(-30)))
+    sessionStorage.setItem(UNDO_KEY, deedsText(deeds))
   } catch {
     // Without storage Undo only lasts as long as the page.
   }
@@ -168,13 +177,7 @@ export function BagsScreen(props: Props) {
   )
 }
 
-type Done = {
-  writes: BagWrite[]
-  said: string
-  logged: (string | null)[]
-  /** The open card's entry before and after a move that renamed it, so Undo takes the card back. */
-  pick?: { before: string; after: string }
-}
+type Done = DoneDeed
 
 function Bags({ search, onSearch, sessions, stories }: Props) {
   const sheets = useQuery(api.sheets.all)
@@ -195,7 +198,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
 
   useEffect(() => {
     void fetchPlayFile<PlayCatalogue>(PLAY_CATALOGUE_PATH).then(setCatalogue)
-    // The pictures and kinds; the bags show with stand-ins until they are here.
+    // The pictures and kinds: the slots wait for them, or they would draw twice in two orders.
     void fetchPlayFile<CatalogueLooks>(PLAY_CATALOGUE_LOOKS_PATH).then(setPictures)
   }, [])
   // What each item is, as the players' bag says it: a large file, read once a card is open.
@@ -280,7 +283,7 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     [lines, newest, facts],
   )
 
-  if (!sheets || !holds || !entries || !catalogue)
+  if (!sheets || !holds || !entries || !catalogue || !pictures)
     return <p className="text-muted-foreground text-sm">Connecting to the sheets…</p>
 
   const holder = (owner: string) => holders.get(owner)
@@ -295,8 +298,12 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
     pick?: { before: string; after: string },
   ) => {
     const refusal = refusalOf(writes, everyHolder)
+    if (refusal && undone) return forget(undone, `${refusal} ${NO_UNDO}`)
     if (refusal) return setSaid({ text: refusal, refused: true })
     if (undone) undoing.current = true
+    // An action that ends the picked entry (all given, removed, counted to none) ends its card.
+    const ended =
+      !pick && !undone && picked && goneAfter(writes, everyHolder, picked.owner, picked.id)
     send({
       writes: writes.map(({ owner, change, other, undoes }) => ({
         ...storedSides({ owner, ...(other ? { other } : {}) }),
@@ -308,9 +315,14 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
       .then((logged) => {
         setSaid({ text })
         // A stack is named after its place: its open card follows it there, and back on Undo.
-        if (pick) onSearch({ pick: pick.after })
+        if (pick && search.pick === pick.before) onSearch({ pick: pick.after })
         if (undone?.pick && search.pick === undone.pick.after)
           onSearch({ pick: undone.pick.before })
+        if (ended) {
+          onSearch({ pick: undefined })
+          // The keyboard stays in the bag the entry was in.
+          document.querySelector<HTMLElement>(`[data-bag="${CSS.escape(picked.owner)}"]`)?.focus()
+        }
         setDone((before) => {
           const next = undone
             ? before.filter((deed) => deed !== undone)
@@ -319,12 +331,24 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
           return next
         })
       })
-      .catch(() =>
-        setSaid({ text: 'That didn’t save. Nothing was changed. Try it again.', refused: true }),
-      )
+      .catch(() => {
+        // A change waits while the connection is down, so a failure is the store's refusal.
+        if (undone) forget(undone, `The store refused that. ${NO_UNDO}`)
+        else
+          setSaid({ text: 'That didn’t save. Nothing was changed. Try it again.', refused: true })
+      })
       .finally(() => {
         if (undone) undoing.current = false
       })
+  }
+  /** Takes a change off Undo's list for good and says why, so the older ones can be reached. */
+  const forget = (deed: Done, text: string) => {
+    setDone((before) => {
+      const next = before.filter((candidate) => candidate !== deed)
+      rememberDeeds(next)
+      return next
+    })
+    setSaid({ text, refused: true })
   }
   const act = (deed: Deed | undefined) => {
     if (!deed) return
@@ -343,17 +367,16 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         // oxlint-disable-next-line no-underscore-dangle -- Convex names every document's id `_id`
         line.entries.some((entry) => logged.has(entry._id)),
     )
-    if (partlyBack) {
-      setDone((before) => {
-        const next = before.filter((deed) => deed !== last)
-        rememberDeeds(next)
-        return next
-      })
-      return setSaid({
-        text: 'Part of that was already taken back in Changes, so it can’t be undone from here.',
-        refused: true,
-      })
-    }
+    if (partlyBack)
+      return forget(
+        last,
+        'Part of that was already taken back in Changes, so it can’t be undone from here.',
+      )
+    // A log that no longer has the change is another store's, or one that was reset.
+    // oxlint-disable-next-line no-underscore-dangle -- Convex names every document's id `_id`
+    const known = new Set(entries.map((entry) => entry._id))
+    if (last.logged.some((id) => id !== null && !known.has(id)))
+      return forget(last, 'That change is no longer in the log, so it can’t be undone.')
     write(undoOf(last.writes, last.logged), `Undone: ${last.said}`, last)
   }
   const on = (owner: string, deedOf: (held: Holder) => Deed | undefined) => {
@@ -439,8 +462,9 @@ function Bags({ search, onSearch, sessions, stories }: Props) {
         if (!into) return { refused: 'It can’t go there: a container can’t go inside itself.' }
         const deed = moveInBag(held, id, into, kindOf(owner, id))
         const before = `${owner}|${id}`
-        const after = `${owner}|${idAfterMove(held, id, to)}`
-        if ('refused' in deed || search.pick !== before || after === before) return deed
+        const kind = kindOf(owner, id)
+        const after = `${owner}|${idAfterMove(held, id, to, Boolean(kind.container))}`
+        if ('refused' in deed || after === before) return deed
         write(deed.writes, deed.said, undefined, { before, after })
         return undefined
       }),

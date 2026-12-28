@@ -17,6 +17,9 @@ import {
   changeList,
   changeCoins,
   handCoins,
+  deedsFrom,
+  deedsText,
+  goneAfter,
   handItem,
   idAfterMove,
   itemFactsOf,
@@ -139,10 +142,43 @@ describe('the board', () => {
   })
 
   it('says what id an entry has after a move: a stack is named after its place', () => {
-    const bag = holder('auren', [held(torch, 2), { ...held(pack), id: 'c1' }], 0)
-    expect(idAfterMove(bag, stackId(torch, ON_YOU), 'c1')).toBe(stackId(torch, 'c1'))
-    expect(idAfterMove(bag, 'c1', 'c2')).toBe('c1')
-    expect(idAfterMove(bag, 'gone', 'c1')).toBe('gone')
+    // The crown is a container that was stored under a stack's id; a move keeps that id.
+    const bag = holder('auren', [held(torch, 2), { ...held(pack), id: 'c1' }, held(crown)], 0)
+    expect(idAfterMove(bag, stackId(torch, ON_YOU), 'c1', false)).toBe(stackId(torch, 'c1'))
+    expect(idAfterMove(bag, 'c1', 'c2', true)).toBe('c1')
+    expect(idAfterMove(bag, stackId(crown, ON_YOU), 'c1', true)).toBe(stackId(crown, ON_YOU))
+    expect(idAfterMove(bag, 'gone', 'c1', false)).toBe('gone')
+  })
+
+  it('says whether a change leaves a bag without an entry', () => {
+    const bag = holder('auren', [held(torch, 2)], 0)
+    const id = stackId(torch, ON_YOU)
+    const take = (by: number) => [
+      { owner: 'auren', change: { items: [{ id, item: torch, in: ON_YOU, by }] }, undo: {} },
+    ]
+    expect(goneAfter(take(-2), [bag], 'auren', id)).toBe(true)
+    expect(goneAfter(take(-1), [bag], 'auren', id)).toBe(false)
+    expect(goneAfter(take(-2), [bag], 'devan', id)).toBe(true)
+    expect(goneAfter([], [bag], 'auren', id)).toBe(false)
+  })
+
+  it('keeps Undo’s list as text and reads back only a list of its own version and shape', () => {
+    const deed = {
+      writes: [{ owner: 'auren', change: { coins: { gp: 1 } }, undo: { coins: { gp: -1 } } }],
+      said: 'Gave Auren 1 gp.',
+      logged: ['log1', null],
+      pick: { before: 'auren|a', after: 'auren|b' },
+    }
+    expect(deedsFrom(deedsText([deed]))).toEqual([deed])
+    expect(deedsFrom(deedsText(Array.from({ length: 40 }, () => deed)))).toHaveLength(30)
+    expect(deedsFrom(null)).toEqual([])
+    expect(deedsFrom('not json')).toEqual([])
+    // An older page's plain list, another version, and an entry of another shape.
+    expect(deedsFrom(JSON.stringify([deed]))).toEqual([])
+    expect(deedsFrom(JSON.stringify({ version: 0, deeds: [deed] }))).toEqual([])
+    expect(deedsFrom(JSON.stringify({ version: 1, deeds: [deed, { said: 'old shape' }] }))).toEqual(
+      [],
+    )
   })
 
   it('narrows to a name', () => {

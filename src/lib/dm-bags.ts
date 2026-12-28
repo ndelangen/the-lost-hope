@@ -506,11 +506,13 @@ export function moveInBag(
 
 /**
  * The id an entry has once it is moved to `place`: a stack is named after where it is, a container
- * keeps its own id.
+ * keeps its own id, also one that was stored under a stack's.
  */
-export function idAfterMove(holder: Holder, id: string, place: string): string {
+export function idAfterMove(holder: Holder, id: string, place: string, container: boolean): string {
   const entry = holder.inventory.find((candidate) => candidate.id === id)
-  return entry && entry.id === stackId(entry.item, entry.in) ? stackId(entry.item, place) : id
+  return entry && !container && entry.id === stackId(entry.item, entry.in)
+    ? stackId(entry.item, place)
+    : id
 }
 
 /** Attunes a PC to an item they hold, or ends it. */
@@ -646,6 +648,76 @@ export function refusalOf(
     }
   }
   return undefined
+}
+
+/** Whether the writes, once the store takes them, leave `owner`'s bag without the entry `id`. */
+export function goneAfter(
+  writes: readonly BagWrite[],
+  bags: readonly Holder[],
+  owner: string,
+  id: string,
+): boolean {
+  const bag = bags.find((candidate) => candidate.owner === owner)
+  if (!bag) return true
+  const sheet = { ...freshSheet(0), inventory: [...bag.inventory], coins: { ...bag.coins } }
+  try {
+    const after = writes
+      .filter((write) => write.owner === owner)
+      .reduce((current, write) => applyChange(current, write.change, 0), sheet)
+    return !after.inventory.some((entry) => entry.id === id)
+  } catch {
+    // A change the store refuses changes nothing.
+    return !bag.inventory.some((entry) => entry.id === id)
+  }
+}
+
+/** A change the DM made on the bags page, as Undo keeps it between pages. */
+export type DoneDeed = {
+  writes: BagWrite[]
+  said: string
+  /** The log entries the store wrote for it, one for each write. */
+  logged: (string | null)[]
+  /** The entry's place in the URL before and after a move that renamed it. */
+  pick?: { before: string; after: string }
+}
+
+/** Raised when the kept shape changes, so a list kept by an older page is dropped. */
+const DEEDS_VERSION = 1
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null
+
+const isDeed = (value: unknown): value is DoneDeed =>
+  isRecord(value) &&
+  typeof value.said === 'string' &&
+  Array.isArray(value.logged) &&
+  value.logged.every((id) => id === null || typeof id === 'string') &&
+  Array.isArray(value.writes) &&
+  value.writes.every(
+    (write) =>
+      isRecord(write) &&
+      typeof write.owner === 'string' &&
+      isRecord(write.change) &&
+      isRecord(write.undo),
+  ) &&
+  (value.pick === undefined ||
+    (isRecord(value.pick) &&
+      typeof value.pick.before === 'string' &&
+      typeof value.pick.after === 'string'))
+
+/** The kept list as text. Only the last few stay: a long evening need not all be undoable. */
+export const deedsText = (deeds: readonly DoneDeed[]) =>
+  JSON.stringify({ version: DEEDS_VERSION, deeds: deeds.slice(-30) })
+
+/** Reads a kept list back; anything that is not one, or is of another version, gives none. */
+export function deedsFrom(text: string | null): DoneDeed[] {
+  try {
+    const kept: unknown = JSON.parse(text ?? 'null')
+    if (!isRecord(kept) || kept.version !== DEEDS_VERSION || !Array.isArray(kept.deeds)) return []
+    return kept.deeds.every(isDeed) ? kept.deeds : []
+  } catch {
+    return []
+  }
 }
 
 /** A new container's id, as the player sheet names them. */

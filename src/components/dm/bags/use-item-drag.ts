@@ -50,8 +50,8 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
   const start = useCallback((event: ReactPointerEvent<HTMLElement>, source: DragSource) => {
     if (event.button !== 0 || event.pointerType !== 'mouse') return
     dragged.current = false
-    run.current += 1
-    const mine = run.current
+    // Set once the press becomes a drag: a plain click leaves an earlier drag's ending alone.
+    let mine = -1
     const slot = event.currentTarget
     const art = slot.querySelector<HTMLElement>('[data-art]') ?? slot
     const from = { x: event.clientX, y: event.clientY }
@@ -102,6 +102,8 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       if (!live) {
         if (Math.hypot(moved.clientX - from.x, moved.clientY - from.y) < SLACK) return
         live = true
+        run.current += 1
+        mine = run.current
         dragged.current = true
         half = art.getBoundingClientRect().width / 2
         if (ghost.current) {
@@ -157,7 +159,10 @@ export function useItemDrag(onDrop: (from: DragSource, to: string, amount: numbe
       if (pressed.key !== 'Escape') return
       stop.current?.()
       stop.current = undefined
-      setTimeout(() => (dragged.current = false), 0)
+      // The button is still down: the flag lasts until the click its release makes.
+      window.addEventListener('pointerup', () => setTimeout(() => (dragged.current = false), 0), {
+        once: true,
+      })
       fly(art, false, end)
     }
 
