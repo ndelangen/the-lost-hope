@@ -6,6 +6,7 @@ import { hpFraction, parseAmount } from '#/lib/encounter-focus'
 import { cn } from '#/lib/utils'
 
 import { useDensity } from './density'
+import { useHpFlash } from './flash'
 import { HpBar } from './hp-bar'
 import { ActionButton } from './icon-button'
 
@@ -40,6 +41,7 @@ export function HpControl({
   const parsed = parseAmount(amount)
   const fraction = hpFraction(live)
   const density = useDensity()
+  const box = useHpFlash<HTMLFieldSetElement>(live.hp)
   // Normal sizing on prep pages; combat focus doubles the targets.
   const scale =
     density === 'normal'
@@ -86,6 +88,7 @@ export function HpControl({
     >
       <div className="grid gap-1.5">
         <fieldset
+          ref={box}
           aria-label={`Hit points of ${name}`}
           className={cn(
             'border-border bg-card m-0 flex min-w-0 items-stretch overflow-hidden p-0',
