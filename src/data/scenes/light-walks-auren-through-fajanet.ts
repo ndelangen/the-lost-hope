@@ -940,14 +940,38 @@ export default createScene({
           when: [[refs.pcs.auren, ' drops, or gives in.']],
           response: [
             [
-              '“Everything I tell you is a lie.” The perfect recording stops, and everything he already remembers stays.',
-            ],
-            [
               refs.npcs.light_13th_marshal,
-              ' gives him all his ',
+              ' spares him. He catches ',
+              refs.pcs.auren,
+              ', gives him all his ',
               refs.rules.hit_points,
-              ' back before he sends him home, and looks older for it.',
+              ' back, and looks older for it. Then he sits down on the floor beside him and asks once more:',
             ],
+            ['“I could have taken it just now. I would still rather you gave it. Will you?”'],
+          ],
+          followUps: [
+            {
+              icon: 'gi/GiShakingHands',
+              when: [[refs.pcs.auren, ' gives it up himself.']],
+              response: [
+                [
+                  'No roll this time. He reaches into his own core and switches the perfect recording off. It was his own choice after all, and ',
+                  refs.npcs.light_13th_marshal,
+                  ' trusts him the more for it.',
+                ],
+              ],
+            },
+            {
+              icon: 'gi/GiCrossMark',
+              when: [[refs.pcs.auren, ' still refuses.']],
+              response: [
+                [
+                  '“Then I am sorry. Everything I tell you is a lie.” ',
+                  refs.npcs.light_13th_marshal,
+                  ' switches it off for him. Everything he already remembers stays, but the conflict between them starts here.',
+                ],
+              ],
+            },
           ],
         },
         {
