@@ -239,6 +239,26 @@ export default createArc({
       scene: refs.scenes.fix_s_last_delivery,
     },
     {
+      name: 'Light’s favour to Jim',
+      hook: [
+        [
+          refs.npcs.light_13th_marshal,
+          ' gives the party a grand quest: fulfil the favour he owes ',
+          refs.pcs.jim,
+          ', to be free from his past. How do they set him free?',
+        ],
+      ],
+      npcs: [refs.npcs.light_13th_marshal, refs.npcs.the_father],
+      events: [refs.events.n2_e011, refs.events.n2_e021],
+      notes: [
+        [
+          'A plot reveal, together with how the favours really work, which is in the background of ',
+          refs.npcs.light_13th_marshal,
+          '. Players can see quests, so this gets a quest record only once it has been revealed in play.',
+        ],
+      ],
+    },
+    {
       name: 'Still alive',
       hook: [
         [
