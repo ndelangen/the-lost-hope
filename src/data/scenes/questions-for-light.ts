@@ -306,6 +306,29 @@ export default createScene({
       ],
     },
     {
+      icon: 'gi/GiHand',
+      when: [
+        [
+          refs.pcs.auren,
+          ' asks about the ',
+          refs.items.dagger_of_the_zodiac_signs,
+          ' in his arm, or about what reached for it in the park (',
+          refs.scenes.light_walks_auren_through_fajanet,
+          ').',
+        ],
+      ],
+      response: [
+        [
+          '“It is far older than either of us, and it is looking for its master. He was a great wizard, and he is gone.',
+        ],
+        [
+          '“So it reaches for whatever feels most like him. The thing outside is only the strongest it has found so far.',
+        ],
+        ['“You were a wizard’s apprentice once. Give it a reason to look at you instead.”'],
+        ['That is all he knows of it. Who the wizard was is not decided.'],
+      ],
+    },
+    {
       icon: 'gi/GiMagnifyingGlass',
       when: [
         [

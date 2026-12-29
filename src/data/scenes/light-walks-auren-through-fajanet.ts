@@ -591,9 +591,9 @@ export default createScene({
         {
           note: [
             [
-              'This is the Shadow itself, speaking through the ',
+              'This is the Shadow itself. The ',
               refs.items.dagger_of_the_zodiac_signs,
-              '. Only ',
+              ' is not alive: it reaches for the strongest power in the night, and the Shadow uses that pull to get to him. Only ',
               refs.pcs.auren,
               ' sees and hears it. It is threatening and persuasive at once, and it wants one thing: a step into the material world.',
             ],
@@ -681,7 +681,7 @@ export default createScene({
               refs.rules.wis,
               ' ',
               refs.rules.saving_throw,
-              ' against the voices. On a success he drags the arm back to his side, and the tentacles lunge after it. On a fail it keeps reaching. Either way ',
+              ' (DC 15) to hold it back, and adds his wizard level to the roll: the stronger a wizard he is, the more the dagger wants to stay with him. On a success he drags the arm back to his side, and the tentacles lunge after it. On a fail it keeps reaching. Either way ',
               refs.npcs.light_13th_marshal,
               ' sees him fight it, and that counts for him.',
             ],
@@ -741,9 +741,11 @@ export default createScene({
         {
           note: [
             [
-              'He says it looking at the arm. He now knows that something speaks through the ',
+              'He says it looking at the arm. He has seen what the ',
               refs.items.dagger_of_the_zodiac_signs,
-              '. He does not say what it is.',
+              ' reaches for, and what answered it. He explains nothing tonight: that waits for ',
+              refs.scenes.questions_for_light,
+              '.',
             ],
           ],
         },
