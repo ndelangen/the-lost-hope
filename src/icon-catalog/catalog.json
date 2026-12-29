@@ -85222,7 +85222,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/armadillo-tail.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/items/tobin-s-armadillo-pipe.ts",
+        "src/lib/item-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiArmBandage",
@@ -92405,7 +92408,10 @@
       "classification": "useful",
       "classificationReason": "Game-oriented visual that may provide useful campaign flavor.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/bed-lamp.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-last-rivet-upstairs.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBee",
@@ -92664,7 +92670,10 @@
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
       "sourceUrl": "https://game-icons.net/1x1/delapouite/beer-horn.html",
-      "usedIn": []
+      "usedIn": [
+        "src/data/locations/the-last-rivet.ts",
+        "src/lib/location-icons.tsx"
+      ]
     },
     {
       "id": "gi/GiBeerStein",
@@ -117446,6 +117455,7 @@
         "src/data/scenes/hex-is-waiting.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
@@ -160291,6 +160301,7 @@
       "usedIn": [
         "src/data/npcs/the-father.ts",
         "src/data/quests/mystery-girl.ts",
+        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/ability-icons.tsx",
@@ -177178,6 +177189,7 @@
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-mist-storm.ts",
@@ -202370,6 +202382,7 @@
         "src/data/locations/puzzle-room.ts",
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/four-stomps-under-the-moon.ts",
+        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-green-beam-over-the-sky-islands.ts",
@@ -234914,6 +234927,7 @@
         "src/data/scenes/a-game-of-bubbles.ts",
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-crew-that-never-left.ts",
@@ -249791,6 +249805,7 @@
         "src/data/scenes/bob-returns-cassian-s-ring.ts",
         "src/data/scenes/borris-shutters-the-casino.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
+        "src/data/scenes/one-evening-of-truce.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/data/scenes/the-green-beam-over-the-sky-islands.ts",
         "src/data/scenes/the-hand-comes-for-jim.ts",

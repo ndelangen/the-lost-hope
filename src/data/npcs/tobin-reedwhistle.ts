@@ -4,7 +4,13 @@ import { create as createNPC } from '#/definitions/npc.ts'
 export default createNPC({
   name: 'Tobin Reedwhistle',
   avatar: '/assets/npcs/tobin-reedwhistle-portrait.webp',
-  notes: [['A worn, bitter travelling bard who thinks nothing lasts. He smokes a foldable pipe.']],
+  notes: [
+    [
+      'A worn, bitter travelling bard who thinks nothing lasts. He smokes ',
+      refs.items.tobin_s_armadillo_pipe,
+      ', a scaled metal ball that unrolls into a pipe.',
+    ],
+  ],
   motivations: [
     [
       'He has watched town after town forget itself and decided that is the honest end of everything: songs, names, the people you loved. He still plays because his hands know how, not because he thinks it matters. He is not cruel, just flat and a little mocking, and he does not hold eye contact for long.',

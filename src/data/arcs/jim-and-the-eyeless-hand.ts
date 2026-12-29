@@ -110,10 +110,19 @@ export default createArc({
           refs.pcs.cassian_veyl,
           ' carries one of a pair of linked pages and she has the other, so they can write to each other.',
         ],
+      ],
+    },
+    {
+      name: 'One evening of truce',
+      hook: [
         [
-          'On it she offers him one evening of truce, and she means it. If he accepts, that evening still needs a scene.',
+          refs.npcs.ilsa_corrow,
+          ' offers ',
+          refs.pcs.cassian_veyl,
+          ' one evening of truce, and she means it. Does he go, and what does it cost him later?',
         ],
       ],
+      scene: refs.scenes.one_evening_of_truce,
     },
     {
       name: 'A price on their heads',
@@ -228,6 +237,26 @@ export default createArc({
       ],
       npcs: [refs.npcs.the_father],
       scene: refs.scenes.fix_s_last_delivery,
+    },
+    {
+      name: 'Light’s favour to Jim',
+      hook: [
+        [
+          refs.npcs.light_13th_marshal,
+          ' gives the party a grand quest: fulfil the favour he owes ',
+          refs.pcs.jim,
+          ', to be free from his past. How do they set him free?',
+        ],
+      ],
+      npcs: [refs.npcs.light_13th_marshal, refs.npcs.the_father],
+      events: [refs.events.n2_e011, refs.events.n2_e021],
+      notes: [
+        [
+          'A plot reveal, together with how the favours really work, which is in the background of ',
+          refs.npcs.light_13th_marshal,
+          '. Players can see quests, so this gets a quest record only once it has been revealed in play.',
+        ],
+      ],
     },
     {
       name: 'Still alive',

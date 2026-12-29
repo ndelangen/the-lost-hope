@@ -1672,6 +1672,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/maps/rustmoor-guildhall.png',
   },
   {
+    id: 'location-map-the-last-rivet',
+    role: 'map',
+    logicalSource: '/assets/maps/the-last-rivet.jpg',
+    repositoryPath: 'assets/images/maps/the-last-rivet.png',
+  },
+  {
+    id: 'location-map-the-last-rivet-upstairs',
+    role: 'map',
+    logicalSource: '/assets/maps/the-last-rivet-upstairs.jpg',
+    repositoryPath: 'assets/images/maps/the-last-rivet-upstairs.png',
+  },
+  {
     id: 'location-map-scam-yard',
     role: 'map',
     logicalSource: '/assets/maps/scam-yard.jpg',
@@ -4076,6 +4088,18 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     repositoryPath: 'assets/images/content/locations/rustmoor-guildhall-illustration.webp',
   },
   {
+    id: 'location-illustration-the-last-rivet',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-last-rivet-illustration.webp',
+    repositoryPath: 'assets/images/content/locations/the-last-rivet-illustration.webp',
+  },
+  {
+    id: 'location-illustration-the-last-rivet-upstairs',
+    role: 'illustration',
+    logicalSource: '/assets/locations/the-last-rivet-upstairs-illustration.webp',
+    repositoryPath: 'assets/images/content/locations/the-last-rivet-upstairs-illustration.webp',
+  },
+  {
     id: 'location-illustration-the-old-battlefield',
     role: 'illustration',
     logicalSource: '/assets/locations/the-old-battlefield-illustration.webp',
@@ -5077,6 +5101,30 @@ export const ORIGINAL_IMAGE_SOURCES: readonly ResponsiveImageSource[] = [
     role: 'illustration',
     logicalSource: '/assets/scenes/the-bard-s-new-song.webp',
     repositoryPath: 'assets/images/content/scenes/the-bard-s-new-song.webp',
+  },
+  {
+    id: 'scenes-the-stranger-in-the-corner',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/the-stranger-in-the-corner.webp',
+    repositoryPath: 'assets/images/content/scenes/the-stranger-in-the-corner.webp',
+  },
+  {
+    id: 'scenes-ilsa-bluffs-in-the-tavern',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/ilsa-bluffs-in-the-tavern.webp',
+    repositoryPath: 'assets/images/content/scenes/ilsa-bluffs-in-the-tavern.webp',
+  },
+  {
+    id: 'scenes-cassian-and-the-blank-page',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/cassian-and-the-blank-page.webp',
+    repositoryPath: 'assets/images/content/scenes/cassian-and-the-blank-page.webp',
+  },
+  {
+    id: 'scenes-one-evening-of-truce',
+    role: 'illustration',
+    logicalSource: '/assets/scenes/one-evening-of-truce.webp',
+    repositoryPath: 'assets/images/content/scenes/one-evening-of-truce.webp',
   },
   {
     id: 'items-deck-of-many-more-things-card-back',

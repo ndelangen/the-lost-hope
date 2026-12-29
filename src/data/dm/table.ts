@@ -44,5 +44,6 @@ export default createTable({
     refs.scenes.borris_settles_in_at_the_turret,
     refs.scenes.questions_for_light,
     refs.scenes.fix_s_last_delivery,
+    refs.scenes.one_evening_of_truce,
   ],
 })

@@ -117,7 +117,9 @@ export default createScene({
         {
           do: [
             [
-              'The others are asleep at the tavern. ',
+              'The others are asleep at ',
+              refs.locations.the_last_rivet,
+              '. ',
               refs.npcs.hex,
               ' comes for ',
               refs.pcs.auren,

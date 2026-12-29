@@ -81,7 +81,12 @@ export default createNPC({
       ', only because the twelve could not agree how to divide it, how to enforce the ban, or who would answer for the shadow if they took it. Few people even know Fajanet exists. So the rumours are mostly true: what the world sees and what is real differ only by that sliver.',
     ],
     [
-      'He is a necromancer: very long-lived, but mortal. He uses his necromancy for one thing above all, holding back the negative energy at the rift, and that skill is the only reason the twelve keep him alive. He is no conqueror and has no undead army. He can also bring his adventurers back from the dead. Regulating the rift slowly wears him out, which gives him an end-date: a day when he cannot go on. His power is already growing thin, and he barely has enough left to make good on the favours he grants.',
+      'He is a necromancer: very long-lived, but mortal. He uses his necromancy for one thing above all, holding back the negative energy at the rift, and that skill is the only reason the twelve keep him alive. He is no conqueror and has no undead army. He can also bring his adventurers back from the dead. Regulating the rift slowly wears him out, which gives him an end-date: a day when he cannot go on. His power is already growing thin.',
+    ],
+    [
+      'He does not grant the favours of his recruits with magic. He grants them by having other adventurers do them, so in a sense the whole ',
+      refs.organizations.adventurers_guild,
+      ' is helping each other. The harder a favour is, the longer it takes. This is a plot reveal: the players do not know it yet.',
     ],
     [
       'He is the weakest of the thirteen marshals, and the twelve have already beaten him once, in the invasion. They keep him alive only because he regulates the rift: the thin place at ',
