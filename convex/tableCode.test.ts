@@ -20,7 +20,10 @@ describe('personWithCode', () => {
 })
 
 describe('the live store', () => {
-  const functions = Object.entries({ ...sheets, ...holds }) as unknown as [
+  // Named by module: both have an `all`, a `get` and a `change`.
+  const functions = Object.entries({ sheets, holds }).flatMap(([module, exported]) =>
+    Object.entries(exported).map(([name, fn]) => [`${module}:${name}`, fn]),
+  ) as unknown as [
     string,
     { exportArgs: () => string; _handler: (ctx: unknown, args: unknown) => unknown },
   ][]
