@@ -1,25 +1,25 @@
 import { v } from 'convex/values'
 
-import { mutation, query } from './_generated/server'
+import { tableMutation, tableQuery } from './access'
 import { requireHold, requireSheet, save, saveHold } from './bags'
 import { applyHoldChange, handOver, holdChange, takeOut } from './model'
 
 const vehicle = v.string()
 
 /** Every ship's hold that has had something in it. */
-export const all = query({
+export const all = tableQuery({
   args: {},
   handler: (ctx) => ctx.db.query('holds').collect(),
 })
 
 /** What is in one ship's hold; a hold nobody has used yet is empty. */
-export const get = query({
+export const get = tableQuery({
   args: { vehicle },
   handler: async (ctx, args) => (await requireHold(ctx, args.vehicle)).inventory,
 })
 
 /** Applies a player's action on a hold as one write. An undo is the same call the other way round. */
-export const change = mutation({
+export const change = tableMutation({
   args: { vehicle, changes: v.array(holdChange) },
   handler: async (ctx, args) => {
     const hold = await requireHold(ctx, args.vehicle)
@@ -31,7 +31,7 @@ export const change = mutation({
 const handArgs = { vehicle, pc: v.string(), id: v.string(), count: v.number(), unique: v.boolean() }
 
 /** A PC puts some of an item in a ship's hold, in one write: a container goes with what is in it. */
-export const stow = mutation({
+export const stow = tableMutation({
   args: handArgs,
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -44,7 +44,7 @@ export const stow = mutation({
 })
 
 /** Some of an item goes from a ship's hold to a PC, in one write. It lands on them. */
-export const take = mutation({
+export const take = tableMutation({
   args: handArgs,
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)

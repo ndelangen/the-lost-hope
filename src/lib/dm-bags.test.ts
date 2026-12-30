@@ -653,6 +653,25 @@ describe('the changes list', () => {
     coins: {},
     ...fields,
   })
+  it('names whose code made a change, and says so when they took one back', () => {
+    const lines = logLines([
+      entry({ _id: 'a', owner: 'auren', person: 'Niek', items: [{ item: rope, by: 1 }] }),
+      entry({
+        _id: 'b',
+        owner: 'auren',
+        at: 2,
+        source: 'dm',
+        person: 'Norbert',
+        undoes: 'a',
+        items: [{ item: rope, by: -1 }],
+      }),
+      entry({ _id: 'c', owner: 'swift', at: 3, items: [{ item: rope, by: 1 }] }),
+    ])
+    const list = changeList(lines, lines, names, facts, false)
+    expect(list.entries.map((row) => row.kind === 'row' && row.row.who)).toEqual(['Player', 'Niek'])
+    expect(lines.find((line) => line.undoes)?.person).toBe('Norbert')
+  })
+
   const log = [
     // What Auren's bag held when recording began.
     entry({

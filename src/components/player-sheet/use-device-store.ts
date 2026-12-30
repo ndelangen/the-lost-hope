@@ -14,8 +14,8 @@ import {
  */
 export type DeviceStore = {
   pc: string | null
-  /** This device has been given the table's secret code, which opens Play and the DM pages. */
-  unlocked: boolean
+  /** The table's secret code this device was given: it opens Play, the DM pages and the live store. */
+  code: string | null
   /** The DM pages have been opened on this device, so its header offers the way back to them. */
   dm: boolean
   /** The player said "Not now" to the offer to put the sheet on the home screen. */
@@ -36,7 +36,7 @@ const NOT_LOADED = Symbol('not loaded')
 
 const EMPTY: DeviceStore = {
   pc: null,
-  unlocked: false,
+  code: null,
   dm: false,
   homeScreenDeclined: false,
   answers: {},
@@ -58,7 +58,7 @@ function parse(raw: string | null): DeviceStore {
     if (!stored || typeof stored !== 'object') return EMPTY
     return {
       pc: typeof stored.pc === 'string' ? stored.pc : null,
-      unlocked: stored.unlocked === true,
+      code: typeof stored.code === 'string' && stored.code ? stored.code : null,
       dm: stored.dm === true,
       homeScreenDeclined: stored.homeScreenDeclined === true,
       answers: readAnswers(stored.answers),
@@ -77,9 +77,12 @@ function parse(raw: string | null): DeviceStore {
  */
 export function openingPc(): string | null {
   const store = parse(readRaw())
-  if (!store.unlocked || typeof location === 'undefined') return null
+  if (!store.code || typeof location === 'undefined') return null
   return new URLSearchParams(location.search).get('pc') || store.pc
 }
+
+/** The code this device has been given, read straight from storage, for loading ahead. */
+export const openingCode = () => parse(readRaw()).code
 
 function subscribe(onChange: () => void) {
   addEventListener('storage', onChange)

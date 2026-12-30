@@ -1,6 +1,6 @@
-import { useMutation, useQuery } from 'convex/react'
 import { useMemo } from 'react'
 
+import { useStoreMutation, useStoreQuery } from '#/components/live-store/live-store-provider'
 import { vehicleOf } from '#/lib/bag-owners'
 import type { CatalogueEntry } from '#/lib/player-sheet-catalogue'
 import { bagState, changeOf } from '#/lib/player-sheet-store'
@@ -38,23 +38,23 @@ export function ShipHold({
   onSaid: (message: string, undo?: () => void) => void
 } & Pick<TabProps, 'open' | 'onOpen'>) {
   const vehicle = vehicleOf(ship.key)
-  const inventory = useQuery(api.holds.get, { vehicle })
-  const send = useMutation(api.holds.change).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.holds.get, { vehicle: args.vehicle })
+  const inventory = useStoreQuery(api.holds.get, { vehicle })
+  const send = useStoreMutation(api.holds.change, (local, args) => {
+    const current = local.getQuery(api.holds.get, { vehicle: args.vehicle, code: args.code })
     if (!current) return
     try {
       const next = args.changes.reduce(applyHoldChange, current)
-      local.setQuery(api.holds.get, { vehicle: args.vehicle }, next)
+      local.setQuery(api.holds.get, { vehicle: args.vehicle, code: args.code }, next)
     } catch {
       // The store will refuse it too.
     }
   })
-  const sendTake = useMutation(api.holds.take).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.holds.get, { vehicle: args.vehicle })
+  const sendTake = useStoreMutation(api.holds.take, (local, args) => {
+    const current = local.getQuery(api.holds.get, { vehicle: args.vehicle, code: args.code })
     if (!current) return
     try {
       const { rest } = takeOut(current, args.id, args.count)
-      local.setQuery(api.holds.get, { vehicle: args.vehicle }, rest)
+      local.setQuery(api.holds.get, { vehicle: args.vehicle, code: args.code }, rest)
     } catch {
       // The store will refuse it too.
     }

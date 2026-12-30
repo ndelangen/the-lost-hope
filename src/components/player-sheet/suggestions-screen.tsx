@@ -8,10 +8,10 @@ import type { Suggestion } from '#/definitions/suggestion'
 import { contentToText } from '#/lib/campaign'
 import { askedNow, isAnswered, type SuggestionAnswer } from '#/lib/character-suggestions'
 import { submitCorrection } from '#/lib/correction-submission'
-import { SECRET_CODE } from '#/lib/secret-code'
 import { cn } from '#/lib/utils'
 
 import { PlayButton, Tag } from './controls'
+import { useDeviceStore } from './use-device-store'
 
 const KIND_LABELS: Record<Suggestion['kind'], string> = {
   choice: 'Your choice is missing',
@@ -163,6 +163,7 @@ function SuggestionCard({
   onAnswered: (answer: SuggestionAnswer) => void
 }) {
   const id = useId()
+  const [device] = useDeviceStore()
   const answered = isAnswered(suggestion, answer)
   const [choice, setChoice] = useState(answered ? answer?.choice : undefined)
   const [text, setText] = useState(answered ? (answer?.text ?? '') : '')
@@ -173,7 +174,7 @@ function SuggestionCard({
   async function send() {
     setStatus('sending')
     const result = await submitCorrection({
-      accessCode: SECRET_CODE,
+      accessCode: device?.code ?? '',
       context: {
         type: 'suggestion',
         pc: { key: pc.key, name: pc.name },

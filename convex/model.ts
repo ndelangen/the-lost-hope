@@ -178,6 +178,8 @@ const bagLogFields = {
   /** In milliseconds since the epoch. */
   at: v.number(),
   source: bagLogSource,
+  /** Whose code made the change; entries from before everyone had their own have none. */
+  person: v.optional(v.string()),
   /** The PC on the other side, when one handed it to or got it from them. */
   other: v.optional(v.string()),
   /** The ship on the other side, when it went into or came out of her hold. */

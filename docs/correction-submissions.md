@@ -7,8 +7,8 @@ for the questions page.
 
 The same Function takes players' answers to the suggestions for their character
 (`src/data/suggestions/`, shown at `/play#suggestions`). Those need no shared correction code: the
-table's secret code (`src/lib/secret-code.ts`), which already opens `/play`, is enough. They get the
-label `character-feedback`. In `vite dev`, `scripts/character-feedback.ts` answers the endpoint and
+table's secret code, which already opens `/play`, is enough. The Function asks the live store whether
+it is right (`src/lib/table-code.ts`), so Netlify holds no copy of it. They get the label `character-feedback`. In `vite dev`, `scripts/character-feedback.ts` answers the endpoint and
 keeps the issue as a file in `output/character-feedback/` instead of opening it.
 
 ## GitHub App

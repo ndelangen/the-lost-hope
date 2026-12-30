@@ -1,4 +1,3 @@
-import { useMutation, useQuery } from 'convex/react'
 import { Undo2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
@@ -83,7 +82,7 @@ import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalog
 import { cn } from '#/lib/utils'
 
 import { api } from '../../../convex/_generated/api'
-import { LiveStoreProvider } from './live-store-provider'
+import { LiveStoreProvider, useStoreMutation, useStoreQuery } from './live-store-provider'
 
 /** Every bag with a face on the page: the characters', then the party's ships'. */
 const OWNERS = [...campaignPickablePcs().map(pcOwner), ...partyShips(vehicleRecords)]
@@ -180,11 +179,11 @@ export function BagsScreen(props: Props) {
 type Done = DoneDeed
 
 function Bags({ search, onSearch, sessions, stories }: Props) {
-  const sheets = useQuery(api.sheets.all)
-  const holds = useQuery(api.holds.all)
-  const stored = useQuery(api.sheets.bagLog, { since: 0 })
+  const sheets = useStoreQuery(api.sheets.all, {})
+  const holds = useStoreQuery(api.holds.all, {})
+  const stored = useStoreQuery(api.sheets.bagLog, { since: 0 })
   const entries = useMemo(() => stored?.map(loggedEntryOf), [stored])
-  const send = useMutation(api.sheets.changeSeveral)
+  const send = useStoreMutation(api.sheets.changeSeveral)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
   const [now, setNow] = useState(() => Date.now())
   const [abouts, setAbouts] = useState<PlayCatalogueAbouts>({})

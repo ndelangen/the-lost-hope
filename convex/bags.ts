@@ -1,6 +1,7 @@
 /* oxlint-disable no-underscore-dangle -- Convex names every document's id `_id` */
 import type { Doc } from './_generated/dataModel'
-import type { MutationCtx, QueryCtx } from './_generated/server'
+import type { QueryCtx } from './_generated/server'
+import type { TableMutationCtx } from './access'
 import {
   bagChangeBetween,
   checkFields,
@@ -21,7 +22,7 @@ export async function findSheet(ctx: QueryCtx, key: string) {
     .unique()
 }
 
-export async function requireSheet(ctx: MutationCtx, key: string): Promise<Doc<'sheets'>> {
+export async function requireSheet(ctx: TableMutationCtx, key: string): Promise<Doc<'sheets'>> {
   const sheet = await findSheet(ctx, key)
   if (!sheet) throw new Error(`No live sheet for ${key} yet: create it first`)
   return sheet
@@ -36,7 +37,7 @@ const BY_PLAYER: Origin = { source: 'player' }
  * when it holds the same.
  */
 export async function logBag(
-  ctx: MutationCtx,
+  ctx: TableMutationCtx,
   sheet: Doc<'sheets'>,
   after: Partial<SheetFields>,
   origin: Origin,
@@ -46,12 +47,18 @@ export async function logBag(
     coins: after.coins ?? sheet.coins,
   })
   return change
-    ? ctx.db.insert('bagLog', { pc: sheet.pc, at: Date.now(), ...origin, ...change })
+    ? ctx.db.insert('bagLog', {
+        pc: sheet.pc,
+        at: Date.now(),
+        person: ctx.person,
+        ...origin,
+        ...change,
+      })
     : undefined
 }
 
 export async function save(
-  ctx: MutationCtx,
+  ctx: TableMutationCtx,
   sheet: Doc<'sheets'>,
   change: Partial<SheetFields>,
   origin = BY_PLAYER,
@@ -77,7 +84,7 @@ const NO_COINS = { cp: 0, sp: 0, gp: 0, pp: 0 }
 
 /** Writes a hold's new contents and logs what came in or left; returns the log entry's id. */
 export async function saveHold(
-  ctx: MutationCtx,
+  ctx: TableMutationCtx,
   hold: Hold,
   inventory: InventoryEntry[],
   origin: Origin,
@@ -91,5 +98,7 @@ export async function saveHold(
   const at = Date.now()
   if (hold._id) await ctx.db.patch(hold._id, { inventory, updatedAt: at })
   else await ctx.db.insert('holds', { vehicle, inventory, updatedAt: at })
-  return change ? ctx.db.insert('bagLog', { vehicle, at, ...origin, ...change }) : undefined
+  return change
+    ? ctx.db.insert('bagLog', { vehicle, at, person: ctx.person, ...origin, ...change })
+    : undefined
 }

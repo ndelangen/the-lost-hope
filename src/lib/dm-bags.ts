@@ -217,7 +217,7 @@ export type ChangeRow = {
   /** The line's id and the step's key: names the row, also in a take-back. */
   id: string
   when: string
-  /** Who made it: "DM", "Player", "DM took back". */
+  /** Who made it: "Niek", "Niek took back", or "DM" and "Player" from before people had codes. */
   who: string
   byPlayer: boolean
   /** Whose bag: "Cassian", or "Swift to Auren" for a hand-over. */
@@ -311,7 +311,7 @@ export function changeList(
 
   const counts = new Map<string, number>()
   const entries = kept.flatMap((line): ChangeList['entries'] => {
-    const by = line.source === 'dm' ? 'DM' : 'Player'
+    const by = line.person ?? (line.source === 'dm' ? 'DM' : 'Player')
     const head = {
       when: whenText(line.at),
       who: line.undoes ? `${by} took back` : by,

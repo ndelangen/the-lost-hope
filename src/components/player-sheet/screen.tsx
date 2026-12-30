@@ -106,7 +106,7 @@ import { TermsProvider } from './terms'
 import { TONE_TEXT } from './tones'
 import { UndoToast } from './undo-toast'
 import { useAwake } from './use-awake'
-import { openingPc, useDeviceStore } from './use-device-store'
+import { openingCode, openingPc, useDeviceStore } from './use-device-store'
 import { useEvent } from './use-event'
 import { useKeepPlace } from './use-keep-place'
 import { useLiveSheet, warmLiveSheet } from './use-live-sheet'
@@ -116,7 +116,8 @@ import { useTyping } from './use-typing'
 // together, so the live store has answered by the time the screen wants it.
 if (typeof window !== 'undefined') {
   const opening = openingPc()
-  if (opening) warmLiveSheet(opening)
+  const code = openingCode()
+  if (opening && code) warmLiveSheet(opening, code)
 }
 
 /** The tabs of the bottom bar, in order. */

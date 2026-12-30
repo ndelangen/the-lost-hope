@@ -18,6 +18,8 @@ const DIRECTORY = path.join(process.cwd(), 'output', 'character-feedback')
 export function characterFeedbackPlugin(): Plugin {
   const handle = createCorrectionSubmissionHandler({
     expectedAccessCodeHash: '',
+    // It only keeps a file on this machine, so any code will do.
+    checkTableCode: async () => true,
     createIssue: async (issue) => {
       await mkdir(DIRECTORY, { recursive: true })
       const file = path.join(DIRECTORY, `${new Date().toISOString().replaceAll(':', '-')}.md`)

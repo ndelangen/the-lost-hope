@@ -1,4 +1,3 @@
-import { useQuery } from 'convex/react'
 import { useEffect, useMemo, useState } from 'react'
 
 import { partyRows } from '#/lib/dm-party'
@@ -6,6 +5,7 @@ import { fetchPlayPack, type PlayPack } from '#/lib/play-pack'
 import { campaignPickablePcs } from '#/lib/play-pickable'
 
 import { api } from '../../../convex/_generated/api'
+import { useStoreQuery } from './live-store-provider'
 
 const PCS = campaignPickablePcs()
 
@@ -28,7 +28,7 @@ function usePacks() {
 
 /** The party's live sheets as the DM reads them, or undefined rows until the store answers. */
 export function useParty() {
-  const sheets = useQuery(api.sheets.all)
+  const sheets = useStoreQuery(api.sheets.all, {})
   const packs = usePacks()
   const rows = useMemo(() => (sheets ? partyRows(PCS, sheets, packs) : undefined), [sheets, packs])
   return { sheets, packs, rows }

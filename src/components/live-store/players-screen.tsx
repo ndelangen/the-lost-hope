@@ -1,4 +1,3 @@
-import { useMutation } from 'convex/react'
 import { useEffect, useState } from 'react'
 
 import { PcBuyPanel } from '#/components/dm/players/buy-panel'
@@ -18,7 +17,7 @@ import { searchCatalogue, type CatalogueEntry } from '#/lib/player-sheet-catalog
 
 import { api } from '../../../convex/_generated/api'
 import type { SheetChange } from '../../../convex/model'
-import { LiveStoreProvider } from './live-store-provider'
+import { LiveStoreProvider, useStoreMutation } from './live-store-provider'
 import { useParty } from './use-party'
 
 /** A container a PC buys gets an id of its own; anything else joins a stack. */
@@ -63,9 +62,9 @@ export function PlayersScreen(props: ScreenProps) {
 
 function Party({ open, onOpen }: ScreenProps) {
   const { sheets, packs, rows } = useParty()
-  const change = useMutation(api.sheets.change)
-  const removeEffect = useMutation(api.sheets.removeEffect)
-  const setHidden = useMutation(api.sheets.setHidden)
+  const change = useStoreMutation(api.sheets.change)
+  const removeEffect = useStoreMutation(api.sheets.removeEffect)
+  const setHidden = useStoreMutation(api.sheets.setHidden)
   const [catalogue, setCatalogue] = useState<PlayCatalogue>()
   const [said, setSaid] = useState<{ pc: string; text: string }>()
   const wantsItems = open?.panel === 'buy'

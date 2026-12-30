@@ -22,7 +22,7 @@ export const firstPaintScript = (storageKey: string, packPath: (pc: string) => s
   return [
     `(()=>{try{`,
     `var s=JSON.parse(localStorage.getItem(${text(storageKey)})||'null');`,
-    `if(!s||s.unlocked!==true||typeof s.pc!=='string')return;`,
+    `if(!s||!s.code||typeof s.pc!=='string')return;`,
     `var d=document.documentElement.dataset,a=(s.settings||{}).animations,`,
     // The address may ask for another character (the DM's "Play as"): theirs is not known yet.
     `q=new URLSearchParams(location.search).get('pc'),m=!q||q===s.pc;`,

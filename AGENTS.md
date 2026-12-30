@@ -69,6 +69,14 @@ answers at `/play?pc=<key>#suggestions` or under Rest. Norbert sees the wording 
 - Try a schema or function change on the dev deployment first: `bunx convex dev` pushes it and
   regenerates `convex/_generated/` (commit it), and `VITE_LIVE_STORE_URL` in `.env.local` points
   this checkout's app at that deployment. `/__store-test` in dev reads and writes one PC's HP.
+- The store answers only callers who send the code of someone at the table. The codes are the
+  deployment's `TABLE_CODES` environment variable, `{"<name>": "<code>"}`, and nowhere in the
+  repository. The bag log keeps whose code made a change. Never write a code in code, docs, commits, issues
+  or logs. Make every store function with `tableQuery` or `tableMutation` (`convex/access.ts`), never
+  bare `query` or `mutation`, and call it with `useStoreQuery` or `useStoreMutation`, which send the
+  code this device was given. `/play#code=<code>` opens a device in one tap. Codes change
+  with `bunx convex env set TABLE_CODES` (with `--prod` only with Norbert's OK); a device whose code
+  is gone is asked again. `bunx convex dev` adds its own section to this file: leave that out of the commit.
 - The player sheet at `/play` is the store's first screen: `src/lib/player-sheet-store.ts` turns
   a stored sheet into the sheet's own state and a player's action into one `sheets.change`
   (steps and joins, so two devices add up); undo sends the inverse change.

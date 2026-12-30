@@ -1,6 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
+import { SecretCodeGate } from '#/components/secret-code-gate'
+
 /**
  * A local-dev check that the live store reads and writes a PC's sheet and that a change shows up in
  * every open window. The public site never ships it, nor the Convex client it loads.
@@ -25,8 +27,10 @@ export const Route = createFileRoute('/__store-test')({
 function StoreTestPage() {
   if (!StoreTestScreen) return null
   return (
-    <Suspense fallback={null}>
-      <StoreTestScreen />
-    </Suspense>
+    <SecretCodeGate>
+      <Suspense fallback={null}>
+        <StoreTestScreen />
+      </Suspense>
+    </SecretCodeGate>
   )
 }

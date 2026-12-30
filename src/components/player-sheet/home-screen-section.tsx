@@ -9,7 +9,7 @@ import {
   SquarePlus,
   X,
 } from 'lucide-react'
-import { useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import {
   homeScreenOffer,
@@ -19,6 +19,7 @@ import {
   readHomeScreenSignals,
   subscribeInstallPrompt,
 } from '#/lib/home-screen'
+import { hashWithCode } from '#/lib/table-code'
 
 import { PlayButton } from './controls'
 import { GroupTitle } from './layout'
@@ -117,7 +118,28 @@ export function HomeScreenSection() {
   )
 }
 
+/**
+ * While an iPhone's steps are open, lets the home-screen app take the code along. That app keeps
+ * its own memory and opens the address the page had when it was added, so the code goes into the
+ * address.
+ */
+function useCodeForIphoneApp(steps: boolean) {
+  const [device] = useDeviceStore()
+  const code = device?.code
+  useEffect(() => {
+    if (!steps || !code) return undefined
+    const page = location.pathname + location.search
+    const before = location.hash
+    history.replaceState(history.state, '', page + hashWithCode(code))
+    return () => {
+      if (location.hash === hashWithCode(code))
+        history.replaceState(history.state, '', page + before)
+    }
+  }, [steps, code])
+}
+
 function HomeScreenCard({ offer }: { offer: Exclude<ReturnType<typeof homeScreenOffer>, null> }) {
+  useCodeForIphoneApp(offer.startsWith('ios-'))
   switch (offer) {
     case 'install-button':
       return (
@@ -218,13 +240,13 @@ function Step({ n, children }: { n: number; children: ReactNode }) {
   )
 }
 
-/** Agreed: the iPhone's home-screen app asks for the code and the character once more. */
+/** The code goes along in the address (`useCodeForIphoneApp`); the character does not. */
 function IphoneMemoryNote() {
   return (
     <p className={`${NOTE} flex items-start gap-1.5`}>
       <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
-      The home-screen app keeps its own memory. The first time you open it, it asks for the secret
-      code and your character once more.
+      The home-screen app keeps its own memory. The first time you open it, it asks for your
+      character once more.
     </p>
   )
 }
