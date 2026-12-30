@@ -8,28 +8,34 @@ import {
 } from 'convex/values'
 
 import { mutation, query, type MutationCtx, type QueryCtx } from './_generated/server'
-import { isTableCode, WRONG_TABLE_CODE } from './tableCode'
+import { personWithCode, WRONG_TABLE_CODE } from './tableCode'
 
 /**
- * Who may use the live store: whoever sends the table's code. The code is the deployment's
- * `TABLE_CODE` environment variable and nowhere in the repository. Every function a page can call
- * is made with `tableQuery` or `tableMutation`, which check it before anything is read or written.
+ * Who may use the live store: whoever sends the code of someone at the table. The codes are the
+ * deployment's `TABLE_CODES` environment variable, `{"<name>": "<code>"}`, and nowhere in the
+ * repository. Every function a page can call is made with `tableQuery` or `tableMutation`, which
+ * check the code before anything is read or written.
  */
 
-/** Whether this is the table's code; without a code on the deployment nobody gets in. */
-function knows(code: string): boolean {
-  const expected = process.env.TABLE_CODE
-  if (!expected) throw new Error('This deployment has no TABLE_CODE')
-  return isTableCode(code, expected)
+/** Whose code this is, if anyone's; without codes on the deployment nobody gets in. */
+function personOf(code: string): string | undefined {
+  const codes = process.env.TABLE_CODES
+  if (!codes) throw new Error('This deployment has no TABLE_CODES')
+  return personWithCode(code, JSON.parse(codes) as Record<string, string>)
 }
 
-function requireCode(code: string): void {
-  if (!knows(code)) throw new ConvexError(WRONG_TABLE_CODE)
+function requirePerson(code: string): string {
+  const person = personOf(code)
+  if (person === undefined) throw new ConvexError(WRONG_TABLE_CODE)
+  return person
 }
 
 type WithCode<Args extends PropertyValidators> = Args & { code: VString }
 
-/** A read that needs the table's code: its handler gets the other arguments. */
+/** What a write gets: the store, and whose code was sent, which the bag log keeps. */
+export type TableMutationCtx = MutationCtx & { person: string }
+
+/** A read that needs a code: its handler gets the other arguments. */
 export function tableQuery<Args extends PropertyValidators, Result>(definition: {
   args: Args
   handler: (ctx: QueryCtx, args: ObjectType<Args>) => Result
@@ -37,28 +43,26 @@ export function tableQuery<Args extends PropertyValidators, Result>(definition: 
   return query({
     args: { ...definition.args, code: v.string() },
     handler: (ctx: QueryCtx, { code, ...args }: { code: string }) => {
-      requireCode(code)
+      requirePerson(code)
       return definition.handler(ctx, args as ObjectType<Args>)
     },
   } as never) as never
 }
 
-/** A write that needs the table's code: its handler gets the other arguments. */
+/** A write that needs a code: its handler gets the other arguments. */
 export function tableMutation<Args extends PropertyValidators, Result>(definition: {
   args: Args
-  handler: (ctx: MutationCtx, args: ObjectType<Args>) => Result
+  handler: (ctx: TableMutationCtx, args: ObjectType<Args>) => Result
 }): RegisteredMutation<'public', ObjectType<WithCode<Args>>, Result> {
   return mutation({
     args: { ...definition.args, code: v.string() },
-    handler: (ctx: MutationCtx, { code, ...args }: { code: string }) => {
-      requireCode(code)
-      return definition.handler(ctx, args as ObjectType<Args>)
-    },
+    handler: (ctx: MutationCtx, { code, ...args }: { code: string }) =>
+      definition.handler({ ...ctx, person: requirePerson(code) }, args as ObjectType<Args>),
   } as never) as never
 }
 
-/** Whether what someone typed is the table's code: the one question anybody may ask. */
+/** Whether what someone typed is a code of the table: the one question anybody may ask. */
 export const check = query({
   args: { code: v.string() },
-  handler: (_ctx, args) => knows(args.code),
+  handler: (_ctx, args) => personOf(args.code) !== undefined,
 })

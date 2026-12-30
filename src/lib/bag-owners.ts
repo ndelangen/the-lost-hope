@@ -79,7 +79,7 @@ type Stored = Omit<LoggedEntry, 'owner' | 'other'> & {
 
 /** A stored log entry with both sides of it by the id of the bag. */
 export function loggedEntryOf({ other, otherVehicle, ...entry }: Stored): LoggedEntry {
-  const { _id, at, source, undoes, items, coins } = entry
+  const { _id, at, source, person, undoes, items, coins } = entry
   const otherSide = otherVehicle ? shipOwner(otherVehicle) : other
   return {
     _id,
@@ -89,6 +89,7 @@ export function loggedEntryOf({ other, otherVehicle, ...entry }: Stored): Logged
     coins,
     owner: 'pc' in entry ? entry.pc : shipOwner(entry.vehicle),
     ...(otherSide ? { other: otherSide } : {}),
+    ...(person ? { person } : {}),
     ...(undoes ? { undoes } : {}),
   }
 }

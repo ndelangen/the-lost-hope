@@ -156,7 +156,10 @@ export function unrecordedPart(period: BagPeriod, since: number): 'none' | 'star
 // --- The log as lines ---------------------------------------------------------------------------
 
 /** A log entry by whose bag it is: a PC's or a ship's, see `bag-owners.ts`. */
-export type LoggedEntry = Pick<BagLogEntry, 'at' | 'source' | 'undoes' | 'items' | 'coins'> & {
+export type LoggedEntry = Pick<
+  BagLogEntry,
+  'at' | 'source' | 'person' | 'undoes' | 'items' | 'coins'
+> & {
   _id: string
   owner: string
   /** The bag on the other side of a hand-over. */
@@ -175,6 +178,8 @@ export type LogLine = {
   id: string
   at: number
   source: BagLogEntry['source']
+  /** Whose code made it, when the store recorded that. */
+  person?: string
   owner: string
   /** Who got it, when `owner` handed it over. */
   to?: string
@@ -291,6 +296,7 @@ export function logLines(entries: readonly LoggedEntry[]): LogLine[] {
       id: idOf(giver),
       at: giver.at,
       source: giver.source,
+      ...(giver.person ? { person: giver.person } : {}),
       owner: giver.owner,
       ...(taker ? { to: taker.owner } : giver.other ? { other: giver.other } : {}),
       items: taker ? giver.items.map((step) => ({ ...step, by: -step.by })) : giver.items,

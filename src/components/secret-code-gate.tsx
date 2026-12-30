@@ -9,12 +9,24 @@ import { checkTableCode, codeInHash } from '#/lib/table-code'
 import { WRONG_TABLE_CODE } from '../../convex/tableCode'
 
 /**
- * Shows its children only on a device that has the table's secret code, and asks for it otherwise.
+ * Shows its children only on a device that has someone's secret code, and asks for it otherwise.
  * The live store says whether a code is right, and refuses every read and change without it. The
- * device remembers it, next to the player's pick, until the DM changes the code.
+ * device remembers it, next to the player's pick, until the DM changes it.
  */
 export function SecretCodeGate({ children }: { children: ReactNode }) {
   const [device, update] = useDeviceStore()
+  const code = device?.code
+  const loaded = device !== undefined
+  useEffect(() => {
+    if (!loaded || !code) return
+    const brought = takeCodeFromAddress()
+    if (!brought || brought === code) return
+    // A new link replaces the code; an old one, such as in a home screen icon, changes nothing.
+    checkTableCode(brought)
+      .then((known) => known && update((current) => ({ ...current, code: brought })))
+      .catch(() => undefined)
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- a link is read once, when it opens
+  }, [loaded])
   if (!device) return null
   if (!device.code)
     return <SecretCodeForm onUnlock={(code) => update((current) => ({ ...current, code }))} />
@@ -23,6 +35,13 @@ export function SecretCodeGate({ children }: { children: ReactNode }) {
       {children}
     </WhenRefused>
   )
+}
+
+/** Reads the code a link brought, and takes it out of the address so a copied link doesn't share it. */
+function takeCodeFromAddress(): string | undefined {
+  const code = codeInHash(location.hash)
+  if (code) history.replaceState(history.state, '', location.pathname + location.search)
+  return code
 }
 
 const isRefusal = (error: unknown) =>
@@ -76,11 +95,8 @@ function SecretCodeForm({ onUnlock }: { onUnlock: (code: string) => void }) {
   }
 
   useEffect(() => {
-    const code = codeInHash(location.hash)
-    if (!code) return
-    // Out of the address, so a shared screenshot or a copied link doesn't give it away.
-    history.replaceState(history.state, '', location.pathname + location.search)
-    void open(code)
+    const code = takeCodeFromAddress()
+    if (code) void open(code)
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- a link is read once, when it opens
   }, [])
 
@@ -93,9 +109,9 @@ function SecretCodeForm({ onUnlock }: { onUnlock: (code: string) => void }) {
       }}
     >
       <Lock aria-hidden className="text-muted-foreground size-8" />
-      <h1 className="text-xl font-semibold">What’s the secret code?</h1>
+      <h1 className="text-xl font-semibold">What’s your secret code?</h1>
       <p className="text-muted-foreground text-sm">
-        Your DM sent it to the table. This device remembers it after this once.
+        Your DM sent you your own. This device remembers it after this once.
       </p>
       <Input
         aria-label="Secret code"

@@ -4,7 +4,7 @@ import { PlayerSheetScreen } from '#/components/player-sheet/screen'
 import { SheetBones } from '#/components/player-sheet/sheet-bones'
 import { openingPc, STORAGE_KEY, useDeviceStore } from '#/components/player-sheet/use-device-store'
 import { SecretCodeGate } from '#/components/secret-code-gate'
-import { listenForInstallPrompt } from '#/lib/home-screen'
+import { listenForInstallPrompt, manifestScript } from '#/lib/home-screen'
 import { LIVE_STORE_URL } from '#/lib/live-store/deployment'
 import { fetchPlayPack, playPackPath } from '#/lib/play-pack'
 import { firstPaintScript } from '#/lib/player-sheet-first-paint'
@@ -44,12 +44,14 @@ export const Route = createFileRoute('/play')({
       // The sheet's look and motion: a stylesheet of its own that only this page asks for. It is
       // in the page the server sends, so the bones are drawn in the sheet's colours at once.
       { rel: 'stylesheet', href: sheetStyles },
-      { rel: 'manifest', href: '/play.webmanifest' },
       // The sheet's state comes from the live store: start reaching it with the first bytes.
       { rel: 'preconnect', href: LIVE_STORE_URL },
     ],
     // Before anything is drawn: the look of a returning player's character, and their pack.
-    scripts: [{ children: firstPaintScript(STORAGE_KEY, playPackPath) }],
+    scripts: [
+      { children: firstPaintScript(STORAGE_KEY, playPackPath) },
+      { children: manifestScript('/play.webmanifest') },
+    ],
   }),
   loader: loadOpeningPack,
   component: PlayPage,

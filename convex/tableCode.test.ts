@@ -1,18 +1,21 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import * as holds from './holds'
+import { freshSheet } from './model'
 import * as sheets from './sheets'
-import { isTableCode } from './tableCode'
+import { personWithCode } from './tableCode'
 
-describe('isTableCode', () => {
-  it('takes the code whatever its case, spaces and dashes', () => {
-    expect(isTableCode(' Amber otter  Lantern ', 'amber-otter-lantern')).toBe(true)
+const codes = { Niek: 'amber-otter-lantern', Ryan: 'copper-heron-attic' }
+
+describe('personWithCode', () => {
+  it('knows whose code it is, whatever its case, spaces and dashes', () => {
+    expect(personWithCode(' Amber otter  Lantern ', codes)).toBe('Niek')
+    expect(personWithCode('copper-heron-attic', codes)).toBe('Ryan')
   })
 
-  it('refuses anything else, and everything when there is no code', () => {
-    expect(isTableCode('amber-otter', 'amber-otter-lantern')).toBe(false)
-    expect(isTableCode('', '')).toBe(false)
-    expect(isTableCode('--', ' ')).toBe(false)
+  it('knows nobody by anything else, or by an empty code', () => {
+    expect(personWithCode('amber-otter', codes)).toBeUndefined()
+    expect(personWithCode('--', { ...codes, Nobody: '' })).toBeUndefined()
   })
 })
 
@@ -23,7 +26,7 @@ describe('the live store', () => {
   ][]
 
   it.each(functions)('%s asks for the table code before it does anything', async (_name, fn) => {
-    vi.stubEnv('TABLE_CODE', 'amber-otter-lantern')
+    vi.stubEnv('TABLE_CODES', JSON.stringify(codes))
     expect(JSON.parse(fn.exportArgs()).value).toHaveProperty('code')
     const untouched = new Proxy(
       {},
@@ -37,5 +40,23 @@ describe('the live store', () => {
     await expect((async () => fn._handler(untouched, { code: 'nope' }))()).rejects.toMatchObject({
       data: 'wrong-table-code',
     })
+  })
+})
+
+describe('the bag log', () => {
+  it('keeps whose code made the change', async () => {
+    vi.stubEnv('TABLE_CODES', JSON.stringify(codes))
+    const logged: unknown[] = []
+    const sheet = { _id: 'sheet', pc: 'devan', ...freshSheet(10) }
+    const db = {
+      query: () => ({ withIndex: () => ({ unique: async () => sheet }) }),
+      patch: async () => undefined,
+      insert: async (_table: string, entry: unknown) => logged.push(entry),
+    }
+    const { _handler: adjustCoins } = sheets.adjustCoins as unknown as {
+      _handler: (ctx: unknown, args: unknown) => Promise<unknown>
+    }
+    await adjustCoins({ db }, { pc: 'devan', coin: 'gp', by: 5, code: 'copper heron attic' })
+    expect(logged).toMatchObject([{ pc: 'devan', person: 'Ryan', coins: { gp: 5 } }])
   })
 })

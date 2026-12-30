@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { STORAGE_KEY } from '#/components/player-sheet/use-device-store'
@@ -43,6 +43,21 @@ describe('SecretCodeGate', () => {
     gate()
     await screen.findByText('The sheet')
     expect(location.href).toMatch(/\/play\?pc=devan$/)
+  })
+
+  it('keeps a good code when an old home screen icon brings another, and takes a new one', async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: 'amber-otter' }))
+    history.replaceState(null, '', '/play#code=replaced')
+    gate()
+    await screen.findByText('The sheet')
+    expect(location.hash).toBe('')
+    expect(remembered()).toBe('amber-otter')
+    cleanup()
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: 'replaced' }))
+    history.replaceState(null, '', '/play#code=amber-otter')
+    gate()
+    await waitFor(() => expect(remembered()).toBe('amber-otter'))
   })
 
   it('asks again when the store refuses the code it remembered', async () => {

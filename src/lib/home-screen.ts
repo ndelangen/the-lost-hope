@@ -48,6 +48,20 @@ export function homeScreenPlace({
   return 'desktop'
 }
 
+/**
+ * The script in the page's head that names the web app's manifest, everywhere but on an iPhone or
+ * iPad. There the manifest would fix the address the home-screen app opens, and that address is
+ * how the app gets the player's code (`useCodeForIphoneApp`); the page's `apple-…` tags already say
+ * the rest. An iPhone reads the manifest as the page loads, so taking it away later is too late.
+ */
+export const manifestScript = (href: string) =>
+  [
+    `(()=>{var n=navigator,u=n.userAgent;`,
+    `if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;`,
+    `var l=document.createElement('link');l.rel='manifest';l.href=${JSON.stringify(href)};`,
+    `document.head.appendChild(l)})()`,
+  ].join('')
+
 /** This browser's signals, read in the browser only. */
 export function readHomeScreenSignals(): HomeScreenSignals {
   const standalone =

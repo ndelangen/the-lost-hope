@@ -18,6 +18,9 @@ export async function checkTableCode(code: string): Promise<boolean> {
   return answer.value === true
 }
 
+/** The hash that brings a code along in a link. */
+export const hashWithCode = (code: string) => `${LINK_HASH}${encodeURIComponent(code)}`
+
 /** The code a link brings along, from the page address's hash. A browser never sends that part on. */
 export function codeInHash(hash: string): string | undefined {
   if (!hash.startsWith(LINK_HASH)) return undefined
