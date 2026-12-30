@@ -1,8 +1,12 @@
 /* oxlint-disable no-underscore-dangle -- Convex names every document's own fields `_id` and `_creationTime` */
-import { useConvexConnectionState, useMutation, useQuery } from 'convex/react'
+import { useConvexConnectionState } from 'convex/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { liveStore } from '#/components/live-store/live-store-provider'
+import {
+  liveStore,
+  useStoreMutation,
+  useStoreQuery,
+} from '#/components/live-store/live-store-provider'
 import { isShip, vehicleOf } from '#/lib/bag-owners'
 import type { Coin } from '#/lib/player-sheet'
 import { countedAt, UNRECORDED_MAX_HP } from '#/lib/player-sheet-store'
@@ -28,10 +32,10 @@ const WARM_MS = 20_000
  * made and the answer is there by the time the screen asks. A page that never shows the sheet
  * lets go of it again.
  */
-export function warmLiveSheet(pc: string) {
+export function warmLiveSheet(pc: string, code: string) {
   const store = liveStore()
-  store.prewarmQuery({ query: api.sheets.get, args: { pc }, extendSubscriptionFor: WARM_MS })
-  store.prewarmQuery({ query: api.sheets.pcs, args: {}, extendSubscriptionFor: WARM_MS })
+  store.prewarmQuery({ query: api.sheets.get, args: { pc, code }, extendSubscriptionFor: WARM_MS })
+  store.prewarmQuery({ query: api.sheets.pcs, args: { code }, extendSubscriptionFor: WARM_MS })
 }
 
 /**
@@ -47,10 +51,10 @@ const matched = new Set<string>()
  * once and is sent along; while it has not reached the store it counts as not saved.
  */
 export function useLiveSheet(pc: string, maxHp: number, prepared: readonly string[]) {
-  const stored = useQuery(api.sheets.get, { pc })
-  const create = useMutation(api.sheets.create)
-  const change = useMutation(api.sheets.change).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.sheets.get, { pc: args.pc })
+  const stored = useStoreQuery(api.sheets.get, { pc })
+  const create = useStoreMutation(api.sheets.create)
+  const change = useStoreMutation(api.sheets.change, (local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.pc, code: args.code })
     if (!current) return
     const { _id, _creationTime, pc: key, updatedAt: _updatedAt, ...fields } = current
     const now = Date.now()
@@ -58,46 +62,54 @@ export function useLiveSheet(pc: string, maxHp: number, prepared: readonly strin
       const next = args.changes.reduce((sheet, entry) => applyChange(sheet, entry, now), fields)
       local.setQuery(
         api.sheets.get,
-        { pc: args.pc },
+        { pc: args.pc, code: args.code },
         { _id, _creationTime, pc: key, ...next, updatedAt: now },
       )
     } catch {
       // The store will refuse it too, and say why.
     }
   })
-  const matchMaxHp = useMutation(api.sheets.matchMaxHp).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.sheets.get, { pc: args.pc })
+  const matchMaxHp = useStoreMutation(api.sheets.matchMaxHp, (local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.pc, code: args.code })
     if (!current) return
     const { hp, maxHp: max } = atMaxHp(current, args.maxHp, args.unrecorded)
-    local.setQuery(api.sheets.get, { pc: args.pc }, { ...current, hp, maxHp: max })
+    local.setQuery(api.sheets.get, { pc: args.pc, code: args.code }, { ...current, hp, maxHp: max })
   })
-  const sendGift = useMutation(api.sheets.give).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.sheets.get, { pc: args.from })
+  const sendGift = useStoreMutation(api.sheets.give, (local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.from, code: args.code })
     if (!current) return
     try {
       const { rest } = takeOut(current.inventory, args.id, args.count)
-      local.setQuery(api.sheets.get, { pc: args.from }, { ...current, inventory: rest })
+      local.setQuery(
+        api.sheets.get,
+        { pc: args.from, code: args.code },
+        { ...current, inventory: rest },
+      )
     } catch {
       // The store will refuse it too, and say why.
     }
   })
-  const sendAboard = useMutation(api.holds.stow).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.sheets.get, { pc: args.pc })
+  const sendAboard = useStoreMutation(api.holds.stow, (local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.pc, code: args.code })
     if (!current) return
     try {
       const { rest } = takeOut(current.inventory, args.id, args.count)
-      local.setQuery(api.sheets.get, { pc: args.pc }, { ...current, inventory: rest })
+      local.setQuery(
+        api.sheets.get,
+        { pc: args.pc, code: args.code },
+        { ...current, inventory: rest },
+      )
     } catch {
       // The store will refuse it too, and say why.
     }
   })
-  const sendCoins = useMutation(api.sheets.giveCoins).withOptimisticUpdate((local, args) => {
-    const current = local.getQuery(api.sheets.get, { pc: args.from })
+  const sendCoins = useStoreMutation(api.sheets.giveCoins, (local, args) => {
+    const current = local.getQuery(api.sheets.get, { pc: args.from, code: args.code })
     if (!current || current.coins[args.coin] < args.amount) return
     const coins = { ...current.coins, [args.coin]: current.coins[args.coin] - args.amount }
-    local.setQuery(api.sheets.get, { pc: args.from }, { ...current, coins })
+    local.setQuery(api.sheets.get, { pc: args.from, code: args.code }, { ...current, coins })
   })
-  const withSheets = useQuery(api.sheets.pcs)
+  const withSheets = useStoreQuery(api.sheets.pcs, {})
   const connection = useConvexConnectionState()
   // How many changes are on their way is counted outside of what is drawn: nearly every one is
   // saved within a moment, and the sheet has nothing to show for it. Only once changes wait

@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 
 import type { Config } from '@netlify/functions'
 
-import { isSecretCode } from '../../src/lib/secret-code'
+import { checkTableCode } from '../../src/lib/table-code'
 import { createGitHubIssue } from '../lib/github-issues'
 
 export const config: Config = {
@@ -28,6 +28,8 @@ type HandlerContext = {
 
 type HandlerDependencies = {
   expectedAccessCodeHash: string
+  /** Whether this is the table's code: the live store knows. */
+  checkTableCode: (code: string) => Promise<boolean>
   createIssue: (issue: IssueInput) => Promise<void>
   log: (entry: Record<string, string | number>) => void
 }
@@ -484,6 +486,7 @@ function logMetadata(submission: CorrectionSubmission): Record<string, string | 
 
 export function createCorrectionSubmissionHandler({
   expectedAccessCodeHash,
+  checkTableCode: isTableCode,
   createIssue,
   log,
 }: HandlerDependencies) {
@@ -531,9 +534,18 @@ export function createCorrectionSubmissionHandler({
     const metadata = logMetadata(submission)
     // Suggestions are answered from the player sheet, which the table's secret code opens.
     const suggestion = submission.context.type === 'suggestion'
-    if (suggestion && !isSecretCode(submission.accessCode)) {
-      log({ requestId: context.requestId, outcome: 'access_denied', ...metadata })
-      return jsonResponse({ ok: false, code: 'access_denied' }, 401)
+    if (suggestion) {
+      let known: boolean
+      try {
+        known = await isTableCode(submission.accessCode)
+      } catch {
+        log({ requestId: context.requestId, outcome: 'store_unavailable', ...metadata })
+        return jsonResponse({ ok: false, code: 'submission_failed' }, 502)
+      }
+      if (!known) {
+        log({ requestId: context.requestId, outcome: 'access_denied', ...metadata })
+        return jsonResponse({ ok: false, code: 'access_denied' }, 401)
+      }
     }
     if (!suggestion && !/^[\da-f]{64}$/i.test(expectedAccessCodeHash)) {
       log({ requestId: context.requestId, outcome: 'configuration_unavailable', ...metadata })
@@ -559,6 +571,7 @@ export function createCorrectionSubmissionHandler({
 
 const submitCorrection = createCorrectionSubmissionHandler({
   expectedAccessCodeHash: process.env.CORRECTIONS_ACCESS_CODE_SHA256 ?? '',
+  checkTableCode,
   createIssue: createGitHubIssue,
   log: (entry) => console.info(JSON.stringify(entry)),
 })

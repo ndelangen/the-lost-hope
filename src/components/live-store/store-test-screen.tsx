@@ -1,4 +1,3 @@
-import { useMutation, useQuery } from 'convex/react'
 import { useState } from 'react'
 
 import { Button } from '#/components/ui/button'
@@ -7,7 +6,7 @@ import { refs, type PcKey } from '#/data/generated/refs'
 import { LIVE_STORE_URL } from '#/lib/live-store/deployment'
 
 import { api } from '../../../convex/_generated/api'
-import { LiveStoreProvider } from './live-store-provider'
+import { LiveStoreProvider, useStoreMutation, useStoreQuery } from './live-store-provider'
 
 const PC_KEYS = Object.keys(refs.pcs) as PcKey[]
 
@@ -42,9 +41,9 @@ export function StoreTestScreen() {
 }
 
 function HitPoints({ pc }: { pc: PcKey }) {
-  const sheet = useQuery(api.sheets.get, { pc })
-  const create = useMutation(api.sheets.create)
-  const adjust = useMutation(api.sheets.adjust)
+  const sheet = useStoreQuery(api.sheets.get, { pc })
+  const create = useStoreMutation(api.sheets.create)
+  const adjust = useStoreMutation(api.sheets.adjust)
 
   if (sheet === undefined) return <p data-testid="status">Loading…</p>
   if (sheet === null) {

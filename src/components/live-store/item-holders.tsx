@@ -1,4 +1,3 @@
-import { useMutation, useQuery } from 'convex/react'
 import { useState, type ReactNode } from 'react'
 
 import { EntityReference } from '#/components/entity-reference'
@@ -13,7 +12,7 @@ import { sheetFor } from '#/lib/player-sheet-build'
 
 import { api } from '../../../convex/_generated/api'
 import { ON_YOU, stackId } from '../../../convex/model'
-import { LiveStoreProvider } from './live-store-provider'
+import { LiveStoreProvider, useStoreMutation, useStoreQuery } from './live-store-provider'
 
 type ItemHoldersProps = {
   /** The campaign item, by its key. */
@@ -32,8 +31,8 @@ export function ItemHolders(props: ItemHoldersProps) {
 }
 
 function HolderList({ item, fallback }: ItemHoldersProps) {
-  const pcs = useQuery(api.sheets.holders, { item: { ref: 'item', key: item } })
-  const holds = useQuery(api.holds.all)
+  const pcs = useStoreQuery(api.sheets.holders, { item: { ref: 'item', key: item } })
+  const holds = useStoreQuery(api.holds.all, {})
   if (!pcs || !holds) return <p className="text-muted-foreground text-sm">Checking…</p>
   const ships = shipHolds(holds)
     .map(({ vehicle, inventory }) => ({
@@ -105,8 +104,8 @@ export function DmItemHolders(props: DmItemHoldersProps) {
 const PCS = campaignPickablePcs()
 
 function GiveToPc({ item, owner, carrier }: DmItemHoldersProps) {
-  const create = useMutation(api.sheets.create)
-  const change = useMutation(api.sheets.change)
+  const create = useStoreMutation(api.sheets.create)
+  const change = useStoreMutation(api.sheets.change)
   const [pc, setPc] = useState('')
   const [state, setState] = useState<{ busy?: boolean; error?: string }>({})
 

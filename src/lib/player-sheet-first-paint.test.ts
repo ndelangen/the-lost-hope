@@ -38,7 +38,7 @@ afterEach(() => {
 
 describe('the script that runs before the player sheet is drawn', () => {
   it('marks the page as the sheet for a returning player and asks for their pack', () => {
-    stored({ pc: 'auren', unlocked: true })
+    stored({ pc: 'auren', code: 'amber-otter' })
     run()
     expect(marks()).toEqual({ sheet: '', motion: 'full' })
     expect(early()?.path).toBe('/play-pack/auren.json')
@@ -47,22 +47,27 @@ describe('the script that runs before the player sheet is drawn', () => {
 
   it('follows the phone unless the player set Animations themselves', () => {
     phoneReduces(true)
-    stored({ pc: 'devan', unlocked: true })
+    stored({ pc: 'devan', code: 'amber-otter' })
     run()
     expect(marks().motion).toBe('calm')
-    stored({ pc: 'devan', unlocked: true, settings: { animations: 'full' } })
+    stored({ pc: 'devan', code: 'amber-otter', settings: { animations: 'full' } })
     run()
     expect(marks().motion).toBe('full')
-    stored({ pc: 'devan', unlocked: true, settings: { animations: 'off' } })
+    stored({ pc: 'devan', code: 'amber-otter', settings: { animations: 'off' } })
     run()
     expect(marks().motion).toBe('off')
-    stored({ pc: 'devan', unlocked: true, settings: { animations: 'wild' } })
+    stored({ pc: 'devan', code: 'amber-otter', settings: { animations: 'wild' } })
     run()
     expect(marks().motion).toBe('calm')
   })
 
   it('leaves a device without the code, without a pick or with broken storage alone', () => {
-    for (const value of [null, { pc: 'auren' }, { unlocked: true }, { unlocked: true, pc: 7 }]) {
+    for (const value of [
+      null,
+      { pc: 'auren' },
+      { code: 'amber-otter' },
+      { code: 'amber-otter', pc: 7 },
+    ]) {
       stored(value)
       run()
       expect(marks()).toEqual({})
@@ -76,7 +81,7 @@ describe('the script that runs before the player sheet is drawn', () => {
 
   it('marks the page but asks for no pack when the address names another character', () => {
     history.replaceState(null, '', '/play?pc=cassian_veyl')
-    stored({ pc: 'auren', unlocked: true })
+    stored({ pc: 'auren', code: 'amber-otter' })
     run()
     expect(marks()).toEqual({ sheet: '', motion: 'full' })
     expect(fetch).not.toHaveBeenCalled()
@@ -85,7 +90,7 @@ describe('the script that runs before the player sheet is drawn', () => {
 
   it('treats an address that names this device’s own character as coming back', () => {
     history.replaceState(null, '', '/play?pc=auren')
-    stored({ pc: 'auren', unlocked: true })
+    stored({ pc: 'auren', code: 'amber-otter' })
     run()
     expect(marks().sheet).toBe('')
     expect(early()?.path).toBe('/play-pack/auren.json')

@@ -328573,6 +328573,7 @@
         "src/components/dm/bags/bag-changes.tsx",
         "src/components/dm/encounter/encounter-toolbar.tsx",
         "src/components/dm/scene-script.tsx",
+        "src/components/live-store/bags-screen.tsx",
         "src/components/player-sheet/action-detail.tsx",
         "src/components/player-sheet/action-row.tsx",
         "src/components/player-sheet/history-sheet.tsx",

@@ -2,7 +2,8 @@
 import { v } from 'convex/values'
 
 import type { Doc } from './_generated/dataModel'
-import { mutation, query, type QueryCtx } from './_generated/server'
+import type { QueryCtx } from './_generated/server'
+import { tableMutation, tableQuery } from './access'
 import { findSheet, logBag, requireHold, requireSheet, save, saveHold } from './bags'
 import {
   applyChange,
@@ -41,7 +42,7 @@ const clearedOptionals = {
 } satisfies Partial<Record<keyof SheetFields, undefined>>
 
 /** Every change to a PC's bag or purse, or a ship's hold, from a moment on, oldest first. */
-export const bagLog = query({
+export const bagLog = tableQuery({
   args: { since: v.number() },
   handler: (ctx, args) =>
     ctx.db
@@ -51,13 +52,13 @@ export const bagLog = query({
 })
 
 /** One PC's live sheet state, or null before it is created. */
-export const get = query({
+export const get = tableQuery({
   args: { pc },
   handler: (ctx, args) => findSheet(ctx, args.pc),
 })
 
 /** The PCs who hold an item, with how many in all their containers and whether they are attuned. */
-export const holders = query({
+export const holders = tableQuery({
   args: { item: itemRef },
   handler: async (ctx, args) => {
     const id = itemId(args.item)
@@ -81,7 +82,7 @@ export const holders = query({
  * Starts a PC's live sheet rested, at the given HP (their max HP from the build) and with the
  * spells the build has them prepare.
  */
-export const create = mutation({
+export const create = tableMutation({
   args: { pc, hp: v.number(), prepared: v.optional(v.array(spellRef)) },
   handler: async (ctx, args) => {
     const existing = await findSheet(ctx, args.pc)
@@ -99,7 +100,7 @@ export const create = mutation({
  * Counts a sheet's hit points at the build's maximum, once that changed: see `atMaxHp`. Doing it
  * again changes nothing.
  */
-export const matchMaxHp = mutation({
+export const matchMaxHp = tableMutation({
   args: { pc, maxHp: v.number(), unrecorded: v.optional(v.number()) },
   handler: async (ctx, args) => {
     const {
@@ -117,7 +118,7 @@ export const matchMaxHp = mutation({
 })
 
 /** Sets whole fields at once: `{ hp: 12 }`, `{ deathSaves: { successes: 1, failures: 0 } }`. */
-export const set = mutation({
+export const set = tableMutation({
   args: { pc, fields: v.object(sheetFields).partial() },
   handler: async (ctx, args) => {
     await save(ctx, await requireSheet(ctx, args.pc), args.fields)
@@ -129,7 +130,7 @@ export const set = mutation({
  * it. An undo is the same call with the changes the other way round. `source` says who made it, for
  * the bag log.
  */
-export const change = mutation({
+export const change = tableMutation({
   args: { pc, changes: v.array(sheetChange), source: v.optional(bagLogSource) },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -165,7 +166,7 @@ const writeFields = {
  * refused when the giver no longer has that much, and so is taking back an entry twice. Returns each
  * write's log entry id in order, or null for a write the log has nothing on.
  */
-export const changeSeveral = mutation({
+export const changeSeveral = tableMutation({
   args: {
     writes: v.array(
       v.union(
@@ -218,13 +219,13 @@ export const changeSeveral = mutation({
 })
 
 /** Every PC's live sheet: what the DM watches at the table. */
-export const all = query({
+export const all = tableQuery({
   args: {},
   handler: (ctx) => ctx.db.query('sheets').collect(),
 })
 
 /** The PCs who have a live sheet: who another player can hand things to. */
-export const pcs = query({
+export const pcs = tableQuery({
   args: {},
   handler: async (ctx) => (await ctx.db.query('sheets').collect()).map((sheet) => sheet.pc),
 })
@@ -234,7 +235,7 @@ export const pcs = query({
  * it, or some of a stack. It lands on the other PC, unattuned. `unique` says the item is one of a
  * kind, which the store can't tell by itself: then a PC who already has one can't take it.
  */
-export const give = mutation({
+export const give = tableMutation({
   args: { from: pc, to: pc, id: v.string(), count: v.number(), unique: v.boolean() },
   handler: async (ctx, args) => {
     if (args.from === args.to) throw new Error('Giving to yourself changes nothing')
@@ -248,7 +249,7 @@ export const give = mutation({
 })
 
 /** One PC hands coins of one kind to another, in one write; never more than they have. */
-export const giveCoins = mutation({
+export const giveCoins = tableMutation({
   args: { from: pc, to: pc, coin, amount: v.number() },
   handler: async (ctx, args) => {
     if (args.from === args.to) throw new Error('Giving to yourself changes nothing')
@@ -267,7 +268,7 @@ export const giveCoins = mutation({
 })
 
 /** Ends concentration. */
-export const endConcentration = mutation({
+export const endConcentration = tableMutation({
   args: { pc },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -283,7 +284,7 @@ export const endConcentration = mutation({
  * Steps HP, temp HP, spent pact slots, exhaustion or a token count; never below 0, nor above `max`
  * when given.
  */
-export const adjust = mutation({
+export const adjust = tableMutation({
   args: { pc, field: steppedField, by: v.number(), max: v.optional(v.number()) },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -294,7 +295,7 @@ export const adjust = mutation({
 })
 
 /** Steps one spent counter: a slot level, an ability's uses or pool, or a Hit Die size. */
-export const adjustSpent = mutation({
+export const adjustSpent = tableMutation({
   args: {
     pc,
     counter: spentCounter,
@@ -311,7 +312,7 @@ export const adjustSpent = mutation({
 })
 
 /** Adds or takes away coins of one kind; never below 0. */
-export const adjustCoins = mutation({
+export const adjustCoins = tableMutation({
   args: { pc, coin, by: v.number() },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -322,7 +323,7 @@ export const adjustCoins = mutation({
 })
 
 /** Puts an effect on the PC. */
-export const addEffect = mutation({
+export const addEffect = tableMutation({
   args: { pc, effect: effect.omit('id') },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -333,7 +334,7 @@ export const addEffect = mutation({
 })
 
 /** The DM hides an effect from the player's sheet, or shows it to them. */
-export const setHidden = mutation({
+export const setHidden = tableMutation({
   args: { pc, id: v.string(), hidden: v.boolean() },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)
@@ -346,7 +347,7 @@ export const setHidden = mutation({
 })
 
 /** Takes an effect off the PC. */
-export const removeEffect = mutation({
+export const removeEffect = tableMutation({
   args: { pc, id: v.string() },
   handler: async (ctx, args) => {
     const sheet = await requireSheet(ctx, args.pc)

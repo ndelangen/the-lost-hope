@@ -9,6 +9,8 @@ import submitCorrection, {
 } from '../functions/submit-correction'
 
 const accessCode = 'correct-shared-code'
+const tableCode = 'amber-otter-lantern'
+const checkTableCode = async (code: string) => code === tableCode
 const expectedAccessCodeHash = createHash('sha256').update(accessCode).digest('hex')
 type CreateIssue = (issue: IssueInput) => Promise<void>
 type Log = (entry: Record<string, string | number>) => void
@@ -88,6 +90,7 @@ describe('POST /api/corrections/submit', () => {
     const log = logMock()
     const handler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue,
       log,
     })
@@ -124,6 +127,7 @@ describe('POST /api/corrections/submit', () => {
     const createIssue = createIssueMock()
     const handler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue,
       log: logMock(),
     })
@@ -158,6 +162,7 @@ describe('POST /api/corrections/submit', () => {
     const createIssue = createIssueMock()
     const handler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash: createHash('sha256').update(shortAccessCode).digest('hex'),
+      checkTableCode,
       createIssue,
       log: logMock(),
     })
@@ -176,6 +181,7 @@ describe('POST /api/corrections/submit', () => {
     const createIssue = createIssueMock()
     const handler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue,
       log: logMock(),
     })
@@ -237,6 +243,7 @@ describe('POST /api/corrections/submit', () => {
     const createIssue = createIssueMock()
     const handler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue,
       log: logMock(),
     })
@@ -267,6 +274,7 @@ describe('POST /api/corrections/submit', () => {
     const createIssue = createIssueMock()
     const handler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue,
       log: logMock(),
     })
@@ -297,11 +305,13 @@ describe('POST /api/corrections/submit', () => {
     const failureLog = logMock()
     const deniedHandler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue: createIssueMock(),
       log: wrongCodeLog,
     })
     const failureHandler = createCorrectionSubmissionHandler({
       expectedAccessCodeHash,
+      checkTableCode,
       createIssue: upstreamFailure,
       log: failureLog,
     })
@@ -324,7 +334,7 @@ describe('POST /api/corrections/submit', () => {
 
   describe('answers to character suggestions', () => {
     const answer = {
-      accessCode: 'fajanet',
+      accessCode: tableCode,
       context: {
         type: 'suggestion',
         pc: { key: 'devan', name: 'Devan' },
@@ -339,6 +349,7 @@ describe('POST /api/corrections/submit', () => {
       // No correction digest: the table's own code is enough for these.
       handler: createCorrectionSubmissionHandler({
         expectedAccessCodeHash: '',
+        checkTableCode,
         createIssue,
         log: logMock(),
       }),
@@ -379,6 +390,20 @@ describe('POST /api/corrections/submit', () => {
       expect(await send(answer)).toBe(201)
       expect(await send({ ...answer, context, text: 'No.' })).toBe(201)
       expect(await send({ ...answer, context })).toBe(400)
+    })
+
+    it('opens nothing when the store cannot say whether the code is right', async () => {
+      const createIssue = createIssueMock()
+      const handler = createCorrectionSubmissionHandler({
+        expectedAccessCodeHash: '',
+        checkTableCode: async () => {
+          throw new Error('The live store did not answer')
+        },
+        createIssue,
+        log: logMock(),
+      })
+      expect((await handler(requestFor(answer), { requestId: 'answer-4' })).status).toBe(502)
+      expect(createIssue).not.toHaveBeenCalled()
     })
 
     it('refuses a wrong code and a malformed character', async () => {
