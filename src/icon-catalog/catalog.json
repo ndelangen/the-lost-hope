@@ -72504,6 +72504,7 @@
       ],
       "classification": "useful",
       "classificationReason": "Strong match for fantasy campaign entities, events, items, or game mechanics.",
+      "duplicateOf": "lucide/UserClock",
       "sourceUrl": "https://fontawesome.com/v5/icons/user-clock",
       "usedIn": []
     },
@@ -262297,6 +262298,42 @@
       "usedIn": []
     },
     {
+      "id": "lucide/BadgeOff",
+      "source": "lucide",
+      "componentName": "BadgeOff",
+      "label": "Badge Off",
+      "description": "Useful for status messages, notifications, and validation feedback.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "feedback",
+        "notification",
+        "state"
+      ],
+      "keywords": [
+        "badge",
+        "feedback",
+        "notification",
+        "off",
+        "state"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/status"
+      ],
+      "useCases": [
+        "Status messages",
+        "Notifications",
+        "Validation feedback"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/badge-off",
+      "usedIn": []
+    },
+    {
       "id": "lucide/BadgePercent",
       "source": "lucide",
       "componentName": "BadgePercent",
@@ -268490,6 +268527,88 @@
       "usedIn": []
     },
     {
+      "id": "lucide/CalendarDayFirst",
+      "source": "lucide",
+      "componentName": "CalendarDayFirst",
+      "label": "Calendar Day First",
+      "description": "Useful for events and sessions, dates and timelines, and rest or passage of time.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "calendar",
+        "date",
+        "day",
+        "duration",
+        "first",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/time"
+      ],
+      "useCases": [
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/calendar-day-first",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/CalendarDayLast",
+      "source": "lucide",
+      "componentName": "CalendarDayLast",
+      "label": "Calendar Day Last",
+      "description": "Useful for events and sessions, dates and timelines, and rest or passage of time.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "calendar",
+        "date",
+        "day",
+        "duration",
+        "last",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/time"
+      ],
+      "useCases": [
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/calendar-day-last",
+      "usedIn": []
+    },
+    {
       "id": "lucide/CalendarDays",
       "source": "lucide",
       "componentName": "CalendarDays",
@@ -268531,6 +268650,46 @@
         "src/components/quest-investigation.tsx",
         "src/routes/index.tsx"
       ]
+    },
+    {
+      "id": "lucide/CalendarDot",
+      "source": "lucide",
+      "componentName": "CalendarDot",
+      "label": "Calendar Dot",
+      "description": "Useful for events and sessions, dates and timelines, and rest or passage of time.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "calendar",
+        "date",
+        "dot",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/time"
+      ],
+      "useCases": [
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/calendar-dot",
+      "usedIn": []
     },
     {
       "id": "lucide/CalendarFold",
@@ -269862,6 +270021,29 @@
       "usedIn": []
     },
     {
+      "id": "lucide/CarPlug",
+      "source": "lucide",
+      "componentName": "CarPlug",
+      "label": "Car Plug",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "car",
+        "plug"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "questionable",
+      "classificationReason": "Specialized modern concept retained for possible administrative UI use.",
+      "sourceUrl": "https://lucide.dev/icons/car-plug",
+      "usedIn": []
+    },
+    {
       "id": "lucide/Carrot",
       "source": "lucide",
       "componentName": "Carrot",
@@ -269950,6 +270132,29 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/carton-off",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/CarZap",
+      "source": "lucide",
+      "componentName": "CarZap",
+      "label": "Car Zap",
+      "description": "No additional semantic associations are available; review the visual before use.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [],
+      "keywords": [
+        "car",
+        "zap"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [],
+      "useCases": [],
+      "classification": "questionable",
+      "classificationReason": "Specialized modern concept retained for possible administrative UI use.",
+      "sourceUrl": "https://lucide.dev/icons/car-zap",
       "usedIn": []
     },
     {
@@ -325378,6 +325583,42 @@
       "usedIn": []
     },
     {
+      "id": "lucide/TagCog",
+      "source": "lucide",
+      "componentName": "TagCog",
+      "label": "Tag Cog",
+      "description": "Useful for content management, files and records, and structured information.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "content",
+        "data",
+        "record"
+      ],
+      "keywords": [
+        "cog",
+        "content",
+        "data",
+        "record",
+        "tag"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/content"
+      ],
+      "useCases": [
+        "Content management",
+        "Files and records",
+        "Structured information"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/tag-cog",
+      "usedIn": []
+    },
+    {
       "id": "lucide/TagPlus",
       "source": "lucide",
       "componentName": "TagPlus",
@@ -327764,6 +328005,45 @@
       "usedIn": []
     },
     {
+      "id": "lucide/TrashRotateCcw",
+      "source": "lucide",
+      "componentName": "TrashRotateCcw",
+      "label": "Trash Rotate Ccw",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation"
+      ],
+      "keywords": [
+        "ccw",
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "rotate",
+        "trash"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/trash-rotate-ccw",
+      "usedIn": []
+    },
+    {
       "id": "lucide/TreeDeciduous",
       "source": "lucide",
       "componentName": "TreeDeciduous",
@@ -328905,6 +329185,58 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/user-check",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/UserClock",
+      "source": "lucide",
+      "componentName": "UserClock",
+      "label": "User Clock",
+      "description": "Useful for characters and npcs, party members, and people and roles.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "character",
+        "npc",
+        "pc",
+        "person",
+        "date",
+        "duration",
+        "session",
+        "time",
+        "timeline"
+      ],
+      "keywords": [
+        "character",
+        "clock",
+        "date",
+        "duration",
+        "npc",
+        "pc",
+        "person",
+        "session",
+        "time",
+        "timeline",
+        "user"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "entity/person",
+        "event/time"
+      ],
+      "useCases": [
+        "Characters and NPCs",
+        "Party members",
+        "People and roles",
+        "Events and sessions",
+        "Dates and timelines",
+        "Rest or passage of time"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/user-clock",
       "usedIn": []
     },
     {
@@ -330382,6 +330714,56 @@
       "usedIn": []
     },
     {
+      "id": "lucide/UsersPlus",
+      "source": "lucide",
+      "componentName": "UsersPlus",
+      "label": "Users Plus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "conversation",
+        "meeting",
+        "negotiation",
+        "social"
+      ],
+      "keywords": [
+        "command",
+        "control",
+        "conversation",
+        "interaction",
+        "meeting",
+        "negotiation",
+        "operation",
+        "plus",
+        "social",
+        "users"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/social",
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Social encounters",
+        "Meetings and negotiations",
+        "Messages or conversations"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/users-plus",
+      "usedIn": []
+    },
+    {
       "id": "lucide/UsersRound",
       "source": "lucide",
       "componentName": "UsersRound",
@@ -330464,6 +330846,57 @@
       "classification": "useful",
       "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
       "sourceUrl": "https://lucide.dev/icons/users-round-collaboration",
+      "usedIn": []
+    },
+    {
+      "id": "lucide/UsersRoundPlus",
+      "source": "lucide",
+      "componentName": "UsersRoundPlus",
+      "label": "Users Round Plus",
+      "description": "Useful for buttons and menus, editing actions, and search and filtering.",
+      "metadataConfidence": "source",
+      "aliases": [],
+      "associatedTerms": [
+        "command",
+        "control",
+        "interaction",
+        "operation",
+        "conversation",
+        "meeting",
+        "negotiation",
+        "social"
+      ],
+      "keywords": [
+        "command",
+        "control",
+        "conversation",
+        "interaction",
+        "meeting",
+        "negotiation",
+        "operation",
+        "plus",
+        "round",
+        "social",
+        "users"
+      ],
+      "sourceCategories": [
+        "lucide/canonical"
+      ],
+      "categories": [
+        "event/social",
+        "ui/action"
+      ],
+      "useCases": [
+        "Buttons and menus",
+        "Editing actions",
+        "Search and filtering",
+        "Social encounters",
+        "Meetings and negotiations",
+        "Messages or conversations"
+      ],
+      "classification": "useful",
+      "classificationReason": "Canonical generic UI icon or a broadly reusable campaign concept.",
+      "sourceUrl": "https://lucide.dev/icons/users-round-plus",
       "usedIn": []
     },
     {
