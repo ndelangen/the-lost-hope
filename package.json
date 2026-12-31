@@ -34,7 +34,7 @@
     "sims:rtl": "python3 scripts/sims/build.py",
     "mcp": "bun scripts/campaign-mcp/server.ts",
     "audit:delivery": "bun scripts/audit-delivery-footprint.ts",
-    "typecheck": "bun run generate:images && bun run generate:social-paths && node node_modules/typescript-7/bin/tsc --noEmit",
+    "typecheck": "bun run generate:images && bun run generate:social-paths && node node_modules/typescript-7/bin/tsc --noEmit && node node_modules/typescript/bin/tsc --noEmit -p convex",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
