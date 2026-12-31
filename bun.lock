@@ -34,7 +34,7 @@
         "@fortawesome/fontawesome-free": "7.3.1",
         "@iconify-json/game-icons": "1.2.4",
         "@modelcontextprotocol/sdk": "^1.32.3",
-        "@netlify/functions": "^6.2.0",
+        "@netlify/functions": "^7.1.1",
         "@netlify/vite-plugin-tanstack-start": "1.4.0",
         "@resvg/resvg-js": "2.6.2",
         "@tanstack/devtools-vite": "^0.8.8",
@@ -323,7 +323,7 @@
 
     "@netlify/blobs": ["@netlify/blobs@11.1.13", "", { "dependencies": { "@netlify/dev-utils": "6.1.2", "@netlify/otel": "^7.0.10", "@netlify/runtime-utils": "3.1.0" } }, "sha512-axYMxZHvQ6q1CytgTHKxKr9q1W0nCyH5DEDvtIuyPGwG6MHPOeVpcsIkisZn0Hb85Wl+ePsqTM683aCVr6UZOQ=="],
 
-    "@netlify/cache": ["@netlify/cache@4.2.2", "", { "dependencies": { "@netlify/runtime-utils": "3.1.0" } }, "sha512-465pszTiI4m5b+K92Akg3F2Bh59FQWWV5jPEOwDdwcWdsCRwWkYlzhFD5kJc9mFGj8snaQ0SShFEK+BVJxM3bw=="],
+    "@netlify/cache": ["@netlify/cache@4.2.5", "", { "dependencies": { "@netlify/runtime-utils": "3.2.1" } }, "sha512-ArO1cjRaPe5yJCRc4jXI57EonTYjsTXJyAUzqAmH5zDQIN3veDN28qsIFwleHGXI1teyS5qa8gjPb3igUyOjHw=="],
 
     "@netlify/config": ["@netlify/config@25.9.0", "", { "dependencies": { "@netlify/api": "^15.1.7", "@netlify/headers-parser": "^10.1.1", "@netlify/redirect-parser": "^16.1.1", "cron-parser": "^5.0.0", "deepmerge": "^4.2.2", "dot-prop": "^9.0.0", "execa": "^8.0.0", "fast-safe-stringify": "^2.0.7", "figures": "^6.0.0", "find-up": "^7.0.0", "indent-string": "^5.0.0", "read-package-up": "^11.0.0", "smol-toml": "^1.5.2", "tomlify-j0.4": "^3.0.0", "validate-npm-package-name": "^5.0.0", "yaml": "^2.8.0", "yargs": "^17.6.0", "zod": "^4.0.5" }, "bin": { "netlify-config": "bin.js" } }, "sha512-xSkkYlyjwSVNxkxlvRtG1MXiZSV/c6g+goSbp5rQBTtB5eYXlaz6GXlTft2UXlVfZ783MZ+RlK9IRPSLEaYojg=="],
 
@@ -341,7 +341,7 @@
 
     "@netlify/edge-functions-dev": ["@netlify/edge-functions-dev@2.0.12", "", { "dependencies": { "@netlify/dev-utils": "6.1.2", "@netlify/edge-bundler": "^16.2.0", "@netlify/edge-functions": "5.0.0", "@netlify/edge-functions-bootstrap": "2.16.0", "@netlify/runtime-utils": "3.1.0", "get-port": "^7.1.0" } }, "sha512-Cjasu8QM7k1HS5QwGI6kIv7BF/Pd5lWxI4YkkMBA1D7nj9PseTWIx6Nfb38agKEz+pVod9vuCHaCeXuIz0y9tA=="],
 
-    "@netlify/functions": ["@netlify/functions@6.2.0", "", { "dependencies": { "@netlify/cache": "4.2.2", "@netlify/types": "3.3.1" } }, "sha512-aKbKyplGEHyXaemjXK/wFtomwduWfgXw5Ai4L0DL8muxMgFe0SP9McKO+cXSntoOosR6P7a7tnKG7piWYK9Cpg=="],
+    "@netlify/functions": ["@netlify/functions@7.1.1", "", { "dependencies": { "@netlify/cache": "4.2.5", "@netlify/types": "4.1.0" } }, "sha512-LCfz+px+NaCYsIwMVtiinWtLThPndVJfP92cp3smT+nEVr4tNnt+HfftUbZEa//ID2hDjZxwIkB9D1aROBMV+g=="],
 
     "@netlify/functions-dev": ["@netlify/functions-dev@2.0.23", "", { "dependencies": { "@netlify/blobs": "11.1.13", "@netlify/dev-utils": "6.1.2", "@netlify/functions": "7.0.0", "@netlify/zip-it-and-ship-it": "^16.6.0", "cron-parser": "^5.0.0", "decache": "^4.6.2", "is-stream": "^4.0.1", "jwt-decode": "^4.0.0", "lambda-local": "^2.2.0", "read-package-up": "^12.0.0", "semver": "^7.6.3", "source-map-support": "^0.5.21", "yauzl": "^3.4.0" } }, "sha512-EUyah+q3hvVZY5E1vDsNi5P6Q8EVd4VGkWN2MPQ2+7NlmF9x5/atRMr5VWXJqXlWd5JjZETYdyiM6q4W/NSRXA=="],
 
@@ -363,7 +363,7 @@
 
     "@netlify/runtime": ["@netlify/runtime@6.0.0", "", { "dependencies": { "@netlify/blobs": "^11.1.13", "@netlify/cache": "4.2.3", "@netlify/runtime-utils": "3.1.0", "@netlify/types": "4.0.0" } }, "sha512-vwA3ArYZGr7bVs6yCxzLas9OTNeU0Nnum4atYk7/EpcAJlYVVYIKHhV/RaXgisC4X5xCHTMXHFIXqhReNHCVdA=="],
 
-    "@netlify/runtime-utils": ["@netlify/runtime-utils@3.1.0", "", {}, "sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA=="],
+    "@netlify/runtime-utils": ["@netlify/runtime-utils@3.2.1", "", {}, "sha512-T1wWlCeWKm9BtOeEzX6NIo6E3k2EP6cDuJKSSW9fXtfVh9WRif7BDeSz5Ie521Y6VW7541uyXpULkZCuTGrKGQ=="],
 
     "@netlify/server-dev": ["@netlify/server-dev@0.1.12", "", { "dependencies": { "@netlify/dev-utils": "6.1.2", "@netlify/serverless-functions-api": "^2.21.2", "get-port": "^7.1.0" } }, "sha512-ewn3KvZkhRaFnjoGD3NOa7lobkyCHVQO92IBhAxGp6Em2zHxn1IeCC5CyMnY55gNDK6IgqH6l0gMewnBxHE9jg=="],
 
@@ -371,7 +371,7 @@
 
     "@netlify/static": ["@netlify/static@4.0.1", "", { "dependencies": { "mime-types": "^3.0.0" } }, "sha512-dMlO5/SOFHwXW4ncnLEIS9XLryS3CiIk3DwDgMgEeaPFvpVCXut56Idf0PUhWagz0lXMvMwlMLIaJ1GsAUjQ2w=="],
 
-    "@netlify/types": ["@netlify/types@3.3.1", "", {}, "sha512-LwPy3VpwMTETniJEgLr67yP8Rt8eORZaQ/NwVXhOOkv9q1F2SANSoJbfkhEmyLpwQ/aoPTAi0bULBDlFHXwEQA=="],
+    "@netlify/types": ["@netlify/types@4.1.0", "", {}, "sha512-7ZEBvOy3HeOLXfEyFRv22+OZEWXH6AzPckPt6W9chKDKIchOlwgDwdWDbP+SwomRMa6tuu8b1y+mrKCf1C34/Q=="],
 
     "@netlify/vite-plugin": ["@netlify/vite-plugin@3.2.0", "", { "dependencies": { "@netlify/dev": "^5.0.2", "@netlify/dev-utils": "^6.0.1", "dedent": "^1.7.2" }, "peerDependencies": { "vite": "^5 || ^6 || ^7 || ^8" } }, "sha512-A9BoNyflfL86EfKakSNqyJ/jBjRqK1dA5cr4vQwfpMi8ovinSQtsl+TcpmuaC5X8GsdvWputE7eGVwxppncEEw=="],
 
@@ -2333,6 +2333,8 @@
 
     "@modelcontextprotocol/server/@opentelemetry/api": ["@opentelemetry/api@1.9.1", "", {}, "sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q=="],
 
+    "@netlify/blobs/@netlify/runtime-utils": ["@netlify/runtime-utils@3.1.0", "", {}, "sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA=="],
+
     "@netlify/config/execa": ["execa@8.0.1", "", { "dependencies": { "cross-spawn": "^7.0.3", "get-stream": "^8.0.1", "human-signals": "^5.0.0", "is-stream": "^3.0.0", "merge-stream": "^2.0.0", "npm-run-path": "^5.1.0", "onetime": "^6.0.0", "signal-exit": "^4.1.0", "strip-final-newline": "^3.0.0" } }, "sha512-VyhnebXciFV2DESc+p6B+y0LjSm0krU4OgJN44qFAhBY0TJ+1V61tYD2+wHusZ6F9n5K+vl8k0sTy7PEfV4qpg=="],
 
     "@netlify/config/validate-npm-package-name": ["validate-npm-package-name@5.0.1", "", {}, "sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ=="],
@@ -2344,6 +2346,8 @@
     "@netlify/edge-bundler/execa": ["execa@8.0.1", "", { "dependencies": { "cross-spawn": "^7.0.3", "get-stream": "^8.0.1", "human-signals": "^5.0.0", "is-stream": "^3.0.0", "merge-stream": "^2.0.0", "npm-run-path": "^5.1.0", "onetime": "^6.0.0", "signal-exit": "^4.1.0", "strip-final-newline": "^3.0.0" } }, "sha512-VyhnebXciFV2DESc+p6B+y0LjSm0krU4OgJN44qFAhBY0TJ+1V61tYD2+wHusZ6F9n5K+vl8k0sTy7PEfV4qpg=="],
 
     "@netlify/edge-functions/@netlify/types": ["@netlify/types@4.0.0", "", {}, "sha512-3bGJwWDkGCoPCO1n2o6cwVc9v6YDBXF+2u3VFyWjuWz3oayheeLvWCWjHcq+pURm3QoXwyv7crYO6veRbCPdQw=="],
+
+    "@netlify/edge-functions-dev/@netlify/runtime-utils": ["@netlify/runtime-utils@3.1.0", "", {}, "sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA=="],
 
     "@netlify/functions-dev/@netlify/functions": ["@netlify/functions@7.0.0", "", { "dependencies": { "@netlify/cache": "4.2.3", "@netlify/types": "4.0.0" } }, "sha512-TcpE0urAcxrIhsgjav6nU/VN6cxrYDoCB/Etwi5HL9UDIQ3NTiaSRdsavxJn/N/CY+/dmqpPKQhFtTxB0S2y2g=="],
 
@@ -2360,6 +2364,8 @@
     "@netlify/redirects/cookie": ["cookie@2.0.2", "", {}, "sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw=="],
 
     "@netlify/runtime/@netlify/cache": ["@netlify/cache@4.2.3", "", { "dependencies": { "@netlify/runtime-utils": "3.1.0" } }, "sha512-Eq7bvmzKSziajdxx5p33PgV/Kcj5ggSjagWthttjMBd/Uyn5exCuR6ZNhuRy9yG09rv3fo29K5O9DNQS9Vs/2A=="],
+
+    "@netlify/runtime/@netlify/runtime-utils": ["@netlify/runtime-utils@3.1.0", "", {}, "sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA=="],
 
     "@netlify/runtime/@netlify/types": ["@netlify/types@4.0.0", "", {}, "sha512-3bGJwWDkGCoPCO1n2o6cwVc9v6YDBXF+2u3VFyWjuWz3oayheeLvWCWjHcq+pURm3QoXwyv7crYO6veRbCPdQw=="],
 
@@ -2758,6 +2764,8 @@
     "@netlify/edge-bundler/execa/npm-run-path/path-key": ["path-key@4.0.0", "", {}, "sha512-haREypq7xkM7ErfgIyA0z+Bj4AGKlMSdlQE2jvJo6huWD1EdkKYV+G/T4nq0YEF2vgTT8kqMFKo1uHn950r4SQ=="],
 
     "@netlify/edge-bundler/execa/onetime/mimic-fn": ["mimic-fn@4.0.0", "", {}, "sha512-vqiC06CuhBTUdZH+RYl8sFrL096vA45Ok5ISO6sE/Mr1jRbGH4Csnhi8f3wKVl7x8mO4Au7Ir9D3Oyv1VYMFJw=="],
+
+    "@netlify/functions-dev/@netlify/functions/@netlify/cache/@netlify/runtime-utils": ["@netlify/runtime-utils@3.1.0", "", {}, "sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA=="],
 
     "@netlify/functions-dev/read-package-up/read-pkg/normalize-package-data": ["normalize-package-data@8.0.0", "", { "dependencies": { "hosted-git-info": "^9.0.0", "semver": "^7.3.5", "validate-npm-package-license": "^3.0.4" } }, "sha512-RWk+PI433eESQ7ounYxIp67CYuVsS1uYSonX3kA6ps/3LWfjVQa/ptEg6Y3T6uAMq1mWpX9PQ+qx+QaHpsc7gQ=="],
 
