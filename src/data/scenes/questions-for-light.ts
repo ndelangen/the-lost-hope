@@ -63,7 +63,7 @@ export default createScene({
         {
           note: [
             [
-              'Keep his answers short. Let him glance at his desk, and let his hand drift back to the pen between questions. He is friendly, never defensive, and never fills a silence. He does not explain the price unless they ask. Count their questions: he takes about ten, then goes to “Back to work”.',
+              'Keep his answers short, except the one about the shadow. Let him glance at his desk, and let his hand drift back to the pen between questions. He is friendly, never defensive, and never fills a silence. He does not explain the price unless they ask. Count their questions: he takes about ten, then goes to “Back to work”.',
             ],
           ],
         },
@@ -171,6 +171,47 @@ export default createScene({
           icon: 'gi/GiConversation',
           when: [['They ask why he does it.']],
           response: [['“Because I stopped once.” If they ask what happened, see “Why not stop?”.']],
+        },
+      ],
+    },
+    {
+      icon: 'gi/GiShadowGrasp',
+      when: [['They ask what the shadow is, or what the tentacles and voices of the night are.']],
+      response: [
+        ['“Are you familiar with the theory of the expanding universe?'],
+        ['“Everything that has a beginning has an end.'],
+        [
+          '“Let’s assume this planet is a tiny ball in the universe. A pale blue dot in the vast cosmic background. An ever expanding cosmic background, stretching out forever.',
+        ],
+        [
+          '“And let’s also suppose that as time goes on, and time and space expand, the rate at which things happen slows.',
+        ],
+        [
+          '“Everything you are and do and know is dependent on things happening, on a certain kind of order. It doesn’t matter if you’re evil, neutral or good, all existence is order. Even what we call chaos is a kind of order.',
+        ],
+        [
+          '“But given enough time, this universe evolves towards less order. Not disorder, not as we know it. It’s less than that. Some would call it ‘null’ or ‘negative’.',
+        ],
+        ['“This null space is of course far away, both in time and space.'],
+        [
+          '“However... here in ',
+          refs.locations.fajanet,
+          ', it’s leaking in, through the ',
+          refs.locations.shadow_realm,
+          ', into our material plane.',
+        ],
+        ['“That leak is an open secret amongst the marshals. It has been for a long, long time.'],
+        ['“And though no good comes from it, it’s been too useful to close fully.”'],
+      ],
+      followUps: [
+        {
+          icon: 'gi/GiSunrise',
+          when: [['They ask what it is useful for, or where Arcane Dust comes from.']],
+          response: [
+            [
+              '“In the morning, the shadow settles on the grass. You know it as Arcane Dust. It comes from nowhere else.”',
+            ],
+          ],
         },
       ],
     },
