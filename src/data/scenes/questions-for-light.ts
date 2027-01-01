@@ -25,7 +25,7 @@ export default createScene({
       refs.pcs.auren,
       ' alone and only asked. Once ',
       refs.pcs.auren,
-      ' has passed, he only answers. He keeps nothing back, but how they ask matters. If they only want a fact, he gives a short answer and waits. If they ask to understand, such as why it is so or what it costs, he tells them everything he knows about it, truthfully.',
+      ' has passed, he only answers. He keeps nothing back, but he only answers questions that increase their understanding, and those he answers with everything he knows, truthfully. Everything else gets a shrug: statements, and questions that only ask for a fact.',
     ],
     [
       'There is no order to this scene. Let the players lead, and play whichever answer below fits what they ask. The party has a set amount of his time each day, about ten questions. Jokes and bad questions use it up just the same, and he sends them away to try again tomorrow. They can run this scene again on each later day, and ask ',
@@ -163,7 +163,7 @@ export default createScene({
       when: [[refs.pcs.cassian_veyl, ' asks what he meant by “a necessary evil”.']],
       response: [
         [
-          '“I make the thing that is poisoning the world, and I hand it to the twelve who burn it.” A directed follow-up gets the rest of what he meant: the four meanings in his background.',
+          '“I make the thing that is poisoning the world, and I hand it to the twelve who burn it.” A follow-up question gets the rest of what he meant: the four meanings in his background.',
         ],
       ],
       followUps: [
@@ -217,7 +217,7 @@ export default createScene({
           icon: 'gi/GiDominoMask',
           when: [
             [
-              'They say he told them he knew nothing about the tentacles (',
+              'They ask why he told them he knew nothing about the tentacles (',
               refs.events.n2_e025,
               ').',
             ],
@@ -234,7 +234,7 @@ export default createScene({
           followUps: [
             {
               icon: 'gi/GiConversation',
-              when: [['They say: “But we did ask you.”']],
+              when: [['They ask why he did not tell them when they asked.']],
               response: [
                 [
                   '“The point of asking is not to know, but to understand. What to ask, how to ask it, and even when to ask it. It’s all important.',
@@ -359,7 +359,13 @@ export default createScene({
     },
     {
       icon: 'gi/GiPuzzle',
-      when: [['They come angry, holding up the warning ', refs.pcs.jim, ' left them.']],
+      when: [
+        [
+          'They come angry, holding up the warning ',
+          refs.pcs.jim,
+          ' left them, and ask what he is hiding.',
+        ],
+      ],
       response: [
         [
           'He does not defend himself. “',

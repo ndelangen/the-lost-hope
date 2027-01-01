@@ -34,7 +34,7 @@ export default createOrganization({
       'Its real goal is to set up footholds across the whole world, ready for the world that comes when Light puts down his pen. Until then it has to delay the marshals from acting and uniting against him again, by keeping them busy with each other while the guild grows in power. How it keeps them busy is still open.',
     ],
     [
-      'The test is whether a recruited party starts asking questions, and asks good ones. Light explains nothing on his own. He waits for each party to find enough clues to doubt the front and to come to him. That meeting is the real recruitment into the guild: there are no secrets, and he fully answers every question asked to understand, not just to know. There is no second part: a party gets a set amount of his time each day, about ten questions. If they joke around or ask bad questions, he sends them away to try again the next day.',
+      'The test is whether a recruited party starts asking questions, and asks good ones. Light explains nothing on his own. He waits for each party to find enough clues to doubt the front and to come to him. That meeting is the real recruitment into the guild: there are no secrets, and he fully answers every question that increases their understanding. Everything else gets a shrug. There is no second part: a party gets a set amount of his time each day, about ten questions. If they joke around or ask bad questions, he sends them away to try again the next day.',
     ],
     [
       'The guild tattoo helps ',
