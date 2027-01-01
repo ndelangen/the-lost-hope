@@ -25,7 +25,7 @@ export default createScene({
       refs.pcs.auren,
       ' alone and only asked. Once ',
       refs.pcs.auren,
-      ' has passed, he only answers. He keeps nothing back, but the party must ask directed questions: a vague question gets a small answer, and a directed one gets everything he knows about it, truthfully.',
+      ' has passed, he only answers. He keeps nothing back, but how they ask matters. If they only want a fact, he gives a short answer and waits. If they ask to understand, such as why it is so or what it costs, he tells them everything he knows about it, truthfully.',
     ],
     [
       'There is no order to this scene. Let the players lead, and play whichever answer below fits what they ask. The party has a set amount of his time each day, about ten questions. Jokes and bad questions use it up just the same, and he sends them away to try again tomorrow. They can run this scene again on each later day, and ask ',
