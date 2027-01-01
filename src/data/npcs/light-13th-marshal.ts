@@ -128,7 +128,7 @@ export default createNPC({
       refs.locations.fajanet,
       ' (',
       refs.events.n2_e025,
-      '), he said he had no idea what they meant. That was a lie.',
+      '), he said he had no idea what they meant. That was a lie: the test is whether adventurers come back to him with questions, so he gives new recruits no answers.',
     ],
   ],
   memberships: [

@@ -120800,6 +120800,7 @@
       "classificationReason": "Manually classified as useful from the /_icons review page.",
       "sourceUrl": "https://game-icons.net/1x1/lorc/cross-mark.html",
       "usedIn": [
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/lib/outcome-icons.tsx"
       ]
@@ -124348,6 +124349,7 @@
         "src/data/pcs/cassian-veyl.ts",
         "src/data/pcs/jim.ts",
         "src/data/rules/damage-types.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-helm.ts",
         "src/lib/ability-icons.tsx",
         "src/lib/outcome-icons.tsx",
@@ -128212,6 +128214,7 @@
       "sourceUrl": "https://game-icons.net/1x1/lorc/domino-mask.html",
       "usedIn": [
         "src/data/effects/mask.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/running-from-the-battle-cruiser.ts",
         "src/data/scenes/whose-ship-now.ts",
         "src/lib/effect-icons.tsx",
@@ -154524,6 +154527,7 @@
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-bard-s-new-song.ts",
         "src/lib/organization-icons.tsx",
@@ -171851,6 +171855,7 @@
         "src/data/scenes/chaos-on-the-sky-islands.ts",
         "src/data/scenes/fix-s-last-delivery.ts",
         "src/data/scenes/leaving-the-sky-islands.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/the-clogged-ferry-landing.ts",
         "src/data/scenes/the-ents-hold-the-shipyard.ts",
         "src/lib/event-icons.tsx",
@@ -234927,6 +234932,7 @@
         "src/data/scenes/a-taste-of-devan-s-flask.ts",
         "src/data/scenes/onana-sends-the-party-on.ts",
         "src/data/scenes/one-evening-of-truce.ts",
+        "src/data/scenes/questions-for-light.ts",
         "src/data/scenes/salvage-escort.ts",
         "src/data/scenes/the-clogged-mill.ts",
         "src/data/scenes/the-crew-that-never-left.ts",

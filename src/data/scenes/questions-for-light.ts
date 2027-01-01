@@ -213,6 +213,72 @@ export default createScene({
             ],
           ],
         },
+        {
+          icon: 'gi/GiDominoMask',
+          when: [
+            [
+              'They say he told them he knew nothing about the tentacles (',
+              refs.events.n2_e025,
+              ').',
+            ],
+          ],
+          response: [
+            ['“I lied. For I must test adventurers.'],
+            [
+              '“If they come here with questions, then they have passed the first test. I can’t expect them to come asking questions if I have given them the answers before.',
+            ],
+            [
+              '“Not all adventurers come back here with questions, you know. I remember this group being quite different in the beginning.”',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      icon: 'gi/GiDeathSkull',
+      when: [['They ask what Arcane Dust does to the people who take it.']],
+      response: [
+        ['“Every dose cuts a tie. First you forget a name, then a face. In the end, your own.”'],
+      ],
+      followUps: [
+        {
+          icon: 'gi/GiLifeBuoy',
+          when: [['They ask whether the glassy-eyed sailors can be saved.']],
+          response: [
+            ['“The eyes of the null. Not much can be done.'],
+            [
+              '“I cannot save everyone. I... get distracted, or have duties. And even then, it’s so many people.',
+            ],
+            [
+              '“Perhaps you can find ways to reconnect them? I wish I knew a general solution. But I don’t.”',
+            ],
+          ],
+        },
+        {
+          icon: 'gi/GiCrossMark',
+          when: [['They ask whether they should stay away from it.']],
+          response: [['“Never take it. I could not warn you before you asked.”']],
+        },
+      ],
+    },
+    {
+      icon: 'gi/GiTakeMyMoney',
+      when: [['They ask what Arcane Dust is used for.']],
+      response: [
+        [
+          '“It flies their ships and feeds their war machines. Some people smoke it, to forget.” He means the ships and machines of the marshals.',
+        ],
+      ],
+      followUps: [
+        {
+          icon: 'gi/GiHand',
+          when: [['They ask how ', refs.organizations.the_eyeless_hand, ' gets it.']],
+          response: [
+            [
+              '“I send it to the marshals and to no one else. I do not know the Hand’s networks, but I suspect they are vast, deep and well connected to many marshals.”',
+            ],
+          ],
+        },
       ],
     },
     {
