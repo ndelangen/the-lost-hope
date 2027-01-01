@@ -128,7 +128,7 @@ export default createNPC({
       refs.locations.fajanet,
       ' (',
       refs.events.n2_e025,
-      '), he said he had no idea what they meant. That was a lie.',
+      '), he said he had no idea what they meant. That was a lie: answering before they came with questions of their own would have spoiled the test of the guild.',
     ],
   ],
   memberships: [
