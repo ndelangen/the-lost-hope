@@ -231,15 +231,19 @@ export default createScene({
               '“Not all adventurers come back here with questions, you know. I remember this group being quite different in the beginning.”',
             ],
           ],
-        },
-        {
-          icon: 'gi/GiConversation',
-          when: [['They say: “But we did ask you.”']],
-          response: [
-            [
-              '“The point of asking is not to know, but to understand. What to ask, how to ask it, and even when to ask it. It’s all important.',
-            ],
-            ['“If you ask to know, I won’t bother. If you ask to understand... then I answer.”'],
+          followUps: [
+            {
+              icon: 'gi/GiConversation',
+              when: [['They say: “But we did ask you.”']],
+              response: [
+                [
+                  '“The point of asking is not to know, but to understand. What to ask, how to ask it, and even when to ask it. It’s all important.',
+                ],
+                [
+                  '“If you ask to know, I won’t bother. If you ask to understand... then I answer.”',
+                ],
+              ],
+            },
           ],
         },
       ],
